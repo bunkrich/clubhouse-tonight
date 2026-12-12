@@ -606,7 +606,13 @@ def no_cookies(base):
 # glow, the Peacock view, the Christmas page, each show's two colours on its own page) and the lowest ratio is the one judged.
 # The maths is the Phase D mockups' (v2-design/src/contrast.js); tests/test_output_rules.py checks the two agree.
 # Colours that are not tokens yet (the Christmas banner, the beta page's fourth light) join when their page migrates.
+# Afterglow (D-30): in dark mode a show can wear a neon colour (src/render/looks.json). Dark is then measured with the
+# colours dark really draws: the tile's letters on the neon colour, the neon glow behind a show's own page, the countdown
+# number, and the neon colour as a graphic (the row's colour bar, the show's icon) on a card.
 TOKENS = "src/ui/tokens.css"
+LOOKS = "src/render/looks.json"
+AA_GRAPHIC = 3.0                               # WCAG 1.4.11: a graphic that carries meaning, against what it sits on
+ICON_PATH = re.compile(r"[MmLlHhVvCcSsQqTtAaZz0-9 .,\-]+\Z")   # an icon is path data and nothing else: it is written into the page as it stands
 AA_TEXT, AA_LARGE = 4.5, 3.0
 
 
@@ -663,7 +669,7 @@ class _Theme:
     """One theme's surfaces. t: its tokens. shows: [(code, bright, deep)]. hol: the Christmas page's two headline colours."""
 
     def __init__(self, t, shows, hol, more_glows=()):
-        self.t, self.hol = t, hol
+        self.t, self.hol, self.shows = t, hol, shows
         bg = _rgba(t["bg"])
         pct = lambda s: float(str(s).rstrip("%")) / 100
 
@@ -705,10 +711,11 @@ class _Theme:
         return ratio(_rgba(fg), _rgba(bg))
 
 
-def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows=()):
-    """Every pair as {group, what, need, light, dark}. group: badge, time, peacock (the three the plan names) or other."""
+def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows=(), dark_shows=None):
+    """Every pair as {group, what, need, light, dark}. group: badge, time, peacock (the three the plan names) or other.
+    dark_shows: the shows as dark mode draws them (a neon colour in place of the bright one); left out, the same as light."""
     A = _Theme(light, shows, {**light, **(hol_light or {})}, more_glows)
-    B = _Theme(dark, shows, {**dark, **(hol_light or {}), **(hol_dark or {})}, more_glows)
+    B = _Theme(dark, dark_shows or shows, {**dark, **(hol_light or {}), **(hol_dark or {})}, more_glows)
     rows = []
 
     def add(group, what, need, f):
@@ -745,11 +752,11 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
         add("other", "Christmas page: pink headline end (large text)", AA_LARGE, lambda x: x.low(x.hol["accent2"], x.page, x.xmas))
     if shows:
         add("other", "Christmas pick: second-line text over the show's colour wash (lowest show)", AA_TEXT,
-            lambda x: min(x.low(x.t["mute"], x.tint(c1, .13), x.xmas) for _, c1, _ in shows))
+            lambda x: min(x.low(x.t["mute"], x.tint(c1, .13), x.xmas) for _, c1, _ in x.shows))
     if shows:                                  # a countdown cell is the track colour on a premiere card; in dark its number wears the show's colour (D-23)
         cell = lambda x: (lambda b: _over(_rgba(x.t["track"]), x.on_card(b)))
         add("other", "Countdown number on a premiere card (large text; in dark, the lowest show colour)", AA_LARGE,
-            lambda x: min(x.low(c1, cell(x)) for _, c1, _ in shows) if x is B else x.low(x.t["ink"], cell(x)))
+            lambda x: min(x.low(c1, cell(x)) for _, c1, _ in x.shows) if x is B else x.low(x.t["ink"], cell(x)))
     if hol_light:
         add("other", "Christmas page: Iconic chip, red", AA_TEXT,
             lambda x: x.low(x.hol["accent"], lambda b: _over(_rgba(x.hol["accent"])[:3] + [.08], x.on_card(b)), x.xmas))
@@ -794,6 +801,63 @@ def extras_colours(base):
     return out
 
 
+def looks(base):
+    """src/render/looks.json, checked: {"shows": {name: {neon, icon, light}}, "icons": {name: path data}}.
+    A wrong shape raises ValueError, because the builders write these values into every page as they stand."""
+    d = json.loads(_read(base, LOOKS))
+    if not (isinstance(d, dict) and isinstance(d.get("shows"), dict) and isinstance(d.get("icons"), dict)):
+        raise ValueError("%s needs a shows list and an icons list" % LOOKS)
+    for name, path in d["icons"].items():
+        if not (re.fullmatch(r"[a-z]+", name) and isinstance(path, str) and path and ICON_PATH.match(path)):
+            raise ValueError("%s: the icon %s must be plain path data (letters M L H V C S Q T A Z, numbers, spaces, commas, dots and minus signs)" % (LOOKS, name))
+    seen = set()
+    for name, v in d["shows"].items():
+        if not isinstance(v, dict) or not v or set(v) - {"neon", "icon", "light"}:
+            raise ValueError("%s: %s may hold neon, icon and light, and nothing else" % (LOOKS, name))
+        if "neon" in v and not (isinstance(v["neon"], str) and HEX.match(v["neon"])):
+            raise ValueError("%s: %s's neon colour must be #rrggbb" % (LOOKS, name))
+        if "light" in v and not (isinstance(v["light"], list) and len(v["light"]) == 2 and all(isinstance(x, str) and HEX.match(x) for x in v["light"])):
+            raise ValueError("%s: %s's light pair must be [bright colour, deep colour], both #rrggbb" % (LOOKS, name))
+        if "icon" in v and v["icon"] not in d["icons"]:
+            raise ValueError("%s: %s asks for the icon %s, which the icons list does not have" % (LOOKS, name, v["icon"]))
+        if _look_key(name) in seen:
+            raise ValueError("%s lists %s twice" % (LOOKS, name))
+        seen.add(_look_key(name))
+    return d
+
+
+def _look_key(name):
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())   # "RHOSLC" in data.js and "rhoslc" in Extras are one show (the same rule as src/build/looks.js)
+
+
+def dressed(base):
+    """The shows as the pages draw them (D-30): two lists of (code, bright, deep), for light and for dark.
+    Each show in data.js and each Extras franchise, with looks.json on top: its light pair when it gives one, and in dark
+    its neon colour in place of the bright one. A show only looks.json has (it is off the schedule) joins with its light pair."""
+    from src.data import loader
+    L = {_look_key(k): v for k, v in looks(base)["shows"].items()}
+    named = [(name, row[0], row[1], row[2]) for name, row in loader.data(base)["SHOWS"].items()]
+    named += [(key, row[0], row[1], row[2]) for key, row in json.loads(_read(base, EXTRAS_SHOWS)).items() if not key.startswith("_")]
+    extras_colours(base)                       # the shape check for the Extras colours
+    met = {_look_key(n[0]) for n in named}
+    named += [(name, name, v["light"][0], v["light"][1]) for name, v in looks(base)["shows"].items() if _look_key(name) not in met and "light" in v]
+    light, dark = [], []
+    for name, code, c1, c2 in named:
+        v = L.get(_look_key(name), {})
+        c1, c2 = v.get("light", [c1, c2])
+        row = (code, c1, c2)
+        if row not in light:
+            light.append(row)
+            dark.append((code, v.get("neon", c1), c2))
+    return light, dark
+
+
+def graphic_pairs(dark, dark_shows, hol=None):
+    """Dark mode: each show's colour as a graphic on a card (the colour bar, the icon), over the page and every glow."""
+    B = _Theme(dark, dark_shows, hol or dark)
+    return sorted(({"code": code, "c1": c1, "ratio": B.low(c1, B.on_card)} for code, c1, _ in dark_shows), key=lambda r: r["ratio"])
+
+
 def contrast(base):
     """N20: a colour pair for show badges, air times, Peacock buttons or any other token pair is under WCAG AA in either theme."""
     try:
@@ -803,12 +867,21 @@ def contrast(base):
     except ValueError as e:
         return ["N20 %s" % e]
     try:
-        shows = show_colours(base)
-        try:    # Phase 4A: the colours Extras draws its franchises with are held to the same rules
-            shows += [x for x in extras_colours(base) if x not in shows]
-        except OSError:
-            return ["N20 %s is missing, so the contrast of the Extras franchise colours cannot be checked" % EXTRAS_SHOWS]
-        rows, tiles = contrast_pairs(light, dark, shows, hol_l, hol_d), tile_pairs(shows, light["badge-ink"])
+        _read(base, EXTRAS_SHOWS)              # Phase 4A: the colours Extras draws its franchises with are held to the same rules
+    except OSError:
+        return ["N20 %s is missing, so the contrast of the Extras franchise colours cannot be checked" % EXTRAS_SHOWS]
+    try:
+        _read(base, LOOKS)                     # Afterglow: the neon colours dark mode draws are held to them too
+    except OSError:
+        return ["N20 %s is missing, so the contrast of the neon show colours cannot be checked" % LOOKS]
+    try:
+        shows, neon = dressed(base)
+    except ValueError as e:                    # (a JSON error is a ValueError too)
+        return ["N20 %s" % e if str(e).startswith("src/") else "N20 %s: %s" % (LOOKS, e)]
+    try:
+        rows, tiles = contrast_pairs(light, dark, shows, hol_l, hol_d, dark_shows=neon), tile_pairs(shows, light["badge-ink"])
+        night = [t for t in tile_pairs(neon, dark["badge-ink"]) if (t["code"], t["c1"], t["c2"]) not in shows]
+        lines = graphic_pairs(dark, neon, {**dark, **hol_l, **hol_d})
     except KeyError as e:
         return ["N20 %s has no --%s token, and the contrast check needs it" % (TOKENS, e.args[0])]
     except ValueError as e:
@@ -821,6 +894,12 @@ def contrast(base):
     for t in tiles:
         if t["ratio"] < AA_TEXT:
             p.append("N20 contrast: the %s show tile's dark letters on %s are %.2f to 1 (WCAG AA needs 4.5)" % (t["code"], t["c1"], t["ratio"]))
+    for t in night:
+        if t["ratio"] < AA_TEXT:
+            p.append("N20 contrast: the %s show tile's dark letters on its neon colour %s are %.2f to 1 in dark (WCAG AA needs 4.5)" % (t["code"], t["c1"], t["ratio"]))
+    for t in lines:
+        if t["ratio"] < AA_GRAPHIC:
+            p.append("N20 contrast: the %s show's colour %s as a bar or an icon on a card is %.2f to 1 in dark (WCAG needs 3)" % (t["code"], t["c1"], t["ratio"]))
     return p
 
 

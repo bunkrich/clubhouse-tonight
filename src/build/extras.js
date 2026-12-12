@@ -13,7 +13,7 @@
    Every page carries the share tags and the site's script, which loads the analytics on the live hostname (checks
    N06, N07). A Peacock link reports the event "peacock" and a source link "source", two of the site's 19 (N08). */
 const fs = require("fs"), path = require("path");
-const page = require("./page.js"), assets = require("./assets.js"), pages = require("./pages.js");
+const page = require("./page.js"), assets = require("./assets.js"), pages = require("./pages.js"), looks = require("./looks.js");
 const W = require("../render/watch.js");   // the planner's words: the same code the Watch guide's script runs
 
 const DIR = path.join(__dirname, "..", "pages", "extras");
@@ -30,8 +30,12 @@ const PLAY = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"
 function cv(key) {
   const s = SHOWS[key];
   if (!Array.isArray(s)) throw new Error(`src/pages/extras/shows.json has no colours for the show "${key}"`);
-  return `--c1:${s[1]};--c2:${s[2]}`;
+  return looks.vars(key, s[1], s[2]);
 }
+/** The same show's [bright, deep, neon or ""] (Afterglow, D-30: looks.json may give a neon colour, or another everyday pair). */
+const col = key => { cv(key); return looks.colours(key, SHOWS[key][1], SHOWS[key][2]); };
+/* the Watch guide names each franchise's colours once, in a class: the neon ones go in the same place, for dark mode */
+const neonRules = keys => { const n = keys.filter(k => col(k)[2]).map(k => `.k-${k}{--c1:${col(k)[2]}}`).join(""); return n ? `@media (prefers-color-scheme:dark){${n}}` : ""; };
 const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
@@ -140,7 +144,7 @@ function episodes(o) {
     slug: "extras/episodes/rhobh/season-1/", title: "RHOBH Season 1 Episode Guide: Every Episode, Places, Fun Facts",
     desc: "All 17 episodes of The Real Housewives of Beverly Hills Season 1: where they went, the drama in two sentences, and sourced fun facts for each one.",
   }), {
-    lit: cv(key) + `;--mesh1:${SHOWS[key][1]};--mesh2:${SHOWS[key][2]}`, years: esc(S.years),
+    lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
     tiles: tile("Episodes", S.episodes, `${S.regular} + reunion + specials`) + tile("Aired", esc(S.years.replace("-", "–")), `Premiered ${esc(S.premiere_fmt)}`) +
       tile("Places", S.locations.length, "Sacramento to New York") + tile("Peak audience", `${top.viewersM}M`, `Episode ${top.e}, the finale`),
     chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale.`, chart: svg,
@@ -160,7 +164,7 @@ function trips(o) {
   }), {
     trips: t.trips, shows: t.shows, countries: t.countries, pins: t.pins, venues: `${t.venues} named venues, the rest towns`,
     hidden: t.hidden ? `${t.hidden} unverified ${t.hidden === 1 ? "pin" : "pins"} hidden` : "",
-    showsjson: JSON.stringify(Object.fromEntries(t.keys.map(k => { cv(k[1]); return [k[0], [SHOWS[k[1]][1], SHOWS[k[1]][2]]]; }))).replace(/</g, "\\u003c"),
+    showsjson: JSON.stringify(Object.fromEntries(t.keys.map(k => { const c = col(k[1]); return [k[0], c[2] ? c : c.slice(0, 2)]; }))).replace(/</g, "\\u003c"),
     build: o.build,
   }));
 }
@@ -180,7 +184,7 @@ function watch(o) {
     desc: `Pick a city and a pace: the season to start on, how many hours every Real Housewives franchise takes, and the night you'd finish. ${D.length} US franchises.`,
     /* each franchise's two colours, once, as a class its dot, its timeline row and its plan card all wear; and the
        planner's controls, which do nothing without the script, are not shown when there is none */
-    more: `<style>${w.order.map(k => `.k-${k}{${cv(k)}}`).join("")}</style><noscript><style>.ctl{display:none}</style></noscript>\n`,
+    more: `<style>${w.order.map(k => `.k-${k}{${looks.style(col(k).slice(0, 2))}}`).join("")}${neonRules(w.order)}</style><noscript><style>.ctl{display:none}</style></noscript>\n`,
   }), {
     chips: '<button class="chip" type="button" data-k="all" aria-pressed="true">All of them</button>' +
       w.order.map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${W.dot(k)}${esc(by[k].n)}</button>`).join(""),
@@ -209,7 +213,7 @@ function franchise(o, f) {
     slug: `extras/watch/${key}/`, title: f.title, desc: f.desc,
     more: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,
   }), {
-    lit: cv(key) + `;--mesh1:${SHOWS[key][1]};--mesh2:${SHOWS[key][2]}`, abbr: esc(f.abbr), badge: badge(key), short: esc(f.short.replace(/\.$/, "")), name: esc(f.name), status: esc(f.status),
+    lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, abbr: esc(f.abbr), badge: badge(key), short: esc(f.short.replace(/\.$/, "")), name: esc(f.name), status: esc(f.status),
     tiles: tile("Seasons", f.seasons) + tile("Episodes", f.episodes_fmt) + tile("Hours, every season", f.hours_fmt, "streaming, no ads") + tile("From our start", f.rec_hours_fmt, `hours, ${f.rec_episodes_fmt} episodes`),
     start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a></div>`,
     other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p><a class="btn" href="/extras/watch/?f=${key}&amp;start=${f.other.start}#plan">Plan it</a></div>` : "",

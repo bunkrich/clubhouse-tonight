@@ -1,22 +1,24 @@
-/* Clubhouse Tonight v2 design tokens (Neon Night). The rules are in DESIGN.md, section 2.
-   Brent approved these values with the Phase D mockups on Dec 8, 2026 (D-17, D-20). They are copied from the
-   mockup stylesheet unchanged, and tests/test_ui.py fails if a value here stops matching DESIGN.md.
+/* Clubhouse Tonight v2 design tokens (Afterglow). The rules are in DESIGN.md, section 2.
+   Brent picked Afterglow on Dec 11, 2026 (D-30). Step 1 of its build moved the colours here to the Afterglow
+   canvas's: the page, the text greys, the brand pink, the switch, Peacock gold, and air times, which are plain in
+   both themes again. Everything else is still the Phase D value (D-17, D-20) until its own step.
+   tests/test_ui.py fails if a value here stops matching DESIGN.md.
    Light values sit in :root, dark values in the media query (no light-dark(): it needs Safari 17.5+).
    Anything that differs between light and dark is a token. Gold on a button, a switch or a tag is Peacock only.
    The contrast check (N20 in src/checks/output.py) reads this file on every build.
    First in /assets/site.css, which src/build/assets.js builds from the files in this folder. */
 :root{
   color-scheme:light dark;
-  --bg:#f4f0ff; --solid:#ffffff; --card:rgba(255,255,255,.74); --card2:rgba(255,255,255,.6);
-  --ink:#1a1033; --mute:#574c78; --faint:#5f5482;
+  --bg:#f1ecff; --solid:#ffffff; --card:rgba(255,255,255,.74); --card2:rgba(255,255,255,.6);
+  --ink:#1a1033; --mute:#574c78; --faint:#5f5585;
   --line:rgba(52,28,110,.11); --line2:rgba(52,28,110,.22); --track:rgba(74,40,150,.08);
   --accent:#c2187a; --accent2:#6b3fe0;                      /* brand pink to violet: headings, text-safe in this theme */
-  --fill1:#4dc9ff; --fill2:#a67aff; --on-fill:#140b24;      /* the switch, the main button, a picked chip: cyan to violet, same in both themes */
-  --gold:#ffd21a; --g1:#ffe000; --g2:#ffa800; --gold-edge:#e6a700; --on-gold:#1a1200; /* Peacock: main action (gold gradient) */
+  --fill1:#4dc9ff; --fill2:#a67aff; --on-fill:#140b24;      /* the switch, the main button, a picked chip: cyan to violet */
+  --gold:#ffd21a; --g1:#ffd257; --g2:#ffb020; --gold-edge:#e6a700; --on-gold:#1c1300; /* Peacock: main action (gold gradient) */
   --gold-tint:#fff2cc; --gold-line:#e0bd5b; --gold-text:#6f4b00; /* Peacock: action in a list */
   --ok:#063d22; --ok-bg:#4be8a0; --bad:#5e0a1f; --bad-bg:#ffa3b6;   /* status pills: the bright dark-theme colours as the fill, dark words on top */
   --focus:#5b3fd6; --badge-ink:#111114;
-  --time:#1a1033; --link:#006f7a; --dn:#5b3fd6; --pkc:#2a1d4d; --bar:rgba(244,240,255,.72); /* air times, text links, day names, the Peacock coming pill, the top bar */
+  --time:#1a1033; --link:#006f7a; --dn:#5b3fd6; --pkc:#2a1d4d; --bar:rgba(241,236,255,.72); /* air times, text links, day names, the Peacock coming pill, the top bar */
   --mesh1:#ff4fae; --mesh2:#4dc9ff; --mesh3:#a67aff; --w1:20%; --w2:20%; --w3:18%; /* the glow: three lights and how strong each is */
   --pkm1:#ff4fae; --pkm2:#ffbe00; --pkm3:#ff8c00; --pkw:18%; --hm1:#e63246; --hm2:#1eaa6e; --hw:16%; --lw1:18%; --lw2:12%; /* the glow in the Peacock view, on the Christmas page, on a show's own page */
   --now1:rgba(255,79,174,.10); --glow:.35; --tile:0 4px 10px -5px var(--c2); /* Tonight card tint, logo glow strength, show-tile shadow */
@@ -28,15 +30,16 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#07041a; --solid:#151227; --card:rgba(26,20,54,.56); --card2:rgba(255,255,255,.1);
-    --ink:#f7f3ff; --mute:#beb4da; --faint:#aba1cb;
+    --bg:#08051c; --solid:#151227; --card:rgba(26,20,54,.56); --card2:rgba(255,255,255,.1);
+    --ink:#f8f5ff; --mute:#d6cfea; --faint:#a79fc4;
     --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.2); --track:rgba(255,255,255,.07);
-    --accent:#ff4fae; --accent2:#b48cff;
-    --gold-edge:#ffa800;
-    --gold-tint:rgba(255,224,0,.10); --gold-line:rgba(255,224,0,.38); --gold-text:#ffe000;
+    --accent:#ff5fb8; --accent2:#b18cff;
+    --fill1:#5cc8ff; --fill2:#a78bfa; --on-fill:#0b0620;
+    --gold-edge:#ffb020;
+    --gold-tint:rgba(255,210,87,.10); --gold-line:rgba(255,210,87,.38); --gold-text:#ffd257;
     --ok:#4be8a0; --ok-bg:rgba(75,232,160,.13); --bad:#ffa3b6; --bad-bg:rgba(255,112,144,.15);
     --focus:#4dc9ff;
-    --time:#ffd25a; --link:#3ee6ea; --dn:#cdbdff; --pkc:#ddd3f5; --bar:rgba(7,4,26,.6);
+    --time:#f8f5ff; --link:#3ee6ea; --dn:#cdbdff; --pkc:#ddd3f5; --bar:rgba(8,5,28,.6);
     --w1:30%; --w3:22%;
     --pkm2:#ffc800; --hw:24%; --lw1:20%; --lw2:26%;
     --now1:rgba(255,79,174,.16); --glow:.8; --tile:0 0 14px -4px var(--c1);
@@ -48,3 +51,6 @@
 .holiday{--mesh1:var(--hm1);--mesh2:var(--hm2);--mesh3:var(--hm1);--w1:var(--hw);--w2:var(--hw);--w3:var(--hw);--accent:#b3122b;--accent2:#a3147a}
 @media (prefers-color-scheme:dark){.holiday{--accent:#ff6a7c;--accent2:#ff8ad8}}
 .lit{--mesh3:var(--mesh1);--w1:var(--lw1);--w2:var(--lw2);--w3:var(--lw1)}   /* a show's own page: lit by its two colours, set on <body> */
+/* Afterglow: a show wears its neon colour in dark mode and its everyday colour in light. A page hands a show over as
+   --c1 and --c2, plus --n1 when its neon colour differs (src/build/looks.js); this is the one rule that reads it. */
+@media (prefers-color-scheme:dark){[style*="--n1"]{--c1:var(--n1)!important}.lit[style*="--n1"]{--mesh1:var(--n1)!important}}

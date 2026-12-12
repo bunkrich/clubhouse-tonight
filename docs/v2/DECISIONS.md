@@ -309,6 +309,21 @@ Claude recommended these; Brent agreed to all nine.
   3. **RHOBH season 1: "Leave it for now".** It is 11,812 bytes, 188 under the budget. Nothing more is cut. If a later change pushes it over, the build stops and says so.
 - **Not decided.** The look of the 14 pages beyond approving the PR, the two new show colours, and whether the planner should report an event: he approved the PR that holds them and said nothing more about them.
 
+### D-30. Afterglow replaces Neon Night, built in 8 steps of stacked draft PRs; the answers for steps 1 and 2 (Dec 11, 2026)
+
+- **How it was asked.** Brent sent the build message "Afterglow build, steps 1 and 2 of 8" with his Afterglow rules and build plan (a Claude Doc) and its design canvas. Before building, Claude put eight questions in two pop-ups. Brent picked the first option for each.
+- **Decision.**
+  1. **The look: Afterglow.** It replaces Neon Night (D-17) one step at a time: colours and icons, the show row, then steps 3 to 8. Until a step lands, that part keeps its Neon Night rule.
+  2. **Scope of steps 1 and 2: "Yes, build this".** Step 1 is colour tokens, show colours and show icons, with no layout change. Step 2 is the show row. Nothing from steps 3 to 8 or from Phase 5. Feeds, `schedule.json`, the sitemap and every page address stay as they are.
+  3. **PRs: "Stack, all into v2".** One draft PR per step, each branch built on the one before, every PR aimed at `v2`. Nothing merges before the cutover, and nothing merges without Brent's yes.
+  4. **Show colours: "Afterglow + fix clashes".** Afterglow's 14 colours win in dark mode. A show it does not list (Dubai, D.C., RHOC, RHOM, RHOD, RHUGT and the 8 schedule-only shows) keeps today's colour and the icon the data names. Where one sits too close to another (RHOD, RHOC), Claude proposes a new colour and Brent judges it on the PR.
+  5. **Token tests: "DESIGN.md's table".** Step 1 rewrites DESIGN.md's token table. The test that held the tokens to the Phase D mockups is retired with a note. `/v2-design/` stays as history. The contrast check gets stricter, never looser.
+  6. **Budgets: "Trim, then report".** If a step goes over a size budget, first remove the Neon Night styles that step makes dead. If it is still over, stop before the PR and report. No budget is loosened.
+  7. **Tokens: "Everything on canvas".** The page background, the text greys, the show colours, white air times in dark mode (D-18's warm yellow is retired), the softer Peacock gold, and the switch and brand colours move to the canvas's values in step 1.
+  8. **The row in the meantime: "New row, both views".** Step 2's row is drawn in the Bravo view and the Peacock view. The Peacock view's own changes wait for step 5; status pills stay as today's pills until step 7.
+  9. **Icons: "Added, seen in step 2".** The icon set, the show-to-icon list and their tests land in step 1. The first place they are drawn is step 2's row.
+- **Not decided.** The light-mode colours Claude picked for RHOBH, RHORI, Summer House and Married to Medicine; the new RHOC and RHOD colours; the three drawn icons (crown, tv, glass); and anything in steps 3 to 8. They are listed under "Claude's calls" in the build log for Brent to judge on the PR.
+
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
@@ -318,7 +333,7 @@ These came with the master prompt and the run guide. Phase 0 did not reopen them
 | ID | Decision | Date |
 |---|---|---|
 | B-01 | Rebuild the whole site on the same data, with a design phase first | Dec 6 |
-| B-02 | One design system for the whole site: the Extras look (the look is now Neon Night, see D-17) | Dec 6 |
+| B-02 | One design system for the whole site: the Extras look (the look became Neon Night, D-17, and is becoming Afterglow, D-30) | Dec 6 |
 | B-03 | A targeted pipeline upgrade: P1 and P2 alongside the site work, P3 after cutover. The data format stays | Dec 6 |
 | B-04 | Lean first replaces "no cookies ever" (PLAN 2.2) | Dec 6 |
 | B-05 | The Christmas page leads with the top episodes and sourced blurbs, has no planner, and ships to `main` on its own before v2. Shipped Dec 7 | Dec 6 |

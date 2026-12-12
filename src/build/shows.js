@@ -13,12 +13,14 @@
    Every fact carries data-fact, inside a data-facts record: the parity script and the build's checks read those. */
 const fs = require("fs"), path = require("path");
 const R = require("../render/schedule.js"), page = require("./page.js");
-const loader = require("../data/loader.js");
+const loader = require("../data/loader.js"), looks = require("./looks.js");
 const { esc, md, dow, pill, PLAY, ICO } = R;
 
 const PLUS = '<svg class="plus" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const CLOCK = /((?:1[0-2]|[1-9]):[0-5]\d [AP]M ET)/;
-const vars = (c1, c2) => `--c1:${c1};--c2:${c2}`;
+/* A model hands over a show's everyday pair (showpages.py, v1's rules). looks.js finds the show and adds its neon colour (D-30). */
+let dress = (c1, c2) => [c1, c2, ""];
+const vars = (c1, c2) => looks.style(dress(c1, c2));
 const attr = (name, v) => v ? ` ${name}="${esc(v)}"` : "";
 /** "<b>Next new episode: tonight at 9:00 PM ET</b> on Bravo · ..." from [bold part, the rest]. */
 const answer = a => (a[0] ? `<b>${esc(a[0])}</b>` : "") + esc(a[1]);
@@ -85,7 +87,7 @@ function show(m, o, srcA) {
   };
   const main = m.cards.map(c => card(c, m)).join("") + m.sections.filter(s => !s.side).map(section).join("");
   return page.fill(o.templates.show, Object.assign(head(m, o.build), {
-    show: esc(m.show), body: `--mesh1:${m.c1};--mesh2:${m.c2};${vars(m.c1, m.c2)}`,
+    show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}`,
     top: `<div class="showtop"><span class="badge lg${m.code.length > 3 ? " b4" : ""}" aria-hidden="true">${esc(m.code)}</span><div><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` +
       (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div></div>",
     notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
@@ -115,7 +117,9 @@ function holiday(m, o, srcA) {
 
 /** Every page, as {"<slug>.html": text}. o: {root, build, models} */
 function render(o) {
-  const all = loader.data(o.root), tpl = n => fs.readFileSync(path.join(__dirname, "..", "pages", n), "utf8");
+  const all = loader.data(o.root);
+  dress = looks.byPair(all.SHOWS);
+  const tpl = n => fs.readFileSync(path.join(__dirname, "..", "pages", n), "utf8");
   const ctx = { build: o.build, templates: { show: tpl("show.html"), holiday: tpl("holiday.html") } };
   const srcA = page.sourceLink(all.SOURCES);
   const out = {};

@@ -7,16 +7,16 @@
    Extras is saved when visited, never ahead of time (PLAN 7.2.6): its pages (LATER) and the files only they
    load (LAZY) go into this build's cache the first time a visitor asks for them.
    Never saved: /extras/data/*.json, version.txt, the feeds and analytics. They stay live from the network. */
-const BUILD="9c26576b6a13";
+const BUILD="c0eef4bac037";
 const CACHE="ct-"+BUILD;
 const PAGES=["/", "/rhoslc", "/small-town-trouble-texas", "/southern-charm", "/rhop", "/below-deck", "/rhony", "/wife-swap-rh-edition", "/rhonj", "/wwhl", "/holiday-schedule", "/about", "/widget", "/developers"];           /* clean URLs of every page, e.g. "/", "/rhony". Saved best-effort */
-const SHARED=["/assets/home.js?v=9c26576b6a13", "/assets/show.js?v=9c26576b6a13", "/assets/site.css?v=9c26576b6a13", "/assets/site.js?v=9c26576b6a13"];         /* the shared CSS and JS, with this build's ?v= in the address. Required */
+const SHARED=["/assets/home.js?v=c0eef4bac037", "/assets/show.js?v=c0eef4bac037", "/assets/site.css?v=c0eef4bac037", "/assets/site.js?v=c0eef4bac037"];         /* the shared CSS and JS, with this build's ?v= in the address. Required */
 const LATER=["/extras/", "/extras/iconic/", "/extras/watch/christmas/", "/extras/episodes/rhobh/season-1/", "/extras/trips/", "/extras/watch/", "/extras/watch/rhoc/", "/extras/watch/rhony/", "/extras/watch/rhoa/", "/extras/watch/rhonj/", "/extras/watch/rhobh/", "/extras/watch/rhom/", "/extras/watch/rhop/", "/extras/watch/rhoslc/", "/extras/watch/rhodubai/", "/extras/watch/rhori/", "/extras/watch/rhugt/", "/extras/watch/rhod/", "/extras/watch/rhodc/"];           /* the Extras pages, e.g. "/extras/trips/". Saved when visited, never at install */
-const LAZY=["/assets/extras.css?v=9c26576b6a13", "/assets/trips.js?v=9c26576b6a13", "/assets/watch.js?v=9c26576b6a13"];             /* the CSS and JS only Extras pages load, with this build's ?v=. Saved when first asked for */
+const LAZY=["/assets/extras.css?v=c0eef4bac037", "/assets/trips.js?v=c0eef4bac037", "/assets/watch.js?v=c0eef4bac037"];             /* the CSS and JS only Extras pages load, with this build's ?v=. Saved when first asked for */
 const ASSETS=["/icon.svg","/apple-touch-icon.png","/site.webmanifest"];
 const OFFLINE=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Offline · Clubhouse Tonight</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f0ff;color:#1a1033;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{color:#574c78;margin:0 0 18px}a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(74,40,150,.08);border:1px solid rgba(52,28,110,.22);color:#1a1033;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){body{background:#07041a;color:#f7f3ff}p{color:#beb4da}a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#f7f3ff}}</style></head>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1ecff;color:#1a1033;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{color:#574c78;margin:0 0 18px}a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(74,40,150,.08);border:1px solid rgba(52,28,110,.22);color:#1a1033;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){body{background:#08051c;color:#f8f5ff}p{color:#d6cfea}a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#f8f5ff}}</style></head>
 <body><main><h1>You're offline</h1><p>This page isn't saved on this device yet. The schedule you last opened is.</p><a href="/">Open the saved schedule</a></main></body></html>`;
 const offline=()=>new Response(OFFLINE,{status:503,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});
 /* only this build's cache is ever read, so a page never gets another build's copy of anything */

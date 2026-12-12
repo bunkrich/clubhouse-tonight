@@ -510,12 +510,12 @@ class EachRuleCanFail(Site):
         self.says("N08", "the hub names an event that is not one of the 19", got, r'extras/index\.html: data-track="extras_open" is not one of the site\'s 19 event names')
 
     def test_n20_a_franchise_colour_too_dark_for_its_tile(self):
-        with self.changed(extras_shows(), self.swap('"#e0a8ff"', '"#5a2a7a"')):
+        with self.changed(extras_shows(), self.swap('"#6fe6b8"', '"#5a2a7a"')):
             got = output.contrast(self.site)
         self.says("N20", "Beverly Hills's bright colour is made dark", got, r"contrast: .*(BH show tile|lowest show)")
 
     def test_n20_a_colour_that_is_not_one(self):
-        with self.changed(extras_shows(), self.swap('"#e0a8ff"', '"purple"')):
+        with self.changed(extras_shows(), self.swap('"#6fe6b8"', '"purple"')):
             got = output.contrast(self.site)
         self.says("N20", "a franchise colour is a word, not #rrggbb", got, r"shows\.json: rhobh must be \[code, bright colour, deep colour\]")
 

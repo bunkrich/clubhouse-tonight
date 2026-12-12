@@ -122,7 +122,8 @@ class BuildGates(unittest.TestCase):
         for name in ("src/pages/home.html", "src/render/schedule.js", "src/ui/home.js", "src/sw/sw.js", "src/build/home.js",
                      "src/pages/show.html", "src/pages/holiday.html", "src/ui/show.js", "src/build/shows.js",   # Phase 3A: the show pages' sources
                      "src/pages/extras/hub.html", "src/ui/extras.css", "src/ui/trips.js", "src/build/extras.js",   # Phase 4A: the Extras pages' sources
-                     "src/pages/extras/watch.html", "src/pages/extras/franchise.html", "src/render/plan.js", "src/render/watch.js", "src/ui/watch.js"):   # Phase 4B: the Watch guide's
+                     "src/pages/extras/watch.html", "src/pages/extras/franchise.html", "src/render/plan.js", "src/render/watch.js", "src/ui/watch.js",   # Phase 4B: the Watch guide's
+                     "src/build/looks.js"):   # Afterglow: the show colours and icons
             self.edit(name, lambda s: s + ("<!-- TEST FIXTURE -->\n" if name.endswith(".html") else "/* TEST FIXTURE */\n"))
             bid = self.build_id()
             self.assertNotIn(bid, seen, f"a change to {name} did not change the build ID")

@@ -14,7 +14,7 @@
   var KEYS = Object.keys(NAME), FIRST = 12;
   var COL = {};
   try { COL = JSON.parse($("shows").textContent); } catch (e) { }
-  var cv = function (k) { var c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1]; };
+  var cv = function (k) { var c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1] + (c[2] ? ";--n1:" + c[2] : ""); };   // a third colour is the show's neon one, worn in dark mode
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;

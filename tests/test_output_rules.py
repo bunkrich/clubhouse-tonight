@@ -774,7 +774,7 @@ class N20Contrast(Base):
             self.says("N20", "one show's bright colour was made a dark red (#8a1030, a test colour)", said,
                       "N20 contrast: the NY show tile's dark letters on #8a1030 are 1.97 to 1 (WCAG AA needs 4.5)", row="N20 show badges")
             # a show's colour also lights its own page, so the same change dims text there, and the check says that too
-            self.assertIn("N20 contrast: Fine print on the page is 4.37 to 1 in light (WCAG AA needs 4.5)", said)
+            self.assertIn("N20 contrast: Fine print on the page is 4.18 to 1 in light (WCAG AA needs 4.5)", said)
             # and in dark the show's countdown number wears that colour (D-23), so the check says that as well
             self.assertTrue(any(re.match(r"N20 contrast: Countdown number on a premiere card .* is [0-2]\.\d\d to 1 in dark \(WCAG AA needs 3\)$", m)
                                 for m in said), said)
@@ -791,7 +791,7 @@ class N20Contrast(Base):
         with self.changed(self.T, self.token("on-gold", "#a07a00")):
             said = output.contrast(self.site)
             self.says("N20", "the letters on the gold Watch on Peacock button were made a pale gold (#a07a00)", said,
-                      "N20 contrast: Peacock: Watch on Peacock and the Peacock switch, gold start is 3.01 to 1 in light (WCAG AA needs 4.5)",
+                      "N20 contrast: Peacock: Watch on Peacock and the Peacock switch, gold start is 2.77 to 1 in light (WCAG AA needs 4.5)",
                       row="N20 Peacock buttons")
             self.assertEqual(len(said), 4, said)   # both ends of the gold gradient, in both themes (the token is the same in both)
             self.assertTrue(all("Watch on Peacock and the Peacock switch" in m for m in said), said)
@@ -845,6 +845,88 @@ class N20Contrast(Base):
     def test_no_dark_block(self):
         with self.changed(self.T, lambda s: s.replace(":root{", ":rootless{", 2).replace(":rootless{", ":root{", 1)):
             self.assertEqual(output.contrast(self.site), ["N20 src/ui/tokens.css needs a light :root block and a dark one"])
+
+    # ---- Afterglow (D-30): the neon colours and icons in src/render/looks.json ----
+    LOOKS = "src/render/looks.json"
+
+    def look(self, show, **put):
+        """A change that gives one show in looks.json new values (None takes a value away)."""
+        def change(text):
+            d = json.loads(text)
+            for k, v in put.items():
+                if v is None:
+                    d["shows"][show].pop(k)
+                else:
+                    d["shows"][show][k] = v
+            return json.dumps(d, indent=1)
+        return change
+
+    def test_dark_is_measured_with_the_neon_colours(self):
+        light, dark = output.dressed(self.site)
+        self.assertEqual(len(light), len(dark))
+        neon = {a[0]: b[1] for a, b in zip(light, dark) if a[1] != b[1]}
+        self.assertEqual(neon, {"SC": "#b6ff3a", "POT": "#ff4bd2", "SLC": "#3da5ff", "NJ": "#ff9f43", "BH": "#3dffc0", "Summer House": "#5dff7a"})
+        self.assertTrue(all(a[2] == b[2] for a, b in zip(light, dark)), "a show's deep colour is the same in both themes")
+        self.assertIn(("RI", "#8fa8ff", "#2f3f9e"), light, "RHORI wears Afterglow's periwinkle, on the schedule and in Extras")
+        self.assertNotIn("#5fe3d3", [x[1] for x in light])
+        L, D, hol_l, hol_d = output.tokens(self.site)
+        lines = output.graphic_pairs(D, dark, {**D, **hol_l, **hol_d})
+        self.assertEqual(len(lines), len(dark))
+        self.assertGreaterEqual(lines[0]["ratio"], 3.0, lines[0])
+
+    def test_a_neon_colour_too_dark_for_its_tile_letters(self):
+        with self.changed(self.LOOKS, self.look("RHOSLC", neon="#1c3f9e")):   # TEST FIXTURE colour, not a real show colour
+            said = output.contrast(self.site)
+            self.says("N20", "RHOSLC's neon colour was made a deep blue (#1c3f9e, a test colour)", said,
+                      re.compile(r"^N20 contrast: the SLC show tile's dark letters on its neon colour #1c3f9e are [0-3]\.\d\d to 1 in dark \(WCAG AA needs 4\.5\)$"), row="N20 neon tiles")
+            self.says("N20", "the same change: the colour bar and the icon would be too dim on a dark card", said,
+                      re.compile(r"^N20 contrast: the SLC show's colour #1c3f9e as a bar or an icon on a card is [0-2]\.\d\d to 1 in dark \(WCAG needs 3\)$"), row="N20 neon bars and icons")
+            self.assertFalse(any(" in light " in m for m in said), "light mode never wears the neon colour")
+
+    def test_a_neon_colour_that_is_not_one(self):
+        with self.changed(self.LOOKS, self.look("RHOP", neon="hotpink")):
+            self.says("N20", "a neon colour is a word, not #rrggbb", output.contrast(self.site),
+                      "N20 src/render/looks.json: RHOP's neon colour must be #rrggbb", row="N20 looks.json")
+
+    def test_a_light_pair_that_is_not_two_colours(self):
+        with self.changed(self.LOOKS, self.look("RHORI", light=["#8fa8ff"])):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHORI's light pair must be [bright colour, deep colour], both #rrggbb"])
+
+    def test_an_icon_the_list_does_not_have(self):
+        with self.changed(self.LOOKS, self.look("RHONY", icon="taxi")):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHONY asks for the icon taxi, which the icons list does not have"])
+
+    def test_an_icon_that_is_more_than_a_drawing(self):
+        """An icon's path is written into the page as it stands, so it may hold path data and nothing else."""
+        def change(text):
+            d = json.loads(text)
+            d["icons"]["star"] += '"/><script>'
+            return json.dumps(d, indent=1)
+        with self.changed(self.LOOKS, change):
+            said = output.contrast(self.site)
+            self.says("N20", "an icon's drawing was given a tag", said, re.compile(r"^N20 src/render/looks\.json: the icon star must be plain path data "), row="N20 icons")
+
+    def test_a_value_looks_json_does_not_know(self):
+        with self.changed(self.LOOKS, self.look("RHOBH", glow="#ffffff")):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHOBH may hold neon, icon and light, and nothing else"])
+
+    def test_a_show_listed_twice(self):
+        def change(text):
+            d = json.loads(text)
+            d["shows"]["rhoslc"] = {"icon": "star"}
+            return json.dumps(d, indent=1)
+        with self.changed(self.LOOKS, change):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json lists rhoslc twice"])
+
+    def test_no_looks_file_is_a_failure_not_a_pass(self):
+        with self.changed(self.LOOKS, None):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json is missing, so the contrast of the neon show colours cannot be checked"])
+
+    def test_a_looks_file_that_is_not_json(self):
+        with self.changed(self.LOOKS, lambda s: s[:-3]):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 1)
+            self.assertTrue(said[0].startswith("N20 src/render/looks.json: "), said)
 
     def test_the_numbers_match_the_script_the_approved_mockups_used(self):
         """The maths was ported from v2-design/src/contrast.js to Python. Same colours in, same ratios out."""

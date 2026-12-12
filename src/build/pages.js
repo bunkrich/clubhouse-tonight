@@ -37,7 +37,7 @@ function head(p) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 ${p.robots ? `<meta name="robots" content="${p.robots}">\n` : ""}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f0ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07041a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">
 <title>${esc(p.title)}</title>
 `;
   const share = p.robots ? `<link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -112,7 +112,7 @@ function beta(o) {
     `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.source)}</a></details></article>`;
   return page.fill(tpl("beta.html"), {
     head: head({ build: o.build, robots: "noindex,nofollow,noarchive", title: "The Receipts · Salt Lake City | Clubhouse Tonight", css: ["beta.css"] }),
-    body: `--mesh1:${b.colors[0]};--mesh2:${b.colors[1]};--c1:${b.colors[0]};--c2:${b.colors[1]}`,
+    body: `--mesh1:${b.colors[0]};--mesh2:${b.colors[1]};` + require("./looks.js").vars(b.show, b.colors[0], b.colors[1]),
     header: page.header({ area: "extras" }), footer: page.footer(),
     options: b.stages.map(s => `<option value="${esc(s.key)}" data-end="${esc(s.through)}" data-sum="${esc(s.summary)}">${esc(s.label)}</option>`).join(""),
     summary: esc(first.summary), timeline: b.receipts.map(row).join(""), script: script("beta.js"),
