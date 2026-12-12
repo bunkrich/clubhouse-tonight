@@ -139,11 +139,11 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 | State | Component | Label | Where |
 |---|---|---|---|
 | **Coming** (not on Peacock yet) | neutral glass pill `.pk` | `Peacock · Fri 6 AM` | Any episode that hasn't dropped |
-| **Watch now, the main action** | gold gradient pill `.pk.live` | `▶ Watch on Peacock` | The "Tonight / Next new episode" card on a show page; the open row on the homepage |
+| **Watch now, the main action** | gold gradient pill `.pk.live`, with its soft gold glow | `▶ Watch on Peacock` | The "Tonight / Next new episode" card on a show page; the open row on the homepage, where it is a small pill (30 px tall, 44 px tap area; Afterglow step 5) |
 | **Watch now, in a list** | soft gold tint pill `.pk.pko` | `▶ Watch on Peacock` | Every aired episode in a list, every row the same |
 | **Watch now, compact** | `.pk.pko.lpk` | `▶ Peacock` | Tight one-line layouts only: the homepage Weekly Lineup |
 
-- Same label, same place in every row: under the title and synopsis, left-aligned. In the lineup on the 7-day strip the pill sits on the time's line, at the right.
+- Same label, same place in every row: under the title and synopsis, left-aligned. **Inside a show row** every Peacock pill is small: 30 px tall, 12.5 px words, a 44 px tap area (step 5). The play triangle is drawn only inside a Watch pill; the coming pill in a row carries words only. In the lineup on the 7-day strip the pill sits on the time's line, at the right.
 - Every button gets an `aria-label` naming the episode ("Watch S12 E2 on Peacock"). The label must hold the words printed on the button, in order: a button that reads "Watch on Peacock" is named "Watch on Peacock: New Jersey Season 7 Episode 1, …".
 - Only real Peacock links found on Peacock. Never build one. No link, no button.
 - The Bravo / Peacock switch: the Peacock side is gold when picked. In the Peacock view the Today heading, its "On Peacock now" tag and the page's glow turn gold too (D-18), and rows drop the time column because every drop is 6:00 AM. The ring and the glow on today's card are the colours of the shows on it, in both views (step 3).
@@ -151,7 +151,7 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 ### 4.3 Buttons, switches and chips
 - `.btn` is a glass pill. `.btn.p` is the one main action on a page, filled cyan to violet. Most pages have none. A card of equal choices (the calendar card: Apple Calendar, Google Calendar, Copy link) uses plain buttons only.
 - A switch (`.seg`) shows the picked side filled cyan to violet with dark letters. A pressed chip looks the same.
-- Text links (`.txt`: "All episodes", "All guests") are `--link` with a small line icon. **Inside a show row** the same link is a small pill, 30 px tall, edged and tinted in the show's colour, with plain `--ink` words: a coloured link on a colour wash cannot pass contrast.
+- Text links (`.txt`) are `--link` with a small line icon. **Inside a show row** the link to the show's page is a small pill that reads **Show page** (WWHL's too), 30 px tall with a 44 px tap area, edged and tinted in the show's colour, with plain `--ink` words and no icon: a coloured link on a colour wash cannot pass contrast (Afterglow step 5). There is no calendar pill for now.
 - A show's name is a link wherever the site has a page for that show (premiere cards, Recent premieres, the lineup). No page, plain text.
 - Visible height is 32 to 44 px; the **tap target is always 44 px** (padded with `::after` when the pill is smaller). Neighbours' targets may meet but never overlap.
 - Order inside an open row: line 1 is facts (time and the source pill), line 2 is actions, the Peacock action first, then the text link.
@@ -179,12 +179,15 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - **Nothing in a row uses `--faint`.** Second-line words, the summary and the arrow are `--mute`.
 - **Every row starts closed, in both views** (D-23). The visitor opens what they want. With JavaScript off every panel shows.
 - **Open:** the arrow flips up, the bar stays, and the panel shows the summary, a facts line, then the actions (4.3).
-- **The Peacock view** uses the same row with no time column. Its own changes (no bar, the icon at the left, Watch inside the open row) are step 5.
+- **The Peacock view** (Afterglow step 5, Brent, Dec 12): the same row with **no time and no colour bar**. The show's icon sits at the left (24 px; 20 px in the 7-day strip), closed or open, and the name starts 12 px after it. Every row starts closed.
+  - **Open:** the arrow flips up, then the summary, then **the Peacock line**, then the small pills: the Peacock pill (Watch on Peacock once it has dropped, `Peacock · Tue 6 AM` until then) and Show page.
+  - **The Peacock line** is the row's own line about where the episode came from ("Aired on Bravo Sun 8:00 PM ET", an After Show's "Online Tue 9:00 PM ET"), in the secondary text colour (`--mute`, 12.5 px) with the small gold dot (6 px, a 1 px gold ring, no glow) in front. The dot stays with the first word when the line wraps. A WWHL row has no Peacock line: its facts line holds a status pill only.
+  - Gold only ever means Peacock. The Watch pill keeps its soft gold glow; nothing else in the row glows.
 - **In the 7-day strip** (1440 px and up) the time takes a line of its own and the bar runs beside both lines.
 - **The Tonight card** (Afterglow step 3, D-31) sits first, with 30 px corners. Top to bottom: the date line, the heading with the pill beside it, the rows, the timeline, the Peacock line. All of them start 17 px in, like the words in a row.
   - **Its colours are the shows on it.** A tint of the first show's colour on the left and the last show's on the right (`--nw`), and a glow in the same two colours on its left and right edges. With 4 or more shows the heading, the tint, the glow and today's tile still take only the first and the last show; the ring takes every show.
   - **The date line** ("SUN, DEC 13 · TIMES ET") is 11.5 px capitals above the heading. Its words are unchanged.
-  - **The heading** is 31 px, weight 800. Light: pink to violet. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today" until step 5.
+  - **The heading** is 31 px, weight 800. Light: pink to violet. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today" (gold means Peacock).
   - **The pill** says "Starts in 20 min" before the first show, "On now" while one is on the air, "Next in 40 min" between two, and is gone once the last one has aired. It counts Bravo airings only (an After Show is online), an after-midnight WWHL included. The page's script fills it every minute; the built page leaves it empty, so a page with no script never shows a stale count. It names no end time: an end time would come from the runtime rule, not from a listing.
   - **The timeline** is one bar per show that starts before midnight, in the show's colour, as long as its runtime (the "On now" rule below), with the show's start time under it ("8 PM", "9:30"). A label that would sit on the one before it is left out. An after-midnight WWHL, a show with no time and an After Show have no bar. It is a drawing of facts the rows state, so it is `aria-hidden`.
   - **The Peacock line** ("Both land on Peacock tomorrow at 6 AM", "All 3 land…", "Lands…") is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row marked Unconfirmed or Sources disagree, and there is no line. After midnight it says "this morning". Its dot is the Peacock gold dot.

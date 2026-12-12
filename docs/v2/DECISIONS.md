@@ -345,6 +345,23 @@ Claude recommended these; Brent agreed to all nine.
   3. **Where: "Every page".** The homepage, the show pages, WWHL, Extras, About and the rest get the same tab bar on phones. Desktop gets no tab bar: the header carries the links, with a labelled More.
   4. **The swipe between nights: a later feature.** Brent's words: "can we mark it as a feature for later, so build it for that feature to be added later cleanly". Step 4 does not build it. What it leaves ready: one function, `goNight(id)` in `src/ui/home.js`, is the only place that moves the page to a night. The day strip and the Past 7 days link both go through it, so a swipe only has to call it. It is logged in Notion as an idea.
 - **Not decided.** Everything listed under "Claude's calls" in the build log's step 4 entry: the Bravo / Peacock switch showing in the top bar on the homepage only; which links the More sheet holds and their words; no header link for Sources or Lineup; the tab bar turning into header links at 900 px; 11 px tab labels; the logo's second word in colour; moving the homepage-only styles into their own file to stay inside the size budgets. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
+
+### D-33. Afterglow steps 1 to 4 merge into `v2` (Dec 12, 2026)
+
+- **How it was asked.** Brent told Claude to merge the four Afterglow draft PRs.
+- **Decision.** PRs 94, 95, 98 and 103 were merged into `v2` in stack order on Dec 12 (v2 at `b2dfd20`). This replaces "nothing merges before the cutover" (D-30) for Afterglow: a step's PR merges into `v2` once Brent says yes to that PR. Nothing Afterglow goes to `main` before the cutover. By merging, Claude's calls on PR 103 went in as built; Brent can still ask for any of them to change.
+- **Not decided.** The real-iPhone look at the tab bar, the More sheet and the ring is still Brent's to do.
+
+### D-34. Afterglow step 5: the Peacock view (Dec 12, 2026)
+
+- **How it was asked.** Brent's message starting step 5, with his decisions already made.
+- **Decision.**
+  1. **Peacock rows** use the same build as the show row, with no time and no colour bar. The icon sits at the left.
+  2. **Every Peacock row starts closed.**
+  3. **An open row** has the arrow flipped up, the summary, the Peacock line with a small gold dot (secondary text colour, for contrast), and small pills: Show page and Watch on Peacock (30 px tall, 44 px tap area). No calendar pill.
+  4. **Gold only ever means Peacock.** The main Peacock button keeps its soft gold glow; no other new glows.
+  5. Work as a draft PR (`afterglow-5-peacock`) into `v2`, inside every size budget, merged only with Brent's yes.
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 5 entry and as "Needs Brent" in the PR.
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)

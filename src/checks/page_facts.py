@@ -26,6 +26,7 @@ SAME = {
     "quiet": {"On Peacock now": ["Streaming now"], "Nothing new": ["Nothing new tonight", "Nothing new today"]},
     "state": {"Running now": ["● Running now"]},
     "pk": {"Watch on Peacock": ["Peacock · streaming now", "Peacock · already streaming", "On Peacock now"], "Peacock": ["▶ Peacock"]},
+    "page": {"Show page": ["All episodes", "All guests"]},   # a row's small pill names the page it opens (Afterglow step 5); the address is compared on its own
 }
 ET = re.compile(r"\b((?:1[0-2]|[1-9]):[0-5]\d [AP]M) ET\b")
 DAY_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b")
