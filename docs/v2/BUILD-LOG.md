@@ -1181,6 +1181,8 @@ All 42 token pairs pass in both themes. The tightest row figure is the episode t
 
 ### Claude's calls (not Brent's decisions)
 
+Brent said yes to the first, second and fourth after the PR opened (D-34, point 6). The rest are still open.
+
 - One wash recipe for every row, with a softer start (26%) on the Tonight card's tall rows.
 - In light mode a show's icon is its colour mixed 55% towards black (`--icm`), so it passes on its own wash; in dark it is the neon colour itself.
 - The wash does not move. The canvas's motion belongs to a later step.

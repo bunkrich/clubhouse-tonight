@@ -361,7 +361,8 @@ Claude recommended these; Brent agreed to all nine.
   3. **An open row** has the arrow flipped up, the summary, the Peacock line with a small gold dot (secondary text colour, for contrast), and small pills: Show page and Watch on Peacock (30 px tall, 44 px tap area). No calendar pill.
   4. **Gold only ever means Peacock.** The main Peacock button keeps its soft gold glow; no other new glows.
   5. Work as a draft PR (`afterglow-5-peacock`) into `v2`, inside every size budget, merged only with Brent's yes.
-- **Not decided.** Everything listed under "Claude's calls" in the build log's step 5 entry and as "Needs Brent" in the PR.
+  6. **Answered in the pop-up after the PR opened (Dec 12):** the Peacock line keeps the row's own words ("Aired on Bravo Sun 8:00 PM ET") with the gold dot in front; the small Watch on Peacock pill in an open row keeps the soft gold glow; the row's link pill says "Show page" everywhere, WWHL and the Bravo view included.
+- **Not decided.** The rest of "Claude's calls" in the build log's step 5 entry, listed as "Needs Brent" on bunkrich/clubhouse-tonight#105.
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
