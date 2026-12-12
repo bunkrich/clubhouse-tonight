@@ -12,6 +12,7 @@ no ID is listed twice.
 
 run(stage, root) is what validate.py calls: every rule below, with the dated day-one list applied (R-11).
 """
+import functools
 import datetime as dt
 import gzip
 import html as html_lib
@@ -635,17 +636,21 @@ def tokens(base):
     return light, {**light, **roots[1]}, hol[0] if hol else {}, hol[1] if len(hol) > 1 else {}
 
 
-def _rgba(c):
-    c = str(c).strip()
+@functools.lru_cache(maxsize=None)
+def _parse(c):
     if re.fullmatch(r"#[0-9a-fA-F]{3}", c):
         c = "#" + "".join(ch * 2 for ch in c[1:])
     if re.fullmatch(r"#[0-9a-fA-F]{6}", c):
-        return [int(c[i:i + 2], 16) for i in (1, 3, 5)] + [1.0]
+        return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (1.0,)
     m = re.fullmatch(r"rgba?\(([^()]+)\)", c)
     if not m:
         raise ValueError("not a plain colour: %s" % c)
     n = [float(x) for x in m.group(1).split(",")]
-    return n[:3] + [n[3] if len(n) > 3 else 1.0]
+    return tuple(n[:3]) + (n[3] if len(n) > 3 else 1.0,)
+
+
+def _rgba(c):
+    return c if isinstance(c, list) else list(_parse(str(c).strip()))
 
 
 def _over(top, bot):
@@ -682,7 +687,12 @@ class _Theme:
         glows += [(c, t["lw2"]) for c in more_glows]
         self.all = washes(glows)
         self.xmas = washes([(t["hm1"], t["hw"]), (t["hm2"], t["hw"])])
-        self._card, self._now = _rgba(t["card"]), _rgba(t["now1"])
+        self._card = _rgba(t["card"])
+        # The Tonight card (Afterglow step 3) wears a tint of the first and the last show on it, --nw strong. Which shows
+        # those are changes every night, so every show's colour is tried, and the card with no tint (a quiet night, and the
+        # middle of the card, where both tints have faded out).
+        nw = pct(t["nw"])
+        self.tonight = [self.on_card] + [(lambda b, c=_rgba(c1)[:3] + [nw]: _over(c, self.on_card(b))) for c1 in dict.fromkeys(c for _, c, _ in shows)]
 
     def page(self, b):
         return b
@@ -690,11 +700,17 @@ class _Theme:
     def on_card(self, b):
         return _over(self._card, b)
 
-    def on_now(self, b):                       # the Tonight card: a card with its pink tint on top
-        return _over(self._now, _over(self._card, b))
+    def now(self, fg, over=None):
+        """The lowest ratio of fg on the Tonight card, whichever shows tint it. over: a see-through fill between the words and the card."""
+        fill = _rgba(over) if over else None
+        return min(self.low(fg, (lambda b, s=s: _over(fill, s(b))) if fill else s) for s in self.tonight)
 
-    def pill(self, col):                       # a pill sits on a card; the Tonight card is the brighter one
-        return lambda b: _over(_rgba(col), self.on_now(b))
+    def pill(self, fg, col):                   # a pill sits on a card; the Tonight card is the one with a tint, so it is the one measured
+        return self.now(fg, col)
+
+    def today(self, c1):                       # today's tile in the day strip: a show's colour, --tt strong, over the tile's card colour
+        c = _rgba(c1)[:3] + [float(str(self.t["tt"]).rstrip("%")) / 100]
+        return lambda b: _over(c, self.on_card(b))
 
     def tint(self, col, a):
         return lambda b: _over(_rgba(col)[:3] + [a], self.on_card(b))
@@ -709,8 +725,8 @@ class _Theme:
         """The lowest ratio of fg on any show's row, at the strong end of its wash, on a day card and on the Tonight card.
         over: a see-through fill between the words and the wash (a pill), as a colour."""
         out = []
-        for _, c1, _ in self.shows:
-            for base in (self.on_card, self.on_now):
+        for c1 in dict.fromkeys(c for _, c, _ in self.shows):
+            for base in self.tonight:              # a day card, and the Tonight card in every tint
                 w = self.wash(c1, base)
                 out.append(self.low(fg, (lambda b, w=w: _over(_rgba(over), w(b))) if over else w))
         return min(out)
@@ -751,23 +767,26 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
     add("other", "Second-line text on a card", AA_TEXT, lambda x: x.low(x.t["mute"], x.on_card))
     add("other", "Fine print on a card", AA_TEXT, lambda x: x.low(x.t["faint"], x.on_card))
     add("time", "Air time on a day card", AA_TEXT, lambda x: x.low(x.t["time"], x.on_card))
-    add("time", "Air time on the Tonight card", AA_TEXT, lambda x: x.low(x.t["time"], x.on_now))
-    add("other", "Second-line text on the Tonight card", AA_TEXT, lambda x: x.low(x.t["mute"], x.on_now))
+    add("time", "Air time on the Tonight card", AA_TEXT, lambda x: x.now(x.t["time"]))
+    add("other", "Second-line text on the Tonight card", AA_TEXT, lambda x: x.now(x.t["mute"]))
     add("other", "Text link on a card", AA_TEXT, lambda x: x.low(x.t["link"], x.on_card))
-    add("other", "Text link on the Tonight card", AA_TEXT, lambda x: x.low(x.t["link"], x.on_now))
+    add("other", "Text link on the Tonight card", AA_TEXT, lambda x: x.now(x.t["link"]))
     add("other", "Day name on a card (large text)", AA_LARGE, lambda x: x.low(x.t["dn"], x.on_card))
-    add("other", "Tonight heading, pink end (large text)", AA_LARGE, lambda x: x.low(x.t["accent"], x.on_now))
-    add("other", "Tonight heading, violet end (large text)", AA_LARGE, lambda x: x.low(x.t["accent2"], x.on_now))
+    # Afterglow step 3: in light the Tonight heading stays pink to violet; in dark it wears the card's show colours, and plain text on a quiet night
+    add("other", "Tonight heading (large text): the pink end in light, the lowest show colour in dark", AA_LARGE,
+        lambda x: min([x.now(c1) for _, c1, _ in x.shows] or [x.now(x.t["ink"])]) if x is B else x.now(x.t["accent"]))
+    add("other", "Tonight heading (large text): the violet end in light, plain on a quiet night in dark", AA_LARGE,
+        lambda x: x.low(x.t["ink"], x.on_card) if x is B else x.now(x.t["accent2"]))
     add("other", "Gradient headline word, pink end (large text)", AA_LARGE, lambda x: x.low(x.t["accent"], x.page))
     add("other", "Gradient headline word, violet end (large text)", AA_LARGE, lambda x: x.low(x.t["accent2"], x.page))
-    add("other", "Status: Confirmed", AA_TEXT, lambda x: x.low(x.t["ok"], x.pill(x.t["ok-bg"])))
-    add("other", "Status: Listing, Reported", AA_TEXT, lambda x: x.low(x.t["mute"], x.pill(x.t["track"])))
-    add("other", "Status: Unconfirmed", AA_TEXT, lambda x: x.low(x.t["bad"], x.pill(x.t["bad-bg"])))
+    add("other", "Status: Confirmed", AA_TEXT, lambda x: x.pill(x.t["ok"], x.t["ok-bg"]))
+    add("other", "Status: Listing, Reported", AA_TEXT, lambda x: x.pill(x.t["mute"], x.t["track"]))
+    add("other", "Status: Unconfirmed", AA_TEXT, lambda x: x.pill(x.t["bad"], x.t["bad-bg"]))
     add("peacock", "Peacock: Watch on Peacock and the Peacock switch, gold start", AA_TEXT, lambda x: x.flat(x.t["on-gold"], x.t["g1"]))
     add("peacock", "Peacock: Watch on Peacock and the Peacock switch, gold end", AA_TEXT, lambda x: x.flat(x.t["on-gold"], x.t["g2"]))
-    add("peacock", "Peacock: Watch in a list (tinted gold)", AA_TEXT, lambda x: x.low(x.t["gold-text"], x.pill(x.t["gold-tint"])))
-    add("peacock", "Peacock: the coming pill", AA_TEXT, lambda x: x.low(x.t["pkc"], x.pill(x.t["card2"])))
-    add("peacock", "Peacock: the On Peacock now tag", AA_TEXT, lambda x: x.low(x.t["gold-text"], x.on_now))
+    add("peacock", "Peacock: Watch in a list (tinted gold)", AA_TEXT, lambda x: x.pill(x.t["gold-text"], x.t["gold-tint"]))
+    add("peacock", "Peacock: the coming pill", AA_TEXT, lambda x: x.pill(x.t["pkc"], x.t["card2"]))
+    add("peacock", "Peacock: the On Peacock now tag", AA_TEXT, lambda x: x.now(x.t["gold-text"]))
     add("other", "Switch, main button and picked chip, cyan end", AA_TEXT, lambda x: x.flat(x.t["on-fill"], x.t["fill1"]))
     add("other", "Switch, main button and picked chip, violet end", AA_TEXT, lambda x: x.flat(x.t["on-fill"], x.t["fill2"]))
     add("other", "Iconic chip", AA_TEXT, lambda x: x.low(x.t["accent"], x.tint(x.t["accent"], .08)))
@@ -791,9 +810,17 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
         add("other", "Status in a show row: Confirmed", AA_TEXT, lambda x: x.solid(x.t["ok"], x.t["ok-bg"]))
         add("peacock", "Peacock: the coming pill in an open show row", AA_TEXT, lambda x: x.solid(x.t["pkc"], x.t["card2"]))
         add("other", "Pill link in an open show row (lowest show)", AA_TEXT,
-            lambda x: min(min(x.low(x.t["ink"], (lambda b, w=x.wash(c1, base), c=c1: _over(_rgba(c)[:3] + [.14], w(b)))) for base in (x.on_card, x.on_now)) for _, c1, _ in x.shows))
+            lambda x: min(min(x.low(x.t["ink"], (lambda b, w=x.wash(c1, base), c=_rgba(c1)[:3] + [.14]: _over(c, w(b)))) for base in x.tonight) for _, c1, _ in x.shows))
         add("other", "A show's icon on its own row's wash (a graphic; lowest show)", AA_GRAPHIC,
-            lambda x: min(min(x.low(x.icon(c1), x.wash(c1, base)) for base in (x.on_card, x.on_now)) for _, c1, _ in x.shows))
+            lambda x: min(min(x.low(x.icon(c1), x.wash(c1, base)) for base in x.tonight) for _, c1, _ in x.shows))
+        # Afterglow step 3: the Tonight card's own parts, and the day strip under it
+        add("other", "Tonight card: the pill (Starts in 20 min)", AA_TEXT, lambda x: x.now(x.t["ink"], x.t["card2"]))
+        add("other", "Tonight card: a show's bar on the timeline (a graphic; lowest show)", AA_GRAPHIC,
+            lambda x: min(x.now(x.icon(c1), x.t["rbase"]) for _, c1, _ in x.shows))
+        # a tile is the card colour on the page, so its words are the "on a card" pairs above
+        add("other", "Day strip: a show's dot on a tile (a graphic; lowest show)", AA_GRAPHIC, lambda x: min(x.low(x.icon(c1), x.on_card) for _, c1, _ in x.shows))
+        add("other", "Day strip: the weekday, the number and the dots on today's tile, in tonight's colours (lowest show)", AA_TEXT,
+            lambda x: min(x.low(x.t["ink"], x.today(c1)) for _, c1, _ in x.shows))
     if hol_light:
         add("other", "Christmas page: Iconic chip, red", AA_TEXT,
             lambda x: x.low(x.hol["accent"], lambda b: _over(_rgba(x.hol["accent"])[:3] + [.08], x.on_card(b)), x.xmas))

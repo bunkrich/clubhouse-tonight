@@ -804,8 +804,40 @@ class N20Contrast(Base):
         """In light a show's icon is its colour mixed towards black (--icm). At 100% it is the colour itself, on a wash of that colour."""
         with self.changed(self.T, self.token("icm", "100%")):
             said = output.contrast(self.site)
-            self.assertEqual(len(said), 1, said)
+            self.assertEqual(len(said), 3, said)             # step 3: the timeline's bars and the day strip's dots are drawn in the same colour
             self.assertRegex(said[0], self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "light", "3"))
+            self.assertRegex(said[1], self.ROW % ("Tonight card: a show's bar on the timeline \\(a graphic; lowest show\\)", "light", "3"))
+            self.assertRegex(said[2], self.ROW % ("Day strip: a show's dot on a tile \\(a graphic; lowest show\\)", "light", "3"))
+
+    # ---- Afterglow step 3 (D-31): the Tonight card wears its shows' colours, and the day strip sits under it ----
+    def test_the_tonight_card_is_measured_in_every_shows_tint(self):
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        shows = output.show_colours(self.site)
+        with_tint = {r["what"]: r for r in output.contrast_pairs(light, dark, shows, hol_l, hol_d)}
+        no_tint = {r["what"]: r for r in output.contrast_pairs({**light, "nw": "0%"}, {**dark, "nw": "0%"}, shows, hol_l, hol_d)}
+        for what in ("Second-line text on the Tonight card", "Text link on the Tonight card", "Status: Confirmed", "Status: Unconfirmed", "Peacock: the On Peacock now tag",
+                     "Tonight card: the pill (Starts in 20 min)"):
+            for theme in ("light", "dark"):
+                self.assertLessEqual(with_tint[what][theme], no_tint[what][theme], what + ": the tint can only take contrast away")
+                self.assertGreaterEqual(with_tint[what][theme], with_tint[what]["need"], what)
+        self.assertLess(with_tint["Text link on the Tonight card"]["light"], no_tint["Text link on the Tonight card"]["light"], "and it does: the tint is in the sum")
+        new = [r for r in with_tint.values() if r["what"].startswith(("Tonight card:", "Day strip:"))]
+        self.assertEqual(sorted(r["need"] for r in new), [3.0, 3.0, 4.5, 4.5], "two graphics (the bars, the dots) and two lines of words (the pill, today's tile)")
+
+    def test_a_tonight_card_tint_as_strong_as_the_canvas_draws_it(self):
+        """The canvas tints the card 20%. At 20% a show's red heading and two status pills fail on some shows' tints, which is why --nw is 12%."""
+        with self.changed(self.T, self.token("nw", "20%")):
+            said = output.contrast(self.site)
+            self.says("N20", "the Tonight card's tint was turned up from 12% to the canvas's 20%", said,
+                      re.compile(self.ROW % ("Tonight heading \\(large text\\): the pink end in light, the lowest show colour in dark", "dark", "3")), row="N20 the Tonight card")
+            self.assertTrue(any(re.match(self.ROW % ("Status: Unconfirmed", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(any(re.match(self.ROW % ("Text link on the Tonight card", "light", r"4\.5"), m) for m in said), said)
+
+    def test_todays_tile_too_strong_for_the_words_on_it(self):
+        with self.changed(self.T, self.token("tt", "70%")):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 1, said)
+            self.assertRegex(said[0], self.ROW % ("Day strip: the weekday, the number and the dots on today's tile, in tonight's colours \\(lowest show\\)", "dark", r"4\.5"))
 
     def test_a_show_badge_colour_too_dark_for_its_letters(self):
         swap = lambda s: s.replace('"#ff2d55"', '"#8a1030"', 1)   # TEST FIXTURE colour, not a real show colour
@@ -979,7 +1011,11 @@ class N20Contrast(Base):
         shows = [list(x) for x in output.show_colours(self.site)]
         prog = ("const CT=require(%s);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const [L,D,S]=JSON.parse(s);"
                 "console.log(JSON.stringify({rows:CT.check(L,D,S),tiles:CT.tiles(S,L['badge-ink'])}))})") % json.dumps(js)
-        r = subprocess.run(["node", "-e", prog], input=json.dumps([light, dark, shows]), capture_output=True, text=True)
+        # Afterglow step 3 (D-31): the Tonight card's pink tint (--now1) became a tint of its shows' colours (--nw). The two
+        # scripts are compared with the tint switched off on both sides: clear in theirs, 0% in ours. The maths is what is held here.
+        clear = {"now1": "rgba(0,0,0,0)"}
+        light, dark = {**light, "nw": "0%"}, {**dark, "nw": "0%"}
+        r = subprocess.run(["node", "-e", prog], input=json.dumps([{**light, **clear}, {**dark, **clear}, shows]), capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         theirs = json.loads(r.stdout)
         banner = [x for x in theirs["rows"] if x["what"].startswith("Christmas banner")]
@@ -992,11 +1028,19 @@ class N20Contrast(Base):
         row = [x for x in mine if "show row" in x["what"] or "row's wash" in x["what"]]
         self.assertEqual(len(row), 9, "the show row's pairs (Afterglow step 2, D-30): the mockups have no such row, so their script has none of these")
         mine = [x for x in mine if x not in row]
+        card = [x for x in mine if x["what"].startswith(("Tonight card:", "Day strip:"))]
+        self.assertEqual(len(card), 4, "the Tonight card's pill and timeline and the day strip (Afterglow step 3, D-31): the mockups have none of them")
+        mine = [x for x in mine if x not in card]
         self.assertEqual(len(mine), len(rows))
+        heading = 0
         for a, b in zip(mine, rows):
             self.assertEqual(a["need"], b["need"], a["what"])
             self.assertAlmostEqual(a["light"], b["l"], places=9, msg=a["what"])
+            if a["what"].startswith("Tonight heading"):       # in dark the heading wears its shows' colours now (step 3); the mockups' was pink to violet
+                heading += 1
+                continue
             self.assertAlmostEqual(a["dark"], b["d"], places=9, msg=a["what"])
+        self.assertEqual(heading, 2)
         tiles = output.tile_pairs([tuple(x) for x in shows], light["badge-ink"])
         self.assertEqual([t["code"] for t in tiles], [t["code"] for t in theirs["tiles"]])
         for a, b in zip(tiles, theirs["tiles"]):

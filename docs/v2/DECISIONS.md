@@ -324,6 +324,17 @@ Claude recommended these; Brent agreed to all nine.
   9. **Icons: "Added, seen in step 2".** The icon set, the show-to-icon list and their tests land in step 1. The first place they are drawn is step 2's row.
 - **Not decided.** The light-mode colours Claude picked for RHOBH, RHORI, Summer House and Married to Medicine; the new RHOC and RHOD colours; the three drawn icons (crown, tv, glass); and anything in steps 3 to 8. They are listed under "Claude's calls" in the build log for Brent to judge on the PR.
 
+
+### D-31. Afterglow step 3: the Tonight card and the day strip, on today's layout (Dec 11, 2026)
+
+- **How it was asked.** After steps 1 and 2, Brent wrote "I thought the menu was going to be hidden". Claude answered that the phone menu is replaced by the tab bar in step 4, and asked in a pop-up which step to build next. Brent picked "Step 3, as planned". Before building, Claude put four more questions in a pop-up. Brent picked the first option for each.
+- **Decision.**
+  1. **Next step: step 3.** The Tonight card (ring, glow, timeline, alignment) and the day strip, as a third draft PR built on step 2 and aimed at `v2`.
+  2. **Layout: "Keep today's layout".** The Tonight card is redrawn at the top and the other nights stay in a column under it, 7 cards across on wide screens. No sideways swipe. The swipe and the separate Week screen wait for step 4, with the tab bar. PLAN 2.10.6 stands: day cards are one column or a 7-day strip, never anything in between.
+  3. **Day strip: "Tap jumps to that night".** A tap on a tile scrolls to that night's card; an earlier day turns on Past 7 days first. Shown on phones and tablets, hidden on wide screens where the 7 cards already are a strip.
+  4. **New words: "All three".** The pill ("Starts in 20 min"), the timeline and the Peacock line ("Both land on Peacock tomorrow at 6 AM"). Parity lists them as new v2-only lines. The pill counts down each minute. The timeline covers shows that start before midnight; a 3:00 AM WWHL stays in its row.
+  5. **Quiet night: "Plain card now, rest in step 7".** Step 3: no ring, no glow, "Tonight" in plain text, and today's "Nothing new tonight" line. The next-episode row and the new sentences wait for step 7.
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 3 entry: the pill's other wordings ("On now" with no end time, "Next in…"), "this morning" after midnight, the card tint held to 12% by the contrast check, 11 px as the smallest text, 14 tiles in place of the canvas's 15, and the Peacock view's Today card wearing its shows' colours. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)

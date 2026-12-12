@@ -115,7 +115,7 @@ class Tokens(unittest.TestCase):
             self.assertNotIn("light-dark(", re.sub(r"/\*.*?\*/", "", read(f), flags=re.S), f"{os.path.basename(f)}: light-dark() needs Safari 17.5+ (DESIGN.md section 2)")
 
     def test_every_token_a_stylesheet_uses_is_defined(self):
-        known = set(self.light) | {"c1", "c2", "n1", "mx", "my", "barH", "w", "h", "t"}   # set per component or by the script (Phase 4A: --w and --h size a bar; 4B: --t is where today falls on the Watch guide's timeline; Afterglow: --n1 is a show's neon colour)
+        known = set(self.light) | {"c1", "c2", "n1", "mx", "my", "barH", "w", "h", "t", "a1", "a2", "b1", "b2", "ring"}   # set per component or by the script (Phase 4A: --w and --h size a bar; 4B: --t is where today falls on the Watch guide's timeline; Afterglow: --n1 is a show's neon colour; step 3: --a1, --a2, --b1, --b2 and --ring are the Tonight card's show colours, set in its style)
         for f in glob.glob(os.path.join(UI, "*.css")):
             css = read(f)
             own = set(re.findall(r"@property\s+--([\w-]+)", css))   # a property the stylesheet registers itself (the Peacock button's --spin)

@@ -330,6 +330,11 @@ def _v2_label(k):
         return True
     if k.tag == "b" and k.parent is not None and "lu-day" in k.parent.classes:   # a lineup day's name; the record's key carries it
         return True
+    # Afterglow step 3 (D-31): the Tonight card's pill ("Starts in 20 min"), timeline labels and Peacock line, and the day
+    # strip's tiles. main has none of them, and each is worked out from facts that are tagged and compared in the rows and
+    # the day cards (air times, runtimes, Peacock drops, which shows are on which night). tests/test_tonight.py holds them to those facts.
+    if {"tp", "tl", "pkl", "strip"} & set(k.classes):
+        return True
     return False
 
 

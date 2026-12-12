@@ -1224,3 +1224,129 @@ All 42 token pairs pass in both themes. The tightest row figure is the episode t
 - **A real phone and Safari.** Everything was drawn by headless Chrome. `color-mix()` and the row's grid are the two things to look at on an iPhone.
 - **"On now" inside the new row** was seen only in the made-up busy night's screenshots; step 7 redraws it.
 - **The open row's Peacock button and status pills** are today's, on the new wash. They pass contrast; their Afterglow look is steps 5 and 7.
+
+## Afterglow step 3 of 8: the Tonight card and the day strip (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-3-tonight` into `v2`, a draft PR, built on step 2's branch (D-30, D-31). Until steps 1 and 2 merge, this PR's diff shows their changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the build plan's step 3 ("The Tonight card: ring, glow, timeline, alignment. The day strip.") on today's layout, as Brent's four answers set it (D-31). No tab bar, no swipe, no Week screen (step 4). No Peacock redesign (step 5). No "On now" or "Aired" row states and no new quiet-night sentences (step 7). No feed, no address and no fact `main` states changed.
+
+### What was built
+
+- **The Tonight card wears the colours of the shows on it.** A tint of the first show's colour on the left and the last show's on the right, a glow in the same two colours on its left and right edges, and 30 px corners. With 4 or more shows the heading, the tint, the glow and today's tile take the first and the last show only; the ring takes every show.
+- **The date line sits above the heading** ("SUN, DEC 13 · TIMES ET", 11.5 px capitals). Its words are the same fact as before; only the look and the place changed.
+- **The heading is 31 px.** Light: pink to violet, as before. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today".
+- **The pill** beside the heading says "Starts in 20 min" before the first show, "On now" while one is on the air, "Next in 40 min" between two, and is gone after the last. The page's script fills it every minute. **The built page leaves it empty**, so a page with JavaScript off, or a copy saved for offline, never shows a count that has gone stale.
+- **The timeline** under the rows: one bar per show that starts before midnight, in the show's colour, as long as its runtime (the same rule "On now" uses), with the start time under it. A 3:00 AM WWHL stays in its row, as Brent chose.
+- **The Peacock line**: "Lands…", "Both land…" or "All 3 land on Peacock tomorrow at 6 AM". It is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill already says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row a press report or disagreeing sources stand behind, and there is no line. After midnight it says "this morning", and the page redraws when midnight passes.
+- **The ring** is 1 px and 55% strong, turns once in 9 seconds, and is drawn in dark mode only. **The glow** is still in light and a slow pulse (3.8 s) in dark. Reduced motion stops both.
+- **A quiet night is a plain card** (D-31): no ring, no glow, no tint, "Tonight" in plain text, and the same "Nothing new tonight" line as before.
+- **The day strip** sits right under the Tonight card on phones and tablets: one tile per day, 7 back and 6 ahead, a dot per show in its colour, a dash for "Nothing new", a dashed tile for a day not listed yet. Today's tile wears tonight's colours. It opens with today in the middle. A tap goes to that day's card; an earlier day turns on Past 7 days first. From 1440 px it is hidden, because the 7 cards are the strip. Each tile is a real link to its card (`#n-2026-12-14`), and its hidden words say what the dots mean ("tonight, 2 shows").
+- **Both views.** In the Peacock view today's card wears the colours of the shows that drop that day, and the strip counts drops. The pill, the timeline and the Peacock line are Bravo-view only.
+- **Files:** `src/render/schedule.js` (the card's parts, the strip, the pill's words), `src/ui/home.js` (the pill each minute, the strip's taps and centring), `src/ui/schedule.css`, `src/ui/tokens.css` (`--nw` and `--tt` in, `--now1` out), `src/pages/home.html` (one word in the no-script style), `src/checks/output.py` (N20), `tests/parity/facts.py` (the new lines as v2-only labels), `DESIGN.md` (4.2, 4.5, 5, 6 and the token table), `docs/v2/DECISIONS.md` (D-31), `tests/test_tonight.py` (new).
+
+### The new lines and parity
+
+Parity compares facts with `main`, and `main` has no pill, no timeline, no Peacock line and no strip. A `data-fact` tag on any of them would be a difference on every run. As Brent agreed (D-31), they are listed in `tests/parity/facts.py` as v2-only labels, by their four class names. **That means parity does not check them.** `tests/test_tonight.py` does: the pill against the rows' air times and the "On now" rule, the timeline's bars and labels against the rows' times and runtimes, the Peacock line against every row's own Peacock pill, and each tile's dots against the rows on that day's card, in both views.
+
+### The contrast findings, and what Claude did about them
+
+N20 now measures the Tonight card in every show's tint (any show can be first or last), not in one pink tint. Four things failed on the first try and were changed. No rule was loosened.
+
+1. **The canvas's 20% tint failed.** RHONY's red heading on another show's tint measured 2.42 to 1 in dark (needs 3), "Confirmed" and "Unconfirmed" pills straight on the card 4.33 and 3.99 (need 4.5), and a text link 4.33 in light. **The tint is 12%** (`--nw`): the heading is 3.09, the pills 5.36 and 4.88, the link 4.57.
+2. **The timeline's bars failed on the card's own surface** (1.99 in dark). The bar track is the row's veil (`--rbase`), and in light the bar is the show's colour darkened the way its icon is (`--icm`): 3.87 light, 4.92 dark.
+3. **The strip's dots failed straight on the page** (2.51 and 2.78). A tile is the card colour, and the dot is the icon colour: 3.79 light, 4.27 dark.
+4. **Today's tile failed with grey words** (3.55 and 3.08). Its words are the main text colour: 10.04 light, 5.03 dark, at 36% (`--tt`).
+
+| On the Tonight card and the strip (the lowest show, over every glow) | Needs | Light | Dark |
+|---|---|---|---|
+| Tonight heading: pink end in light, the lowest show colour in dark (large text) | 3 | 4.39 | 3.09 |
+| Tonight heading: violet end in light, plain on a quiet night in dark (large text) | 3 | 4.76 | 14.45 |
+| Air time | 4.5 | 13.94 | 10.45 |
+| Second-line text (the date line, the timeline's labels, the Peacock line) | 4.5 | 6.00 | 7.49 |
+| Text link | 4.5 | 4.57 | 7.35 |
+| The pill | 4.5 | 16.29 | 7.69 |
+| Status pills straight on the card: Confirmed / Listing / Unconfirmed | 4.5 | 7.86 / 5.26 / 7.25 | 5.36 / 6.05 / 4.88 |
+| The On Peacock now tag | 4.5 | 6.06 | 7.83 |
+| A show's bar on the timeline (a graphic) | 3 | 3.87 | 4.92 |
+| A show's dot on a tile (a graphic) | 3 | 3.79 | 4.27 |
+| Today's tile: the weekday, the number and the dots | 4.5 | 10.04 | 5.03 |
+
+All 46 token pairs pass in both themes (42 at step 2). The tightest new figure is the text link on the card in light, 4.57, then the dark heading, 3.09 against 3.
+
+### Where the canvas and the repo's rules disagreed
+
+- **The canvas tints the card 20%.** The repo's contrast rule holds it to 12% (above).
+- **The canvas sets a tile's weekday at 9.5 px.** DESIGN.md says nothing is smaller than 11 px. Claude kept the repo's rule, as in step 2.
+- **The canvas's pill says "On now · until 9:30".** The site lists no end times: an end would come from the runtime rule (an hour unless the data says otherwise). PLAN 2.1.1 says never invent a time, so the pill says "On now" and no more.
+- **The canvas's timeline ends with a label for the end of the night ("10").** Same reason: labels are start times only.
+- **The canvas's strip holds 15 days** (7 back, 7 ahead). The page has cards for 14 (7 back, today, 6 ahead), and a tile with no card would lead nowhere. The strip holds 14.
+
+### Claude's calls (not Brent's decisions)
+
+- **The pill's other words**: "On now", "Next in 40 min", and the long form "Starts in 5 hr 20 min". Brent saw "Starts in 20 min".
+- **The pill counts a late-night WWHL** ("Next in 4 hr" at 11:00 PM for a 3:00 AM airing), because that airing is on tonight's card.
+- **"this morning"** in the Peacock line after midnight. With JavaScript off the built page would still say "tomorrow" from midnight to 6:00 AM, when the next build replaces it.
+- **The Peacock line is left out on a mixed night** rather than counting some of the rows.
+- **In the Peacock view, today's card wears its shows' colours** (ring, glow, tint), not gold. DESIGN 4.2 said the ring turns gold there (D-18); the canvas's Peacock screen draws show colours. The heading and the "On Peacock now" tag stay gold. Step 5 settles the Peacock view.
+- **The ring is drawn the way v2's ring already was** (one `conic-gradient` turned by a registered `--spin` angle), not the canvas's way (a 900 px layer spun behind a mask). It needs no extra layer; a browser without `@property` shows a still ring.
+- **In light mode the timeline's bars and the strip's dots are the darker icon colour**, so they pass 3 to 1. They read heavier than the canvas's bright bars.
+- **A dot per show, 5 at most.** A busier night's tile still says the real count in words.
+- **A tapped day's card takes the keyboard focus**, so a keyboard or screen-reader user lands on it.
+- **No new analytics event** for a tile tap.
+- **The Peacock line is also left out when a row has no air time, or is marked Unconfirmed or Sources disagree.** A TV listing is a source, so a "Listing" row still counts.
+- **Two shows that start at the same minute share one bar on the timeline** (the later one in the list is drawn on top). The made-up busy night has two at 9:00 PM.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 977 pass, 1 skipped (902 at step 2). New: 70 in `tests/test_tonight.py`, 3 in `tests/test_output_rules.py` and 2 in `tests/test_home.py` (the two descriptions, from the merge below). The full run was on the final sources; this entry is the only change after it.
+- **Parity against `main` at `39c5123`: zero differences in 13 cases.** 382 files: 144 identical, 36 compared as facts, 19 by-design, 166 new, 17 retired. The homepage's facts are the same as `main`'s in the built page and in every view a browser draws. The pill, the timeline, the Peacock line and the strip are not in that comparison (above).
+- **Sizes after gzip, step 2 and step 3** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 2 | Step 3 | Budget |
+|---|---|---|---|
+| `index.html` | 15,115 | 15,516 | |
+| `assets/site.css` | 7,789 | 8,368 | |
+| `assets/site.js` | 2,771 | 2,779 | |
+| `assets/home.js` | 8,570 | 10,247 | |
+| **Homepage, all four** | **34,245** | **36,910** | 42,000 |
+| **The two shared files** | **10,560** | **11,147** | 12,000 |
+| `rhoslc.html` | 5,631 | 5,657 | 12,000 |
+| `extras/index.html` | 3,908 | 3,918 | 12,000 |
+| `extras/watch/index.html` | 10,931 | 10,936 | 12,000 |
+| RHOBH season 1 | 11,820 | 11,810 | 12,000 |
+
+  Nothing had to be trimmed. The homepage grew 2,665 bytes; `home.js` is most of it (the card's parts, the strip, the pill's words). **The two shared files have 853 bytes left of 12,000**, and steps 4 to 8 add more. The first thing to remove is what is left of Neon Night, as Brent chose (D-30).
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (40.2 KB, was 38.5), `/rhony` (20.0 KB), `/wwhl`, `/widget`, the Watch guide (40.2 KB), the RHONY guide (23.4 KB) and Iconic (22.7 KB). No third-party request. No assertion failed. **The build that day had a quiet Tonight card** (Fri, Dec 11: no new episodes), so Claude also ran Lighthouse on two made-up nights: the 3-show night scored 96, 100, 99 and 99 for speed over four runs (the 96 was the first run, 210 ms of blocking time) and 100 for accessibility, best practices and SEO; the 7-row night scored 100 on all four in one run. Layout shift 0 on every run.
+- **Layout shift measured in a browser** at 430, 1180 and 1920 px with the pill being filled after load: 0.0000 at all three. On a wide screen the empty pill keeps its place, so filling it moves nothing.
+- **Looked at** 430, 1180 and 1920 px in light and dark, 38 screenshots in the git-ignored `.screenshots/afterglow-3/`, with the clock held at Sun, Dec 13, 7:40 PM ET: that night as the data has it, made-up nights with 3 shows, with 7 rows, with the longest names and with nothing on, the Peacock view, and two rows open. The script found no sideways scroll, no row wider than its box and no page error. Claude looked at nine of them itself (seven of those one rebuild earlier, before the Peacock line's last rule change, and about ten more before the last style fixes); the rest only the script checked.
+- **The card and the strip measured in a browser** (`tests/test_tonight.py`, 12 tests): the date line above a 31 px heading, the 17 px left edge shared by every part, the pill filled by the page, no ring and a still glow in light, the ring and the pulse in dark, both stopped by reduced motion, the plain quiet night, the strip centred on today, the strip hidden at 1500 px, and a tap on a later and an earlier tile.
+- **A real smooth scroll** was checked once in Playwright (the test harness's frozen clock cannot finish one): the tapped day's card lands under the bar and takes the focus, an earlier tile turns on Past 7 days first, and Enter on a tile does the same.
+- **Each new rule failing on purpose:** a tint as strong as the canvas draws it, today's tile too strong for its words, and an icon colour too pale now fails for the timeline bar and the strip dot as well.
+
+### Found on the way
+
+- **`main` moved while this step was being proved.** Its #96 (`39c5123`) gave the homepage a new search description that names the week by weekday ("What's on Bravo tonight? … This week: RHOP Sun, Below Deck Mon…") and a new `<title>`; tonight's dated line stays for shared links. Parity failed on it (24 problems, none from step 3). Claude merged `main` into `v2` the way the merge rule says: `main`'s `aifiles.py` as it is; its homepage change ported to `build.py`, `src/build/home.js` and `src/pages/home.html`; `template.html` and `prerendered.json` left gone; everything rebuilt. `v2` passed its 841 tests and parity (zero differences) and was pushed, then merged up into steps 1, 2 and 3. `main` changed no check, so no frozen copy moved.
+- **One tightening rode along:** the homepage builder now stops if either description is missing, so a blank `<meta name="description">` cannot ship. Step 2's made-up-page test helper needed the second line. Claude pushed the merge to PR 95 before seeing that test fail locally, and pushed the fix three minutes later; GitHub cancelled the first commit's runs and the second is green.
+- **`data-track="strip_day"` would have been a 20th analytics event name.** Check N08 allows 19, so the strip has no event.
+- **The first full run had 6 failures and 2 errors, all from this step.** Some were Claude's code breaking a rule older tests hold (the order of a day card's attributes, and a strip dot without its full show colours), and the code was fixed. Four tests described the old card or needed the new names (the too-pale icon test, the mockup-maths test, parity's list of new files, the list of per-component CSS properties) and were updated at the same strictness.
+- **The timeline's "veil too thin" test was dropped before it was ever committed:** at a 12% tint the bars pass with no veil at all, so the test proved nothing.
+
+### Not tested, or not done
+
+- **A real iPhone and Safari.** The build plan says steps 3 and 4 need a real iPhone before they merge. Everything here was drawn by headless Chrome. To look at on the phone: the ring (a CSS mask and a registered `--spin` angle; a browser without it shows a still ring), the glow's pulse, the strip's sideways scroll and its centring, and the tap that jumps to a night.
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally, and Lighthouse ran locally without Netlify's headers. GitHub runs its own Lighthouse on the PR.
+- **The ring on the live data before Sunday.** The preview's Tonight card is quiet until Sun, Dec 13 (RHOP), and the ring is dark-mode only.
+- **Battery and heat.** The ring and the pulse never stop in dark mode. Lighthouse's blocking time did not move, but nothing here measures a phone's battery.
+- **"On now" and "Next in…"** were seen in tests and in one made-up night, not on a real night.
+- **A night with more than 5 shows** draws 5 dots; seen only on the made-up 7-row night.
+- **The swipe, the Week screen and the tab bar** are step 4. **The Peacock view's own look** is step 5. **"On now" and "Aired" row states and the quiet-night sentences** are step 7.
+
+### Decisions made by Brent in this session
+
+- D-31, his four answers: today's layout stays; a tile tap jumps to that night; all three new lines (pill, timeline, Peacock line); a quiet night is a plain card and the rest waits for step 7.
+
+### Next
+
+- Brent looks at the draft PR on an iPhone. Nothing merges before the cutover or without his yes.
+- Step 4: the tab bar, the swipe and the Week screen.

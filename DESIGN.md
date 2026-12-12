@@ -4,7 +4,7 @@ The rulebook for how the v2 site looks and behaves: the schedule pages and Extra
 
 - **Approved.** Brent picked the look on Dec 8, 2026 (D-17) and approved the Phase D mockups the same day (D-20). The decisions behind each rule are in `docs/v2/DECISIONS.md`.
 - **The pictures.** The approved mockups live in `/v2-design/` until cutover. When a rule here is unclear, the mockup is the reference. `/v2-design/states.html` shows every part in both themes.
-- **Afterglow is replacing Neon Night.** Brent picked the Afterglow look on Dec 11, 2026 (D-30). It is built in 8 steps. Step 1 moved the colours: the token table and the show colours in section 2, and the yellow rule in section 5, are Afterglow's now. Step 2 built the show row (section 4.5). Every other rule here is still Neon Night's until its own step, and step 8 rewrites this file in full. Where the two disagree on a colour, section 2 wins.
+- **Afterglow is replacing Neon Night.** Brent picked the Afterglow look on Dec 11, 2026 (D-30). It is built in 8 steps. Step 1 moved the colours: the token table and the show colours in section 2, and the yellow rule in section 5, are Afterglow's now. Step 2 built the show row and step 3 the Tonight card and the day strip (section 4.5). Every other rule here is still Neon Night's until its own step, and step 8 rewrites this file in full. Where the two disagree on a colour, section 2 wins.
 - **Source of truth for values.** `src/ui/tokens.css`, and `src/render/looks.json` for each show's neon colour and icon. The `/v2-design/` mockups keep the Neon Night values as history; a test no longer holds the tokens to them.
 - **The live site is still v1.** Until cutover, pages built by the v1 generators follow the v1 rulebook, which is `DESIGN.md` on `main`. When `main` is merged into `v2`, keep this file.
 
@@ -56,7 +56,9 @@ Light values sit in `:root`; dark values sit in `@media (prefers-color-scheme: d
 | `--ws` | `30%` | same | A show row: how strong its wash of the show's colour starts (26% on the Tonight card's tall rows) |
 | `--wash2` at `--wstop` | white 62% at 46% | `rgba(9,5,30,.2)` at 58% | A show row: what the wash fades to, and how far across |
 | `--rline`, `--rsh` | white 95%, a white top edge and a soft violet drop | white 11%, a faint top edge and a dark drop | A show row's border and shadow |
-| `--icm` | `55%` | `100%` | A show's icon is its colour mixed this far towards black: darker in light mode, the neon colour itself in dark |
+| `--icm` | `55%` | `100%` | A show's icon, its bar on the Tonight card's timeline and its dot in the day strip: the show's colour mixed this far towards black. Darker in light mode, the neon colour itself in dark |
+| `--tt` | `36%` | same | The day strip: how strong today's tile wears tonight's two colours, over the tile's card colour |
+| `--nw` | `12%` | same | The Tonight card: how strong its tint of the first and the last show's colour is. The canvas draws 20%; at 20% a red heading and two status pills fail contrast on some shows' tints, so the contrast check holds it to 12% |
 | `--pill`, `--pill-line` | white 60%, ink 20% | `rgba(8,5,28,.35)`, white 24% | The season pill beside a show's name |
 | `--mesh1/2/3` | pink `#ff4fae`, cyan `#4dc9ff`, violet `#a67aff` | same, stronger | The three lights behind every page |
 | `--r` | `22px` | same | Card radius. Pills and buttons are fully round |
@@ -135,7 +137,7 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 - Same label, same place in every row: under the title and synopsis, left-aligned. In the lineup on the 7-day strip the pill sits on the time's line, at the right.
 - Every button gets an `aria-label` naming the episode ("Watch S12 E2 on Peacock"). The label must hold the words printed on the button, in order: a button that reads "Watch on Peacock" is named "Watch on Peacock: New Jersey Season 7 Episode 1, …".
 - Only real Peacock links found on Peacock. Never build one. No link, no button.
-- The Bravo / Peacock switch: the Peacock side is gold when picked. In the Peacock view the ring on today's card, the Today heading, its "On Peacock now" tag and the page's glow turn gold too (D-18), and rows drop the time column because every drop is 6:00 AM.
+- The Bravo / Peacock switch: the Peacock side is gold when picked. In the Peacock view the Today heading, its "On Peacock now" tag and the page's glow turn gold too (D-18), and rows drop the time column because every drop is 6:00 AM. The ring and the glow on today's card are the colours of the shows on it, in both views (step 3).
 
 ### 4.3 Buttons, switches and chips
 - `.btn` is a glass pill. `.btn.p` is the one main action on a page, filled cyan to violet. Most pages have none. A card of equal choices (the calendar card: Apple Calendar, Google Calendar, Copy link) uses plain buttons only.
@@ -170,7 +172,21 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - **Open:** the arrow flips up, the bar stays, and the panel shows the summary, a facts line, then the actions (4.3).
 - **The Peacock view** uses the same row with no time column. Its own changes (no bar, the icon at the left, Watch inside the open row) are step 5.
 - **In the 7-day strip** (1440 px and up) the time takes a line of its own and the bar runs beside both lines.
-- Tonight's card has a slow ring of cyan, violet and pink and a faint pink wash. It is the only card with a moving ring. (Step 3 redraws the card.)
+- **The Tonight card** (Afterglow step 3, D-31) sits first, with 30 px corners. Top to bottom: the date line, the heading with the pill beside it, the rows, the timeline, the Peacock line. All of them start 17 px in, like the words in a row.
+  - **Its colours are the shows on it.** A tint of the first show's colour on the left and the last show's on the right (`--nw`), and a glow in the same two colours on its left and right edges. With 4 or more shows the heading, the tint, the glow and today's tile still take only the first and the last show; the ring takes every show.
+  - **The date line** ("SUN, DEC 13 · TIMES ET") is 11.5 px capitals above the heading. Its words are unchanged.
+  - **The heading** is 31 px, weight 800. Light: pink to violet. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today" until step 5.
+  - **The pill** says "Starts in 20 min" before the first show, "On now" while one is on the air, "Next in 40 min" between two, and is gone once the last one has aired. It counts Bravo airings only (an After Show is online), an after-midnight WWHL included. The page's script fills it every minute; the built page leaves it empty, so a page with no script never shows a stale count. It names no end time: an end time would come from the runtime rule, not from a listing.
+  - **The timeline** is one bar per show that starts before midnight, in the show's colour, as long as its runtime (the "On now" rule below), with the show's start time under it ("8 PM", "9:30"). A label that would sit on the one before it is left out. An after-midnight WWHL, a show with no time and an After Show have no bar. It is a drawing of facts the rows state, so it is `aria-hidden`.
+  - **The Peacock line** ("Both land on Peacock tomorrow at 6 AM", "All 3 land…", "Lands…") is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row marked Unconfirmed or Sources disagree, and there is no line. After midnight it says "this morning". Its dot is the Peacock gold dot.
+  - **The ring** is 1 px, 55% strong, one turn in 9 seconds, **dark mode only**. **The glow** is still in light and a slow pulse (3.8 s) in dark. Reduced motion stops both. It is the only card with a ring.
+  - **A quiet night** is a plain card: no ring, no glow, no tint, "Tonight" in plain text, and the one line "Nothing new tonight". (The rest of the quiet card is step 7.)
+- **The day strip** sits right under the Tonight card on phones and tablets. From 1440 px the 7 cards are the strip and it is hidden.
+  - One tile per day, 7 back and 6 ahead: the same 14 days the cards cover. A tile is 45 by 60 px: the weekday, the day of the month, and a dot per show in its colour (5 at most; the tile's hidden words say the real count).
+  - A dash means "Nothing new". A dashed tile with no mark means not listed (or not tracked) yet. An earlier day's number is `--mute`.
+  - Today's tile is `aria-current="date"`, wears tonight's two colours, and its dots are the text colour.
+  - A tile is a link to that day's card. An earlier day has no card yet, so the page's script turns on Past 7 days first. With JavaScript off the earlier days' tiles are not shown.
+  - It opens with today's tile in the middle. The words are never smaller than 11 px.
 - A night with nothing new says so in one line ("Nothing new tonight") and keeps the card.
 - Something airing right now gets "On now" with a small pulsing dot in the show's colour. It shows for the episode's runtime, as in v1: an hour unless the data says otherwise, 30 minutes for WWHL. (Afterglow's own "On now" and "Aired" rows are step 7.)
 
@@ -216,9 +232,9 @@ The same footer on every page: site links, the fan-made disclaimer, and the cred
 - **Two warm yellows are allowed that are not Peacock** (D-18, D-30): the amber end of the logo mark, and a show whose own colour is yellow (its tile, and in dark its countdown numbers, D-23). Air times are no longer yellow in dark mode (D-30). Nothing else may be yellow or gold.
 - **A show's colour is identity.** The tile, the dot, the light on an open row's edge, the glow on that show's own page, the wash on its Christmas pick, and in dark the numbers of its premiere countdown (D-23). Never a button, never a status.
 - **Cyan to violet is "picked".** Switches, the one main button, a pressed chip. Always with dark letters.
-- **Pink to violet is the brand, in words only:** the Tonight heading and one headline word per page.
+- **Pink to violet is the brand, in words only:** the Tonight heading in light mode and one headline word per page. In dark the Tonight heading wears its shows' colours (step 3).
 - **Status is mint, grey or rose** (section 4.4).
-- **Glow** is soft and belongs to the bright things only: the picked side of a switch, the main button, the main Peacock action, the ring on tonight's card, show tiles in dark, the countdown numbers on a premiere card in dark (D-23), the mark. Headings, icons and plain buttons don't glow.
+- **Glow** is soft and belongs to the bright things only: the picked side of a switch, the main button, the main Peacock action, the ring and the edge glow on tonight's card (only in the colours of the shows on it), show tiles in dark, the countdown numbers on a premiere card in dark (D-23), the mark. Headings, icons and plain buttons don't glow.
 - **Every text and control pair passes WCAG AA** (4.5 to 1 for text, 3 to 1 for large text), in both themes, measured over the plain page **and** over every glow colour at full strength. The table is worked out from the tokens every time the pages are built, and a failing pair is fixed before a PR opens. Phase D's table had 33 pairs and 24 show tiles, all passing; the lowest text pair was the ★ Iconic chip at 4.57 to 1.
 
 ---
@@ -233,7 +249,7 @@ The same footer on every page: site links, the fan-made disclaimer, and the cred
   - A text link's underline rises into place. The play mark on a Peacock pill steps forward.
   - On a press, the show tile shrinks slightly.
 - On every device: an opening row fades and settles in, a fold glides open and shut, and one page cross-fades into the next.
-- Always-on motion is limited to the ring on tonight's card, the "on now" pulse and the loading sweep.
+- Always-on motion is limited to the ring and the glow's slow pulse on tonight's card (both dark mode only), the "on now" pulse and the loading sweep.
 - `prefers-reduced-motion: reduce` turns all of it off: transitions, animations and smooth scroll.
 - The fold glide (`interpolate-size`) and the page cross-fade (`@view-transition`) are new. A browser without them opens a fold and changes page at once. That is a complete experience, not a bug.
 

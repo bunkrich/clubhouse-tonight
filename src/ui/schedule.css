@@ -10,21 +10,60 @@
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
 .day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
 .day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
-.day.now{border-color:transparent;background:linear-gradient(160deg,var(--now1),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--fill2)}
-.day.now h2{font-size:24px}
-.pkview .day.now{background:linear-gradient(160deg,color-mix(in srgb,var(--g2) 12%,transparent),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--g2)}
-/* tonight's ring: a slow conic border, gold in the Peacock view. Its mask recipe is shared with the card's edge light (see motion). */
+/* ---------- the Tonight card (Afterglow step 3, D-31; DESIGN 4.5) ----------
+   The card wears the colours of the shows on it, handed over in its style: --a1 and --a2 are the first and the last show's
+   everyday colour, --b1 and --b2 the same two as dark draws them (the neon colour), --ring every show's.
+   A night with nothing new carries none, has no "glow" class, and stays a plain card. */
+.day.now{border-radius:30px;padding-top:10px}
+.day.now>header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px;padding-bottom:6px}
+.day.now .date{grid-area:1/1/2/-1;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.day.now h2{font-size:31px;font-weight:800;line-height:1.1}
+.glow,.dt[aria-current]{--t1:var(--a1,var(--line2));--t2:var(--a2,var(--line2));--h1:var(--accent);--h2:var(--accent2)}
+.day.glow{background:radial-gradient(90% 120% at 0 30%,color-mix(in srgb,var(--t1) var(--nw),transparent),transparent 70%),radial-gradient(90% 120% at 100% 70%,color-mix(in srgb,var(--t2) var(--nw),transparent),transparent 70%),var(--card)}
+/* the ring: a slow turn through every show's colour, dark only. Its mask recipe is shared with the card's edge light (see motion).
+   The glow: the first show's colour on the left edge, the last one's on the right. Still in light; a slow pulse in dark. */
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes lkring{to{--spin:360deg}}
-.day.now::before,.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.day.now::before{background:conic-gradient(from var(--spin,0deg),var(--fill1),var(--fill2),#ff4fae,var(--fill1));animation:lkring 9s linear infinite}
-.pkview .day.now::before{background:conic-gradient(from var(--spin,0deg),var(--g1),var(--g2),#ff4fae,var(--g1))}
+@keyframes tglow{from{opacity:.6}}
+.glow::before,.tg,.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.glow::before,.card::after{padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glow::before{display:none;padding:1px;opacity:.55;background:conic-gradient(from var(--spin,0deg),var(--ring));animation:lkring 9s linear infinite}
+.tg{box-shadow:-6px 0 22px -6px color-mix(in srgb,var(--t1) calc(var(--glow)*100%),transparent),6px 0 22px -6px color-mix(in srgb,var(--t2) calc(var(--glow)*100%),transparent)}
+@media (prefers-color-scheme:dark){
+  .glow,.dt[aria-current]{--t1:var(--b1,var(--line2));--t2:var(--b2,var(--line2));--h1:var(--t1);--h2:var(--t2)}
+  .day.glow{border-color:transparent}
+  .glow::before{display:block}
+  .tg{animation:tglow 3.8s ease-in-out infinite alternate}
+}
 .day h2 .dn{color:var(--dn)}
-.day.now h2 .dn{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.pkview .day.now h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
+.day.now h2 .dn{color:var(--ink)}
+.glow h2 .dn{background:linear-gradient(95deg,var(--h1),var(--h2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pkview .glow h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
+/* the pill ("Starts in 20 min"), the timeline and the Peacock line: all start 17px in, like the heading and the words in a row */
+.tp{min-height:28px;padding:7px 11px;border:1px solid var(--line2);border-radius:99px;background:var(--card2);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.tl{margin:10px 7px 0}
+.tb{position:relative;height:8px;border-radius:8px;background:var(--rbase);overflow:hidden}
+.tb i{position:absolute;top:0;bottom:0;border-right:2px solid transparent;border-radius:8px;background:color-mix(in srgb,var(--c1) var(--icm),#000) padding-box}
+.tx{position:relative;height:11px;margin-top:8px;font-size:11px;font-weight:600;line-height:1;color:var(--mute)}
+.tx span{position:absolute;white-space:nowrap}
+.pkl{display:flex;align-items:center;gap:8px;margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
+/* ---------- the day strip: phones and tablets (from 1440 px the 7 cards are the strip) ---------- */
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
+.strip::-webkit-scrollbar{display:none}
+.strip>:first-child{margin-left:auto}.strip>:last-child{margin-right:auto}
+.dt{flex:0 0 45px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.dt>span,.old b{color:var(--mute)}
+.dt b{font:500 17px/1 var(--num);letter-spacing:0}
+.ds{display:flex;gap:3px;align-items:center;height:5px}
+.ds i{width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--c1) var(--icm),#000)}
+.ds .no{width:8px;height:2px;border-radius:2px;background:var(--mute)}
+.nl{border-style:dashed}
+.dt[aria-current]{border-color:var(--line2);background:linear-gradient(135deg,color-mix(in srgb,var(--t1) var(--tt),transparent),color-mix(in srgb,var(--t2) var(--tt),transparent)),var(--card)}
+.dt[aria-current] span{color:inherit}
+.dt[aria-current] b{font-weight:800}
+.dt[aria-current] .ds i{background:var(--ink)}
 .live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
-.live-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
+.live-tag::before,.pkl::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
 /* ---------- the show row (Afterglow step 2, D-30) ----------
    time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
    The row wears a wash of the show's colour that fades from left to right, and its panel opens inside it.
@@ -89,6 +128,10 @@
   .days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:12px}
   .day{padding:4px 8px 10px}
   .day>header{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding-inline:6px}
+  .day.now>header{grid-template-columns:minmax(0,1fr);gap:6px}
+  .tp{justify-self:start}
+  .tp[hidden]{display:block;visibility:hidden}                   /* the pill has a line of its own here: keep its place, so filling it moves nothing */
+  .strip{display:none}
   .day h2,.day.now h2{font-size:19px}
   .day .quiet{display:block;margin:2px 0 0}
   /* in the strip a row is narrow: the time gets a line of its own, and the bar runs beside both lines */
