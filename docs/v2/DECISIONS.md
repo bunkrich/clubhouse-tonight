@@ -362,7 +362,9 @@ Claude recommended these; Brent agreed to all nine.
   4. **Gold only ever means Peacock.** The main Peacock button keeps its soft gold glow; no other new glows.
   5. Work as a draft PR (`afterglow-5-peacock`) into `v2`, inside every size budget, merged only with Brent's yes.
   6. **Answered in the pop-up after the PR opened (Dec 12):** the Peacock line keeps the row's own words ("Aired on Bravo Sun 8:00 PM ET") with the gold dot in front; the small Watch on Peacock pill in an open row keeps the soft gold glow; the row's link pill says "Show page" everywhere, WWHL and the Bravo view included.
-- **Not decided.** The rest of "Claude's calls" in the build log's step 5 entry, listed as "Needs Brent" on bunkrich/clubhouse-tonight#105.
+  7. **Answered one at a time in pop-ups (Dec 12), all as built:** the small pills are used in the Bravo view's open rows too; the coming pill (`Peacock · Mon 6 AM`) has no play triangle, which is only for Watch; the icon is 24 px in a Peacock row and 20 px in the 7-day strip; Today's card in the Peacock view keeps its gold "Today" and its shows' colour ring; a WWHL row has no gold-dot line; and CLAUDE.md's merge rule stands (take `main`'s data, never its generated files over `v2`'s).
+  8. **Brent approved merging PR 105 into `v2`** once its checks pass (pop-up, Dec 12).
+- **Not decided.** Nothing left from step 5.
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
