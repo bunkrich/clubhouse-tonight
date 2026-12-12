@@ -19,6 +19,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests"))
+import showpages  # noqa: E402
 
 from parity import facts, fixture_home  # noqa: E402
 from src.checks import dom, page_facts  # noqa: E402
@@ -269,7 +270,6 @@ class LongTitles(unittest.TestCase):
             .replace(lead + " Next New Episode, Time & Peacock", short)
 
     def test_the_short_forms_are_the_ones_the_show_pages_use(self):
-        import showpages
         for show, lead in (("Below Deck Down Under", " Tonight:"), ("Ladies of London: The New Reign", " –"), ("Vanderpump Rules: Lisa Las Vegas", " –")):
             a, b = self.pages(show + lead, showpages.page_title(show))
             self.assertNotEqual(a, b)

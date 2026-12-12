@@ -34,7 +34,9 @@ sys.path.insert(0, os.path.join(ROOT, "tests", "parity"))
 
 import run as parity  # noqa: E402
 from parity import draw  # noqa: E402
+import showpages  # noqa: E402
 from src.checks import output  # noqa: E402
+from src.data import loader  # noqa: E402
 
 DAY = os.path.join(ROOT, "tests", "fixtures", "day-dec08")
 NOW = "2026-12-08T15:00:00-05:00"
@@ -163,20 +165,16 @@ class N01Size(Site):
 class N02Titles(Site):
     def test_every_show_in_the_data_gets_a_title_that_fits(self):
         """A long-named show coming back (Below Deck Down Under was 63 characters) used to stop the whole build."""
-        import showpages
-        from src.data import loader
         self.assertEqual(showpages.TITLE_MAX, output.TITLE_MAX, "the builder and the check must use one limit")
         for show in loader.data(ROOT)["SHOWS"]:
             self.assertLessEqual(len(showpages.page_title(show)), output.TITLE_MAX, show)
 
     def test_a_title_that_already_fits_keeps_its_words(self):
-        import showpages
         self.assertEqual(showpages.page_title("RHONY"), "RHONY Tonight: Next New Episode, Time & Peacock")
         self.assertEqual(showpages.page_title("Small Town Trouble: Texas"), "Small Town Trouble: Texas – Next New Episode, Time & Peacock")
         self.assertEqual(showpages.page_title("Below Deck Down Under"), "Below Deck Down Under Tonight: Next Episode, Time & Peacock")
 
     def test_a_name_too_long_for_every_ending_still_stops_the_build(self):
-        import showpages
         self.assertGreater(len(showpages.page_title("X" * 60)), output.TITLE_MAX)
 
 
