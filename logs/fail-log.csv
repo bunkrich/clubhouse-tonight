@@ -29,3 +29,8 @@ date,run,source,error,impact,resolved
 2026-12-11,daily,interbridge,"Interbridge and LateNighter WWHL lineups not returned by WebSearch","Dec 15-17 guests left off (only TVmaze lists them)",no
 2026-12-12,daily,peacock,"Peacock WWHL season 23 page lists episodes only through E198; no E201 (Dec 10) page returned by WebSearch","Dec 10 guests set to chk (TVmaze + Interbridge still agree on Cameron Diaz & Ezra Frech)",no
 2026-12-12,daily,tvbuzzdaily,"TV Buzz Daily and LateNighter WWHL pages not returned by WebSearch (two searches)","none, Interbridge covered Dec 13-17",yes: second listing
+2026-12-12,weekly,peacock,"Peacock WWHL season 23 page (stored copy Dec 12 11:16 UTC) lists episodes only through E198; no E200 or E201 page returned by WebSearch","Dec 9 and Dec 10 guests stay chk",no
+2026-12-12,weekly,peacock,"Peacock RHOP season 11 page (stored copy Dec 5) lists E1-E8 only; Show More not in the fetched markup","no Peacock link for RHOP S11 E9",no
+2026-12-12,weekly,peacock,"Peacock RHOSLC season 7 page (stored copy Dec 5) lists E1-E12 only; Show More not in the fetched markup","no Peacock link for RHOSLC S7 E13",no
+2026-12-12,weekly,nbcumv,"No NBCUniversal press or Peacock page found by WebSearch for Wife Swap S2, RHONJ S15 or the RHONY/RHOSLC reunions","2 premieres + 6 episode rows + RHONY reunion dropped to rep; RHOSLC reunion to chk",no
+2026-12-12,weekly,interbridge,"Interbridge lineups page not returned by WebSearch","WWHL Dec 13-17 guests re-checked on TVmaze only; Dec 20-21 guests still unknown",yes: daily read Interbridge this morning

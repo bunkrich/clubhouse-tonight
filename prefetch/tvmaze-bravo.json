@@ -3,7 +3,7 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-12T11:15:07+00:00",
+ "read_at": "2026-12-12T18:39:03+00:00",
  "days": [
   "2026-12-12",
   "2026-12-13",
@@ -202,7 +202,7 @@
   },
   {
    "date": "2026-12-23",
-   "time": "21:00",
+   "time": "21:15",
    "runtime": 60,
    "show": "Small Town Trouble: Texas",
    "season": 1,
@@ -213,7 +213,7 @@
   },
   {
    "date": "2026-12-23",
-   "time": "21:00",
+   "time": "22:15",
    "runtime": 60,
    "show": "Small Town Trouble: Texas",
    "season": 1,
