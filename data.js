@@ -70,8 +70,8 @@ const TRAILERS = { /* show -> official trailer page */
   "Wife Swap: RH Edition":"https://www.bravotv.com/the-daily-dish/wife-swap-real-housewives-edition-season-2-everything-to-know"
 };
 const REUNIONS = [ /* show, title, status text, st, source URL */
-  ["RHONY","RHONY Season 16 reunion","Taped Nov 19 in NYC; air date and number of parts not announced","ok","https://www.bravotv.com/the-daily-dish/rhony-season-16-reunion-everything-to-know"],
-  ["RHOSLC","RHOSLC Season 7 reunion","Taped Dec 3 in NYC; air date and number of parts not announced","ok","https://www.bravotv.com/the-daily-dish/rhoslc-season-7-reunion-everything-to-know"],
+  ["RHONY","RHONY Season 16 reunion","Taped in November; air date and number of parts not announced","rep","https://entertainmentnow.com/real-housewives/rhony-season-16-reunion-hot-seat-2/"],
+  ["RHOSLC","RHOSLC Season 7 reunion","Taped Dec 3 in NYC; air date and number of parts not announced","chk","https://www.bravotv.com/the-daily-dish/rhoslc-season-7-reunion-everything-to-know"],
   ["RHOP","RHOP Season 11 reunion","Nothing announced yet","chk",""]
 ];
 const PEACOCK_DROP = "06:00"; /* new episodes land on Peacock the next morning */
@@ -120,10 +120,10 @@ const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis
   ["2026-12-03","20:00","Southern Charm","S12 E4 \u00b7 A Historic Divide","ok","Whitner hosts a dinner party hoping to win Allie back, while Austen and Shep sit down to talk through their brunch blowup.",null,"https://www.peacocktv.com/watch-online/tv/southern-charm/8058982241606202112/seasons/12/episodes/a-historic-divide-episode-4/1b8fad3a-6696-3865-88ac-e761f85ef3cc",90],
   ["2026-12-06","20:00","RHOP","S11 E9 \u00b7 Sorori-Tea! Fun","ok","Karen and Gizelle tell clashing stories about Wendy's surprise birthday party, Stacey keeps sidestepping questions about her past, and a surprise guest crashes the celebration for Gizelle's daughters.",null,"",90],
   ["2026-12-07","20:00","Below Deck","S13 E9 \u00b7 Smoke and Mirrors","ok","A crew member gets too friendly with the charter guests, spilling secrets and slacking off; Rainbeau and Rosa both lean on Fraser, and two crew couples head out on dates.",null,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/smoke-and-mirrors-episode-9/633d979c-3f06-3ea8-a8dc-4faa826d0ffc",90],
-  ["2026-12-08","20:00","RHONY","S16 E13 \u00b7 Good Vibes Only","ok","At Sai's rooftop party Hailey has it out with Daisy, Erika accuses Daisy of talking behind her back, and Carole is uneasy about Hailey's Martha's Vineyard trip.",null,"",90],
+  ["2026-12-08","20:00","RHONY","S16 E13 \u00b7 Good Vibes Only","ok","At Sai's rooftop party Hailey has it out with Daisy, Erika accuses Daisy of talking behind her back, and Carole is uneasy about Hailey's Martha's Vineyard trip.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episodes/good-vibes-only-episode-13/2b4d01cd-29fc-3dcc-9b1c-734d7ef4b07b",90],
   ["2026-12-09","20:00","RHOSLC","S7 E13 \u00b7 Hostess With the Roastest","ok","Heather struggles to keep pace in Maui, Whitney shares a decision about her separation, Bronwyn tries to patch things up with Mary, and Angie's roast torches one friendship."],
-  ["2026-12-09","21:00","Small Town Trouble: Texas","S1 E4 \u00b7 The Forbidden Apple","ok","A reset trip to Fredericksburg doesn't spare Annari blame for the July 4 party, Alli weighs leaving her career, Gabby looks outside her marriage, and Hailey learns the truth about Aaryn and Josh.",null,"",90],
-  ["2026-12-10","20:00","Southern Charm","S12 E5 \u00b7 Ready, Aim, Blame","ok","The guys spend a weekend at Shep's family farm, where Austen and Craig's renewed friendship turns heads, and Salley clears the air with Venita and Molly on a girls' night."],
+  ["2026-12-09","21:00","Small Town Trouble: Texas","S1 E4 \u00b7 The Forbidden Apple","ok","A reset trip to Fredericksburg doesn't spare Annari blame for the July 4 party, Alli weighs leaving her career, Gabby looks outside her marriage, and Hailey learns the truth about Aaryn and Josh.",null,"https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episodes/the-forbidden-apple-episode-4/acd85862-c7a5-3cc0-8f77-8ea118d57815",90],
+  ["2026-12-10","20:00","Southern Charm","S12 E5 \u00b7 Ready, Aim, Blame","ok","The guys spend a weekend at Shep's family farm, where Austen and Craig's renewed friendship turns heads, and Salley clears the air with Venita and Molly on a girls' night.",null,"https://www.peacocktv.com/watch-online/tv/southern-charm/8058982241606202112/seasons/12/episodes/ready-aim-blame-episode-5/73df0a38-aee0-34ca-82e3-635ee795534f"],
   ["2026-12-13","20:00","RHOP","S11 E10 \u00b7 Proud Mother","ok","Karen finally faces Wendy's mom at Gizelle's Sorori-tea, the group celebrates DC Pride, and Tia tells her mother what's been bothering her about their relationship.",null,"",90],
   ["2026-12-14","20:00","Below Deck","S13 E10 \u00b7 Nauti Boys","ok","Captain Kerry weighs what to do after learning secrets were leaked, Rainbeau feels left out on the crew's day off, and Alex upsets Jessenia."],
   ["2026-12-15","20:00","RHONY","S16 E14 \u00b7 The Princess And The Private Plane","ok","Hailey's Martha's Vineyard bonding trip starts badly when Daisy flies herself, Erin and Carole there privately; Erika apologizes to Daisy but isn't happy with the apology she gets back, and Carole returns to the island for the first time since losing her husband.",null,"",90],
@@ -135,17 +135,17 @@ const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis
   ["2026-12-22","20:00","RHONY","S16 E15","ok","",null,"",75],
   ["2026-12-23","20:00","RHOSLC","S7 E15 \u00b7 Your Energy Is Tragic, Tragic","ok","Lisa debuts her new song at Premiere with a selective guest list, Whitney and Justin talk about their future, Bronwyn opens up about her relationship, and Meredith and Seth try to end a year-long feud.",null,"",75],
   ["2026-12-23","21:15","Small Town Trouble: Texas","S1 E6\u20137 \u00b7 Cowgirls Don\u2019t Cry / Witchful Thinking","ok","In two back-to-back episodes, Aaryn takes Annari to the family ranch she has long avoided, Alli makes a big career move, a ghost hunt stirs up tension, and an unexpected guest at the Watermelon Thump rattles Gabby.",null,"",135],
-  ["2026-12-30","21:00","Wife Swap: RH Edition","S2 E1\u20132 \u00b7 Nine Kids and a Baby Gorgeous / Mommy Cheerest","ok","Lisa Barlow and Angela Oakley swap lives in the two-episode premiere."],
-  ["2027-01-06","21:00","Wife Swap: RH Edition","S2 E3 \u00b7 There's No Crying in Trapeze!","ok","Featuring Gina Kirschenheiter."],
-  ["2027-01-13","21:00","Wife Swap: RH Edition","S2 E4 \u00b7 Everything's Running Smoothie","ok","Featuring Stephanie Hollman."],
-  ["2027-01-19","","RHONJ","S15 premiere \u00b7 time not announced","ok",""],
-  ["2027-01-20","21:00","Wife Swap: RH Edition","S2 E5 \u00b7 Ranch Realness","ok","Featuring Phaedra Parks."],
-  ["2027-01-27","21:00","Wife Swap: RH Edition","S2 E6 \u00b7 9021-Oh No \u00b7 finale","ok","Featuring Crystal Kung-Minkoff."]
+  ["2026-12-30","21:00","Wife Swap: RH Edition","S2 E1\u20132 \u00b7 Nine Kids and a Baby Gorgeous / Mommy Cheerest","rep","Lisa Barlow and Angela Oakley swap lives in the two-episode premiere."],
+  ["2027-01-06","21:00","Wife Swap: RH Edition","S2 E3 \u00b7 There's No Crying in Trapeze!","rep","Featuring Gina Kirschenheiter."],
+  ["2027-01-13","21:00","Wife Swap: RH Edition","S2 E4 \u00b7 Everything's Running Smoothie","rep","Featuring Stephanie Hollman."],
+  ["2027-01-19","","RHONJ","S15 premiere \u00b7 time not announced","rep",""],
+  ["2027-01-20","21:00","Wife Swap: RH Edition","S2 E5 \u00b7 Ranch Realness","rep","Featuring Phaedra Parks."],
+  ["2027-01-27","21:00","Wife Swap: RH Edition","S2 E6 \u00b7 9021-Oh No \u00b7 finale","rep","Featuring Crystal Kung-Minkoff."]
 ];
 const PREMIERES = [
-  {date:"2026-12-30",time:"21:00",show:"Wife Swap: RH Edition",title:"Wife Swap: The Real Housewives Edition S2",when:"9:00 PM · two-episode premiere, then Wednesdays",st:"ok",
+  {date:"2026-12-30",time:"21:00",show:"Wife Swap: RH Edition",title:"Wife Swap: The Real Housewives Edition S2",when:"9:00 PM · two-episode premiere, then Wednesdays",st:"rep",
    eps:[["Dec 30","Lisa Barlow and Angela Oakley"],["Jan 6","Gina Kirschenheiter"],["Jan 13","Stephanie Hollman"],["Jan 20","Phaedra Parks"],["Jan 27","Crystal Kung-Minkoff · finale"]]},
-  {date:"2027-01-19",time:"",show:"RHONJ",title:"The Real Housewives of New Jersey S15",when:"Time not announced yet",st:"ok",
+  {date:"2027-01-19",time:"",show:"RHONJ",title:"The Real Housewives of New Jersey S15",when:"Time not announced yet",st:"rep",
    eps:[["Cast","Teresa, Melissa and Dolores, plus five new Housewives"]]}
 ];
 const EVENTS = [ /* ISO date or text, name, detail, st, source URL */
@@ -188,7 +188,7 @@ const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD).
   ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-12"],
   ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-12"],
   ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-12"],
-  ["Summer House S11","Filmed this summer, with a Below Deck Med crossover; 2027, no date yet","ok","https://www.bravotv.com/the-daily-dish/below-deck-mediterranean-summer-house-crossover-preview-video-details","2026-12-12"],
+  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-12"],
   ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-12"],
   ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24, so no new Southern Charm that night; New Year's week not on the grid yet","ok","https://www.bravotv.com/schedule","2026-12-12"]
 ];
