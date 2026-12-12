@@ -439,7 +439,7 @@ class TheStyles(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
-        cls.css, cls.motion, cls.page, cls.js = read("src", "ui", "schedule.css"), read("src", "ui", "motion.css"), read("src", "pages", "home.html"), read("src", "ui", "home.js")
+        cls.css, cls.motion, cls.page, cls.js = read("src", "ui", "home.css"), read("src", "ui", "motion.css"), read("src", "pages", "home.html"), read("src", "ui", "home.js")
         cls.dark = "".join(re.findall(r"@media \(prefers-color-scheme:dark\)\{(.*?)\n\}", cls.css, re.S))
 
     def test_the_ring_is_drawn_in_dark_only(self):
@@ -452,9 +452,10 @@ class TheStyles(unittest.TestCase):
         self.assertEqual(self.css.count("animation:tglow"), 1)
 
     def test_reduced_motion_stops_the_ring_and_the_pulse(self):
-        """The switch is the last motion rule in the last file of /assets/site.css, and it takes every animation."""
+        """The switch is the last motion rule in /assets/site.css. It is !important and the homepage's own styles (home.css,
+        loaded after it since Afterglow step 4) never are, so it still takes every animation."""
         self.assertIn("@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}", self.motion)
-        self.assertNotIn("!important", self.css[self.css.index("the Tonight card"):self.css.index(".live-tag{")])
+        self.assertNotIn("!important", self.css)
         self.assertIn('behavior: reduce ? "auto" : "smooth"', self.js)
 
     def test_the_old_ring_of_cyan_violet_and_pink_is_gone(self):
@@ -485,7 +486,9 @@ class TheStyles(unittest.TestCase):
 
     def test_with_no_script_the_earlier_days_are_not_offered(self):
         """Their cards are drawn by the script (Past 7 days), so with JavaScript off those tiles would lead nowhere."""
-        self.assertRegex(self.page, r"<noscript><style>[^<]*\.old\{display:none\}[^<]*</style></noscript>|<noscript><style>[^<]*,\.old\{display:none\}")
+        style = re.search(r"<noscript><style>([^<]*)</style></noscript>", self.page).group(1)
+        hidden = [sel for sels, body in re.findall(r"([^{}]+)\{([^{}]*)\}", style) if body.strip() == "display:none" for sel in sels.split(",")]
+        self.assertIn(".old", hidden)
 
 
 # ------------------------------------------------------------------------------------------------- in a browser

@@ -735,6 +735,15 @@ class _Theme:
         k = float(str(self.t["icm"]).rstrip("%")) / 100
         return "#%02x%02x%02x" % tuple(round(v * k) for v in _rgba(c1)[:3])
 
+    def tabs(self, fg, over=None):
+        """The lowest ratio of fg on the tab bar: the solid surface, --tb strong, over black and over white. over: the picked tab's fill."""
+        out = []
+        for back in ([0, 0, 0, 1], [255, 255, 255, 1]):
+            s = _over(_rgba(self.t["solid"])[:3] + [float(str(self.t["tb"]).rstrip("%")) / 100], back)
+            s = _over(_rgba(over), s) if over else s
+            out.append(ratio(_over(_rgba(fg), s), s))
+        return min(out)
+
     def solid(self, fg, tint):                 # words on a tint over the theme's solid surface: nothing behind shows through
         s = _over(_rgba(tint), _rgba(self.t["solid"]))
         return ratio(_over(_rgba(fg), s), s)
@@ -824,6 +833,14 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
     if hol_light:
         add("other", "Christmas page: Iconic chip, red", AA_TEXT,
             lambda x: x.low(x.hol["accent"], lambda b: _over(_rgba(x.hol["accent"])[:3] + [.08], x.on_card(b)), x.xmas))
+    # Afterglow step 4: the tab bar floats over whatever the page scrolls under it, and its glass lets --tb's rest of that
+    # through. So its words are measured over the two ends of what can be there: black and white.
+    add("other", "Tab bar: a tab's words and icon, over the darkest and the brightest a page can put under it", AA_TEXT, lambda x: x.tabs(x.t["mute"]))
+    add("other", "Tab bar: the picked tab", AA_TEXT, lambda x: x.tabs(x.t["ink"], x.t["track"]))
+    add("other", "More sheet: a link", AA_TEXT, lambda x: x.flat(x.t["ink"], x.t["solid"]))
+    bar = lambda x: (lambda b: _over(_rgba(x.t["bar"]), b))
+    add("other", "The logo's second word on the top bar, pink end", AA_TEXT, lambda x: x.low(x.t["accent"], bar(x)))
+    add("other", "The logo's second word on the top bar, violet end", AA_TEXT, lambda x: x.low(x.t["accent2"], bar(x)))
     add("other", "Keyboard focus ring against the page", AA_LARGE, lambda x: x.low(x.t["focus"], x.page))
     return rows
 

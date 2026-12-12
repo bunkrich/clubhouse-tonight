@@ -106,18 +106,27 @@
     track(this.getAttribute("data-track"), { on: past, view: view });
   });
 
-  /* the day strip: a tile jumps to its day's card. An earlier day has no card yet, so Past 7 days is turned on first */
-  $("days").addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest(".dt") : null;
-    if (!a) return;
-    e.preventDefault();
-    var id = a.getAttribute("href").slice(1), go = function () {
+  /* Go to one night's card, by its id ("n-2026-12-14"). An earlier day has no card yet, so Past 7 days is turned on first.
+     Everything that moves between nights calls this: the day strip, Past 7 days in the More sheet, and one day a swipe
+     (a later feature, D-32: it only has to work out which night is next and call goNight). */
+  var goNight = function (id) {
+    var go = function () {
       var to = $(id);
       if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
     };
     if ($(id)) return go();
     past = true; vt(function () { draw(false); go(); });
+  };
+  /* the day strip: a tile jumps to its day's card */
+  $("days").addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".dt") : null;
+    if (!a) return;
+    e.preventDefault();
+    goNight(a.getAttribute("href").slice(1));
   });
+  /* Past 7 days in the More sheet (#past, from any page): the earlier nights come on and the page goes to the oldest one */
+  var toPast = function () { if (location.hash === "#past") { var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1)); } };
+  addEventListener("hashchange", toPast); toPast();
 
   /* folds stay open between visits */
   var openIds = []; try { openIds = JSON.parse(localStorage.getItem("bravoOpen") || "[]"); } catch (e) { }

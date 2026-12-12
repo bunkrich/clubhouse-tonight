@@ -58,6 +58,7 @@ Light values sit in `:root`; dark values sit in `@media (prefers-color-scheme: d
 | `--rline`, `--rsh` | white 95%, a white top edge and a soft violet drop | white 11%, a faint top edge and a dark drop | A show row's border and shadow |
 | `--icm` | `55%` | `100%` | A show's icon, its bar on the Tonight card's timeline and its dot in the day strip: the show's colour mixed this far towards black. Darker in light mode, the neon colour itself in dark |
 | `--tt` | `36%` | same | The day strip: how strong today's tile wears tonight's two colours, over the tile's card colour |
+| `--tb` | `86%` | same | The tab bar: how solid its glass is. The rest is the page behind it, blurred. Its words are measured over black and over white behind it, the two ends of what a page can scroll under it |
 | `--nw` | `12%` | same | The Tonight card: how strong its tint of the first and the last show's colour is. The canvas draws 20%; at 20% a red heading and two status pills fail contrast on some shows' tints, so the contrast check holds it to 12% |
 | `--pill`, `--pill-line` | white 60%, ink 20% | `rgba(8,5,28,.35)`, white 24% | The season pill beside a show's name |
 | `--mesh1/2/3` | pink `#ff4fae`, cyan `#4dc9ff`, violet `#a67aff` | same, stronger | The three lights behind every page |
@@ -117,12 +118,20 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 
 ## 4. Components
 
-### 4.1 The shared header
-- One bar on every page, sticky and frosted: the mark, the word "Clubhouse", and a **Tonight / Extras** switch (option A, D-18).
+### 4.1 The shared header and the site's links
+- One bar on every page, sticky and frosted: the mark and the words "Clubhouse **Tonight**" (the second word pink to violet). It is the way home.
 - The mark is the site icon's TV and play button, drawn dark on a pink-to-amber tile (D-19).
-- Section jumps sit under the bar on a phone (they scroll sideways) and on the bar's own line from 900 px. Homepage: This week / Coming up / Lineup / Sources.
-- **The bar reaches the top of the screen** (D-23). It starts in the page colour, which is the colour a phone paints behind its clock and battery, and turns to frosted glass on the way down, so the two read as one. The bar, the page's sides and the footer keep clear of the notch and the home bar (`env(safe-area-inset-*)`).
-- A jump must land its heading just below the bar, every time. The page measures the real bar height (`--barH`). Don't hard-code header heights.
+- **The site's links are one list, written into every page as real links, with two looks** (Afterglow step 4, D-32):
+  - **Phone and tablet (under 900 px): a tab bar that floats at the foot of the screen.** Five tabs, an icon over an 11 px word: Tonight, Week, Coming up, Extras, More. Glass (`--tb`), 30 px corners, 12 px in from the sides and up from the home indicator (`env(safe-area-inset-bottom)`). A tab is 50 px tall. The page it stands for is `--ink` on a `--track` pill; the rest are `--mute`.
+  - **From 900 px: no tab bar.** The same list is a row of links in the top bar: This week, Coming up, WWHL, Holidays, Extras, More. No icons, and no Tonight (the mark is the way home).
+- **Week and Coming up jump down the homepage** (`/#week`, `/#coming`). The homepage stays one long page; there is no separate Week or Coming up screen.
+- **More is a link to the footer's links** (`#menu`). Where the browser has popovers, the shared script lifts that same list into a sheet: above the tab bar on a phone, under More in the bar from 900 px. Esc, a tap outside or a second tap on More closes it. With JavaScript off, or in an older browser, More jumps to the footer. Nothing is written twice.
+- **The Bravo / Peacock switch sits at the right end of the bar, on the homepage only**: it is the one page with two views.
+- The tab icons are one drawing in the stylesheet, never in the page: every page has a 12,000-byte budget.
+- An Extras page lists the Extras pages on a second row under the bar (it scrolls sideways on a phone).
+- **The bar reaches the top of the screen** (D-23). It starts in the page colour, which is the colour a phone paints behind its clock and battery, and turns to frosted glass on the way down, so the two read as one. The bar, the page's sides, the tab bar and the footer keep clear of the notch and the home bar (`env(safe-area-inset-*)`). The bar's glass is a layer of its own (`.bar::before`): a blur on the bar itself would trap the tab bar inside it.
+- A jump must land its heading just below the bar, every time. The page measures the real bar height (`--barH`). Don't hard-code header heights. The foot of the page and a link reached with the keyboard keep clear of the tab bar.
+- The swipe between nights is a later feature (D-32). `goNight(id)` in `src/ui/home.js` is the one place that moves the page to a night; a swipe calls it.
 
 ### 4.2 Peacock actions
 There are exactly three Peacock states. Each has one look, used everywhere:
@@ -141,7 +150,7 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 
 ### 4.3 Buttons, switches and chips
 - `.btn` is a glass pill. `.btn.p` is the one main action on a page, filled cyan to violet. Most pages have none. A card of equal choices (the calendar card: Apple Calendar, Google Calendar, Copy link) uses plain buttons only.
-- A switch (`.area`, `.seg`) shows the picked side filled cyan to violet with dark letters. A pressed chip looks the same.
+- A switch (`.seg`) shows the picked side filled cyan to violet with dark letters. A pressed chip looks the same.
 - Text links (`.txt`: "All episodes", "All guests") are `--link` with a small line icon. **Inside a show row** the same link is a small pill, 30 px tall, edged and tinted in the show's colour, with plain `--ink` words: a coloured link on a colour wash cannot pass contrast.
 - A show's name is a link wherever the site has a page for that show (premiere cards, Recent premieres, the lineup). No page, plain text.
 - Visible height is 32 to 44 px; the **tap target is always 44 px** (padded with `::after` when the pill is smaller). Neighbours' targets may meet but never overlap.
@@ -222,7 +231,7 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - Messages: a quiet inline bar. Failures say so: a failed copy shows a selectable link, and, as in v1, offline shows "Offline · saved <date>" and an unsaved page offline gets the offline page, never the homepage under another address.
 
 ### 4.10 Footer
-The same footer on every page: site links, the fan-made disclaimer, and the credit "Designed and built by Brent Unkrich · Vibe coded with Claude".
+The same footer on every page: the site's other links (`#menu`, the list the More sheet shows), the fan-made disclaimer and the source credit. No personal credit: that lives on `/about`. On a phone the footer ends well above the tab bar.
 
 ---
 
@@ -275,7 +284,7 @@ The same footer on every page: site links, the fan-made disclaimer, and the cred
 - [ ] No sideways scrolling at 430 px
 - [ ] Works with JavaScript off, with reduced motion and with reduced transparency (glass turns solid, blur stops)
 - [ ] Failures say so (section 4.9)
-- [ ] Section jumps land correctly at 430 px
+- [ ] Section jumps land correctly at 430 px, and the last line of the page clears the tab bar
 
 ## 9. Before you ship
 

@@ -23,7 +23,7 @@
   --pkm1:#ff4fae; --pkm2:#ffbe00; --pkm3:#ff8c00; --pkw:18%; --hm1:#e63246; --hm2:#1eaa6e; --hw:16%; --lw1:18%; --lw2:12%; /* the glow in the Peacock view, on the Christmas page, on a show's own page */
   --rbase:rgba(255,255,255,.7); --wash2:rgba(255,255,255,.62); --wstop:46%; --rline:rgba(255,255,255,.95); --rsh:inset 0 1px 0 #fff,0 12px 22px -16px rgba(70,40,140,.6); /* a show row: the veil under its wash (it keeps the page's glow from showing through), where the wash fades to, its edge and its shadow */
   --ws:30%; --icm:55%; --pill:rgba(255,255,255,.6); --pill-line:rgba(26,16,51,.2); /* how strong a row's wash starts; a show's icon is its colour mixed this far towards black (100% = the colour itself); the season pill */
-  --nw:12%; --tt:36%; --glow:.35; --tile:0 4px 10px -5px var(--c2); /* how strong the Tonight card's tint of its shows' colours is, and today's tile's in the day strip; glow strength (the logo, the Tonight card's edges); show-tile shadow */
+  --nw:12%; --tt:36%; --tb:86%; --glow:.35; --tile:0 4px 10px -5px var(--c2); /* how strong the Tonight card's tint of its shows' colours is, and today's tile's in the day strip; how solid the tab bar's glass is; glow strength (the logo, the Tonight card's edges); show-tile shadow */
   --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(60,30,120,.10);
   --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;

@@ -157,14 +157,14 @@ class TheBuiltPage(unittest.TestCase):
         css = read(FOLDER, "assets", "site.css")
         rule = lambda sel: re.search(r"(?:^|})" + re.escape(sel) + r"\{([^}]*)\}", css).group(1)
         self.assertIn("padding-top:env(safe-area-inset-top)", rule(".bar"))
-        self.assertIn("linear-gradient(var(--bg),transparent)", rule(".bar"))
+        self.assertIn("linear-gradient(var(--bg),transparent)", rule(".bar::before"))   # the bar's glass is a layer of its own since Afterglow step 4
         self.assertIn("position:sticky;top:0", rule(".bar"))
         for side in ("left", "right"):
             self.assertIn("env(safe-area-inset-%s)" % side, rule(".wrap"))
         self.assertIn("env(safe-area-inset-bottom)", rule(".foot"))
 
     def test_countdown_numbers_glow_in_dark_only(self):
-        css = read(FOLDER, "assets", "site.css")
+        css = read(FOLDER, "assets", "home.css")
         dark = re.findall(r"@media \(prefers-color-scheme:dark\)\{\.count b\{([^}]*)\}\}", css)
         self.assertEqual(len(dark), 1)
         self.assertIn("color:var(--c1,var(--ink))", dark[0])

@@ -101,4 +101,22 @@ loc.reload();
 var go = function () { navigator.serviceWorker.register("/sw.js").catch(function () { }); };
 d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
+var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went;
+if (more && mb && more.showPopover) {
+mb.addEventListener("click", function (e) {
+e.preventDefault();
+if (more.popover || e.timeStamp - shut < 60) { if (more.matches(":popover-open")) more.hidePopover(); return; }
+more.style.setProperty("--mr", innerWidth - mb.getBoundingClientRect().right + "px");
+more.popover = "auto"; more.showPopover();
+});
+more.addEventListener("toggle", function (e) {
+var open = e.newState === "open";
+mb.setAttribute("aria-expanded", String(open));
+if (open) return more.querySelector("a").focus();
+shut = e.timeStamp; more.removeAttribute("popover");
+if (!went && more.contains(d.activeElement)) mb.focus();
+went = 0;
+});
+more.addEventListener("click", function () { if (more.popover) { went = 1; more.hidePopover(); } });
+}
 })();

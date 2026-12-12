@@ -335,6 +335,16 @@ Claude recommended these; Brent agreed to all nine.
   4. **New words: "All three".** The pill ("Starts in 20 min"), the timeline and the Peacock line ("Both land on Peacock tomorrow at 6 AM"). Parity lists them as new v2-only lines. The pill counts down each minute. The timeline covers shows that start before midnight; a 3:00 AM WWHL stays in its row.
   5. **Quiet night: "Plain card now, rest in step 7".** Step 3: no ring, no glow, "Tonight" in plain text, and today's "Nothing new tonight" line. The next-episode row and the new sentences wait for step 7.
 - **Not decided.** Everything listed under "Claude's calls" in the build log's step 3 entry: the pill's other wordings ("On now" with no end time, "Next in…"), "this morning" after midnight, the card tint held to 12% by the contrast check, 11 px as the smallest text, 14 tiles in place of the canvas's 15, and the Peacock view's Today card wearing its shows' colours. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
+
+### D-32. Afterglow step 4: the tab bar jumps down the page, on every page; the swipe is a later feature (Dec 11, 2026)
+
+- **How it was asked.** After step 3, Claude asked in a pop-up what to build next. Brent picked "Build step 4". Before building, Claude put three more questions in a pop-up. Brent picked the first option for two and wrote his own answer for the third.
+- **Decision.**
+  1. **Next step: step 4.** The Bravo / Peacock switch in the top bar, the bottom tab bar and the More sheet, as a fourth draft PR built on step 3 and aimed at `v2`.
+  2. **Tabs: "Jump down the page".** The homepage stays one long page. The Week and Coming up tabs scroll to those sections. Every tab is a real link and works with JavaScript off. No separate Week or Coming up screen, so no page address changes.
+  3. **Where: "Every page".** The homepage, the show pages, WWHL, Extras, About and the rest get the same tab bar on phones. Desktop gets no tab bar: the header carries the links, with a labelled More.
+  4. **The swipe between nights: a later feature.** Brent's words: "can we mark it as a feature for later, so build it for that feature to be added later cleanly". Step 4 does not build it. What it leaves ready: one function, `goNight(id)` in `src/ui/home.js`, is the only place that moves the page to a night. The day strip and the Past 7 days link both go through it, so a swipe only has to call it. It is logged in Notion as an idea.
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 4 entry: the Bravo / Peacock switch showing in the top bar on the homepage only; which links the More sheet holds and their words; no header link for Sources or Lineup; the tab bar turning into header links at 900 px; 11 px tab labels; the logo's second word in colour; moving the homepage-only styles into their own file to stay inside the size budgets. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)

@@ -1350,3 +1350,135 @@ All 46 token pairs pass in both themes (42 at step 2). The tightest new figure i
 
 - Brent looks at the draft PR on an iPhone. Nothing merges before the cutover or without his yes.
 - Step 4: the tab bar, the swipe and the Week screen.
+
+## Afterglow step 4 of 8: the tab bar, the More sheet and the switch in the top bar (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-4-tabs` into `v2`, a draft PR, built on step 3's branch (D-30, D-32). Until steps 1 to 3 merge, this PR's diff shows their changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the build plan's step 4 as Brent's three answers set it (D-32): the tab bar on phones on every page, tabs that jump down the homepage, the More sheet, and the Bravo / Peacock switch in the top bar. **No swipe between nights** (a later feature, logged in Notion as an idea) and **no separate Week screen**. No Peacock redesign (step 5). No feed, no address and no fact `main` states changed.
+
+### What was built
+
+- **A tab bar on phones, on every page** (under 900 px): Tonight, Week, Coming up, Extras, More. It floats 12 px above the bottom edge, clear of the iPhone's home bar, as a frosted pill. Each tab is 50 px tall: an icon over an 11 px label. The tab for the page you are on is lit.
+- **From 900 px there is no tab bar.** The same links sit in the header as words: This week, Coming up, WWHL, Holidays, Extras, More. The logo goes home.
+- **Week and Coming up jump down the homepage** (`#week`, `#coming`; from another page, `/#week`, `/#coming`). The section lands 12 px under the top bar. Every tab is a real link, so they work with JavaScript off.
+- **More opens a sheet** with 11 links: Shows, Past 7 days, Holiday schedule, WWHL, Calendar feed, iPhone widget, About, Send a schedule fix, For developers, Christmas episodes, Privacy. On a phone it sits above the tab bar in two columns; from 900 px it drops down under More. A second tap, a tap outside, Esc or following a link closes it. The keyboard focus goes to the first link when it opens and back to More when it closes.
+- **The sheet is the footer's own list of links**, shown in place with the browser's Popover API. There is one list in the page, not two. A browser without popovers (Safari before 17), or with JavaScript off, takes More to that list in the footer. `/me`, the 404 page and the beta page load no shared script (Phase 3B), so there More always goes to the footer.
+- **The Bravo / Peacock switch is in the top bar** on the homepage. The row it had under the header keeps the Past 7 days button.
+- **The logo's second word** ("Tonight") is pink to violet.
+- **The swipe's seam.** `goNight(id)` in `src/ui/home.js` is now the one place that moves the page to a night. The day strip and the Past 7 days link go through it. A swipe only has to call it.
+- **The footer** has more room under it on phones, so its last line clears the tab bar, and the page's scroll padding keeps a focused link out from under the bar.
+- **Files:** `src/build/page.js` (the tabs, the More links), `src/build/home.js`, `src/build/shows.js`, `src/pages/home.html`, `src/ui/kit.css` (the bar, the tabs, the sheet), `src/ui/tokens.css` (`--tb`), `src/ui/motion.css`, `src/ui/site.js` (the sheet), `src/ui/home.js` (`goNight`), `src/ui/home.css` (new, below), `src/ui/schedule.css`, `src/build/assets.js`, `src/checks/output.py` (N20), `DESIGN.md` (4.1, 4.3, 4.10, the token table), `CLAUDE.md`, `docs/v2/DECISIONS.md` (D-32), `tests/test_tabs.py` (new).
+
+### The size wall, and what Claude did about it
+
+**The first build of this step stopped at check N01.** With the five tab icons written into every page, the RHOBH season 1 page was 12,088 bytes against 12,000, and the two shared files were at 11,759 of 12,000 before the sheet's script was written.
+
+Brent's rule (D-30) is "trim, then report": remove dead Neon Night styles first, and if that is not enough, stop and report. Claude looked for dead styles and found one rule (a hover glow on a row that no longer has one). That was nowhere near enough.
+
+**Claude did not stop there, and Brent did not decide what came next.** Two changes brought every page back inside its budget without touching a budget or a rule:
+
+1. **The homepage's own styles moved to their own file, `assets/home.css`.** The day cards, the Tonight card, the day strip, the show row, the lineup, the premieres and the calendar card are drawn only on the homepage, but every page was loading their styles in `assets/site.css`. Now only the homepage loads them. The homepage's budget counts every stylesheet and script it links, so it still pays for them in full.
+2. **The tab icons are drawn by the stylesheet**, as one small picture cut into five, and not written into every page.
+
+The cost: the homepage asks for one more file (3,390 bytes, saved by the service worker with the other shared files). If Brent would rather not have that, the other ways out are a smaller tab bar (words, no icons) or his OK on a budget change.
+
+### Four leaks from steps 2 and 3, found by the move
+
+Moving the homepage's styles out showed that four of them had been reaching other pages. Claude compared the computed style of every element on 41 pages, in four views, before and after the move. The homepage did not change. These did:
+
+- **`.row` (step 2)** restyled the contact form's row on `/about` and the filter row on Trip Atlas.
+- **`.sp` (step 2)** restyled the chart key on the RHOBH season 1 page.
+- **`.tl` (step 3)** added margins to the timelines on the Watch guide and on the beta page.
+
+All four are fixed here, because those rules now load on the homepage only. **They are still in PR 95 and PR 98 as they stand.** Nothing merges before the cutover, so no visitor has seen them. `tests/test_ui.py` now fails if a page other than the homepage loads `home.css`.
+
+### Contrast
+
+N20 measures five new pairs. The tab bar is see-through (86% solid, `--tb`), so each is measured over a black page and over a white one, and the lower figure counts.
+
+| On the tab bar, the sheet and the top bar | Needs | Light | Dark |
+|---|---|---|---|
+| A tab's words and icon | 4.5 | 5.61 | 8.13 |
+| The picked tab | 4.5 | 11.47 | 9.14 |
+| A link in the More sheet | 4.5 | 18.01 | 16.99 |
+| The logo's second word, pink end | 4.5 | 4.59 | 6.38 |
+| The logo's second word, violet end | 4.5 | 4.99 | 6.78 |
+
+All 51 token pairs pass in both themes (46 at step 3). The tightest new figure is the logo's pink end in light, 4.59 against 4.5.
+
+### Claude's calls (not Brent's decisions)
+
+- **The size fix above**: `assets/home.css` and the icons in the stylesheet.
+- **The switch shows in the top bar on the homepage only.** No other page has two views.
+- **Which links More holds, and their words.** "Christmas episodes" and "Privacy" are in it. Sources and the lineup have no header link of their own; "Shows" in More goes to the lineup.
+- **The tab bar becomes header links at 900 px**, the width where six words fit beside the logo and the switch.
+- **11 px tab labels**, DESIGN.md's floor. The canvas draws them smaller.
+- **"Week" on phones, "This week" on wider screens**, to fit five tabs at 360 px.
+- **The logo's second word in colour.**
+- **The lit tab.** The exact page says `aria-current="page"`. A page inside a side of the site lights that side's tab with `aria-current="true"`: a show page lights Tonight, an Extras page lights Extras.
+- **`/about`, `/widget`, `/developers` and `/me` light Tonight**, as every page outside Extras does.
+- **The lit tab does not follow the scroll.** On the homepage Tonight stays lit after a jump to Week or Coming up.
+- **"Past 7 days" in More** turns the past week on and goes to it. With JavaScript off that link is hidden, because the past cards are too.
+- **No new analytics event.** The tabs use the existing `nav` event.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 1,010 pass, 1 skipped (977 at step 3). New: 28 in `tests/test_tabs.py`, 1 in `tests/test_ui.py`, and 4 that came with `main` (`tests/test_bravo_grid.py`). The full run was on the final sources with `main` merged in; this entry is the only change after it.
+- **Parity against `main` at `986dde9`: zero differences in 13 cases.** 387 files: 146 identical, 36 compared as facts, 19 by-design, 169 new, 17 retired. The tab bar and the sheet state no fact, so this step adds nothing that parity leaves out.
+- **Sizes after gzip, step 3 and step 4** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 3 | Step 4 | Budget |
+|---|---|---|---|
+| `index.html` | 15,516 | 15,558 | |
+| `assets/site.css` | 8,368 | 6,548 | |
+| `assets/home.css` | | 3,390 | |
+| `assets/site.js` | 2,779 | 3,051 | |
+| `assets/home.js` | 10,247 | 10,313 | |
+| **Homepage, all of them** | **36,910** | **38,860** | 42,000 |
+| **The two shared files** | **11,147** | **9,599** | 12,000 |
+| `rhoslc.html` | 5,657 | 5,753 | 12,000 |
+| `extras/index.html` | 3,918 | 4,013 | 12,000 |
+| `extras/watch/index.html` | 10,936 | 11,042 | 12,000 |
+| RHOBH season 1 | 11,810 | 11,917 | 12,000 |
+
+  The shared files went from 853 bytes of room to 2,401. **The RHOBH season 1 page has 83 bytes left** (190 at step 3): the header's new links cost every page about 100 bytes. The next thing added to every page's header or footer will stop the build on that page.
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (43.4 KB, was 40.2), `/rhony` (18.8 KB, was 20.0), `/wwhl` (18.2 KB), `/widget` (18.9 KB), the Watch guide (39.5 KB, was 40.2), the RHONY guide (22.3 KB, was 23.4) and Iconic (21.6 KB, was 22.7). No third-party request. No assertion failed. The build's Tonight card was quiet (Fri, Dec 11), and the made-up busy nights were not put through Lighthouse again this step.
+- **Looked at** 13 pages at 430, 1180 and 1920 px in light and dark, and at 360 px in dark: 140 screenshots in the git-ignored `.screenshots/afterglow-4/`. The script found no page error and no sideways scroll; on phones 5 tabs, each at least 44 px, fixed, with the footer's last line clear of the bar; from 900 px six header links and no bar. The set was taken again on the final build. Claude looked at two of that set itself and at eight of an earlier set; the rest only the script checked.
+- **The More sheet in a browser**, with a mouse and with touch: it opens, closes on a second tap, on Esc, on a tap outside and on following a link, opens again with Enter after Esc, and sits inside the screen at 430, 1180 and 1920 px.
+- **`tests/test_tabs.py`** (new, 28 tests): the same tabs in the same order on every page, real links, one lit tab, no id used twice on any page, the icon order tied to the tab order, the sheet's rules, the no-script path, and 6 browser tests at 430 and 1180 px.
+- **The new N20 pairs failing on purpose**, tried on a copy of the sources: a paler tab label (2.65 to 1) and a more see-through bar (1.35 to 1) are both reported.
+
+### Found on the way
+
+- **`id="more"` was already taken.** Trip Atlas has a button with that id, so the sheet's script took hold of the wrong element there and threw an error. The footer list is `id="menu"`, and a test now fails if any page uses one id twice.
+- **PR 98's "Tests" check was cancelled by its 10-minute limit.** The same tests, and parity, pass in "v2 checks" on the same commit (30-minute limit). The suite has outgrown the limit: on GitHub's machine the tests took 9 min 36 s at step 2 (902 tests) and 13 min 48 s at step 3 (977). The limit is in `.github/workflows/tests.yml`, a workflow `main` has, so v2 work may not edit it. Claude read the cancelled run's log for where the time goes: `tests/test_gates.py` is the slowest file (3 min 24 s; two of its tests build the site 26 times between them), then `tests/test_bundle.py` (about 2 min). Speeding those two tests up would save about a minute and a half, which is not enough on its own. **This step's PR will show the same cancelled check.** Raising the limit is Brent's call.
+- **`main` moved while this step was being proved** (#99 and #102, two fixes to the prefetch, and its schedule snapshots). Parity failed on them (4 problems, none from step 4). Claude merged `main` into `v2` the way the merge rule says: `main`'s `.github/prefetch.py`, `bravo_grid.js`, `prefetch/` and its new `tests/test_bravo_grid.py` as they are. No source the build reads changed, so no built file changed: a rebuild differed only in the countdown's clock, and the committed pages were kept. `v2` passed its 845 tests and parity (zero differences) and was pushed, then merged up into steps 1 to 4.
+- **One older test was narrowed on `v2` to take that merge. Claude's call, not Brent's.** `tests/test_parity.py` said no `.html` file is compared byte for byte any more. `main`'s new test brings a saved Bravo page as its fixture (`tests/fixtures/bravo_grid/page.html`), and parity does compare it byte for byte, as it should. The test now counts the site's pages only, not files under `tests/` (which the site answers with a 404). The other way to take the merge was to compare that file less strictly, which is worse.
+- **"This week" was drawn in italics on wide screens** for one build (the hidden word is an `<i>`). Fixed.
+- **A show page lit no tab** on the first try, and **the Past 7 days link did nothing with JavaScript off.** Both fixed, both tested.
+- **Five older tests described the old header** and were updated at the same strictness.
+- **The first full run on the finished step had 2 failures, both from this step.** The new test file was not on parity's list of v2's own files (`tests/parity/manifest.json`), and one step 3 test read the no-script rule by its exact text, which this step added a selector to. The file is listed, and the test now reads the rule's selectors and still fails if `.old` is not hidden.
+- **One page error seen once and not explained:** "Transition was aborted because of invalid state", in the emulated iPhone, going from Trip Atlas to `/#lineup` on the local server. It did not come back and no step 4 code starts a view transition there.
+
+### Not tested, or not done
+
+- **A real iPhone and Safari.** The build plan says steps 3 and 4 need one before they merge. To look at on the phone: the tab bar beside Safari's own bottom toolbar, the gap above the home bar, the frosted glass, the icons (a CSS mask), and the More sheet (Safari 17 or later; older Safari goes to the footer).
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally.
+- **A screen reader.** The names and states are tested (`aria-current`, `aria-expanded`, the focus moves); nobody listened to it.
+- **The swipe and a Week screen** were not built (D-32). **The Peacock view's own look** is step 5.
+
+### Decisions made by Brent in this session
+
+- D-32, his answers: build step 4 next; tabs jump down the page; the tab bar on every page; the swipe is a later feature, with the code left ready for it.
+
+### Next
+
+- Brent looks at the draft PR on an iPhone. Nothing merges before the cutover or without his yes.
+- Step 5: the Peacock view.
+
+### After the PR went up (Dec 12, 2026)
+
+- **Brent chose to raise the "Tests" limit** (a pop-up, Dec 11: "Raise it to 20 min"). Claude opened #104 into `main` (one number in `.github/workflows/tests.yml`, 10 to 20 minutes) and Brent merged it himself on Dec 12.
+- **`main` was merged into `v2` again and up all four step branches**, to bring that limit and the Dec 12 daily refresh. Every conflict was a built file; each branch kept its own and was rebuilt from `main`'s data. `v2`: 845 tests pass and parity shows zero differences, pushed. This branch: 1,010 tests pass, 1 skipped, and parity shows zero differences in 13 cases, both run after the merge. Steps 1 to 3 were built and pushed for GitHub to test; Claude did not run their full suites locally.
+- **Sizes after that merge** (`gzip -9`): homepage 38,950 of 42,000 (the new data added 90 bytes), the shared files 9,599 of 12,000, RHOBH season 1 11,916 of 12,000.

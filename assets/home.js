@@ -349,17 +349,22 @@ if (to && (past || to.getBoundingClientRect().top < 0)) to.scrollIntoView({ beha
 });
 track(this.getAttribute("data-track"), { on: past, view: view });
 });
-$("days").addEventListener("click", function (e) {
-var a = e.target.closest ? e.target.closest(".dt") : null;
-if (!a) return;
-e.preventDefault();
-var id = a.getAttribute("href").slice(1), go = function () {
+var goNight = function (id) {
+var go = function () {
 var to = $(id);
 if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
 };
 if ($(id)) return go();
 past = true; vt(function () { draw(false); go(); });
+};
+$("days").addEventListener("click", function (e) {
+var a = e.target.closest ? e.target.closest(".dt") : null;
+if (!a) return;
+e.preventDefault();
+goNight(a.getAttribute("href").slice(1));
 });
+var toPast = function () { if (location.hash === "#past") { var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1)); } };
+addEventListener("hashchange", toPast); toPast();
 var openIds = []; try { openIds = JSON.parse(localStorage.getItem("bravoOpen") || "[]"); } catch (e) { }
 d.querySelectorAll("details.fold").forEach(function (f) {
 if (openIds.indexOf(f.id) >= 0) f.open = true;

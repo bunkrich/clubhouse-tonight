@@ -115,7 +115,7 @@ class TheRow(unittest.TestCase):
             self.assertRegex(r.get("style"), r"^--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6}(;--n1:#[0-9a-f]{6})?$")
 
     def test_the_bar_and_the_wash_are_drawn_from_the_shows_colour(self):
-        with open(os.path.join(ROOT, "src", "ui", "schedule.css"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "src", "ui", "home.css"), encoding="utf-8") as f:   # the row is the homepage's alone (Afterglow step 4)
             css = f.read()
         self.assertIn(".row>button::before{content:\"\";align-self:stretch;border-radius:3px;background:var(--c1)}", css)
         self.assertRegex(css, r"\.row\{[^}]*background:var\(--rbase\) linear-gradient\(90deg,color-mix\(in srgb,var\(--c1\) var\(--ws\),transparent\),var\(--wash2\) var\(--wstop\)\)")

@@ -67,7 +67,7 @@ const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m
 const head = (m, build) => ({
   build, slug: m.slug, title: esc(m.title), desc: esc(m.desc), og: esc(m.og),
   ld: m.ld.map(b => `<script type="application/ld+json">${b}</script>`).join("\n"),
-  header: page.header({ area: "tonight" }), footer: page.footer(), updated: updated(m), answer: answer(m.ans),
+  header: page.header({ area: "tonight", page: m.slug === "holiday-schedule" ? "holiday" : m.slug }), footer: page.footer(), updated: updated(m), answer: answer(m.ans),
 });
 
 /** A show's page, or the WWHL page. */

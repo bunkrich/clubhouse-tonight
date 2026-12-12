@@ -29,6 +29,9 @@ const EXTRAS = [   // v1's "Clubhouse Extras" drawer, link for link
   ["/extras/watch/christmas/", "Christmas episodes: the 8 to watch"], ["/extras/watch/", "Where to start watching"], ["/extras/trips/", "Housewives trip map"],
   ["/extras/episodes/rhobh/season-1/", "RHOBH Season 1 episode guide"], ["/extras/", "All Extras"],
 ];
+/* The Bravo / Peacock switch. It sits in the bar (Afterglow step 4); src/ui/home.js finds it by its class. */
+const SWITCH = '<div class="seg" role="group" aria-label="Where you watch"><button type="button" data-v="bravo" aria-pressed="true" data-track="view_switch">Bravo</button>' +
+  '<button type="button" class="pkopt" data-v="peacock" aria-pressed="false" data-track="view_switch">Peacock</button></div>';
 const LEGEND = { ok: "confirmed by Bravo or Peacock", li: "TV listing", rep: "press or fan report", chk: "sources disagree" };
 const strip = s => s.replace(/<\/?b>/g, "");
 const safeB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");   // the changes log may bold a show's name, and nothing else
@@ -100,11 +103,11 @@ function render(o) {
   const icons = `<svg class="spr" aria-hidden="true">${names.map(n => `<symbol id="i-${n}" viewBox="0 0 24 24"><path d="${looks.icon(n)}"/></symbol>`).join("")}</svg>`;
   return page.fill(fs.readFileSync(path.join(__dirname, "..", "pages", "home.html"), "utf8"), {
     build: o.build, desc: o.desc, seo: o.seo, updated: all.UPDATED, updatedShort: md(all.UPDATED), today: dmd(day),
-    header: page.header({ area: "tonight", wide: true, jumps: [["This week", "#week"], ["Coming up", "#coming"], ["Lineup", "#lineup"], ["Sources", "#about"]] }),
+    header: page.header({ area: "tonight", wide: true, home: true, end: SWITCH }),
     h1: w.h1, lede: w.lede, weekLabel: w.label, clock: ICO.clock, days: S.days(now, "bravo", false),
     premieres, comingFolds: radar + reunion + events, noteFolds: changed + after + history,
     lineupTitle: w.lineup, lineup: S.lineup(now, "bravo"), aboutFolds: covered + sources + extras,
-    footer: page.footer({ wide: true }), data, icons,
+    footer: page.footer({ wide: true, home: true }), data, icons,
   });
 }
 

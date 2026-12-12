@@ -6,8 +6,6 @@
 .chev{transition:transform .25s var(--ease),translate .25s var(--ease),rotate .25s var(--ease)}
 .txt,.shl{text-decoration:underline transparent;text-underline-offset:6px;transition:.25s var(--ease)}
 :active>.badge{transform:scale(.92)}
-[aria-expanded=true]+.panel{transition:opacity .35s var(--ease),translate .35s var(--ease)}
-@starting-style{[aria-expanded=true]+.panel{opacity:0;translate:0 -8px}}
 @supports (interpolate-size:allow-keywords){
   :root{interpolate-size:allow-keywords}
   ::details-content{block-size:0;overflow:clip;overflow-clip-margin:6px;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
@@ -15,7 +13,6 @@
 }
 @media (hover:hover){
   .card:hover::after{opacity:1}
-  .row:not(:has(>[aria-expanded=true])):hover::before{opacity:.6}
   :hover>.badge{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 7px var(--c1))}
   [aria-expanded=false]:hover .chev,details:not([open])>summary:hover .chev{translate:0 3px}
   .txt:hover,.shl:hover{text-decoration-color:currentColor;text-underline-offset:3px}
@@ -25,4 +22,4 @@
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* "reduce transparency": every glass surface turns solid and stops blurring. Last, so no component rule outranks it. */
-@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid)}.bar,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.tabs,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}

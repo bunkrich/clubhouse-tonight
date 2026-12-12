@@ -183,14 +183,14 @@ class N01Sizes(Base):
 
     def test_the_homepage_counts_its_shared_css_and_js(self):
         total, parts = output.home_weight(self.site)
-        self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
+        self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/home.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
         self.assertEqual(total, sum(gz(self.p(x)) for x, _ in parts))
         self.assertLess(total, 42_000)
         with self.changed("assets/home.js", lambda s: s + "/* " + filler(30_000) + " */"):
             found = [f for f in output.sizes(self.site) if f[1] == "index.html"]
             self.assertEqual(len(found), 1, "the page alone fits; with its shared files it must not")
             self.assertRegex(found[0][4], r"^N01 index\.html: the homepage is \d\d,\d{3} bytes compressed with its shared files "
-                                          r"\(assets/site\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
+                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
             self.assertGreater(found[0][2], 42_000)
             self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 42,000 bytes", [found[0][4]],
                       re.compile(r"^N01 index\.html: the homepage is "), row="N01 homepage total")
@@ -1031,6 +1031,9 @@ class N20Contrast(Base):
         card = [x for x in mine if x["what"].startswith(("Tonight card:", "Day strip:"))]
         self.assertEqual(len(card), 4, "the Tonight card's pill and timeline and the day strip (Afterglow step 3, D-31): the mockups have none of them")
         mine = [x for x in mine if x not in card]
+        bar = [x for x in mine if x["what"].startswith(("Tab bar:", "More sheet:", "The logo's second word"))]
+        self.assertEqual(len(bar), 5, "the tab bar, the More sheet and the logo's coloured word (Afterglow step 4, D-32): the mockups have none of them")
+        mine = [x for x in mine if x not in bar]
         self.assertEqual(len(mine), len(rows))
         heading = 0
         for a, b in zip(mine, rows):
