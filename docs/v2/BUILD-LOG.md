@@ -1485,7 +1485,7 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 
 ## Afterglow step 5 of 8: the Peacock view (Dec 12, 2026)
 
-- **Branch / PR:** `afterglow-5-peacock` into `v2`, a draft PR, branched off `v2` at `c12bbc0` (steps 1 to 4 merged, D-33, and `main` merged in first), then moved to `a4632e5` when `main`'s Dec 12 prefetch snapshot was merged into `v2` (only `prefetch/` changed; the build reads none of it). It merges only with Brent's yes.
+- **Branch / PR:** `afterglow-5-peacock` into `v2`, draft PR #105, branched off `v2` at `c12bbc0` (steps 1 to 4 merged, D-33, and `main` merged in first), then moved to `a4632e5` when `main`'s Dec 12 prefetch snapshot was merged into `v2` (only `prefetch/` changed; the build reads none of it). It merges only with Brent's yes.
 - **Scope:** Brent's step 5 decisions (D-34): the Peacock view's rows and what an open row holds. No feed, no address and no fact changed. Nothing from steps 6 to 8.
 
 ### What was built
