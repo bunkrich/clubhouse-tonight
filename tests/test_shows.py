@@ -160,6 +160,26 @@ class N01Size(Site):
             self.says("N01", "/rhony padded past the page budget", [m[-1] for m in output.sizes(self.site)], r"^N01 rhony\.html: [\d,]+ bytes compressed, over the 12,000 page budget$")
 
 
+class N02Titles(Site):
+    def test_every_show_in_the_data_gets_a_title_that_fits(self):
+        """A long-named show coming back (Below Deck Down Under was 63 characters) used to stop the whole build."""
+        import showpages
+        from src.data import loader
+        self.assertEqual(showpages.TITLE_MAX, output.TITLE_MAX, "the builder and the check must use one limit")
+        for show in loader.data(ROOT)["SHOWS"]:
+            self.assertLessEqual(len(showpages.page_title(show)), output.TITLE_MAX, show)
+
+    def test_a_title_that_already_fits_keeps_its_words(self):
+        import showpages
+        self.assertEqual(showpages.page_title("RHONY"), "RHONY Tonight: Next New Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("Small Town Trouble: Texas"), "Small Town Trouble: Texas – Next New Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("Below Deck Down Under"), "Below Deck Down Under Tonight: Next Episode, Time & Peacock")
+
+    def test_a_name_too_long_for_every_ending_still_stops_the_build(self):
+        import showpages
+        self.assertGreater(len(showpages.page_title("X" * 60)), output.TITLE_MAX)
+
+
 class N05JsonLd(Site):
     def test_the_tvseries_block_names_another_show(self):
         with self.changed("rhony.html", self.swap('"name": "The Real Housewives of New York City"', '"name": "TEST FIXTURE"')):

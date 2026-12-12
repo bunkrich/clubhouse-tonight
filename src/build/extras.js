@@ -216,7 +216,7 @@ function franchise(o, f) {
     lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, abbr: esc(f.abbr), badge: badge(key), short: esc(f.short.replace(/\.$/, "")), name: esc(f.name), status: esc(f.status),
     tiles: tile("Seasons", f.seasons) + tile("Episodes", f.episodes_fmt) + tile("Hours, every season", f.hours_fmt, "streaming, no ads") + tile("From our start", f.rec_hours_fmt, `hours, ${f.rec_episodes_fmt} episodes`),
     start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a></div>`,
-    other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p><a class="btn" href="/extras/watch/?f=${key}&amp;start=${f.other.start}#plan">Plan it</a></div>` : "",
+    other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p>${f.other.plan ? `<a class="btn" href="/extras/watch/?f=${key}&amp;start=s1#plan">Plan it</a>` : ""}</div>` : "",
     eras: f.eras.map(e => `<li style="flex:${e.to - e.from + 1}"><b>${esc(e.name)}</b><span>S${e.from}${e.to !== e.from ? "–" + e.to : ""}</span></li>`).join(""),
     seasons_line: `${f.seasons} ${f.seasons === 1 ? "season" : "seasons"}, ${f.episodes_fmt} episodes. Hours are streaming time without ads.`,
     rows: f.rows.map(row).join(""), stream: esc(f.stream),

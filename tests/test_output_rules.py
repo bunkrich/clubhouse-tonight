@@ -596,11 +596,30 @@ class N12OldAddresses(Base):
 
 
 class N14Stage(Base):
+    """Every test starts from a copy set up as the preview, whichever stage the repo itself is in, so these rules are
+    proved the same way before and after the cutover. test_this_repo holds the repo's own three parts together."""
+    GUARD = '\n    X-Robots-Tag = "noindex, nofollow"'
+
+    def setUp(self):
+        toml, stage = read(self.p("netlify.toml")), read(self.p("src/stage.json"))
+        self.addCleanup(write, self.p("netlify.toml"), toml)
+        self.addCleanup(write, self.p("src/stage.json"), stage)
+        write(self.p("src/stage.json"), json.dumps({"stage": "preview"}))
+        if self.GUARD not in toml:
+            first = re.compile(r'(\[\[headers\]\]\n  for = "/\*"\n  \[headers\.values\])')
+            toml, n = first.subn(lambda m: m.group(1) + self.GUARD, toml, count=1)
+            self.assertEqual(n, 1, "netlify.toml has no header rule for /*")
+            write(self.p("netlify.toml"), toml)
+        if not os.path.isdir(self.p("v2-design")):
+            write(self.p("v2-design/index.html"), "<!-- TEST FIXTURE -->")
+            self.addCleanup(shutil.rmtree, self.p("v2-design"), ignore_errors=True)
+        self.assertEqual(output.stage_guard(self.site), [], "the preview the tests start from must pass")
+
     def stage(self, value):
         return self.changed("src/stage.json", lambda s: json.dumps({"stage": value}))
 
     def no_guard(self):
-        return self.changed("netlify.toml", lambda s: re.sub(r'\n    X-Robots-Tag = "noindex, nofollow"', "", s, count=1))
+        return self.changed("netlify.toml", lambda s: s.replace(self.GUARD, "", 1))
 
     def test_a_preview_without_its_noindex_header(self):
         with self.no_guard():
@@ -628,8 +647,10 @@ class N14Stage(Base):
         with self.changed("src/stage.json", None):
             self.assertRegex(output.stage_guard(self.site)[0], r"^N14 src/stage\.json is missing or unreadable")
 
-    def test_today_it_is_a_preview(self):
-        self.assertEqual(output.stage(ROOT), "preview")
+    def test_this_repo(self):
+        """Was "today it is a preview". It holds on both sides of the cutover: a known stage, and all three parts agree."""
+        self.assertIn(output.stage(ROOT), ("preview", "live"))
+        self.assertEqual(output.stage_guard(ROOT), [])
 
 
 class N16Noindex(Base):
