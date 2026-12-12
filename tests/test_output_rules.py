@@ -764,7 +764,48 @@ class N20Contrast(Base):
     def test_an_air_time_colour_too_pale_in_light(self):
         with self.changed(self.T, self.token("time", "#9d93bd")):
             said = output.contrast(self.site)
-            self.assertTrue(said and all(re.match(r"N20 contrast: Air time on .* in light ", m) for m in said), said)
+            self.assertTrue(said and all(re.match(r"N20 contrast: Air time (on|and show name on) .* in light ", m) for m in said), said)
+            self.assertEqual(len(said), 3, "a day card, the Tonight card and a show row's wash")
+
+    # ----- the show row (Afterglow step 2): everything a row writes sits on a wash of the show's colour -----
+    ROW = r"^N20 contrast: %s is [0-4]\.\d\d to 1 in %s \(WCAG AA needs %s\)$"
+
+    def test_the_show_row_is_measured_on_every_shows_wash(self):
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        rows = [r for r in output.contrast_pairs(light, dark, output.show_colours(self.site), hol_l, hol_d) if "show row" in r["what"] or "row's wash" in r["what"]]
+        self.assertEqual(len(rows), 9)
+        for r in rows:
+            self.assertGreaterEqual(min(r["light"], r["dark"]), r["need"], r["what"])
+        self.assertEqual([r["need"] for r in rows if "icon" in r["what"]], [output.AA_GRAPHIC])
+        self.assertEqual({r["need"] for r in rows if "icon" not in r["what"]}, {4.5}, "words in a row are small: none is held to the large-text 3")
+
+    def test_a_wash_too_strong_for_the_words_on_it(self):
+        with self.changed(self.T, self.token("ws", "60%")):
+            said = output.contrast(self.site)
+            self.says("N20", "a show row's wash was turned up from 30% to 60% of the show's colour", said,
+                      re.compile(self.ROW % ("Episode title, summary and the arrow on a show row's wash \\(lowest show\\)", "light", r"4\.5")), row="N20 show rows")
+            self.assertTrue(any(re.match(self.ROW % ("Air time and show name on a show row's wash \\(lowest show\\)", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(all("show row" in m or "row's wash" in m for m in said), said)   # nothing outside the row moved
+
+    def test_a_row_with_too_thin_a_veil_under_its_wash_in_dark(self):
+        """The veil (--rbase) keeps the page's glow from showing through the wash. Without enough of it the small words fail."""
+        with self.changed(self.T, self.token("rbase", "rgba(8,5,28,.2)", dark=True)):
+            said = output.contrast(self.site)
+            self.assertTrue(any(re.match(self.ROW % ("Episode title, summary and the arrow on a show row's wash \\(lowest show\\)", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(any(re.match(self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "dark", "3"), m) for m in said), said)
+            self.assertTrue(all(" in dark " in m for m in said), said)
+
+    def test_a_row_with_too_thin_a_veil_under_its_wash_in_light(self):
+        with self.changed(self.T, self.token("rbase", "rgba(255,255,255,.2)")):
+            said = output.contrast(self.site)
+            self.assertTrue(said and all(re.match(self.ROW % (".* show row's wash \\(lowest show\\)", "light", r"4\.5"), m) for m in said), said)
+
+    def test_a_shows_icon_too_pale_for_its_own_wash_in_light(self):
+        """In light a show's icon is its colour mixed towards black (--icm). At 100% it is the colour itself, on a wash of that colour."""
+        with self.changed(self.T, self.token("icm", "100%")):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 1, said)
+            self.assertRegex(said[0], self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "light", "3"))
 
     def test_a_show_badge_colour_too_dark_for_its_letters(self):
         swap = lambda s: s.replace('"#ff2d55"', '"#8a1030"', 1)   # TEST FIXTURE colour, not a real show colour
@@ -948,6 +989,9 @@ class N20Contrast(Base):
         later = [x for x in mine if x["what"].startswith("Countdown number")]
         self.assertEqual(len(later), 1, "the one pair added after the mockups (D-23, Dec 10): their script does not have it")
         mine = [x for x in mine if x not in later]
+        row = [x for x in mine if "show row" in x["what"] or "row's wash" in x["what"]]
+        self.assertEqual(len(row), 9, "the show row's pairs (Afterglow step 2, D-30): the mockups have no such row, so their script has none of these")
+        mine = [x for x in mine if x not in row]
         self.assertEqual(len(mine), len(rows))
         for a, b in zip(mine, rows):
             self.assertEqual(a["need"], b["need"], a["what"])

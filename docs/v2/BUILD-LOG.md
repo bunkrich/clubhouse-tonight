@@ -1135,3 +1135,92 @@ D-30.
 
 - Step 2, the show row, on `afterglow-2-row`, built on this branch.
 - For Brent on the preview: the neon colours in dark mode, calls 2 and 3, and whether white air times read well.
+
+## Afterglow step 2 of 8: the show row (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-2-row` into `v2`, a draft PR, built on step 1's branch (D-30). Until step 1 merges, this PR's diff shows step 1's changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the row only, as Brent's message set it: the wash, the colour bar, the season pill, the padding, the open and closed states. Nothing from steps 3 to 8, nothing from Phase 5. No feed, no address and no fact changed.
+
+### What was built
+
+- **The row is Afterglow's.** In order: the time (62 px column), a 3 px bar in the show's colour, the show's name with its season pill and the episode title under it, an arrow. The whole row is a rounded block with a wash of the show's colour that fades from left to right, and its panel opens inside the same block. The letter tile is gone from the row (it stays on premiere cards, show pages and Extras).
+- **Two sizes.** The Tonight card's rows are tall (at least 92 px, 22 px corners) and carry the show's icon above the time. Every other row is short (at least 58 px, 18 px corners) with no icon until it is opened. **A night with 4 or more shows keeps the short row on the Tonight card**, as the canvas's busy night does.
+- **The season pill and the title are one fact.** The page still says "S16 E13 · Good Vibes Only" inside one `data-fact="desc"` element; the pill and the title are two looks of it, and the dot between them is in the page but not drawn. So parity reads the same words as before.
+- **Long names:** a name over 20 characters is set at 15 px (15.5 px otherwise), so it fits on two lines at 430 px. A closed row cuts a long episode title on one line with "…"; an open row, and a page with JavaScript off, shows all of it.
+- **Icons are drawn for the first time** (D-30): each homepage carries one small icon sheet (`<svg class="spr">`, only the icons its shows use), and a row draws its icon with `<use>`. The browser's redraw needs no drawing code of its own.
+- **Both views use the new row** (D-30). The Peacock view has no time column, as before. Peacock's own row changes are step 5; "On now" and "Aired" rows are step 7; the Tonight card's ring is step 3. Status pills are today's pills.
+- **In the 7-day strip** (1440 px and up) the time takes a line of its own above the name and the bar runs beside both lines.
+- **Files:** `src/render/schedule.js` (the row), `src/build/home.js` and `src/pages/home.html` (the icon sheet), `src/ui/schedule.css` and `src/ui/tokens.css` (the look, 9 new tokens), `src/checks/output.py` (N20), `DESIGN.md` (4.3 to 4.6 and the token table), `tests/test_rows.py` (new).
+
+### The contrast finding, and what Claude did about it
+
+**At the canvas's own strength, the row failed the repo's contrast rule.** N20 measures every colour over the plain page and over every glow colour at full strength. With a 30% wash straight on the card, the small grey words measured 3.76 to 1 in dark and 4.34 in light (need 4.5), the teal text links 3.31 in light, the status pills failed, and a show's icon on its own wash 2.40 in dark (needs 3). Turning the wash down did not rescue the pills or the links. The rule was not loosened. Three changes made every pair pass:
+
+1. **A veil under the wash** (`--rbase`, 70% of the page colour), so the page's glow does not show through a row.
+2. **Pills in a row sit on a solid fill**, with their tint on top.
+3. **Links in an open row are small ink pills** edged in the show's colour ("All episodes"), not teal words.
+
+| In a show row (the lowest show, over every glow) | Needs | Light | Dark |
+|---|---|---|---|
+| Air time and show name | 4.5 | 11.21 | 7.19 |
+| Episode title, summary and the arrow | 4.5 | 4.82 | 5.15 |
+| Season pill | 4.5 | 6.44 | 7.81 |
+| Status: Listing, Reported | 4.5 | 6.74 | 10.20 |
+| Status: Unconfirmed | 4.5 | 7.25 | 7.80 |
+| Status: Confirmed | 4.5 | 7.86 | 8.95 |
+| Peacock: the coming pill | 4.5 | 15.20 | 9.79 |
+| Pill link in an open row | 4.5 | 9.76 | 5.21 |
+| A show's icon on its own wash (a graphic) | 3 | 3.67 | 3.40 |
+
+All 42 token pairs pass in both themes. The tightest row figure is the episode title in light, 4.82.
+
+### Where the canvas and the repo's rules disagreed
+
+- **The canvas sets the season pill and "PM" at 10.5 px. DESIGN.md says nothing is smaller than 11 px.** Claude kept the repo's rule: both are 11 px. Brent decides if the canvas should win.
+- **The canvas has no veil, no solid pill and teal links** (above). The repo's contrast rule won.
+
+### Claude's calls (not Brent's decisions)
+
+- One wash recipe for every row, with a softer start (26%) on the Tonight card's tall rows.
+- In light mode a show's icon is its colour mixed 55% towards black (`--icm`), so it passes on its own wash; in dark it is the neon colour itself.
+- The wash does not move. The canvas's motion belongs to a later step.
+- A word in place of a time ("TBA") is centred in the time column; a real time sits flush left.
+- The pill link's tap area is 44 px tall though the pill is 30 px.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 902 pass, 1 skipped (862 at step 1). New: 35 in `tests/test_rows.py` and 5 in `tests/test_output_rules.py`. The full run was on the final sources; this entry and one sentence in `CLAUDE.md` are the only changes after it.
+- **Parity against `main` at `ab4dd86`: zero differences in 13 cases.** 381 files: 144 identical, 36 compared as facts, 19 by-design, 165 new, 17 retired. The homepage's facts are the same as `main`'s in the built page and in every view a browser draws.
+- **Sizes after gzip, step 1 and step 2** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 1 | Step 2 | Budget |
+|---|---|---|---|
+| `index.html` | 14,493 | 15,115 | |
+| `assets/site.css` | 7,341 | 7,789 | |
+| `assets/site.js` | 2,771 | 2,771 | |
+| `assets/home.js` | 8,293 | 8,570 | |
+| **Homepage, all four** | **32,898** | **34,245** | 42,000 |
+| **The two shared files** | **10,112** | **10,560** | 12,000 |
+| `rhoslc.html` | 5,631 | 5,631 | 12,000 |
+| `extras/index.html` | 3,906 | 3,908 | 12,000 |
+| `extras/watch/index.html` | 10,931 | 10,931 | 12,000 |
+| RHOBH season 1 | 11,820 | 11,820 | 12,000 |
+
+  Nothing had to be trimmed. The homepage grew 1,347 bytes: the icon sheet, the pill markup and the row's styles.
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (38.5 KB, was 37), `/rhony` (19.9 KB), `/wwhl`, `/widget`, the Watch guide (40.5 KB), the RHONY guide (23.3 KB) and Iconic (22.6 KB). No third-party request. No assertion failed.
+- **Looked at** 430, 1180 and 1920 px in light and dark, 34 screenshots in the git-ignored `.screenshots/afterglow-2/`: tonight as it is, rows open, a made-up night with 7 rows, the longest names, and the Peacock view. The script found no sideways scroll, no row wider than its box and no page error. Claude looked at ten of them itself (six of those before the last rebuild); the rest only the script checked.
+- **The row measured in a browser** (`tests/test_rows.py`, 8 tests): the 62 px time column, 16 px and 12 px padding, 92 px and 58 px heights, the icon on the Tonight card and in an open row only, names on at most two lines at 430 px with the longest names, the strip's layout at 1920 px, and no sideways scroll on a night with 6 made-up shows plus WWHL.
+- **Each new rule failing on purpose:** 4 new cases in `tests/test_output_rules.py` (a wash too strong, a veil too thin in dark and in light, an icon too pale in light).
+
+### Found on the way
+
+- **Headless Chrome's window is never narrower than 500 px,** so a phone width could not be tested by sizing the window. The row tests measure the page inside a frame of the asked width.
+- **Three older tests described the old row** and were updated at the same strictness: the untagged-fact test (the pill and the title are now caught as two pieces), the too-pale air time test (a third message, for the row), and the mockup-maths test (the 9 row pairs have no mockup to compare with).
+
+### Not tested, or not done
+
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally, and Lighthouse ran locally without Netlify's headers. GitHub runs its own Lighthouse on the PR.
+- **A real phone and Safari.** Everything was drawn by headless Chrome. `color-mix()` and the row's grid are the two things to look at on an iPhone.
+- **"On now" inside the new row** was seen only in the made-up busy night's screenshots; step 7 redraws it.
+- **The open row's Peacock button and status pills** are today's, on the new wash. They pass contrast; their Afterglow look is steps 5 and 7.

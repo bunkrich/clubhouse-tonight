@@ -31,7 +31,7 @@
         "tests/v1_validate.py", "tests/test_parity.py", "tests/test_data_rules.py", "tests/test_bundle.py", "tests/test_gates.py",
         "tests/test_output_rules.py", "tests/test_loader.py", "tests/test_ui.py", "tests/test_v2_workflow.py",
         "tests/test_sw.py", "tests/test_home.py", "tests/test_events.py", "tests/test_facts.py", "tests/test_shows.py",
-        "tests/test_pages.py", "tests/test_extras_pages.py", "tests/test_looks.py"
+        "tests/test_pages.py", "tests/test_extras_pages.py", "tests/test_looks.py", "tests/test_rows.py"
       ],
       "why": "v2's own tests, the parity script and its fixture days (Phase 1), the homepage, service worker, event and facts tests (Phase 2), the show-page tests (Phase 3A) and the utility-page tests (Phase 3B)"
     },

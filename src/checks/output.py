@@ -699,6 +699,30 @@ class _Theme:
     def tint(self, col, a):
         return lambda b: _over(_rgba(col)[:3] + [a], self.on_card(b))
 
+    def wash(self, c1, base=None):
+        """A show row (Afterglow step 2) at the strong end of its wash: the show's colour at full strength, over the
+        row's own base (a dark or a white veil that keeps the page's glow from showing through), on a card or the Tonight card."""
+        a = float(str(self.t["ws"]).rstrip("%")) / 100
+        return lambda b: _over(_rgba(c1)[:3] + [a], _over(_rgba(self.t["rbase"]), (base or self.on_card)(b)))
+
+    def on_rows(self, fg, over=None):
+        """The lowest ratio of fg on any show's row, at the strong end of its wash, on a day card and on the Tonight card.
+        over: a see-through fill between the words and the wash (a pill), as a colour."""
+        out = []
+        for _, c1, _ in self.shows:
+            for base in (self.on_card, self.on_now):
+                w = self.wash(c1, base)
+                out.append(self.low(fg, (lambda b, w=w: _over(_rgba(over), w(b))) if over else w))
+        return min(out)
+
+    def icon(self, c1):                        # a show's icon: its colour mixed towards black by --icm (100% in dark: the colour itself)
+        k = float(str(self.t["icm"]).rstrip("%")) / 100
+        return "#%02x%02x%02x" % tuple(round(v * k) for v in _rgba(c1)[:3])
+
+    def solid(self, fg, tint):                 # words on a tint over the theme's solid surface: nothing behind shows through
+        s = _over(_rgba(tint), _rgba(self.t["solid"]))
+        return ratio(_over(_rgba(fg), s), s)
+
     def low(self, fg, surface, backs=None):
         """The lowest ratio of fg on that surface, over the plain page and every glow colour."""
         out = []
@@ -757,6 +781,19 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
         cell = lambda x: (lambda b: _over(_rgba(x.t["track"]), x.on_card(b)))
         add("other", "Countdown number on a premiere card (large text; in dark, the lowest show colour)", AA_LARGE,
             lambda x: min(x.low(c1, cell(x)) for _, c1, _ in x.shows) if x is B else x.low(x.t["ink"], cell(x)))
+    if shows:                                  # Afterglow step 2: everything a show row writes sits on a wash of the show's colour
+        add("time", "Air time and show name on a show row's wash (lowest show)", AA_TEXT, lambda x: min(x.on_rows(x.t["time"]), x.on_rows(x.t["ink"])))
+        add("other", "Episode title, summary and the arrow on a show row's wash (lowest show)", AA_TEXT, lambda x: x.on_rows(x.t["mute"]))
+        add("other", "Season pill on a show row's wash (lowest show)", AA_TEXT, lambda x: x.on_rows(x.t["mute"], x.t["pill"]))
+        # in a row a pill has a solid fill under its tint, so the wash does not reach it
+        add("other", "Status in a show row: Listing, Reported", AA_TEXT, lambda x: x.solid(x.t["mute"], x.t["track"]))
+        add("other", "Status in a show row: Unconfirmed", AA_TEXT, lambda x: x.solid(x.t["bad"], x.t["bad-bg"]))
+        add("other", "Status in a show row: Confirmed", AA_TEXT, lambda x: x.solid(x.t["ok"], x.t["ok-bg"]))
+        add("peacock", "Peacock: the coming pill in an open show row", AA_TEXT, lambda x: x.solid(x.t["pkc"], x.t["card2"]))
+        add("other", "Pill link in an open show row (lowest show)", AA_TEXT,
+            lambda x: min(min(x.low(x.t["ink"], (lambda b, w=x.wash(c1, base), c=c1: _over(_rgba(c)[:3] + [.14], w(b)))) for base in (x.on_card, x.on_now)) for _, c1, _ in x.shows))
+        add("other", "A show's icon on its own row's wash (a graphic; lowest show)", AA_GRAPHIC,
+            lambda x: min(min(x.low(x.icon(c1), x.wash(c1, base)) for base in (x.on_card, x.on_now)) for _, c1, _ in x.shows))
     if hol_light:
         add("other", "Christmas page: Iconic chip, red", AA_TEXT,
             lambda x: x.low(x.hol["accent"], lambda b: _over(_rgba(x.hol["accent"])[:3] + [.08], x.on_card(b)), x.xmas))

@@ -182,12 +182,15 @@ class Differences(unittest.TestCase):
 
 class Audits(unittest.TestCase):
     def test_a_fact_v2_shows_without_a_tag_is_caught(self):
-        page = PAGE.replace('<span class="s" data-fact="desc">S16 E13 · Good Vibes Only</span>', '<span class="s">S16 E13 · Good Vibes Only</span>', 1)
+        # the season pill and the episode title are two looks of one fact (Afterglow step 2): without the tag, both are caught
+        page = PAGE.replace('<span class="s" data-fact="desc"><span class="sp">S16 E13</span>', '<span class="s"><span class="sp">S16 E13</span>', 1)
         self.assertNotEqual(page, PAGE)
         got = facts.untagged(page)
-        self.assertEqual(len(got), 1)
-        self.assertIn("'S16 E13 · Good Vibes Only'", got[0])
-        self.assertIn("no data-fact tag", got[0])
+        self.assertEqual(len(got), 2)
+        self.assertIn("'S16 E13'", got[0])
+        self.assertIn("'Good Vibes Only'", got[1])
+        for line in got:
+            self.assertIn("no data-fact tag", line)
 
     def test_new_words_on_the_page_are_caught(self):
         page = PAGE.replace('<div class="acts">', '<p>Moved to 10:00 PM</p><div class="acts">', 1)

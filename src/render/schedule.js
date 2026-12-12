@@ -109,11 +109,23 @@
     // ---- one row builder for every kind of row: a real button plus a panel (DESIGN 4.5). Every row starts closed (D-23) ----
     let rid = 0;
     const tm = (t, small, live) => `<span data-fact="time">${t ? parts(t)[0] + `<span class="ap"> ${parts(t)[1]}</span>` : "TBA"}</span>${small ? `<small>${small}</small>` : ""}${live ? '<small class="on" data-fact="onnow">On now</small>' : ""}`;
+    /* The Afterglow row (D-30, step 2): time, a colour bar (drawn by the stylesheet), the name with its season pill, the
+       episode title, an arrow. The whole row wears a wash of the show's colour, and the panel opens inside it.
+       - The show's icon sits in the time column. The stylesheet shows it on the Tonight card and in an open row.
+       - A name over 20 characters is set a size smaller ("ln"), so it fits on two lines.
+       - A word in place of a time ("TBA") is centred in the time column ("w"). */
+    const icon = n => `<svg class="si" aria-hidden="true"><use href="#i-${esc(sh(n)[3])}"/></svg>`;
+    const line = h => `<span class="et">${h}</span>`;
+    /* "S11 E10 · Proud Mother" is one fact. It is drawn as a season pill and a title; the dot between them is not shown. */
+    const epLine = s => {
+      const i = s.indexOf(" · "), a = i < 0 ? s : s.slice(0, i);
+      return /^S\d+ /.test(a) ? `<span class="sp">${esc(a)}</span>` + (i < 0 ? "" : `<span class="dot"> · </span>` + line(esc(s.slice(i + 3)))) : line(esc(s));
+    };
     const row = o => {
-      const id = "p" + (++rid);
+      const id = "p" + (++rid), long = o.title.replace(/&[^;]+;/g, "x").length > 20;
       return `<div class="row" style="${vars(o.show)}" data-facts="${o.kind}"><button type="button" aria-expanded="false" aria-controls="${id}" data-track="row_open">` +
-        (o.tm == null ? "" : `<span class="tm">${o.tm}</span>`) + badge(o.show) +
-        `<span class="what"><b data-fact="show">${o.title}</b><span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
+        (o.tm == null ? "" : `<span class="tm${o.word ? " w" : ""}">${icon(o.show)}${o.tm}</span>`) +
+        `<span class="what"><b${long ? ' class="ln"' : ""} data-fact="show">${o.title}</b> <span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
         `<div class="panel" id="${id}">${o.panel}</div></div>`;
     };
 
@@ -126,7 +138,7 @@
 
     // ---- Bravo view rows ----
     const epRow = (e, now) => row({
-      kind: "ep", show: e[2], tm: tm(e[1], "", onNow(e, now)), title: esc(e[2]), sub: esc(e[3]), sub2: "desc", pill: qpill(e[4]),
+      kind: "ep", show: e[2], tm: tm(e[1], "", onNow(e, now)), word: !e[1], title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: qpill(e[4]),
       panel: full(e[2]) + syn(e) +
         facts(`<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${okPill(e[4])}`) +
         acts(pk(e[0], e[2], e[6], e[7], code(e), now) + showLink(e[2])),
@@ -150,7 +162,7 @@
     const wwRow = (w, d, now) => w.off
       ? `<p class="k" data-facts="off"><b>WWHL</b> · <span data-fact="text">${esc(w.ds)}</span> ${pill(w.st)}</p>`
       : row({
-        kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live) : "", title: "WWHL", sub: guests(w), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
+        kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live) : "", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
         panel: `<p class="full">${wwName}</p>` + (w.when ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
           facts((w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
           acts(pk(d, "WWHL", "", "", "WWHL, " + dmd(d), now) + guestsLink),
@@ -158,7 +170,7 @@
     /* After Show rows: the same night as a new episode of that show */
     const asFor = (d, eps, now) => D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show)).map(a => ({
       t: a.time, html: row({
-        kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: "Online only · BravoTV.com + YouTube", pill: qpill(a.st),
+        kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: line("Online only · BravoTV.com + YouTube"), pill: qpill(a.st),
         panel: facts(okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
       }),
     }));
@@ -167,7 +179,7 @@
     const pkRow = (e, now) => {
       const drop = dropOf(e), live = isLive(drop, now), aired = !e[1] || now >= etMs(e[0], e[1]);
       return row({
-        kind: "ep", show: e[2], title: esc(e[2]), sub: esc(e[3]), sub2: "desc", pill: qpill(e[4]),
+        kind: "ep", show: e[2], title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: qpill(e[4]),
         panel: full(e[2]) + syn(e) +
           facts(`<span data-fact="aired">${e[6] ? "Early drop · airs on Bravo" : aired ? "Aired on Bravo" : "Airs on Bravo"} ${dow(e[0])} ${t12(e[1])}${e[1] ? " ET" : ""}</span>`) +
           acts(pkStatus(live, peacockUrl(e[2], e[7]), drop, code(e)) + showLink(e[2])),
@@ -176,14 +188,14 @@
     const wwPkRow = (w, d, now) => {
       const live = isLive(d, now);
       return row({
-        kind: "ww", show: "WWHL", title: "WWHL", sub: guests(w), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
+        kind: "ww", show: "WWHL", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
         panel: `<p class="full">${wwName}</p>` + facts(w.st && !w.gq ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
       });
     };
     const asPkRows = (d, now) => D.AFTERSHOWS.filter(a => a.on && a.pk && E.some(e => e[2] === a.show && e[0] === addDays(d, -1))).map(a => {
       const live = isLive(d, now);
       return row({
-        kind: "as", show: a.show, title: esc(a.show) + " After Show", sub: "On Peacock the morning after " + esc(a.show), pill: qpill(a.st),
+        kind: "as", show: a.show, title: esc(a.show) + " After Show", sub: line("On Peacock the morning after " + esc(a.show)), pill: qpill(a.st),
         panel: facts(`<span data-fact="aired">Online ${dow(addDays(d, -1))} ${t12(a.time)}${a.time ? " ET" : ""}</span>${okPill(a.st)}`) +
           acts(a.pkurl ? pkStatus(live, a.pkurl, d, a.show + " After Show") : `<a class="txt" href="${esc(a.url)}" data-fact="online">Where to watch</a>`),
       });
@@ -211,7 +223,8 @@
           body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now) : "");
           if (!eps.length && (!w || w.off)) q = none(d);
         }
-        out += `<article class="day card${i ? "" : " now"}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
+        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;   // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
+        out += `<article class="day card${i ? "" : " now"}${big ? " big" : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
           (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (tag ? `<span class="live-tag" data-fact="quiet">${tag}</span>` : "") +
           `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span></header>${body}</article>`;
       }

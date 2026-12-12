@@ -21,6 +21,8 @@
   --time:#1a1033; --link:#006f7a; --dn:#5b3fd6; --pkc:#2a1d4d; --bar:rgba(241,236,255,.72); /* air times, text links, day names, the Peacock coming pill, the top bar */
   --mesh1:#ff4fae; --mesh2:#4dc9ff; --mesh3:#a67aff; --w1:20%; --w2:20%; --w3:18%; /* the glow: three lights and how strong each is */
   --pkm1:#ff4fae; --pkm2:#ffbe00; --pkm3:#ff8c00; --pkw:18%; --hm1:#e63246; --hm2:#1eaa6e; --hw:16%; --lw1:18%; --lw2:12%; /* the glow in the Peacock view, on the Christmas page, on a show's own page */
+  --rbase:rgba(255,255,255,.7); --wash2:rgba(255,255,255,.62); --wstop:46%; --rline:rgba(255,255,255,.95); --rsh:inset 0 1px 0 #fff,0 12px 22px -16px rgba(70,40,140,.6); /* a show row: the veil under its wash (it keeps the page's glow from showing through), where the wash fades to, its edge and its shadow */
+  --ws:30%; --icm:55%; --pill:rgba(255,255,255,.6); --pill-line:rgba(26,16,51,.2); /* how strong a row's wash starts; a show's icon is its colour mixed this far towards black (100% = the colour itself); the season pill */
   --now1:rgba(255,79,174,.10); --glow:.35; --tile:0 4px 10px -5px var(--c2); /* Tonight card tint, logo glow strength, show-tile shadow */
   --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(60,30,120,.10);
   --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
@@ -42,6 +44,8 @@
     --time:#f8f5ff; --link:#3ee6ea; --dn:#cdbdff; --pkc:#ddd3f5; --bar:rgba(8,5,28,.6);
     --w1:30%; --w3:22%;
     --pkm2:#ffc800; --hw:24%; --lw1:20%; --lw2:26%;
+    --rbase:rgba(8,5,28,.7); --wash2:rgba(9,5,30,.2); --wstop:58%; --rline:rgba(255,255,255,.11); --rsh:inset 0 1px 0 rgba(255,255,255,.16),0 10px 18px -14px #000;
+    --icm:100%; --pill:rgba(8,5,28,.35); --pill-line:rgba(255,255,255,.24);
     --now1:rgba(255,79,174,.16); --glow:.8; --tile:0 0 14px -4px var(--c1);
     --shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.28);
   }

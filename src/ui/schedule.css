@@ -4,12 +4,12 @@
    Day cards are one column, or a 7-day strip from 1440 px. Never anything in between. */
 /* ---------- the schedule: day cards and rows ---------- */
 .days{display:grid;gap:14px}
-.day{padding:4px 16px 6px}
-.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0 8px}
+.day{padding:4px 10px 14px}                                   /* rows sit 10px in; the heading lines up with the text inside them (17px) */
+.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 7px 0}
 .day h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
 .day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
-.day.none>header{padding-bottom:12px}
+.day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
 .day.now{border-color:transparent;background:linear-gradient(160deg,var(--now1),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--fill2)}
 .day.now h2{font-size:24px}
 .pkview .day.now{background:linear-gradient(160deg,color-mix(in srgb,var(--g2) 12%,transparent),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--g2)}
@@ -25,50 +25,79 @@
 .pkview .day.now h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
 .live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
 .live-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
-.row{position:relative;border-top:1px solid var(--line)}
-/* an open row is lit on its left edge in the show's colour */
-.row::before{content:"";position:absolute;left:-11px;top:10px;bottom:12px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 10px var(--c1);opacity:0;transition:opacity .25s var(--ease)}
-.row:has(>[aria-expanded=true])::before{opacity:1}
-.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:70px 40px minmax(0,1fr) 20px;gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:11px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.row>button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:12px}
-.tm{font-family:var(--num);font-weight:760;font-size:16px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;color:var(--time)}
-.tm small{display:block;font-family:var(--font);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:2px}
-.tm .ap{font-size:.72em;font-weight:700;color:var(--mute)}
+/* ---------- the show row (Afterglow step 2, D-30) ----------
+   time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
+   The row wears a wash of the show's colour that fades from left to right, and its panel opens inside it.
+   The bar is the button's ::before; the time is moved in front of it (order), so a row with no time column
+   (the Peacock view) needs no rule of its own beyond its columns. */
+.row{margin-top:10px;border:1px solid var(--rline);border-radius:18px;background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:62px 3px minmax(0,1fr) 18px;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 12px 9px 16px;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row>button::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1)}
+.row>button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tm{font-family:var(--num);font-weight:720;font-size:15.5px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;color:var(--time)}
+.row .tm{order:-1;justify-self:start;display:grid;justify-items:center}
+.row .tm.w{justify-self:center}                               /* a word in place of a time ("TBA") is centred in the column */
+.tm small{display:block;font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:0;margin-top:2px}
+.tm .ap{font-size:11px;font-weight:650}
+/* the show's icon: above the time on the Tonight card and in an open row; a closed row in the week has none */
+.spr{position:absolute;width:0;height:0}
+.si{display:none;width:20px;height:20px;margin-bottom:5px;fill:none;stroke:color-mix(in srgb,var(--c1) var(--icm),#000);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.big .si,[aria-expanded=true] .si{display:block}
 .what{display:block}
-.what b{display:block;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
-.what .s{display:block;font-size:14px;line-height:1.35;color:var(--mute);margin-top:2px}
+.what b{font-weight:720;font-size:15.5px;line-height:1.2;letter-spacing:-.01em;margin-right:2px}
+.what b.ln{font-size:15px}                                    /* a name over 20 characters, so it fits on two lines */
+/* the season pill sits beside the last word of the name; when it does not fit it drops under the name, flush left */
+.sp{display:inline-block;padding:2px 6px;border-radius:99px;border:1px solid var(--pill-line);background:var(--pill);font-weight:650;font-size:11px;line-height:1;letter-spacing:.02em;color:var(--mute);white-space:nowrap;vertical-align:1px}
+.dot{display:none}
+.et{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
 .what .st{margin-top:5px}
 .chev{width:20px;height:20px;color:var(--faint)}
+.row .chev{width:18px;height:18px;color:var(--mute)}
 [aria-expanded=true] .chev{transform:rotate(180deg)}
-.panel{display:none;padding:0 0 14px}
+.panel{display:none;padding:4px 16px 12px}
 [aria-expanded=true]+.panel{display:block}
-.panel .full{font-size:13px;font-weight:700;margin-bottom:4px}
-.panel p{font-size:15px;line-height:1.45;color:var(--mute);max-width:64ch}
-.nopk .row>button{grid-template-columns:40px minmax(0,1fr) 20px}   /* Peacock view: every drop is 6:00 AM, so no time column */
+.panel .full{font-weight:700;margin-bottom:4px}
+.panel p{font-size:13px;line-height:1.5;color:var(--mute);max-width:64ch}
+/* On a wash, a see-through pill and a coloured link lose contrast (N20). So in a row a pill sits on a solid fill with
+   its tint on top, and a text link is a small pill in the show's colour with plain words. */
+.row .st,.row .pk:not(.live){background:var(--solid);box-shadow:inset 0 0 0 9em var(--track)}
+.row .st.ok{box-shadow:inset 0 0 0 9em var(--ok-bg)}.row .st.chk{box-shadow:inset 0 0 0 9em var(--bad-bg)}
+.row .pk:not(.live){box-shadow:inset 0 0 0 9em var(--card2)}
+.row .txt{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);background:color-mix(in srgb,var(--c1) 14%,transparent);font-size:12.5px;font-weight:650;color:var(--ink);text-decoration:none}
+.row .txt::after{content:"";position:absolute;inset:-7px 0}   /* the pill is 30px tall; its tap area is 44px */
+.nopk .row>button{grid-template-columns:3px minmax(0,1fr) 18px}   /* Peacock view: every drop is 6:00 AM, so no time column */
+/* the Tonight card, on a night with fewer than 4 shows: the tall row */
+.big .row{border-radius:22px;--ws:26%}
+.big .row>button{min-height:92px;padding:14px 12px 14px 16px}
+.big .what b{font-size:16px}.big .what b.ln{font-size:15px}
+.big .et{font-size:13px;margin-top:4px}
+@media (prefers-color-scheme:dark){
+  .row>button::before{box-shadow:0 0 10px var(--c1)}
+  .si{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c1) 65%,transparent))}
+  .big .row{--wash2:rgba(9,5,30,.42)}
+}
 .on{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink)}
 .on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c1,var(--accent));box-shadow:0 0 0 0 color-mix(in srgb,var(--c1,var(--accent)) 60%,transparent);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (min-width:600px){.panel{padding-left:134px}.nopk .panel{padding-left:52px}.day{padding:6px 22px 8px}}
-.day .k{font-size:13px;font-weight:700;color:var(--mute);padding:12px 0 8px;border-top:1px solid var(--line)}
-.day .k+.row,.day .k+.nopk>.row:first-child{border-top:0}
-.day .k+.row>button,.day .k+.nopk>.row:first-child>button{padding-top:2px}
+@media (min-width:600px){.day{padding:6px 16px 16px}}
+.day .k{font-size:13px;font-weight:700;color:var(--mute);padding:12px 7px 0}
 /* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
 .split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
 @media (min-width:900px) and (max-width:1439.98px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}.split>aside{margin-top:0}}
 @media (min-width:1440px){
   .days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:12px}
-  .day{padding:4px 14px 6px}
-  .day>header{flex-direction:column-reverse;align-items:flex-start;gap:2px}
+  .day{padding:4px 8px 10px}
+  .day>header{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding-inline:6px}
   .day h2,.day.now h2{font-size:19px}
   .day .quiet{display:block;margin:2px 0 0}
-  .row>button{grid-template-columns:34px minmax(0,1fr) 16px;gap:4px 10px;align-items:start;min-height:0;padding:12px 0}
-  .row .tm{grid-column:1/-1;font-size:15px}.row .tm small{display:inline;margin-left:6px}
-  .nopk .row>button{grid-template-columns:34px minmax(0,1fr) 16px}
-  .row .badge{width:34px;height:34px;font-size:10.5px}.row .badge.b4{font-size:8.5px}
-  .what b{font-size:15px}.what .s{font-size:13px}
-  .chev{width:16px;height:16px;margin-top:8px}
-  .panel{padding-left:0}.nopk .panel{padding-left:0}
-  .panel p{font-size:14px}
+  /* in the strip a row is narrow: the time gets a line of its own, and the bar runs beside both lines */
+  .row>button,.big .row>button{grid-template-columns:3px minmax(0,1fr) 16px;gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
+  .row .tm{grid-column:2/-1;justify-items:start}
+  .row>button::before{grid-area:1/1/span 2}.nopk .row>button::before{grid-area:auto}
+  .what b,.big .what b{font-size:15px}
+  .row .chev{width:16px;height:16px}
+  .panel{padding:2px 11px 10px}
   .split>aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:14px;margin-top:14px;align-items:start}.split>aside>.a2{grid-column:2;grid-row:1/span 2}
 }
 .ep{padding:14px 0;border-top:1px solid var(--line)}

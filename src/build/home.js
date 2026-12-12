@@ -94,13 +94,17 @@ function render(o) {
     `<ul class="links">${EXTRAS.map(x => `<li><a href="${x[0]}">${x[1]}</a></li>`).join("")}</ul>`);
 
   const data = JSON.stringify({ day, sig: S.sig(now), pages: o.pages, D }).replace(/</g, "\\u003c");
+  /* The show icons, once a page: a row draws its icon with <use href="#i-name">, so a redraw in the browser needs no
+     drawing of its own. Only the icons this page's shows use, plus "tv" for a show the data does not list. */
+  const names = [...new Set(Object.values(D.SHOWS).map(r => r[3]).concat("tv"))].sort();
+  const icons = `<svg class="spr" aria-hidden="true">${names.map(n => `<symbol id="i-${n}" viewBox="0 0 24 24"><path d="${looks.icon(n)}"/></symbol>`).join("")}</svg>`;
   return page.fill(fs.readFileSync(path.join(__dirname, "..", "pages", "home.html"), "utf8"), {
     build: o.build, desc: o.desc, seo: o.seo, updated: all.UPDATED, updatedShort: md(all.UPDATED), today: dmd(day),
     header: page.header({ area: "tonight", wide: true, jumps: [["This week", "#week"], ["Coming up", "#coming"], ["Lineup", "#lineup"], ["Sources", "#about"]] }),
     h1: w.h1, lede: w.lede, weekLabel: w.label, clock: ICO.clock, days: S.days(now, "bravo", false),
     premieres, comingFolds: radar + reunion + events, noteFolds: changed + after + history,
     lineupTitle: w.lineup, lineup: S.lineup(now, "bravo"), aboutFolds: covered + sources + extras,
-    footer: page.footer({ wide: true }), data,
+    footer: page.footer({ wide: true }), data, icons,
   });
 }
 
