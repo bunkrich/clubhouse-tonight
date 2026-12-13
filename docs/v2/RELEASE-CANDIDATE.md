@@ -2,7 +2,9 @@
 
 The report Brent asked for in the Afterglow Completion Sprint. Honest, measured, never rounded up. The detail behind each line is in `BUILD-LOG.md` (steps 6, 7 and 8) and `CUTOVER-PREFLIGHT.md` (PR #100).
 
-**Verdict: feature-complete and passing every automated check. It is not yet release-approved.** Four things stand between this and cutover, and all four need Brent: his yes on three draft PRs, a real-iPhone pass, the routine wording, and the cutover date.
+**Verdict: feature-complete and passing every automated check. It is not yet release-approved.** Four things stood between this and cutover, and all four needed Brent: his yes on three draft PRs, a real-iPhone pass, the routine wording, and the cutover date.
+
+**Update, Dec 13 (Brent's answers):** yes to steps 7 and 8 (merged into `v2` in order, after step 6), yes to G3 (#110, merged into `main`) and to #100 (merged into `v2`; its decision is now D-37), and **keep Jan 4**. Still open: his one polish pass (D-35), the real-iPhone pass, and his word-by-word yes on the routine wording (#111).
 
 ## 1. What is finished
 
@@ -39,24 +41,25 @@ Run on `afterglow-8-design` (steps 1 to 8, the audit fixes and today's data), De
 
 ## 3. Genuine launch blockers
 
-1. **Brent's yes on #107, #108 and step 8** (D-33), and his one polish pass (D-35). Merge order 6, 7, 8.
+1. **Brent's yes on #107, #108 and step 8** (D-33), and his one polish pass (D-35). Merge order 6, 7, 8. *Dec 13: all three approved and merged in that order (D-38). The polish pass is still open.*
 2. **A real iPhone pass in Safari** (Notion task "Real iPhone Safari pass"). The plan requires it for steps 3 and 4 (the ring's mask, glass blur, the tab bar beside Safari's toolbar), and nothing has been seen in Safari yet.
-3. **The daily routine's text.** `docs/routines/daily.md` step 11 tells the refresh to commit `prerendered.json`, and step 2 names `template.html` and `prerender.py`. v2 deletes all three. Left as is, the first refresh after the flip could fail. The new wording goes through a PR that lists it in `docs/routines/CHANGES.md`, and Brent approves the words.
+3. **The daily routine's text.** `docs/routines/daily.md` step 11 tells the refresh to commit `prerendered.json`, and step 2 names `template.html` and `prerender.py`. v2 deletes all three. Left as is, the first refresh after the flip could fail. The new wording goes through a PR that lists it in `docs/routines/CHANGES.md`, and Brent approves the words. *Dec 13: drafted in #111 as `docs/v2/ROUTINES-AT-CUTOVER.md` (`main` owns `docs/routines/` and parity holds `v2` to its bytes, so the cutover PR applies it). Waiting for Brent's words.*
 4. **The homepage budget is nearly full** (391 bytes). The build is safe (an over-budget build publishes nothing), but a busy January week could make a daily refresh fail its build and fire the alarm. Not a blocker for the flip itself; it is a watch item, and the next homepage feature needs a trim or Brent's call first.
 
-**Not blockers, but should close before the flip:** G3 (Lighthouse reports never saved; a one-line PR to `main`), G4 (turn off the Netlify drawer, Brent), PR #100 (its D-32 needs a new number: `v2` already has a D-32), and the cutover PR's own list (Lighthouse pages and thresholds, README, the service-worker rehearsal).
+**Not blockers, but should close before the flip:** G3 (Lighthouse reports never saved; *done Dec 13, #110 merged into `main`*), G4 (turn off the Netlify drawer, Brent), PR #100 (*done Dec 13: merged into `v2`, its D-32 renumbered D-37*), and the cutover PR's own list (Lighthouse pages and thresholds, README, the service-worker rehearsal).
 
 ## 4. Needs Brent's approval
 
-- 💜 The three draft PRs, each with its "Claude's calls" list.
-- 💜 G3: a one-line PR to `main`'s `lighthouse.yml`.
-- 💜 PR #100, renumbering its D-32.
-- 💜 The routine wording for `daily.md` and `weekly.md`.
-- 💜 The cutover date (below).
+- ✅ The three draft PRs, each with its "Claude's calls" list (yes, Dec 13).
+- ✅ G3: a one-line PR to `main`'s `lighthouse.yml` (yes, Dec 13; #110).
+- ✅ PR #100, renumbering its D-32 (yes, Dec 13; now D-37).
+- 💜 The routine wording for `daily.md` and `weekly.md` (#111, word by word).
+- ✅ The cutover date (below): Brent kept Jan 4 on Dec 13.
+- 💜 His polish pass (D-35) and the real-iPhone pass.
 
 ## 5. The earliest responsible cutover date
 
-The rules: no cutover in the holiday freeze, Dec 20 to Jan 3 (D-07); a weekday morning after the 6:13 AM run (PLAN, Phase 5); a few quiet days on the preview first (D-08). **Jan 4 remains in force until Brent changes it.**
+The rules: no cutover in the holiday freeze, Dec 20 to Jan 3 (D-07); a weekday morning after the 6:13 AM run (PLAN, Phase 5); a few quiet days on the preview first (D-08). **Jan 4 remains in force until Brent changes it.** *Dec 13: Brent chose to keep Jan 4.*
 
 **Challenging Jan 4: the earliest responsible date is Thu Dec 17**, with a go/no-go on Wed Dec 16. It works only if all of this happens:
 
@@ -81,4 +84,4 @@ The rules: no cutover in the holiday freeze, Dec 20 to Jan 3 (D-07); a weekday m
 
 **After:** run PageSpeed mobile 3 times on `/`, `/rhony`, `/wwhl`, `/widget`, `/about`, `/holiday-schedule`, `/extras/` and `/extras/watch/`. Each median must be 100 in all four categories (one re-run allowed). Record every score in the build log.
 
-**Rollback** (approved in advance, D-32 in PR #100): revert the cutover merge with a new commit, never a force-push. v1's service worker returns, deletes v2's caches and posts `ct-build`, and v2 pages listening for it reload onto v1 (tested in `tests/test_sw.py`). The data pipeline never changes, so the next refresh works on either side. Then fix on `v2` and cut over again.
+**Rollback** (approved in advance, D-37): revert the cutover merge with a new commit, never a force-push. v1's service worker returns, deletes v2's caches and posts `ct-build`, and v2 pages listening for it reload onto v1 (tested in `tests/test_sw.py`). The data pipeline never changes, so the next refresh works on either side. Then fix on `v2` and cut over again.

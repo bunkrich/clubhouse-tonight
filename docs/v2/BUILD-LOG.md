@@ -1721,3 +1721,5 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 
 `docs/v2/RELEASE-CANDIDATE.md` is the report Brent asked for at the end of the Afterglow Completion Sprint: what is finished, the evidence, the launch blockers, what needs his yes, the earliest responsible cutover date (with the case for and against Jan 4) and the deploy and rollback plan. Lighthouse with the repo's own config, run locally on this branch: 100 in all four categories on all 7 pages (median of 3).
 
+
+**Dec 13, after Brent's answers:** yes to steps 7 and 8 and to G3 and #100; keep Jan 4. Merged in order: #107 (by the step 6 session), #108, then this PR; G3 as #110 into `main`; #100 into `v2` (the pre-flight's decision is D-37, the "Afterglow complete" record D-38). The routine wording is drafted in #111 as `docs/v2/ROUTINES-AT-CUTOVER.md`, because parity holds `docs/routines/` on `v2` to `main`'s bytes (its first push edited the routine files and failed parity, which is how this was found). Still open: Brent's polish pass (D-35), the real-iPhone pass and his yes on #111's words.
