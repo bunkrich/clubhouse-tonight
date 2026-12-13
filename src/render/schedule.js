@@ -218,7 +218,7 @@
 
     // ---- the Tonight card (Afterglow step 3, D-31) ----
     const byTime = (a, b) => a[1].localeCompare(b[1]);
-    const first = E.map(e => e[0]).sort()[0];
+    const first = D.FIRST || E.map(e => e[0]).sort()[0];   // the night tracking began: the build sends it, since it trims older nights (step 8)
     /* What a night says when it has nothing: v1's three lines. night is the Bravo night (in the Peacock view, the night before the drop). */
     const none = (night, t0) => night < (first || t0) ? "Not tracked yet" : night <= D.LISTED_THROUGH ? "Nothing new" : "Not listed yet";
     /** The shows on one day's card, in the card's order, each once. No HTML: the day strip and the card's colours read it. */

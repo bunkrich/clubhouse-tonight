@@ -1685,3 +1685,30 @@ Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked
 - **"On now", "Aired", "TBA" and "Off this week" sit flush left from 1440 px.** Brent's rule centres them in the time column. The 7-day strip has no time column (the time is its own line, flush left), so there they line up with the times.
 - **The now tick** is white in dark mode only; on light mode's pale bar it is the text colour, so it can be seen.
 - **Two dead rules removed** from `home.css` (a pill under a row's name, and the "sources disagree" pill in a row), which step 7 made dead.
+
+## Afterglow step 8 of 8: DESIGN.md rewritten to Afterglow, and the last drawn screen (Dec 13, 2026)
+
+- **Branch / PR:** `afterglow-8-design` into `v2`, built on `afterglow-7-states` (which has step 6 in it). Merge order: step 6, step 7, then this. Merges only with Brent's yes (D-33).
+- **Scope:** the build plan's step 8 ("Rewrite DESIGN.md to these rules. Update tests"), plus the one approved screen no step had built: Coming up (the rules' "Other pages", Brent's Dec 11 decisions on cards about a show and on status shapes). Built as drawn (D-35).
+
+### What was built
+
+- **DESIGN.md is Afterglow's rulebook now.** Title, intro and sources of truth; status words on rows (step 7) and status shapes on Coming up; On now, Aired, the timeline's tick, the quiet and holiday cards and the page's light (4.5); the premiere card's date tile (4.6); the glow rule as Brent reworded it on Dec 11 (section 5); the always-on motion list (section 6); "Not settled yet" brought up to date (no real iPhone yet; the homepage is close to its budget).
+- **Coming up.** A dated premiere's card has the show page's 66 px date tile in place of the code tile (the same rules, held equal to `showpage.css`'s `.dt` by a test). A card on On the radar or Reunions about a show wears the row's wash in its colours and its icon; a radar line finds its show by the name before its season ("RHOBH S16"), with Extras' colours for a show the schedule does not carry. "Holiday weeks" and the Events stay plain. Every status on Coming up is a shape: ✓ Confirmed with no pill, a solid outline for Reported and Listing, a dashed outline for Unconfirmed. A link on a wash is ink, underlined.
+- **The Tonight card's rows drift.** The rules' motion list has "the row wash drifts slowly", which no step had built. It is on the Tonight card's rows only (16 s there and back), so always-on motion stays on tonight's card; reduced motion stops it.
+- **A trim for the budget.** The page's data leaves out nights older than 9 days, which it can never draw again (its window only moves forward). `D.FIRST` carries the night tracking began, so an earlier night still reads "Not tracked yet": the new test caught that the trim had moved it, before anything shipped.
+- **Tests.** `tests/test_coming.py` (13): the cards, the icons on the sheet, the plain lines, the status in the heading, the date tile and its rules, the shapes, the ink link, the data trim (drawn Past 7 days in both views, full against trimmed, from three build days and three days left open, cutting real nights), and the drift. `tests/test_rows.py` counts the week's row icons only, since Coming up's cards carry icons too. `tests/test_home.py` lists `FIRST`.
+
+### Measured
+
+- Homepage (gzip): **41,609 of 42,000** with step 6, 7 and 8 (39,409 before step 7). Without the trim it was 41,876.
+- Contrast on the Coming up washes, every card at its strongest point: lowest 4.84 to 1 in light (RHONY), 6.0 to 1 in dark. Before the ink link, the teal link was 3.69 to 1 on RHONY's light wash.
+- No sideways scrolling and no page errors at 430, 1180 and 1920 px in either theme.
+
+### Claude's calls (not Brent's decisions)
+
+- **The drift on the Tonight card's rows only**, not every row: the rules list it under motion, and DESIGN.md keeps always-on motion on tonight's card.
+- **The glow rule's reading.** Brent's words: glow only on the Tonight card, the switch and the main Peacock button. A show's neon marks in dark mode (its icon, countdown numbers, tile and bar) keep their faint light; DESIGN.md calls that the show's neon colour, not a glow. Brent can ask for them flat.
+- **Listing looks like Reported** on Coming up (a solid outline). The rules name only three shapes.
+- **The ink link** on a wash.
+- **The data trim** (9 days), to keep room under the budget for busier weeks.
