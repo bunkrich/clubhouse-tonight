@@ -87,7 +87,6 @@
 .sp{display:inline-block;padding:2px 6px;border-radius:99px;border:1px solid var(--pill-line);background:var(--pill);font-weight:650;font-size:11px;line-height:1;letter-spacing:.02em;color:var(--mute);white-space:nowrap;vertical-align:1px}
 .et{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
-.what .st{margin-top:5px}
 .row .chev{width:18px;height:18px;color:var(--mute)}
 /* A row opens and closes smoothly: its panel grows from nothing and shrinks back (where the browser can animate to
    "auto"; elsewhere it simply appears). The row you tapped never moves: the extra room an open row gets is below it. */
@@ -113,7 +112,7 @@
 /* On a wash, a see-through pill and a coloured link lose contrast (N20). So in a row a pill sits on a solid fill with
    its tint on top, and a text link is a small pill in the show's colour with plain words. */
 .row .st,.row .pk:not(.live){background:var(--solid);box-shadow:inset 0 0 0 9em var(--track)}
-.row .st.ok{box-shadow:inset 0 0 0 9em var(--ok-bg)}.row .st.chk{box-shadow:inset 0 0 0 9em var(--bad-bg)}
+.row .st.ok{box-shadow:inset 0 0 0 9em var(--ok-bg)}
 .row .pk:not(.live){box-shadow:inset 0 0 0 9em var(--card2)}
 .row .txt{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);background:color-mix(in srgb,var(--c1) 14%,transparent);font-size:12.5px;font-weight:650;color:var(--ink);text-decoration:none}
 /* a row's actions are small pills, 30px tall with a 44px tap area: Show page, and the Peacock pill (step 5). Watch keeps its gold and its soft glow */
@@ -141,7 +140,6 @@
 .on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c1,var(--accent));box-shadow:0 0 0 0 color-mix(in srgb,var(--c1,var(--accent)) 60%,transparent);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media (min-width:600px){.day{padding:6px 16px 16px}}
-.day .k{font-size:13px;font-weight:700;color:var(--mute);padding:12px 7px 0}
 /* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
 .split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
 @media (min-width:900px) and (max-width:1439.98px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}.split>aside{margin-top:0}}
@@ -217,7 +215,46 @@
 /* ---------- added in Phase 2: things the mockups did not draw ---------- */
 .lu-it>*{grid-column:1}                                       /* a slot with no Peacock button still stacks in one column */
 .tm .on{display:flex}                                         /* "On now" sits under the time */
-.day .k .st{margin-left:6px}                                  /* WWHL off the air this week: one line, with its source pill */
 .chips#covered{padding:4px 0 10px}
 .prem .acts{margin-top:12px}
 .cal .inp{margin-top:8px}
+/* ---------- Afterglow step 7: the states (DESIGN 4.5) ----------
+   On now: a stronger wash, the border in the show's colour, "On now" in the time's place, the icon pulsing, the ring at
+   full strength. Aired (Tonight card only): wash, icon and bar dim, "Aired" in the time's place. The time stays in the
+   page for screen readers. A night a show is off: a dimmed row, "Off this week". The quiet card: the next new episode. */
+.row:is(.onair,.aired) .tm>[data-fact=time]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row.onair{--ws:40%;border-color:color-mix(in srgb,var(--c1) 75%,transparent)}
+.row.onair .si{animation:ipulse 2.4s ease-in-out infinite}
+@keyframes ipulse{50%{scale:1.12}}
+.glow:has(.row.onair)::before{opacity:1}
+.row.aired{--ws:12%}
+.row.aired .si,.row.aired>button::before{opacity:.45}
+.row .ai{font-size:12px;font-weight:700;color:var(--mute)}
+.row .tm.w>[data-fact=time]{color:var(--mute)}                /* "TBA" in the secondary text colour */
+.tp.live{display:inline-flex;align-items:center;gap:6px}
+.tp.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t1);animation:pulse 2s infinite}
+.tb::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--now,0%);background:color-mix(in srgb,var(--rbase) 80%,transparent)}
+.tl.go .tb::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--now);width:2px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+@media (prefers-color-scheme:dark){.tl.go .tb::before{background:#fff}}   /* the now tick: white in dark, the text colour in light */
+.row.off{--ws:10%}
+.row>.rb{display:grid;grid-template-columns:62px 3px minmax(0,1fr);column-gap:12px;align-items:center;min-height:58px;padding:9px 12px 9px 16px}
+.row>.rb::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1);opacity:.4}
+.row.off .tm{justify-self:center;text-align:center}
+.row.off .tm small{margin:0;font-weight:650;line-height:1.2;color:var(--mute)}
+.what .src{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--mute)}
+.why a{color:inherit;text-underline-offset:3px}
+.day.now .quiet{display:block;margin:4px 0 0;font-size:15px}
+.nx{margin:2px 7px 0;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.hl{margin:14px 7px 0}
+.hl .txt{display:inline-flex;align-items:center;position:relative;min-height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:var(--card2);font-size:12.5px;font-weight:650;color:var(--ink);text-decoration:none}
+.hl .txt::after{content:"";position:absolute;inset:-7px 0}
+body:has(.day.now.none):not(.pkview){--mesh2:var(--mesh3)}   /* a quiet night: the page's light turns pink and purple */
+body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with shows: lit by the first and last show's colours (home.js) */
+@media (prefers-color-scheme:dark){body.tn:not(.pkview){--mesh1:var(--dk1);--mesh2:var(--dk2)}}
+@media (max-width:1439.98px){.day.now:not(.glow){min-height:398px}}             /* a quiet card keeps a two-show card's height, so the day strip stays put night to night */
+@media (min-width:1440px){
+  .row>.rb{grid-template-columns:3px minmax(0,1fr);gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
+  .row>.rb::before{grid-area:1/1/span 2}
+  .row.off .tm,.row .tm.w{grid-column:2/-1;justify-self:start;justify-items:start}
+}
+@media (prefers-reduced-transparency:reduce){:root{--rbase:var(--solid);--card2:var(--solid);--pill:var(--solid)}}

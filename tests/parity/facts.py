@@ -335,6 +335,12 @@ def _v2_label(k):
     # the day cards (air times, runtimes, Peacock drops, which shows are on which night). tests/test_tonight.py holds them to those facts.
     if {"tp", "tl", "pkl", "strip"} & set(k.classes):
         return True
+    # Afterglow step 7: "Aired" in the time's place, the sentence about a row's source in an open row, a quiet card's next
+    # new episode, a night a show is off ("Off this week") and the holiday link. Each is worked out from facts tagged and
+    # compared elsewhere: the row's air time and status, that episode's own row, SKIPS (on the show pages) and WWHL.off,
+    # whose words stay tagged inside the row. tests/test_states.py holds them to those facts.
+    if {"ai", "why", "nx", "nxt", "off", "hl"} & set(k.classes):
+        return True
     return False
 
 
