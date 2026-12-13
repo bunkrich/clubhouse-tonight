@@ -192,7 +192,7 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
   - **The timeline** is one bar per show that starts before midnight, in the show's colour, as long as its runtime (the "On now" rule below), with the show's start time under it ("8 PM", "9:30"). A label that would sit on the one before it is left out. An after-midnight WWHL, a show with no time and an After Show have no bar. While the night runs, the part already past dims and a thin tick marks now (white in dark mode, the text colour in light); the script moves it every minute. It is a drawing of facts the rows state, so it is `aria-hidden`.
   - **The Peacock line** ("Both land on Peacock tomorrow at 6 AM", "All 3 land…", "Lands…") is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row marked Unconfirmed or Sources disagree, and there is no line. After midnight it says "this morning". Its dot is the Peacock gold dot.
   - **The ring** is 1 px, 55% strong, one turn in 9 seconds, **dark mode only**. **The glow** is still in light and a slow pulse (3.8 s) in dark. Reduced motion stops both. It is the only card with a ring.
-  - **A quiet night** is a plain card: no ring, no glow, no tint, "Tonight" in plain text, then "Nothing new on Bravo tonight", a "Next new episode" label, the next new episode as one compact row (its day under its time), and when it lands on Peacock, with the Tonight card's own "leave it out when unsure" rule. Below 1440 px it keeps a two-show card's height (398 px), so the day strip stays put from night to night. The page's light turns pink and purple.
+  - **A quiet night** is a plain card: no ring, no glow, no tint, "Tonight" in plain text, then "Nothing new on Bravo tonight", a "Next new episode" label, the next new episode as one compact row (its day under its time), and when it lands on Peacock, with the Tonight card's own "leave it out when unsure" rule. It is only as tall as what it holds (D-40), so on a quiet night the day strip sits higher. The page's light turns pink and purple.
   - **A holiday** is the same card. The pill names the day, a show that skips the night gets a dimmed row that reads "Off this week" with Bravo's reason under its name, and a small pill links to the holiday schedule.
   - **The page's light** behind every page is tonight's: the first and the last show's colours (soft in light mode, neon in dark). The Peacock view keeps its gold.
 - **The day strip** sits right under the Tonight card on phones and tablets. From 1440 px the 7 cards are the strip and it is hidden.
@@ -212,7 +212,7 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - Yellow show tiles (Below Deck, Wife Swap, Vanderpump Rules, RHUGT) stay yellow (D-18).
 
 ### 4.7 Show pages and the WWHL page
-Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/showpage.css`, which only a show's page and the WWHL page load (`body.showpg`). The holiday schedule keeps `src/ui/show.css`.
+Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/showpage.css`, which only a show's page, the WWHL page and the holiday schedule load (`body.showpg`). Since the polish pass (D-40) the holiday schedule has the open top too, in a festive red with a tree drawn in it; its night cards keep `src/ui/show.css`.
 - **The top is open, with no bubble.** A band of the show's colour runs behind the header and fades out down the page; the show's icon is scattered across it seven times, in faint white in dark mode and the show's colour, darker, in light. The top bar over it has a dark fade in dark mode, and its logo word turns a lighter pink to lilac (`#ffb6e0` to `#dccbff`): without both, the logo word measured as low as 2.3 to 1 on the band.
 - **The top is inset as if it sat in a bubble.** The back link ("‹ Tonight's schedule"), the fan name (40 px, 800), the full name, the one-line answer and the notes line up with the text inside the cards below (21 px in, 25 px from 600 px).
 - **The next-up card** is plain glass with a touch of the show's colour, no coloured frame and no glow. The date sits in a 66 px square tile (weekday, day, month); the card's line beside it says the time, and the date in full for screen readers. Then the title with its season pill after the words, the summary, and Peacock. The coming pill on it is the small one, with no play triangle.
@@ -226,7 +226,8 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - Quick Answers are folds in one card, under a plain heading.
 
 ### 4.8 Extras
-- The hub and guides use the editorial hero: centred, a big headline with one pink-to-violet word.
+- The hub and guides use the editorial hero: a big headline with one pink-to-violet word, left-aligned like every other page top (D-40).
+- The row of Extras pages in the bar scrolls on a phone and fades at its right edge.
 - The Christmas pages use a red-to-pink headline word and a red and green glow. The Christmas banner runs red into violet. Never blend red into green: it goes brown.
 - A Christmas pick carries the show's tile, a wash of that show's colours and its number.
 - The "★ Iconic" chip is brand pink at an 8% tint, not gold.

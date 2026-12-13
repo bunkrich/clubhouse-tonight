@@ -7,7 +7,7 @@
     "  icon  = a name in icons. Left out, the show keeps the icon data.js names (crown, tv, glass, ...).",
     "  light = [bright, deep] in place of data.js's pair, for a show whose Afterglow colour is a different hue (RHORI: teal in data.js, periwinkle here).",
     "  A show Extras alone draws keeps its everyday pair in src/pages/extras/shows.json, as before.",
-    "icons: the inside of a 24 by 24 line drawing, stroke only (round caps, round joins, 1.9 wide). The first 14 are the canvas's; crown, tv and glass were drawn for the shows Afterglow does not list.",
+    "icons: the inside of a 24 by 24 line drawing, stroke only (round caps, round joins, 1.9 wide). The first 14 are the canvas's; crown, tv and glass were drawn for the shows Afterglow does not list, and tree for the holiday page's band (polish pass, D-40).",
     "Wife Swap: the rules doc says #ffe24a; data.js has #ffe14a, one step away in one channel. They are treated as one colour, so its rows carry no second value.",
     "Check N20 (src/checks/output.py) reads this file on every build: every neon colour is measured, and a wrong shape stops the build."
   ],
@@ -44,6 +44,7 @@
     "cross": "M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z",
     "crown": "M4 19h16M5 16 3.5 7.5 8 11l4-6 4 6 4.5-3.5L19 16z",
     "tv": "M5 7.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8.5 3.5 12 7.5l3.5-4M9 21h6",
-    "glass": "M5 4.5h14L12 12zM12 12v8M8.5 20h7"
+    "glass": "M5 4.5h14L12 12zM12 12v8M8.5 20h7",
+    "tree": "M12 3 6.5 10.5H10L5.5 17h13L14 10.5h3.5zM12 17v4"
   }
 }

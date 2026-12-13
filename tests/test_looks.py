@@ -100,8 +100,8 @@ class Looks(unittest.TestCase):
     def test_every_show_on_the_schedule_has_an_icon_the_set_can_draw(self):
         for name, row in self.dressed.items():
             self.assertIn(row[3], self.L["icons"], f"{name} asks for the icon {row[3]}")
-        self.assertEqual(len(self.L["icons"]), 17, "Afterglow's 14, and crown, tv and glass for the shows it does not list")
-        self.assertEqual(set(self.L["icons"]) - {v[1] for v in AFTERGLOW.values()}, {"crown", "tv", "glass"})
+        self.assertEqual(len(self.L["icons"]), 18, "Afterglow's 14, crown, tv and glass for the shows it does not list, and tree for the holiday page (D-40)")
+        self.assertEqual(set(self.L["icons"]) - {v[1] for v in AFTERGLOW.values()}, {"crown", "tv", "glass", "tree"})
 
     def test_every_drawing_is_plain_path_data_inside_the_24_box(self):
         for name, path in self.L["icons"].items():

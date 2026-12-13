@@ -63,7 +63,10 @@ class TheBuiltPages(unittest.TestCase):
         for slug, html in self.pages.items():
             self.assertIn('href="/assets/showpage.css?v=', html, slug)
             self.assertIn('class="lit showpg"', html, slug)
-        for f in ["index.html", "about.html", "holiday-schedule.html", "developers.html", "widget.html", "404.html", "me.html"] + \
+        hol = read("holiday-schedule.html")   # the holiday page loads it too, for its open top (polish pass, D-40)
+        self.assertIn('href="/assets/showpage.css?v=', hol)
+        self.assertIn('<body class="holiday showpg"', hol)
+        for f in ["index.html", "about.html", "developers.html", "widget.html", "404.html", "me.html"] + \
                 glob.glob(os.path.join(ROOT, "extras", "**", "index.html"), recursive=True):
             self.assertNotIn("showpage.css", read(f), f)
 
@@ -77,6 +80,22 @@ class TheBuiltPages(unittest.TestCase):
             self.assertEqual(band.group(1).count('<use href="#pi"/>'), 7, slug)
             self.assertIn('<symbol id="pi" viewBox="0 0 24 24">', band.group(1), slug)
             self.assertLess(html.index('class="band"'), html.index('<header'), slug + ": the band runs behind the header")
+
+    def test_the_holiday_page_has_the_open_top_with_a_tree(self):
+        """Brent, polish pass (D-40), "Top only": the holiday page has the show pages' open top, a festive red band with a
+        tree drawn in it, and the title with no badge. Its night cards stay as they were."""
+        html = read("holiday-schedule.html")
+        top = html[html.index('<main id="main">'):html.index('<div class="wrap cols">')]
+        self.assertNotIn("badge", top)
+        self.assertNotIn("card", top)
+        self.assertIn('<div class="hero"><h1 class="title" data-fact="h1">', top)
+        band = re.search(r'<div class="band" aria-hidden="true">(.*?)</div>', html)
+        self.assertTrue(band)
+        self.assertEqual(band.group(1).count('<use href="#pi"/>'), 7)
+        self.assertIn('<path d="%s"/>' % json.loads(read("src", "render", "looks.json"))["icons"]["tree"], band.group(1))
+        self.assertLess(html.index('class="band"'), html.index('<header'))
+        self.assertRegex(html, r'<body class="holiday showpg" data-show="holiday" style="--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6}">')
+        self.assertIn('<article class="pad card"', html, "the night cards are the same build as before")
 
     def test_the_next_card_has_a_date_tile_that_matches_its_date(self):
         seen = 0
@@ -180,6 +199,8 @@ class TheContrast(unittest.TestCase):
         O = importlib.import_module("src.checks.output")
         cls.light, cls.dark, _, _ = O.tokens(ROOT)
         cls.L, cls.D = O.dressed(ROOT)
+        hol = re.search(r'<body class="holiday showpg"[^>]*style="--c1:(#[0-9a-f]{6})', read("src", "pages", "holiday.html")).group(1)
+        cls.hol = [("holiday", hol, hol)]   # the holiday page's band (polish pass, D-40), measured with the shows' bands
         css = read("src", "ui", "showpage.css")
         cls.bd = {"light": float(re.search(r"\.showpg\{--bd1:([\d.]+)%", css).group(1)) / 100,
                   "dark": float(re.search(r"\.showpg\{--bd1:([\d.]+)%;--bd2", css[css.index("prefers-color-scheme:dark"):]).group(1)) / 100}
@@ -192,7 +213,7 @@ class TheContrast(unittest.TestCase):
         P = O._rgba
         for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
             pairs = []
-            for code, c1, _ in shows:
+            for code, c1, _ in list(shows) + self.hol:
                 band = O._over(P(c1)[:3] + [self.bd[theme]], P(t["bg"]))
                 pairs += [(code + " " + k, O.ratio(P(t[k]), band)) for k in ("ink", "mute")]
                 pairs.append((code + " Updated pill", O.ratio(P(t["ok"]), O._over(P(t["ok-bg"]), P(t["bg"])))))
@@ -202,7 +223,7 @@ class TheContrast(unittest.TestCase):
         P = O._rgba
         for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
             pairs = []
-            for code, c1, _ in shows:
+            for code, c1, _ in list(shows) + self.hol:
                 band = O._over(P(c1)[:3] + [1 - (1 - self.bd[theme]) ** 2], P(t["bg"]))
                 if theme == "dark":       # the dark fade, where it is thinnest
                     bar, words = O._over([8, 5, 28, .62], band), ("#ffb6e0", "#dccbff")

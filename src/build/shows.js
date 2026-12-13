@@ -124,7 +124,8 @@ function show(m, o, srcA) {
   }));
 }
 
-/** /holiday-schedule: one card a night, in the holiday colours. */
+/** /holiday-schedule: one card a night, in the holiday colours. Since the polish pass (D-40) its top is the show pages'
+    open top: a festive red band with a tree drawn in it, and the title with no badge. */
 function holiday(m, o, srcA) {
   const chip = (n, track) => `<a class="shl" href="/${esc(n[0])}" style="${vars(n[2], n[3])}" data-fact="show" data-track="${track}"><i class="dot" aria-hidden="true"></i>${esc(n[1])}</a>`;
   const hol = h => h ? ` <span class="st hol" data-fact="hol">${esc(h)}</span>` : "";
@@ -138,7 +139,7 @@ function holiday(m, o, srcA) {
   const last = m.last.length ? `<section class="pad card prose" data-facts="last"><h2 data-fact="h2">Last Year, for Reference</h2><ul>` +
     m.last.map(x => `<li data-facts="ly"><span data-fact="text">${esc(x[0])}</span> ${srcA(x[1])}</li>`).join("") + `</ul><p class="note" data-fact="note">${esc(m.last_note)}</p></section>` : "";
   return page.fill(o.templates.holiday, Object.assign(head(m, o.build), {
-    h1: esc(m.h1), slot: esc(m.slot), main: m.days.map(day).join(""), side: qa(m.qa) + last + more("Show Schedules", m.nav),
+    band: band("tree"), h1: esc(m.h1), slot: esc(m.slot), main: m.days.map(day).join(""), side: qa(m.qa) + last + more("Show Schedules", m.nav),
   }));
 }
 

@@ -211,9 +211,14 @@ class TheStylesheet(unittest.TestCase):
 
     def test_the_states_are_drawn(self):
         for rule in (r"\.row:is\(\.onair,\.aired\) \.tm>\[data-fact=time\]\{position:absolute", r"\.glow:has\(\.row\.onair\)::before\{opacity:1\}",
-                     r"\.row\.aired \.si,\.row\.aired>button::before\{opacity:\.45\}", r"\.tl\.go \.tb::before\{", r"\.day\.now:not\(\.glow\)\{min-height:398px\}",
+                     r"\.row\.aired \.si,\.row\.aired>button::before\{opacity:\.45\}", r"\.tl\.go \.tb::before\{",
                      r"@media \(prefers-reduced-transparency:reduce\)\{:root\{--rbase:var\(--solid\)"):
             self.assertRegex(self.CSS, rule)
+
+    def test_a_quiet_card_fits_what_it_holds(self):
+        """Brent, polish pass (D-40): a night with nothing new is only as tall as what it says. It used to keep a
+        two-show card's height (398 px) so the day strip stayed put, which left an empty patch at its foot."""
+        self.assertNotRegex(self.CSS, r"\.day\.now:not\(\.glow\)\{min-height")
 
     def test_no_state_name_clashes_with_the_on_now_word(self):
         """.on is the small "On now" word; a row on the air is .onair, so the word's dot never lands on the row."""
