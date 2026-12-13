@@ -102,6 +102,18 @@ def wwhl_when(night, at):
 
 
 UNSURE = ("li", "rep", "chk")   # the statuses a page shows a pill for; a confirmed fact carries none (as on v1's pages)
+TITLE_MAX = 62   # check N02's limit (src/checks/output.py); tests/test_shows.py holds the two together
+
+
+def page_title(label):
+    """A show page's <title>. A name that would push it past N02's 62 characters gets the first shorter ending that fits,
+    so a long-named show coming back (Below Deck Down Under, Ladies of London) never stops the morning build.
+    A name too long for every ending keeps the shortest one, and N02 still stops the build and says so."""
+    lead = " –" if ":" in label else " Tonight:"
+    ends = [lead + " Next New Episode, Time & Peacock", lead + " Next Episode, Time & Peacock", " – Next Episode & Peacock", " – Episodes & Peacock"]
+    return next((label + e for e in ends if len(label + e) <= TITLE_MAX), label + ends[-1])
+
+
 SHORT = {}   # page slug -> data.js show name ("RHOP", "Below Deck"); filled by run(), used by weekly.py and build.py
 MODELS = []  # what each page says, one per page (the show pages, /wwhl, /holiday-schedule); filled by run(), drawn by src/build/shows.js
 
@@ -455,7 +467,7 @@ def run():
             if extras:
                 sections.append({"t": "extras", "side": True, "h2": "After Show & Reunion", "items": extras})
             label = s if s != name else name  # fans search the short name (RHONY), so titles lead with it
-            title = (f"{label} – Next New Episode, Time & Peacock" if ":" in label else f"{label} Tonight: Next New Episode, Time & Peacock")
+            title = page_title(label)
             slot_txt = " and ".join(f"{days_full[d]} at {t12(t)} ET" for d, t in slots)
             # meta description: the answer first (Google shows ~155 characters), then what the page is
             if up:

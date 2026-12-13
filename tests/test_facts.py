@@ -19,6 +19,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests"))
+import showpages  # noqa: E402
 
 from parity import facts, fixture_home  # noqa: E402
 from src.checks import dom, page_facts  # noqa: E402
@@ -256,6 +257,30 @@ class TheHead(unittest.TestCase):
 
     def test_a_head_that_cannot_be_read_is_a_failure(self):
         self.assertEqual(facts.head_differences("<p>x</p>", PAGE), ["the page's <head> could not be read (no title found)"])
+
+
+
+class LongTitles(unittest.TestCase):
+    """main has no title limit and v2 has one (N02). Where main's show-page title is too long, parity asks v2 for the short
+    form, and for nothing else."""
+    PAGE = '<head><title>%s Next New Episode, Time &amp; Peacock</title><script type="application/ld+json">{"@type": "WebPage", "name": "%s Next New Episode, Time & Peacock"}</script></head>'
+
+    def pages(self, lead, short):
+        return self.PAGE % (lead, lead), (self.PAGE % (lead, lead)).replace(lead + " Next New Episode, Time &amp; Peacock", short.replace("&", "&amp;")) \
+            .replace(lead + " Next New Episode, Time & Peacock", short)
+
+    def test_the_short_forms_are_the_ones_the_show_pages_use(self):
+        for show, lead in (("Below Deck Down Under", " Tonight:"), ("Ladies of London: The New Reign", " –"), ("Vanderpump Rules: Lisa Las Vegas", " –")):
+            a, b = self.pages(show + lead, showpages.page_title(show))
+            self.assertNotEqual(a, b)
+            self.assertEqual(facts.head_differences(facts.with_short_title(a), b), [], show)
+            self.assertEqual(len(facts.head_differences(facts.with_short_title(a), a)), 2, f"{show}: the long title on v2 must be reported, in the title and the JSON-LD")
+
+    def test_a_title_that_fits_is_left_alone(self):
+        for lead in ("RHONY Tonight:", "Southern Hospitality Tonight:"):   # 47 characters, and 62 exactly
+            a = self.PAGE % (lead, lead)
+            self.assertEqual(facts.with_short_title(a), a)
+        self.assertEqual(facts.with_short_title(PAGE), PAGE)
 
 
 if __name__ == "__main__":

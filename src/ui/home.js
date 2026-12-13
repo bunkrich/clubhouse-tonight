@@ -82,8 +82,10 @@
   if (view !== "bravo" || R.today(Date.now()) !== C.day || S.sig(Date.now()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); }
   tick(); setInterval(tick, 60000);
   atSix(); setInterval(freshen, 3 * 60000);
-  d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") freshen(); });
-  addEventListener("pageshow", function (e) { if (e.persisted) freshen(); });
+  /* back on screen: a phone stops the timers of a tab it is not showing, so the pill and the countdowns are redone too */
+  var back = function () { freshen(); tick(); };
+  d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") back(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) back(); });
   addEventListener("offline", stale); addEventListener("online", stale);
 
   d.querySelectorAll(".seg button").forEach(function (b) {
@@ -124,12 +126,19 @@
     e.preventDefault();
     goNight(a.getAttribute("href").slice(1));
   });
-  /* Past 7 days in the More sheet (#past, from any page): the earlier nights come on and the page goes to the oldest one */
-  var toPast = function () { if (location.hash === "#past") { var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1)); } };
+  /* Past 7 days in the More sheet (#past, from any page): the earlier nights come on and the page goes to the oldest one.
+     #past then leaves the address: a second tap on the same address would change nothing, so the browser would not say a word. */
+  var toPast = function () {
+    if (location.hash === "#past") {
+      var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1));
+      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { }
+    }
+  };
   addEventListener("hashchange", toPast); toPast();
 
   /* folds stay open between visits */
   var openIds = []; try { openIds = JSON.parse(localStorage.getItem("bravoOpen") || "[]"); } catch (e) { }
+  if (!Array.isArray(openIds)) openIds = [];
   d.querySelectorAll("details.fold").forEach(function (f) {
     if (openIds.indexOf(f.id) >= 0) f.open = true;
     f.addEventListener("toggle", function () { try { localStorage.setItem("bravoOpen", JSON.stringify([].map.call(d.querySelectorAll("details.fold[open]"), function (x) { return x.id; }))); } catch (e) { } });

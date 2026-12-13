@@ -444,6 +444,29 @@ def head_differences(main_html, v2_html):
     return out
 
 
+# main has no title limit; v2's N02 stops a title over 62 characters. So where main's show-page title is too long, and only
+# there, v2 must say the first of these shorter endings that fits (showpages.page_title), in the title and in the JSON-LD.
+# Written out again here rather than imported, so a slip in showpages.py shows up as a difference.
+_LONG_TITLE = re.compile(r"^(.+?)( Tonight:| –) Next New Episode, Time &amp; Peacock$")
+
+
+def with_short_title(main_html):
+    m = re.search(r"<title>([^<]*)</title>", main_html)
+    t = _LONG_TITLE.match(m.group(1)) if m else None
+    n = lambda x: len(x.replace("&amp;", "&"))
+    if not t or n(m.group(1)) <= 62:
+        return main_html
+    for end in (t.group(2) + " Next Episode, Time &amp; Peacock", " – Next Episode &amp; Peacock", " – Episodes &amp; Peacock"):
+        new = t.group(1) + end
+        if n(new) <= 62:
+            break
+    out = main_html.replace(m.group(0), f"<title>{new}</title>")
+    for ascii_only in (True, False):   # the dash, written as \\u2013 or as itself
+        old_ld, new_ld = (json.dumps(x.replace("&amp;", "&"), ensure_ascii=ascii_only) for x in (m.group(1), new))
+        out = out.replace('"name": ' + old_ld, '"name": ' + new_ld)
+    return out
+
+
 def homepage(path, main_bytes, v2_bytes):
     """The manifest's "homepage" reader: main's baked page against v2's built page (the Bravo view at the build's
     moment), and the two pages' <head> tag for tag."""
@@ -775,7 +798,7 @@ def showpage(path, main_bytes, v2_bytes):
     """The manifest's "showpage" reader: a show page, /wwhl or /holiday-schedule as main built it against v2's, fact for
     fact (the cards waiting their turn included), and the two pages' <head> tag for tag."""
     a, b = main_bytes.decode("utf-8", "replace"), v2_bytes.decode("utf-8", "replace")
-    return compare_show_pages(a, b, holiday=path == "holiday-schedule.html") + head_differences(a, b)
+    return compare_show_pages(a, b, holiday=path == "holiday-schedule.html") + head_differences(with_short_title(a), b)
 
 
 # ============================================================================================================
@@ -983,6 +1006,10 @@ EXTRAS = {
 }
 EXTRAS["extras/watch/index.html"] = {}
 EXTRAS_FRANCHISE = {}
+_X_PLAN = ("main's other-way-in card offers \"Plan it\" for a season the planner cannot start at (it starts at Season 1 or at the recommended season), "
+           "so the button opened a Season 1 plan. v2 keeps the card and its advice and leaves that button out")
+for _k in ("rhoc", "rhoa", "rhonj", "rhobh"):   # the guides whose other way in is not Season 1 (altStart in data/extras/)
+    EXTRAS[f"extras/watch/{_k}/index.html"] = {"main_only": {"plan it": _X_PLAN}}
 
 
 def said(node, hidden=False):

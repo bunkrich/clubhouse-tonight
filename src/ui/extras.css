@@ -186,7 +186,7 @@ button.fact{cursor:pointer}
 .yrs .gl span{position:absolute;left:-26px;top:-8px;width:22px;text-align:right}
 .yr{flex:1;height:100%;display:flex;align-items:flex-end;border-radius:4px}
 .yr i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--mute)}
-.yr.top i{background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.yr.busiest i{background:linear-gradient(180deg,var(--accent),var(--accent2))}
 .xl{display:flex;gap:2px;padding-left:26px;font-size:11px;color:var(--faint);margin-top:6px}
 .xl span{flex:1;text-align:center;white-space:nowrap}
 .bars details{margin-top:10px;font-size:14px}

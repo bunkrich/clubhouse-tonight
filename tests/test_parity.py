@@ -11,6 +11,8 @@ comparisons failing on purpose. (The readers themselves are tested in tests/test
 Needs git, node and a headless Chrome, like the parity script itself. Takes about 40 seconds.
 Run: python3 -m unittest discover tests        (or: python3 -m unittest tests/test_parity.py -v)
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -43,6 +45,8 @@ BUILT = {}   # the two builds every proof starts from: made once, shared by Proo
 
 
 def two_builds():
+    if parity.v1_is_gone():   # never before the cutover is merged: see V1Gone below
+        raise unittest.SkipTest(parity.V1_GONE)
     if not BUILT:
         BUILT["tmp"] = tempfile.mkdtemp(prefix="ct-parity-test-")
         BUILT["rules"] = parity.load_manifest()
@@ -656,6 +660,53 @@ class ShallowCheckout(unittest.TestCase):
         finally:
             parity.REPO = real
         self.assertEqual(parity.read(os.path.join(copy, "page.txt")).decode(), "three")
+
+
+class V1Gone(unittest.TestCase):
+    """The tests that compare v2 with main's v1 build stand down only once main itself is v2 (after the cutover merge).
+    Every other state of main, the cutover PR's included, keeps them running."""
+
+    def test_only_a_live_main_without_v1s_pre_render_counts(self):
+        tmp = tempfile.mkdtemp(prefix="ct-v1gone-")
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false", *a],
+                                        cwd=tmp, capture_output=True, text=True, check=True)
+        git("init", "-q", "-b", "main")
+
+        def main_holds(files):
+            for n in ("prerender.py", "src/stage.json"):
+                if os.path.exists(os.path.join(tmp, n)):
+                    os.remove(os.path.join(tmp, n))
+            for n, text in files.items():
+                os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
+                parity.write_text(os.path.join(tmp, n), text)
+            git("add", "-A")
+            git("commit", "-q", "--allow-empty", "-m", "state")
+            return parity.v1_is_gone("main")
+
+        real, live, preview = parity.REPO, '{"stage": "live"}', '{"stage": "preview"}'
+        parity.REPO = tmp
+        try:
+            self.assertFalse(main_holds({"prerender.py": "# v1"}), "main is v1")
+            self.assertFalse(main_holds({"prerender.py": "# v1", "src/stage.json": live}), "v1's pre-render is still there")
+            self.assertFalse(main_holds({"src/stage.json": preview}), "v2, still marked a preview")
+            self.assertFalse(main_holds({}), "neither sign")
+            self.assertFalse(main_holds({"src/stage.json": "not json"}), "an unreadable marker is not a sign")
+            self.assertTrue(main_holds({"src/stage.json": live}), "the cutover is merged")
+            self.assertFalse(parity.v1_is_gone("no-such-branch"), "a ref that can't be read is not a sign")
+        finally:
+            parity.REPO = real
+
+    def test_the_script_says_why_instead_of_listing_hundreds_of_differences(self):
+        real = parity.v1_is_gone
+        parity.v1_is_gone = lambda ref="origin/main": True
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(parity.main(["--no-fetch"]), 2)
+            self.assertIn("PARITY COULD NOT RUN: main is v2 now", err.getvalue())
+        finally:
+            parity.v1_is_gone = real
 
 
 class NoBrowser(unittest.TestCase):

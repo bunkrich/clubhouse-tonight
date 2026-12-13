@@ -1553,3 +1553,37 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 
 - Step 6 of 8, the show pages (their coming pill still has its play mark).
 - Brent's call (D-35): finish steps 6 to 8 first, then one polish pass over everything before the cutover.
+
+## Fixes from the Dec 12 audit (Dec 12, 2026)
+
+Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked for a full audit of `main` and `v2`, then said "Yes, fix them". `main`'s Dec 12 weekly deep dive was merged in first, under the merge rule.
+
+### What was fixed
+
+1. **A long show name stopped the whole build.** A premiere row for Below Deck Down Under makes a 63-character page title and N02 allows 62. Two more shows in `data.js` were too long (Ladies of London, Vanderpump Rules: Lisa Las Vegas), and so was one that is out of scope (Married at First Sight). `page_title()` in `showpages.py` now takes the first shorter ending that fits. The limit did not move: a name no ending can save still stops the build. No page that exists today changed its title.
+2. **The tests could not survive the cutover.** In a copy flipped to live, with `main` itself v2, 43 tests failed: 4 in `N14Stage` took the preview for granted, and 39 in `tests/test_parity.py` compare v2 with `main`'s v1 build. The N14 tests now set up the preview they start from, so they prove the same rules at either stage. The parity comparisons stand down once `main` is v2 (its stage says live **and** v1's `prerender.py` is gone); the cutover PR itself still runs them in full. **This ends a check, so it needs Brent's yes.**
+3. **Trip Atlas's map shrank on every rotation** (`main` has this too). It is now fitted from the view that was asked for, not from the last fitted one.
+4. **The busiest year's bar floated above the others.** Its class, `top`, also meant page padding in `kit.css`. It is `busiest` now.
+5. **"Plan it" opened the wrong plan on four franchise guides** (RHOC, RHOA, RHONJ, RHOBH; `main` has this too). Their other way in is mid-series and the planner only starts at Season 1 or the recommended season. The card stays and that button is gone. Parity lists it as a difference made on purpose.
+6. **Past 7 days in the More sheet worked once per visit.** `#past` stayed in the address, so a second tap changed nothing. It is taken off once used.
+7. **The Tonight pill and the countdowns could be out of date on returning to the tab.** They are redone with the rest of the page now.
+8. **A damaged `bravoOpen` in storage stopped the homepage's script** before the Copy link button was wired.
+
+### Claude's calls (not Brent's decisions)
+
+- The wording of the shorter titles ("Next Episode" for "Next New Episode", then without "Time").
+- Taking the Plan it button off rather than teaching the planner to start mid-series. That would be a new choice in the planner and a change to math `main` owns.
+- Letting the parity tests end at the cutover rather than pinning them to v1's last commit. A pinned v1 would fail on the first Extras data change, README edit or new feature.
+
+### Found on the way
+
+- The stray line on Trip Atlas's filter card, also in the audit, was already gone: step 4 moved the schedule's `.row` out of the shared styles.
+- `tests/test_tonight.py`'s light-mode test fails on a Mac in dark mode (headless Chrome follows the system). It passes on a light one and on the CI runner. Not changed.
+- On a Mac, Chrome is not found under the names the tests look for, so the browser tests are skipped while the run says OK. These runs used a small stand-in named `google-chrome`. Not changed.
+- `docs/v2/DECISIONS.md` has a D-32 (Afterglow step 4) and the open pre-flight PR (#100) adds another D-32. One needs a new number.
+
+### Not done here
+
+- `docs/routines/daily.md` and `weekly.md` still name files v2 deleted. Their new text is Brent's to approve (Phase 5).
+- The prefetch overlap and the two open incident PRs belong to `main`.
+- A real iPhone, Safari and a screen reader.

@@ -286,6 +286,29 @@ class Views(unittest.TestCase):
         got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan, before='localStorage.setItem("bravoOpen",\'["s-history"]\');'), budget=4000))
         self.assertEqual(got["come back"], "s-history")
 
+    def test_past_7_days_from_the_more_sheet_works_every_time(self):
+        """Its address is #past. Left in the address, a second tap changed nothing and the browser said nothing."""
+        days = 'function(){return d.querySelectorAll("#days .day").length+" "+d.getElementById("pastB").textContent.trim()+" "+location.hash}'
+        until = 'function(){return d.querySelectorAll("#days .day").length===%d}'
+        on, off = 'function(){location.hash="past"}', 'function(){tap("#pastB")}'
+        plan = "[" + ", ".join('["%s", %s, %s, %s]' % (n, do, days, until % k) for n, do, k in (("on", on, 14), ("off", off, 7), ("on again", on, 14))) + "]"
+        got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=7000))
+        self.assertEqual([got[k].strip() for k in ("on", "off", "on again")], ["14 Back to tonight", "7 Past 7 days", "14 Back to tonight"])
+
+    def test_the_pill_is_redone_when_the_tab_is_back_on_screen(self):
+        """A phone stops a hidden tab's timers, so the pill could say "Starts in 20 min" for a show already on."""
+        plan = """[["left alone", function(){d.getElementById("tp").textContent="OLD"}, function(){return d.getElementById("tp").textContent}],
+                   ["back on screen", function(){d.dispatchEvent(new Event("visibilitychange"))}, function(){return d.getElementById("tp").textContent}]]"""
+        got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=4000))
+        self.assertEqual((got["left alone"], got["back on screen"]), ("OLD", "Starts in 5 hr"))
+
+    def test_a_damaged_list_of_open_folds_does_not_stop_the_script(self):
+        for saved in ('{"a":1}', "null", "not json"):
+            plan = """[["copy", function(){tap("#calCopy")}, function(){return d.getElementById("calCopy").textContent}]]"""
+            before = "localStorage.setItem(\"bravoOpen\",%s);Object.defineProperty(navigator,\"clipboard\",{configurable:true,value:{writeText:function(){return Promise.resolve()}}});" % json.dumps(saved)
+            got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan, before=before), budget=3000))
+            self.assertEqual(got["copy"], "Link copied ✓", f"bravoOpen = {saved}: the script stopped before the calendar button")
+
     def test_headings_step_down_one_level_at_a_time_in_every_view(self):
         """The headings a screen reader gets (the ones drawn), with every fold open, in each of the four views."""
         heads = ('function(){return [].filter.call(d.querySelectorAll("h1,h2,h3,h4,h5,h6"),function(h){return h.getClientRects().length})'
