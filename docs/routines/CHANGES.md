@@ -177,19 +177,3 @@ A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `st
 | Model | Sonnet 5.5 | Brent's choice (Dec 10) to save usage |
 
 Not covered yet: a run that never pushes at all (Healthchecks still catches that), the weekly deep dive, and the other two sites.
-
-## The routines on v2 (draft, Dec 13, 2026; waiting for Brent's word-by-word yes, PLAN.md Phase 5, "the routine check")
-
-This change goes into `v2`, so the live routines keep their current text until the cutover makes `v2` the new `main`. It changes
-only lines that name files or steps v2 removed; every other word of `daily.md` and `weekly.md` stays.
-
-| Step | Was | Now | Why |
-|---|---|---|---|
-| Daily 2, weekly 1 (never change) | template.html, prerender.py, about.html, me.html | anything in src/ and build.py; about.html and me.html move to a new "never hand-edit a file the build writes" sentence | v2 deletes template.html and prerender.py; its code lives in src/; on v2 the build writes about.html and me.html (and stamps every page with the build ID), so "never change" would clash with daily step 11's "commit everything the build changed" |
-| Daily 7 (build) | The pre-render with headless Chrome, and what to do when it is incomplete | The build draws every page in Node with no browser; a page that fails to draw stops the build, which almost always means bad data | v2 has no pre-render and no Chrome in the build |
-| Daily 8, weekly BUILD AND SHIP (check) | Compile every inline `<script>` in index.html | Parse the page's data block (`ct-data`) and compile every script in assets/; must print "ok" | v2's homepage has no inline `<script>`, so the old check would print "ok" while checking nothing |
-| Daily 11 (commit) | including prerendered.json | including sw.js (prerendered.json removed) | v2 has no prerendered.json; the build rewrites sw.js |
-| Weekly BUILD AND SHIP (rebase) | take origin's index.html, version.txt, prerendered.json | take origin's generated files (the pages, assets/, sw.js, version.txt and the feeds) | Same reason, and v2 writes more generated files |
-
-Tested on Dec 13 against a v2 build: the new check command, copied from `daily.md` exactly, prints "ok", and a page with a
-broken data block makes it fail. The scheduled-task prompts don't change.
