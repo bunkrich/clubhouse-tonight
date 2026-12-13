@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-13T02:13:33+00:00",
+ "read_at": "2026-12-13T23:13:51+00:00",
  "days": [
-  "2026-12-12",
   "2026-12-13",
   "2026-12-14",
   "2026-12-15",
@@ -20,7 +19,8 @@
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
-  "2026-12-27"
+  "2026-12-27",
+  "2026-12-28"
  ],
  "days_ok": 16,
  "rows": [
@@ -243,6 +243,17 @@
    "title": "London Calling",
    "summary": "The ladies attempt to turn things around at Stacey's bachelorette party in hopes of salvaging their girls' trip across the Pond. Tia welcomes the women to her hometown of London and uncovers a secret in the process. A friendship is put to the test after Wendy receives unsettling news.",
    "url": "https://www.tvmaze.com/episodes/3859758/the-real-housewives-of-potomac-11x12-london-calling"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "Below Deck",
+   "season": 13,
+   "episode": 12,
+   "title": "Baddies on Deck",
+   "summary": "Tension continues to build between Rosa and Kaylee. Chef Moe's anxiety spirals as he struggles with the demand. Jessenia and Alex's relationship heats up.",
+   "url": "https://www.tvmaze.com/episodes/3860525/below-deck-13x12-baddies-on-deck"
   }
  ]
 }

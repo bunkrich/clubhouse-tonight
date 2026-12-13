@@ -101,21 +101,22 @@ def reconcile(grid, data, today):
         night, show = key
         g = sorted(grid_eps[key], key=lambda r: (r["date"], r["time"]))
         gtime, gseason, gep = g[0]["time"], g[0]["season"], str(g[0]["episode"]) if len(g) == 1 else f"{g[0]['episode']}–{g[-1]['episode']}"
-        gruntime = sum(r["runtime"] for r in g)
+        # Bravo sometimes lists a row without an end time. Then the total isn't known: say nothing about the runtime.
+        gruntime = sum(r["runtime"] for r in g) if all(r.get("runtime") for r in g) else None
         gtitle = " / ".join(r["title"] for r in g if r["title"] and r["title"].strip() != ".")
         k = f"EP|{night}|{show}"
         site = site_eps.get(key)
         if not site:
             add("missing_episode", k, None, {"time": gtime, "season": gseason, "episode": gep, "title": gtitle, "runtime": gruntime},
                 f'add EPISODES row ["{night}","{gtime}","{show}","S{gseason} E{gep}' + (f' · {gtitle}' if gtitle else "") +
-                f'","ok"' + (f',"",null,"",{gruntime}' if gruntime != DEFAULT_RUNTIME else "") + "]", night)
+                f'","ok"' + (f',"",null,"",{gruntime}' if gruntime not in (None, DEFAULT_RUNTIME) else "") + "]", night)
             continue
         e = site[0]
         season, ep, title = parse_label(e[3])
         if e[1] != gtime:
             add("time", k, hhmm(e[1]), gtime, f"{show} {night}: time {hhmm(e[1])} -> {gtime}", night)
         sruntime = e[8] if len(e) > 8 and e[8] else DEFAULT_RUNTIME
-        if sruntime != gruntime:
+        if gruntime is not None and sruntime != gruntime:
             add("runtime", k, sruntime, gruntime, f"{show} {night}: runtime {sruntime} -> {gruntime}"
                 + (" (drop the field: 60 is the default)" if gruntime == DEFAULT_RUNTIME else ""), night)
         if season is not None and (season != gseason or ep.replace("-", "–") != gep):
@@ -142,18 +143,20 @@ def reconcile(grid, data, today):
         r = gw[night]
         k = f"WWHL|{night}"
         gtime = f'{r["date"]} {r["time"]}'
+        gep, gruntime = r.get("episode"), r.get("runtime") or None  # either can be missing on the grid: then it isn't compared
         site = air.get(night)
         if not site:
-            add("wwhl_missing", k, None, {"episode": r["episode"], "airtime": gtime, "runtime": r["runtime"]},
-                f'add WWHL.airings["{night}"] = [{r["episode"]},"{gtime}","ok"' + (f",{r['runtime']}" if r["runtime"] != WWHL_DEFAULT_RUNTIME else "") + "]", night)
+            add("wwhl_missing", k, None, {"episode": gep, "airtime": gtime, "runtime": gruntime},
+                f'add WWHL.airings["{night}"] = [{"<number: not on the grid>" if gep is None else gep},"{gtime}","ok"'
+                + (f",{gruntime}" if gruntime not in (None, WWHL_DEFAULT_RUNTIME) else "") + "]", night)
             continue
-        if site[0] != r["episode"]:
-            add("wwhl_number", k, site[0], r["episode"], f"WWHL {night}: E{site[0]} -> E{r['episode']}", night)
+        if gep is not None and site[0] != gep:
+            add("wwhl_number", k, site[0], gep, f"WWHL {night}: E{site[0]} -> E{gep}", night)
         if site[1] != gtime:
             add("wwhl_time", k, site[1], gtime, f"WWHL {night}: airtime {site[1]} -> {gtime}", night)
         sr = site[3] if len(site) > 3 and site[3] else WWHL_DEFAULT_RUNTIME
-        if sr != r["runtime"]:
-            add("wwhl_runtime", k, sr, r["runtime"], f"WWHL {night}: runtime {sr} -> {r['runtime']}", night)
+        if gruntime is not None and sr != gruntime:
+            add("wwhl_runtime", k, sr, gruntime, f"WWHL {night}: runtime {sr} -> {gruntime}", night)
     for night in sorted(air):
         if start <= night <= end and night not in gw:
             add("wwhl_extra", f"WWHL|{night}", air[night][1], None,
@@ -186,7 +189,7 @@ def read_date_et(read_at):
 def stamp(grid, data, today, checked_path):
     """Record in checked.json that every future EPISODES row and WWHL airing that matches Bravo's grid exactly was checked
     against it, dated by the day the grid was read (not today), so check.js's freshness clock stays honest. Rows with any
-    diff item are not stamped. Past keys are pruned. Returns (stamped, pruned)."""
+    diff item, or a runtime or WWHL number the grid doesn't give, are not stamped. Past keys are pruned. Returns (stamped, pruned)."""
     try:
         with open(checked_path) as f:
             ch = json.load(f)
@@ -208,10 +211,14 @@ def stamp(grid, data, today, checked_path):
         if norm(r["show"]) == norm(WWHL):
             if r["night"] in data["WWHL"].get("airings", {}):
                 keys.add(f"WWHL|{r['night']}")
+                if r.get("episode") is None or not r.get("runtime"):
+                    bad.add(f"WWHL|{r['night']}")
         elif r.get("season") is not None:
             show = full.get(norm(r["show"]))
             if show and any(e[0] == r["night"] and e[2] == show for e in data["EPISODES"]):
                 keys.add(f"EP|{r['night']}|{show}")
+                if not r.get("runtime"):
+                    bad.add(f"EP|{r['night']}|{show}")
     stamped = 0
     for k in sorted(keys - bad):
         old = facts.get(k)
