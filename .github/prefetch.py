@@ -173,8 +173,8 @@ def main():
                    "file": f"{OUT}/tvmaze-bravo.json" if days_ok else None},
         "errors": errors,
         "how_to_use": "Freshness goes by bravo-grid.json's read_at, not date_et. Read within the last 36 hours: it is Bravo's own "
-                      "schedule (cite https://www.bravotv.com/schedule); rows with premiere=true are new episodes; re-confirm tonight's "
-                      "rows on Bravo's live schedule page when it can be read (the live page wins). Older than 36 hours: cross-check only. "
+                      "schedule (cite https://www.bravotv.com/schedule); rows with premiere=true are new episodes. Tonight's rows "
+                      "come from this read too: never open bravotv.com to re-check them. Older than 36 hours: cross-check only. "
                       "The daily refresh starts a fresh run itself (workflow_dispatch) before reading this. tvmaze-bravo.json is a TV "
                       "listing for cross-checks and WWHL guest hints only, under the same 36-hour rule; Bravo wins when they disagree. "
                       "diff.json (reconcile.py) lists every place data.js differs from this grid: apply each item or record why not.",
