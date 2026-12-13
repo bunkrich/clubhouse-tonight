@@ -23,11 +23,14 @@ from . import dom
 # v2's wording on the left, v1's on the right. Only the listed fields are touched, and only when the whole value matches.
 SAME = {
     "guests": {"Guests not announced yet": ["Guests TBA"]},
-    "quiet": {"On Peacock now": ["Streaming now"], "Nothing new": ["Nothing new tonight", "Nothing new today"]},
+    "quiet": {"On Peacock now": ["Streaming now"], "Nothing new": ["Nothing new tonight", "Nothing new today", "Nothing new on Bravo tonight"]},   # the quiet Tonight card names Bravo (Afterglow step 7)
     "state": {"Running now": ["● Running now"]},
     "pk": {"Watch on Peacock": ["Peacock · streaming now", "Peacock · already streaming", "On Peacock now"], "Peacock": ["▶ Peacock"]},
     "page": {"Show page": ["All episodes", "All guests"]},   # a row's small pill names the page it opens (Afterglow step 5); the address is compared on its own
 }
+# A schedule row's source in words (Afterglow step 7, src/render/schedule.js tag()), and the pill word it stands for.
+TAGS = {"per TV listings": "Listing", "per press reports": "Reported", "sources disagree": "Unconfirmed",
+        "Guests per TV listings": "Guests: Listing", "Guests per press reports": "Guests: Reported", "Guest sources disagree": "Guests: Unconfirmed"}
 ET = re.compile(r"\b((?:1[0-2]|[1-9]):[0-5]\d [AP]M) ET\b")
 DAY_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b")
 
@@ -51,6 +54,7 @@ def say(path, value):
         v = re.sub(r"^(?:Peacock · |Drops )", "", v)
     if field == "status":                        # v1 put a screen-reader "Source: " in front of an unconfirmed pill
         v = re.sub(r"^Source: ", "", v)
+        v = TAGS.get(v, v)                       # a schedule row names its source in words (Afterglow step 7): the same fact as the pill
     if field == "src":                           # v2 names the publisher on a Source link ("Source: Bravo", D-23); v1 said "Source". The address is compared on its own
         v = re.sub(r"^Source: .+$", "Source", v)
     if field == "time":                          # a late-night airing in a show page's list: "Late night · airs Mon 3:00 AM" (Afterglow step 6); v1 said "Late Sun · airs ..."

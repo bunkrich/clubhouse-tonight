@@ -14,7 +14,7 @@ const loader = require("../data/loader.js"), clock = require("../data/clock.js")
 const { esc, md, dmd, mdy, pill, CHEV, ICO, t12 } = R;
 
 /* what the browser needs to redraw the week: nothing the homepage never reads */
-const PAGE_LISTS = ["UPDATED", "LISTED_THROUGH", "SHOWS", "FULL", "WWHL", "EPISODES", "AFTERSHOWS", "GRID"];
+const PAGE_LISTS = ["UPDATED", "LISTED_THROUGH", "SHOWS", "FULL", "WWHL", "EPISODES", "AFTERSHOWS", "GRID", "SKIPS"];   // SKIPS: a skipped night's "Off this week" row (Afterglow step 7)
 
 const svg = d => `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = {
