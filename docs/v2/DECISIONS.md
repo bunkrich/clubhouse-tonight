@@ -402,6 +402,17 @@ Brent, in chat: yes to making "100s on the live domain" an official cutover rule
   3. **Yes to three pre-flight items:** G3 (a PR to `main` so Lighthouse keeps its reports), renumbering and merging this pre-flight PR (D-37), and a draft of the routines' new wording for him to approve word by word.
 - **Still open.** Brent's single polish pass (D-35) and the real-iPhone Safari pass, both before the cutover.
 
+### D-39. Step 8's five calls, as built (Dec 13, 2026)
+
+- **How it was asked.** PR 109 listed five calls Claude made while building step 8 and marked them "Needs Brent". Brent went through them in pop-ups in the step 6 session on Dec 13, 2026, which passed his answers to the step 7/8 session; he then had PR 109 merged.
+- **Decisions (Brent, Dec 13, 2026). Yes to all five, as built:**
+  1. **The wash drift stays on the Tonight card's rows only**, not every row.
+  2. **A show's neon marks keep their faint light in dark mode** (icon, countdown numbers, tile, bar). The glow rule still limits glow to the Tonight card, the switch and the main Peacock button; DESIGN.md calls these marks the show's neon colour, not a glow.
+  3. **Listing shares Reported's solid outline** on Coming up.
+  4. **Links on a colour wash are ink and underlined.**
+  5. **Keep the 9-day data trim** on the homepage's data, with `FIRST` saying when tracking began.
+- **Held by** `tests/test_coming.py` (1, 3, 4 and 5). Point 2 changed nothing: it keeps the look steps 2 to 6 built, whose colours check N20 measures.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.
