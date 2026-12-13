@@ -114,6 +114,58 @@ class Synthetic(unittest.TestCase):
 
 
 
+class GridGaps(unittest.TestCase):
+    """A row with no end time on Bravo's grid has no runtime; it used to stop the whole comparison."""
+
+    def setUp(self):
+        with open(os.path.join(FX, "bravo-grid.json")) as f:
+            self.grid = json.load(f)
+        self.data = reconcile.load_data(os.path.join(FX, "data.js"))
+
+    def blank(self, night, show, field):
+        hits = [r for r in self.grid["rows"] if r["night"] == night and show in r["show"] and r.get("premiere")]
+        self.assertTrue(hits)
+        for r in hits:
+            r[field] = None
+
+    def items(self):
+        return reconcile.reconcile(self.grid, self.data, "2026-12-05")["items"]
+
+    def test_missing_runtime_is_not_a_difference(self):
+        before = {(i["key"], i["kind"]) for i in self.items()}
+        self.assertIn(("EP|2026-12-15|RHONY", "runtime"), before)
+        self.blank("2026-12-15", "New York", "runtime")
+        self.blank("2026-12-07", reconcile.WWHL, "runtime")
+        after = {(i["key"], i["kind"]) for i in self.items()}
+        self.assertEqual(before - after, {("EP|2026-12-15|RHONY", "runtime")})  # everything else is still compared
+        self.assertEqual(after - before, set())
+
+    def test_missing_wwhl_number_is_not_a_difference(self):
+        self.blank("2026-12-07", reconcile.WWHL, "episode")
+        self.assertFalse(any(i["key"] == "WWHL|2026-12-07" for i in self.items()))
+
+    def test_suggested_edits_never_say_none(self):
+        self.blank("2026-12-17", "Southern Charm", "runtime")
+        self.blank("2026-12-15", reconcile.WWHL, "runtime")
+        self.blank("2026-12-15", reconcile.WWHL, "episode")
+        edits = [i["edit"] for i in self.items() if i["key"] in ("EP|2026-12-17|Southern Charm", "WWHL|2026-12-15")]
+        self.assertEqual(len(edits), 2)
+        for e in edits:
+            self.assertNotIn("None", e)
+
+    def test_rows_with_a_gap_are_not_stamped_as_checked(self):
+        import tempfile
+        self.blank("2026-12-10", "Southern Charm", "runtime")
+        self.blank("2026-12-07", reconcile.WWHL, "episode")
+        path = os.path.join(tempfile.mkdtemp(), "checked.json")
+        reconcile.stamp(self.grid, self.data, "2026-12-05", path)
+        with open(path) as f:
+            facts = json.load(f)["facts"]
+        self.assertNotIn("EP|2026-12-10|Southern Charm", facts)
+        self.assertNotIn("WWHL|2026-12-07", facts)
+        self.assertIn("EP|2026-12-07|Below Deck", facts)
+
+
 class Stamp(unittest.TestCase):
     """reconcile.py --stamp: only rows that match the grid get a check date, dated by the grid's read day."""
 
