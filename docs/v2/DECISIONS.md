@@ -421,6 +421,7 @@ Brent, in chat: yes to making "100s on the live domain" an official cutover rule
   2. **A quiet Tonight card fits what it holds.** It kept a two-show card's height (398 px below 1440 px) so the day strip stayed put night to night, which left an empty patch at its foot. Brent: "Shrink to fit".
   3. **Every page top is left-aligned.** The Extras hub, Iconic, Christmas and the Watch guide had a centred top; the rest of the site is left-aligned. Brent: "All left-aligned". The Extras hero keeps its size.
   4. **The holiday page gets the show pages' open top, and only the top.** A festive red band (`--c1:#e8263f`) with a tree drawn in it (a new line icon, `tree`, in `src/render/looks.json`), and the title with no badge. Its night cards stay as they were, so its facts and words do not change. Brent: "Top only".
+  5. **Brent approved merging PR 113 into `v2`** once its checks passed (pop-up, Dec 13: "Yes, merge it").
 - **Claude's fixes under rule #1, with no call to make:**
   1. **One back link.** About, `/widget`, `/developers` and the holiday page had a teal "← Tonight's schedule"; the show pages have "‹ Tonight's schedule" in ink. All use the show pages' one now (`.back`, in `src/ui/kit.css`).
   2. **The Extras row in the bar fades at its right edge** on a phone, so a name it cuts off reads as "more this way"; end padding lets the last name scroll clear. Its rules moved from `src/ui/kit.css` (which the homepage loads) to `src/ui/extras.css` (only Extras pages have the row).
