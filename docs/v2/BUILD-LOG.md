@@ -1656,3 +1656,36 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 ### Next
 
 - Step 7 of 8. Then Brent's single polish pass (D-35).
+
+## Afterglow step 7 of 8: the states, light mode and the two "reduce" switches (Dec 13, 2026)
+
+- **Branch / PR:** `afterglow-7-states` into `v2`, branched off `v2` at `cecf065` (steps 1 to 5 and the Dec 12 audit fixes merged). It merges only with Brent's yes (D-33). Step 6 (the show pages, PR #107) was built at the same time in another session on `afterglow-6-shows`; the two were split by file (this step touches only the homepage's own files), and `afterglow-6-shows` is merged into this branch so it builds on the step before. Merge step 6 first.
+- **Scope:** the build plan's step 7 ("Light mode, reduced motion, reduced transparency, and the states not drawn yet"), as the Afterglow rules and canvas drew them (sections "On air and busy nights" and "Quiet nights, holidays and source tags"). No feed, no address and no fact changed. D-35: built as drawn, without a separate look-and-motion round; the polish pass comes after step 8.
+
+### What was built
+
+- **On now.** The row on the air is marked `onair`: a stronger wash (40%), its border in the show's colour, "On now" in the time's place (centred), the icon pulsing. The time stays in the page for screen readers and parity. The Tonight card's ring goes to full strength while a row is on the air. The pill says when it ends: **"On now · until 10:15 PM"**, with a pulsing dot in the first show's colour.
+- **Aired** (the Tonight card only): a row whose runtime is over is marked `aired`: its wash, icon and bar dim and "Aired" takes the time's place. Other nights' rows never say it.
+- **The timeline** dims the part that has aired and carries a thin tick at the time now (white in dark, the text colour in light). The build draws it at its own moment; the page's script moves it each minute (`data-s`, `data-z`).
+- **A quiet Tonight card:** no ring, no glow, "Tonight" in plain text, then "Nothing new on Bravo tonight" on its own line, a "Next new episode" label, the next new episode as one compact row (its day under its time), and when it lands on Peacock ("Lands on Peacock Fri at 6 AM", left out for a press report, disagreeing sources, an early drop or no air time, as the Tonight card's own line already is). Below 1440 px it keeps a two-show card's height (398 px, measured on the Dec 14 night at 430 and 1180 px), so the day strip stays in the same place night to night. The page's light turns pink and purple.
+- **The page's light** (layer 1 of the rules: "soft light in tonight's show colours"): on a night with shows the page's two main lights take the Tonight card's first and last show colours (neon in dark), set by the page's script from the card's own colours. The Peacock view keeps its gold light.
+- **Off this week.** A night a show is off gets a dimmed row with "Off this week" in the time column: from `SKIPS` in `data.js` (Southern Charm on Dec 24, the reason after its label as the second line) and from `WWHL.off` (replacing WWHL's old one-line notice; its facts and status stay tagged, a confirmed status is said to screen readers only). `SKIPS` is now in the data the homepage carries (about 120 bytes).
+- **Holidays** (Dec 24, Dec 25, Dec 31, Jan 1, the holiday page's own names): the Tonight card's pill names the day when there is no countdown in it, and a small "Holiday schedule" pill links `/holiday-schedule`.
+- **Sources in words.** A row not confirmed by Bravo names its source on its second line, with no badge and no colour: "per TV listings", "per press reports", "sources disagree" (WWHL guests: "Guests per TV listings", "Guest sources disagree"). A confirmed row carries no tag. The open row says it in a sentence and links the homepage's Sources fold (`#s-src`, which the page now opens when it is linked). Parity reads the words as the same fact as main's pill (`TAGS` in `src/checks/page_facts.py`).
+- **"TBA"** in the time column is in the secondary text colour.
+- **Reduced transparency:** rows, the pill and the season pill turn solid too (the site-wide rule already did cards, the bar and the tab bar). **Reduced motion:** every new motion (the icon's pulse, the pill's dot) is stopped by the site-wide rule, as before.
+- **Files:** `src/render/schedule.js`, `src/ui/home.css`, `src/ui/home.js`, `src/build/home.js` (`SKIPS` in `PAGE_LISTS`), `src/checks/page_facts.py` (`TAGS`, one `SAME` entry), `tests/parity/facts.py` (the new v2-only labels), `tests/test_states.py` (new), `tests/test_tonight.py`, `tests/test_home.py`, `tests/parity/manifest.json`.
+
+### Claude's calls (not Brent's decisions)
+
+- **"until 10:15 PM", not "until 10:15".** The canvas wrote "until 9:30"; the site's rule is that times read "9:00 PM", so the pill keeps AM / PM.
+- **The words for sources.** The rules named "per TV listings" and "sources disagree". Claude chose "per press reports" for a press report, and the WWHL wordings.
+- **The open row's sentence** ("Bravo's own schedule doesn't list this yet. It comes from TV listings.") and linking the homepage's Sources fold rather than each source.
+- **"Aired" on the Tonight card only**, so the week's other nights keep their times.
+- **The quiet card's Peacock line** is about its next episode, with the same "leave it out when unsure" rule as the Tonight card's line.
+- **The page's light in tonight's colours** was in the rules' layers but had not been built in step 3; it is built here, with the quiet night's pink and purple.
+- **The holiday pill** shows only when the countdown pill is empty, so the card never carries two pills.
+- **The off row's second line** is the `SKIPS` reason after its label ("Bravo's grid has holiday movies all evening, no new episode").
+- **"On now", "Aired", "TBA" and "Off this week" sit flush left from 1440 px.** Brent's rule centres them in the time column. The 7-day strip has no time column (the time is its own line, flush left), so there they line up with the times.
+- **The now tick** is white in dark mode only; on light mode's pale bar it is the text colour, so it can be seen.
+- **Two dead rules removed** from `home.css` (a pill under a row's name, and the "sources disagree" pill in a row), which step 7 made dead.

@@ -164,12 +164,14 @@ class TheCard(unittest.TestCase):
             self.assertEqual(c.get("id"), "n-" + c.get("data-date"))
 
     def test_a_quiet_night_is_a_plain_card(self):
-        """Step 3: no ring, no glow, 'Tonight' in plain text and today's one line. The rest of the quiet card is step 7."""
+        """Step 3: no ring, no glow, 'Tonight' in plain text. Step 7: it names Bravo, then shows the next new episode
+        (tests/test_states.py holds that row and its Peacock line); no pill and no timeline."""
         c = card(one(**QUIET))
         self.assertEqual(classes(c), ["day", "card", "now", "none"])
         self.assertIsNone(c.get("style"))
-        self.assertEqual([k for k in c.walk(False) if {"tg", "tp", "tl", "pkl", "row"} & set(classes(k))], [])
-        self.assertEqual(c.one('[data-fact="quiet"]').text, "Nothing new tonight")
+        self.assertEqual([k for k in c.walk(False) if {"tg", "tp", "tl"} & set(classes(k))], [])
+        self.assertEqual(c.one('[data-fact="quiet"]').text, "Nothing new on Bravo tonight")
+        self.assertEqual(len(c.all(".row.nxt")), 1)
 
     def test_the_peacock_view_wears_the_colours_of_todays_drops_and_adds_no_new_line(self):
         got = drawn(view="peacock")
@@ -201,10 +203,10 @@ class ThePill(unittest.TestCase):
     def test_it_says_on_now_for_as_long_as_the_row_does(self):
         for clock in ("20:00", "20:30", "21:29"):                         # the fixture's RHONY runs 90 minutes
             got = drawn(at_={"now": at(clock)})["now"]
-            self.assertEqual(got["soon"], "On now", clock)
+            self.assertEqual(got["soon"], "On now · until 9:30 PM", clock)   # step 7: the pill says when it ends
             self.assertEqual(len(card(got).all('[data-fact="onnow"]')), 1, clock + ": the row says On now too")
         got = drawn(at_={"now": at("21:30")})["now"]
-        self.assertNotEqual(got["soon"], "On now")
+        self.assertFalse(got["soon"].startswith("On now"))
         self.assertEqual(card(got).all('[data-fact="onnow"]'), [])
 
     def test_between_two_shows_it_counts_to_the_next_one(self):
@@ -214,7 +216,7 @@ class ThePill(unittest.TestCase):
 
     def test_a_late_night_wwhl_counts_until_it_has_aired(self):
         self.assertEqual(self.soon("23:30"), "Next in 4 hr")              # the fixture's WWHL airs at 3:30 AM
-        self.assertEqual(self.soon("03:40", NEXT), "On now")
+        self.assertEqual(self.soon("03:40", NEXT), "On now · until 4:00 AM")
         self.assertEqual(self.soon("04:05", NEXT), "")
 
     def test_after_the_last_show_it_says_nothing(self):
@@ -341,8 +343,9 @@ class ThePeacockLine(unittest.TestCase):
         listed[4] = "li"
         self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC"), listed], ww=NO_WWHL), "Both land on Peacock tomorrow at 6 AM", "a TV listing is a source")
 
-    def test_a_quiet_night_has_no_line(self):
-        self.assertIsNone(self.line(**QUIET))
+    def test_a_quiet_night_says_when_the_next_episode_lands(self):
+        """Step 7: the quiet card's Peacock line is about its next new episode (tests/test_states.py checks the day)."""
+        self.assertRegex(self.line(**QUIET), r"^Lands on Peacock (Mon|Tue|Wed|Thu|Fri|Sat|Sun) at 6 AM$")
 
     def test_after_midnight_tomorrow_becomes_this_morning(self):
         got = drawn(at_={"late": at("23:59"), "small": at("00:01", NEXT)})
@@ -576,7 +579,7 @@ class InABrowser(unittest.TestCase):
         s = self.look()["loaded"]
         self.assertEqual(s["pill"][:2], ["Starts in 5 hr", False])        # 3:00 PM, and RHONY is on at 8:00 PM
         s = self.look(now=at("20:10"))["loaded"]
-        self.assertEqual(s["pill"][:2], ["On now", False])
+        self.assertEqual(s["pill"][:2], ["On now · until 9:30 PM", False])
         s = self.look(now=at("04:30", NEXT))["loaded"]
         self.assertEqual(s["pill"][1:], [True, "none"], "nothing left to count to: the pill is hidden")
 
