@@ -1714,3 +1714,8 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **Listing looks like Reported** on Coming up (a solid outline). The rules name only three shapes.
 - **The ink link** on a wash.
 - **The data trim** (9 days), to keep room under the budget for busier weeks.
+
+### Release candidate
+
+`docs/v2/RELEASE-CANDIDATE.md` is the report Brent asked for at the end of the Afterglow Completion Sprint: what is finished, the evidence, the launch blockers, what needs his yes, the earliest responsible cutover date (with the case for and against Jan 4) and the deploy and rollback plan. Lighthouse with the repo's own config, run locally on this branch: 100 in all four categories on all 7 pages (median of 3).
+
