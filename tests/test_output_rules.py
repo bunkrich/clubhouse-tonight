@@ -183,14 +183,14 @@ class N01Sizes(Base):
 
     def test_the_homepage_counts_its_shared_css_and_js(self):
         total, parts = output.home_weight(self.site)
-        self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
+        self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/home.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
         self.assertEqual(total, sum(gz(self.p(x)) for x, _ in parts))
         self.assertLess(total, 42_000)
         with self.changed("assets/home.js", lambda s: s + "/* " + filler(30_000) + " */"):
             found = [f for f in output.sizes(self.site) if f[1] == "index.html"]
             self.assertEqual(len(found), 1, "the page alone fits; with its shared files it must not")
             self.assertRegex(found[0][4], r"^N01 index\.html: the homepage is \d\d,\d{3} bytes compressed with its shared files "
-                                          r"\(assets/site\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
+                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
             self.assertGreater(found[0][2], 42_000)
             self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 42,000 bytes", [found[0][4]],
                       re.compile(r"^N01 index\.html: the homepage is "), row="N01 homepage total")
@@ -596,11 +596,30 @@ class N12OldAddresses(Base):
 
 
 class N14Stage(Base):
+    """Every test starts from a copy set up as the preview, whichever stage the repo itself is in, so these rules are
+    proved the same way before and after the cutover. test_this_repo holds the repo's own three parts together."""
+    GUARD = '\n    X-Robots-Tag = "noindex, nofollow"'
+
+    def setUp(self):
+        toml, stage = read(self.p("netlify.toml")), read(self.p("src/stage.json"))
+        self.addCleanup(write, self.p("netlify.toml"), toml)
+        self.addCleanup(write, self.p("src/stage.json"), stage)
+        write(self.p("src/stage.json"), json.dumps({"stage": "preview"}))
+        if self.GUARD not in toml:
+            first = re.compile(r'(\[\[headers\]\]\n  for = "/\*"\n  \[headers\.values\])')
+            toml, n = first.subn(lambda m: m.group(1) + self.GUARD, toml, count=1)
+            self.assertEqual(n, 1, "netlify.toml has no header rule for /*")
+            write(self.p("netlify.toml"), toml)
+        if not os.path.isdir(self.p("v2-design")):
+            write(self.p("v2-design/index.html"), "<!-- TEST FIXTURE -->")
+            self.addCleanup(shutil.rmtree, self.p("v2-design"), ignore_errors=True)
+        self.assertEqual(output.stage_guard(self.site), [], "the preview the tests start from must pass")
+
     def stage(self, value):
         return self.changed("src/stage.json", lambda s: json.dumps({"stage": value}))
 
     def no_guard(self):
-        return self.changed("netlify.toml", lambda s: re.sub(r'\n    X-Robots-Tag = "noindex, nofollow"', "", s, count=1))
+        return self.changed("netlify.toml", lambda s: s.replace(self.GUARD, "", 1))
 
     def test_a_preview_without_its_noindex_header(self):
         with self.no_guard():
@@ -628,8 +647,10 @@ class N14Stage(Base):
         with self.changed("src/stage.json", None):
             self.assertRegex(output.stage_guard(self.site)[0], r"^N14 src/stage\.json is missing or unreadable")
 
-    def test_today_it_is_a_preview(self):
-        self.assertEqual(output.stage(ROOT), "preview")
+    def test_this_repo(self):
+        """Was "today it is a preview". It holds on both sides of the cutover: a known stage, and all three parts agree."""
+        self.assertIn(output.stage(ROOT), ("preview", "live"))
+        self.assertEqual(output.stage_guard(ROOT), [])
 
 
 class N16Noindex(Base):
@@ -764,7 +785,80 @@ class N20Contrast(Base):
     def test_an_air_time_colour_too_pale_in_light(self):
         with self.changed(self.T, self.token("time", "#9d93bd")):
             said = output.contrast(self.site)
-            self.assertTrue(said and all(re.match(r"N20 contrast: Air time on .* in light ", m) for m in said), said)
+            self.assertTrue(said and all(re.match(r"N20 contrast: Air time (on|and show name on) .* in light ", m) for m in said), said)
+            self.assertEqual(len(said), 3, "a day card, the Tonight card and a show row's wash")
+
+    # ----- the show row (Afterglow step 2): everything a row writes sits on a wash of the show's colour -----
+    ROW = r"^N20 contrast: %s is [0-4]\.\d\d to 1 in %s \(WCAG AA needs %s\)$"
+
+    def test_the_show_row_is_measured_on_every_shows_wash(self):
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        rows = [r for r in output.contrast_pairs(light, dark, output.show_colours(self.site), hol_l, hol_d) if "show row" in r["what"] or "row's wash" in r["what"]]
+        self.assertEqual(len(rows), 9)
+        for r in rows:
+            self.assertGreaterEqual(min(r["light"], r["dark"]), r["need"], r["what"])
+        self.assertEqual([r["need"] for r in rows if "icon" in r["what"]], [output.AA_GRAPHIC])
+        self.assertEqual({r["need"] for r in rows if "icon" not in r["what"]}, {4.5}, "words in a row are small: none is held to the large-text 3")
+
+    def test_a_wash_too_strong_for_the_words_on_it(self):
+        with self.changed(self.T, self.token("ws", "60%")):
+            said = output.contrast(self.site)
+            self.says("N20", "a show row's wash was turned up from 30% to 60% of the show's colour", said,
+                      re.compile(self.ROW % ("Episode title, summary and the arrow on a show row's wash \\(lowest show\\)", "light", r"4\.5")), row="N20 show rows")
+            self.assertTrue(any(re.match(self.ROW % ("Air time and show name on a show row's wash \\(lowest show\\)", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(all("show row" in m or "row's wash" in m for m in said), said)   # nothing outside the row moved
+
+    def test_a_row_with_too_thin_a_veil_under_its_wash_in_dark(self):
+        """The veil (--rbase) keeps the page's glow from showing through the wash. Without enough of it the small words fail."""
+        with self.changed(self.T, self.token("rbase", "rgba(8,5,28,.2)", dark=True)):
+            said = output.contrast(self.site)
+            self.assertTrue(any(re.match(self.ROW % ("Episode title, summary and the arrow on a show row's wash \\(lowest show\\)", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(any(re.match(self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "dark", "3"), m) for m in said), said)
+            self.assertTrue(all(" in dark " in m for m in said), said)
+
+    def test_a_row_with_too_thin_a_veil_under_its_wash_in_light(self):
+        with self.changed(self.T, self.token("rbase", "rgba(255,255,255,.2)")):
+            said = output.contrast(self.site)
+            self.assertTrue(said and all(re.match(self.ROW % (".* show row's wash \\(lowest show\\)", "light", r"4\.5"), m) for m in said), said)
+
+    def test_a_shows_icon_too_pale_for_its_own_wash_in_light(self):
+        """In light a show's icon is its colour mixed towards black (--icm). At 100% it is the colour itself, on a wash of that colour."""
+        with self.changed(self.T, self.token("icm", "100%")):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 3, said)             # step 3: the timeline's bars and the day strip's dots are drawn in the same colour
+            self.assertRegex(said[0], self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "light", "3"))
+            self.assertRegex(said[1], self.ROW % ("Tonight card: a show's bar on the timeline \\(a graphic; lowest show\\)", "light", "3"))
+            self.assertRegex(said[2], self.ROW % ("Day strip: a show's dot on a tile \\(a graphic; lowest show\\)", "light", "3"))
+
+    # ---- Afterglow step 3 (D-31): the Tonight card wears its shows' colours, and the day strip sits under it ----
+    def test_the_tonight_card_is_measured_in_every_shows_tint(self):
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        shows = output.show_colours(self.site)
+        with_tint = {r["what"]: r for r in output.contrast_pairs(light, dark, shows, hol_l, hol_d)}
+        no_tint = {r["what"]: r for r in output.contrast_pairs({**light, "nw": "0%"}, {**dark, "nw": "0%"}, shows, hol_l, hol_d)}
+        for what in ("Second-line text on the Tonight card", "Text link on the Tonight card", "Status: Confirmed", "Status: Unconfirmed", "Peacock: the On Peacock now tag",
+                     "Tonight card: the pill (Starts in 20 min)"):
+            for theme in ("light", "dark"):
+                self.assertLessEqual(with_tint[what][theme], no_tint[what][theme], what + ": the tint can only take contrast away")
+                self.assertGreaterEqual(with_tint[what][theme], with_tint[what]["need"], what)
+        self.assertLess(with_tint["Text link on the Tonight card"]["light"], no_tint["Text link on the Tonight card"]["light"], "and it does: the tint is in the sum")
+        new = [r for r in with_tint.values() if r["what"].startswith(("Tonight card:", "Day strip:"))]
+        self.assertEqual(sorted(r["need"] for r in new), [3.0, 3.0, 4.5, 4.5], "two graphics (the bars, the dots) and two lines of words (the pill, today's tile)")
+
+    def test_a_tonight_card_tint_as_strong_as_the_canvas_draws_it(self):
+        """The canvas tints the card 20%. At 20% a show's red heading and two status pills fail on some shows' tints, which is why --nw is 12%."""
+        with self.changed(self.T, self.token("nw", "20%")):
+            said = output.contrast(self.site)
+            self.says("N20", "the Tonight card's tint was turned up from 12% to the canvas's 20%", said,
+                      re.compile(self.ROW % ("Tonight heading \\(large text\\): the pink end in light, the lowest show colour in dark", "dark", "3")), row="N20 the Tonight card")
+            self.assertTrue(any(re.match(self.ROW % ("Status: Unconfirmed", "dark", r"4\.5"), m) for m in said), said)
+            self.assertTrue(any(re.match(self.ROW % ("Text link on the Tonight card", "light", r"4\.5"), m) for m in said), said)
+
+    def test_todays_tile_too_strong_for_the_words_on_it(self):
+        with self.changed(self.T, self.token("tt", "70%")):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 1, said)
+            self.assertRegex(said[0], self.ROW % ("Day strip: the weekday, the number and the dots on today's tile, in tonight's colours \\(lowest show\\)", "dark", r"4\.5"))
 
     def test_a_show_badge_colour_too_dark_for_its_letters(self):
         swap = lambda s: s.replace('"#ff2d55"', '"#8a1030"', 1)   # TEST FIXTURE colour, not a real show colour
@@ -774,7 +868,7 @@ class N20Contrast(Base):
             self.says("N20", "one show's bright colour was made a dark red (#8a1030, a test colour)", said,
                       "N20 contrast: the NY show tile's dark letters on #8a1030 are 1.97 to 1 (WCAG AA needs 4.5)", row="N20 show badges")
             # a show's colour also lights its own page, so the same change dims text there, and the check says that too
-            self.assertIn("N20 contrast: Fine print on the page is 4.37 to 1 in light (WCAG AA needs 4.5)", said)
+            self.assertIn("N20 contrast: Fine print on the page is 4.18 to 1 in light (WCAG AA needs 4.5)", said)
             # and in dark the show's countdown number wears that colour (D-23), so the check says that as well
             self.assertTrue(any(re.match(r"N20 contrast: Countdown number on a premiere card .* is [0-2]\.\d\d to 1 in dark \(WCAG AA needs 3\)$", m)
                                 for m in said), said)
@@ -791,7 +885,7 @@ class N20Contrast(Base):
         with self.changed(self.T, self.token("on-gold", "#a07a00")):
             said = output.contrast(self.site)
             self.says("N20", "the letters on the gold Watch on Peacock button were made a pale gold (#a07a00)", said,
-                      "N20 contrast: Peacock: Watch on Peacock and the Peacock switch, gold start is 3.01 to 1 in light (WCAG AA needs 4.5)",
+                      "N20 contrast: Peacock: Watch on Peacock and the Peacock switch, gold start is 2.77 to 1 in light (WCAG AA needs 4.5)",
                       row="N20 Peacock buttons")
             self.assertEqual(len(said), 4, said)   # both ends of the gold gradient, in both themes (the token is the same in both)
             self.assertTrue(all("Watch on Peacock and the Peacock switch" in m for m in said), said)
@@ -846,6 +940,88 @@ class N20Contrast(Base):
         with self.changed(self.T, lambda s: s.replace(":root{", ":rootless{", 2).replace(":rootless{", ":root{", 1)):
             self.assertEqual(output.contrast(self.site), ["N20 src/ui/tokens.css needs a light :root block and a dark one"])
 
+    # ---- Afterglow (D-30): the neon colours and icons in src/render/looks.json ----
+    LOOKS = "src/render/looks.json"
+
+    def look(self, show, **put):
+        """A change that gives one show in looks.json new values (None takes a value away)."""
+        def change(text):
+            d = json.loads(text)
+            for k, v in put.items():
+                if v is None:
+                    d["shows"][show].pop(k)
+                else:
+                    d["shows"][show][k] = v
+            return json.dumps(d, indent=1)
+        return change
+
+    def test_dark_is_measured_with_the_neon_colours(self):
+        light, dark = output.dressed(self.site)
+        self.assertEqual(len(light), len(dark))
+        neon = {a[0]: b[1] for a, b in zip(light, dark) if a[1] != b[1]}
+        self.assertEqual(neon, {"SC": "#b6ff3a", "POT": "#ff4bd2", "SLC": "#3da5ff", "NJ": "#ff9f43", "BH": "#3dffc0", "Summer House": "#5dff7a"})
+        self.assertTrue(all(a[2] == b[2] for a, b in zip(light, dark)), "a show's deep colour is the same in both themes")
+        self.assertIn(("RI", "#8fa8ff", "#2f3f9e"), light, "RHORI wears Afterglow's periwinkle, on the schedule and in Extras")
+        self.assertNotIn("#5fe3d3", [x[1] for x in light])
+        L, D, hol_l, hol_d = output.tokens(self.site)
+        lines = output.graphic_pairs(D, dark, {**D, **hol_l, **hol_d})
+        self.assertEqual(len(lines), len(dark))
+        self.assertGreaterEqual(lines[0]["ratio"], 3.0, lines[0])
+
+    def test_a_neon_colour_too_dark_for_its_tile_letters(self):
+        with self.changed(self.LOOKS, self.look("RHOSLC", neon="#1c3f9e")):   # TEST FIXTURE colour, not a real show colour
+            said = output.contrast(self.site)
+            self.says("N20", "RHOSLC's neon colour was made a deep blue (#1c3f9e, a test colour)", said,
+                      re.compile(r"^N20 contrast: the SLC show tile's dark letters on its neon colour #1c3f9e are [0-3]\.\d\d to 1 in dark \(WCAG AA needs 4\.5\)$"), row="N20 neon tiles")
+            self.says("N20", "the same change: the colour bar and the icon would be too dim on a dark card", said,
+                      re.compile(r"^N20 contrast: the SLC show's colour #1c3f9e as a bar or an icon on a card is [0-2]\.\d\d to 1 in dark \(WCAG needs 3\)$"), row="N20 neon bars and icons")
+            self.assertFalse(any(" in light " in m for m in said), "light mode never wears the neon colour")
+
+    def test_a_neon_colour_that_is_not_one(self):
+        with self.changed(self.LOOKS, self.look("RHOP", neon="hotpink")):
+            self.says("N20", "a neon colour is a word, not #rrggbb", output.contrast(self.site),
+                      "N20 src/render/looks.json: RHOP's neon colour must be #rrggbb", row="N20 looks.json")
+
+    def test_a_light_pair_that_is_not_two_colours(self):
+        with self.changed(self.LOOKS, self.look("RHORI", light=["#8fa8ff"])):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHORI's light pair must be [bright colour, deep colour], both #rrggbb"])
+
+    def test_an_icon_the_list_does_not_have(self):
+        with self.changed(self.LOOKS, self.look("RHONY", icon="taxi")):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHONY asks for the icon taxi, which the icons list does not have"])
+
+    def test_an_icon_that_is_more_than_a_drawing(self):
+        """An icon's path is written into the page as it stands, so it may hold path data and nothing else."""
+        def change(text):
+            d = json.loads(text)
+            d["icons"]["star"] += '"/><script>'
+            return json.dumps(d, indent=1)
+        with self.changed(self.LOOKS, change):
+            said = output.contrast(self.site)
+            self.says("N20", "an icon's drawing was given a tag", said, re.compile(r"^N20 src/render/looks\.json: the icon star must be plain path data "), row="N20 icons")
+
+    def test_a_value_looks_json_does_not_know(self):
+        with self.changed(self.LOOKS, self.look("RHOBH", glow="#ffffff")):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json: RHOBH may hold neon, icon and light, and nothing else"])
+
+    def test_a_show_listed_twice(self):
+        def change(text):
+            d = json.loads(text)
+            d["shows"]["rhoslc"] = {"icon": "star"}
+            return json.dumps(d, indent=1)
+        with self.changed(self.LOOKS, change):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json lists rhoslc twice"])
+
+    def test_no_looks_file_is_a_failure_not_a_pass(self):
+        with self.changed(self.LOOKS, None):
+            self.assertEqual(output.contrast(self.site), ["N20 src/render/looks.json is missing, so the contrast of the neon show colours cannot be checked"])
+
+    def test_a_looks_file_that_is_not_json(self):
+        with self.changed(self.LOOKS, lambda s: s[:-3]):
+            said = output.contrast(self.site)
+            self.assertEqual(len(said), 1)
+            self.assertTrue(said[0].startswith("N20 src/render/looks.json: "), said)
+
     def test_the_numbers_match_the_script_the_approved_mockups_used(self):
         """The maths was ported from v2-design/src/contrast.js to Python. Same colours in, same ratios out."""
         js = os.path.join(ROOT, "v2-design", "src", "contrast.js")
@@ -856,7 +1032,11 @@ class N20Contrast(Base):
         shows = [list(x) for x in output.show_colours(self.site)]
         prog = ("const CT=require(%s);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const [L,D,S]=JSON.parse(s);"
                 "console.log(JSON.stringify({rows:CT.check(L,D,S),tiles:CT.tiles(S,L['badge-ink'])}))})") % json.dumps(js)
-        r = subprocess.run(["node", "-e", prog], input=json.dumps([light, dark, shows]), capture_output=True, text=True)
+        # Afterglow step 3 (D-31): the Tonight card's pink tint (--now1) became a tint of its shows' colours (--nw). The two
+        # scripts are compared with the tint switched off on both sides: clear in theirs, 0% in ours. The maths is what is held here.
+        clear = {"now1": "rgba(0,0,0,0)"}
+        light, dark = {**light, "nw": "0%"}, {**dark, "nw": "0%"}
+        r = subprocess.run(["node", "-e", prog], input=json.dumps([{**light, **clear}, {**dark, **clear}, shows]), capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         theirs = json.loads(r.stdout)
         banner = [x for x in theirs["rows"] if x["what"].startswith("Christmas banner")]
@@ -866,11 +1046,25 @@ class N20Contrast(Base):
         later = [x for x in mine if x["what"].startswith("Countdown number")]
         self.assertEqual(len(later), 1, "the one pair added after the mockups (D-23, Dec 10): their script does not have it")
         mine = [x for x in mine if x not in later]
+        row = [x for x in mine if "show row" in x["what"] or "row's wash" in x["what"]]
+        self.assertEqual(len(row), 9, "the show row's pairs (Afterglow step 2, D-30): the mockups have no such row, so their script has none of these")
+        mine = [x for x in mine if x not in row]
+        card = [x for x in mine if x["what"].startswith(("Tonight card:", "Day strip:"))]
+        self.assertEqual(len(card), 4, "the Tonight card's pill and timeline and the day strip (Afterglow step 3, D-31): the mockups have none of them")
+        mine = [x for x in mine if x not in card]
+        bar = [x for x in mine if x["what"].startswith(("Tab bar:", "More sheet:", "The logo's second word"))]
+        self.assertEqual(len(bar), 5, "the tab bar, the More sheet and the logo's coloured word (Afterglow step 4, D-32): the mockups have none of them")
+        mine = [x for x in mine if x not in bar]
         self.assertEqual(len(mine), len(rows))
+        heading = 0
         for a, b in zip(mine, rows):
             self.assertEqual(a["need"], b["need"], a["what"])
             self.assertAlmostEqual(a["light"], b["l"], places=9, msg=a["what"])
+            if a["what"].startswith("Tonight heading"):       # in dark the heading wears its shows' colours now (step 3); the mockups' was pink to violet
+                heading += 1
+                continue
             self.assertAlmostEqual(a["dark"], b["d"], places=9, msg=a["what"])
+        self.assertEqual(heading, 2)
         tiles = output.tile_pairs([tuple(x) for x in shows], light["badge-ink"])
         self.assertEqual([t["code"] for t in tiles], [t["code"] for t in theirs["tiles"]])
         for a, b in zip(tiles, theirs["tiles"]):

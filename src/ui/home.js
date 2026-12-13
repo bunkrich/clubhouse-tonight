@@ -3,7 +3,9 @@
    The built page already shows tonight and the 7 nights on Bravo, so this file redraws only when it has to (PLAN 4.4):
      - the page was opened with /?view=peacock, or the Peacock view was picked last time
      - the TV day rolled over at 6:00 AM ET since the build, or something just went on the air
-     - the Bravo / Peacock switch or "Past 7 days" was tapped
+     - the Bravo / Peacock switch or "Past 7 days" was tapped, or a tile for an earlier day in the day strip
+   It fills the Tonight card's pill ("Starts in 20 min") every minute; the built page leaves it empty, so a page with no
+   script never shows a count that has gone stale.
    It also keeps the countdowns ticking, drops premieres and events once their day has passed, remembers which
    folds were open, says when the page is offline or out of date, and copies the calendar link. */
 (function () {
@@ -29,8 +31,12 @@
     if (none) none.hidden = !!d.querySelector("#prem .prem:not([hidden])");
     if (ev) ev.hidden = !ev.querySelector(".ep:not([hidden])");
   }
+  /* the Tonight card's pill, and the day strip opening with today's tile in the middle */
+  function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(Date.now()) : ""; if (el) { el.textContent = s; el.hidden = !s; } }
+  function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
   function tick() {
     var now = Date.now();
+    pill();
     d.querySelectorAll(".count").forEach(function (el) {
       var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now);
       el.innerHTML = R.countHtml(t); el.classList.toggle("c2", t.length === 2);
@@ -55,7 +61,7 @@
     $("pastB").lastChild.textContent = past ? "Back to tonight" : "Past 7 days";
     drawn = { day: day, view: view, past: past, sig: S.sig(now) };
     window.ctToday = day;
-    tidy(day); stale();
+    tidy(day); stale(); pill(); centre();
   }
   /* keep an open tab current: redraw when the TV day changes, or when "On now" changes in the Bravo view */
   function freshen() {
@@ -73,11 +79,13 @@
   }
 
   window.ctToday = C.day;
-  if (view !== "bravo" || R.today(Date.now()) !== C.day || S.sig(Date.now()) !== C.sig) draw(false); else { tidy(C.day); stale(); }
+  if (view !== "bravo" || R.today(Date.now()) !== C.day || S.sig(Date.now()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); }
   tick(); setInterval(tick, 60000);
   atSix(); setInterval(freshen, 3 * 60000);
-  d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") freshen(); });
-  addEventListener("pageshow", function (e) { if (e.persisted) freshen(); });
+  /* back on screen: a phone stops the timers of a tab it is not showing, so the pill and the countdowns are redone too */
+  var back = function () { freshen(); tick(); };
+  d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") back(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) back(); });
   addEventListener("offline", stale); addEventListener("online", stale);
 
   d.querySelectorAll(".seg button").forEach(function (b) {
@@ -100,8 +108,37 @@
     track(this.getAttribute("data-track"), { on: past, view: view });
   });
 
+  /* Go to one night's card, by its id ("n-2026-12-14"). An earlier day has no card yet, so Past 7 days is turned on first.
+     Everything that moves between nights calls this: the day strip, Past 7 days in the More sheet, and one day a swipe
+     (a later feature, D-32: it only has to work out which night is next and call goNight). */
+  var goNight = function (id) {
+    var go = function () {
+      var to = $(id);
+      if (to) { to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    };
+    if ($(id)) return go();
+    past = true; vt(function () { draw(false); go(); });
+  };
+  /* the day strip: a tile jumps to its day's card */
+  $("days").addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".dt") : null;
+    if (!a) return;
+    e.preventDefault();
+    goNight(a.getAttribute("href").slice(1));
+  });
+  /* Past 7 days in the More sheet (#past, from any page): the earlier nights come on and the page goes to the oldest one.
+     #past then leaves the address: a second tap on the same address would change nothing, so the browser would not say a word. */
+  var toPast = function () {
+    if (location.hash === "#past") {
+      var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1));
+      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { }
+    }
+  };
+  addEventListener("hashchange", toPast); toPast();
+
   /* folds stay open between visits */
   var openIds = []; try { openIds = JSON.parse(localStorage.getItem("bravoOpen") || "[]"); } catch (e) { }
+  if (!Array.isArray(openIds)) openIds = [];
   d.querySelectorAll("details.fold").forEach(function (f) {
     if (openIds.indexOf(f.id) >= 0) f.open = true;
     f.addEventListener("toggle", function () { try { localStorage.setItem("bravoOpen", JSON.stringify([].map.call(d.querySelectorAll("details.fold[open]"), function (x) { return x.id; }))); } catch (e) { } });

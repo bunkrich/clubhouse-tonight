@@ -10,7 +10,7 @@
    once, here: they change only when the data does. */
 const fs = require("fs"), path = require("path");
 const R = require("../render/schedule.js"), page = require("./page.js");
-const loader = require("../data/loader.js"), clock = require("../data/clock.js");
+const loader = require("../data/loader.js"), clock = require("../data/clock.js"), looks = require("./looks.js");
 const { esc, md, dmd, mdy, pill, CHEV, ICO, t12 } = R;
 
 /* what the browser needs to redraw the week: nothing the homepage never reads */
@@ -29,6 +29,9 @@ const EXTRAS = [   // v1's "Clubhouse Extras" drawer, link for link
   ["/extras/watch/christmas/", "Christmas episodes: the 8 to watch"], ["/extras/watch/", "Where to start watching"], ["/extras/trips/", "Housewives trip map"],
   ["/extras/episodes/rhobh/season-1/", "RHOBH Season 1 episode guide"], ["/extras/", "All Extras"],
 ];
+/* The Bravo / Peacock switch. It sits in the bar (Afterglow step 4); src/ui/home.js finds it by its class. */
+const SWITCH = '<div class="seg" role="group" aria-label="Where you watch"><button type="button" data-v="bravo" aria-pressed="true" data-track="view_switch">Bravo</button>' +
+  '<button type="button" class="pkopt" data-v="peacock" aria-pressed="false" data-track="view_switch">Peacock</button></div>';
 const LEGEND = { ok: "confirmed by Bravo or Peacock", li: "TV listing", rep: "press or fan report", chk: "sources disagree" };
 const strip = s => s.replace(/<\/?b>/g, "");
 const safeB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");   // the changes log may bold a show's name, and nothing else
@@ -36,7 +39,9 @@ const safeB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");   // the changes 
 /** The whole homepage as text. o: {root, build, pages, desc (the social line), seo (the search line), now (ms; optional, for tests)} */
 function render(o) {
   if (!o.desc || !o.seo) throw new Error("the homepage needs both descriptions: desc (the social line) and seo (the search line)");
-  const all = loader.data(o.root), now = o.now == null ? clock.now().getTime() : o.now;
+  const now = o.now == null ? clock.now().getTime() : o.now;
+  /* every show in its Afterglow colours (D-30): data.js is not touched, the rows are dressed on their way to the page */
+  const raw = loader.data(o.root), all = Object.assign({}, raw, { SHOWS: looks.shows(raw.SHOWS) });
   const D = {};
   for (const k of PAGE_LISTS) D[k] = all[k];
   /* the browser gets only the shows the week can draw, not every show the site has ever listed */
@@ -92,13 +97,17 @@ function render(o) {
     `<ul class="links">${EXTRAS.map(x => `<li><a href="${x[0]}">${x[1]}</a></li>`).join("")}</ul>`);
 
   const data = JSON.stringify({ day, sig: S.sig(now), pages: o.pages, D }).replace(/</g, "\\u003c");
+  /* The show icons, once a page: a row draws its icon with <use href="#i-name">, so a redraw in the browser needs no
+     drawing of its own. Only the icons this page's shows use, plus "tv" for a show the data does not list. */
+  const names = [...new Set(Object.values(D.SHOWS).map(r => r[3]).concat("tv"))].sort();
+  const icons = `<svg class="spr" aria-hidden="true">${names.map(n => `<symbol id="i-${n}" viewBox="0 0 24 24"><path d="${looks.icon(n)}"/></symbol>`).join("")}</svg>`;
   return page.fill(fs.readFileSync(path.join(__dirname, "..", "pages", "home.html"), "utf8"), {
     build: o.build, desc: o.desc, seo: o.seo, updated: all.UPDATED, updatedShort: md(all.UPDATED), today: dmd(day),
-    header: page.header({ area: "tonight", wide: true, jumps: [["This week", "#week"], ["Coming up", "#coming"], ["Lineup", "#lineup"], ["Sources", "#about"]] }),
+    header: page.header({ area: "tonight", wide: true, home: true, end: SWITCH }),
     h1: w.h1, lede: w.lede, weekLabel: w.label, clock: ICO.clock, days: S.days(now, "bravo", false),
     premieres, comingFolds: radar + reunion + events, noteFolds: changed + after + history,
     lineupTitle: w.lineup, lineup: S.lineup(now, "bravo"), aboutFolds: covered + sources + extras,
-    footer: page.footer({ wide: true }), data,
+    footer: page.footer({ wide: true, home: true }), data, icons,
   });
 }
 

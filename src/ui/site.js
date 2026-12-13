@@ -5,6 +5,7 @@
         this file fills in the details and hands them to Umami. /?me turns the owner's own visits off.
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
      4. the service worker (/sw.js) is registered, and its "ct-build" message reloads the page once
+     5. More: the footer's links rise as a sheet from the tab bar
    The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
@@ -121,5 +122,29 @@
     });
     var go = function () { navigator.serviceWorker.register("/sw.js").catch(function () { }); };
     d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
+  }
+
+  // ---- 5. More: the footer's links, lifted into a sheet ----
+  /* More is a real link to the footer's links (#menu). Where the browser has popovers, a tap lifts that same list
+     into a sheet instead: Esc or a tap outside closes it, and the list goes back to the footer. Nothing is copied. */
+  var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went;
+  if (more && mb && more.showPopover) {
+    mb.addEventListener("click", function (e) {
+      e.preventDefault();
+      // A tap on More while the sheet is open is a tap outside the sheet, so the browser has just closed it: leave it closed.
+      if (more.popover || e.timeStamp - shut < 60) { if (more.matches(":popover-open")) more.hidePopover(); return; }
+      more.style.setProperty("--mr", innerWidth - mb.getBoundingClientRect().right + "px");
+      more.popover = "auto"; more.showPopover();
+    });
+    more.addEventListener("toggle", function (e) {
+      var open = e.newState === "open";
+      mb.setAttribute("aria-expanded", String(open));
+      if (open) return more.querySelector("a").focus();
+      // closed: the list is plain footer links again. The keyboard goes back to More, unless a link in the sheet was followed.
+      shut = e.timeStamp; more.removeAttribute("popover");
+      if (!went && more.contains(d.activeElement)) mb.focus();
+      went = 0;
+    });
+    more.addEventListener("click", function () { if (more.popover) { went = 1; more.hidePopover(); } });
   }
 })();

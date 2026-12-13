@@ -17,6 +17,12 @@ const args = process.argv.slice(2);
 const ALL = args.includes('--all');
 const di = args.indexOf('--days');
 const DAYS = di >= 0 ? parseInt(args[di + 1], 10) : Infinity;
+// The newest tabs Bravo shows can have no listings yet; see the loop below.
+const LAST_TABS_MAY_BE_EMPTY = 2;
+const TAB_WAIT_MS = +(process.env.BRAVO_TAB_WAIT_MS || 20000); // the tests shorten it
+// --url lets the tests point it at a local copy of the page (tests/test_bravo_grid.py).
+const ui = args.indexOf('--url');
+const SCHEDULE_URL = ui >= 0 ? args[ui + 1] : 'https://www.bravotv.com/schedule';
 
 const et = ts => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
@@ -33,16 +39,29 @@ const prevDay = d => {
 (async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
-    const res = await page.goto('https://www.bravotv.com/schedule', { waitUntil: 'domcontentloaded', timeout: 45000 });
-    if (!res || res.status() >= 400) throw new Error(`bravotv.com/schedule returned HTTP ${res ? res.status() : 'none'}`);
+    // Read the page on Eastern time, like a viewer in New York. GitHub's runners use UTC, and after 7 PM ET
+    // (already the next day in UTC) Bravo's page hides the ET-today tab's shows, so the reader timed out on
+    // tab 1 every evening (Dec 9 and Dec 11, 2026; seen on the Dec 11 9:49 PM test run).
+    const context = await browser.newContext({ timezoneId: 'America/New_York', locale: 'en-US' });
+    const page = await context.newPage();
+    const res = await page.goto(SCHEDULE_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    if (!res || res.status() >= 400) throw new Error(`${SCHEDULE_URL} returned HTTP ${res ? res.status() : 'none'}`);
     await page.waitForSelector('a.schedule-nav__item[data-date]', { timeout: 30000 });
     const dates = (await page.$$eval('a.schedule-nav__item[data-date]', els => els.map(e => e.dataset.date))).slice(0, DAYS);
     const rows = [];
     const seen = new Set();
-    for (const d of dates) {
+    const notListedYet = [];
+    for (const [i, d] of dates.entries()) {
       await page.click(`a.schedule-nav__item[data-date="${d}"]`);
-      await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { timeout: 20000 });
+      try {
+        await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { timeout: TAB_WAIT_MS });
+      } catch (err) {
+        // Around 7 PM ET (midnight UTC) Bravo adds a new last day to its tabs, and that day can stay empty for a
+        // while. An empty tab at the far end is "not listed yet", not a broken page (Dec 9 and Dec 11 evening
+        // failures). An empty tab anywhere else still fails the read, and says which date.
+        if (i >= dates.length - LAST_TABS_MAY_BE_EMPTY) { notListedYet.push(d); continue; }
+        throw new Error(`no shows on the ${d} tab (tab ${i + 1} of ${dates.length}): ${err.message}`);
+      }
       const items = await page.$$eval(`.schedule__date[data-date="${d}"] li.schedule__item`, lis => lis.map(li => {
         const q = s => (li.querySelector(s)?.textContent || '').replace(/\s+/g, ' ').trim();
         return {
@@ -66,7 +85,7 @@ const prevDay = d => {
       }
     }
     rows.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-    console.log(JSON.stringify({ source: 'https://www.bravotv.com/schedule', read_at: new Date().toISOString(), tabs: dates, rows }, null, 1));
+    console.log(JSON.stringify({ source: 'https://www.bravotv.com/schedule', read_at: new Date().toISOString(), tabs: dates, not_listed_yet: notListedYet, rows }, null, 1));
   } finally {
     await browser.close();
   }

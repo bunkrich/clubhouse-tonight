@@ -19,7 +19,7 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20  # was 10; the v2 rebuild's PRs run about 1,000 tests, about 14 minutes on this runner (Brent, Dec 11, 2026)
     steps:
       - uses: actions/checkout@v4
         with:

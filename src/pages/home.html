@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://clubhousetonight.com/">
 <meta name="robots" content="max-image-preview:large">
 <meta name="msvalidate.01" content="7765178C1DBE782AD28A32F0FE0C4DCD">
-<meta name="theme-color" content="#f4f0ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07041a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -27,18 +27,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clubhouse Tonight","alternateName":"ClubhouseTonight","url":"https://clubhousetonight.com/","description":"Unofficial fan calendar of Bravo TV airings, premieres, WWHL guests and Peacock drops.","dateModified":"{{updated}}","publisher":{"@type":"Organization","name":"Clubhouse Tonight","url":"https://clubhousetonight.com/"}}</script>
 <link rel="stylesheet" href="/assets/site.css?v={{build}}">
+<link rel="stylesheet" href="/assets/home.css?v={{build}}">
 <script src="/assets/site.js?v={{build}}" defer></script>
 <script src="/assets/home.js?v={{build}}" defer></script>
-<noscript><style>.panel{display:block}.seg,#pastB,.chev{display:none}</style></noscript>
+<noscript><style>.panel{display:block}.seg,#pastB,.chev,.old,[href="#past"]{display:none}.et{white-space:normal}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{icons}}
 {{header}}
 <main id="main">
 <div class="wrap wide top">
 <p class="eyebrow"><span id="today" data-fact="today">{{today}}</span><span class="st ok" id="upd" data-fact="updated">✓ Updated {{updatedShort}}</span><span class="st chk" id="stale" role="status" hidden></span></p>
-<div class="viewbar"><h1 class="title" id="wkH" data-fact="h1">{{h1}}</h1><div class="seg" role="group" aria-label="Where you watch"><button type="button" data-v="bravo" aria-pressed="true" data-track="view_switch">Bravo</button><button type="button" class="pkopt" data-v="peacock" aria-pressed="false" data-track="view_switch">Peacock</button></div><button class="btn sm" type="button" id="pastB" data-track="past_toggle">{{clock}}<span>Past 7 days</span></button></div>
+<div class="viewbar"><h1 class="title" id="wkH" data-fact="h1">{{h1}}</h1><button class="btn sm" type="button" id="pastB" data-track="past_toggle">{{clock}}<span>Past 7 days</span></button></div>
 <p class="lede" id="lede">{{lede}}</p>
 <noscript><p class="note" data-nosnippet>All times Eastern. Turn on JavaScript for the live view, the Peacock view and countdowns.</p></noscript>
 </div>

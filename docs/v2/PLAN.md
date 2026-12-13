@@ -760,7 +760,7 @@ Every phase: one branch, one PR, the acceptance list below, a `BUILD-LOG.md` ent
   - After the merge: the homepage, a show page and every feed respond; the calendar still subscribes; `sitemap.xml` and `robots.txt` are right; IndexNow fired; analytics load on the live hostname only; the handover works on Brent's phone.
   - The next morning's 6:13 AM run passes on v2's code.
   - Before the merge: Afterglow steps 1 to 8 are merged into `v2` and Brent has checked them on his iPhone (pre-flight G1).
-  - After the merge: the 100s rule (D-32, `docs/v2/CUTOVER-PREFLIGHT.md`). Each listed live page's PageSpeed mobile median is 100 in all four categories; otherwise roll back that morning (7.4).
+  - After the merge: the 100s rule (D-37, `docs/v2/CUTOVER-PREFLIGHT.md`). Each listed live page's PageSpeed mobile median is 100 in all four categories; otherwise roll back that morning (7.4).
 - **Phone check.** Open clubhousetonight.com after the merge. An open tab should move to the new look by itself or on the next visit. Open the Home Screen app. The next morning, the Healthchecks alarm stays green.
 
 ---

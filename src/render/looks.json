@@ -1,0 +1,49 @@
+{
+  "_about": [
+    "Afterglow (Brent picked it on Dec 11, 2026; D-30): each show's neon colour for dark mode, and its line icon.",
+    "data.js is frozen until cutover and feeds schedule.json and the iPhone widget, so nothing here changes it: this file sits on top of it.",
+    "shows: by the show's name in data.js (SHOWS), or its Extras key in capitals for a show only Extras draws.",
+    "  neon  = the colour the show wears in dark mode. Left out, the show wears its everyday colour in both themes.",
+    "  icon  = a name in icons. Left out, the show keeps the icon data.js names (crown, tv, glass, ...).",
+    "  light = [bright, deep] in place of data.js's pair, for a show whose Afterglow colour is a different hue (RHORI: teal in data.js, periwinkle here).",
+    "  A show Extras alone draws keeps its everyday pair in src/pages/extras/shows.json, as before.",
+    "icons: the inside of a 24 by 24 line drawing, stroke only (round caps, round joins, 1.9 wide). The first 14 are the canvas's; crown, tv and glass were drawn for the shows Afterglow does not list.",
+    "Wife Swap: the rules doc says #ffe24a; data.js has #ffe14a, one step away in one channel. They are treated as one colour, so its rows carry no second value.",
+    "Check N20 (src/checks/output.py) reads this file on every build: every neon colour is measured, and a wrong shape stops the build."
+  ],
+  "shows": {
+    "Southern Charm": {"neon": "#b6ff3a", "icon": "palm"},
+    "WWHL": {"icon": "mic"},
+    "RHOP": {"neon": "#ff4bd2", "icon": "flute"},
+    "RHOSLC": {"neon": "#3da5ff", "icon": "snowflake"},
+    "RHONY": {"icon": "city"},
+    "Below Deck": {"icon": "anchor"},
+    "Small Town Trouble: Texas": {"icon": "star"},
+    "Wife Swap: RH Edition": {"icon": "house"},
+    "RHONJ": {"neon": "#ff9f43", "icon": "sunrise"},
+    "RHORI": {"icon": "sailboat", "light": ["#8fa8ff", "#2f3f9e"]},
+    "RHOBH": {"neon": "#3dffc0", "icon": "diamond"},
+    "RHOA": {"icon": "peach"},
+    "Summer House": {"neon": "#5dff7a", "icon": "umbrella", "light": ["#7be38f", "#1c7a34"]},
+    "Married to Medicine": {"icon": "cross", "light": ["#ff8fb1", "#a3214f"]}
+  },
+  "icons": {
+    "palm": "M11 21c.3-4.5 1.2-8 3-11M14 10c-2-3.5-6-3.5-8-1M14 10c1-3.5 4.5-4.5 7-3M14 10c3.5 0 5.5 2.5 5.5 5.5M14 10c-3 .5-4.5 3-4.5 5.5",
+    "mic": "M12 4a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v3",
+    "flute": "M9 3h6l-.5 7.5a2.5 2.5 0 0 1-5 0zM9.3 7h5.4M12 13v7.5M8.5 20.5h7M18.5 4v.01M19.5 8v.01",
+    "snowflake": "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5",
+    "city": "M3 20h18M5 20v-9h4v9M9 20V5h5v15M14 20V9h5v11M11 8.5h1M11 12h1M11 15.5h1",
+    "anchor": "M12 8v12M12 8a2.2 2.2 0 1 0 0-4.4A2.2 2.2 0 0 0 12 8zM5 13a7 7 0 0 0 14 0M9 11.5h6",
+    "star": "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z",
+    "house": "M4 11.5 12 4l8 7.5M6 10v9h12v-9M10 19v-5h4v5",
+    "sunrise": "M8 10a4 4 0 0 1 8 0M12 3v1.5M6 5.5l1 1M18 5.5l-1 1M3 14.5c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 19c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0",
+    "sailboat": "M12 3v13M12 4.5l6 10.5h-6M12 8l-4.5 7H12M4 18.5c2.5 2 13.5 2 16 0",
+    "diamond": "M6 4h12l3.5 5L12 20.5 2.5 9zM2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4",
+    "peach": "M12 7.5c-3.6 0-6.5 2.8-6.5 6.3S8.4 20 12 20s6.5-2.7 6.5-6.2S15.6 7.5 12 7.5zM12 7.5V20M12 7.5c0-2 1.2-3.5 3.5-4 .3 2.2-1 3.8-3.5 4z",
+    "umbrella": "M12 4a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8zM12 12v7a2 2 0 0 1-4 0M12 2.5V4",
+    "cross": "M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z",
+    "crown": "M4 19h16M5 16 3.5 7.5 8 11l4-6 4 6 4.5-3.5L19 16z",
+    "tv": "M5 7.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8.5 3.5 12 7.5l3.5-4M9 21h6",
+    "glass": "M5 4.5h14L12 12zM12 12v8M8.5 20h7"
+  }
+}

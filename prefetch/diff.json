@@ -1,20 +1,11 @@
 {
- "today": "2026-12-11",
- "grid_read_at": "2026-12-11T11:15:10.369Z",
+ "today": "2026-12-12",
+ "grid_read_at": "2026-12-12T23:25:09.026Z",
  "window": [
-  "2026-12-11",
-  "2026-12-24"
+  "2026-12-12",
+  "2026-12-26"
  ],
  "items": [
-  {
-   "kind": "title",
-   "key": "EP|2026-12-15|RHONY",
-   "night": "2026-12-15",
-   "site": null,
-   "grid": "The Princess And The Private Plane",
-   "edit": "RHONY 2026-12-15: add title \"The Princess And The Private Plane\"",
-   "tonight_or_tomorrow": false
-  },
   {
    "kind": "missing_episode",
    "key": "EP|2026-12-19|Extra Mile Club",
@@ -32,17 +23,16 @@
   }
  ],
  "counts": {
-  "title": 1,
   "missing_episode": 1
  },
- "total": 2,
+ "total": 1,
  "tonight_or_tomorrow": 0,
  "skipped_grid_rows": {
-  "movie": 4,
+  "movie": 5,
   "out_of_scope": 2,
   "unknown_show": 2,
-  "before_today": 1
+  "before_today": 0
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-11T11:15:36+00:00"
+ "generated_at": "2026-12-12T23:25:28+00:00"
 }

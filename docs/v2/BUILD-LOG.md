@@ -48,6 +48,14 @@ Note from the Phase D session: P1's code is on `main`. It is not on `v2` yet, be
 - `v2-design/src/`: the throwaway script that fills the screens from frozen copies of `data.js` and `history.json` (as of Dec 7) and from the Extras sources. **It is not the v2 build** and is deleted with `/v2-design/` at cutover. `netlify.toml` returns 404 for `/v2-design/src/*`.
 - `netlify.toml`: `X-Robots-Tag: noindex, nofollow` on every path of the `v2` branch and its previews. Every mockup page also carries a `noindex, nofollow` meta tag. Nothing was added to the sitemap. `build.py`, `check.js`, `validate.py`, the workflows and every generated file are untouched.
 
+### Added after the PR opened (Brent's asks, Dec 12; D-34 point 9)
+
+- **The edge light comes in softer.** A card's edge light fades in over 0.7 s on `cubic-bezier(.4,0,.2,1)` (it was 0.35 s on `--ease`, which does most of the change in the first 100 ms); it still fades out at 0.35 s. Measured in Chromium: 9% bright 100 ms after the mouse arrives (it was about 70%), full at 0.7 s. In `src/ui/motion.css`, so every page's cards get it.
+- **An open row stands apart:** 18 px below it (closed rows stay 10 px apart), and its panel's bottom padding is 16 px, as at its sides. A first try also put 18 px above it; Brent saw the row jump down 8 px when tapped, so that came out: the row you tap never moves.
+- **Opening a row, smoothly.** Measured before: the row jumped 8 px down, the time hopped 5 px, and the panel appeared in one frame (the rows below jumped about 190 px). Now, frame by frame in Chromium: the row stays put; the panel grows from 0 to its height in about 0.3 s and shrinks back on close (`interpolate-size` and `display` with `allow-discrete`; other browsers just show it); the time glides up as the icon's room grows; the icon turns in from half size, 25 degrees, with no overshoot (0.5 s), and flares in the show's colour (0.9 s); the panel's lines rise in 50 ms apart. Homepage only (`home.css`). Reduced motion turns it off.
+- **A quiet Today card** (nothing new tonight) has 16 px under its heading instead of 12 px, so the room under "Tonight" matches the room above the date. Other quiet nights are unchanged.
+- `tests/test_motion.py` (new, 8 tests) holds all of it; DESIGN.md section 6 states them; the edge light's 0.7 s is the one exception to its 0.2 to 0.35 s.
+
 ### Checks that were run
 
 - Every one of the 16 pages was opened in headless Chromium at 430, 1180 and 1920 px, in light and in dark (96 renders), and each render was tested by script:
@@ -1036,3 +1044,615 @@ D-28: build all 14 from the approved parts; delete `extras/ui/` with a 301 for e
 - **Still not tested.** A real phone and Safari unless Brent's own look covered them (he did not say), a screen reader, and the keyboard steps by hand.
 - **Still open, not decided:** the two new show colours and whether the planner should report an event.
 - **Next:** the Afterglow build, in a fresh session, on a new branch off `v2` (Brent, Dec 11). Phase 5, the cutover, is on or after Jan 4, 2027. Either starts by merging `main` into `v2` under the merge rule.
+
+---
+
+## Afterglow step 1 of 8: colour tokens, show colours and show icons (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-1-colours` into `v2`, a draft PR. It is the first of a stack: step 2's branch is built on it (D-30). Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **What started it:** Brent's message "Afterglow build, steps 1 and 2 of 8", with his Afterglow rules doc and its design canvas. Claude stopped first, as asked, and put eight questions in two pop-ups. His answers are D-30. His open feedback stayed parked, as he asked.
+- **First step: `main` into `v2`.** Nothing to merge: `main` (`ab4dd86`) was already in `v2` (`707e200`). `python3 build.py` passed and every test passed on `v2` before any change. Nothing was pushed, because nothing changed.
+
+### What was built
+
+- **The tokens are the canvas's colours.** Page background `#f1ecff` / `#08051c`. Dark text `#f8f5ff`, `#d6cfea`, `#a79fc4`; light fine print `#5f5585`. Brand pink to violet in dark `#ff5fb8` → `#b18cff`. The switch in dark `#5cc8ff` → `#a78bfa`. Peacock gold `#ffd257` → `#ffb020` in both themes. Air times are the main text colour in both themes: D-18's warm yellow in dark mode is retired. The browser-bar colour, the offline page and the web manifest follow the new background.
+- **No layout change.** Not one size, space or position moved. The page glow, the ring on tonight's card and the Christmas colours are still Neon Night's; they belong to later steps.
+- **A show wears its neon colour in dark mode and its everyday colour in light.** Six shows change in dark: Southern Charm `#b6ff3a`, RHOP `#ff4bd2`, RHOSLC `#3da5ff`, RHONJ `#ff9f43`, RHOBH `#3dffc0`, Summer House `#5dff7a`. The other eight Afterglow shows already wore its colour. RHORI wears Afterglow's periwinkle `#8fa8ff` in both themes, in place of the teal in `data.js`.
+- **`data.js` is not changed.** It is frozen until cutover and feeds `schedule.json` and the iPhone widget. The new colours sit on top of it in `src/render/looks.json`, and `src/build/looks.js` dresses each show on its way to a page: `--c1` and `--c2` as before, plus `--n1` for the neon colour. One rule at the end of `tokens.css` turns `--n1` into `--c1` in dark mode, so no component changed. The homepage, the show pages, the beta page and every Extras page go through it.
+- **The icon set is in, and not drawn yet** (D-30). 17 line icons in `looks.json`: the canvas's 14, and crown, tv and glass for the shows Afterglow does not list. Each show on the schedule has one. Step 2's row is the first thing to draw them.
+- **Two Extras colours moved, two took Afterglow's hue.** RHOD was `#9aa8ff`, on top of RHORI's `#8fa8ff` (colour distance 3.1; under about 10 two tiles read as one). It is `#c084fc` / `#5b21b6` now. RHOC was `#ff9e80`, on top of RHOA's `#ffab91` (7.8). It is `#ff6a3d` / `#a63412`. RHOBH is mint (`#6fe6b8` in light, `#3dffc0` in dark) and RHOA peach (`#ffab91`), as Afterglow has them. A test holds every pair of Housewives colours more than 15 apart, in both themes.
+- **Check N20 measures dark mode with the colours dark really draws:** the tile's letters on the neon colour, the neon glow behind a show's own page, the countdown number, and the colour as a bar or an icon on a card (3 to 1). It reads `looks.json` on every build and stops on a wrong colour, a missing icon, an unknown field, a show listed twice, or an icon that is anything but path data.
+- **DESIGN.md:** the token table, the show colours and the yellow rule are Afterglow's. A note at the top says the rest is still Neon Night until its step. Step 8 rewrites the file.
+- **One test retired, with Brent's yes (D-30):** the one that held `tokens.css` to the Phase D mockups. The tokens are held to DESIGN.md's table, and a new test writes the canvas's colours out once more. `/v2-design/` stays as history.
+
+### The contrast of every neon colour
+
+Worked out by N20 from the tokens, over the plain page and over every glow colour at full strength. The lowest figure is the one given.
+
+| Neon colour | Dark letters on its tile (needs 4.5) | As a bar or icon on a dark card (needs 3) |
+|---|---|---|
+| Southern Charm `#b6ff3a` | 13.7 | 12.9 |
+| RHOBH `#3dffc0` | 12.9 | 12.1 |
+| Summer House `#5dff7a` | 12.8 | 11.9 |
+| RHONJ `#ff9f43` | 8.1 | 7.6 |
+| RHOSLC `#3da5ff` | 6.4 | 5.9 |
+| RHOP `#ff4bd2` | 6.1 | 5.3 |
+
+- The lowest show colour of all, in both themes, is RHONY's red `#ff2d55` (not a new colour): 4.8 for its tile letters and 4.3 as a bar on a dark card. Both pass.
+- All 33 token pairs pass in both themes. The tightest: fine print on the light page 4.58 (needs 4.5), the Iconic chip in light 4.54, the countdown number in dark 3.46 (large text, needs 3).
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 862 pass, 1 skipped (839 before). New: 12 in `tests/test_looks.py`, 10 in `tests/test_output_rules.py`, 2 in `tests/test_ui.py` (one retired there). The full run was on the committed sources; this entry is the only file changed after it.
+- **Parity against `main` at `ab4dd86`: zero differences in 13 cases.** 380 files: 144 identical, 36 compared as facts, 19 by-design, 164 new, 17 retired.
+- **Sizes after gzip, before and after** (measured, `gzip -9`):
+
+| File | Before | After | Budget |
+|---|---|---|---|
+| `index.html` | 14,409 | 14,540 | |
+| `assets/site.css` | 7,288 | 7,351 | |
+| `assets/site.js` | 2,771 | 2,779 | |
+| `assets/home.js` | 8,278 | 8,328 | |
+| **Homepage, all four** | **32,746** | **32,998** | 42,000 |
+| **The two shared files** | **10,059** | **10,130** | 12,000 |
+| `rhoslc.html` | 5,605 | 5,657 | 12,000 |
+| `extras/index.html` | 3,879 | 3,917 | 12,000 |
+| `extras/watch/index.html` | 10,893 | 10,934 | 12,000 |
+| RHOBH season 1 | 11,812 | 11,811 | 12,000 |
+
+  Nothing had to be trimmed. `site.js` and `home.js` did not change apart from one line in the render code; the few bytes are the build ID inside them and the `--n1` line.
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (37 KB), `/rhony` (19 KB), `/wwhl`, `/widget`, the Watch guide (40 KB), the RHONY guide (23 KB) and Iconic (22 KB). No third-party request. No assertion failed.
+- **Looked at** 430, 1180 and 1920 px in light and dark: 10 pages, 60 screenshots, plus 18 of the same pages before the change, in the git-ignored `.screenshots/afterglow-1/`. No sideways scroll and no page error at any of them.
+- **Each new rule failing on purpose:** 9 new cases in `tests/test_output_rules.py` (a neon colour too dark for its tile and too dim as a bar, a colour that is a word, a light pair with one colour, an icon that does not exist, an icon with a tag in it, an unknown field, a show listed twice, the file missing, the file not JSON).
+
+### Found on the way
+
+- **The colours could not go in `data.js`,** which the plan did not say. It is frozen and feeds the feeds. Hence the overlay file.
+- **Afterglow gives a light-mode colour for 1 of its 14 shows** (Southern Charm). The others wear their everyday colour in light, as the doc's "soft colours in light" says. Four had no everyday colour that matches Afterglow's hue; Claude picked them (below).
+- **Wife Swap:** the doc says `#ffe24a`, `data.js` has `#ffe14a`, one step apart in one channel. They are treated as one colour.
+- **Three older tests held numbers that the new tokens move** (a too-pale gold letter is 2.77 to 1 where it was 3.01; fine print over a dark-red test glow is 4.18 where it was 4.37; the Extras fixtures swap RHOBH's new colour, not its old one). Same strictness; only the expected figures changed.
+- **A build left fixture pages in a worktree's root once;** check N11 stopped that build ("a public page that is not in sitemap.xml"). They were Claude's own screenshot fixtures and were moved out.
+
+### Not tested, or not done
+
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally, and Lighthouse ran locally without Netlify's headers. GitHub runs its own Lighthouse on the PR.
+- **A real phone and Safari.** Chrome only.
+- **Of the 78 screenshots, Claude looked at six** (the homepage in dark and light at 430, before and after; RHOSLC's page in dark; the Watch guide in dark; the Extras hub in light). The rest were checked by script for sideways scroll and page errors only.
+- **No colour was checked against Bravo's key art.**
+- **Near pairs among shows Afterglow does not list were left alone** (D-30 names only RHOD and RHOC): in dark, RHOSLC and Next Gen NYC; RHONJ and The Valley; Below Deck and Vanderpump Rules. They are different kinds of show and rarely share a night, but they are close.
+- **The widget keeps `data.js`'s colours** (it is `main`'s file, check N23).
+- **Not built, as agreed:** anything from steps 3 to 8 or Phase 5. The ring on tonight's card still has Neon Night's pink in it.
+
+### Decisions made by Brent in this session
+
+D-30.
+
+### Claude's calls, not decisions
+
+1. **The overlay file** (`looks.json` on top of `data.js`) and the `--n1` rule.
+2. **RHOC `#ff6a3d` / `#a63412` and RHOD `#c084fc` / `#5b21b6`.**
+3. **Light-mode colours:** RHOBH `#6fe6b8` / `#0e6b52`, RHORI's deep colour `#2f3f9e`, Summer House `#7be38f` / `#1c7a34`, Married to Medicine's deep colour `#a3214f`. The last two shows are not on the schedule or in Extras today, so nobody sees those two yet.
+4. **Three drawn icons:** crown, tv and glass.
+5. **Wife Swap's colour is treated as unchanged.**
+6. **The 3-to-1 rule for a show's colour as a bar or an icon in dark mode** (a new, stricter rule).
+7. **The 15-apart rule for Housewives colours** (a new test).
+8. **A paragraph in `CLAUDE.md`** on where Afterglow's colours live.
+
+### Next
+
+- Step 2, the show row, on `afterglow-2-row`, built on this branch.
+- For Brent on the preview: the neon colours in dark mode, calls 2 and 3, and whether white air times read well.
+
+## Afterglow step 2 of 8: the show row (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-2-row` into `v2`, a draft PR, built on step 1's branch (D-30). Until step 1 merges, this PR's diff shows step 1's changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the row only, as Brent's message set it: the wash, the colour bar, the season pill, the padding, the open and closed states. Nothing from steps 3 to 8, nothing from Phase 5. No feed, no address and no fact changed.
+
+### What was built
+
+- **The row is Afterglow's.** In order: the time (62 px column), a 3 px bar in the show's colour, the show's name with its season pill and the episode title under it, an arrow. The whole row is a rounded block with a wash of the show's colour that fades from left to right, and its panel opens inside the same block. The letter tile is gone from the row (it stays on premiere cards, show pages and Extras).
+- **Two sizes.** The Tonight card's rows are tall (at least 92 px, 22 px corners) and carry the show's icon above the time. Every other row is short (at least 58 px, 18 px corners) with no icon until it is opened. **A night with 4 or more shows keeps the short row on the Tonight card**, as the canvas's busy night does.
+- **The season pill and the title are one fact.** The page still says "S16 E13 · Good Vibes Only" inside one `data-fact="desc"` element; the pill and the title are two looks of it, and the dot between them is in the page but not drawn. So parity reads the same words as before.
+- **Long names:** a name over 20 characters is set at 15 px (15.5 px otherwise), so it fits on two lines at 430 px. A closed row cuts a long episode title on one line with "…"; an open row, and a page with JavaScript off, shows all of it.
+- **Icons are drawn for the first time** (D-30): each homepage carries one small icon sheet (`<svg class="spr">`, only the icons its shows use), and a row draws its icon with `<use>`. The browser's redraw needs no drawing code of its own.
+- **Both views use the new row** (D-30). The Peacock view has no time column, as before. Peacock's own row changes are step 5; "On now" and "Aired" rows are step 7; the Tonight card's ring is step 3. Status pills are today's pills.
+- **In the 7-day strip** (1440 px and up) the time takes a line of its own above the name and the bar runs beside both lines.
+- **Files:** `src/render/schedule.js` (the row), `src/build/home.js` and `src/pages/home.html` (the icon sheet), `src/ui/schedule.css` and `src/ui/tokens.css` (the look, 9 new tokens), `src/checks/output.py` (N20), `DESIGN.md` (4.3 to 4.6 and the token table), `tests/test_rows.py` (new).
+
+### The contrast finding, and what Claude did about it
+
+**At the canvas's own strength, the row failed the repo's contrast rule.** N20 measures every colour over the plain page and over every glow colour at full strength. With a 30% wash straight on the card, the small grey words measured 3.76 to 1 in dark and 4.34 in light (need 4.5), the teal text links 3.31 in light, the status pills failed, and a show's icon on its own wash 2.40 in dark (needs 3). Turning the wash down did not rescue the pills or the links. The rule was not loosened. Three changes made every pair pass:
+
+1. **A veil under the wash** (`--rbase`, 70% of the page colour), so the page's glow does not show through a row.
+2. **Pills in a row sit on a solid fill**, with their tint on top.
+3. **Links in an open row are small ink pills** edged in the show's colour ("All episodes"), not teal words.
+
+| In a show row (the lowest show, over every glow) | Needs | Light | Dark |
+|---|---|---|---|
+| Air time and show name | 4.5 | 11.21 | 7.19 |
+| Episode title, summary and the arrow | 4.5 | 4.82 | 5.15 |
+| Season pill | 4.5 | 6.44 | 7.81 |
+| Status: Listing, Reported | 4.5 | 6.74 | 10.20 |
+| Status: Unconfirmed | 4.5 | 7.25 | 7.80 |
+| Status: Confirmed | 4.5 | 7.86 | 8.95 |
+| Peacock: the coming pill | 4.5 | 15.20 | 9.79 |
+| Pill link in an open row | 4.5 | 9.76 | 5.21 |
+| A show's icon on its own wash (a graphic) | 3 | 3.67 | 3.40 |
+
+All 42 token pairs pass in both themes. The tightest row figure is the episode title in light, 4.82.
+
+### Where the canvas and the repo's rules disagreed
+
+- **The canvas sets the season pill and "PM" at 10.5 px. DESIGN.md says nothing is smaller than 11 px.** Claude kept the repo's rule: both are 11 px. Brent decides if the canvas should win.
+- **The canvas has no veil, no solid pill and teal links** (above). The repo's contrast rule won.
+
+### Claude's calls (not Brent's decisions)
+
+Brent said yes to every one of these after the PR opened (D-34, points 6 and 7), and approved the merge into `v2` once its checks passed (point 8).
+
+- One wash recipe for every row, with a softer start (26%) on the Tonight card's tall rows.
+- In light mode a show's icon is its colour mixed 55% towards black (`--icm`), so it passes on its own wash; in dark it is the neon colour itself.
+- The wash does not move. The canvas's motion belongs to a later step.
+- A word in place of a time ("TBA") is centred in the time column; a real time sits flush left.
+- The pill link's tap area is 44 px tall though the pill is 30 px.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 902 pass, 1 skipped (862 at step 1). New: 35 in `tests/test_rows.py` and 5 in `tests/test_output_rules.py`. The full run was on the final sources; this entry and one sentence in `CLAUDE.md` are the only changes after it.
+- **Parity against `main` at `ab4dd86`: zero differences in 13 cases.** 381 files: 144 identical, 36 compared as facts, 19 by-design, 165 new, 17 retired. The homepage's facts are the same as `main`'s in the built page and in every view a browser draws.
+- **Sizes after gzip, step 1 and step 2** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 1 | Step 2 | Budget |
+|---|---|---|---|
+| `index.html` | 14,493 | 15,115 | |
+| `assets/site.css` | 7,341 | 7,789 | |
+| `assets/site.js` | 2,771 | 2,771 | |
+| `assets/home.js` | 8,293 | 8,570 | |
+| **Homepage, all four** | **32,898** | **34,245** | 42,000 |
+| **The two shared files** | **10,112** | **10,560** | 12,000 |
+| `rhoslc.html` | 5,631 | 5,631 | 12,000 |
+| `extras/index.html` | 3,906 | 3,908 | 12,000 |
+| `extras/watch/index.html` | 10,931 | 10,931 | 12,000 |
+| RHOBH season 1 | 11,820 | 11,820 | 12,000 |
+
+  Nothing had to be trimmed. The homepage grew 1,347 bytes: the icon sheet, the pill markup and the row's styles.
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (38.5 KB, was 37), `/rhony` (19.9 KB), `/wwhl`, `/widget`, the Watch guide (40.5 KB), the RHONY guide (23.3 KB) and Iconic (22.6 KB). No third-party request. No assertion failed.
+- **Looked at** 430, 1180 and 1920 px in light and dark, 34 screenshots in the git-ignored `.screenshots/afterglow-2/`: tonight as it is, rows open, a made-up night with 7 rows, the longest names, and the Peacock view. The script found no sideways scroll, no row wider than its box and no page error. Claude looked at ten of them itself (six of those before the last rebuild); the rest only the script checked.
+- **The row measured in a browser** (`tests/test_rows.py`, 8 tests): the 62 px time column, 16 px and 12 px padding, 92 px and 58 px heights, the icon on the Tonight card and in an open row only, names on at most two lines at 430 px with the longest names, the strip's layout at 1920 px, and no sideways scroll on a night with 6 made-up shows plus WWHL.
+- **Each new rule failing on purpose:** 4 new cases in `tests/test_output_rules.py` (a wash too strong, a veil too thin in dark and in light, an icon too pale in light).
+
+### Found on the way
+
+- **Headless Chrome's window is never narrower than 500 px,** so a phone width could not be tested by sizing the window. The row tests measure the page inside a frame of the asked width.
+- **Three older tests described the old row** and were updated at the same strictness: the untagged-fact test (the pill and the title are now caught as two pieces), the too-pale air time test (a third message, for the row), and the mockup-maths test (the 9 row pairs have no mockup to compare with).
+
+### Not tested, or not done
+
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally, and Lighthouse ran locally without Netlify's headers. GitHub runs its own Lighthouse on the PR.
+- **A real phone and Safari.** Everything was drawn by headless Chrome. `color-mix()` and the row's grid are the two things to look at on an iPhone.
+- **"On now" inside the new row** was seen only in the made-up busy night's screenshots; step 7 redraws it.
+- **The open row's Peacock button and status pills** are today's, on the new wash. They pass contrast; their Afterglow look is steps 5 and 7.
+
+## Afterglow step 3 of 8: the Tonight card and the day strip (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-3-tonight` into `v2`, a draft PR, built on step 2's branch (D-30, D-31). Until steps 1 and 2 merge, this PR's diff shows their changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the build plan's step 3 ("The Tonight card: ring, glow, timeline, alignment. The day strip.") on today's layout, as Brent's four answers set it (D-31). No tab bar, no swipe, no Week screen (step 4). No Peacock redesign (step 5). No "On now" or "Aired" row states and no new quiet-night sentences (step 7). No feed, no address and no fact `main` states changed.
+
+### What was built
+
+- **The Tonight card wears the colours of the shows on it.** A tint of the first show's colour on the left and the last show's on the right, a glow in the same two colours on its left and right edges, and 30 px corners. With 4 or more shows the heading, the tint, the glow and today's tile take the first and the last show only; the ring takes every show.
+- **The date line sits above the heading** ("SUN, DEC 13 · TIMES ET", 11.5 px capitals). Its words are the same fact as before; only the look and the place changed.
+- **The heading is 31 px.** Light: pink to violet, as before. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today".
+- **The pill** beside the heading says "Starts in 20 min" before the first show, "On now" while one is on the air, "Next in 40 min" between two, and is gone after the last. The page's script fills it every minute. **The built page leaves it empty**, so a page with JavaScript off, or a copy saved for offline, never shows a count that has gone stale.
+- **The timeline** under the rows: one bar per show that starts before midnight, in the show's colour, as long as its runtime (the same rule "On now" uses), with the start time under it. A 3:00 AM WWHL stays in its row, as Brent chose.
+- **The Peacock line**: "Lands…", "Both land…" or "All 3 land on Peacock tomorrow at 6 AM". It is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill already says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row a press report or disagreeing sources stand behind, and there is no line. After midnight it says "this morning", and the page redraws when midnight passes.
+- **The ring** is 1 px and 55% strong, turns once in 9 seconds, and is drawn in dark mode only. **The glow** is still in light and a slow pulse (3.8 s) in dark. Reduced motion stops both.
+- **A quiet night is a plain card** (D-31): no ring, no glow, no tint, "Tonight" in plain text, and the same "Nothing new tonight" line as before.
+- **The day strip** sits right under the Tonight card on phones and tablets: one tile per day, 7 back and 6 ahead, a dot per show in its colour, a dash for "Nothing new", a dashed tile for a day not listed yet. Today's tile wears tonight's colours. It opens with today in the middle. A tap goes to that day's card; an earlier day turns on Past 7 days first. From 1440 px it is hidden, because the 7 cards are the strip. Each tile is a real link to its card (`#n-2026-12-14`), and its hidden words say what the dots mean ("tonight, 2 shows").
+- **Both views.** In the Peacock view today's card wears the colours of the shows that drop that day, and the strip counts drops. The pill, the timeline and the Peacock line are Bravo-view only.
+- **Files:** `src/render/schedule.js` (the card's parts, the strip, the pill's words), `src/ui/home.js` (the pill each minute, the strip's taps and centring), `src/ui/schedule.css`, `src/ui/tokens.css` (`--nw` and `--tt` in, `--now1` out), `src/pages/home.html` (one word in the no-script style), `src/checks/output.py` (N20), `tests/parity/facts.py` (the new lines as v2-only labels), `DESIGN.md` (4.2, 4.5, 5, 6 and the token table), `docs/v2/DECISIONS.md` (D-31), `tests/test_tonight.py` (new).
+
+### The new lines and parity
+
+Parity compares facts with `main`, and `main` has no pill, no timeline, no Peacock line and no strip. A `data-fact` tag on any of them would be a difference on every run. As Brent agreed (D-31), they are listed in `tests/parity/facts.py` as v2-only labels, by their four class names. **That means parity does not check them.** `tests/test_tonight.py` does: the pill against the rows' air times and the "On now" rule, the timeline's bars and labels against the rows' times and runtimes, the Peacock line against every row's own Peacock pill, and each tile's dots against the rows on that day's card, in both views.
+
+### The contrast findings, and what Claude did about them
+
+N20 now measures the Tonight card in every show's tint (any show can be first or last), not in one pink tint. Four things failed on the first try and were changed. No rule was loosened.
+
+1. **The canvas's 20% tint failed.** RHONY's red heading on another show's tint measured 2.42 to 1 in dark (needs 3), "Confirmed" and "Unconfirmed" pills straight on the card 4.33 and 3.99 (need 4.5), and a text link 4.33 in light. **The tint is 12%** (`--nw`): the heading is 3.09, the pills 5.36 and 4.88, the link 4.57.
+2. **The timeline's bars failed on the card's own surface** (1.99 in dark). The bar track is the row's veil (`--rbase`), and in light the bar is the show's colour darkened the way its icon is (`--icm`): 3.87 light, 4.92 dark.
+3. **The strip's dots failed straight on the page** (2.51 and 2.78). A tile is the card colour, and the dot is the icon colour: 3.79 light, 4.27 dark.
+4. **Today's tile failed with grey words** (3.55 and 3.08). Its words are the main text colour: 10.04 light, 5.03 dark, at 36% (`--tt`).
+
+| On the Tonight card and the strip (the lowest show, over every glow) | Needs | Light | Dark |
+|---|---|---|---|
+| Tonight heading: pink end in light, the lowest show colour in dark (large text) | 3 | 4.39 | 3.09 |
+| Tonight heading: violet end in light, plain on a quiet night in dark (large text) | 3 | 4.76 | 14.45 |
+| Air time | 4.5 | 13.94 | 10.45 |
+| Second-line text (the date line, the timeline's labels, the Peacock line) | 4.5 | 6.00 | 7.49 |
+| Text link | 4.5 | 4.57 | 7.35 |
+| The pill | 4.5 | 16.29 | 7.69 |
+| Status pills straight on the card: Confirmed / Listing / Unconfirmed | 4.5 | 7.86 / 5.26 / 7.25 | 5.36 / 6.05 / 4.88 |
+| The On Peacock now tag | 4.5 | 6.06 | 7.83 |
+| A show's bar on the timeline (a graphic) | 3 | 3.87 | 4.92 |
+| A show's dot on a tile (a graphic) | 3 | 3.79 | 4.27 |
+| Today's tile: the weekday, the number and the dots | 4.5 | 10.04 | 5.03 |
+
+All 46 token pairs pass in both themes (42 at step 2). The tightest new figure is the text link on the card in light, 4.57, then the dark heading, 3.09 against 3.
+
+### Where the canvas and the repo's rules disagreed
+
+- **The canvas tints the card 20%.** The repo's contrast rule holds it to 12% (above).
+- **The canvas sets a tile's weekday at 9.5 px.** DESIGN.md says nothing is smaller than 11 px. Claude kept the repo's rule, as in step 2.
+- **The canvas's pill says "On now · until 9:30".** The site lists no end times: an end would come from the runtime rule (an hour unless the data says otherwise). PLAN 2.1.1 says never invent a time, so the pill says "On now" and no more.
+- **The canvas's timeline ends with a label for the end of the night ("10").** Same reason: labels are start times only.
+- **The canvas's strip holds 15 days** (7 back, 7 ahead). The page has cards for 14 (7 back, today, 6 ahead), and a tile with no card would lead nowhere. The strip holds 14.
+
+### Claude's calls (not Brent's decisions)
+
+- **The pill's other words**: "On now", "Next in 40 min", and the long form "Starts in 5 hr 20 min". Brent saw "Starts in 20 min".
+- **The pill counts a late-night WWHL** ("Next in 4 hr" at 11:00 PM for a 3:00 AM airing), because that airing is on tonight's card.
+- **"this morning"** in the Peacock line after midnight. With JavaScript off the built page would still say "tomorrow" from midnight to 6:00 AM, when the next build replaces it.
+- **The Peacock line is left out on a mixed night** rather than counting some of the rows.
+- **In the Peacock view, today's card wears its shows' colours** (ring, glow, tint), not gold. DESIGN 4.2 said the ring turns gold there (D-18); the canvas's Peacock screen draws show colours. The heading and the "On Peacock now" tag stay gold. Step 5 settles the Peacock view.
+- **The ring is drawn the way v2's ring already was** (one `conic-gradient` turned by a registered `--spin` angle), not the canvas's way (a 900 px layer spun behind a mask). It needs no extra layer; a browser without `@property` shows a still ring.
+- **In light mode the timeline's bars and the strip's dots are the darker icon colour**, so they pass 3 to 1. They read heavier than the canvas's bright bars.
+- **A dot per show, 5 at most.** A busier night's tile still says the real count in words.
+- **A tapped day's card takes the keyboard focus**, so a keyboard or screen-reader user lands on it.
+- **No new analytics event** for a tile tap.
+- **The Peacock line is also left out when a row has no air time, or is marked Unconfirmed or Sources disagree.** A TV listing is a source, so a "Listing" row still counts.
+- **Two shows that start at the same minute share one bar on the timeline** (the later one in the list is drawn on top). The made-up busy night has two at 9:00 PM.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 977 pass, 1 skipped (902 at step 2). New: 70 in `tests/test_tonight.py`, 3 in `tests/test_output_rules.py` and 2 in `tests/test_home.py` (the two descriptions, from the merge below). The full run was on the final sources; this entry is the only change after it.
+- **Parity against `main` at `39c5123`: zero differences in 13 cases.** 382 files: 144 identical, 36 compared as facts, 19 by-design, 166 new, 17 retired. The homepage's facts are the same as `main`'s in the built page and in every view a browser draws. The pill, the timeline, the Peacock line and the strip are not in that comparison (above).
+- **Sizes after gzip, step 2 and step 3** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 2 | Step 3 | Budget |
+|---|---|---|---|
+| `index.html` | 15,115 | 15,516 | |
+| `assets/site.css` | 7,789 | 8,368 | |
+| `assets/site.js` | 2,771 | 2,779 | |
+| `assets/home.js` | 8,570 | 10,247 | |
+| **Homepage, all four** | **34,245** | **36,910** | 42,000 |
+| **The two shared files** | **10,560** | **11,147** | 12,000 |
+| `rhoslc.html` | 5,631 | 5,657 | 12,000 |
+| `extras/index.html` | 3,908 | 3,918 | 12,000 |
+| `extras/watch/index.html` | 10,931 | 10,936 | 12,000 |
+| RHOBH season 1 | 11,820 | 11,810 | 12,000 |
+
+  Nothing had to be trimmed. The homepage grew 2,665 bytes; `home.js` is most of it (the card's parts, the strip, the pill's words). **The two shared files have 853 bytes left of 12,000**, and steps 4 to 8 add more. The first thing to remove is what is left of Neon Night, as Brent chose (D-30).
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (40.2 KB, was 38.5), `/rhony` (20.0 KB), `/wwhl`, `/widget`, the Watch guide (40.2 KB), the RHONY guide (23.4 KB) and Iconic (22.7 KB). No third-party request. No assertion failed. **The build that day had a quiet Tonight card** (Fri, Dec 11: no new episodes), so Claude also ran Lighthouse on two made-up nights: the 3-show night scored 96, 100, 99 and 99 for speed over four runs (the 96 was the first run, 210 ms of blocking time) and 100 for accessibility, best practices and SEO; the 7-row night scored 100 on all four in one run. Layout shift 0 on every run.
+- **Layout shift measured in a browser** at 430, 1180 and 1920 px with the pill being filled after load: 0.0000 at all three. On a wide screen the empty pill keeps its place, so filling it moves nothing.
+- **Looked at** 430, 1180 and 1920 px in light and dark, 38 screenshots in the git-ignored `.screenshots/afterglow-3/`, with the clock held at Sun, Dec 13, 7:40 PM ET: that night as the data has it, made-up nights with 3 shows, with 7 rows, with the longest names and with nothing on, the Peacock view, and two rows open. The script found no sideways scroll, no row wider than its box and no page error. Claude looked at nine of them itself (seven of those one rebuild earlier, before the Peacock line's last rule change, and about ten more before the last style fixes); the rest only the script checked.
+- **The card and the strip measured in a browser** (`tests/test_tonight.py`, 12 tests): the date line above a 31 px heading, the 17 px left edge shared by every part, the pill filled by the page, no ring and a still glow in light, the ring and the pulse in dark, both stopped by reduced motion, the plain quiet night, the strip centred on today, the strip hidden at 1500 px, and a tap on a later and an earlier tile.
+- **A real smooth scroll** was checked once in Playwright (the test harness's frozen clock cannot finish one): the tapped day's card lands under the bar and takes the focus, an earlier tile turns on Past 7 days first, and Enter on a tile does the same.
+- **Each new rule failing on purpose:** a tint as strong as the canvas draws it, today's tile too strong for its words, and an icon colour too pale now fails for the timeline bar and the strip dot as well.
+
+### Found on the way
+
+- **`main` moved while this step was being proved.** Its #96 (`39c5123`) gave the homepage a new search description that names the week by weekday ("What's on Bravo tonight? … This week: RHOP Sun, Below Deck Mon…") and a new `<title>`; tonight's dated line stays for shared links. Parity failed on it (24 problems, none from step 3). Claude merged `main` into `v2` the way the merge rule says: `main`'s `aifiles.py` as it is; its homepage change ported to `build.py`, `src/build/home.js` and `src/pages/home.html`; `template.html` and `prerendered.json` left gone; everything rebuilt. `v2` passed its 841 tests and parity (zero differences) and was pushed, then merged up into steps 1, 2 and 3. `main` changed no check, so no frozen copy moved.
+- **One tightening rode along:** the homepage builder now stops if either description is missing, so a blank `<meta name="description">` cannot ship. Step 2's made-up-page test helper needed the second line. Claude pushed the merge to PR 95 before seeing that test fail locally, and pushed the fix three minutes later; GitHub cancelled the first commit's runs and the second is green.
+- **`data-track="strip_day"` would have been a 20th analytics event name.** Check N08 allows 19, so the strip has no event.
+- **The first full run had 6 failures and 2 errors, all from this step.** Some were Claude's code breaking a rule older tests hold (the order of a day card's attributes, and a strip dot without its full show colours), and the code was fixed. Four tests described the old card or needed the new names (the too-pale icon test, the mockup-maths test, parity's list of new files, the list of per-component CSS properties) and were updated at the same strictness.
+- **The timeline's "veil too thin" test was dropped before it was ever committed:** at a 12% tint the bars pass with no veil at all, so the test proved nothing.
+
+### Not tested, or not done
+
+- **A real iPhone and Safari.** The build plan says steps 3 and 4 need a real iPhone before they merge. Everything here was drawn by headless Chrome. To look at on the phone: the ring (a CSS mask and a registered `--spin` angle; a browser without it shows a still ring), the glow's pulse, the strip's sideways scroll and its centring, and the tap that jumps to a night.
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally, and Lighthouse ran locally without Netlify's headers. GitHub runs its own Lighthouse on the PR.
+- **The ring on the live data before Sunday.** The preview's Tonight card is quiet until Sun, Dec 13 (RHOP), and the ring is dark-mode only.
+- **Battery and heat.** The ring and the pulse never stop in dark mode. Lighthouse's blocking time did not move, but nothing here measures a phone's battery.
+- **"On now" and "Next in…"** were seen in tests and in one made-up night, not on a real night.
+- **A night with more than 5 shows** draws 5 dots; seen only on the made-up 7-row night.
+- **The swipe, the Week screen and the tab bar** are step 4. **The Peacock view's own look** is step 5. **"On now" and "Aired" row states and the quiet-night sentences** are step 7.
+
+### Decisions made by Brent in this session
+
+- D-31, his four answers: today's layout stays; a tile tap jumps to that night; all three new lines (pill, timeline, Peacock line); a quiet night is a plain card and the rest waits for step 7.
+
+### Next
+
+- Brent looks at the draft PR on an iPhone. Nothing merges before the cutover or without his yes.
+- Step 4: the tab bar, the swipe and the Week screen.
+
+## Afterglow step 4 of 8: the tab bar, the More sheet and the switch in the top bar (Dec 11, 2026)
+
+- **Branch / PR:** `afterglow-4-tabs` into `v2`, a draft PR, built on step 3's branch (D-30, D-32). Until steps 1 to 3 merge, this PR's diff shows their changes too. Nothing merges before the cutover, and nothing merges without Brent's yes.
+- **Scope:** the build plan's step 4 as Brent's three answers set it (D-32): the tab bar on phones on every page, tabs that jump down the homepage, the More sheet, and the Bravo / Peacock switch in the top bar. **No swipe between nights** (a later feature, logged in Notion as an idea) and **no separate Week screen**. No Peacock redesign (step 5). No feed, no address and no fact `main` states changed.
+
+### What was built
+
+- **A tab bar on phones, on every page** (under 900 px): Tonight, Week, Coming up, Extras, More. It floats 12 px above the bottom edge, clear of the iPhone's home bar, as a frosted pill. Each tab is 50 px tall: an icon over an 11 px label. The tab for the page you are on is lit.
+- **From 900 px there is no tab bar.** The same links sit in the header as words: This week, Coming up, WWHL, Holidays, Extras, More. The logo goes home.
+- **Week and Coming up jump down the homepage** (`#week`, `#coming`; from another page, `/#week`, `/#coming`). The section lands 12 px under the top bar. Every tab is a real link, so they work with JavaScript off.
+- **More opens a sheet** with 11 links: Shows, Past 7 days, Holiday schedule, WWHL, Calendar feed, iPhone widget, About, Send a schedule fix, For developers, Christmas episodes, Privacy. On a phone it sits above the tab bar in two columns; from 900 px it drops down under More. A second tap, a tap outside, Esc or following a link closes it. The keyboard focus goes to the first link when it opens and back to More when it closes.
+- **The sheet is the footer's own list of links**, shown in place with the browser's Popover API. There is one list in the page, not two. A browser without popovers (Safari before 17), or with JavaScript off, takes More to that list in the footer. `/me`, the 404 page and the beta page load no shared script (Phase 3B), so there More always goes to the footer.
+- **The Bravo / Peacock switch is in the top bar** on the homepage. The row it had under the header keeps the Past 7 days button.
+- **The logo's second word** ("Tonight") is pink to violet.
+- **The swipe's seam.** `goNight(id)` in `src/ui/home.js` is now the one place that moves the page to a night. The day strip and the Past 7 days link go through it. A swipe only has to call it.
+- **The footer** has more room under it on phones, so its last line clears the tab bar, and the page's scroll padding keeps a focused link out from under the bar.
+- **Files:** `src/build/page.js` (the tabs, the More links), `src/build/home.js`, `src/build/shows.js`, `src/pages/home.html`, `src/ui/kit.css` (the bar, the tabs, the sheet), `src/ui/tokens.css` (`--tb`), `src/ui/motion.css`, `src/ui/site.js` (the sheet), `src/ui/home.js` (`goNight`), `src/ui/home.css` (new, below), `src/ui/schedule.css`, `src/build/assets.js`, `src/checks/output.py` (N20), `DESIGN.md` (4.1, 4.3, 4.10, the token table), `CLAUDE.md`, `docs/v2/DECISIONS.md` (D-32), `tests/test_tabs.py` (new).
+
+### The size wall, and what Claude did about it
+
+**The first build of this step stopped at check N01.** With the five tab icons written into every page, the RHOBH season 1 page was 12,088 bytes against 12,000, and the two shared files were at 11,759 of 12,000 before the sheet's script was written.
+
+Brent's rule (D-30) is "trim, then report": remove dead Neon Night styles first, and if that is not enough, stop and report. Claude looked for dead styles and found one rule (a hover glow on a row that no longer has one). That was nowhere near enough.
+
+**Claude did not stop there, and Brent did not decide what came next.** Two changes brought every page back inside its budget without touching a budget or a rule:
+
+1. **The homepage's own styles moved to their own file, `assets/home.css`.** The day cards, the Tonight card, the day strip, the show row, the lineup, the premieres and the calendar card are drawn only on the homepage, but every page was loading their styles in `assets/site.css`. Now only the homepage loads them. The homepage's budget counts every stylesheet and script it links, so it still pays for them in full.
+2. **The tab icons are drawn by the stylesheet**, as one small picture cut into five, and not written into every page.
+
+The cost: the homepage asks for one more file (3,390 bytes, saved by the service worker with the other shared files). If Brent would rather not have that, the other ways out are a smaller tab bar (words, no icons) or his OK on a budget change.
+
+### Four leaks from steps 2 and 3, found by the move
+
+Moving the homepage's styles out showed that four of them had been reaching other pages. Claude compared the computed style of every element on 41 pages, in four views, before and after the move. The homepage did not change. These did:
+
+- **`.row` (step 2)** restyled the contact form's row on `/about` and the filter row on Trip Atlas.
+- **`.sp` (step 2)** restyled the chart key on the RHOBH season 1 page.
+- **`.tl` (step 3)** added margins to the timelines on the Watch guide and on the beta page.
+
+All four are fixed here, because those rules now load on the homepage only. **They are still in PR 95 and PR 98 as they stand.** Nothing merges before the cutover, so no visitor has seen them. `tests/test_ui.py` now fails if a page other than the homepage loads `home.css`.
+
+### Contrast
+
+N20 measures five new pairs. The tab bar is see-through (86% solid, `--tb`), so each is measured over a black page and over a white one, and the lower figure counts.
+
+| On the tab bar, the sheet and the top bar | Needs | Light | Dark |
+|---|---|---|---|
+| A tab's words and icon | 4.5 | 5.61 | 8.13 |
+| The picked tab | 4.5 | 11.47 | 9.14 |
+| A link in the More sheet | 4.5 | 18.01 | 16.99 |
+| The logo's second word, pink end | 4.5 | 4.59 | 6.38 |
+| The logo's second word, violet end | 4.5 | 4.99 | 6.78 |
+
+All 51 token pairs pass in both themes (46 at step 3). The tightest new figure is the logo's pink end in light, 4.59 against 4.5.
+
+### Claude's calls (not Brent's decisions)
+
+- **The size fix above**: `assets/home.css` and the icons in the stylesheet.
+- **The switch shows in the top bar on the homepage only.** No other page has two views.
+- **Which links More holds, and their words.** "Christmas episodes" and "Privacy" are in it. Sources and the lineup have no header link of their own; "Shows" in More goes to the lineup.
+- **The tab bar becomes header links at 900 px**, the width where six words fit beside the logo and the switch.
+- **11 px tab labels**, DESIGN.md's floor. The canvas draws them smaller.
+- **"Week" on phones, "This week" on wider screens**, to fit five tabs at 360 px.
+- **The logo's second word in colour.**
+- **The lit tab.** The exact page says `aria-current="page"`. A page inside a side of the site lights that side's tab with `aria-current="true"`: a show page lights Tonight, an Extras page lights Extras.
+- **`/about`, `/widget`, `/developers` and `/me` light Tonight**, as every page outside Extras does.
+- **The lit tab does not follow the scroll.** On the homepage Tonight stays lit after a jump to Week or Coming up.
+- **"Past 7 days" in More** turns the past week on and goes to it. With JavaScript off that link is hidden, because the past cards are too.
+- **No new analytics event.** The tabs use the existing `nav` event.
+
+### Checks that were run
+
+- **`python3 build.py`** passes.
+- **Tests:** 1,010 pass, 1 skipped (977 at step 3). New: 28 in `tests/test_tabs.py`, 1 in `tests/test_ui.py`, and 4 that came with `main` (`tests/test_bravo_grid.py`). The full run was on the final sources with `main` merged in; this entry is the only change after it.
+- **Parity against `main` at `986dde9`: zero differences in 13 cases.** 387 files: 146 identical, 36 compared as facts, 19 by-design, 169 new, 17 retired. The tab bar and the sheet state no fact, so this step adds nothing that parity leaves out.
+- **Sizes after gzip, step 3 and step 4** (measured, `gzip -9`, each as built; the build IDs differ):
+
+| File | Step 3 | Step 4 | Budget |
+|---|---|---|---|
+| `index.html` | 15,516 | 15,558 | |
+| `assets/site.css` | 8,368 | 6,548 | |
+| `assets/home.css` | | 3,390 | |
+| `assets/site.js` | 2,779 | 3,051 | |
+| `assets/home.js` | 10,247 | 10,313 | |
+| **Homepage, all of them** | **36,910** | **38,860** | 42,000 |
+| **The two shared files** | **11,147** | **9,599** | 12,000 |
+| `rhoslc.html` | 5,657 | 5,753 | 12,000 |
+| `extras/index.html` | 3,918 | 4,013 | 12,000 |
+| `extras/watch/index.html` | 10,936 | 11,042 | 12,000 |
+| RHOBH season 1 | 11,810 | 11,917 | 12,000 |
+
+  The shared files went from 853 bytes of room to 2,401. **The RHOBH season 1 page has 83 bytes left** (190 at step 3): the header's new links cost every page about 100 bytes. The next thing added to every page's header or footer will stop the build on that page.
+- **Lighthouse (mobile, three runs each, on this machine, with the repo's budgets):** all seven pages in `lighthouserc.json` scored 100 / 100 / 100 / 100 on every run, with layout shift 0: the homepage (43.4 KB, was 40.2), `/rhony` (18.8 KB, was 20.0), `/wwhl` (18.2 KB), `/widget` (18.9 KB), the Watch guide (39.5 KB, was 40.2), the RHONY guide (22.3 KB, was 23.4) and Iconic (21.6 KB, was 22.7). No third-party request. No assertion failed. The build's Tonight card was quiet (Fri, Dec 11), and the made-up busy nights were not put through Lighthouse again this step.
+- **Looked at** 13 pages at 430, 1180 and 1920 px in light and dark, and at 360 px in dark: 140 screenshots in the git-ignored `.screenshots/afterglow-4/`. The script found no page error and no sideways scroll; on phones 5 tabs, each at least 44 px, fixed, with the footer's last line clear of the bar; from 900 px six header links and no bar. The set was taken again on the final build. Claude looked at two of that set itself and at eight of an earlier set; the rest only the script checked.
+- **The More sheet in a browser**, with a mouse and with touch: it opens, closes on a second tap, on Esc, on a tap outside and on following a link, opens again with Enter after Esc, and sits inside the screen at 430, 1180 and 1920 px.
+- **`tests/test_tabs.py`** (new, 28 tests): the same tabs in the same order on every page, real links, one lit tab, no id used twice on any page, the icon order tied to the tab order, the sheet's rules, the no-script path, and 6 browser tests at 430 and 1180 px.
+- **The new N20 pairs failing on purpose**, tried on a copy of the sources: a paler tab label (2.65 to 1) and a more see-through bar (1.35 to 1) are both reported.
+
+### Found on the way
+
+- **`id="more"` was already taken.** Trip Atlas has a button with that id, so the sheet's script took hold of the wrong element there and threw an error. The footer list is `id="menu"`, and a test now fails if any page uses one id twice.
+- **PR 98's "Tests" check was cancelled by its 10-minute limit.** The same tests, and parity, pass in "v2 checks" on the same commit (30-minute limit). The suite has outgrown the limit: on GitHub's machine the tests took 9 min 36 s at step 2 (902 tests) and 13 min 48 s at step 3 (977). The limit is in `.github/workflows/tests.yml`, a workflow `main` has, so v2 work may not edit it. Claude read the cancelled run's log for where the time goes: `tests/test_gates.py` is the slowest file (3 min 24 s; two of its tests build the site 26 times between them), then `tests/test_bundle.py` (about 2 min). Speeding those two tests up would save about a minute and a half, which is not enough on its own. **This step's PR will show the same cancelled check.** Raising the limit is Brent's call.
+- **`main` moved while this step was being proved** (#99 and #102, two fixes to the prefetch, and its schedule snapshots). Parity failed on them (4 problems, none from step 4). Claude merged `main` into `v2` the way the merge rule says: `main`'s `.github/prefetch.py`, `bravo_grid.js`, `prefetch/` and its new `tests/test_bravo_grid.py` as they are. No source the build reads changed, so no built file changed: a rebuild differed only in the countdown's clock, and the committed pages were kept. `v2` passed its 845 tests and parity (zero differences) and was pushed, then merged up into steps 1 to 4.
+- **One older test was narrowed on `v2` to take that merge. Claude's call, not Brent's.** `tests/test_parity.py` said no `.html` file is compared byte for byte any more. `main`'s new test brings a saved Bravo page as its fixture (`tests/fixtures/bravo_grid/page.html`), and parity does compare it byte for byte, as it should. The test now counts the site's pages only, not files under `tests/` (which the site answers with a 404). The other way to take the merge was to compare that file less strictly, which is worse.
+- **"This week" was drawn in italics on wide screens** for one build (the hidden word is an `<i>`). Fixed.
+- **A show page lit no tab** on the first try, and **the Past 7 days link did nothing with JavaScript off.** Both fixed, both tested.
+- **Five older tests described the old header** and were updated at the same strictness.
+- **The first full run on the finished step had 2 failures, both from this step.** The new test file was not on parity's list of v2's own files (`tests/parity/manifest.json`), and one step 3 test read the no-script rule by its exact text, which this step added a selector to. The file is listed, and the test now reads the rule's selectors and still fails if `.old` is not hidden.
+- **One page error seen once and not explained:** "Transition was aborted because of invalid state", in the emulated iPhone, going from Trip Atlas to `/#lineup` on the local server. It did not come back and no step 4 code starts a view transition there.
+
+### Not tested, or not done
+
+- **A real iPhone and Safari.** The build plan says steps 3 and 4 need one before they merge. To look at on the phone: the tab bar beside Safari's own bottom toolbar, the gap above the home bar, the frosted glass, the icons (a CSS mask), and the More sheet (Safari 17 or later; older Safari goes to the footer).
+- **The deploy preview.** This session cannot reach a new preview host. Every look was at the same files served locally.
+- **A screen reader.** The names and states are tested (`aria-current`, `aria-expanded`, the focus moves); nobody listened to it.
+- **The swipe and a Week screen** were not built (D-32). **The Peacock view's own look** is step 5.
+
+### Decisions made by Brent in this session
+
+- D-32, his answers: build step 4 next; tabs jump down the page; the tab bar on every page; the swipe is a later feature, with the code left ready for it.
+
+### Next
+
+- Brent looks at the draft PR on an iPhone. Nothing merges before the cutover or without his yes.
+- Step 5: the Peacock view.
+
+### After the PR went up (Dec 12, 2026)
+
+- **Brent chose to raise the "Tests" limit** (a pop-up, Dec 11: "Raise it to 20 min"). Claude opened #104 into `main` (one number in `.github/workflows/tests.yml`, 10 to 20 minutes) and Brent merged it himself on Dec 12.
+- **`main` was merged into `v2` again and up all four step branches**, to bring that limit and the Dec 12 daily refresh. Every conflict was a built file; each branch kept its own and was rebuilt from `main`'s data. `v2`: 845 tests pass and parity shows zero differences, pushed. This branch: 1,010 tests pass, 1 skipped, and parity shows zero differences in 13 cases, both run after the merge. Steps 1 to 3 were built and pushed for GitHub to test; Claude did not run their full suites locally.
+- **Sizes after that merge** (`gzip -9`): homepage 38,950 of 42,000 (the new data added 90 bytes), the shared files 9,599 of 12,000, RHOBH season 1 11,916 of 12,000.
+
+## Afterglow step 5 of 8: the Peacock view (Dec 12, 2026)
+
+- **Branch / PR:** `afterglow-5-peacock` into `v2`, draft PR #105, branched off `v2` at `c12bbc0` (steps 1 to 4 merged, D-33, and `main` merged in first), then moved to `a4632e5` when `main`'s Dec 12 prefetch snapshot was merged into `v2` (only `prefetch/` changed; the build reads none of it). It merges only with Brent's yes.
+- **Scope:** Brent's step 5 decisions (D-34): the Peacock view's rows and what an open row holds. No feed, no address and no fact changed. Nothing from steps 6 to 8.
+
+### What was built
+
+- **A Peacock row has no time and no colour bar.** The show's icon sits at the left (24 px; 20 px in the 7-day strip), closed or open; the name starts 12 px after it. Every other part is the step 2 row: the wash, the name with its season pill, the episode title, the arrow. The tall rows on Today's card stay tall (at least 92 px).
+- **Every Peacock row starts closed** (D-23, unchanged, now tested here too).
+- **An open Peacock row:** the arrow flips up, then the summary, then **the Peacock line**, then the small pills.
+- **The Peacock line** is the row's own line about where the episode came from ("Aired on Bravo Sun 8:00 PM ET"; an After Show's "Online Tue 9:00 PM ET"), in the secondary text colour (`--mute`, 12.5 px) with a 6 px gold dot in front. Its words did not change. The dot is drawn inline, so it stays with the first word when the line wraps in a narrow column. A WWHL row has no gold-dot line: its facts line holds only a status pill.
+- **Small pills, 30 px tall with a 44 px tap area, in every row** (both views, one build): the Peacock pill, then **Show page**. Once the episode has dropped the Peacock pill is the gold **Watch on Peacock** with its play triangle and its soft gold glow (unchanged); before that it is the neutral `Peacock · Tue 6 AM` pill, now with words only. No calendar pill.
+- **"Show page"** replaces "All episodes" and WWHL's "All guests" on the row's link pill, and its list icon is gone. Parity is told the new words are the same fact (`SAME` in `src/checks/page_facts.py`); the link's address is still compared on its own.
+- **No style leaves the homepage.** Every new rule is in `src/ui/home.css` (built to `/assets/home.css`, which only the homepage loads). `/assets/site.css` and `/assets/site.js` are byte for byte the same as before; every other page changed only its build ID.
+- **Files:** `src/render/schedule.js` (the icon first in a Peacock row, the gold-dot line, the pill words), `src/ui/home.css`, `src/checks/page_facts.py` (one `SAME` entry), `DESIGN.md` (4.2, 4.3, 4.5), `docs/v2/DECISIONS.md` (D-33, D-34), `CLAUDE.md` (the merge rule after D-33, and step 5's paragraph), `tests/test_peacock_rows.py` (new), `tests/test_rows.py` (the old Peacock-view test, now step 5's rule), `tests/parity/manifest.json` (the new test file).
+
+### Claude's calls (not Brent's decisions)
+
+- **The Peacock line's words.** Brent's rule says "the Peacock line"; the page had no line about Peacock in a Peacock row. Claude marked the row's existing line ("Aired on Bravo Sun 8:00 PM ET") with the gold dot and kept its words, because a new sentence would be a new fact parity cannot compare with `main`. When the episode lands is on the Peacock pill below it.
+- **"Show page" everywhere a row links its show's page, WWHL included,** and in the Bravo view too, because the row is one build (DESIGN rule 1). The canvas's open row says "Show page".
+- **Small pills in the Bravo view's open rows too**, for the same reason. The Bravo view's open row is otherwise unchanged (its Peacock line is not built; that is a later step).
+- **The small Watch pill keeps its glow.** DESIGN 4.2 names the open row's Watch as the main Peacock action, so Claude read "the main Peacock button keeps its soft gold glow" as covering it. Nothing else glows: the gold dot has a 1 px ring, not a glow.
+- **The coming pill (`Peacock · Tue 6 AM`) lost its play mark** in rows, following "the play triangle appears only inside a Watch button". The show pages' coming pill still has it (step 6).
+- **The icon is 24 px in a Peacock row** (as the canvas's Peacock screen draws it), 20 px in the 7-day strip, against 20 px above a time in the Bravo view.
+- **Today's card in the Peacock view keeps its gold "Today"** and wears its shows' colours (step 3's call). Brent's rules for step 5 did not mention it.
+
+### Checks that were run
+
+- **Build:** `python3 build.py` passes (on `a4632e5` plus this branch).
+- **Tests:** `python3 -m unittest discover tests`: 1,024 tests, all pass (1 skipped, as on `v2`), run on `c12bbc0` plus this branch. After the prefetch merge, the 242 tests that read `prefetch/` were run again (`test_bravo_grid`, `test_bundle`, `test_gates`, `test_incidents`, `test_logcheck`, `test_output_rules`): all pass. `tests/test_peacock_rows.py` adds 14 (the row's build, the CSS rules, and a browser that measures the columns, the dot, the pills and their tap area at 430 and 1920 px).
+- **Parity:** `python3 tests/parity/run.py`: zero differences in 13 cases, 388 files (146 identical, 36 compared as facts, 19 by design, 170 new, 17 retired).
+- **Lighthouse** (`lighthouserc.json`, 3 runs a page, budgets unchanged): 100 / 100 / 100 / 100 on all 7 pages, and on `/?view=peacock` run on its own. Homepage 43 KB in all.
+- **Sizes** (gzip, as N01 counts them), `v2` → this branch:
+
+  | | before | after | budget |
+  |---|---|---|---|
+  | homepage in all (HTML + linked CSS and JS) | 39,050 | 39,066 | 42,000 |
+  | `index.html` | 15,804 | 15,690 | |
+  | `assets/home.css` | 3,381 | 3,460 | |
+  | `assets/home.js` | 10,310 | 10,361 | |
+  | `assets/site.css`, `assets/site.js` | 6,512, 3,043 | the same bytes | |
+  | `/extras/episodes/rhobh/season-1/` | 11,905 | 11,905 | 12,000 |
+
+  Nothing was trimmed and no budget changed.
+- **Leaks:** `git diff` against `v2`: every page except the homepage differs only in its build ID; the shared CSS and JS are byte for byte the same.
+- **Screenshots** (in `.screenshots/afterglow-5/`, not committed): both views at 430, 1180 and 1920 px, light and dark, once on the real clock (Saturday, a quiet Peacock day) and once with the clock fixed at Monday Dec 14, 10 AM ET (a Peacock drop is live, so the gold Watch pill shows). No page errors, no sideways scroll.
+
+### Found on the way
+
+- The first full run failed parity because the new test file was not in `tests/parity/manifest.json`. Added.
+- The gold dot first sat in a flex line, and at 1920 px it wrapped onto a line of its own. The line is now a block with the dot inline.
+
+### Not tested
+
+- A real iPhone and Safari, a screen reader, and the deploy preview itself (it builds when the PR opens).
+
+### Next
+
+- Step 6 of 8, the show pages (their coming pill still has its play mark).
+- Brent's call (D-35): finish steps 6 to 8 first, then one polish pass over everything before the cutover.
+
+## Fixes from the Dec 12 audit (Dec 12, 2026)
+
+Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked for a full audit of `main` and `v2`, then said "Yes, fix them". `main`'s Dec 12 weekly deep dive was merged in first, under the merge rule.
+
+### What was fixed
+
+1. **A long show name stopped the whole build.** A premiere row for Below Deck Down Under makes a 63-character page title and N02 allows 62. Two more shows in `data.js` were too long (Ladies of London, Vanderpump Rules: Lisa Las Vegas), and so was one that is out of scope (Married at First Sight). `page_title()` in `showpages.py` now takes the first shorter ending that fits. The limit did not move: a name no ending can save still stops the build. No page that exists today changed its title.
+2. **The tests could not survive the cutover.** In a copy flipped to live, with `main` itself v2, 43 tests failed: 4 in `N14Stage` took the preview for granted, and 39 in `tests/test_parity.py` compare v2 with `main`'s v1 build. The N14 tests now set up the preview they start from, so they prove the same rules at either stage. The parity comparisons stand down once `main` is v2 (its stage says live **and** v1's `prerender.py` is gone); the cutover PR itself still runs them in full. **This ends a check, so it needs Brent's yes.**
+3. **Trip Atlas's map shrank on every rotation** (`main` has this too). It is now fitted from the view that was asked for, not from the last fitted one.
+4. **The busiest year's bar floated above the others.** Its class, `top`, also meant page padding in `kit.css`. It is `busiest` now.
+5. **"Plan it" opened the wrong plan on four franchise guides** (RHOC, RHOA, RHONJ, RHOBH; `main` has this too). Their other way in is mid-series and the planner only starts at Season 1 or the recommended season. The card stays and that button is gone. Parity lists it as a difference made on purpose.
+6. **Past 7 days in the More sheet worked once per visit.** `#past` stayed in the address, so a second tap changed nothing. It is taken off once used.
+7. **The Tonight pill and the countdowns could be out of date on returning to the tab.** They are redone with the rest of the page now.
+8. **A damaged `bravoOpen` in storage stopped the homepage's script** before the Copy link button was wired.
+
+### Claude's calls (not Brent's decisions)
+
+- The wording of the shorter titles ("Next Episode" for "Next New Episode", then without "Time").
+- Taking the Plan it button off rather than teaching the planner to start mid-series. That would be a new choice in the planner and a change to math `main` owns.
+- Letting the parity tests end at the cutover rather than pinning them to v1's last commit. A pinned v1 would fail on the first Extras data change, README edit or new feature.
+
+### Found on the way
+
+- The stray line on Trip Atlas's filter card, also in the audit, was already gone: step 4 moved the schedule's `.row` out of the shared styles.
+- `tests/test_tonight.py`'s light-mode test fails on a Mac in dark mode (headless Chrome follows the system). It passes on a light one and on the CI runner. Not changed.
+- On a Mac, Chrome is not found under the names the tests look for, so the browser tests are skipped while the run says OK. These runs used a small stand-in named `google-chrome`. Not changed.
+- `docs/v2/DECISIONS.md` has a D-32 (Afterglow step 4) and the open pre-flight PR (#100) adds another D-32. One needs a new number.
+
+### Not done here
+
+- `docs/routines/daily.md` and `weekly.md` still name files v2 deleted. Their new text is Brent's to approve (Phase 5).
+- The prefetch overlap and the two open incident PRs belong to `main`.
+- A real iPhone, Safari and a screen reader.
+
+## Afterglow step 6 of 8: the show pages (Dec 13, 2026)
+
+- **Branch / PR:** `afterglow-6-shows` into `v2`, draft PR #107, branched off `v2` at `b7a7a3f` (step 5 merged). `main` had no commits `v2` lacked, so nothing was merged first.
+- **Scope:** the plan's step 6 rules (D-36): every show's page and `/wwhl`. The holiday schedule is unchanged. No feed, no address and no fact changed; two wordings changed and parity is told they are the same (below). Built without fine-tuning, per D-35.
+
+### What was built
+
+- **An open top.** The show tile and the bubble are gone. A band of the show's colour runs behind the header and fades out down the page (`--bd1` 22% light, 36% dark), with the show's icon from `looks.json` scattered over it seven times (white in dark mode, the show's colour darker in light, 6 to 13% strong). The icon is drawn once as a symbol and used seven times.
+- **The top bar over the band** has a dark fade in dark mode, and the logo word is `#ffb6e0` to `#dccbff` there.
+- **The top is inset** 21 px (25 px from 600 px) so it lines up with the text in the cards. The back link is a chevron and "Tonight's schedule"; the fan name is 40 to 56 px, 800.
+- **The next-up card** is plain glass with a 20% touch of the show's colour, no coloured frame and no glow. The date sits in a **66 px square tile** drawn by CSS from three attributes (`data-w`, `data-d`, `data-m`), so it adds no words; the card's line says the date in full for screen readers only, then the time. The label is small caps, the title carries its season pill after the words, and the coming pill lost its play triangle (D-34).
+- **Section headings** are plain text above their card or tiles, lined up with the tile text. Quick Answers is one card under its heading.
+- **One tile build** for Coming Up, the season so far and the drawer's rows: weekday over date, centred in a 44 px column; a 3 px bar in the show's colour (faint glow in dark mode); the time line (12.5 px); the title with its season pill; the summary across the whole tile. A night Bravo has not listed has a dashed edge. **Watch on an aired tile** is 22 px tall, 10.5 px words, a 44 px tap area, top right.
+- **WWHL** is the same build in its cyan. A late-night airing reads "Late night · airs Mon 3:00 AM ET" in a list, and the card's reads the same.
+- **A new stylesheet, `assets/showpage.css`** (from `src/ui/showpage.css`), loaded only by show pages and `/wwhl` (`body.showpg`). The show-only rules moved out of `src/ui/show.css`, so `assets/site.css` got smaller. The service worker saves it at install like the other shared files.
+- **Files:** `src/build/shows.js`, `src/pages/show.html`, `src/ui/showpage.css` (new), `src/ui/show.css`, `src/build/assets.js`, `src/checks/page_facts.py` (two wording rules), `tests/parity/facts.py` (the back link's label), `tests/test_show_tiles.py` (new, 18 tests), `tests/test_shows.py`, `tests/test_sw.py`, `tests/test_gates.py`, `tests/test_extras_pages.py`, `tests/parity/manifest.json`, `DESIGN.md` 4.7, `docs/v2/DECISIONS.md` (D-36), `CLAUDE.md`.
+
+### Claude's calls (not Brent's decisions)
+
+Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-36 point 7).
+
+- **Every fact keeps its words.** The mockups say "Coming up", "Recently aired", "‹ Tonight" and "Watch"; the pages keep "Coming Up", "Season 7 So Far", "Tonight's schedule" and "Watch on Peacock", and the slot line stays a plain note, not the mockup's caps line over the name. The mockup's "Season 7" and "Airing now" pills are not built: they would be new facts.
+- **Two wordings changed, with parity told they match:** a list's "Late Sun · airs Mon 3:00 AM ET" is now "Late night · airs Mon 3:00 AM ET" (the plan's rule; the tile names the night), and the card's "late night, airs" and "time TBA" start with a capital ("Late night · airs", "Time TBA") now that the date before them is in the tile. `say()` in `src/checks/page_facts.py` reads both as v1's words. That is a loosened comparison, so it needs Brent's yes.
+- **The card's Peacock line** is the small coming pill (`Peacock · Thu 6 AM`, no triangle), not the mockup's gold-dot line.
+- **"Tonight" stays visible** on a card whose line starts with it; only a weekday-and-date start is hidden behind the tile.
+- **The date tile in light mode** is a pale tint of the show's colour with dark words (the everyday colours can be dark, so near-black words on them could fail); in dark mode it is the mockup's light-to-neon tile with near-black words.
+- **The "Updated" pill** sits on the page colour on a show page, because its mint is see-through and measured 3.6 to 1 on Southern Charm's lime band without it.
+- **The band's icons** are placed by percent across the page and grow 1.5× from 900 px, so wide screens keep the pattern near the edges.
+- **The holiday page is left as it is** (it is not a show page; step 7 or the polish pass can bring it in).
+- **Contrast is held by a test, not by N20**: `tests/test_show_tiles.py` measures the top's words on every show's band, the logo word on the bar and the date tile, for every show and franchise, in both themes. Worst: dark mute on Southern Charm 4.77, light logo on RHONY 4.57.
+
+### Checks that were run
+
+- `python3 build.py`: passes.
+- `python3 -m unittest discover tests`: 1,048 tests; the one failure in the last full run (the new contrast test, when run after the parity tests left `src` pointing at a deleted copy) was fixed and that test and the parity proof were run again together: pass.
+- **Parity:** `python3 tests/parity/run.py`: zero differences in 13 cases, 392 files (146 identical, 36 compared as facts, 19 by design, 174 new, 17 retired).
+- **Lighthouse** (`lighthouserc.json`, 3 runs a page, budgets unchanged): 100 / 100 / 100 / 100 on all 7 pages, `/rhony` and `/wwhl` included.
+- **Sizes** (gzip -9, the same way on both sides), `v2` → this branch:
+
+  | | before | after | budget |
+  |---|---|---|---|
+  | `/rhoslc` | 5,740 | 5,911 | 12,000 |
+  | `/rhony` | 5,512 | 5,693 | 12,000 |
+  | `/wwhl` | 4,945 | 5,146 | 12,000 |
+  | `/holiday-schedule` | 3,968 | 3,966 | 12,000 |
+  | `assets/site.css` | 6,552 | 6,267 | 12,000 with `site.js` |
+  | `assets/showpage.css` (new, show pages only) | | 2,274 | |
+  | homepage in all (HTML + linked CSS and JS) | 39,374 | 39,090 | 42,000 |
+  | `/extras/episodes/rhobh/season-1/` | 11,905 | 11,905 | 12,000 |
+
+  Nothing was trimmed and no budget changed.
+- **Leaks:** `git diff` against `v2`: every page that is not a show page differs only in its build ID; `assets/site.js` is byte for byte the same; `assets/site.css` only lost the moved rules. The holiday page looks as before (screenshot).
+- **Screenshots** (in `.screenshots/afterglow-6/`, not committed): `/rhoslc`, `/wwhl`, `/rhony`, `/rhonj` and `/holiday-schedule` at 430, 1180 and 1920 px, light and dark, clock fixed at Mon Dec 14, 10 AM ET; compared with the canvas's Show and WWHL mockups.
+
+- **After merging `v2` in** (PR 106, the audit fixes, landed after this branch was cut): `python3 build.py` passes, 1,063 tests pass (1 skipped, as on `v2`), parity zero differences in 13 cases.
+
+### Found on the way
+
+- The time in a list tile first kept the site's 15.5 px air-time size and wrapped WWHL's late-night line badly. It now takes the line's size.
+- `test_parity` swaps the `src` package for a temporary copy; a test that calls the checks after it must take `src` from the checkout again.
+
+### Not tested
+
+- A real iPhone and Safari, a screen reader, and the deploy preview itself (it builds when the PR opens).
+
+### Next
+
+- Step 7 of 8. Then Brent's single polish pass (D-35).

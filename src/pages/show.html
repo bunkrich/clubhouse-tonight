@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f0ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07041a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <link rel="canonical" href="https://clubhousetonight.com/{{slug}}">
@@ -15,16 +15,18 @@
 <meta property="og:url" content="https://clubhousetonight.com/{{slug}}"><meta property="og:image" content="https://clubhousetonight.com/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
 {{ld}}
 <link rel="stylesheet" href="/assets/site.css?v={{build}}">
+<link rel="stylesheet" href="/assets/showpage.css?v={{build}}">
 <script src="/assets/site.js?v={{build}}" defer></script>
 <script src="/assets/show.js?v={{build}}" defer></script>
 </head>
-<body class="lit" data-show="{{show}}" style="{{body}}">
+<body class="lit showpg" data-show="{{show}}" style="{{body}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{band}}
 {{header}}
 <main id="main">
 <div class="wrap top">
-<p class="eyebrow"><a class="txt" href="/" data-track="nav">← Tonight's schedule</a>{{updated}}</p>
+<p class="eyebrow"><a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tonight's schedule</a>{{updated}}</p>
 {{top}}
 <p class="answer" id="ans" data-fact="answer">{{answer}}</p>
 {{notes}}

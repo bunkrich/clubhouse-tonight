@@ -3,123 +3,135 @@
  "facts": {
   "EP|2026-12-13|RHOP": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-14|Below Deck": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-15|RHONY": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-16|RHOSLC": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-16|Small Town Trouble: Texas": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-17|Southern Charm": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-20|RHOP": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-21|Below Deck": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-22|RHONY": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-23|RHOSLC": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-23|Small Town Trouble: Texas": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "EP|2026-12-30|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "EP|2027-01-13|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "EP|2027-01-19|RHONJ": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "EP|2027-01-20|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "EP|2027-01-27|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "PREMIERE|2026-12-30|Wife Swap: RH Edition": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "PREMIERE|2027-01-19|RHONJ": [
-   "bravo_daily_dish",
-   "2026-12-06"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "REUNION|RHONY": [
-   "bravo_daily_dish",
-   "2026-12-07"
+   "entertainmentnow",
+   "2026-12-12"
   ],
   "REUNION|RHOSLC": [
    "bravo_daily_dish",
    "2026-12-07"
   ],
   "WG|2026-12-13": [
-   "tvmaze+tvbuzzdaily",
-   "2026-12-11"
+   "tvmaze+interbridge",
+   "2026-12-12"
   ],
   "WG|2026-12-14": [
-   "tvmaze+tvbuzzdaily",
-   "2026-12-11"
+   "tvmaze+interbridge",
+   "2026-12-12"
+  ],
+  "WG|2026-12-15": [
+   "tvmaze+interbridge",
+   "2026-12-12"
+  ],
+  "WG|2026-12-16": [
+   "tvmaze+interbridge",
+   "2026-12-12"
+  ],
+  "WG|2026-12-17": [
+   "tvmaze+interbridge",
+   "2026-12-12"
   ],
   "WWHL|2026-12-13": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-14": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-15": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-16": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-17": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-20": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ],
   "WWHL|2026-12-21": [
    "bravo_schedule",
-   "2026-12-11"
+   "2026-12-12"
   ]
  },
  "decisions": {

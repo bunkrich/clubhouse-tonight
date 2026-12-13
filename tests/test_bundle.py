@@ -215,7 +215,7 @@ class Bundle(unittest.TestCase):
             found, _ = rules.check(self.stage, self.root)
             self.assertEqual([r for r, _ in found], ["V04"], found)
             mine = found[0][1]
-            self.assertRegex(mine, r"^index\.html is \d\d,\d{3} bytes compressed with the CSS and JS it links \(assets/site\.css [\d,]+, assets/site\.js [\d,]+, "
+            self.assertRegex(mine, r"^index\.html is \d\d,\d{3} bytes compressed with the CSS and JS it links \(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, "
                                    r"assets/home\.js [\d,]+\), over its 42,000 budget: trim something before adding more$")
             old = self.v1()
             self.assertEqual(len(old), 1, old)

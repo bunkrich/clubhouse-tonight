@@ -3,22 +3,48 @@
    text links and the footer. Copied from the approved Phase D mockup stylesheet (v2-design/ui.css); the rules a
    later page needs arrive with that page. Built into /assets/site.css after tokens.css and base.css. */
 /* ---------- top bar ---------- */
-.bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(var(--bg),transparent) var(--bar);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:var(--solid)}}
+/* The glass is on ::before, not on the bar itself: a blurred element would trap the tab bar, which is fixed to the screen's foot. */
+.bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),transparent) var(--bar);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar::before{background:var(--solid)}}
 .bar-in{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:54px}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.025em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+/* the logo word: pink to violet is the brand, and this is the one place it is used as a name */
+.brand b{margin-left:-4px;background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the mark: the site icon's TV and play button, drawn dark on the pink-to-amber tile */
 .brand i{width:22px;height:22px;border-radius:7px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231a0b2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23.5 10.5L32 18.5l8.5-8'/%3E%3Crect x='10.5' y='20' width='43' height='30' rx='8'/%3E%3C/g%3E%3Cpath d='M28 28.2v13.6c0 .8.9 1.3 1.6.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8c-.7-.4-1.6.1-1.6.9z' fill='%231a0b2e'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(135deg,#ff4fae,#ffd25a);box-shadow:0 0 14px -4px rgba(255,79,174,var(--glow))}
-/* a switch: Tonight / Extras in the bar, Bravo / Peacock on the page. The picked side is cyan to violet; the Peacock side is gold. */
-.area,.seg{display:inline-flex;background:var(--track);border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.area a{position:relative;min-height:34px;padding:0 13px;border-radius:999px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;color:var(--mute)}
-.area a::after,.jumps a::after,.pk::after{content:"";position:absolute;inset:-5px 0}
-.area a[aria-current],.seg [aria-pressed=true],.seg [aria-current]{background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2),inset 0 1px 0 rgba(255,255,255,.5)}
+/* The site's links (Afterglow step 4). On a phone: a tab bar that floats at the foot of the screen, five tabs with an icon each.
+   From 900px: a row of links in the bar, no icons, no Tonight (the mark is the way home). One list in the page, two looks. */
+.tabs{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:30px;border:1px solid var(--line2);background:color-mix(in srgb,var(--solid) var(--tb),transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:var(--shadow)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;border-radius:24px;font-weight:650;font-size:11px;line-height:1;white-space:nowrap;text-decoration:none;color:var(--mute)}
+.tabs [aria-current],.tabs [aria-expanded=true]{color:var(--ink);background:var(--track)}
+/* the five tab icons are one drawing, side by side (moon, calendar, spark, glass, dots); each tab shows its 21px of it,
+   in the colour of its words. Drawn here and not in the page, so no page carries them (the 12,000 page budget). */
+.tabs{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' fill='none' stroke='red' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z'/%3E%3Cpath transform='translate(24)' d='M5 6h14v13H5zM5 10h14M9 4v3M15 4v3'/%3E%3Cpath transform='translate(48)' d='M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z'/%3E%3Cpath transform='translate(72)' d='M5 5h14l-7 8zM12 13v6M8.5 19h7M15 3.5l1.5 1.5'/%3E%3Cpath transform='translate(96)' stroke-width='2.8' d='M5 12h.01M12 12h.01M19 12h.01'/%3E%3C/svg%3E")}
+.tabs a::before{content:"";width:21px;height:21px;background:currentColor;-webkit-mask:var(--ti) var(--tx,0) 0/105px 21px;mask:var(--ti) var(--tx,0) 0/105px 21px}
+.tabs a:nth-child(2){--tx:-21px}.tabs a:nth-child(3){--tx:-42px}.tabs a:nth-child(6){--tx:-63px}.tabs a:nth-child(7){--tx:-84px}
+.tabs .wd,.tabs i{display:none}
+.tabs i{font-style:normal}
+.tabs span::first-letter{text-transform:uppercase}
+.jumps a::after,.pk::after{content:"";position:absolute;inset:-5px 0}
+/* a switch: Bravo / Peacock, in the bar on the homepage. The picked side is cyan to violet; the Peacock side is gold. */
+.seg{display:inline-flex;background:var(--track);border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.bar .seg{margin-left:auto}
+.bar .seg button{min-height:36px;padding:0 14px;font-size:14px}.bar .seg button::after{inset:-4px 0}
+.seg [aria-pressed=true],.seg [aria-current]{background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2),inset 0 1px 0 rgba(255,255,255,.5)}
+/* an Extras page lists the Extras pages on a second row of the bar */
 .jumps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 0 100%;margin:0 -8px;padding-bottom:4px}
 .jumps::-webkit-scrollbar{display:none}
 .jumps a{position:relative;flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;padding:0 9px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px}
-.jumps a:hover,.jumps a[aria-current]{color:var(--ink)}
-@media (min-width:900px){.jumps{flex:0 1 auto;margin:0 0 0 auto;padding:0}}
+.jumps a:hover,.jumps a[aria-current],.tabs a:hover{color:var(--ink)}
+@media (min-width:900px){
+  .tabs{position:static;display:flex;margin-left:auto;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .tabs a{flex-direction:row;min-height:36px;padding:0 9px;font-size:14px;font-weight:600;border-radius:10px}
+  .tabs a:first-child{display:none}.tabs a::before{content:none}
+  .tabs .wd{display:flex}.tabs i{display:inline}
+  .tabs span::first-letter{text-transform:none}
+  .bar .seg{margin-left:6px}
+}
 /* ---------- page tops ---------- */
 .top{padding-top:22px;padding-bottom:16px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
@@ -69,13 +95,21 @@ h2.sec+:not(.sub),.sub+*{margin-top:14px}
 .pk.lpk{min-height:32px;padding:0 11px;font-size:13px}.pk.lpk::after{inset:-6px 0}
 .txt{position:relative;font-weight:600;font-size:14px;color:var(--link);display:inline-flex;align-items:center;gap:4px;min-height:44px}
 .shl{position:relative;font-weight:600;color:var(--link)}.shl::after{content:"";position:absolute;inset:-12px 0}
-.prem h3 .shl{color:inherit;font-weight:inherit}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
 .facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--mute)}
 /* ---------- footer ---------- */
-.foot{margin-top:clamp(28px,4vw,48px);padding:20px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+.foot{margin-top:clamp(28px,4vw,48px);padding:20px 0 calc(104px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}
 .foot nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 .foot p{max-width:86ch;margin-top:8px}
+/* More: the shared script lifts the footer's links into a sheet above the tab bar (a popover, so Esc and a tap outside close it).
+   From 900px it drops from the bar's right end. */
+#menu:popover-open{position:fixed;inset:auto 12px calc(90px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:0 14px;width:auto;max-height:calc(100dvh - 190px);overflow:auto;margin:0;padding:8px 20px;border:1px solid var(--line2);border-radius:26px;background:var(--solid);box-shadow:var(--shadow)}
+/* a link reached with the keyboard is never left under the tab bar */
+@media (max-width:899.98px){html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (min-width:900px){
+  .foot{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  #menu:popover-open{inset:calc(var(--barH,54px) + 8px) var(--mr,16px) auto auto;grid-template-columns:1fr;padding:8px 18px}
+}
 /* Peacock facts with no link to go with them: plain words, never a button (DESIGN 4.2) */
 .nolink{font-size:14px;font-weight:600;color:var(--mute)}

@@ -2,7 +2,7 @@
 
 What these tests hold:
 - every colour written in DESIGN.md's token table is the value in src/ui/tokens.css, in light and in dark
-- the tokens are the approved Phase D mockups' tokens, unchanged (while the mockups still exist)
+- every show's neon colour and icon in src/render/looks.json is well formed, and the builders and the check read it the same way
 - the stylesheets and the scripts are well formed, and the scripts ask only for what the site allows
 - /assets/ is exactly what src/build/assets.js makes from the sources, and nobody can open the sources on the site
 - only pages v2 builds load /assets/ (the homepage, from Phase 2)
@@ -87,22 +87,35 @@ class Tokens(unittest.TestCase):
         self.assertEqual(self.light["ease"], "cubic-bezier(.2,.8,.2,1)")
         self.assertEqual(self.light["edge"], "max(16px,4vw)")
 
-    def test_they_are_the_approved_mockups_tokens_unchanged(self):
-        mock = os.path.join(ROOT, "v2-design", "ui.css")
-        if not os.path.exists(mock):
-            self.skipTest("the Phase D mockups are gone (they are deleted at cutover)")
-        css = re.sub(r"/\*.*?\*/", "", read(mock), flags=re.S)
-        want = css[css.index(":root{"):css.index("*{box-sizing")]
-        mine = re.sub(r"/\*.*?\*/", "", read(os.path.join(UI, "tokens.css")), flags=re.S)
-        squash = lambda s: re.sub(r"\s+", " ", s).strip()
-        self.assertEqual(squash(mine), squash(want))
+    # Retired on Dec 11, 2026 with Brent's yes (D-30): test_they_are_the_approved_mockups_tokens_unchanged held this file
+    # to the Phase D mockups' tokens (v2-design/ui.css). Afterglow replaces those colours, so the tokens are held to
+    # DESIGN.md's table alone (the test above), and the mockups stay as history until cutover. What takes its place:
+    def test_the_afterglow_canvas_colours_are_the_tokens(self):
+        """The colours Brent picked on the Afterglow canvas (its rules doc, "Colours"), written out once more here."""
+        for theme, have, want in (
+                ("light", self.light, {"bg": "#f1ecff", "ink": "#1a1033", "mute": "#574c78", "faint": "#5f5585", "time": "#1a1033"}),
+                ("dark", self.dark, {"bg": "#08051c", "ink": "#f8f5ff", "mute": "#d6cfea", "faint": "#a79fc4", "time": "#f8f5ff",
+                                     "accent": "#ff5fb8", "accent2": "#b18cff", "fill1": "#5cc8ff", "fill2": "#a78bfa"})):
+            for name, value in want.items():
+                with self.subTest(token=name, theme=theme):
+                    self.assertEqual(have[name], value)
+        for have in (self.light, self.dark):                       # Peacock gold is one gradient in both themes
+            self.assertEqual((have["g1"], have["g2"]), ("#ffd257", "#ffb020"))
+
+    def test_the_one_rule_that_turns_a_shows_neon_colour_on(self):
+        css = re.sub(r"/\*.*?\*/", "", read(os.path.join(UI, "tokens.css")), flags=re.S)
+        self.assertEqual(css.count("--n1"), 4, "the neon colour is read in one place: the last rule of tokens.css")
+        self.assertTrue(css.rstrip().endswith('@media (prefers-color-scheme:dark){[style*="--n1"]{--c1:var(--n1)!important}.lit[style*="--n1"]{--mesh1:var(--n1)!important}}'))
+        for f in glob.glob(os.path.join(UI, "*.css")):
+            if not f.endswith("tokens.css"):
+                self.assertNotIn("--n1", read(f), f"{os.path.basename(f)}: a component reads --c1, never --n1")
 
     def test_no_light_dark_function(self):
         for f in glob.glob(os.path.join(UI, "*.css")):
             self.assertNotIn("light-dark(", re.sub(r"/\*.*?\*/", "", read(f), flags=re.S), f"{os.path.basename(f)}: light-dark() needs Safari 17.5+ (DESIGN.md section 2)")
 
     def test_every_token_a_stylesheet_uses_is_defined(self):
-        known = set(self.light) | {"c1", "c2", "mx", "my", "barH", "w", "h", "t"}   # set per component or by the script (Phase 4A: --w and --h size a bar; 4B: --t is where today falls on the Watch guide's timeline)
+        known = set(self.light) | {"c1", "c2", "n1", "mx", "my", "barH", "w", "h", "t", "a1", "a2", "b1", "b2", "ring", "mr"}   # set per component or by the script (Phase 4A: --w and --h size a bar; 4B: --t is where today falls on the Watch guide's timeline; Afterglow: --n1 is a show's neon colour; step 3: --a1, --a2, --b1, --b2 and --ring are the Tonight card's show colours, set in its style)
         for f in glob.glob(os.path.join(UI, "*.css")):
             css = read(f)
             own = set(re.findall(r"@property\s+--([\w-]+)", css))   # a property the stylesheet registers itself (the Peacock button's --spin)
@@ -112,7 +125,7 @@ class Tokens(unittest.TestCase):
 
     def test_the_properties_a_script_sets_are_the_ones_the_styles_expect(self):
         set_by_script = set(re.findall(r'style\.setProperty\("--([\w-]+)"', read(os.path.join(UI, "site.js")) + read(os.path.join(UI, "home.js"))))
-        self.assertEqual(set_by_script, {"barH", "mx", "my"})
+        self.assertEqual(set_by_script, {"barH", "mx", "my", "mr"})   # --mr: how far More is from the right edge, so its sheet drops under it (Afterglow step 4)
         css = "".join(read(f) for f in glob.glob(os.path.join(UI, "*.css")))
         for name in set_by_script:
             self.assertIn(f"var(--{name}", css, f"--{name} is set by the script and used by no style")
@@ -249,10 +262,23 @@ class WhoUsesThem(unittest.TestCase):
                 if path not in output.migrated(ROOT) and path != "sw.js":
                     self.assertNotIn("/assets/", text, f"{path} is still built by v1 and must not depend on v2's files")
 
+    def test_only_the_homepage_loads_its_own_stylesheet(self):
+        """Afterglow step 4: what only the homepage draws is in /assets/home.css. Before that it sat in the shared
+        stylesheet, where the show row's .row, the season pill's .sp and the timeline's .tl restyled the contact form, Trip
+        Atlas, the Watch guide, RHOBH season 1 and the beta page, which use those names for parts of their own."""
+        cfg = nr.load(ROOT)
+        for path in output.public_files(ROOT, cfg):
+            if path.endswith(".html") and path != "index.html" and not path.startswith("v2-design/"):
+                self.assertNotIn("/assets/home.css", read(os.path.join(ROOT, path)), path)
+        shared = read(os.path.join(ROOT, "assets", "site.css"))
+        for name in ("row", "sp", "tl", "day", "dt", "panel", "strip", "lu", "prem", "cal"):
+            self.assertIsNone(re.search(r"\.%s(?![\w-])" % name, shared), f".{name} is the homepage's: the shared stylesheet must not style it")
+        self.assertRegex(read(os.path.join(ROOT, "assets", "home.css")), r"(?:^|})\.row\{")
+
     def test_the_homepage_loads_each_of_them_once_with_the_build_id(self):
         home, build = read(os.path.join(ROOT, "index.html")), read(os.path.join(ROOT, "version.txt")).strip()
         self.assertEqual(re.findall(r'(?:href|src)="(/assets/[^"]+)"', home),
-                         [f"/assets/site.css?v={build}", f"/assets/site.js?v={build}", f"/assets/home.js?v={build}"])
+                         [f"/assets/site.css?v={build}", f"/assets/home.css?v={build}", f"/assets/site.js?v={build}", f"/assets/home.js?v={build}"])
         self.assertNotIn("<style>", home.split("<noscript>")[0], "the page's styles live in the shared stylesheet, not in the page")
         self.assertEqual(len(re.findall(r"<script\b(?![^>]*\bsrc=)(?![^>]*type=\"(?:application/ld\+json|application/json|speculationrules)\")", home)), 0,
                          "the homepage runs no inline script: its code is in the two shared files")

@@ -82,19 +82,21 @@
     const fn = n => (D.FULL && D.FULL[n]) || n;
     const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     const hasPage = s => P.has(slug(s));                 // only shows that have their own page get linked
-    const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}`; };
+    /* a show's colours for a component: its everyday pair, and its neon colour for dark mode when the build gave it one (the sixth field; src/build/looks.js) */
+    const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}` + (s[5] ? `;--n1:${s[5]}` : ""); };
     const badge = (n, own) => { const c = sh(n)[0]; return `<span class="badge${c.length > 3 ? " b4" : ""}"${own ? ` style="${vars(n)}"` : ""} aria-hidden="true">${esc(c)}</span>`; };
     const full = n => fn(n) !== n ? `<p class="full" data-fact="full">${esc(fn(n))}</p>` : "";
-    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">${ICO.list}All episodes</a>` : "";
-    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">${ICO.list}All guests</a>`;
+    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">Show page</a>` : "";
+    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">Show page</a>`;
     const acts = h => h ? `<div class="acts">${h}</div>` : "";
     const facts = h => h ? `<p class="facts">${h}</p>` : "";
+    const gd = h => `<p class="facts gd">${h}</p>`;      // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
 
     // ---- Peacock (DESIGN 4.2: three states, one look each). Only real links from the data; no link, no button. ----
     const peacockUrl = (show, ep) => ep || sh(show)[4] || "";
     const dropOf = e => e[6] && e[6] !== "streaming" ? e[6] : addDays(e[0], 1);
     const pkLive = (u, name, plain) => u ? `<a class="pk live" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch on Peacock: ${esc(name)}">${PLAY}Watch on Peacock</a>` : plain ? `<span class="nolink" data-fact="pk">On Peacock now</span>` : "";
-    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">${ICO.play}Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
+    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
     /* Bravo view: when does this land on Peacock? early is the row's own Peacock field: "", a date, or "streaming". */
     const pk = (d, show, early, ep, name, now) => {
       const u = peacockUrl(show, ep);
@@ -108,11 +110,23 @@
     // ---- one row builder for every kind of row: a real button plus a panel (DESIGN 4.5). Every row starts closed (D-23) ----
     let rid = 0;
     const tm = (t, small, live) => `<span data-fact="time">${t ? parts(t)[0] + `<span class="ap"> ${parts(t)[1]}</span>` : "TBA"}</span>${small ? `<small>${small}</small>` : ""}${live ? '<small class="on" data-fact="onnow">On now</small>' : ""}`;
+    /* The Afterglow row (D-30, step 2): time, a colour bar (drawn by the stylesheet), the name with its season pill, the
+       episode title, an arrow. The whole row wears a wash of the show's colour, and the panel opens inside it.
+       - The show's icon sits in the time column. The stylesheet shows it on the Tonight card and in an open row.
+       - A name over 20 characters is set a size smaller ("ln"), so it fits on two lines.
+       - A word in place of a time ("TBA") is centred in the time column ("w"). */
+    const icon = n => `<svg class="si" aria-hidden="true"><use href="#i-${esc(sh(n)[3])}"/></svg>`;
+    const line = h => `<span class="et">${h}</span>`;
+    /* "S11 E10 · Proud Mother" is one fact. It is drawn as a season pill and a title; the dot between them is not shown. */
+    const epLine = s => {
+      const i = s.indexOf(" · "), a = i < 0 ? s : s.slice(0, i);
+      return /^S\d+ /.test(a) ? `<span class="sp">${esc(a)}</span>` + (i < 0 ? "" : `<span class="dot"> · </span>` + line(esc(s.slice(i + 3)))) : line(esc(s));
+    };
     const row = o => {
-      const id = "p" + (++rid);
+      const id = "p" + (++rid), long = o.title.replace(/&[^;]+;/g, "x").length > 20;
       return `<div class="row" style="${vars(o.show)}" data-facts="${o.kind}"><button type="button" aria-expanded="false" aria-controls="${id}" data-track="row_open">` +
-        (o.tm == null ? "" : `<span class="tm">${o.tm}</span>`) + badge(o.show) +
-        `<span class="what"><b data-fact="show">${o.title}</b><span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
+        (o.tm == null ? icon(o.show) : `<span class="tm${o.word ? " w" : ""}">${icon(o.show)}${o.tm}</span>`) +
+        `<span class="what"><b${long ? ' class="ln"' : ""} data-fact="show">${o.title}</b> <span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
         `<div class="panel" id="${id}">${o.panel}</div></div>`;
     };
 
@@ -125,7 +139,7 @@
 
     // ---- Bravo view rows ----
     const epRow = (e, now) => row({
-      kind: "ep", show: e[2], tm: tm(e[1], "", onNow(e, now)), title: esc(e[2]), sub: esc(e[3]), sub2: "desc", pill: qpill(e[4]),
+      kind: "ep", show: e[2], tm: tm(e[1], "", onNow(e, now)), word: !e[1], title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: qpill(e[4]),
       panel: full(e[2]) + syn(e) +
         facts(`<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${okPill(e[4])}`) +
         acts(pk(e[0], e[2], e[6], e[7], code(e), now) + showLink(e[2])),
@@ -137,7 +151,7 @@
       if (!a && !g) return null;
       const at = a ? a[1] : "", ad = at.slice(0, 10), t = at.slice(11), late = !!at && ad > d;
       return {
-        nm: g ? g[0] : "", t, late, live: !!at && airing(ad, t, +(a && a[3]) || 30, now),
+        nm: g ? g[0] : "", t, late, ad, mins: +(a && a[3]) || 30, live: !!at && airing(ad, t, +(a && a[3]) || 30, now),
         when: late ? `Late ${dow(d)} · airs ${dow(ad)} ${t12(t)} ET` : "",   // a primetime airing already shows its time; only after-midnight nights need the line
         st: g ? g[1] : a ? a[2] : null,
         /* guests and airtime have their own sources: an unconfirmed guest pair reads "Guests: Listing", an unconfirmed time just "Listing" */
@@ -149,7 +163,7 @@
     const wwRow = (w, d, now) => w.off
       ? `<p class="k" data-facts="off"><b>WWHL</b> · <span data-fact="text">${esc(w.ds)}</span> ${pill(w.st)}</p>`
       : row({
-        kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live) : "", title: "WWHL", sub: guests(w), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
+        kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live) : "", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
         panel: `<p class="full">${wwName}</p>` + (w.when ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
           facts((w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
           acts(pk(d, "WWHL", "", "", "WWHL, " + dmd(d), now) + guestsLink),
@@ -157,7 +171,7 @@
     /* After Show rows: the same night as a new episode of that show */
     const asFor = (d, eps, now) => D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show)).map(a => ({
       t: a.time, html: row({
-        kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: "Online only · BravoTV.com + YouTube", pill: qpill(a.st),
+        kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: line("Online only · BravoTV.com + YouTube"), pill: qpill(a.st),
         panel: facts(okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
       }),
     }));
@@ -166,58 +180,139 @@
     const pkRow = (e, now) => {
       const drop = dropOf(e), live = isLive(drop, now), aired = !e[1] || now >= etMs(e[0], e[1]);
       return row({
-        kind: "ep", show: e[2], title: esc(e[2]), sub: esc(e[3]), sub2: "desc", pill: qpill(e[4]),
+        kind: "ep", show: e[2], title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: qpill(e[4]),
         panel: full(e[2]) + syn(e) +
-          facts(`<span data-fact="aired">${e[6] ? "Early drop · airs on Bravo" : aired ? "Aired on Bravo" : "Airs on Bravo"} ${dow(e[0])} ${t12(e[1])}${e[1] ? " ET" : ""}</span>`) +
+          gd(`<span data-fact="aired">${e[6] ? "Early drop · airs on Bravo" : aired ? "Aired on Bravo" : "Airs on Bravo"} ${dow(e[0])} ${t12(e[1])}${e[1] ? " ET" : ""}</span>`) +
           acts(pkStatus(live, peacockUrl(e[2], e[7]), drop, code(e)) + showLink(e[2])),
       });
     };
     const wwPkRow = (w, d, now) => {
       const live = isLive(d, now);
       return row({
-        kind: "ww", show: "WWHL", title: "WWHL", sub: guests(w), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
+        kind: "ww", show: "WWHL", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? qpill(w.gq[0], w.gq[1]) : "",
         panel: `<p class="full">${wwName}</p>` + facts(w.st && !w.gq ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
       });
     };
     const asPkRows = (d, now) => D.AFTERSHOWS.filter(a => a.on && a.pk && E.some(e => e[2] === a.show && e[0] === addDays(d, -1))).map(a => {
       const live = isLive(d, now);
       return row({
-        kind: "as", show: a.show, title: esc(a.show) + " After Show", sub: "On Peacock the morning after " + esc(a.show), pill: qpill(a.st),
-        panel: facts(`<span data-fact="aired">Online ${dow(addDays(d, -1))} ${t12(a.time)}${a.time ? " ET" : ""}</span>${okPill(a.st)}`) +
+        kind: "as", show: a.show, title: esc(a.show) + " After Show", sub: line("On Peacock the morning after " + esc(a.show)), pill: qpill(a.st),
+        panel: gd(`<span data-fact="aired">Online ${dow(addDays(d, -1))} ${t12(a.time)}${a.time ? " ET" : ""}</span>${okPill(a.st)}`) +
           acts(a.pkurl ? pkStatus(live, a.pkurl, d, a.show + " After Show") : `<a class="txt" href="${esc(a.url)}" data-fact="online">Where to watch</a>`),
       });
     });
 
-    /** The day cards: the next 7 nights on Bravo (air dates) or the next 7 days on Peacock (drop dates). past adds the 7 before. */
+    // ---- the Tonight card (Afterglow step 3, D-31) ----
+    const byTime = (a, b) => a[1].localeCompare(b[1]);
+    const first = E.map(e => e[0]).sort()[0];
+    /* What a night says when it has nothing: v1's three lines. night is the Bravo night (in the Peacock view, the night before the drop). */
+    const none = (night, t0) => night < (first || t0) ? "Not tracked yet" : night <= D.LISTED_THROUGH ? "Nothing new" : "Not listed yet";
+    /** The shows on one day's card, in the card's order, each once. No HTML: the day strip and the card's colours read it. */
+    const showsOn = (d, pk7, now) => {
+      const eps = (pk7 ? E.filter(e => e[6] !== "streaming" && dropOf(e) === d) : E.filter(e => e[0] === d)).sort(byTime), w = wwFor(pk7 ? addDays(d, -1) : d, now);
+      const names = eps.map(e => e[2]);
+      if (pk7) D.AFTERSHOWS.forEach(a => { if (a.on && a.pk && E.some(e => e[2] === a.show && e[0] === addDays(d, -1))) names.push(a.show); });
+      if (w && !w.off) names.push("WWHL");
+      return names.filter((n, k) => names.indexOf(n) === k);
+    };
+    /* The card's colours, as custom properties: the first and the last show's colour for light (--a1, --a2) and for dark
+       (--b1, --b2: the neon colour where the show has one), and every show's dark colour for the ring. One show: the ring
+       runs from its bright colour to its deep one, so it still turns. No shows: nothing, and the card stays plain. */
+    const tone = names => {
+      if (!names.length) return "";
+      const dk = n => sh(n)[5] || sh(n)[1], a = names[0], b = names[names.length - 1];
+      const ring = names.length > 1 ? names.map(dk).concat(dk(a)) : [dk(a), sh(a)[2], dk(a)];
+      return `--a1:${sh(a)[1]};--a2:${sh(b)[1]};--b1:${dk(a)};--b2:${dk(b)};--ring:${ring.join(",")}`;
+    };
+    const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+    /* The timeline: one bar per show that starts before midnight, as long as its runtime (the "On now" rule), and its start
+       time under it. A drawing of facts the rows already state, so it is hidden from screen readers. An after-midnight WWHL stays in its row. */
+    const timeline = (eps, w) => {
+      const it = eps.filter(e => e[1]).map(e => ({ n: e[2], t: e[1], a: mins(e[1]), z: mins(e[1]) + runtime(e) }));
+      if (w && !w.off && w.t && !w.late) it.push({ n: "WWHL", t: w.t, a: mins(w.t), z: mins(w.t) + w.mins });
+      if (!it.length) return "";
+      it.sort((x, y) => x.a - y.a);
+      it.forEach((x, k) => { if (it[k + 1]) x.z = Math.min(x.z, it[k + 1].a); });
+      const a0 = it[0].a, len = Math.max(...it.map(x => x.z)) - a0, pc = v => +((v - a0) / len * 100).toFixed(2);
+      let bars = "", lbls = "", last = -99, ap = "";
+      it.forEach(x => {
+        const l = pc(x.a), p = parts(x.t);
+        if (x.z > x.a) bars += `<i style="${vars(x.n)};left:${l}%;width:${+(pc(x.z) - l).toFixed(2)}%"></i>`;
+        if (l - last < 14) return;                                   // too close to the label before it: the bar alone
+        lbls += `<span style="${l > 82 ? "right:0" : `left:${l}%`}">${p[0].replace(":00", "")}${p[1] === ap ? "" : " " + p[1]}</span>`;
+        last = l; ap = p[1];
+      });
+      return `<div class="tl" aria-hidden="true"><div class="tb">${bars}</div><div class="tx">${lbls}</div></div>`;
+    };
+    /* The Peacock line: said only when every row on the card lands on Peacock the next morning at 6:00 AM, which is what each
+       row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with
+       no air time, or one a press report or disagreeing sources stand behind, and the line is left out (a blank beats a guess). */
+    const lands = (d, eps, w, now) => {
+      const as = D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show));
+      const n = eps.length + as.length + (w && !w.off ? 1 : 0);
+      if (!n || eps.some(e => e[6] || !e[1] || e[4] === "rep" || e[4] === "chk") || as.some(a => !(a.pk && a.pkurl)) || isLive(addDays(d, 1), now)) return "";
+      return `<p class="pkl">${n === 1 ? "Lands" : n === 2 ? "Both land" : `All ${n} land`} on Peacock ${ny(now).d > d ? "this morning" : "tomorrow"} at 6 AM</p>`;
+    };
+    /** The Tonight card's pill, as words: "Starts in 20 min" before the first show, "On now" while one is on the air,
+        "Next in 40 min" between two, nothing once the last one has started and ended. Bravo airings only (no After Shows). */
+    const soon = now => {
+      const d = today(now), w = wwFor(d, now), it = E.filter(e => e[0] === d && e[1]).map(e => [etMs(d, e[1]), onNow(e, now)]);
+      if (w && !w.off && w.t) it.push([etMs(w.ad, w.t), w.live]);
+      if (it.some(x => x[1])) return "On now";
+      const next = it.map(x => x[0]).filter(t => t > now).sort((x, y) => x - y)[0];
+      if (!next) return "";
+      const m = Math.ceil((next - now) / 6e4), h = Math.floor(m / 60);
+      return (it.some(x => x[0] <= now) ? "Next in " : "Starts in ") + (h ? h + " hr" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min");
+    };
+    /* The day strip: one small tile per day, 7 back and 6 ahead, the same days the cards cover. A dot per show in its
+       colour, a dash for "Nothing new", a dashed tile for a day not listed (or not tracked) yet. Each tile is a link to
+       that day's card; the page's script turns on Past 7 days for an earlier day. Today's tile wears the Tonight card's colours. */
+    const strip = (t0, pk7, now, look) => {
+      let h = "";
+      for (let i = -7; i < 7; i++) {
+        const d = addDays(t0, i), names = showsOn(d, pk7, now), q = names.length ? "" : none(pk7 ? addDays(d, -1) : d, t0);
+        const say = (i ? "" : pk7 ? ", today" : ", tonight") + ", " + (names.length ? names.length + (names.length === 1 ? " show" : " shows") : q.toLowerCase());
+        h += `<a class="dt${i < 0 ? " old" : ""}${q && q !== "Nothing new" ? " nl" : ""}" href="#n-${d}"${i ? "" : ` aria-current="date"${look ? ` style="${look.split(";--ring")[0]}"` : ""}`}>` +
+          `<span>${dow(d)}</span><b>${dt(d).getUTCDate()}</b><span class="ds" aria-hidden="true">${names.length ? names.slice(0, 5).map(n => `<i style="${vars(n)}"></i>`).join("") : q === "Nothing new" ? '<i class="no"></i>' : ""}</span><span class="sr">${say}</span></a>`;
+      }
+      return `<nav class="strip" aria-label="${pk7 ? "Jump to a day" : "Jump to a night"}">${h}</nav>`;
+    };
+
+    /** The day cards: the next 7 nights on Bravo (air dates) or the next 7 days on Peacock (drop dates). past adds the 7 before.
+        The Tonight card comes with its ring, glow, pill, timeline and Peacock line, and the day strip sits right under it. */
     const days = (now, view, past) => {
       rid = 0;
-      const t0 = today(now), pk7 = view === "peacock", first = E.map(e => e[0]).sort()[0] || t0, byTime = (a, b) => a[1].localeCompare(b[1]);
+      const t0 = today(now), pk7 = view === "peacock";
       let out = "";
       for (let i = past ? -7 : 0; i < 7; i++) {
         const d = addDays(t0, i);
         const lbl = i === 0 ? (pk7 ? "Today" : "Tonight") : i === 1 ? "Tomorrow" : i === -1 ? (pk7 ? "Yesterday" : "Last night") : dowl(d);
-        const none = night => night < first ? "Not tracked yet" : night <= D.LISTED_THROUGH ? "Nothing new" + (i ? "" : pk7 ? " today" : " tonight") : "Not listed yet";
-        let body, q = "", tag = "";
+        const quiet = night => { const q = none(night, t0); return q === "Nothing new" ? q + (i ? "" : pk7 ? " today" : " tonight") : q; };
+        let body, q = "", tag = "", extra = "";
         if (pk7) {
           const eps = E.filter(e => e[6] !== "streaming" && dropOf(e) === d).sort(byTime), w = wwFor(addDays(d, -1), now);
           const rows = eps.map(e => pkRow(e, now)).concat(asPkRows(d, now));
           if (w && !w.off) rows.push(wwPkRow(w, d, now));
           body = rows.join("");
           if (rows.length && isLive(d, now)) tag = "On Peacock now";
-          if (!rows.length) q = none(addDays(d, -1));
+          if (!rows.length) q = quiet(addDays(d, -1));
         } else {
           const eps = E.filter(e => e[0] === d).sort(byTime), w = wwFor(d, now);
           body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now) : "");
-          if (!eps.length && (!w || w.off)) q = none(d);
+          if (!eps.length && (!w || w.off)) q = quiet(d);
+          if (!i) extra = timeline(eps, w) + lands(d, eps, w, now);
         }
-        out += `<article class="day card${i ? "" : " now"}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
+        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;   // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
+        const look = i ? "" : tone(showsOn(d, pk7, now));
+        out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
           (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (tag ? `<span class="live-tag" data-fact="quiet">${tag}</span>` : "") +
-          `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span></header>${body}</article>`;
+          `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span>${!i && !pk7 && look ? '<span class="tp" id="tp" hidden></span>' : ""}</header>${body}${extra}` +
+          (look ? '<span class="tg" aria-hidden="true"></span>' : "") + `</article>` + (i ? "" : strip(t0, pk7, now, look));
       }
       return out;
     };
     /** What is on the air right now, as one short text. When it changes, the Bravo view is redrawn. */
-    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join();
+    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join() + (ny(now).d > today(now) ? "|am" : "");
 
     /** The weekly lineup. The Peacock view shifts every slot to the next morning and drops After Shows and seasons already streaming. */
     const lineup = (now, view) => {
@@ -234,7 +329,7 @@
       return `<div class="lu card">${rows.map((g, i) => `<div class="lu-day${i === wd ? " today" : ""}" data-facts="lu" data-key="${g[0]}"><b${i === wd ? ' data-fact="today"' : ""}>${g[0]}</b><div>${g[1].length ? g[1].map(slot).join("") : '<p class="lu-none" data-fact="none">No new originals</p>'}</div></div>`).join("")}</div>` +
         `<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
     };
-    return { days, lineup, sig, wwFor, onNow, sh, fn, slug, hasPage, vars, badge };
+    return { days, lineup, sig, soon, wwFor, onNow, sh, fn, slug, hasPage, vars, badge };
   }
 
   return { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic };

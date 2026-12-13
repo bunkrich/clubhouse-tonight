@@ -1171,6 +1171,23 @@ def write_report(meta, results):
     return bad
 
 
+def v1_is_gone(ref="origin/main"):
+    """True once the cutover is merged: the live branch itself is v2 (its stage says live and v1's pre-render is gone), so
+    there is no v1 left to compare with. Until then, the cutover PR included, main is v1 and parity runs in full.
+    Both signs are needed. A ref that can't be read is not a sign: the run carries on and fails the way it always has."""
+    show = lambda path: sh(["git", "show", f"{ref}:{path}"], cwd=REPO, check=False)
+    stage = show("src/stage.json")
+    if stage.returncode or show("prerender.py").returncode == 0:
+        return False
+    try:
+        return json.loads(stage.stdout).get("stage") == "live"
+    except (ValueError, AttributeError):
+        return False
+
+
+V1_GONE = "main is v2 now (the cutover is merged), so there is no v1 build left to compare with. Parity's job ended there"
+
+
 def prepare(main_ref, fetch, tmp):
     """The two copies, with main's data in both. Returns (main_dir, v2_dir, meta)."""
     fetched = False
@@ -1210,6 +1227,8 @@ def main(argv=None):
     tmp = tempfile.mkdtemp(prefix="ct-parity-")
     try:
         rules = load_manifest()
+        if v1_is_gone(a.main_ref):
+            raise ParityError(V1_GONE + ". To compare with v1 anyway, pass --main-ref with a commit from before the cutover.")
         main_dir, v2_dir, meta = prepare(a.main_ref, not a.no_fetch and not a.list, tmp)
         day = updated_of(main_dir)
         if not day:

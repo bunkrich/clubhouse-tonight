@@ -26,6 +26,7 @@ SAME = {
     "quiet": {"On Peacock now": ["Streaming now"], "Nothing new": ["Nothing new tonight", "Nothing new today"]},
     "state": {"Running now": ["● Running now"]},
     "pk": {"Watch on Peacock": ["Peacock · streaming now", "Peacock · already streaming", "On Peacock now"], "Peacock": ["▶ Peacock"]},
+    "page": {"Show page": ["All episodes", "All guests"]},   # a row's small pill names the page it opens (Afterglow step 5); the address is compared on its own
 }
 ET = re.compile(r"\b((?:1[0-2]|[1-9]):[0-5]\d [AP]M) ET\b")
 DAY_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b")
@@ -52,6 +53,10 @@ def say(path, value):
         v = re.sub(r"^Source: ", "", v)
     if field == "src":                           # v2 names the publisher on a Source link ("Source: Bravo", D-23); v1 said "Source". The address is compared on its own
         v = re.sub(r"^Source: .+$", "Source", v)
+    if field == "time":                          # a late-night airing in a show page's list: "Late night · airs Mon 3:00 AM" (Afterglow step 6); v1 said "Late Sun · airs ..."
+        v = re.sub(r"^Late [A-Z][a-z]{2} · airs ", "Late night · airs ", v)
+    if field == "when":                          # a show page's next-up card (Afterglow step 6): "· Late night · airs" and "· Time TBA"; v1 said "· late night, airs" and "· time TBA"
+        v = v.replace("· late night, airs ", "· Late night · airs ").replace("· time TBA", "· Time TBA")
     if field == "aired":                         # v2 says "Airs on Bravo" until the episode has aired; v1 always said "Aired"
         v = re.sub(r"^Airs on Bravo\b", "Aired on Bravo", v)
     return v

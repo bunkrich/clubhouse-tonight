@@ -1,129 +1,28 @@
-/* Clubhouse Tonight v2: the schedule's own components. DESIGN.md sections 4.5, 5 and 6.
-   Day cards and rows, the 7-day strip, the weekly lineup, premiere cards and countdowns, folds, the changes log and
-   the calendar card. Copied from the approved Phase D mockup stylesheet (v2-design/ui.css).
-   Day cards are one column, or a 7-day strip from 1440 px. Never anything in between. */
-/* ---------- the schedule: day cards and rows ---------- */
-.days{display:grid;gap:14px}
-.day{padding:4px 16px 6px}
-.day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0 8px}
-.day h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
-.day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-.day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
-.day.none>header{padding-bottom:12px}
-.day.now{border-color:transparent;background:linear-gradient(160deg,var(--now1),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--fill2)}
-.day.now h2{font-size:24px}
-.pkview .day.now{background:linear-gradient(160deg,color-mix(in srgb,var(--g2) 12%,transparent),transparent 55%),var(--card);box-shadow:var(--shadow),0 0 34px -16px var(--g2)}
-/* tonight's ring: a slow conic border, gold in the Peacock view. Its mask recipe is shared with the card's edge light (see motion). */
-@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes lkring{to{--spin:360deg}}
-.day.now::before,.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.day.now::before{background:conic-gradient(from var(--spin,0deg),var(--fill1),var(--fill2),#ff4fae,var(--fill1));animation:lkring 9s linear infinite}
-.pkview .day.now::before{background:conic-gradient(from var(--spin,0deg),var(--g1),var(--g2),#ff4fae,var(--g1))}
-.day h2 .dn{color:var(--dn)}
-.day.now h2 .dn{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.pkview .day.now h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
-.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
-.live-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
-.row{position:relative;border-top:1px solid var(--line)}
-/* an open row is lit on its left edge in the show's colour */
-.row::before{content:"";position:absolute;left:-11px;top:10px;bottom:12px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 10px var(--c1);opacity:0;transition:opacity .25s var(--ease)}
-.row:has(>[aria-expanded=true])::before{opacity:1}
-.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:70px 40px minmax(0,1fr) 20px;gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:11px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.row>button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:12px}
-.tm{font-family:var(--num);font-weight:760;font-size:16px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;color:var(--time)}
-.tm small{display:block;font-family:var(--font);font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:2px}
-.tm .ap{font-size:.72em;font-weight:700;color:var(--mute)}
-.what{display:block}
-.what b{display:block;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
-.what .s{display:block;font-size:14px;line-height:1.35;color:var(--mute);margin-top:2px}
-.what .st{margin-top:5px}
+/* Clubhouse Tonight v2: the schedule parts more than one kind of page uses. DESIGN.md sections 5 and 6.
+   A time, an episode block, a fold (a card that opens), the key-and-value list and the changes log: the homepage, the
+   show pages and Extras all draw these. What only the homepage draws (day cards, the Tonight card, the day strip, the
+   show row, the lineup, premieres, the calendar card) is in home.css, built into /assets/home.css, so no other page
+   downloads it (Afterglow step 4). */
+/* the edge light every card has (see motion) and the Tonight card's ring and glow (home.css) share one recipe */
+.glow::before,.tg,.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.glow::before,.card::after{padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tm{font-family:var(--num);font-weight:720;font-size:15.5px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;color:var(--time)}
+.tm small{display:block;font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:0;margin-top:2px}
+.dot{display:none}
 .chev{width:20px;height:20px;color:var(--faint)}
 [aria-expanded=true] .chev{transform:rotate(180deg)}
-.panel{display:none;padding:0 0 14px}
-[aria-expanded=true]+.panel{display:block}
-.panel .full{font-size:13px;font-weight:700;margin-bottom:4px}
-.panel p{font-size:15px;line-height:1.45;color:var(--mute);max-width:64ch}
-.nopk .row>button{grid-template-columns:40px minmax(0,1fr) 20px}   /* Peacock view: every drop is 6:00 AM, so no time column */
-.on{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink)}
-.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c1,var(--accent));box-shadow:0 0 0 0 color-mix(in srgb,var(--c1,var(--accent)) 60%,transparent);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (min-width:600px){.panel{padding-left:134px}.nopk .panel{padding-left:52px}.day{padding:6px 22px 8px}}
-.day .k{font-size:13px;font-weight:700;color:var(--mute);padding:12px 0 8px;border-top:1px solid var(--line)}
-.day .k+.row,.day .k+.nopk>.row:first-child{border-top:0}
-.day .k+.row>button,.day .k+.nopk>.row:first-child>button{padding-top:2px}
-/* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
-.split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
-@media (min-width:900px) and (max-width:1439.98px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}.split>aside{margin-top:0}}
-@media (min-width:1440px){
-  .days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:12px}
-  .day{padding:4px 14px 6px}
-  .day>header{flex-direction:column-reverse;align-items:flex-start;gap:2px}
-  .day h2,.day.now h2{font-size:19px}
-  .day .quiet{display:block;margin:2px 0 0}
-  .row>button{grid-template-columns:34px minmax(0,1fr) 16px;gap:4px 10px;align-items:start;min-height:0;padding:12px 0}
-  .row .tm{grid-column:1/-1;font-size:15px}.row .tm small{display:inline;margin-left:6px}
-  .nopk .row>button{grid-template-columns:34px minmax(0,1fr) 16px}
-  .row .badge{width:34px;height:34px;font-size:10.5px}.row .badge.b4{font-size:8.5px}
-  .what b{font-size:15px}.what .s{font-size:13px}
-  .chev{width:16px;height:16px;margin-top:8px}
-  .panel{padding-left:0}.nopk .panel{padding-left:0}
-  .panel p{font-size:14px}
-  .split>aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:14px;margin-top:14px;align-items:start}.split>aside>.a2{grid-column:2;grid-row:1/span 2}
-}
 .ep{padding:14px 0;border-top:1px solid var(--line)}
 .ep h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-top:2px}
 .ep p{font-size:16px;line-height:1.5;color:var(--mute);margin-top:4px;max-width:64ch}
 .ep .meta{font-size:14px;color:var(--mute);margin-top:2px}
 details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
-/* weekly lineup */
-.lu{padding:4px 18px}
-.lu-day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:12px 0;border-top:1px solid var(--line)}
-.lu-day:first-child{border-top:0}
-.lu-day>b{font-size:14px;font-weight:700;color:var(--mute);padding-top:6px}
-.lu-day.today>b{color:var(--accent)}
-.lu-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:4px 0}
-.lu-it .tm{font-size:14px}
-.lu-it .nm{position:relative;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:-.02em;text-decoration:none}
-.lu-it .nm::after{content:"";position:absolute;inset:-13px 0}
-.lu-it .nm:hover{text-decoration:underline;text-underline-offset:3px}
-.lu-it .nm small{font-weight:500;font-size:14px;color:var(--mute)}
-.lu-it .nt{font-size:13px;color:var(--mute)}
-.lu-it .pk{grid-column:2;grid-row:1/span 2}
-.lu-none{font-size:14px;color:var(--mute);padding-top:6px}
-@media (min-width:1440px){
-  .lu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0}
-  .lu-day{display:block;border-top:0;border-left:1px solid var(--line);padding:16px 14px}.lu-day:first-child{border-left:0}
-  .lu-day>b{display:block;padding:0 0 8px}
-  .lu-it{padding:8px 0}.lu-it .nm,.lu-it .nt{grid-column:1/-1}.lu-it .pk{grid-row:1}
-}
-/* premieres */
-.prem{padding:18px}
-.prem>header{display:flex;gap:12px;align-items:center}
-.prem h3{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
-.prem .when{font-size:14px;color:var(--mute);margin-top:2px}
-.count{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.count div{background:var(--track);border-radius:14px;padding:10px 6px;text-align:center}
-.count b{display:block;font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.count span{font-size:12px;color:var(--mute);font-weight:600}
-@media (prefers-color-scheme:dark){.count b{color:var(--c1,var(--ink));text-shadow:0 0 10px color-mix(in srgb,var(--c1,transparent) 45%,transparent)}}
 .kv{margin-top:8px}
 .kv li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .kv li:first-child{border-top:0}
 .kv b{font-weight:700;font-variant-numeric:tabular-nums}
-.premgrid{display:grid;gap:14px}
-@media (min-width:1440px){.premgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.count.c2{grid-template-columns:repeat(2,1fr)}
-.folds{display:grid;gap:10px}
-.premgrid+.folds{margin-top:14px}
-.lbl>.folds{margin-top:14px}
-@media (min-width:900px){.lbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}.lbl>.folds{margin-top:0}}
-.links li{border-top:1px solid var(--line)}.links li:first-child{border-top:0}
-.links a{display:flex;align-items:center;min-height:46px;font-size:15px;text-underline-offset:3px;text-decoration-color:var(--line2)}
 /* folds: a card that opens. Coming Up, Schedule Notes and About This Schedule are made of these. */
 .fold{padding:0 16px}
 .fold>summary{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:12px;align-items:center;min-height:68px;padding:10px 0}
-.fold .fi{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}
 .fold summary b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .fold summary span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fold[open] .chev{transform:rotate(180deg)}
@@ -132,23 +31,10 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .log li>b{font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
 .log .st{margin-left:6px}
 .log a{text-underline-offset:3px;text-decoration-color:var(--line2)}
-/* calendar card */
-.cal{padding:18px}
-.cal p{font-size:15px;color:var(--mute)}
-.cal .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.split>aside h2.sec{margin:8px 0 14px}
-.cal .btns button{grid-column:1/-1}
-/* ---------- added in Phase 2: things the mockups did not draw ---------- */
-.lu-it>*{grid-column:1}                                       /* a slot with no Peacock button still stacks in one column */
-.tm .on{display:flex}                                         /* "On now" sits under the time */
-.day .k .st{margin-left:6px}                                  /* WWHL off the air this week: one line, with its source pill */
 .fold .in>.ep:first-child{border-top:0}
 .ep h3 .st{margin-left:4px}
 .ep .acts{margin:-6px 0 -8px}                                  /* a Source link sits close under the words it backs; its tap area stays 44px */
 .ep .kv li{font-size:14px;padding:6px 0}
 .kv.dated li{grid-template-columns:104px minmax(0,1fr)}       /* Recent premieres: the date carries its year */
-.chips#covered{padding:4px 0 10px}
 .legend{padding:0 0 8px}
 .legend li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;color:var(--mute)}
-.prem .acts{margin-top:12px}
-.cal .inp{margin-top:8px}

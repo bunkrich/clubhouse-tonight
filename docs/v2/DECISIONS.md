@@ -309,12 +309,98 @@ Claude recommended these; Brent agreed to all nine.
   3. **RHOBH season 1: "Leave it for now".** It is 11,812 bytes, 188 under the budget. Nothing more is cut. If a later change pushes it over, the build stops and says so.
 - **Not decided.** The look of the 14 pages beyond approving the PR, the two new show colours, and whether the planner should report an event: he approved the PR that holds them and said nothing more about them.
 
+### D-30. Afterglow replaces Neon Night, built in 8 steps of stacked draft PRs; the answers for steps 1 and 2 (Dec 11, 2026)
 
-### D-32. All 100s on the live site after cutover, or roll back (Dec 11, 2026)
+- **How it was asked.** Brent sent the build message "Afterglow build, steps 1 and 2 of 8" with his Afterglow rules and build plan (a Claude Doc) and its design canvas. Before building, Claude put eight questions in two pop-ups. Brent picked the first option for each.
+- **Decision.**
+  1. **The look: Afterglow.** It replaces Neon Night (D-17) one step at a time: colours and icons, the show row, then steps 3 to 8. Until a step lands, that part keeps its Neon Night rule.
+  2. **Scope of steps 1 and 2: "Yes, build this".** Step 1 is colour tokens, show colours and show icons, with no layout change. Step 2 is the show row. Nothing from steps 3 to 8 or from Phase 5. Feeds, `schedule.json`, the sitemap and every page address stay as they are.
+  3. **PRs: "Stack, all into v2".** One draft PR per step, each branch built on the one before, every PR aimed at `v2`. Nothing merges before the cutover, and nothing merges without Brent's yes.
+  4. **Show colours: "Afterglow + fix clashes".** Afterglow's 14 colours win in dark mode. A show it does not list (Dubai, D.C., RHOC, RHOM, RHOD, RHUGT and the 8 schedule-only shows) keeps today's colour and the icon the data names. Where one sits too close to another (RHOD, RHOC), Claude proposes a new colour and Brent judges it on the PR.
+  5. **Token tests: "DESIGN.md's table".** Step 1 rewrites DESIGN.md's token table. The test that held the tokens to the Phase D mockups is retired with a note. `/v2-design/` stays as history. The contrast check gets stricter, never looser.
+  6. **Budgets: "Trim, then report".** If a step goes over a size budget, first remove the Neon Night styles that step makes dead. If it is still over, stop before the PR and report. No budget is loosened.
+  7. **Tokens: "Everything on canvas".** The page background, the text greys, the show colours, white air times in dark mode (D-18's warm yellow is retired), the softer Peacock gold, and the switch and brand colours move to the canvas's values in step 1.
+  8. **The row in the meantime: "New row, both views".** Step 2's row is drawn in the Bravo view and the Peacock view. The Peacock view's own changes wait for step 5; status pills stay as today's pills until step 7.
+  9. **Icons: "Added, seen in step 2".** The icon set, the show-to-icon list and their tests land in step 1. The first place they are drawn is step 2's row.
+- **Not decided.** The light-mode colours Claude picked for RHOBH, RHORI, Summer House and Married to Medicine; the new RHOC and RHOD colours; the three drawn icons (crown, tv, glass); and anything in steps 3 to 8. They are listed under "Claude's calls" in the build log for Brent to judge on the PR.
 
-Brent, in chat: yes to making "100s on the live domain" an official cutover rule, with a PageSpeed run right after the switch and a rollback if any page falls below 100. Claude's additions, not yet decided by Brent: the median of 3 runs per page, one re-run before a rollback, and the eight-page list. All three are in `docs/v2/CUTOVER-PREFLIGHT.md`. (D-30 and D-31 are recorded on the Afterglow branches.)
+
+### D-31. Afterglow step 3: the Tonight card and the day strip, on today's layout (Dec 11, 2026)
+
+- **How it was asked.** After steps 1 and 2, Brent wrote "I thought the menu was going to be hidden". Claude answered that the phone menu is replaced by the tab bar in step 4, and asked in a pop-up which step to build next. Brent picked "Step 3, as planned". Before building, Claude put four more questions in a pop-up. Brent picked the first option for each.
+- **Decision.**
+  1. **Next step: step 3.** The Tonight card (ring, glow, timeline, alignment) and the day strip, as a third draft PR built on step 2 and aimed at `v2`.
+  2. **Layout: "Keep today's layout".** The Tonight card is redrawn at the top and the other nights stay in a column under it, 7 cards across on wide screens. No sideways swipe. The swipe and the separate Week screen wait for step 4, with the tab bar. PLAN 2.10.6 stands: day cards are one column or a 7-day strip, never anything in between.
+  3. **Day strip: "Tap jumps to that night".** A tap on a tile scrolls to that night's card; an earlier day turns on Past 7 days first. Shown on phones and tablets, hidden on wide screens where the 7 cards already are a strip.
+  4. **New words: "All three".** The pill ("Starts in 20 min"), the timeline and the Peacock line ("Both land on Peacock tomorrow at 6 AM"). Parity lists them as new v2-only lines. The pill counts down each minute. The timeline covers shows that start before midnight; a 3:00 AM WWHL stays in its row.
+  5. **Quiet night: "Plain card now, rest in step 7".** Step 3: no ring, no glow, "Tonight" in plain text, and today's "Nothing new tonight" line. The next-episode row and the new sentences wait for step 7.
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 3 entry: the pill's other wordings ("On now" with no end time, "Next in…"), "this morning" after midnight, the card tint held to 12% by the contrast check, 11 px as the smallest text, 14 tiles in place of the canvas's 15, and the Peacock view's Today card wearing its shows' colours. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
+
+### D-32. Afterglow step 4: the tab bar jumps down the page, on every page; the swipe is a later feature (Dec 11, 2026)
+
+- **How it was asked.** After step 3, Claude asked in a pop-up what to build next. Brent picked "Build step 4". Before building, Claude put three more questions in a pop-up. Brent picked the first option for two and wrote his own answer for the third.
+- **Decision.**
+  1. **Next step: step 4.** The Bravo / Peacock switch in the top bar, the bottom tab bar and the More sheet, as a fourth draft PR built on step 3 and aimed at `v2`.
+  2. **Tabs: "Jump down the page".** The homepage stays one long page. The Week and Coming up tabs scroll to those sections. Every tab is a real link and works with JavaScript off. No separate Week or Coming up screen, so no page address changes.
+  3. **Where: "Every page".** The homepage, the show pages, WWHL, Extras, About and the rest get the same tab bar on phones. Desktop gets no tab bar: the header carries the links, with a labelled More.
+  4. **The swipe between nights: a later feature.** Brent's words: "can we mark it as a feature for later, so build it for that feature to be added later cleanly". Step 4 does not build it. What it leaves ready: one function, `goNight(id)` in `src/ui/home.js`, is the only place that moves the page to a night. The day strip and the Past 7 days link both go through it, so a swipe only has to call it. It is logged in Notion as an idea.
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 4 entry: the Bravo / Peacock switch showing in the top bar on the homepage only; which links the More sheet holds and their words; no header link for Sources or Lineup; the tab bar turning into header links at 900 px; 11 px tab labels; the logo's second word in colour; moving the homepage-only styles into their own file to stay inside the size budgets. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
+
+### D-33. Afterglow steps 1 to 4 merge into `v2` (Dec 12, 2026)
+
+- **How it was asked.** Brent told Claude to merge the four Afterglow draft PRs.
+- **Decision.** PRs 94, 95, 98 and 103 were merged into `v2` in stack order on Dec 12 (v2 at `b2dfd20`). This replaces "nothing merges before the cutover" (D-30) for Afterglow: a step's PR merges into `v2` once Brent says yes to that PR. Nothing Afterglow goes to `main` before the cutover. By merging, Claude's calls on PR 103 went in as built; Brent can still ask for any of them to change.
+- **Not decided.** The real-iPhone look at the tab bar, the More sheet and the ring is still Brent's to do.
+
+### D-34. Afterglow step 5: the Peacock view (Dec 12, 2026)
+
+- **How it was asked.** Brent's message starting step 5, with his decisions already made.
+- **Decision.**
+  1. **Peacock rows** use the same build as the show row, with no time and no colour bar. The icon sits at the left.
+  2. **Every Peacock row starts closed.**
+  3. **An open row** has the arrow flipped up, the summary, the Peacock line with a small gold dot (secondary text colour, for contrast), and small pills: Show page and Watch on Peacock (30 px tall, 44 px tap area). No calendar pill.
+  4. **Gold only ever means Peacock.** The main Peacock button keeps its soft gold glow; no other new glows.
+  5. Work as a draft PR (`afterglow-5-peacock`) into `v2`, inside every size budget, merged only with Brent's yes.
+  6. **Answered in the pop-up after the PR opened (Dec 12):** the Peacock line keeps the row's own words ("Aired on Bravo Sun 8:00 PM ET") with the gold dot in front; the small Watch on Peacock pill in an open row keeps the soft gold glow; the row's link pill says "Show page" everywhere, WWHL and the Bravo view included.
+  7. **Answered one at a time in pop-ups (Dec 12), all as built:** the small pills are used in the Bravo view's open rows too; the coming pill (`Peacock · Mon 6 AM`) has no play triangle, which is only for Watch; the icon is 24 px in a Peacock row and 20 px in the 7-day strip; Today's card in the Peacock view keeps its gold "Today" and its shows' colour ring; a WWHL row has no gold-dot line; and CLAUDE.md's merge rule stands (take `main`'s data, never its generated files over `v2`'s).
+  8. **Brent approved merging PR 105 into `v2`** once its checks pass (pop-up, Dec 12).
+  9. **Asked for while the PR's checks ran (Dec 12):** a card's edge light comes in softer under the mouse (now 0.7 s on a gentle ease-in-out; it leaves at 0.35 s); an open row gets more room around it (18 px below it, 16 px at the bottom of its panel); and opening a row animates its icon in a "cooler" way; and a quiet Today card (nothing new) gets more room at its bottom (16 px under its heading, was 12 px). How it looks is Claude's call. Brent's first look (Dec 13): the row jumped and moved down on a tap, and the animations needed work. So the row you tap never moves (the extra room is below it only), the panel grows open and shrinks closed, the time glides instead of hopping, and the icon's spin lost its overshoot. The edge light's 0.7 s fade-in is the one stated exception to DESIGN section 6's 0.2 to 0.35 s.
+- **Not decided.** Nothing left from step 5.
+
+### D-35. Polish in one pass after step 8 (Dec 13, 2026)
+
+- **How it was asked.** Brent, in chat during step 5's checks: "i think it would be better to finish all the steps then do a singel pass of everything".
+- **Decision.** Afterglow steps 6 to 8 are built as planned, without stopping to fine-tune looks and motion. Once step 8 is in `v2`, one polish pass goes over the whole site (spacing, motion, small looks), before the cutover.
+- **What stays from step 5's tweaks.** The four Dec 12 asks are in (D-34 point 9), with the opening made smooth so a tapped row no longer jumps. Anything more Brent noticed goes to the polish pass.
 
 ---
+
+### D-36. Afterglow step 6: the show pages (Dec 13, 2026)
+
+- **How it was asked.** Brent, after step 5 merged: "start step 6". The step's rules are the Afterglow plan's, written before Brent picked the look (D-30), and the approved Show and WWHL mockups.
+- **Decision.**
+  1. **The top of a show page is open, with no bubble.** A band of the show's colour and its icon pattern runs behind the header. The top bar has a dark fade behind it in dark mode and the logo word uses a lighter pink to lilac (`#ffb6e0` to `#dccbff`).
+  2. **The next-episode date sits in a 66 px square tile.** Coming Up and the season so far use one tile build.
+  3. **WWHL is the show page build in cyan.** A late-night airing reads "Late night · airs Mon 3:00 AM ET".
+  4. **Section headings are plain text** with no colour bar.
+  5. **Watch on an aired tile** is 22 px tall with 10.5 px words and a 44 px tap area, inside the row height. The day and date are centred in their column.
+  6. Work as a draft PR (`afterglow-6-shows`) into `v2`, inside every size budget, merged only with Brent's yes (D-33). No fine-tuning before step 8 (D-35).
+  7. **Answered one at a time in pop-ups after PR 107 opened (Dec 13), all as built:** the two changed wordings ("Late night · airs", a capital on the card's line) stay, and parity reads v1's words as the same; the site's words stay ("Coming Up", "Season 7 So Far", "Tonight's schedule", "Watch on Peacock"), with no "Season 7" or "Airing now" pills; the card's Peacock drop stays the small coming pill, not a gold-dot line; the light-mode date tile is a pale tint of the show's colour (the bright tile is dark mode's); the "Updated" pill sits on a solid backing on show pages; the holiday page stays as it is; "Tonight" stays visible on a card whose line starts with it.
+  8. **Brent approved merging PR 107 into `v2`** once its checks pass (pop-up, Dec 13).
+- **Not decided.** Nothing left from step 6.
+
+### D-37. All 100s on the live site after cutover, or roll back (Dec 11, 2026)
+
+Brent, in chat: yes to making "100s on the live domain" an official cutover rule, with a PageSpeed run right after the switch and a rollback if any page falls below 100. Claude's additions, not yet decided by Brent: the median of 3 runs per page, one re-run before a rollback, and the eight-page list. All three are in `docs/v2/CUTOVER-PREFLIGHT.md`. (Written as D-32 in PR 100 on Dec 11; `v2` had already given D-32 to Afterglow step 4, so it was renumbered on Dec 12 with Brent's yes.)
+
+### D-38. Afterglow is complete; the cutover stays on Jan 4 (Dec 12, 2026)
+
+- **How it was asked.** At the end of the Afterglow Completion Sprint, Claude asked Brent three questions in pop-ups, with the release-candidate report (`docs/v2/RELEASE-CANDIDATE.md`).
+- **Decisions (Brent, Dec 12, 2026, evening ET).**
+  1. **The cutover stays on Mon Jan 4, 2027.** Claude had set out Thu Dec 17 as the earliest responsible date and recommended keeping Jan 4; Brent kept Jan 4. v1 carries the holidays (D-08).
+  2. **Yes to Afterglow steps 7 and 8** (PRs 108 and 109), merged into `v2` in order once step 6 (PR 107) was in and their checks passed, with Claude's calls as listed in each PR.
+  3. **Yes to three pre-flight items:** G3 (a PR to `main` so Lighthouse keeps its reports), renumbering and merging this pre-flight PR (D-37), and a draft of the routines' new wording for him to approve word by word.
+- **Still open.** Brent's single polish pass (D-35) and the real-iPhone Safari pass, both before the cutover.
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
@@ -323,7 +409,7 @@ These came with the master prompt and the run guide. Phase 0 did not reopen them
 | ID | Decision | Date |
 |---|---|---|
 | B-01 | Rebuild the whole site on the same data, with a design phase first | Dec 6 |
-| B-02 | One design system for the whole site: the Extras look (the look is now Neon Night, see D-17) | Dec 6 |
+| B-02 | One design system for the whole site: the Extras look (the look became Neon Night, D-17, and is becoming Afterglow, D-30) | Dec 6 |
 | B-03 | A targeted pipeline upgrade: P1 and P2 alongside the site work, P3 after cutover. The data format stays | Dec 6 |
 | B-04 | Lean first replaces "no cookies ever" (PLAN 2.2) | Dec 6 |
 | B-05 | The Christmas page leads with the top episodes and sourced blurbs, has no planner, and ships to `main` on its own before v2. Shipped Dec 7 | Dec 6 |

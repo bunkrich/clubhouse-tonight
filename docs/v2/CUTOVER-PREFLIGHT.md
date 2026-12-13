@@ -1,6 +1,6 @@
 # Cutover pre-flight
 
-A dress rehearsal for Phase 5, run early so problems show up while there is still time to fix them. Re-run it before the cutover PR and once more on cutover morning. The 100s rule (D-32) is at the bottom.
+A dress rehearsal for Phase 5, run early so problems show up while there is still time to fix them. Re-run it before the cutover PR and once more on cutover morning. The 100s rule (D-37) is at the bottom.
 
 ## Run 1: Fri Dec 11, 2026, about 9:45 PM ET
 
@@ -43,7 +43,7 @@ Only change from `main` outside the pages: `site.webmanifest` gets v2's darker b
 - **Open PR #97 (incident, evening prefetch timeout).** Settle it before the Dec 20 freeze so the pipeline is quiet going into cutover.
 - **Never tested so far:** a real iPhone, Safari and a screen reader on any v2 page.
 
-## D-32. The 100s rule (Brent, Dec 11, 2026)
+## D-37. The 100s rule (Brent, Dec 11, 2026)
 
 Brent wants all 100s on the live site after the flip, with a rollback if a page falls short.
 

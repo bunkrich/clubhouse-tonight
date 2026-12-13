@@ -2,7 +2,9 @@
   "_about": [
     "The colours of every Real Housewives show an Extras page draws, by franchise key: [tile code, bright colour, deep colour].",
     "A show the schedule also carries (data.js SHOWS) wears the schedule's colours here; tests/test_extras_pages.py fails if the two drift.",
-    "The five shows that exist only in Extras (rhobh, rhoa, rhoc, rhom, rhod) wear the colours proposed with the Phase D mockups (DESIGN.md, section 10).",
+    "Each row is the show's everyday pair. Afterglow (D-30) adds a neon colour for dark mode, and RHORI's periwinkle, in src/render/looks.json.",
+    "rhobh and rhoa wear Afterglow's hues since its step 1 (mint, peach; Brent, Dec 11, 2026). rhoc and rhod moved the same day, because they sat on top of rhoa's peach and rhori's periwinkle: Claude's picks, for Brent to judge.",
+    "rhom still wears the colour proposed with the Phase D mockups (DESIGN.md, section 10).",
     "Two more that only the Watch guide draws (rhodc, rhodubai) wear colours proposed in Phase 4B, picked to sit apart from the other eleven.",
     "Check N20 holds every pair to the same contrast rule as the schedule's."
   ],
@@ -12,11 +14,11 @@
   "rhonj": ["NJ", "#ffa451", "#6d2fb0"],
   "rhori": ["RI", "#5fe3d3", "#1f6aa5"],
   "rhugt": ["UGT", "#f5c46b", "#8a5a12"],
-  "rhobh": ["BH", "#e0a8ff", "#7a1fa2"],
-  "rhoa": ["ATL", "#7ee0a1", "#17693a"],
-  "rhoc": ["OC", "#ff9e80", "#b23c17"],
+  "rhobh": ["BH", "#6fe6b8", "#0e6b52"],
+  "rhoa": ["ATL", "#ffab91", "#a8442a"],
+  "rhoc": ["OC", "#ff6a3d", "#a63412"],
   "rhom": ["MIA", "#4fd8d0", "#0f6e73"],
-  "rhod": ["DAL", "#9aa8ff", "#3730a3"],
+  "rhod": ["DAL", "#c084fc", "#5b21b6"],
   "rhodc": ["DC", "#b4c7e0", "#3d5578"],
   "rhodubai": ["DXB", "#c8e66a", "#55741a"]
 }

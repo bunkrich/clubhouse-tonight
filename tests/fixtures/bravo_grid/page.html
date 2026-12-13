@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- A tiny stand-in for bravotv.com/schedule, for tests/test_bravo_grid.py. Same class names and data
+     attributes; clicking a date tab fills that day after a short delay, like Bravo's ajax. Which days are
+     empty comes from ?empty=2026-12-26,... in the address. -->
+<html><body>
+<nav id="nav"></nav><div id="days"></div>
+<script>
+const dates = ['2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
+const empty = (new URLSearchParams(location.search).get('empty') || '').split(',');
+const ts = (d, h) => Date.parse(d + 'T' + String(h).padStart(2, '0') + ':00:00-05:00') / 1000;
+const nav = document.getElementById('nav'), days = document.getElementById('days');
+for (const d of dates) {
+  const a = document.createElement('a'); a.className = 'schedule-nav__item'; a.dataset.date = d; a.href = '#'; a.textContent = d;
+  a.onclick = e => { e.preventDefault(); setTimeout(() => {
+    if (days.querySelector(`[data-date="${d}"]`)) return;
+    const box = document.createElement('div'); box.className = 'schedule__date'; box.dataset.date = d;
+    const ul = document.createElement('ul'); box.appendChild(ul); days.appendChild(box);
+    if (empty.includes(d)) return;
+    const li = document.createElement('li'); li.className = 'schedule__item';
+    li.dataset.timestamp = ts(d, 20); li.dataset.endTimestamp = ts(d, 21);
+    li.innerHTML = '<span class="schedule-item__title">Show ' + d + '</span><span class="schedule__episode-info">S1 - E2</span>' +
+      '<span class="schedule__episode-title">Pilot</span><span class="schedule__premiere">NEW</span>';
+    ul.appendChild(li);
+  }, 50); };
+  nav.appendChild(a);
+}
+</script></body></html>

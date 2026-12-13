@@ -191,9 +191,10 @@ class AsBuilt(Site):
                 self.assertIn(need, page, f)
             for gone in ("themebtn", "/extras/ui/", "light-dark(", 'class="xnav"', 'class="xfoot"', "v1 prototype"):
                 self.assertNotIn(gone, page, f"{f} still carries v1's {gone}")
-            areas = [(a.text, a.get("aria-current")) for a in root.walk(False) if a.tag == "a" and a.parent.tag == "nav" and "area" in a.parent.classes]
-            self.assertEqual([x[0] for x in areas], ["Tonight", "Extras"], f)
-            self.assertIn(("Extras", "page"), areas, f"{f}: the bar's switch does not mark Extras")
+            # Afterglow step 4: the Tonight / Extras switch became the site's links (the tab bar on a phone); tests/test_tabs.py holds the rest
+            areas = [(a.text, a.get("aria-current")) for a in root.walk(False) if a.tag == "a" and a.parent.tag == "nav" and "tabs" in a.parent.classes]
+            self.assertEqual([x[0] for x in areas], ["Tonight", "This week", "Coming up", "WWHL", "Holidays", "Extras", "More"], f)
+            self.assertEqual([x for x in areas if x[1]], [("Extras", "true")], f"{f}: the site's links do not mark Extras, or mark something else")
             marked = [a.get("href") for a in root.walk(False) if a.tag == "a" and a.get("aria-current") == "page" and a.inside("nav") is not None and a.get("href", "").startswith("/extras/")]
             here = "/extras/watch/" if f in GUIDES else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it
             self.assertIn(here, marked, f"{f}: the Extras menu does not mark the page it is on")
@@ -420,6 +421,9 @@ class WatchGuideAsBuilt(Site):
             titles.add(re.search(r"<title>(.*?)</title>", page).group(1))
             hrefs = [a.get("href") for a in root.walk(False) if a.tag == "a" and a.get("href")]
             self.assertIn(f"/extras/watch/?f={f['k']}&start=rec#plan", hrefs, "Plan it opens the planner on this franchise")
+            alt = (f.get("alt") or {}).get("season")   # the planner starts at the recommended season or at Season 1, nowhere else
+            self.assertEqual(f"/extras/watch/?f={f['k']}&start=s1#plan" in hrefs, alt == 1, f"{f['k']}: the other way in (season {alt}) offers a plan the planner cannot make")
+            self.assertEqual(sum(h.endswith("#plan") for h in hrefs), 2 if alt == 1 else 1, f["k"])
             ids = {n.get("id") for n in root.walk(False) if n.get("id")}
             self.assertTrue({f"season-{s[0]}" for s in f["s"]} <= ids, f"{f['k']}: every season's row can be linked to")
             for h in hrefs:
@@ -484,7 +488,7 @@ class EachRuleCanFail(Site):
         built = self.page("sw.js")
         shared = json.loads(re.search(r"const SHARED=(\[.*?\]);", built).group(1))
         self.assertEqual([u for u in shared if "extras" in u or "trips" in u], [], "nobody downloads Trip Atlas to read tonight's schedule")
-        self.assertEqual(len(shared), 4)
+        self.assertEqual(len(shared), 6)   # site.css, site.js, show.js, the homepage's own home.css and home.js (Afterglow step 4), and the show pages' showpage.css (step 6)
 
     def test_n08_a_peacock_button_that_reports_nothing(self):
         with self.changed(XMAS, self.swap(' data-track="peacock"', "")):
@@ -510,12 +514,12 @@ class EachRuleCanFail(Site):
         self.says("N08", "the hub names an event that is not one of the 19", got, r'extras/index\.html: data-track="extras_open" is not one of the site\'s 19 event names')
 
     def test_n20_a_franchise_colour_too_dark_for_its_tile(self):
-        with self.changed(extras_shows(), self.swap('"#e0a8ff"', '"#5a2a7a"')):
+        with self.changed(extras_shows(), self.swap('"#6fe6b8"', '"#5a2a7a"')):
             got = output.contrast(self.site)
         self.says("N20", "Beverly Hills's bright colour is made dark", got, r"contrast: .*(BH show tile|lowest show)")
 
     def test_n20_a_colour_that_is_not_one(self):
-        with self.changed(extras_shows(), self.swap('"#e0a8ff"', '"purple"')):
+        with self.changed(extras_shows(), self.swap('"#6fe6b8"', '"purple"')):
             got = output.contrast(self.site)
         self.says("N20", "a franchise colour is a word, not #rrggbb", got, r"shows\.json: rhobh must be \[code, bright colour, deep colour\]")
 
@@ -722,8 +726,40 @@ TRIP_PLAN = r"""[
 ]"""
 
 
+TRIP_TURN = r"""[
+  ["as it opens", function(){}, look],
+  ["on its side", function(){shape(900,300)}, look],
+  ["upright again", function(){shape(400,530)}, look],
+  ["on its side twice", function(){shape(900,300)}, look],
+  ["upright twice", function(){shape(400,530)}, look],
+  ["after a zoom", function(){q("#zin").click()}, look],
+  ["zoomed, on its side", function(){shape(900,300)}, look],
+  ["zoomed, upright", function(){shape(400,530)}, look]
+]"""
+TRIP_TURN_HELP = r"""
+  function shape(w,h){var m=q("#map");m.style.cssText="width:"+w+"px;height:"+h+"px;max-width:none;min-height:0;max-height:none"}
+  function look(){var b=[].map.call(d.querySelectorAll("#cols .yr i"),function(i){return Math.round(i.getBoundingClientRect().bottom)});
+    return JSON.stringify({view:q("#map").getAttribute("viewBox").split(" ").map(Number),busiest:d.querySelectorAll("#cols .yr.busiest").length,feet:b.filter(function(x,i){return b.indexOf(x)===i}).length})}
+"""
+
+
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class TripAtlasInABrowser(Site):
+    def test_turning_the_phone_and_back_gives_the_same_map(self):
+        """The map was fitted to its new shape from the already fitted view, so every turn zoomed it further out."""
+        v = {k: json.loads(x["note"])["view"] for k, x in visit(TRIPS, TRIP_TURN, TRIP_TURN_HELP).items()}
+        near = lambda a, b: self.assertLess(max(abs(x - y) for x, y in zip(v[a], v[b])), 0.5, f"{a}: {v[a]}, {b}: {v[b]}")
+        self.assertNotEqual(v["on its side"], v["upright again"], "the map never changed shape, so this proves nothing")
+        near("upright again", "upright twice")
+        near("on its side", "on its side twice")
+        self.assertLess(v["after a zoom"][2], v["upright twice"][2])
+        near("after a zoom", "zoomed, upright")
+
+    def test_the_busiest_year_stands_on_the_same_line_as_the_others(self):
+        s = json.loads(visit(TRIPS, TRIP_TURN, TRIP_TURN_HELP)["as it opens"]["note"])
+        self.assertGreaterEqual(s["busiest"], 1)
+        self.assertEqual(s["feet"], 1, "every bar's foot is at one height")
+
     @classmethod
     def setUpClass(cls):
         cls.v = {k: dict(s, state=json.loads(s["note"])) for k, s in visit(TRIPS, TRIP_PLAN, TRIP_HELP).items()}

@@ -330,6 +330,11 @@ def _v2_label(k):
         return True
     if k.tag == "b" and k.parent is not None and "lu-day" in k.parent.classes:   # a lineup day's name; the record's key carries it
         return True
+    # Afterglow step 3 (D-31): the Tonight card's pill ("Starts in 20 min"), timeline labels and Peacock line, and the day
+    # strip's tiles. main has none of them, and each is worked out from facts that are tagged and compared in the rows and
+    # the day cards (air times, runtimes, Peacock drops, which shows are on which night). tests/test_tonight.py holds them to those facts.
+    if {"tp", "tl", "pkl", "strip"} & set(k.classes):
+        return True
     return False
 
 
@@ -436,6 +441,29 @@ def head_differences(main_html, v2_html):
             out.append(f"head: v2 adds <{kind}> {b[kind]}, which main does not have (a tag v2 adds on purpose goes in HEAD_BY_DESIGN with its reason)")
         else:
             out.append(f"head: <{kind}> differs: main {a[kind]}, v2 {b[kind]}")
+    return out
+
+
+# main has no title limit; v2's N02 stops a title over 62 characters. So where main's show-page title is too long, and only
+# there, v2 must say the first of these shorter endings that fits (showpages.page_title), in the title and in the JSON-LD.
+# Written out again here rather than imported, so a slip in showpages.py shows up as a difference.
+_LONG_TITLE = re.compile(r"^(.+?)( Tonight:| –) Next New Episode, Time &amp; Peacock$")
+
+
+def with_short_title(main_html):
+    m = re.search(r"<title>([^<]*)</title>", main_html)
+    t = _LONG_TITLE.match(m.group(1)) if m else None
+    n = lambda x: len(x.replace("&amp;", "&"))
+    if not t or n(m.group(1)) <= 62:
+        return main_html
+    for end in (t.group(2) + " Next Episode, Time &amp; Peacock", " – Next Episode &amp; Peacock", " – Episodes &amp; Peacock"):
+        new = t.group(1) + end
+        if n(new) <= 62:
+            break
+    out = main_html.replace(m.group(0), f"<title>{new}</title>")
+    for ascii_only in (True, False):   # the dash, written as \\u2013 or as itself
+        old_ld, new_ld = (json.dumps(x.replace("&amp;", "&"), ensure_ascii=ascii_only) for x in (m.group(1), new))
+        out = out.replace('"name": ' + old_ld, '"name": ' + new_ld)
     return out
 
 
@@ -734,8 +762,9 @@ def rolling(html):
 # Words that are labels on a v1 show page, not facts (everything else in <main> must be read by the reader above).
 V1_SHOW_PARTS = lambda k: "badge" in k.classes or "cta" in k.classes
 V1_SHOW_LABELS = {"·", ":", ".", "From", "Bravo's official cast announcement", "More Bravo Schedules", "Show Schedules", "Not listed yet", "Usual:", "Guests:"}
-# Words that are labels on a v2 show page.
-V2_SHOW_LABELS = {"·", ":", ".", "From", "← Tonight's schedule", "Tonight's full Bravo lineup", "Not listed yet"}
+# Words that are labels on a v2 show page. A show page's back link lost its "←" in Afterglow step 6 (its chevron is an
+# svg, aria-hidden); the holiday page's still has it.
+V2_SHOW_LABELS = {"·", ":", ".", "From", "Tonight's schedule", "← Tonight's schedule", "Tonight's full Bravo lineup", "Not listed yet"}
 V2_SHOW_LINKS = {
     "/": "v2's bar and footer link home, and so does the line above the show's name; v1 linked home from its bar and its lineup button",
 }
@@ -770,7 +799,7 @@ def showpage(path, main_bytes, v2_bytes):
     """The manifest's "showpage" reader: a show page, /wwhl or /holiday-schedule as main built it against v2's, fact for
     fact (the cards waiting their turn included), and the two pages' <head> tag for tag."""
     a, b = main_bytes.decode("utf-8", "replace"), v2_bytes.decode("utf-8", "replace")
-    return compare_show_pages(a, b, holiday=path == "holiday-schedule.html") + head_differences(a, b)
+    return compare_show_pages(a, b, holiday=path == "holiday-schedule.html") + head_differences(with_short_title(a), b)
 
 
 # ============================================================================================================
@@ -978,6 +1007,10 @@ EXTRAS = {
 }
 EXTRAS["extras/watch/index.html"] = {}
 EXTRAS_FRANCHISE = {}
+_X_PLAN = ("main's other-way-in card offers \"Plan it\" for a season the planner cannot start at (it starts at Season 1 or at the recommended season), "
+           "so the button opened a Season 1 plan. v2 keeps the card and its advice and leaves that button out")
+for _k in ("rhoc", "rhoa", "rhonj", "rhobh"):   # the guides whose other way in is not Season 1 (altStart in data/extras/)
+    EXTRAS[f"extras/watch/{_k}/index.html"] = {"main_only": {"plan it": _X_PLAN}}
 
 
 def said(node, hidden=False):

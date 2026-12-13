@@ -122,7 +122,9 @@ class BuildGates(unittest.TestCase):
         for name in ("src/pages/home.html", "src/render/schedule.js", "src/ui/home.js", "src/sw/sw.js", "src/build/home.js",
                      "src/pages/show.html", "src/pages/holiday.html", "src/ui/show.js", "src/build/shows.js",   # Phase 3A: the show pages' sources
                      "src/pages/extras/hub.html", "src/ui/extras.css", "src/ui/trips.js", "src/build/extras.js",   # Phase 4A: the Extras pages' sources
-                     "src/pages/extras/watch.html", "src/pages/extras/franchise.html", "src/render/plan.js", "src/render/watch.js", "src/ui/watch.js"):   # Phase 4B: the Watch guide's
+                     "src/pages/extras/watch.html", "src/pages/extras/franchise.html", "src/render/plan.js", "src/render/watch.js", "src/ui/watch.js",   # Phase 4B: the Watch guide's
+                     "src/build/looks.js",   # Afterglow: the show colours and icons
+                     "src/ui/showpage.css"):   # Afterglow step 6: the show pages' own stylesheet
             self.edit(name, lambda s: s + ("<!-- TEST FIXTURE -->\n" if name.endswith(".html") else "/* TEST FIXTURE */\n"))
             bid = self.build_id()
             self.assertNotIn(bid, seen, f"a change to {name} did not change the build ID")
@@ -131,8 +133,8 @@ class BuildGates(unittest.TestCase):
         trips, watch = read(os.path.join(self.copy, "extras", "trips", "index.html")), read(os.path.join(self.copy, "extras", "watch", "index.html"))
         for f in sorted(os.listdir(os.path.join(self.copy, "assets"))):
             # show.js is the show pages' own script; extras.css and trips.js are the Extras pages' own (Phase 4A) and
-            # watch.js is the Watch guide's (Phase 4B). The homepage loads none of them
-            page = show if f == "show.js" else trips if f in ("extras.css", "trips.js") else watch if f == "watch.js" else home
+            # watch.js is the Watch guide's (Phase 4B); showpage.css is the show pages' own (Afterglow step 6). The homepage loads none of them
+            page = show if f in ("show.js", "showpage.css") else trips if f in ("extras.css", "trips.js") else watch if f == "watch.js" else home
             self.assertIn(f'/assets/{f}?v={seen[-1]}"', page, "the page asks for its shared files by this build's ID")
         self.assertIn(f'data-build="{seen[-1]}"', trips, "an Extras page carries this build's ID")
         self.assertIn(f'data-build="{seen[-1]}"', read(os.path.join(self.copy, "extras", "watch", "rhony", "index.html")), "a franchise guide carries this build's ID")

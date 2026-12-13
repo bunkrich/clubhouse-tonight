@@ -166,7 +166,8 @@ def main():
     status = {
         "date_et": today.isoformat(), "finished_et": end.isoformat(timespec="seconds"), "outcome": outcome,
         "bravo_grid": {"ok": grid_ok, "rows": len(grid_rows), "premieres": sum(1 for r in grid_rows if r.get("premiere")),
-                       "tabs": (grid or {}).get("tabs", []), "file": f"{OUT}/bravo-grid.json" if grid_ok else None,
+                       "tabs": (grid or {}).get("tabs", []),
+                       "not_listed_yet": (grid or {}).get("not_listed_yet", []), "file": f"{OUT}/bravo-grid.json" if grid_ok else None,
                        "note": None if grid_ok else "not read this morning; bravo-grid.json (if any) is from an earlier run, check its read_at"},
         "tvmaze": {"state": tv_state, "days_ok": days_ok, "rows": len(tv_rows), "wwhl_rows": wwhl,
                    "file": f"{OUT}/tvmaze-bravo.json" if days_ok else None},

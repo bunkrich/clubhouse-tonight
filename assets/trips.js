@@ -6,7 +6,7 @@ var HOME = { RHOBH: [34.07, -118.4], RHONY: [40.71, -74.0], RHOA: [33.75, -84.39
 var KEYS = Object.keys(NAME), FIRST = 12;
 var COL = {};
 try { COL = JSON.parse($("shows").textContent); } catch (e) { }
-var cv = function (k) { var c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1]; };
+var cv = function (k) { var c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1] + (c[2] ? ";--n1:" + c[2] : ""); };   // a third colour is the show's neon one, worn in dark mode
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
 var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,10 +17,10 @@ var save = function () { try { localStorage.setItem("ctmap3", JSON.stringify({ o
 var mi = function (a, b) { var R = 3958.8, r = Math.PI / 180, d1 = (b[0] - a[0]) * r, d2 = (b[1] - a[1]) * r, x = Math.pow(Math.sin(d1 / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin(d2 / 2), 2); return 2 * R * Math.asin(Math.sqrt(x)); };
 var K = 1000 / 360, LATTOP = 84, LATBOT = -58, WW = 1000, WH = (LATTOP - LATBOT) * K;
 var P = function (lat, lng) { return [(lng + 180) * K, (LATTOP - lat) * K]; };
-var svg = $("map"), V = { x: 0, y: 0, w: WW, h: WH };
+var svg = $("map"), V = { x: 0, y: 0, w: WW, h: WH }, ASKED = V;   // V is what shows; ASKED is the view before it was fitted to the map's shape
 function fitAspect(v) { var r = svg.clientWidth / svg.clientHeight || 2, w = v.w, h = v.h, cx = v.x + w / 2, cy = v.y + h / 2; if (w / h > r) h = w / r; else w = h * r; return { x: cx - w / 2, y: cy - h / 2, w: w, h: h }; }
 function clampV(v) { var w = Math.min(Math.max(v.w, WW / 40), WW * 1.6), h = v.h * w / v.w; return { x: Math.min(Math.max(v.x, -w * .5), WW - w * .5), y: Math.min(Math.max(v.y, -h * .5), WH - h * .5), w: w, h: h }; }
-function setV(v) { V = clampV(fitAspect(v)); svg.setAttribute("viewBox", V.x + " " + V.y + " " + V.w + " " + V.h); sizePins(); }
+function setV(v) { ASKED = v; V = clampV(fitAspect(v)); svg.setAttribute("viewBox", V.x + " " + V.y + " " + V.w + " " + V.h); sizePins(); }
 function pinsOf(id) { return [].slice.call(d.querySelectorAll("#pins circle")).filter(function (c) { return id === undefined || c.getAttribute("data-id") === id; }); }
 function sizePins() {
 var s = svg.clientWidth ? V.w / svg.clientWidth : 1;
@@ -34,7 +34,7 @@ requestAnimationFrame(function step(n) {
 if (t0 === null) t0 = n;
 var p = Math.min(1, (n - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 setV({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e });
-if (p < 1) requestAnimationFrame(step);
+if (p < 1) requestAnimationFrame(step); else ASKED = t;
 });
 }
 function zoomAt(f, px, py) { var r = svg.getBoundingClientRect(), mx = V.x + (px - r.left) / r.width * V.w, my = V.y + (py - r.top) / r.height * V.h; setV({ x: mx - (mx - V.x) / f, y: my - (my - V.y) / f, w: V.w / f, h: V.h / f }); }
@@ -71,7 +71,7 @@ svg.addEventListener("dblclick", function (e) { zoomAt(2, e.clientX, e.clientY);
 var mid = function () { var r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 var zin = function () { var m = mid(); zoomAt(1.8, m[0], m[1]); }, zout = function () { var m = mid(); zoomAt(1 / 1.8, m[0], m[1]); };
 $("zin").onclick = zin; $("zout").onclick = zout; $("zreset").onclick = function () { animateTo(globe()); };
-if ("ResizeObserver" in window) new ResizeObserver(function () { setV(V); }).observe(svg);
+if ("ResizeObserver" in window) new ResizeObserver(function () { setV(ASKED); }).observe(svg);
 function rove(c) { pinsOf().forEach(function (x) { x.setAttribute("tabindex", x === c ? "0" : "-1"); }); }
 function near(c, key) {
 var x = +c.getAttribute("cx"), y = +c.getAttribute("cy"), best = null, score = Infinity;
@@ -234,7 +234,7 @@ var mx = Math.max.apply(null, rows.map(function (r) { return r.a.length; })), pk
 cols.innerHTML = [top / 2, top].map(function (g) { return '<div class="gl" style="bottom:' + g / top * 100 + '%"><span>' + g + "</span></div>"; }).join("") + rows.map(function (r) {
 var by = {}; r.a.forEach(function (t) { by[t.franchise] = (by[t.franchise] || 0) + 1; });
 var det = Object.keys(by).map(function (f) { return [f, by[f]]; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0] + " " + x[1]; }).join(", ") || "No trips", head = r.y + ": " + r.a.length + " trip" + plural(r.a.length);
-return '<div class="yr' + (pks.indexOf(r) >= 0 ? " top" : "") + '" tabindex="0" role="img" aria-label="' + esc(head + ". " + det) + '" data-t="' + esc(head) + '" data-u="' + esc(det) + '"><i style="height:' + r.a.length / top * 100 + '%"></i></div>';
+return '<div class="yr' + (pks.indexOf(r) >= 0 ? " busiest" : "") + '" tabindex="0" role="img" aria-label="' + esc(head + ". " + det) + '" data-t="' + esc(head) + '" data-u="' + esc(det) + '"><i style="height:' + r.a.length / top * 100 + '%"></i></div>';
 }).join("");
 xl.innerHTML = rows.map(function (r) { return "<span>" + (r.y % 4 === 0 || r.y === y1 ? "’" + String(r.y).slice(2) : "") + "</span>"; }).join("");
 $("yrHead").textContent = pks.length > 1 ? pks.map(function (r) { return r.y; }).join(", ").replace(/, ([^,]*)$/, " and $1") + " tie as the busiest years, with " + mx + " trip" + plural(mx) + " each." : pks[0].y + " was the busiest year, with " + mx + " trip" + plural(mx) + ".";

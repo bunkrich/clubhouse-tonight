@@ -92,8 +92,8 @@ class Handover(unittest.TestCase):
             for name, owner in (("trips.js", extras.PAGES[4]), ("watch.js", extras.WATCH)):
                 self.assertEqual(f'"/assets/{name}?v={build}"' in read(os.path.join(ROOT, page)), page == owner, f"{page} and {name}")
         home, show = read(os.path.join(ROOT, "index.html")), read(os.path.join(ROOT, "wwhl.html"))
-        for u in want:   # show.js is the show pages' own script (Phase 3A); everything else the homepage loads
-            page, who = (show, "a show page") if u.startswith("/assets/show.js?") else (home, "the homepage")
+        for u in want:   # show.js and showpage.css are the show pages' own (Phase 3A, Afterglow step 6); everything else the homepage loads
+            page, who = (show, "a show page") if u.startswith(("/assets/show.js?", "/assets/showpage.css?")) else (home, "the homepage")
             self.assertIn(f'"{u}"', page, f"{who} does not load {u}, so the copy the worker saved would never be used")
 
     def test_the_frozen_copy_of_v1s_worker_is_a_real_worker(self):

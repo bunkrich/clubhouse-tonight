@@ -34,7 +34,9 @@ sys.path.insert(0, os.path.join(ROOT, "tests", "parity"))
 
 import run as parity  # noqa: E402
 from parity import draw  # noqa: E402
+import showpages  # noqa: E402
 from src.checks import output  # noqa: E402
+from src.data import loader  # noqa: E402
 
 DAY = os.path.join(ROOT, "tests", "fixtures", "day-dec08")
 NOW = "2026-12-08T15:00:00-05:00"
@@ -140,7 +142,7 @@ class Starting(Site):
             raw = self.page(f)
             self.assertLess(len(gzip.compress(raw.encode(), 9)), 8000, f)
             loads = sorted(set(re.findall(r'(?:src|href)="(/assets/[^"?]+)\?v=[0-9a-f]{12}"', raw)))
-            self.assertEqual(loads, ["/assets/site.css", "/assets/site.js"] if kind == "holiday" else ["/assets/show.js", "/assets/site.css", "/assets/site.js"], f)
+            self.assertEqual(loads, ["/assets/site.css", "/assets/site.js"] if kind == "holiday" else ["/assets/show.js", "/assets/showpage.css", "/assets/site.css", "/assets/site.js"], f)   # showpage.css: Afterglow step 6
             self.assertNotIn("<style", raw, f"{f}: its look comes from the shared stylesheet")
             self.assertEqual(re.findall(r"<script(?![^>]*(?:src=|ld\+json|speculationrules))[^>]*>", raw), [], f"{f}: no inline script")
 
@@ -158,6 +160,22 @@ class N01Size(Site):
         pad = "<!-- TEST FIXTURE " + "".join(r.choice("0123456789abcdef") for _ in range(20000)) + " -->"
         with self.changed("rhony.html", self.swap("</main>", pad + "</main>")):
             self.says("N01", "/rhony padded past the page budget", [m[-1] for m in output.sizes(self.site)], r"^N01 rhony\.html: [\d,]+ bytes compressed, over the 12,000 page budget$")
+
+
+class N02Titles(Site):
+    def test_every_show_in_the_data_gets_a_title_that_fits(self):
+        """A long-named show coming back (Below Deck Down Under was 63 characters) used to stop the whole build."""
+        self.assertEqual(showpages.TITLE_MAX, output.TITLE_MAX, "the builder and the check must use one limit")
+        for show in loader.data(ROOT)["SHOWS"]:
+            self.assertLessEqual(len(showpages.page_title(show)), output.TITLE_MAX, show)
+
+    def test_a_title_that_already_fits_keeps_its_words(self):
+        self.assertEqual(showpages.page_title("RHONY"), "RHONY Tonight: Next New Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("Small Town Trouble: Texas"), "Small Town Trouble: Texas – Next New Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("Below Deck Down Under"), "Below Deck Down Under Tonight: Next Episode, Time & Peacock")
+
+    def test_a_name_too_long_for_every_ending_still_stops_the_build(self):
+        self.assertGreater(len(showpages.page_title("X" * 60)), output.TITLE_MAX)
 
 
 class N05JsonLd(Site):
@@ -350,7 +368,7 @@ class Builder(Site):
         self.assertEqual(list(pages), ["test-show.html"], err)
         page = pages["test-show.html"]
         self.assertNotIn("<script>alert(1)</script>", page)
-        self.assertIn("S1 E2 · &lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertIn('<span class="spl">S1 E2</span><span class="sr"> · </span><span>&lt;script&gt;alert(1)&lt;/script&gt;</span>', page)   # the number wears a season pill (Afterglow step 6)
         self.assertIn("<title>Test &lt;title&gt; &amp; more</title>", page)
         self.assertIn('<h1 class="title" data-fact="h1">Test &lt;Show&gt;</h1>', page)
         self.assertIn('<p class="answer" id="ans" data-fact="answer"><b>Next: &lt;b&gt;tonight&lt;/b&gt;</b> &amp; more.</p>', page)
@@ -362,17 +380,19 @@ class Builder(Site):
         cards = re.findall(r'<article class="next card"[^>]*>', page)
         self.assertEqual([c.endswith(" hidden>") for c in cards], [False, True])
         self.assertRegex(page, r'<div class="ep dr" data-facts="ep" data-key="2026-12-15" data-end="2026-12-15T21:00:00-05:00" hidden>')
-        self.assertIn('<section class="pad card roll" data-facts="coming">', page)
+        self.assertIn('<section class="blk roll" data-facts="coming"><h2 class="sh" data-fact="h2">', page)   # a plain heading over the tiles (Afterglow step 6)
 
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
         self.assertIn('data-fact="none">No new episodes on the schedule right now.</p>', page)
         self.assertNotIn("data-end=", page)
 
-    def test_the_time_is_set_apart_and_a_four_letter_tile_is_sized_for_it(self):
+    def test_the_time_is_set_apart_and_the_date_sits_in_a_tile(self):
+        """Afterglow step 6: the date is in a 66px tile drawn from attributes, and said in full for screen readers only."""
         page = render([model(code="WWHL")])[0]["test-show.html"]
-        self.assertIn('data-fact="when">Tue, Dec 15 · <span class="tm">8:00 PM ET</span></p>', page)
-        self.assertIn('<span class="badge lg b4" aria-hidden="true">WWHL</span>', page)
+        self.assertIn('data-fact="when"><span class="sr">Tue, Dec 15 · </span><span class="tm">8:00 PM ET</span></p>', page)
+        self.assertIn('<i class="dt" aria-hidden="true" data-w="Tue" data-m="Dec"><b data-d="15"></b></i>', page)
+        self.assertNotIn("badge", page.split('<main id="main">')[1].split('<div class="wrap cols">')[0], "the top has no show tile any more")
 
     def test_a_section_the_builder_does_not_know_stops_the_build(self):
         pages, err = render([model(sections=[{"t": "mystery", "h2": "?"}])])

@@ -157,14 +157,14 @@ class TheBuiltPage(unittest.TestCase):
         css = read(FOLDER, "assets", "site.css")
         rule = lambda sel: re.search(r"(?:^|})" + re.escape(sel) + r"\{([^}]*)\}", css).group(1)
         self.assertIn("padding-top:env(safe-area-inset-top)", rule(".bar"))
-        self.assertIn("linear-gradient(var(--bg),transparent)", rule(".bar"))
+        self.assertIn("linear-gradient(var(--bg),transparent)", rule(".bar::before"))   # the bar's glass is a layer of its own since Afterglow step 4
         self.assertIn("position:sticky;top:0", rule(".bar"))
         for side in ("left", "right"):
             self.assertIn("env(safe-area-inset-%s)" % side, rule(".wrap"))
         self.assertIn("env(safe-area-inset-bottom)", rule(".foot"))
 
     def test_countdown_numbers_glow_in_dark_only(self):
-        css = read(FOLDER, "assets", "site.css")
+        css = read(FOLDER, "assets", "home.css")
         dark = re.findall(r"@media \(prefers-color-scheme:dark\)\{\.count b\{([^}]*)\}\}", css)
         self.assertEqual(len(dark), 1)
         self.assertIn("color:var(--c1,var(--ink))", dark[0])
@@ -285,6 +285,29 @@ class Views(unittest.TestCase):
         plan = """[["come back", function(){}, function(){return [].map.call(d.querySelectorAll("details.fold[open]"),function(x){return x.id}).join(",")}]]"""
         got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan, before='localStorage.setItem("bravoOpen",\'["s-history"]\');'), budget=4000))
         self.assertEqual(got["come back"], "s-history")
+
+    def test_past_7_days_from_the_more_sheet_works_every_time(self):
+        """Its address is #past. Left in the address, a second tap changed nothing and the browser said nothing."""
+        days = 'function(){return d.querySelectorAll("#days .day").length+" "+d.getElementById("pastB").textContent.trim()+" "+location.hash}'
+        until = 'function(){return d.querySelectorAll("#days .day").length===%d}'
+        on, off = 'function(){location.hash="past"}', 'function(){tap("#pastB")}'
+        plan = "[" + ", ".join('["%s", %s, %s, %s]' % (n, do, days, until % k) for n, do, k in (("on", on, 14), ("off", off, 7), ("on again", on, 14))) + "]"
+        got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=7000))
+        self.assertEqual([got[k].strip() for k in ("on", "off", "on again")], ["14 Back to tonight", "7 Past 7 days", "14 Back to tonight"])
+
+    def test_the_pill_is_redone_when_the_tab_is_back_on_screen(self):
+        """A phone stops a hidden tab's timers, so the pill could say "Starts in 20 min" for a show already on."""
+        plan = """[["left alone", function(){d.getElementById("tp").textContent="OLD"}, function(){return d.getElementById("tp").textContent}],
+                   ["back on screen", function(){d.dispatchEvent(new Event("visibilitychange"))}, function(){return d.getElementById("tp").textContent}]]"""
+        got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=4000))
+        self.assertEqual((got["left alone"], got["back on screen"]), ("OLD", "Starts in 5 hr"))
+
+    def test_a_damaged_list_of_open_folds_does_not_stop_the_script(self):
+        for saved in ('{"a":1}', "null", "not json"):
+            plan = """[["copy", function(){tap("#calCopy")}, function(){return d.getElementById("calCopy").textContent}]]"""
+            before = "localStorage.setItem(\"bravoOpen\",%s);Object.defineProperty(navigator,\"clipboard\",{configurable:true,value:{writeText:function(){return Promise.resolve()}}});" % json.dumps(saved)
+            got = draw.notes(draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan, before=before), budget=3000))
+            self.assertEqual(got["copy"], "Link copied ✓", f"bravoOpen = {saved}: the script stopped before the calendar button")
 
     def test_headings_step_down_one_level_at_a_time_in_every_view(self):
         """The headings a screen reader gets (the ones drawn), with every fold open, in each of the four views."""

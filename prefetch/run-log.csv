@@ -33,3 +33,12 @@ date_et,started_et,finished_et,outcome,bravo_grid,bravo_rows,bravo_premieres,bra
 2026-12-10,21:56,21:57,ok,ok,362,28,0,ok,16,15,1,0,no,,1,0
 2026-12-10,22:46,22:47,ok,ok,362,28,0,ok,16,15,1,0,no,,1,0
 2026-12-11,06:14,06:15,ok,ok,353,29,55,ok,16,18,5,7,no,,2,0
+2026-12-11,19:52,19:52,partial,failed,0,0,0,ok,16,19,5,3,no,bravo_grid: could not read Bravo schedule: page.waitForSelector: Timeout 20000ms exceeded.,1,0
+2026-12-11,20:57,20:57,partial,failed,0,0,0,ok,16,19,5,0,no,bravo_grid: could not read Bravo schedule: page.waitForSelector: Timeout 20000ms exceeded.,1,0
+2026-12-11,21:50,21:51,partial,failed,0,0,0,ok,16,19,5,0,no,bravo_grid: could not read Bravo schedule: no shows on the 2026-12-11 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded.,1,0
+2026-12-11,21:55,21:56,partial,failed,0,0,0,ok,16,19,5,0,no,bravo_grid: could not read Bravo schedule: no shows on the 2026-12-11 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded.,1,0
+2026-12-11,22:05,22:06,ok,ok,339,28,36,ok,16,19,5,0,no,,1,0
+2026-12-11,22:39,22:40,ok,ok,339,28,0,ok,16,19,5,0,no,,1,0
+2026-12-12,06:14,06:15,ok,ok,339,28,0,ok,16,20,5,4,no,,1,0
+2026-12-12,13:38,13:39,ok,ok,339,28,0,ok,16,20,5,3,no,,1,0
+2026-12-12,18:24,18:25,ok,ok,339,28,49,ok,16,20,5,0,no,,1,0
