@@ -11,6 +11,7 @@
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
 .day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
 .day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
+.day.now.none>header{padding-bottom:16px}                     /* a quiet Tonight card: as much room under the big word as above the date (Brent, Dec 12) */
 /* ---------- the Tonight card (Afterglow step 3, D-31; DESIGN 4.5) ----------
    The card wears the colours of the shows on it, handed over in its style: --a1 and --a2 are the first and the last show's
    everyday colour, --b1 and --b2 the same two as dark draws them (the neon colour), --ring every show's.
@@ -88,11 +89,22 @@
 [aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
 .what .st{margin-top:5px}
 .row .chev{width:18px;height:18px;color:var(--mute)}
-.panel{display:none;padding:4px 16px 12px}
+.panel{display:none;padding:4px 16px 16px}
+/* an open row stands apart: more room around it than between closed rows (Brent, Dec 12) */
+.row:has(>[aria-expanded=true]){margin-block:18px}
+.row:first-child:has(>[aria-expanded=true]){margin-top:10px}
 [aria-expanded=true]+.panel{display:block}
 /* an opening panel fades and settles in (reduced motion turns it off: see motion) */
 [aria-expanded=true]+.panel{transition:opacity .35s var(--ease),translate .35s var(--ease)}
 @starting-style{[aria-expanded=true]+.panel{opacity:0;translate:0 -8px}}
+/* opening a row: the show's icon spins in and flares in its colour, then settles; the panel's lines rise in one after
+   another. Brent asked for it (Dec 12), the one stated exception to "nothing bounces". Reduced motion turns it off. */
+[aria-expanded=true] .si{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both,flare .9s ease-out}
+@keyframes pop{from{opacity:0;scale:.3;rotate:-35deg}}
+@keyframes flare{30%{filter:drop-shadow(0 0 9px var(--c1)) drop-shadow(0 0 3px var(--c1))}}
+[aria-expanded=true]+.panel>*{animation:rise .4s var(--ease) both}
+[aria-expanded=true]+.panel>:nth-child(2){animation-delay:.05s}[aria-expanded=true]+.panel>:nth-child(3){animation-delay:.1s}[aria-expanded=true]+.panel>:nth-child(n+4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;translate:0 6px}}
 .panel .full{font-weight:700;margin-bottom:4px}
 .panel p{font-size:13px;line-height:1.5;color:var(--mute);max-width:64ch}
 /* On a wash, a see-through pill and a coloured link lose contrast (N20). So in a row a pill sits on a solid fill with

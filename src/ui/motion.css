@@ -12,7 +12,7 @@
   [open]::details-content{block-size:auto}
 }
 @media (hover:hover){
-  .card:hover::after{opacity:1}
+  .card:hover::after{opacity:1;transition:opacity .7s cubic-bezier(.4,0,.2,1)}   /* the edge light comes in softly (Brent, Dec 12); it leaves at the usual .35s */
   :hover>.badge{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 7px var(--c1))}
   [aria-expanded=false]:hover .chev,details:not([open])>summary:hover .chev{translate:0 3px}
   .txt:hover,.shl:hover{text-decoration-color:currentColor;text-underline-offset:3px}

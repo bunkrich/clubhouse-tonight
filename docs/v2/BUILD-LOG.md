@@ -48,6 +48,14 @@ Note from the Phase D session: P1's code is on `main`. It is not on `v2` yet, be
 - `v2-design/src/`: the throwaway script that fills the screens from frozen copies of `data.js` and `history.json` (as of Dec 7) and from the Extras sources. **It is not the v2 build** and is deleted with `/v2-design/` at cutover. `netlify.toml` returns 404 for `/v2-design/src/*`.
 - `netlify.toml`: `X-Robots-Tag: noindex, nofollow` on every path of the `v2` branch and its previews. Every mockup page also carries a `noindex, nofollow` meta tag. Nothing was added to the sitemap. `build.py`, `check.js`, `validate.py`, the workflows and every generated file are untouched.
 
+### Added after the PR opened (Brent's asks, Dec 12; D-34 point 9)
+
+- **The edge light comes in softer.** A card's edge light fades in over 0.7 s on `cubic-bezier(.4,0,.2,1)` (it was 0.35 s on `--ease`, which does most of the change in the first 100 ms); it still fades out at 0.35 s. Measured in Chromium: 9% bright 100 ms after the mouse arrives (it was about 70%), full at 0.7 s. In `src/ui/motion.css`, so every page's cards get it.
+- **An open row stands apart:** 18 px above and below it (closed rows stay 10 px apart), and its panel's bottom padding is 16 px, as at its sides.
+- **Opening a row:** the show's icon spins in from a third of its size, turned 35 degrees, with a slight overshoot (0.55 s), and flares in the show's colour (0.9 s); the panel's lines rise in 50 ms apart. Homepage only (`home.css`). Reduced motion turns it off.
+- **A quiet Today card** (nothing new tonight) has 16 px under its heading instead of 12 px, so the room under "Tonight" matches the room above the date. Other quiet nights are unchanged.
+- `tests/test_motion.py` (new, 8 tests) holds all of it; DESIGN.md section 6 states the two motions as exceptions.
+
 ### Checks that were run
 
 - Every one of the 16 pages was opened in headless Chromium at 430, 1180 and 1920 px, in light and in dark (96 renders), and each render was tested by script:
