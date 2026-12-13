@@ -142,7 +142,7 @@ class Starting(Site):
             raw = self.page(f)
             self.assertLess(len(gzip.compress(raw.encode(), 9)), 8000, f)
             loads = sorted(set(re.findall(r'(?:src|href)="(/assets/[^"?]+)\?v=[0-9a-f]{12}"', raw)))
-            self.assertEqual(loads, ["/assets/site.css", "/assets/site.js"] if kind == "holiday" else ["/assets/show.js", "/assets/showpage.css", "/assets/site.css", "/assets/site.js"], f)   # showpage.css: Afterglow step 6
+            self.assertEqual(loads, ["/assets/showpage.css", "/assets/site.css", "/assets/site.js"] if kind == "holiday" else ["/assets/show.js", "/assets/showpage.css", "/assets/site.css", "/assets/site.js"], f)   # showpage.css: Afterglow step 6; the holiday page's open top, D-40
             self.assertNotIn("<style", raw, f"{f}: its look comes from the shared stylesheet")
             self.assertEqual(re.findall(r"<script(?![^>]*(?:src=|ld\+json|speculationrules))[^>]*>", raw), [], f"{f}: no inline script")
 
