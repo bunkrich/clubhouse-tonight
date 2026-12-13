@@ -1,6 +1,6 @@
-# The routines at cutover (draft, Dec 13, 2026)
+# The routines at cutover (approved Dec 13, 2026)
 
-**Status: draft, waiting for Brent's word-by-word yes.** This is the routine check from PLAN.md Phase 5: walk `docs/routines/daily.md` and `weekly.md` against v2.
+**Status: approved.** Brent, Dec 13, 2026, in a pop-up: "Approve all 7 as drafted" (the 7 line changes below). This is the routine check from PLAN.md Phase 5: walk `docs/routines/daily.md` and `weekly.md` against v2.
 
 Why it lives here: `main` owns `docs/routines/` (PLAN 2.4), and parity holds those files on `v2` to `main`'s bytes (manifest rule 31). So nothing below changes the routines yet. The cutover PR applies these exact replacements to `docs/routines/daily.md` and `weekly.md` and adds the entry at the end to `docs/routines/CHANGES.md`. After the merge, `v2` becomes `main` and the routines read the new text from their next run.
 
@@ -106,10 +106,10 @@ At cutover:
 
 ## The entry for `docs/routines/CHANGES.md`
 
-Added at the end, with the date and Brent's words filled in:
+Added at the end, with the cutover date filled in:
 
 ```markdown
-## The routines on v2 (cutover, <date>; Brent: "<his words>")
+## The routines on v2 (cutover, <date>; Brent, Dec 13, 2026: "Approve all 7 as drafted")
 
 Applied by the cutover PR, which makes `v2` the new `main`. It changes
 only lines that name files or steps v2 removed; every other word of `daily.md` and `weekly.md` stays.
