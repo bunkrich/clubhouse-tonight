@@ -147,6 +147,17 @@ class Pages(unittest.TestCase):
         by_pair = {}
         for name, row in Looks.node_rows().items():
             by_pair[f"--c1:{row[1]};--c2:{row[2]}"] = row[5]
+        # Coming up's cards about a show the schedule does not carry (step 8) wear Extras' colours, or looks.json's light
+        # pair, dressed the same way: those are the only other colours the homepage may write
+        r = subprocess.run(["node", "-e", """
+const L = require(process.argv[1] + '/src/build/looks.js'), X = require(process.argv[1] + '/src/pages/extras/shows.json'), J = require(process.argv[1] + '/src/render/looks.json');
+const out = {};
+for (const [k, v] of Object.entries(X)) if (k[0] !== '_') { const c = L.colours(k, v[1], v[2]); out['--c1:' + c[0] + ';--c2:' + c[1]] = c[2]; }
+for (const [k, v] of Object.entries(J.shows)) if (v.light) { const c = L.colours(k); out['--c1:' + c[0] + ';--c2:' + c[1]] = c[2]; }
+process.stdout.write(JSON.stringify(out));""", ROOT], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-300:])
+        for pair, neon in json.loads(r.stdout).items():
+            by_pair.setdefault(pair, neon)
         for st in styles:
             m = re.fullmatch(r"(--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6})(?:;--n1:(#[0-9a-f]{6}))?", st)
             self.assertTrue(m, st)

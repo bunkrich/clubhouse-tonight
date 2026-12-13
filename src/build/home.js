@@ -34,6 +34,12 @@ const SWITCH = '<div class="seg" role="group" aria-label="Where you watch"><butt
   '<button type="button" class="pkopt" data-v="peacock" aria-pressed="false" data-track="view_switch">Peacock</button></div>';
 const LEGEND = { ok: "confirmed by Bravo or Peacock", li: "TV listing", rep: "press or fan report", chk: "sources disagree" };
 const strip = s => s.replace(/<\/?b>/g, "");
+/* Extras' colours for a Real Housewives show the schedule does not carry (a Coming up card about it) */
+const XSHOWS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pages", "extras", "shows.json"), "utf8"));
+/* The show page's date tile (src/build/shows.js, Afterglow step 6) on a premiere card: its words are in attributes the
+   stylesheet draws, so the date is said once, in the card's own line. */
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const tile = iso => `<i class="pt" aria-hidden="true" data-w="${R.dow(iso)}" data-m="${MON[+iso.slice(5, 7) - 1]}"><b data-d="${+iso.slice(8, 10)}"></b></i>`;
 const safeB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");   // the changes log may bold a show's name, and nothing else
 
 /** The whole homepage as text. o: {root, build, pages, desc (the social line), seo (the search line), now (ms; optional, for tests)} */
@@ -44,8 +50,15 @@ function render(o) {
   const raw = loader.data(o.root), all = Object.assign({}, raw, { SHOWS: looks.shows(raw.SHOWS) });
   const D = {};
   for (const k of PAGE_LISTS) D[k] = all[k];
+  /* The browser gets no nights it can never draw again: the page reaches 7 nights back (Past 7 days, and Peacock's drops a day after
+     air), and its window only moves forward, so anything older than 9 days is left out (Afterglow step 8: a trim for
+     the homepage budget, N01). data.js keeps them. */
+  const from = R.addDays(R.today(now), -9), recent = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => k >= from));
+  D.FIRST = all.EPISODES.map(e => e[0]).sort()[0];   // the night tracking began, so an earlier night still reads "Not tracked yet"
+  D.EPISODES = all.EPISODES.filter(e => e[0] >= from);
+  if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests) });
   /* the browser gets only the shows the week can draw, not every show the site has ever listed */
-  const used = new Set(["WWHL", ...all.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
+  const used = new Set(["WWHL", ...D.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
   const only = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => used.has(k)));
   D.SHOWS = only(all.SHOWS); D.FULL = only(all.FULL);
   D.AFTERSHOWS = all.AFTERSHOWS.map(a => ({ show: a.show, on: a.on, time: a.time, pk: a.pk, url: a.url, pkurl: a.pkurl, st: a.st }));
@@ -54,14 +67,26 @@ function render(o) {
   const srcA = page.sourceLink(all.SOURCES);   // names whose page it is (D-23)
   const src = u => u ? `<div class="acts">${srcA(u, "txt")}</div>` : "";
   const fold = (id, icon, title, sub, inner) => `<details class="fold card" id="${id}" data-track="section_open"><summary><span class="fi">${IC[icon]}</span><span><b>${title}</b><span>${esc(sub)}</span></span>${CHEV}</summary><div class="in">${inner}</div></details>`;
-  const item = (kind, title, st, body, links, attrs) => `<div class="ep" data-facts="${kind}"${attrs || ""}><h3><span data-fact="title">${esc(title)}</span> ${pill(st)}</h3>${body}${links || ""}</div>`;
+  /* A card about a show on Coming up wears its colours and its icon (Afterglow, Brent, Dec 11): the show by its
+     data.js name, or a radar line's name before its season ("RHOBH S16"), dressed as everywhere else (looks.js), with
+     Extras' colours for a show the schedule does not carry. A line about no show ("Holiday weeks") stays plain. */
+  const icons2 = new Set();
+  const who = t => {
+    const n = String(t).replace(/ S\d+$/, ""), r = all.SHOWS[n], x = XSHOWS[n.toLowerCase().replace(/[^a-z0-9]/g, "")], k = looks.look(n);
+    const c = r ? [r[1], r[2], r[5]] : x ? looks.colours(n, x[1], x[2]) : k.light ? looks.colours(n) : null, ic = k.icon || (r && r[3]);
+    if (!c || !ic) return null;
+    icons2.add(ic);
+    return { style: looks.style(c), icon: ic };
+  };
+  const item = (kind, title, st, body, links, attrs, w) => `<div class="ep${w ? " sc" : ""}" data-facts="${kind}"${w ? ` style="${w.style}"` : ""}${attrs || ""}>` +
+    `${w ? `<svg class="si" aria-hidden="true"><use href="#i-${w.icon}"/></svg>` : ""}<h3><span data-fact="title">${esc(title)}</span> ${pill(st)}</h3>${body}${links || ""}</div>`;
   const name = (s, label) => S.hasPage(s) ? `<a class="shl" href="/${S.slug(s)}" data-fact="name" data-track="show_link">${esc(label)}</a>` : `<span data-fact="name">${esc(label)}</span>`;
 
   // ---- Coming Up: premiere cards with a countdown ----
   const prem = all.PREMIERES.filter(p => p.date >= day);
   const premieres = prem.map(p => {
     const t = R.count(p.date, p.time, now), trailer = all.TRAILERS[p.show];
-    return `<article class="prem card" style="${S.vars(p.show)}" data-facts="prem" data-until="${p.date}"><header>${S.badge(p.show)}<div><h3 data-fact="title">${S.hasPage(p.show) ? `<a class="shl" href="/${S.slug(p.show)}" data-track="show_link">${esc(p.title)}</a>` : esc(p.title)}</h3>` +
+    return `<article class="prem card" style="${S.vars(p.show)}" data-facts="prem" data-until="${p.date}"><header>${tile(p.date)}<div><h3 data-fact="title">${S.hasPage(p.show) ? `<a class="shl" href="/${S.slug(p.show)}" data-track="show_link">${esc(p.title)}</a>` : esc(p.title)}</h3>` +
       `<p class="when"><span data-fact="when">${dmd(p.date)} · ${esc(p.time ? p.when.replace(/^(\d+:\d\d [AP]M)(?! ET)/, "$1 ET") : p.when)}</span> ${pill(p.st)}</p></div></header>` +
       `<div class="count${t.length === 2 ? " c2" : ""}" role="timer" aria-label="Countdown to ${esc(p.title)}" data-date="${p.date}" data-time="${p.time || ""}" data-fact="count">${R.countHtml(t)}</div>` +
       `<ul class="kv">${p.eps.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` +
@@ -70,9 +95,9 @@ function render(o) {
 
   // ---- the folds: every section v1's "More" drawers had ----
   const radar = fold("s-radar", "radar", "On the radar", `${all.RADAR.length} shows and events waiting on dates`,
-    all.RADAR.map(c => item("radar", c[0], c[2], `<p data-fact="text">${esc(c[1])}</p>`, src(c[3]))).join(""));
+    all.RADAR.map(c => item("radar", c[0], c[2], `<p data-fact="text">${esc(c[1])}</p>`, src(c[3]), "", who(c[0]))).join(""));
   const reunion = fold("s-reunion", "reunion", "Reunions", all.REUNIONS.map(r => r[1]).join(" · ") || "None announced",
-    all.REUNIONS.map(r => item("reunion", r[1], r[3], `<p data-fact="text">${esc(r[2])}</p>`, src(r[4]))).join(""));
+    all.REUNIONS.map(r => item("reunion", r[1], r[3], `<p data-fact="text">${esc(r[2])}</p>`, src(r[4]), "", who(r[0]))).join(""));
   const evs = all.EVENTS.filter(e => e[0] >= day || !/^\d/.test(e[0]));
   const events = evs.length ? fold("s-events", "events", "Events", evs.map(e => e[1]).join(" · "),
     evs.map(e => { const dated = /^\d/.test(e[0]); return item("event", e[1], e[3], `<p>${dated ? `<b data-fact="date">${dmd(e[0])}</b> · ` : ""}<span data-fact="text">${esc(e[2])}</span></p>`, src(e[4]), dated ? ` data-until="${e[0]}"` : ""); }).join("")) : "";
@@ -99,7 +124,7 @@ function render(o) {
   const data = JSON.stringify({ day, sig: S.sig(now), pages: o.pages, D }).replace(/</g, "\\u003c");
   /* The show icons, once a page: a row draws its icon with <use href="#i-name">, so a redraw in the browser needs no
      drawing of its own. Only the icons this page's shows use, plus "tv" for a show the data does not list. */
-  const names = [...new Set(Object.values(D.SHOWS).map(r => r[3]).concat("tv"))].sort();
+  const names = [...new Set(Object.values(D.SHOWS).map(r => r[3]).concat("tv", ...icons2))].sort();
   const icons = `<svg class="spr" aria-hidden="true">${names.map(n => `<symbol id="i-${n}" viewBox="0 0 24 24"><path d="${looks.icon(n)}"/></symbol>`).join("")}</svg>`;
   return page.fill(fs.readFileSync(path.join(__dirname, "..", "pages", "home.html"), "utf8"), {
     build: o.build, desc: o.desc, seo: o.seo, updated: all.UPDATED, updatedShort: md(all.UPDATED), today: dmd(day),

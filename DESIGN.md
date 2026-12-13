@@ -1,14 +1,13 @@
-# Clubhouse Tonight — Design Guidelines (v2: Neon Night)
+# Clubhouse Tonight — Design Guidelines (v2: Afterglow)
 
 The rulebook for how the v2 site looks and behaves: the schedule pages and Extras, as one site. Every v2 page, component and style follows this. If a change needs to break a rule, update this file in the same PR and say why.
 
-- **Approved.** Brent picked the look on Dec 8, 2026 (D-17) and approved the Phase D mockups the same day (D-20). The decisions behind each rule are in `docs/v2/DECISIONS.md`.
-- **The pictures.** The approved mockups live in `/v2-design/` until cutover. When a rule here is unclear, the mockup is the reference. `/v2-design/states.html` shows every part in both themes.
-- **Afterglow is replacing Neon Night.** Brent picked the Afterglow look on Dec 11, 2026 (D-30). It is built in 8 steps. Step 1 moved the colours: the token table and the show colours in section 2, and the yellow rule in section 5, are Afterglow's now. Step 2 built the show row and step 3 the Tonight card and the day strip (section 4.5). Every other rule here is still Neon Night's until its own step, and step 8 rewrites this file in full. Where the two disagree on a colour, section 2 wins.
-- **Source of truth for values.** `src/ui/tokens.css`, and `src/render/looks.json` for each show's neon colour and icon. The `/v2-design/` mockups keep the Neon Night values as history; a test no longer holds the tokens to them.
+- **Approved.** Brent picked Afterglow on Dec 11, 2026 (D-30), after Neon Night (Dec 8, D-17 and D-20). Afterglow was built in 8 steps, Dec 11 to 13 (D-30 to D-36); step 8 rewrote this file to it. The decisions behind each rule are in `docs/v2/DECISIONS.md`.
+- **The pictures.** Afterglow's rules and canvas (the approved design doc and its 7 newer screens) are the reference when a rule here is unclear. The Neon Night mockups in `/v2-design/` are history and leave at cutover.
+- **Source of truth for values.** `src/ui/tokens.css`, and `src/render/looks.json` for each show's neon colour and icon. The token table below is held to `tokens.css` by `tests/test_ui.py`.
 - **The live site is still v1.** Until cutover, pages built by the v1 generators follow the v1 rulebook, which is `DESIGN.md` on `main`. When `main` is merged into `v2`, keep this file.
 
-**North star:** the fastest answer to "when is it on, and when is it on Peacock?", in a look that feels like a night out: a night sky, soft neon light, glass cards. Polished on the newest iPhone first, still fine on older devices.
+**North star:** the fastest answer to "when is it on, and when is it on Peacock?", in a look that feels like the glow after a night out: a dark sky lit by tonight's shows, neon in dark mode and soft in light, glass cards. Polished on the newest iPhone first, still fine on older devices.
 
 ---
 
@@ -162,8 +161,9 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 - In dark the colour is the words, on a dim pill. In light the colour is the pill, with dark words (D-19). Bright words on a light card can't pass contrast.
 - Listing and Reported are grey, not amber, so they never look related to a gold Peacock button.
 - **In a show row a pill sits on a solid fill**, with its tint on top, so the row's wash never reaches the words. The Peacock "coming" pill does the same there.
-- **Anything not confirmed shows its pill on the collapsed row**, so a quick scan never reads a listing as Bravo's word. The open panel then shows only `✓ Confirmed`.
-- WWHL keeps guest and airtime confidence apart: an unconfirmed guest pair reads `Guests: Listing`; an unconfirmed time reads `Listing`.
+- **A schedule row names its source in words, not a pill** (Afterglow step 7). A confirmed row carries no tag. Anything else says so on the closed row's second line, in `--mute`, with no badge and no colour: "per TV listings", "per press reports", "sources disagree". The open row says it in full ("Bravo's own schedule doesn't list this yet. It comes from TV listings.") and links the Sources fold. The open panel shows the pill only for `✓ Confirmed`. A quick scan never reads a listing as Bravo's word.
+- WWHL keeps guest and airtime confidence apart: an unconfirmed guest pair reads "Guests per TV listings" (`Guests: Listing` in a pill); an unconfirmed time reads "per TV listings".
+- **On Coming up a status is a shape, not a colour** (Brent, Dec 11), at the right of the card: a check mark for Confirmed (`✓ Confirmed`, no pill), a solid outline pill for Reported and Listing, a dashed outline pill for Unconfirmed. The words are the same four.
 
 ### 4.5 Day cards and rows
 The row is Afterglow's (D-30, step 2). It is built the same in every list on the homepage.
@@ -174,7 +174,7 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - **The season pill** ("S11 E10") sits beside the last word of the name, also when the name runs to two lines. When it does not fit it drops under the name, flush left. The pill and the title are one fact in the page ("S11 E10 · Proud Mother"); the dot between them is not drawn.
 - **The episode title** is one line in a closed row, cut with "…" when it is too long. An open row, and a page with JavaScript off, shows all of it.
 - **Long names:** a name over 20 characters is set at 15 px, so it fits on two lines.
-- **The time column is 62 px.** A real time sits flush left. A word in place of a time ("TBA") is centred.
+- **The time column is 62 px.** A real time sits flush left. A word in place of a time ("On now", "Aired", "TBA", "Off this week") is centred. "TBA" is `--mute`. In the 7-day strip there is no time column, so a word sits flush left like the times.
 - **Padding:** words start 16 px from the row's left wall and end 12 px from its right. A day card's heading lines up with the words inside its rows (17 px in).
 - **Nothing in a row uses `--faint`.** Second-line words, the summary and the arrow are `--mute`.
 - **Every row starts closed, in both views** (D-23). The visitor opens what they want. With JavaScript off every panel shows.
@@ -188,11 +188,13 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
   - **Its colours are the shows on it.** A tint of the first show's colour on the left and the last show's on the right (`--nw`), and a glow in the same two colours on its left and right edges. With 4 or more shows the heading, the tint, the glow and today's tile still take only the first and the last show; the ring takes every show.
   - **The date line** ("SUN, DEC 13 · TIMES ET") is 11.5 px capitals above the heading. Its words are unchanged.
   - **The heading** is 31 px, weight 800. Light: pink to violet. Dark: the first show's colour running to the last show's. The Peacock view keeps its gold "Today" (gold means Peacock).
-  - **The pill** says "Starts in 20 min" before the first show, "On now" while one is on the air, "Next in 40 min" between two, and is gone once the last one has aired. It counts Bravo airings only (an After Show is online), an after-midnight WWHL included. The page's script fills it every minute; the built page leaves it empty, so a page with no script never shows a stale count. It names no end time: an end time would come from the runtime rule, not from a listing.
-  - **The timeline** is one bar per show that starts before midnight, in the show's colour, as long as its runtime (the "On now" rule below), with the show's start time under it ("8 PM", "9:30"). A label that would sit on the one before it is left out. An after-midnight WWHL, a show with no time and an After Show have no bar. It is a drawing of facts the rows state, so it is `aria-hidden`.
+  - **The pill** says "Starts in 20 min" before the first show, "On now · until 10:15 PM" while one is on the air (with a pulsing dot in the first show's colour), "Next in 40 min" between two, and is gone once the last one has aired. The end is the latest end of what is on, by the runtime rule below (step 7). It counts Bravo airings only (an After Show is online), an after-midnight WWHL included. The page's script fills it every minute; the built page leaves it empty, so a page with no script never shows a stale count. On a holiday with nothing counting down, it names the day instead ("Christmas Eve").
+  - **The timeline** is one bar per show that starts before midnight, in the show's colour, as long as its runtime (the "On now" rule below), with the show's start time under it ("8 PM", "9:30"). A label that would sit on the one before it is left out. An after-midnight WWHL, a show with no time and an After Show have no bar. While the night runs, the part already past dims and a thin tick marks now (white in dark mode, the text colour in light); the script moves it every minute. It is a drawing of facts the rows state, so it is `aria-hidden`.
   - **The Peacock line** ("Both land on Peacock tomorrow at 6 AM", "All 3 land…", "Lands…") is said only when every row on the card lands the next morning at 6:00 AM, which is what each row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with no air time, or one row marked Unconfirmed or Sources disagree, and there is no line. After midnight it says "this morning". Its dot is the Peacock gold dot.
   - **The ring** is 1 px, 55% strong, one turn in 9 seconds, **dark mode only**. **The glow** is still in light and a slow pulse (3.8 s) in dark. Reduced motion stops both. It is the only card with a ring.
-  - **A quiet night** is a plain card: no ring, no glow, no tint, "Tonight" in plain text, and the one line "Nothing new tonight". (The rest of the quiet card is step 7.)
+  - **A quiet night** is a plain card: no ring, no glow, no tint, "Tonight" in plain text, then "Nothing new on Bravo tonight", a "Next new episode" label, the next new episode as one compact row (its day under its time), and when it lands on Peacock, with the Tonight card's own "leave it out when unsure" rule. Below 1440 px it keeps a two-show card's height (398 px), so the day strip stays put from night to night. The page's light turns pink and purple.
+  - **A holiday** is the same card. The pill names the day, a show that skips the night gets a dimmed row that reads "Off this week" with Bravo's reason under its name, and a small pill links to the holiday schedule.
+  - **The page's light** behind every page is tonight's: the first and the last show's colours (soft in light mode, neon in dark). The Peacock view keeps its gold.
 - **The day strip** sits right under the Tonight card on phones and tablets. From 1440 px the 7 cards are the strip and it is hidden.
   - One tile per day, 7 back and 6 ahead: the same 14 days the cards cover. A tile is 45 by 60 px: the weekday, the day of the month, and a dot per show in its colour (5 at most; the tile's hidden words say the real count).
   - A dash means "Nothing new". A dashed tile with no mark means not listed (or not tracked) yet. An earlier day's number is `--mute`.
@@ -200,10 +202,12 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
   - A tile is a link to that day's card. An earlier day has no card yet, so the page's script turns on Past 7 days first. With JavaScript off the earlier days' tiles are not shown.
   - It opens with today's tile in the middle. The words are never smaller than 11 px.
 - A night with nothing new says so in one line ("Nothing new tonight") and keeps the card.
-- Something airing right now gets "On now" with a small pulsing dot in the show's colour. It shows for the episode's runtime, as in v1: an hour unless the data says otherwise, 30 minutes for WWHL. (Afterglow's own "On now" and "Aired" rows are step 7.)
+- **On now** (step 7): the row's wash is stronger (40%), its border takes the show's colour, "On now" takes the time's place (the time stays in the page for screen readers), and the icon pulses. The Tonight card's ring goes to full strength. It lasts the episode's runtime, as in v1: an hour unless the data says otherwise, 30 minutes for WWHL.
+- **Aired**, on the Tonight card only: the row's wash, icon and bar dim and "Aired" takes the time's place. The words keep their contrast. The week's other nights keep their times.
 
 ### 4.6 Show tiles and dots
-- The tile (`.badge`) is a glossy square in the show's bright colour with the show's short code in dark letters. It is on premiere cards, show pages and Extras; a schedule row has a colour bar in its place (4.5). The code always passes contrast on its colour.
+- The tile (`.badge`) is a glossy square in the show's bright colour with the show's short code in dark letters. It is on Extras; a schedule row has a colour bar in its place (4.5), and a premiere card and a show page's next-up card have the date tile (4.7). The code always passes contrast on its colour.
+- **Coming up** (step 8): a dated premiere's card has the show page's 66 px date tile. A card on On the radar or Reunions about a show carries its icon and the row's wash of its colour, with the status at the right and the source under it. A link on the wash is ink, underlined (teal measured 3.7 to 1 on RHONY's light wash). A line about no show, and every Event card, stays plain.
 - The dot (`.dot`) is the same colour, for chips and tight lists.
 - Yellow show tiles (Below Deck, Wife Swap, Vanderpump Rules, RHUGT) stay yellow (D-18).
 
@@ -251,7 +255,7 @@ The same footer on every page: the site's other links (`#menu`, the list the Mor
 - **Cyan to violet is "picked".** Switches, the one main button, a pressed chip. Always with dark letters.
 - **Pink to violet is the brand, in words only:** the Tonight heading in light mode and one headline word per page. In dark the Tonight heading wears its shows' colours (step 3).
 - **Status is mint, grey or rose** (section 4.4).
-- **Glow** is soft and belongs to the bright things only: the picked side of a switch, the main button, the main Peacock action, the ring and the edge glow on tonight's card (only in the colours of the shows on it), show tiles in dark, the countdown numbers on a premiere card in dark (D-23), the mark. Headings, icons and plain buttons don't glow.
+- **Glow is for three things only** (Brent, Dec 11): the Tonight card (its ring and edge glow, only in the colours of the shows on it), the Bravo and Peacock switch, and the main Peacock button. Week and day cards don't glow. In dark mode a show's neon marks (its icon, its countdown numbers, its tile and its bar on a show page) carry a faint light of their own colour, the way neon does; that is the show's colour, not a glow, and it never sits behind words. Headings and plain buttons don't glow.
 - **Every text and control pair passes WCAG AA** (4.5 to 1 for text, 3 to 1 for large text), in both themes, measured over the plain page **and** over every glow colour at full strength. The table is worked out from the tokens every time the pages are built, and a failing pair is fixed before a PR opens. Phase D's table had 33 pairs and 24 show tiles, all passing; the lowest text pair was the ★ Iconic chip at 4.57 to 1.
 
 ---
@@ -267,7 +271,7 @@ The same footer on every page: the site's other links (`#menu`, the list the Mor
   - On a press, the show tile shrinks slightly.
 - **Opening a row** (Brent, Dec 12, 2026): the row you tapped never moves. Its panel grows open from nothing and shrinks back closed (0.35 s; a browser that cannot animate to "auto" just shows it). The show's icon turns in from half size and flares in the show's colour as it lands, with no overshoot; in the Bravo view the room it takes above the time grows, so the time glides up. The panel's lines rise in one after another, 50 ms apart. An open row has 18 px of room below it (closed rows sit 10 px apart) and 16 px of padding at the bottom of its panel, as at the sides. Reduced motion turns all of it off.
 - On every device: an opening row fades and settles in, a fold glides open and shut, and one page cross-fades into the next.
-- Always-on motion is limited to the ring and the glow's slow pulse on tonight's card (both dark mode only), the "on now" pulse and the loading sweep.
+- Always-on motion is limited to tonight's card: the ring and the glow's slow pulse (both dark mode only), the slow drift of its rows' wash (16 s, there and back), the "On now" pulse (the pill's dot and the row's icon), and the timeline's tick, which moves once a minute.
 - `prefers-reduced-motion: reduce` turns all of it off: transitions, animations and smooth scroll.
 - The fold glide (`interpolate-size`) and the page cross-fade (`@view-transition`) are new. A browser without them opens a fold and changes page at once. That is a complete experience, not a bug.
 
@@ -307,14 +311,14 @@ The same footer on every page: the site's other links (`#menu`, the list the Mor
 
 These are honest gaps, not rules. Each is decided in the phase named.
 
-- **Never tested on a real device.** Every Phase D check ran in desktop Chromium: no iPhone, no Safari, no Firefox. Brent looked through the mockups himself, but there was no step-by-step phone check. The light theme is new to the site and has had the least use. Phase 2's phone check is the first real test.
-- **Not mocked:** Past 7 days, the Watch guide, Episode cards. Two v1 behaviours were not mocked either: the last-opened day getting the wide column in the 7-day strip, and the bar hiding on scroll down on a phone. Phase 2 carries each over or drops it, with Brent.
+- **Never tested on a real iPhone.** Every check of Afterglow ran in headless Chromium: no iPhone, no Safari, no screen reader. The ring's mask, the glass blur on older iPhones, the tab bar beside Safari's own toolbar and the 16 px form fields need Brent's iPhone pass before cutover.
+- **Not drawn by Afterglow:** loading states (the pages are built ahead, so nothing waits), Past 7 days, the Watch guide and the open row on the desktop week list. They keep v2's look in Afterglow's colours.
 - **Tool cards on the Extras hub no longer lift on hover.** Phase 4A (Dec 11) took the 3 px lift out, as section 6 says; Brent can ask for it back as a stated exception.
 - **One line of v1 copy breaks section 7:** the contact form's "Thanks, your message was sent! 💌". Phase 3B (the About page) rewrites it or Brent keeps it.
 - **Proposed show colours.** RHOM still wears the colour Claude chose for Trip Atlas (D-27). Since Afterglow step 1 (D-30): RHOBH and RHOA wear Afterglow's hues; RHOC is `#ff6a3d` / `#a63412` and RHOD `#c084fc` / `#5b21b6`, Claude's picks to stop them sitting on top of RHOA and RHORI. None is checked against Bravo's key art; Brent can change any of them.
 - **Extras pages with no mockup** (Iconic, RHOBH season 1) were built in Phase 4A from the approved parts (D-26), and the Watch guide and its 13 franchise guides in Phase 4B (D-28). Brent judges them on the preview and they can be polished later. Extras has one look on `v2` now.
 - **Two more proposed show colours** (Phase 4B): Dubai `#c8e66a` / `#55741a` (tile code `DXB`) and D.C. `#b4c7e0` / `#3d5578`. Claude's picks, not checked against Bravo's key art; they pass the contrast rule (N20).
 - **The planner reports nothing** to the stats. None of the 19 event names fits a planner control; a new one is Brent's call.
-- **The real homepage weight** is an estimate until Phase 1 and 2 measure it (D-16, plan risk 4).
+- **The homepage weight** is measured on every build (N01). After Afterglow step 8 it is within 1 KB of its 42,000-byte budget, so the next homepage feature needs a trim first or Brent's call on the budget.
 
-*Last updated Dec 8, 2026 — rewritten for v2 at the end of Phase D, after Brent approved the mockups (D-20). The v1 rulebook this replaces is `DESIGN.md` on `main`.*
+*Last updated Dec 13, 2026 — rewritten to Afterglow in its step 8 (D-30). Before that: rewritten for v2 at the end of Phase D (Dec 8, D-20). The v1 rulebook this replaces is `DESIGN.md` on `main`.*
