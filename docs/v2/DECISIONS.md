@@ -389,6 +389,19 @@ Claude recommended these; Brent agreed to all nine.
   8. **Brent approved merging PR 107 into `v2`** once its checks pass (pop-up, Dec 13).
 - **Not decided.** Nothing left from step 6.
 
+### D-37. All 100s on the live site after cutover, or roll back (Dec 11, 2026)
+
+Brent, in chat: yes to making "100s on the live domain" an official cutover rule, with a PageSpeed run right after the switch and a rollback if any page falls below 100. Claude's additions, not yet decided by Brent: the median of 3 runs per page, one re-run before a rollback, and the eight-page list. All three are in `docs/v2/CUTOVER-PREFLIGHT.md`. (Written as D-32 in PR 100 on Dec 11; `v2` had already given D-32 to Afterglow step 4, so it was renumbered on Dec 12 with Brent's yes.)
+
+### D-38. Afterglow is complete; the cutover stays on Jan 4 (Dec 12, 2026)
+
+- **How it was asked.** At the end of the Afterglow Completion Sprint, Claude asked Brent three questions in pop-ups, with the release-candidate report (`docs/v2/RELEASE-CANDIDATE.md`).
+- **Decisions (Brent, Dec 12, 2026, evening ET).**
+  1. **The cutover stays on Mon Jan 4, 2027.** Claude had set out Thu Dec 17 as the earliest responsible date and recommended keeping Jan 4; Brent kept Jan 4. v1 carries the holidays (D-08).
+  2. **Yes to Afterglow steps 7 and 8** (PRs 108 and 109), merged into `v2` in order once step 6 (PR 107) was in and their checks passed, with Claude's calls as listed in each PR.
+  3. **Yes to three pre-flight items:** G3 (a PR to `main` so Lighthouse keeps its reports), renumbering and merging this pre-flight PR (D-37), and a draft of the routines' new wording for him to approve word by word.
+- **Still open.** Brent's single polish pass (D-35) and the real-iPhone Safari pass, both before the cutover.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.
