@@ -1,13 +1,10 @@
 Clubhouse Tonight · What's new on Bravo, the next 7 nights
-Source: https://clubhousetonight.com · Updated Sat, Dec 12, 2026 · All times Eastern (ET)
+Source: https://clubhousetonight.com · Updated Sun, Dec 13, 2026 · All times Eastern (ET)
 TV days roll over at 6:00 AM ET, so a late-night airing stays under the night before.
 New Bravo episodes usually land on Peacock at 6:00 AM ET the next morning.
 If you use this schedule, please link to https://clubhousetonight.com (or the show's page).
 
-TONIGHT · SAT, DEC 12
-  Bravo: no new episodes
-
-SUN, DEC 13
+TONIGHT · SUN, DEC 13
   Bravo 8:00 PM  The Real Housewives of Potomac · S11 E10 · Proud Mother
   Bravo Mon 3:00 AM  Watch What Happens Live with Andy Cohen · Guests: CJ Perry & Sherri Shepherd
 
@@ -43,10 +40,13 @@ FRI, DEC 18
   Peacock 6:00 AM  Southern Charm · S12 E6 · Draggin' a Wagon
   Peacock 6:00 AM  Watch What Happens Live with Andy Cohen · Guests: Carla Gugino & Regina King
 
+SAT, DEC 19
+  Bravo: no new episodes
+
 UPCOMING PREMIERES
   Wed, Dec 30, 2026, 9:00 PM ET  Wife Swap: The Real Housewives Edition S2 · 9:00 PM · two-episode premiere, then Wednesdays
   Tue, Jan 19, 2027  The Real Housewives of New Jersey S15 · Time not announced yet
 
-Show pages: https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/rhop · https://clubhousetonight.com/below-deck · https://clubhousetonight.com/rhony · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
+Show pages: https://clubhousetonight.com/rhop · https://clubhousetonight.com/below-deck · https://clubhousetonight.com/rhony · https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
 JSON feed: https://clubhousetonight.com/schedule.json · Docs for developers: https://clubhousetonight.com/developers
 Not affiliated with Bravo, NBCUniversal or Peacock.
