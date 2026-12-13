@@ -1,7 +1,7 @@
-/* Clubhouse Tonight v2: the show pages, the WWHL page and the holiday schedule. DESIGN.md section 4.7.
-   A page top with the show's tile, the one-line answer, the next-up card lit in the show's colours, lists with the
-   date in a rail, drawers for long lists, and Quick Answers as folds. Copied from the approved Phase D mockup
-   stylesheet (v2-design/ui.css). Built into /assets/site.css after schedule.css, whose .ep and .kv rules these add to. */
+/* Clubhouse Tonight v2: what the holiday schedule shares with the show pages, and the card sections the utility pages
+   use. DESIGN.md section 4.7. A page top with a tile, the one-line answer, sections in cards, and Quick Answers as folds.
+   A show's own page and the WWHL page add src/ui/showpage.css (Afterglow step 6), which only they load.
+   Built into /assets/site.css after schedule.css, whose .ep and .kv rules these add to. */
 .badge.lg{width:56px;height:56px;font-size:16px}.badge.lg.b4{font-size:13px}
 .showtop{display:flex;align-items:center;gap:14px;margin-top:8px}
 .showtop .title{margin:0}
@@ -11,30 +11,12 @@
 .answer~.note{font-size:14px;color:var(--mute);margin-top:6px;max-width:60ch}
 .cols,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
 @media (min-width:1000px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}}
-/* the next-up card: the one place a show's two colours frame a card */
-.next{padding:18px;border-width:1.5px;border-color:transparent;background:linear-gradient(var(--solid),var(--solid)) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box;box-shadow:var(--shadow),0 0 34px -16px var(--c1)}
-.next .k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;font-weight:700;color:var(--mute)}
-.next .big{color:var(--ink);font-family:var(--num);font-size:clamp(24px,3.4vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin-top:6px}
-.next .big .tm{font-size:inherit;letter-spacing:inherit;font-weight:inherit;white-space:normal}
-.next h2{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-top:8px}
-.next p{font-size:16px;line-height:1.5;color:var(--mute);margin-top:4px;max-width:60ch}
-.next p.meta{font-size:14px}
-@media (min-width:600px){.next{padding:24px}}
 /* a section in a card, and the lists inside it */
 .pad{padding:18px 18px 8px}
 .pad>h2{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:4px}
 .pad.prose{padding-bottom:18px}
 @media (min-width:600px){.pad{padding:22px 24px 10px}.pad.prose{padding-bottom:22px}}
-.pad>.ep:not(.ep:not([hidden])~.ep),.drawer .ep:first-of-type{border-top:0}   /* the first row on show: rows the card repeats are hidden ahead of it */
-.ep.dr{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 12px}   /* date rail: the day in its own column, as the time is on the homepage */
-.ep .d{font-size:13px;font-weight:600;line-height:1.3;margin-top:2px;color:var(--mute)}
-.ep .d b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
-.ep .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14px;font-weight:600;color:var(--mute);margin-top:0}
-.ep .when .tm{white-space:normal}
-.ep.dr .acts{margin:8px 0 0}
-.tba,.ep h3.tba{font-size:15px;font-weight:500;color:var(--mute)}
-.drawer{border-top:1px solid var(--line)}
-.drawer>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-weight:600;font-size:15px}
+.pad>.ep:not(.ep:not([hidden])~.ep){border-top:0}   /* the first row on show: rows hidden ahead of it are skipped */
 .plus{width:18px;height:18px;flex:none;color:var(--accent)}
 details[open]>summary .plus{transform:rotate(45deg)}
 .qa{border-top:1px solid var(--line)}
@@ -43,7 +25,6 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .qa p{font-size:16px;line-height:1.5;color:var(--mute);padding:0 0 16px;max-width:64ch}
 .prose p,.prose ul{margin-top:10px;max-width:66ch}.prose .soft,.pad .soft{color:var(--mute)}
 .prose ul{display:grid;gap:8px;padding-left:20px;list-style:disc}
-.pad .gap{padding:12px 0 10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);margin-top:0}
 .pad .kv{margin-bottom:8px}
 .more h2.sec{font-size:22px}
 .more p{margin-top:14px}

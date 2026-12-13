@@ -1554,6 +1554,71 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 - Step 6 of 8, the show pages (their coming pill still has its play mark).
 - Brent's call (D-35): finish steps 6 to 8 first, then one polish pass over everything before the cutover.
 
+## Afterglow step 6 of 8: the show pages (Dec 13, 2026)
+
+- **Branch / PR:** `afterglow-6-shows` into `v2`, draft PR #107, branched off `v2` at `b7a7a3f` (step 5 merged). `main` had no commits `v2` lacked, so nothing was merged first.
+- **Scope:** the plan's step 6 rules (D-36): every show's page and `/wwhl`. The holiday schedule is unchanged. No feed, no address and no fact changed; two wordings changed and parity is told they are the same (below). Built without fine-tuning, per D-35.
+
+### What was built
+
+- **An open top.** The show tile and the bubble are gone. A band of the show's colour runs behind the header and fades out down the page (`--bd1` 22% light, 36% dark), with the show's icon from `looks.json` scattered over it seven times (white in dark mode, the show's colour darker in light, 6 to 13% strong). The icon is drawn once as a symbol and used seven times.
+- **The top bar over the band** has a dark fade in dark mode, and the logo word is `#ffb6e0` to `#dccbff` there.
+- **The top is inset** 21 px (25 px from 600 px) so it lines up with the text in the cards. The back link is a chevron and "Tonight's schedule"; the fan name is 40 to 56 px, 800.
+- **The next-up card** is plain glass with a 20% touch of the show's colour, no coloured frame and no glow. The date sits in a **66 px square tile** drawn by CSS from three attributes (`data-w`, `data-d`, `data-m`), so it adds no words; the card's line says the date in full for screen readers only, then the time. The label is small caps, the title carries its season pill after the words, and the coming pill lost its play triangle (D-34).
+- **Section headings** are plain text above their card or tiles, lined up with the tile text. Quick Answers is one card under its heading.
+- **One tile build** for Coming Up, the season so far and the drawer's rows: weekday over date, centred in a 44 px column; a 3 px bar in the show's colour (faint glow in dark mode); the time line (12.5 px); the title with its season pill; the summary across the whole tile. A night Bravo has not listed has a dashed edge. **Watch on an aired tile** is 22 px tall, 10.5 px words, a 44 px tap area, top right.
+- **WWHL** is the same build in its cyan. A late-night airing reads "Late night · airs Mon 3:00 AM ET" in a list, and the card's reads the same.
+- **A new stylesheet, `assets/showpage.css`** (from `src/ui/showpage.css`), loaded only by show pages and `/wwhl` (`body.showpg`). The show-only rules moved out of `src/ui/show.css`, so `assets/site.css` got smaller. The service worker saves it at install like the other shared files.
+- **Files:** `src/build/shows.js`, `src/pages/show.html`, `src/ui/showpage.css` (new), `src/ui/show.css`, `src/build/assets.js`, `src/checks/page_facts.py` (two wording rules), `tests/parity/facts.py` (the back link's label), `tests/test_show_tiles.py` (new, 18 tests), `tests/test_shows.py`, `tests/test_sw.py`, `tests/test_gates.py`, `tests/test_extras_pages.py`, `tests/parity/manifest.json`, `DESIGN.md` 4.7, `docs/v2/DECISIONS.md` (D-36), `CLAUDE.md`.
+
+### Claude's calls (not Brent's decisions)
+
+- **Every fact keeps its words.** The mockups say "Coming up", "Recently aired", "‹ Tonight" and "Watch"; the pages keep "Coming Up", "Season 7 So Far", "Tonight's schedule" and "Watch on Peacock", and the slot line stays a plain note, not the mockup's caps line over the name. The mockup's "Season 7" and "Airing now" pills are not built: they would be new facts.
+- **Two wordings changed, with parity told they match:** a list's "Late Sun · airs Mon 3:00 AM ET" is now "Late night · airs Mon 3:00 AM ET" (the plan's rule; the tile names the night), and the card's "late night, airs" and "time TBA" start with a capital ("Late night · airs", "Time TBA") now that the date before them is in the tile. `say()` in `src/checks/page_facts.py` reads both as v1's words. That is a loosened comparison, so it needs Brent's yes.
+- **The card's Peacock line** is the small coming pill (`Peacock · Thu 6 AM`, no triangle), not the mockup's gold-dot line.
+- **"Tonight" stays visible** on a card whose line starts with it; only a weekday-and-date start is hidden behind the tile.
+- **The date tile in light mode** is a pale tint of the show's colour with dark words (the everyday colours can be dark, so near-black words on them could fail); in dark mode it is the mockup's light-to-neon tile with near-black words.
+- **The "Updated" pill** sits on the page colour on a show page, because its mint is see-through and measured 3.6 to 1 on Southern Charm's lime band without it.
+- **The band's icons** are placed by percent across the page and grow 1.5× from 900 px, so wide screens keep the pattern near the edges.
+- **The holiday page is left as it is** (it is not a show page; step 7 or the polish pass can bring it in).
+- **Contrast is held by a test, not by N20**: `tests/test_show_tiles.py` measures the top's words on every show's band, the logo word on the bar and the date tile, for every show and franchise, in both themes. Worst: dark mute on Southern Charm 4.77, light logo on RHONY 4.57.
+
+### Checks that were run
+
+- `python3 build.py`: passes.
+- `python3 -m unittest discover tests`: 1,048 tests; the one failure in the last full run (the new contrast test, when run after the parity tests left `src` pointing at a deleted copy) was fixed and that test and the parity proof were run again together: pass.
+- **Parity:** `python3 tests/parity/run.py`: zero differences in 13 cases, 392 files (146 identical, 36 compared as facts, 19 by design, 174 new, 17 retired).
+- **Lighthouse** (`lighthouserc.json`, 3 runs a page, budgets unchanged): 100 / 100 / 100 / 100 on all 7 pages, `/rhony` and `/wwhl` included.
+- **Sizes** (gzip -9, the same way on both sides), `v2` → this branch:
+
+  | | before | after | budget |
+  |---|---|---|---|
+  | `/rhoslc` | 5,740 | 5,911 | 12,000 |
+  | `/rhony` | 5,512 | 5,693 | 12,000 |
+  | `/wwhl` | 4,945 | 5,146 | 12,000 |
+  | `/holiday-schedule` | 3,968 | 3,966 | 12,000 |
+  | `assets/site.css` | 6,552 | 6,267 | 12,000 with `site.js` |
+  | `assets/showpage.css` (new, show pages only) | | 2,274 | |
+  | homepage in all (HTML + linked CSS and JS) | 39,374 | 39,090 | 42,000 |
+  | `/extras/episodes/rhobh/season-1/` | 11,905 | 11,905 | 12,000 |
+
+  Nothing was trimmed and no budget changed.
+- **Leaks:** `git diff` against `v2`: every page that is not a show page differs only in its build ID; `assets/site.js` is byte for byte the same; `assets/site.css` only lost the moved rules. The holiday page looks as before (screenshot).
+- **Screenshots** (in `.screenshots/afterglow-6/`, not committed): `/rhoslc`, `/wwhl`, `/rhony`, `/rhonj` and `/holiday-schedule` at 430, 1180 and 1920 px, light and dark, clock fixed at Mon Dec 14, 10 AM ET; compared with the canvas's Show and WWHL mockups.
+
+### Found on the way
+
+- The time in a list tile first kept the site's 15.5 px air-time size and wrapped WWHL's late-night line badly. It now takes the line's size.
+- `test_parity` swaps the `src` package for a temporary copy; a test that calls the checks after it must take `src` from the checkout again.
+
+### Not tested
+
+- A real iPhone and Safari, a screen reader, and the deploy preview itself (it builds when the PR opens).
+
+### Next
+
+- Step 7 of 8. Then Brent's single polish pass (D-35).
+
 ## Fixes from the Dec 12 audit (Dec 12, 2026)
 
 Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked for a full audit of `main` and `v2`, then said "Yes, fix them". `main`'s Dec 12 weekly deep dive was merged in first, under the merge rule.
@@ -1590,7 +1655,7 @@ Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked
 
 ## Afterglow step 7 of 8: the states, light mode and the two "reduce" switches (Dec 13, 2026)
 
-- **Branch / PR:** `afterglow-7-states` into `v2`, branched off `v2` at `cecf065` (steps 1 to 5 and the Dec 12 audit fixes merged). It merges only with Brent's yes (D-33). Step 6 (the show pages) was being built at the same time in another session on `afterglow-6-shows`; the two were split by file so they do not collide (this step touches only the homepage's own files).
+- **Branch / PR:** `afterglow-7-states` into `v2`, branched off `v2` at `cecf065` (steps 1 to 5 and the Dec 12 audit fixes merged). It merges only with Brent's yes (D-33). Step 6 (the show pages, PR #107) was built at the same time in another session on `afterglow-6-shows`; the two were split by file (this step touches only the homepage's own files), and `afterglow-6-shows` is merged into this branch so it builds on the step before. Merge step 6 first.
 - **Scope:** the build plan's step 7 ("Light mode, reduced motion, reduced transparency, and the states not drawn yet"), as the Afterglow rules and canvas drew them (sections "On air and busy nights" and "Quiet nights, holidays and source tags"). No feed, no address and no fact changed. D-35: built as drawn, without a separate look-and-motion round; the polish pass comes after step 8.
 
 ### What was built
@@ -1617,5 +1682,6 @@ Branch `v2-audit-fixes`, off `v2` after Afterglow step 4 was merged. Brent asked
 - **The page's light in tonight's colours** was in the rules' layers but had not been built in step 3; it is built here, with the quiet night's pink and purple.
 - **The holiday pill** shows only when the countdown pill is empty, so the card never carries two pills.
 - **The off row's second line** is the `SKIPS` reason after its label ("Bravo's grid has holiday movies all evening, no new episode").
+- **"On now", "Aired", "TBA" and "Off this week" sit flush left from 1440 px.** Brent's rule centres them in the time column. The 7-day strip has no time column (the time is its own line, flush left), so there they line up with the times.
 - **The now tick** is white in dark mode only; on light mode's pale bar it is the text colour, so it can be seen.
 - **Two dead rules removed** from `home.css` (a pill under a row's name, and the "sources disagree" pill in a row), which step 7 made dead.

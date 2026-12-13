@@ -1,0 +1,225 @@
+"""The show pages and the WWHL page in Afterglow (step 6, D-36). DESIGN.md 4.7 is the rule; this file holds the pages to it.
+
+    python3 -m unittest tests.test_show_tiles
+
+The plan's rules for step 6: the top of a show page is open, with no bubble, and a band of the show's colour and its
+icon pattern runs behind the header. The next-episode date sits in a 66px square tile. Coming Up and the season so far
+use one tile build. The top bar has a dark fade behind it and the logo word a lighter pink to lilac (#ffb6e0 to
+#dccbff): without both, the logo word measured as low as 2.3 to 1 on the band. WWHL is the same build in cyan, and a
+late-night airing reads "Late night · airs Mon 3:00 AM ET". Section headings are plain text. Watch on an aired tile is
+22px tall with 10.5px words and a 44px tap area. The play triangle is Watch's alone (D-34).
+
+It reads the built pages, so run python3 build.py first (the build runs every test in its own copy).
+"""
+import glob
+import importlib
+import json
+import os
+import re
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from src.checks import output as O  # noqa: E402
+
+CSS = os.path.join(ROOT, "src", "ui", "showpage.css")
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def rule(css, selector):
+    """The declarations of the first rule whose selector list is exactly `selector`."""
+    m = re.search(r"(?:^|[}\s])" + re.escape(selector) + r"\{([^}]*)\}", css)
+    if not m:
+        raise AssertionError("showpage.css has no rule for %s" % selector)
+    return m.group(1)
+
+
+def px(decls, prop):
+    m = re.search(r"(?:^|;)" + re.escape(prop) + r":(-?[\d.]+)px", decls)
+    return float(m.group(1)) if m else None
+
+
+def show_pages():
+    slugs = [s for s in json.loads(read("showpages.json"))]
+    return {s: read(s + ".html") for s in slugs}
+
+
+class TheBuiltPages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = show_pages()
+
+    def test_every_show_page_and_wwhl_is_built(self):
+        self.assertIn("wwhl", self.pages)
+        self.assertGreater(len(self.pages), 2)
+
+    def test_only_show_pages_load_the_show_page_styles(self):
+        for slug, html in self.pages.items():
+            self.assertIn('href="/assets/showpage.css?v=', html, slug)
+            self.assertIn('class="lit showpg"', html, slug)
+        for f in ["index.html", "about.html", "holiday-schedule.html", "developers.html", "widget.html", "404.html", "me.html"] + \
+                glob.glob(os.path.join(ROOT, "extras", "**", "index.html"), recursive=True):
+            self.assertNotIn("showpage.css", read(f), f)
+
+    def test_the_top_is_open_with_a_band_of_seven_icons(self):
+        for slug, html in self.pages.items():
+            top = html[html.index('<main id="main">'):html.index('<div class="wrap cols">')]
+            self.assertNotIn("badge", top, slug + ": the top has no show tile any more")
+            self.assertNotIn("card", top, slug + ": the top is not in a bubble")
+            band = re.search(r'<div class="band" aria-hidden="true">(.*?)</div>', html)
+            self.assertTrue(band, slug)
+            self.assertEqual(band.group(1).count('<use href="#pi"/>'), 7, slug)
+            self.assertIn('<symbol id="pi" viewBox="0 0 24 24">', band.group(1), slug)
+            self.assertLess(html.index('class="band"'), html.index('<header'), slug + ": the band runs behind the header")
+
+    def test_the_next_card_has_a_date_tile_that_matches_its_date(self):
+        seen = 0
+        for slug, html in self.pages.items():
+            for m in re.finditer(r'<article class="next card"[^>]*data-key="(\d{4})-(\d\d)-(\d\d)[^"]*"[^>]*>(.*?)</article>', html):
+                y, mo, d, body = m.groups()
+                t = re.search(r'<i class="dt" aria-hidden="true" data-w="(\w+)" data-m="(\w+)"><b data-d="(\d+)"></b></i>', body)
+                self.assertTrue(t, slug)
+                self.assertEqual(t.group(3), str(int(d)), slug)
+                self.assertEqual(t.group(2), ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(mo) - 1], slug)
+                when = re.search(r'data-fact="when">(.*?)</p>', body).group(1)
+                self.assertIn('<span class="sr">%s, %s %s · </span>' % (t.group(1), t.group(2), int(d)), when,
+                              slug + ": the card's line still says the date in full, for screen readers")
+                seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_sections_have_plain_headings_outside_their_cards(self):
+        for slug, html in self.pages.items():
+            for m in re.finditer(r'<section class="blk[^"]*" data-facts="[^"]+"[^>]*>(.{0,200})', html):
+                self.assertTrue(m.group(1).startswith('<h2 class="sh" data-fact="h2">'), slug)
+            self.assertNotIn('<section class="pad card', html, slug)
+
+    def test_lists_are_one_tile_build(self):
+        seen = 0
+        for slug, html in self.pages.items():           # a page may have no list yet (a show between seasons)
+            tiles = re.findall(r'<div class="ep dr( un)?" data-facts="ep"', html)
+            self.assertEqual(len(tiles), html.count('data-facts="ep"'), slug)
+            seen += len(tiles)
+        self.assertGreater(seen, 0)
+
+    def test_the_play_triangle_is_watchs_alone(self):
+        for slug, html in self.pages.items():
+            for a in re.findall(r'<a class="pk[^"]*"[^>]*>.*?</a>', html):
+                self.assertEqual("<svg" in a, "Watch on Peacock" in a, slug + ": " + a[:120])
+
+    def test_wwhl_late_nights_read_late_night(self):
+        html = self.pages["wwhl"]
+        self.assertNotRegex(html, r"Late (Mon|Tue|Wed|Thu|Fri|Sat|Sun) · airs")
+        self.assertNotIn("late night, airs", html.replace('class="sr"', ""))
+        if "airs " in html:
+            self.assertIn("Late night · airs ", html)
+
+
+class TheStyles(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.css = re.sub(r"/\*.*?\*/", "", read("src", "ui", "showpage.css"), flags=re.S)
+
+    def test_the_date_tile_is_66px_square(self):
+        d = rule(self.css, ".dt")
+        self.assertEqual(px(d, "width"), 66)
+        self.assertEqual(px(d, "height"), 66)
+        self.assertIn("grid-template-columns:66px", rule(self.css, ".nt"))
+
+    def test_watch_on_an_aired_tile_is_22px_with_a_44px_tap_area(self):
+        d = rule(self.css, ".ep.dr .pk")
+        self.assertEqual(px(d, "min-height"), 22)
+        self.assertEqual(px(d, "font-size"), 10.5)
+        inset = re.search(r"\.ep\.dr \.pk::after\{inset:-(\d+)px 0\}", self.css)
+        self.assertTrue(inset)
+        self.assertEqual(22 + 2 * int(inset.group(1)), 44)
+
+    def test_the_date_is_centred_in_its_column(self):
+        d = rule(self.css, ".ep .d")
+        self.assertIn("text-align:center", d)
+        self.assertIn("align-self:center", d)
+
+    def test_section_headings_have_no_colour_bar(self):
+        d = rule(self.css, ".sh")
+        self.assertNotIn("border", d)
+        self.assertNotIn("background", d)
+        self.assertNotIn(".sh::before", self.css)
+
+    def test_the_logo_word_and_the_bar_over_the_band(self):
+        dark = self.css[self.css.index("@media (prefers-color-scheme:dark){\n  .showpg .bar::before"):]
+        self.assertIn("linear-gradient(95deg,#ffb6e0,#dccbff)", dark)
+        self.assertIn(".showpg .bar::before{background:linear-gradient(180deg,rgba(8,5,28,.84),rgba(8,5,28,.62))}", dark)
+
+    def test_only_show_page_rules(self):
+        """Every rule here is scoped to a show page's own parts, so a short name cannot leak (the file only loads there)."""
+        for sel in re.findall(r"([^{}@]+)\{[^{}]*\}", self.css):
+            for part in re.split(r",(?![^()]*\))", sel):   # not the commas inside :not(...)
+                part = part.strip()
+                if part.startswith(("from", "to")) or not part:
+                    continue
+                self.assertRegex(part, r"^(\.showpg|\.band|\.back|\.hero|\.next|\.nt|\.dt|\.spl|\.blk|\.sh|\.ep|\.tba|\.drawer|details\[open\])", part)
+
+
+class TheContrast(unittest.TestCase):
+    """The words at the top of a show page, measured on its band (the show's colour, --bd1 strong, over the page),
+    for every show and Extras franchise, as N20 measures the rest of the site. The top bar sits where the band is at
+    its strongest (its colour twice over, for the corner glow), behind the bar's own glass."""
+
+    @classmethod
+    def setUpClass(cls):
+        global O
+        # The parity tests run earlier and can leave this repo's src package pointing at a copy they have since deleted
+        # (output.dressed imports the loader when it is called), so take src from this checkout again.
+        for k in [k for k, m in sys.modules.items() if (k == "src" or k.startswith("src.")) and not (getattr(m, "__file__", None) or "").startswith(ROOT)]:
+            del sys.modules[k]
+        O = importlib.import_module("src.checks.output")
+        cls.light, cls.dark, _, _ = O.tokens(ROOT)
+        cls.L, cls.D = O.dressed(ROOT)
+        css = read("src", "ui", "showpage.css")
+        cls.bd = {"light": float(re.search(r"\.showpg\{--bd1:([\d.]+)%", css).group(1)) / 100,
+                  "dark": float(re.search(r"\.showpg\{--bd1:([\d.]+)%;--bd2", css[css.index("prefers-color-scheme:dark"):]).group(1)) / 100}
+
+    def check(self, theme, pairs, least=4.5):
+        bad = ["%s %s: %.2f to 1" % (theme, name, r) for name, r in pairs if r < least]
+        self.assertFalse(bad, "under %.1f to 1 on a show page's band: %s" % (least, "; ".join(bad)))
+
+    def test_words_on_the_band(self):
+        P = O._rgba
+        for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
+            pairs = []
+            for code, c1, _ in shows:
+                band = O._over(P(c1)[:3] + [self.bd[theme]], P(t["bg"]))
+                pairs += [(code + " " + k, O.ratio(P(t[k]), band)) for k in ("ink", "mute")]
+                pairs.append((code + " Updated pill", O.ratio(P(t["ok"]), O._over(P(t["ok-bg"]), P(t["bg"])))))
+            self.check(theme, pairs)
+
+    def test_the_logo_word_on_the_bar(self):
+        P = O._rgba
+        for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
+            pairs = []
+            for code, c1, _ in shows:
+                band = O._over(P(c1)[:3] + [1 - (1 - self.bd[theme]) ** 2], P(t["bg"]))
+                if theme == "dark":       # the dark fade, where it is thinnest
+                    bar, words = O._over([8, 5, 28, .62], band), ("#ffb6e0", "#dccbff")
+                else:                     # the bar's glass, and its own fade from the page colour, halfway down where the logo sits
+                    bar, words = O._over(P(t["bg"])[:3] + [.5], O._over(P(t["bar"]), band)), (t["accent"], t["accent2"])
+                pairs += [(code + " logo " + w, O.ratio(P(w), bar)) for w in words]
+            self.check(theme, pairs)
+
+    def test_the_date_tile(self):
+        P = O._rgba
+        pairs = []
+        for code, c1, _ in self.D:            # dark: near-black words on the show's neon colour, light at the top
+            pairs += [(code + " tile foot", O.ratio(P("#08051c"), P(c1))), (code + " tile head", O.ratio(P("#08051c"), O._over(P(c1)[:3] + [.45], P("#ffffff"))))]
+        self.check("dark", pairs)
+        pairs = [(code + " tile foot", O.ratio(P(self.light["ink"]), O._over(P(c1)[:3] + [.34], P("#ffffff")))) for code, c1, _ in self.L]
+        self.check("light", pairs)
+
+
+if __name__ == "__main__":
+    unittest.main()
