@@ -833,20 +833,26 @@ _BAR = "v1's own small bar; v2 has the shared bar, whose mark links home"
 _HOME = "v1's footer was one link home; v2 has the shared footer, and its bar links home"
 _SITE_NAME = "v2 adds the site's name to the share tags of every public page (PLAN 2.7.9, check N06); v1 had none here"
 _NOTCH = "the beta page takes the shared <head>: the viewport and Home Screen tags every other page has"
+_BACK = "the back link home: v1 drew its arrow as a character; v2's polish pass (D-40) draws it as an icon (hidden from screen readers), the show pages' one back link, so the words are the same less the arrow"
 UTILITY = {
     "about.html": {
-        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com": _HOME},
+        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com": _HOME, "← Tonight's schedule": _BACK},
+        "v2_only": {"Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},
     },
     "widget.html": {
         "main_only": {"Clubhouse Tonight": _BAR,
                       "Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable. · About & contact":
-                          "v1's footer line. v2 says the sentence as the last line of the page (below), and the link to About is in the shared footer"},
-        "v2_only": {"Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable.": "v1's footer sentence, word for word, now the last line of the page"},
+                          "v1's footer line. v2 says the sentence as the last line of the page (below), and the link to About is in the shared footer",
+                      "← Tonight's schedule": _BACK},
+        "v2_only": {"Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable.": "v1's footer sentence, word for word, now the last line of the page",
+                    "Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},
     },
     "developers.html": {
-        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com · About & contact": "v1's footer: a link home and a link to About. Both are in v2's shared bar and footer"},
+        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com · About & contact": "v1's footer: a link home and a link to About. Both are in v2's shared bar and footer",
+                      "← Tonight's schedule": _BACK},
+        "v2_only": {"Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},
     },
     "404.html": {},

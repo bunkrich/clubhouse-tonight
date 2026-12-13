@@ -7,11 +7,20 @@
    No light-dark() and no theme switch (D-11): colours are tokens, with the dark values in the media query. */
 :root{--sea:#dfeaf3;--land:#f6f5f1;--coast:#c9c7bf}
 @media (prefers-color-scheme:dark){:root{--sea:#0b0f15;--land:#25272c;--coast:#3d4047}}
+/* the row of Extras pages in the bar (only Extras pages have it, so it lives here, off the homepage's budget).
+   On a phone it scrolls: its right edge fades, so a cut-off name reads as "more this way", and the end padding
+   lets the last name scroll clear of the fade (polish pass). */
+.jumps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 0 100%;margin:0 -8px;padding:0 28px 4px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.jumps::-webkit-scrollbar{display:none}
+.jumps a{position:relative;flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;padding:0 9px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px}
+.jumps a::after{content:"";position:absolute;inset:-5px 0}
+.jumps a:hover,.jumps a[aria-current]{color:var(--ink)}
 /* ---------- editorial hero ---------- */
-.hero{padding-top:clamp(36px,7vw,88px);padding-bottom:clamp(20px,3vw,36px);text-align:center}
-.hero .eyebrow{justify-content:center;margin-bottom:12px;font-size:14px}
-.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.04;letter-spacing:-.045em;font-weight:800;max-width:15ch;margin:0 auto;text-wrap:balance}
-.hero .lede{font-size:clamp(18px,2.1vw,22px);max-width:40ch;margin:16px auto 0}
+/* left-aligned like every other page top (Brent, polish pass, D-40); it was centred */
+.hero{padding-top:clamp(36px,7vw,88px);padding-bottom:clamp(20px,3vw,36px)}
+.hero .eyebrow{margin-bottom:12px;font-size:14px}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.04;letter-spacing:-.045em;font-weight:800;max-width:15ch;text-wrap:balance}
+.hero .lede{font-size:clamp(18px,2.1vw,22px);max-width:40ch;margin-top:16px}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:14px;color:var(--mute)}
 .crumb a{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);text-underline-offset:3px}
 /* ---------- tiles, tool cards, the banner, the rail ---------- */
@@ -21,7 +30,7 @@
 .tile .k{font-size:13px;color:var(--mute);font-weight:600}
 .tile .v{font-family:var(--num);font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--faint);margin-top:2px}
-.checked{font-size:13px;color:var(--faint);margin-top:12px;text-align:center}
+.checked{font-size:13px;color:var(--faint);margin-top:12px}
 .checked.old{color:var(--bad)}
 .tools{display:grid;gap:14px}
 @media (min-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}

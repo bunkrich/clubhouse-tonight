@@ -251,7 +251,6 @@
 body:has(.day.now.none):not(.pkview){--mesh2:var(--mesh3)}   /* a quiet night: the page's light turns pink and purple */
 body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with shows: lit by the first and last show's colours (home.js) */
 @media (prefers-color-scheme:dark){body.tn:not(.pkview){--mesh1:var(--dk1);--mesh2:var(--dk2)}}
-@media (max-width:1439.98px){.day.now:not(.glow){min-height:398px}}             /* a quiet card keeps a two-show card's height, so the day strip stays put night to night */
 @media (min-width:1440px){
   .row>.rb{grid-template-columns:3px minmax(0,1fr);gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
   .row>.rb::before{grid-area:1/1/span 2}

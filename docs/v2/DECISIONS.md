@@ -413,6 +413,21 @@ Brent, in chat: yes to making "100s on the live domain" an official cutover rule
   5. **Keep the 9-day data trim** on the homepage's data, with `FIRST` saying when tracking began.
 - **Held by** `tests/test_coming.py` (1, 3, 4 and 5). Point 2 changed nothing: it keeps the look steps 2 to 6 built, whose colours check N20 measures.
 
+### D-40. The polish pass (Dec 13, 2026)
+
+- **How it was asked.** Brent, after step 8 merged and PR 111 was in: "do both" (the routines wording and the polish pass, D-35). PR 111 had already merged with his yes in the other session, so this is the polish pass. Claude went over every page kind (17) at 430, 1180 and 1920 px, dark and light, and asked Brent the calls in pop-ups, one at a time.
+- **Decisions (Brent, Dec 13, 2026).**
+  1. **Use Claude's list.** Brent had nothing of his own to add ("Nothing, use your list").
+  2. **A quiet Tonight card fits what it holds.** It kept a two-show card's height (398 px below 1440 px) so the day strip stayed put night to night, which left an empty patch at its foot. Brent: "Shrink to fit".
+  3. **Every page top is left-aligned.** The Extras hub, Iconic, Christmas and the Watch guide had a centred top; the rest of the site is left-aligned. Brent: "All left-aligned". The Extras hero keeps its size.
+  4. **The holiday page gets the show pages' open top, and only the top.** A festive red band (`--c1:#e8263f`) with a tree drawn in it (a new line icon, `tree`, in `src/render/looks.json`), and the title with no badge. Its night cards stay as they were, so its facts and words do not change. Brent: "Top only".
+  5. **Brent approved merging PR 113 into `v2`** once its checks passed (pop-up, Dec 13: "Yes, merge it").
+- **Claude's fixes under rule #1, with no call to make:**
+  1. **One back link.** About, `/widget`, `/developers` and the holiday page had a teal "← Tonight's schedule"; the show pages have "‹ Tonight's schedule" in ink. All use the show pages' one now (`.back`, in `src/ui/kit.css`).
+  2. **The Extras row in the bar fades at its right edge** on a phone, so a name it cuts off reads as "more this way"; end padding lets the last name scroll clear. Its rules moved from `src/ui/kit.css` (which the homepage loads) to `src/ui/extras.css` (only Extras pages have the row).
+- **Weight.** The homepage went from 41,626 to 41,510 bytes compressed (490 left of 42,000): the Extras row's rules and the holiday page's old badge top left the shared stylesheet, and the back link joined it.
+- **Not changed.** Headings keep `main`'s words and case ("Put it in your calendar" next to "Coming Up"): words are `main`'s until the cutover. The real-iPhone Safari pass (D-38) is still open.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

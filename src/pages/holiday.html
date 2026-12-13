@@ -15,16 +15,18 @@
 <meta property="og:url" content="https://clubhousetonight.com/{{slug}}"><meta property="og:image" content="https://clubhousetonight.com/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
 {{ld}}
 <link rel="stylesheet" href="/assets/site.css?v={{build}}">
+<link rel="stylesheet" href="/assets/showpage.css?v={{build}}">
 <script src="/assets/site.js?v={{build}}" defer></script>
 </head>
-<body class="holiday" data-show="holiday">
+<body class="holiday showpg" data-show="holiday" style="--c1:#e8263f;--c2:#1c9a52">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{band}}
 {{header}}
 <main id="main">
 <div class="wrap top">
-<p class="eyebrow"><a class="txt" href="/" data-track="nav">← Tonight's schedule</a>{{updated}}</p>
-<div class="showtop"><span class="badge lg" style="--c1:#ffd25a;--c2:#ff4fae" aria-hidden="true">🎄</span><div><h1 class="title" data-fact="h1">{{h1}}</h1></div></div>
+<p class="eyebrow"><a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tonight's schedule</a>{{updated}}</p>
+<div class="hero"><h1 class="title" data-fact="h1">{{h1}}</h1></div>
 <p class="answer" data-fact="answer">{{answer}}</p>
 <p class="note" data-fact="slot">{{slot}}</p>
 </div>

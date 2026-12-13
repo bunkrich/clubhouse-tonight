@@ -1,11 +1,8 @@
 /* Clubhouse Tonight v2: what the holiday schedule shares with the show pages, and the card sections the utility pages
-   use. DESIGN.md section 4.7. A page top with a tile, the one-line answer, sections in cards, and Quick Answers as folds.
-   A show's own page and the WWHL page add src/ui/showpage.css (Afterglow step 6), which only they load.
+   use. DESIGN.md section 4.7. The one-line answer, sections in cards, and Quick Answers as folds.
+   A show's own page, the WWHL page and the holiday page add src/ui/showpage.css (Afterglow step 6; the holiday page
+   since the polish pass, D-40, for its top), which only they load.
    Built into /assets/site.css after schedule.css, whose .ep and .kv rules these add to. */
-.badge.lg{width:56px;height:56px;font-size:16px}.badge.lg.b4{font-size:13px}
-.showtop{display:flex;align-items:center;gap:14px;margin-top:8px}
-.showtop .title{margin:0}
-.showtop .full{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:-.015em}
 .answer{font-size:18px;line-height:1.4;margin-top:14px;max-width:60ch;text-wrap:pretty}
 .answer b{font-weight:700}
 .answer~.note{font-size:14px;color:var(--mute);margin-top:6px;max-width:60ch}

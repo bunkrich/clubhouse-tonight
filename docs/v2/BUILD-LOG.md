@@ -1723,3 +1723,36 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 
 
 **Dec 13, after Brent's answers:** yes to steps 7 and 8 and to G3 and #100; keep Jan 4. Merged in order: #107 (by the step 6 session), #108, then this PR; G3 as #110 into `main`; #100 into `v2` (the pre-flight's decision is D-37, the "Afterglow complete" record D-38). The routine wording is drafted in #111 as `docs/v2/ROUTINES-AT-CUTOVER.md`, because parity holds `docs/routines/` on `v2` to `main`'s bytes (its first push edited the routine files and failed parity, which is how this was found). Still open: Brent's polish pass (D-35), the real-iPhone pass and his yes on #111's words.
+
+---
+
+## The polish pass (D-35, D-40) — Dec 13, 2026
+
+- **Asked:** Brent, after step 8 merged: "do both" (the routines wording and the polish pass). PR 111 (the routines wording) had already merged with his yes in the other session, so this is the polish pass. Branch `afterglow-polish`, a draft PR into `v2`.
+- **How:** every page kind (17: home, a show page, WWHL, holiday, About, /me, /widget, /developers, 404, the beta page, the Extras hub, Iconic, Christmas, Trip Atlas, RHOBH season 1, the Watch guide, a franchise guide) screenshotted at 430, 1180 and 1920 px in dark and light (102 shots, in the git-ignored `.screenshots/polish/`). No page error and no sideways scroll anywhere. Brent had no list of his own ("Nothing, use your list"); he answered three calls in pop-ups.
+
+### What changed
+
+- **One back link.** About, `/widget`, `/developers` and the holiday page had a teal "← Tonight's schedule"; the show pages have "‹ Tonight's schedule" in ink. All use the show pages' one (`.back`, moved from `showpage.css` to `kit.css`). Parity lists the arrow on the three utility pages as a difference made on purpose (`_BACK` in `tests/parity/facts.py`).
+- **The Extras row in the bar** cut a name off at the right edge on a phone ("Ep"). It fades there now, and end padding lets the last name scroll clear. Its rules were in `kit.css`, which the homepage loads although it has no such row: they moved to `extras.css`.
+- **A quiet Tonight card fits what it holds** (Brent: "Shrink to fit"). It kept a two-show card's height (398 px) so the day strip stayed put, which left an empty patch of about 130 px under "Lands on Peacock".
+- **Every page top is left-aligned** (Brent: "All left-aligned"). The Extras hub, Iconic, Christmas and the Watch guide were centred. The hero keeps its size.
+- **The holiday page has the show pages' open top** (Brent: "Top only"): a festive red band (`#e8263f`) with a tree drawn in it seven times (a new `tree` icon in `looks.json`), and the title with no badge. It loads `showpage.css` for that. Its night cards, facts and words are unchanged. Its old badge-top rules left `show.css`.
+
+### Measured
+
+- Homepage (gzip, with its shared files): **41,510 of 42,000** (41,626 before; 490 left).
+- `site.css` 6,267 to 6,166; `showpage.css` 2,274 to 2,197; `extras.css` 5,529 to 5,639; the holiday page 3,967 to 4,067 (its band); RHOSLC's page 5,911, unchanged.
+- The holiday band's words measured with every show's band (`tests/test_show_tiles.py`, at 4.5 to 1).
+- `python3 build.py` passes. `python3 tests/parity/run.py`: PASS, zero differences in 13 cases, 398 files.
+
+### Tests
+
+- `tests/test_polish.py` (new, 6): the one back link on every page that has one, the shared rule, the left-aligned hero, the Extras row in `extras.css` and its fade.
+- `tests/test_show_tiles.py`: the holiday page's open top and tree band, and its band in the contrast tests. `tests/test_states.py`: a quiet card has no fixed height. `tests/test_looks.py`: 18 icons (tree). `tests/test_shows.py`: the holiday page loads `showpage.css`.
+
+### Seen, not changed
+
+- Headings keep `main`'s words and case ("Put it in your calendar" beside "Coming Up"): words are `main`'s until the cutover.
+- A full-page screenshot at 1920 px shows a hard edge in the background at 1,080 px. It is the fixed background layer in a screenshot taller than the window, not something a visitor sees.
+- Still open before the cutover: the real-iPhone Safari pass (D-38).

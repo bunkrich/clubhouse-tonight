@@ -1,8 +1,9 @@
-/* Clubhouse Tonight v2: a show's own page and the WWHL page (Afterglow step 6). DESIGN.md section 4.7.
+/* Clubhouse Tonight v2: a show's own page, the WWHL page and the holiday page's top (Afterglow step 6; D-40). DESIGN.md section 4.7.
    The top of the page is open, with no bubble: a band of the show's colour and its icon runs behind the header. The
    next episode's date sits in a 66px square tile. Coming Up and the season so far are one tile build. Section headings
    are plain text outside their cards. Built into /assets/showpage.css, which only these pages load (body.showpg), so a
-   short class name here restyles no other page. The holiday page keeps show.css's rules (in /assets/site.css). */
+   short class name here restyles no other page. The holiday page loads it too (polish pass, D-40), for its open top;
+   its night cards keep show.css's rules (in /assets/site.css). */
 .showpg{--bd1:22%;--bd2:8%;--bi:color-mix(in srgb,var(--c1) 70%,#000);--bo:.1;--ins:21px;--nb:var(--rline);--nsh:var(--rsh)}
 @media (prefers-color-scheme:dark){.showpg{--bd1:36%;--bd2:14%;--bi:#fff;--bo:1;--nb:rgba(255,255,255,.2);--nsh:inset 0 1px 0 rgba(255,255,255,.34),0 2.5px 0 rgba(0,0,0,.35),0 30px 60px -22px rgba(0,0,0,.8)}}
 @media (min-width:600px){.showpg{--ins:25px}}
@@ -34,9 +35,6 @@
 .showpg .top{padding-top:10px}
 .showpg .top>*{padding-inline:var(--ins)}
 .showpg .top>.eyebrow{padding-left:calc(var(--ins) - 6px)}
-.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;font-size:14px;font-weight:650;color:var(--ink);text-decoration:none}
-.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.back:hover{text-decoration:underline;text-underline-offset:3px}
 .hero .title{margin-top:6px;font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
 .hero .full{font-size:15px;font-weight:600;color:var(--mute);margin-top:4px}
 .showpg .answer{font-size:16px;line-height:1.5;margin-top:12px}
