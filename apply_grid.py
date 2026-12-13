@@ -102,6 +102,14 @@ class Skip(Exception):
     pass
 
 
+NO_NUMBER = "Bravo's grid has no WWHL episode number: never writes an empty one (the build would stop)"
+
+
+def _runtime_field(runtime, default):
+    """The runtime to write in a new row, or None to leave the field out (it's the default, or the grid doesn't say)."""
+    return None if runtime in (None, default) else runtime
+
+
 def _label_parts(label):
     parts = [p.strip() for p in label.split("·")]
     return parts
@@ -169,7 +177,7 @@ def add_episode(lines, item, data):
         raise Skip("the grid row has no time")
     label = f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else "")
     row = [night, g["time"], show, label, "ok", ""]
-    if g["runtime"] != reconcile.DEFAULT_RUNTIME:
+    if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
         row += [None, "", g["runtime"]]
     a, b = _block(lines, "const EPISODES = [")
     # keep the list in (date, time) order: insert after the last row that sorts before or with the new one
@@ -202,6 +210,8 @@ def edit_airing(lines, item, data):
     new = list(val)
     kind, g = item["kind"], item["grid"]
     if kind == "wwhl_number":
+        if g is None:
+            raise Skip(NO_NUMBER)
         new[0] = g
     elif kind == "wwhl_time":
         new[1] = g
@@ -224,7 +234,9 @@ def add_airing(lines, item, data):
     if find_airing(lines, night):
         raise Skip(f"WWHL already has an airing on {night}")
     g = item["grid"]
-    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if g["runtime"] != reconcile.WWHL_DEFAULT_RUNTIME else [])
+    if g["episode"] is None:
+        raise Skip(NO_NUMBER)
+    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
     entry = f'"{night}":' + _air_text(val)
     a, b = _airings_range(lines)
     key_re = re.compile(r'"(\d{4}-\d{2}-\d{2})":\[[^\]]*\]')
@@ -283,11 +295,11 @@ def expected_change(before, item):
     elif kind == "missing_episode":
         show = item["key"].split("|", 2)[2]
         row = [night, g["time"], show, f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else ""), "ok", ""]
-        if g["runtime"] != reconcile.DEFAULT_RUNTIME:
+        if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
             row += [None, "", g["runtime"]]
         d["EPISODES"].append(row)
     elif kind == "wwhl_missing":
-        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if g["runtime"] != reconcile.WWHL_DEFAULT_RUNTIME else [])
+        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
     else:
         a = d["WWHL"]["airings"][night]
         if kind == "wwhl_number":
@@ -424,7 +436,7 @@ def _short(v):
         if "season" in v:
             bits.append(f"S{v['season']} E{v['episode']}")
         if "episode" in v and "season" not in v:
-            bits.append(f"E{v['episode']}")
+            bits.append("no number" if v["episode"] is None else f"E{v['episode']}")
         if v.get("title"):
             bits.append(v["title"])
         if v.get("runtime") is not None:
