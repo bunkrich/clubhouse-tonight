@@ -208,13 +208,18 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - Yellow show tiles (Below Deck, Wife Swap, Vanderpump Rules, RHUGT) stay yellow (D-18).
 
 ### 4.7 Show pages and the WWHL page
-- Top: the tile, the fan name big, the full name under it, then the one-line answer. A second, smaller line holds the caveat (for WWHL: Bravo moves it around).
-- The next-up card carries its own date and time, then the title, then Peacock. It is lit in the show's colours.
-- Lists use a date rail: the weekday and date in their own narrow column, then the time, title and text.
+Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/showpage.css`, which only a show's page and the WWHL page load (`body.showpg`). The holiday schedule keeps `src/ui/show.css`.
+- **The top is open, with no bubble.** A band of the show's colour runs behind the header and fades out down the page; the show's icon is scattered across it seven times, in faint white in dark mode and the show's colour, darker, in light. The top bar over it has a dark fade in dark mode, and its logo word turns a lighter pink to lilac (`#ffb6e0` to `#dccbff`): without both, the logo word measured as low as 2.3 to 1 on the band.
+- **The top is inset as if it sat in a bubble.** The back link ("‹ Tonight's schedule"), the fan name (40 px, 800), the full name, the one-line answer and the notes line up with the text inside the cards below (21 px in, 25 px from 600 px).
+- **The next-up card** is plain glass with a touch of the show's colour, no coloured frame and no glow. The date sits in a 66 px square tile (weekday, day, month); the card's line beside it says the time, and the date in full for screen readers. Then the title with its season pill after the words, the summary, and Peacock. The coming pill on it is the small one, with no play triangle.
+- **Section headings** are plain text above their card or tiles, with no colour bar, lined up with the tile text.
+- **One tile build** for Coming Up and the season so far (and the drawer's rows): the weekday over the date, centred in a 44 px column, the show's colour in a 3 px bar (glowing faintly in dark mode), the time line, then the title with its season pill. The summary runs the full width under it. A night Bravo has not listed has a dashed edge.
+- **Watch on an aired tile** is the small pill: 22 px tall, 10.5 px words, a 44 px tap area, top right, inside the row height.
+- **WWHL** is the same build in its cyan. A late-night airing reads "Late night · airs Mon 3:00 AM ET": the tile beside it already names the night.
 - "Guests not announced yet" is quieter than a real guest list. The guest-type pill follows the names.
-- Long lists show the newest few; the rest sit in a drawer whose rows look identical.
+- Long lists show the newest few; the rest sit in a drawer whose rows are the same tiles.
 - **A list never repeats the next-up card.**
-- Quick Answers are folds, 14 px apart at every width.
+- Quick Answers are folds in one card, under a plain heading.
 
 ### 4.8 Extras
 - The hub and guides use the editorial hero: centred, a big headline with one pink-to-violet word.

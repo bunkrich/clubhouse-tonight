@@ -479,3 +479,15 @@ These are Claude's calls on things the documents did not settle. R-01 and R-02 c
 - Wrote `docs/v2/PLAN.md` and this file. No product code was written.
 
 **Not tested.** See PLAN section 12. The main ones: the frozen-clock shims are a design, not a prototype; the 36,000-byte homepage budget and the Lighthouse targets can't be measured until pages exist; the cost-log backfill has only been tried on one run; and whether NBCUniversal's press site is readable by the AI is unknown.
+
+### D-36. Afterglow step 6: the show pages (Dec 13, 2026)
+
+- **How it was asked.** Brent, after step 5 merged: "start step 6". The step's rules are the Afterglow plan's, written before Brent picked the look (D-30), and the approved Show and WWHL mockups.
+- **Decision.**
+  1. **The top of a show page is open, with no bubble.** A band of the show's colour and its icon pattern runs behind the header. The top bar has a dark fade behind it in dark mode and the logo word uses a lighter pink to lilac (`#ffb6e0` to `#dccbff`).
+  2. **The next-episode date sits in a 66 px square tile.** Coming Up and the season so far use one tile build.
+  3. **WWHL is the show page build in cyan.** A late-night airing reads "Late night · airs Mon 3:00 AM ET".
+  4. **Section headings are plain text** with no colour bar.
+  5. **Watch on an aired tile** is 22 px tall with 10.5 px words and a 44 px tap area, inside the row height. The day and date are centred in their column.
+  6. Work as a draft PR (`afterglow-6-shows`) into `v2`, inside every size budget, merged only with Brent's yes (D-33). No fine-tuning before step 8 (D-35).
+- **Not decided.** Everything listed under "Claude's calls" in the build log's step 6 entry.

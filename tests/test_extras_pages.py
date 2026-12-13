@@ -485,7 +485,7 @@ class EachRuleCanFail(Site):
         built = self.page("sw.js")
         shared = json.loads(re.search(r"const SHARED=(\[.*?\]);", built).group(1))
         self.assertEqual([u for u in shared if "extras" in u or "trips" in u], [], "nobody downloads Trip Atlas to read tonight's schedule")
-        self.assertEqual(len(shared), 5)   # site.css, site.js, show.js, and the homepage's own home.css and home.js (Afterglow step 4)
+        self.assertEqual(len(shared), 6)   # site.css, site.js, show.js, the homepage's own home.css and home.js (Afterglow step 4), and the show pages' showpage.css (step 6)
 
     def test_n08_a_peacock_button_that_reports_nothing(self):
         with self.changed(XMAS, self.swap(' data-track="peacock"', "")):

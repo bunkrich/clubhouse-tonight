@@ -739,8 +739,9 @@ def rolling(html):
 # Words that are labels on a v1 show page, not facts (everything else in <main> must be read by the reader above).
 V1_SHOW_PARTS = lambda k: "badge" in k.classes or "cta" in k.classes
 V1_SHOW_LABELS = {"·", ":", ".", "From", "Bravo's official cast announcement", "More Bravo Schedules", "Show Schedules", "Not listed yet", "Usual:", "Guests:"}
-# Words that are labels on a v2 show page.
-V2_SHOW_LABELS = {"·", ":", ".", "From", "← Tonight's schedule", "Tonight's full Bravo lineup", "Not listed yet"}
+# Words that are labels on a v2 show page. A show page's back link lost its "←" in Afterglow step 6 (its chevron is an
+# svg, aria-hidden); the holiday page's still has it.
+V2_SHOW_LABELS = {"·", ":", ".", "From", "Tonight's schedule", "← Tonight's schedule", "Tonight's full Bravo lineup", "Not listed yet"}
 V2_SHOW_LINKS = {
     "/": "v2's bar and footer link home, and so does the line above the show's name; v1 linked home from its bar and its lineup button",
 }
