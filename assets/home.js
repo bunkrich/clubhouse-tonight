@@ -164,7 +164,7 @@ acts(a.pkurl ? pkStatus(live, a.pkurl, d, a.show + " After Show") : `<a class="t
 });
 });
 const byTime = (a, b) => a[1].localeCompare(b[1]);
-const first = E.map(e => e[0]).sort()[0];
+const first = D.FIRST || E.map(e => e[0]).sort()[0];   // the night tracking began: the build sends it, since it trims older nights (step 8)
 const none = (night, t0) => night < (first || t0) ? "Not tracked yet" : night <= D.LISTED_THROUGH ? "Nothing new" : "Not listed yet";
 const showsOn = (d, pk7, now) => {
 const eps = (pk7 ? E.filter(e => e[6] !== "streaming" && dropOf(e) === d) : E.filter(e => e[0] === d)).sort(byTime), w = wwFor(pk7 ? addDays(d, -1) : d, now);

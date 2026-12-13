@@ -108,7 +108,7 @@ class TheBuiltPage(unittest.TestCase):
     def test_the_data_the_browser_gets_is_the_data_the_week_needs_and_no_more(self):
         box = json.loads(re.search(r'<script type="application/json" id="ct-data">(.*?)</script>', PAGE, re.S).group(1))
         self.assertEqual(sorted(box), ["D", "day", "pages", "sig"])
-        self.assertEqual(sorted(box["D"]), ["AFTERSHOWS", "EPISODES", "FULL", "GRID", "LISTED_THROUGH", "SHOWS", "SKIPS", "UPDATED", "WWHL"])
+        self.assertEqual(sorted(box["D"]), ["AFTERSHOWS", "EPISODES", "FIRST", "FULL", "GRID", "LISTED_THROUGH", "SHOWS", "SKIPS", "UPDATED", "WWHL"])
         self.assertEqual(box["day"], "2026-12-08")
 
     def test_headings_step_down_one_level_at_a_time(self):
