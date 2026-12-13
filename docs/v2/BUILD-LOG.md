@@ -1556,7 +1556,7 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 
 ## Afterglow step 6 of 8: the show pages (Dec 13, 2026)
 
-- **Branch / PR:** `afterglow-6-shows` into `v2`, a draft PR, branched off `v2` at `b7a7a3f` (step 5 merged). `main` had no commits `v2` lacked, so nothing was merged first.
+- **Branch / PR:** `afterglow-6-shows` into `v2`, draft PR #107, branched off `v2` at `b7a7a3f` (step 5 merged). `main` had no commits `v2` lacked, so nothing was merged first.
 - **Scope:** the plan's step 6 rules (D-36): every show's page and `/wwhl`. The holiday schedule is unchanged. No feed, no address and no fact changed; two wordings changed and parity is told they are the same (below). Built without fine-tuning, per D-35.
 
 ### What was built
