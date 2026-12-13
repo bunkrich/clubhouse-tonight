@@ -200,7 +200,7 @@ def franchise(data, key, premieres):
         "seasons": n_s, "episodes": x["episodes"], "episodes_fmt": N(x["episodes"]), "hours_fmt": H(x["hours"]),
         "rec_episodes_fmt": N(x["rec_episodes"]), "rec_hours_fmt": H(x["rec_hours"]),
         "start": start, "why": x["start"]["reason"],
-        "other": {"season": other["season"], "reason": other["reason"], "start": "s1" if other["season"] == 1 and start > 1 else "rec"} if other else None,
+        "other": {"season": other["season"], "reason": other["reason"], "plan": other["season"] == 1} if other else None,   # the planner starts at Season 1 or at the recommended season, nowhere else
         "eras": [{"name": e["name"], "from": e["from"], "to": e["to"]} for e in x["eras"]],
         "rows": [{"season": s["season"], "year": s["year"], "episodes": s["episodeCount"], "hours": f'{s["episodeCount"] * s["streamMinEst"] / 60:.1f}',
                   "start": s["season"] == start, "star": s["season"] in x["stars"], "partial": bool(s["partial"])} for s in x["seasons"]],

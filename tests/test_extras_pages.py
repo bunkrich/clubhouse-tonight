@@ -421,6 +421,9 @@ class WatchGuideAsBuilt(Site):
             titles.add(re.search(r"<title>(.*?)</title>", page).group(1))
             hrefs = [a.get("href") for a in root.walk(False) if a.tag == "a" and a.get("href")]
             self.assertIn(f"/extras/watch/?f={f['k']}&start=rec#plan", hrefs, "Plan it opens the planner on this franchise")
+            alt = (f.get("alt") or {}).get("season")   # the planner starts at the recommended season or at Season 1, nowhere else
+            self.assertEqual(f"/extras/watch/?f={f['k']}&start=s1#plan" in hrefs, alt == 1, f"{f['k']}: the other way in (season {alt}) offers a plan the planner cannot make")
+            self.assertEqual(sum(h.endswith("#plan") for h in hrefs), 2 if alt == 1 else 1, f["k"])
             ids = {n.get("id") for n in root.walk(False) if n.get("id")}
             self.assertTrue({f"season-{s[0]}" for s in f["s"]} <= ids, f"{f['k']}: every season's row can be linked to")
             for h in hrefs:
@@ -723,8 +726,40 @@ TRIP_PLAN = r"""[
 ]"""
 
 
+TRIP_TURN = r"""[
+  ["as it opens", function(){}, look],
+  ["on its side", function(){shape(900,300)}, look],
+  ["upright again", function(){shape(400,530)}, look],
+  ["on its side twice", function(){shape(900,300)}, look],
+  ["upright twice", function(){shape(400,530)}, look],
+  ["after a zoom", function(){q("#zin").click()}, look],
+  ["zoomed, on its side", function(){shape(900,300)}, look],
+  ["zoomed, upright", function(){shape(400,530)}, look]
+]"""
+TRIP_TURN_HELP = r"""
+  function shape(w,h){var m=q("#map");m.style.cssText="width:"+w+"px;height:"+h+"px;max-width:none;min-height:0;max-height:none"}
+  function look(){var b=[].map.call(d.querySelectorAll("#cols .yr i"),function(i){return Math.round(i.getBoundingClientRect().bottom)});
+    return JSON.stringify({view:q("#map").getAttribute("viewBox").split(" ").map(Number),busiest:d.querySelectorAll("#cols .yr.busiest").length,feet:b.filter(function(x,i){return b.indexOf(x)===i}).length})}
+"""
+
+
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class TripAtlasInABrowser(Site):
+    def test_turning_the_phone_and_back_gives_the_same_map(self):
+        """The map was fitted to its new shape from the already fitted view, so every turn zoomed it further out."""
+        v = {k: json.loads(x["note"])["view"] for k, x in visit(TRIPS, TRIP_TURN, TRIP_TURN_HELP).items()}
+        near = lambda a, b: self.assertLess(max(abs(x - y) for x, y in zip(v[a], v[b])), 0.5, f"{a}: {v[a]}, {b}: {v[b]}")
+        self.assertNotEqual(v["on its side"], v["upright again"], "the map never changed shape, so this proves nothing")
+        near("upright again", "upright twice")
+        near("on its side", "on its side twice")
+        self.assertLess(v["after a zoom"][2], v["upright twice"][2])
+        near("after a zoom", "zoomed, upright")
+
+    def test_the_busiest_year_stands_on_the_same_line_as_the_others(self):
+        s = json.loads(visit(TRIPS, TRIP_TURN, TRIP_TURN_HELP)["as it opens"]["note"])
+        self.assertGreaterEqual(s["busiest"], 1)
+        self.assertEqual(s["feet"], 1, "every bar's foot is at one height")
+
     @classmethod
     def setUpClass(cls):
         cls.v = {k: dict(s, state=json.loads(s["note"])) for k, s in visit(TRIPS, TRIP_PLAN, TRIP_HELP).items()}

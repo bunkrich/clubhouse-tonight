@@ -375,6 +375,19 @@ Claude recommended these; Brent agreed to all nine.
 
 ---
 
+### D-36. Afterglow step 6: the show pages (Dec 13, 2026)
+
+- **How it was asked.** Brent, after step 5 merged: "start step 6". The step's rules are the Afterglow plan's, written before Brent picked the look (D-30), and the approved Show and WWHL mockups.
+- **Decision.**
+  1. **The top of a show page is open, with no bubble.** A band of the show's colour and its icon pattern runs behind the header. The top bar has a dark fade behind it in dark mode and the logo word uses a lighter pink to lilac (`#ffb6e0` to `#dccbff`).
+  2. **The next-episode date sits in a 66 px square tile.** Coming Up and the season so far use one tile build.
+  3. **WWHL is the show page build in cyan.** A late-night airing reads "Late night · airs Mon 3:00 AM ET".
+  4. **Section headings are plain text** with no colour bar.
+  5. **Watch on an aired tile** is 22 px tall with 10.5 px words and a 44 px tap area, inside the row height. The day and date are centred in their column.
+  6. Work as a draft PR (`afterglow-6-shows`) into `v2`, inside every size budget, merged only with Brent's yes (D-33). No fine-tuning before step 8 (D-35).
+  7. **Answered one at a time in pop-ups after PR 107 opened (Dec 13), all as built:** the two changed wordings ("Late night · airs", a capital on the card's line) stay, and parity reads v1's words as the same; the site's words stay ("Coming Up", "Season 7 So Far", "Tonight's schedule", "Watch on Peacock"), with no "Season 7" or "Airing now" pills; the card's Peacock drop stays the small coming pill, not a gold-dot line; the light-mode date tile is a pale tint of the show's colour (the bright tile is dark mode's); the "Updated" pill sits on a solid backing on show pages; the holiday page stays as it is; "Tonight" stays visible on a card whose line starts with it.
+- **Not decided.** Merging PR 107 into `v2`.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.
@@ -479,16 +492,3 @@ These are Claude's calls on things the documents did not settle. R-01 and R-02 c
 - Wrote `docs/v2/PLAN.md` and this file. No product code was written.
 
 **Not tested.** See PLAN section 12. The main ones: the frozen-clock shims are a design, not a prototype; the 36,000-byte homepage budget and the Lighthouse targets can't be measured until pages exist; the cost-log backfill has only been tried on one run; and whether NBCUniversal's press site is readable by the AI is unknown.
-
-### D-36. Afterglow step 6: the show pages (Dec 13, 2026)
-
-- **How it was asked.** Brent, after step 5 merged: "start step 6". The step's rules are the Afterglow plan's, written before Brent picked the look (D-30), and the approved Show and WWHL mockups.
-- **Decision.**
-  1. **The top of a show page is open, with no bubble.** A band of the show's colour and its icon pattern runs behind the header. The top bar has a dark fade behind it in dark mode and the logo word uses a lighter pink to lilac (`#ffb6e0` to `#dccbff`).
-  2. **The next-episode date sits in a 66 px square tile.** Coming Up and the season so far use one tile build.
-  3. **WWHL is the show page build in cyan.** A late-night airing reads "Late night · airs Mon 3:00 AM ET".
-  4. **Section headings are plain text** with no colour bar.
-  5. **Watch on an aired tile** is 22 px tall with 10.5 px words and a 44 px tap area, inside the row height. The day and date are centred in their column.
-  6. Work as a draft PR (`afterglow-6-shows`) into `v2`, inside every size budget, merged only with Brent's yes (D-33). No fine-tuning before step 8 (D-35).
-  7. **Answered one at a time in pop-ups after PR 107 opened (Dec 13), all as built:** the two changed wordings ("Late night · airs", a capital on the card's line) stay, and parity reads v1's words as the same; the site's words stay ("Coming Up", "Season 7 So Far", "Tonight's schedule", "Watch on Peacock"), with no "Season 7" or "Airing now" pills; the card's Peacock drop stays the small coming pill, not a gold-dot line; the light-mode date tile is a pale tint of the show's colour (the bright tile is dark mode's); the "Updated" pill sits on a solid backing on show pages; the holiday page stays as it is; "Tonight" stays visible on a card whose line starts with it.
-- **Not decided.** Merging PR 107 into `v2`.
