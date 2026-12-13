@@ -1642,6 +1642,8 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **Leaks:** `git diff` against `v2`: every page that is not a show page differs only in its build ID; `assets/site.js` is byte for byte the same; `assets/site.css` only lost the moved rules. The holiday page looks as before (screenshot).
 - **Screenshots** (in `.screenshots/afterglow-6/`, not committed): `/rhoslc`, `/wwhl`, `/rhony`, `/rhonj` and `/holiday-schedule` at 430, 1180 and 1920 px, light and dark, clock fixed at Mon Dec 14, 10 AM ET; compared with the canvas's Show and WWHL mockups.
 
+- **After merging `v2` in** (PR 106, the audit fixes, landed after this branch was cut): `python3 build.py` passes, 1,063 tests pass (1 skipped, as on `v2`), parity zero differences in 13 cases.
+
 ### Found on the way
 
 - The time in a list tile first kept the site's 15.5 px air-time size and wrapped WWHL's late-night line badly. It now takes the line's size.
