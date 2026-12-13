@@ -86,16 +86,17 @@
     const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}` + (s[5] ? `;--n1:${s[5]}` : ""); };
     const badge = (n, own) => { const c = sh(n)[0]; return `<span class="badge${c.length > 3 ? " b4" : ""}"${own ? ` style="${vars(n)}"` : ""} aria-hidden="true">${esc(c)}</span>`; };
     const full = n => fn(n) !== n ? `<p class="full" data-fact="full">${esc(fn(n))}</p>` : "";
-    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">${ICO.list}All episodes</a>` : "";
-    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">${ICO.list}All guests</a>`;
+    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">Show page</a>` : "";
+    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">Show page</a>`;
     const acts = h => h ? `<div class="acts">${h}</div>` : "";
     const facts = h => h ? `<p class="facts">${h}</p>` : "";
+    const gd = h => `<p class="facts gd">${h}</p>`;      // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
 
     // ---- Peacock (DESIGN 4.2: three states, one look each). Only real links from the data; no link, no button. ----
     const peacockUrl = (show, ep) => ep || sh(show)[4] || "";
     const dropOf = e => e[6] && e[6] !== "streaming" ? e[6] : addDays(e[0], 1);
     const pkLive = (u, name, plain) => u ? `<a class="pk live" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch on Peacock: ${esc(name)}">${PLAY}Watch on Peacock</a>` : plain ? `<span class="nolink" data-fact="pk">On Peacock now</span>` : "";
-    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">${ICO.play}Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
+    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
     /* Bravo view: when does this land on Peacock? early is the row's own Peacock field: "", a date, or "streaming". */
     const pk = (d, show, early, ep, name, now) => {
       const u = peacockUrl(show, ep);
@@ -124,7 +125,7 @@
     const row = o => {
       const id = "p" + (++rid), long = o.title.replace(/&[^;]+;/g, "x").length > 20;
       return `<div class="row" style="${vars(o.show)}" data-facts="${o.kind}"><button type="button" aria-expanded="false" aria-controls="${id}" data-track="row_open">` +
-        (o.tm == null ? "" : `<span class="tm${o.word ? " w" : ""}">${icon(o.show)}${o.tm}</span>`) +
+        (o.tm == null ? icon(o.show) : `<span class="tm${o.word ? " w" : ""}">${icon(o.show)}${o.tm}</span>`) +
         `<span class="what"><b${long ? ' class="ln"' : ""} data-fact="show">${o.title}</b> <span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
         `<div class="panel" id="${id}">${o.panel}</div></div>`;
     };
@@ -181,7 +182,7 @@
       return row({
         kind: "ep", show: e[2], title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: qpill(e[4]),
         panel: full(e[2]) + syn(e) +
-          facts(`<span data-fact="aired">${e[6] ? "Early drop · airs on Bravo" : aired ? "Aired on Bravo" : "Airs on Bravo"} ${dow(e[0])} ${t12(e[1])}${e[1] ? " ET" : ""}</span>`) +
+          gd(`<span data-fact="aired">${e[6] ? "Early drop · airs on Bravo" : aired ? "Aired on Bravo" : "Airs on Bravo"} ${dow(e[0])} ${t12(e[1])}${e[1] ? " ET" : ""}</span>`) +
           acts(pkStatus(live, peacockUrl(e[2], e[7]), drop, code(e)) + showLink(e[2])),
       });
     };
@@ -196,7 +197,7 @@
       const live = isLive(d, now);
       return row({
         kind: "as", show: a.show, title: esc(a.show) + " After Show", sub: line("On Peacock the morning after " + esc(a.show)), pill: qpill(a.st),
-        panel: facts(`<span data-fact="aired">Online ${dow(addDays(d, -1))} ${t12(a.time)}${a.time ? " ET" : ""}</span>${okPill(a.st)}`) +
+        panel: gd(`<span data-fact="aired">Online ${dow(addDays(d, -1))} ${t12(a.time)}${a.time ? " ET" : ""}</span>${okPill(a.st)}`) +
           acts(a.pkurl ? pkStatus(live, a.pkurl, d, a.show + " After Show") : `<a class="txt" href="${esc(a.url)}" data-fact="online">Where to watch</a>`),
       });
     });

@@ -345,6 +345,34 @@ Claude recommended these; Brent agreed to all nine.
   3. **Where: "Every page".** The homepage, the show pages, WWHL, Extras, About and the rest get the same tab bar on phones. Desktop gets no tab bar: the header carries the links, with a labelled More.
   4. **The swipe between nights: a later feature.** Brent's words: "can we mark it as a feature for later, so build it for that feature to be added later cleanly". Step 4 does not build it. What it leaves ready: one function, `goNight(id)` in `src/ui/home.js`, is the only place that moves the page to a night. The day strip and the Past 7 days link both go through it, so a swipe only has to call it. It is logged in Notion as an idea.
 - **Not decided.** Everything listed under "Claude's calls" in the build log's step 4 entry: the Bravo / Peacock switch showing in the top bar on the homepage only; which links the More sheet holds and their words; no header link for Sources or Lineup; the tab bar turning into header links at 900 px; 11 px tab labels; the logo's second word in colour; moving the homepage-only styles into their own file to stay inside the size budgets. Steps 3 and 4 need a real iPhone before they merge (the build plan's own note).
+
+### D-33. Afterglow steps 1 to 4 merge into `v2` (Dec 12, 2026)
+
+- **How it was asked.** Brent told Claude to merge the four Afterglow draft PRs.
+- **Decision.** PRs 94, 95, 98 and 103 were merged into `v2` in stack order on Dec 12 (v2 at `b2dfd20`). This replaces "nothing merges before the cutover" (D-30) for Afterglow: a step's PR merges into `v2` once Brent says yes to that PR. Nothing Afterglow goes to `main` before the cutover. By merging, Claude's calls on PR 103 went in as built; Brent can still ask for any of them to change.
+- **Not decided.** The real-iPhone look at the tab bar, the More sheet and the ring is still Brent's to do.
+
+### D-34. Afterglow step 5: the Peacock view (Dec 12, 2026)
+
+- **How it was asked.** Brent's message starting step 5, with his decisions already made.
+- **Decision.**
+  1. **Peacock rows** use the same build as the show row, with no time and no colour bar. The icon sits at the left.
+  2. **Every Peacock row starts closed.**
+  3. **An open row** has the arrow flipped up, the summary, the Peacock line with a small gold dot (secondary text colour, for contrast), and small pills: Show page and Watch on Peacock (30 px tall, 44 px tap area). No calendar pill.
+  4. **Gold only ever means Peacock.** The main Peacock button keeps its soft gold glow; no other new glows.
+  5. Work as a draft PR (`afterglow-5-peacock`) into `v2`, inside every size budget, merged only with Brent's yes.
+  6. **Answered in the pop-up after the PR opened (Dec 12):** the Peacock line keeps the row's own words ("Aired on Bravo Sun 8:00 PM ET") with the gold dot in front; the small Watch on Peacock pill in an open row keeps the soft gold glow; the row's link pill says "Show page" everywhere, WWHL and the Bravo view included.
+  7. **Answered one at a time in pop-ups (Dec 12), all as built:** the small pills are used in the Bravo view's open rows too; the coming pill (`Peacock · Mon 6 AM`) has no play triangle, which is only for Watch; the icon is 24 px in a Peacock row and 20 px in the 7-day strip; Today's card in the Peacock view keeps its gold "Today" and its shows' colour ring; a WWHL row has no gold-dot line; and CLAUDE.md's merge rule stands (take `main`'s data, never its generated files over `v2`'s).
+  8. **Brent approved merging PR 105 into `v2`** once its checks pass (pop-up, Dec 12).
+  9. **Asked for while the PR's checks ran (Dec 12):** a card's edge light comes in softer under the mouse (now 0.7 s on a gentle ease-in-out; it leaves at 0.35 s); an open row gets more room around it (18 px below it, 16 px at the bottom of its panel); and opening a row animates its icon in a "cooler" way; and a quiet Today card (nothing new) gets more room at its bottom (16 px under its heading, was 12 px). How it looks is Claude's call. Brent's first look (Dec 13): the row jumped and moved down on a tap, and the animations needed work. So the row you tap never moves (the extra room is below it only), the panel grows open and shrinks closed, the time glides instead of hopping, and the icon's spin lost its overshoot. The edge light's 0.7 s fade-in is the one stated exception to DESIGN section 6's 0.2 to 0.35 s.
+- **Not decided.** Nothing left from step 5.
+
+### D-35. Polish in one pass after step 8 (Dec 13, 2026)
+
+- **How it was asked.** Brent, in chat during step 5's checks: "i think it would be better to finish all the steps then do a singel pass of everything".
+- **Decision.** Afterglow steps 6 to 8 are built as planned, without stopping to fine-tune looks and motion. Once step 8 is in `v2`, one polish pass goes over the whole site (spacing, motion, small looks), before the cutover.
+- **What stays from step 5's tweaks.** The four Dec 12 asks are in (D-34 point 9), with the opening made smooth so a tapped row no longer jumps. Anything more Brent noticed goes to the polish pass.
+
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)

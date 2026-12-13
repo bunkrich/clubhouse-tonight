@@ -369,14 +369,16 @@ class InABrowser(unittest.TestCase):
         self.assertEqual(after["cols"][:2], before["cols"][:2])
 
     def test_the_peacock_view_has_no_time_column(self):
+        """Step 5 (Brent, Dec 12): no time, no colour bar, the show's icon at the left (tests/test_peacock_rows.py has the rest)."""
         seen = self.look("real", 430, start="/?view=peacock")["closed"]
         self.assertTrue(seen["nopk"])
         some = [r for c in seen["days"] for r in c["rows"]]
         self.assertGreater(len(some), 2)
         for r in some:
             self.assertEqual(len(r["cols"]), 3, r["name"])
-            self.assertEqual((r["cols"][0], r["cols"][2], r["barw"]), (3, 18, 3), r["name"])
-            self.assertIsNone(r["icon"], r["name"] + ": no time column, so no icon above it")
+            self.assertEqual((r["cols"][0], r["cols"][2], r["barw"]), (24, 18, None), r["name"])
+            self.assertTrue(r["icon"], r["name"] + ": no time column, so the icon sits at the left")
+            self.assertIsNone(r["tmx"], r["name"])
         self.assertFalse(seen["sideways"])
 
     def test_the_7_day_strip_puts_the_time_on_a_line_of_its_own(self):
