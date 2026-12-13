@@ -490,4 +490,5 @@ These are Claude's calls on things the documents did not settle. R-01 and R-02 c
   4. **Section headings are plain text** with no colour bar.
   5. **Watch on an aired tile** is 22 px tall with 10.5 px words and a 44 px tap area, inside the row height. The day and date are centred in their column.
   6. Work as a draft PR (`afterglow-6-shows`) into `v2`, inside every size budget, merged only with Brent's yes (D-33). No fine-tuning before step 8 (D-35).
-- **Not decided.** Everything listed under "Claude's calls" in the build log's step 6 entry.
+  7. **Answered one at a time in pop-ups after PR 107 opened (Dec 13), all as built:** the two changed wordings ("Late night · airs", a capital on the card's line) stay, and parity reads v1's words as the same; the site's words stay ("Coming Up", "Season 7 So Far", "Tonight's schedule", "Watch on Peacock"), with no "Season 7" or "Airing now" pills; the card's Peacock drop stays the small coming pill, not a gold-dot line; the light-mode date tile is a pale tint of the show's colour (the bright tile is dark mode's); the "Updated" pill sits on a solid backing on show pages; the holiday page stays as it is; "Tonight" stays visible on a card whose line starts with it.
+- **Not decided.** Merging PR 107 into `v2`.

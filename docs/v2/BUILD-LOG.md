@@ -1573,6 +1573,8 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 
 ### Claude's calls (not Brent's decisions)
 
+Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-36 point 7).
+
 - **Every fact keeps its words.** The mockups say "Coming up", "Recently aired", "‹ Tonight" and "Watch"; the pages keep "Coming Up", "Season 7 So Far", "Tonight's schedule" and "Watch on Peacock", and the slot line stays a plain note, not the mockup's caps line over the name. The mockup's "Season 7" and "Airing now" pills are not built: they would be new facts.
 - **Two wordings changed, with parity told they match:** a list's "Late Sun · airs Mon 3:00 AM ET" is now "Late night · airs Mon 3:00 AM ET" (the plan's rule; the tile names the night), and the card's "late night, airs" and "time TBA" start with a capital ("Late night · airs", "Time TBA") now that the date before them is in the tile. `say()` in `src/checks/page_facts.py` reads both as v1's words. That is a loosened comparison, so it needs Brent's yes.
 - **The card's Peacock line** is the small coming pill (`Peacock · Thu 6 AM`, no triangle), not the mockup's gold-dot line.
