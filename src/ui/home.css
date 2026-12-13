@@ -11,6 +11,7 @@
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
 .day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
 .day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
+.day.now.none>header{padding-bottom:16px}                     /* a quiet Tonight card: as much room under the big word as above the date (Brent, Dec 12) */
 /* ---------- the Tonight card (Afterglow step 3, D-31; DESIGN 4.5) ----------
    The card wears the colours of the shows on it, handed over in its style: --a1 and --a2 are the first and the last show's
    everyday colour, --b1 and --b2 the same two as dark draws them (the neon colour), --ring every show's.
@@ -66,8 +67,8 @@
 /* ---------- the show row (Afterglow step 2, D-30) ----------
    time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
    The row wears a wash of the show's colour that fades from left to right, and its panel opens inside it.
-   The bar is the button's ::before; the time is moved in front of it (order), so a row with no time column
-   (the Peacock view) needs no rule of its own beyond its columns. */
+   The bar is the button's ::before; the time is moved in front of it (order). The Peacock view's row (step 5) has
+   no time and no bar: its icon sits at the left. */
 .row{margin-top:10px;border:1px solid var(--rline);border-radius:18px;background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
 .row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:62px 3px minmax(0,1fr) 18px;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 12px 9px 16px;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .row>button::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1)}
@@ -88,11 +89,25 @@
 [aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
 .what .st{margin-top:5px}
 .row .chev{width:18px;height:18px;color:var(--mute)}
-.panel{display:none;padding:4px 16px 12px}
-[aria-expanded=true]+.panel{display:block}
-/* an opening panel fades and settles in (reduced motion turns it off: see motion) */
-[aria-expanded=true]+.panel{transition:opacity .35s var(--ease),translate .35s var(--ease)}
-@starting-style{[aria-expanded=true]+.panel{opacity:0;translate:0 -8px}}
+/* A row opens and closes smoothly: its panel grows from nothing and shrinks back (where the browser can animate to
+   "auto"; elsewhere it simply appears). The row you tapped never moves: the extra room an open row gets is below it. */
+.row{transition:margin-bottom .35s var(--ease)}
+.row:has(>[aria-expanded=true]){margin-bottom:18px}
+.panel{display:none;height:0;opacity:0;padding:0 16px;overflow:clip;overflow-clip-margin:8px;transition:height .35s var(--ease),padding .35s var(--ease),opacity .25s var(--ease),display .35s allow-discrete}
+[aria-expanded=true]+.panel{display:block;height:auto;opacity:1;padding:4px 16px 16px}
+@starting-style{[aria-expanded=true]+.panel{height:0;opacity:0;padding-block:0}}
+/* opening a row (Brent, Dec 12): the show's icon turns in and flares in its colour as it lands, with no overshoot; in
+   the Bravo view the space it takes above the time grows, so the time glides up instead of hopping. The panel's lines
+   rise in one after another. Reduced motion turns it all off. */
+[aria-expanded=true] .si{animation:pop .5s var(--ease) both,flare .9s ease-out}
+.row .tm>.si{height:0;margin:0;transition:height .35s var(--ease),margin .35s var(--ease),display .35s allow-discrete}
+.big .row .tm>.si,.row>[aria-expanded=true]>.tm>.si{height:20px;margin-bottom:5px}
+@starting-style{.row>[aria-expanded=true]>.tm>.si{height:0;margin-bottom:0}}
+@keyframes pop{from{opacity:0;scale:.5;rotate:-25deg}}
+@keyframes flare{30%{filter:drop-shadow(0 0 9px var(--c1)) drop-shadow(0 0 3px var(--c1))}}
+[aria-expanded=true]+.panel>*{animation:rise .4s var(--ease) both}
+[aria-expanded=true]+.panel>:nth-child(2){animation-delay:.05s}[aria-expanded=true]+.panel>:nth-child(3){animation-delay:.1s}[aria-expanded=true]+.panel>:nth-child(n+4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;translate:0 6px}}
 .panel .full{font-weight:700;margin-bottom:4px}
 .panel p{font-size:13px;line-height:1.5;color:var(--mute);max-width:64ch}
 /* On a wash, a see-through pill and a coloured link lose contrast (N20). So in a row a pill sits on a solid fill with
@@ -101,8 +116,17 @@
 .row .st.ok{box-shadow:inset 0 0 0 9em var(--ok-bg)}.row .st.chk{box-shadow:inset 0 0 0 9em var(--bad-bg)}
 .row .pk:not(.live){box-shadow:inset 0 0 0 9em var(--card2)}
 .row .txt{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);background:color-mix(in srgb,var(--c1) 14%,transparent);font-size:12.5px;font-weight:650;color:var(--ink);text-decoration:none}
-.row .txt::after{content:"";position:absolute;inset:-7px 0}   /* the pill is 30px tall; its tap area is 44px */
-.nopk .row>button{grid-template-columns:3px minmax(0,1fr) 18px}   /* Peacock view: every drop is 6:00 AM, so no time column */
+/* a row's actions are small pills, 30px tall with a 44px tap area: Show page, and the Peacock pill (step 5). Watch keeps its gold and its soft glow */
+.row .pk{min-height:30px;padding:0 12px;gap:6px;font-size:12.5px}
+.row .txt::after,.row .pk::after{content:"";position:absolute;inset:-7px 0}
+/* the Peacock line in an open Peacock row: the small gold dot, secondary text */
+.gd{display:block;font-size:12.5px;line-height:1.4}                 /* a block, so the dot stays with the first word when the line wraps */
+.gd::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
+.gd .st{margin-left:8px}
+/* Peacock view: every drop is 6:00 AM, so no time column, and no bar. The show's icon sits at the left. */
+.nopk .row>button{grid-template-columns:24px minmax(0,1fr) 18px}
+.nopk .row>button::before{display:none}
+.row>button>.si{display:block;width:24px;height:24px;margin:0}
 /* the Tonight card, on a night with fewer than 4 shows: the tall row */
 .big .row{border-radius:22px;--ws:26%}
 .big .row>button{min-height:92px;padding:14px 12px 14px 16px}
@@ -134,7 +158,9 @@
   /* in the strip a row is narrow: the time gets a line of its own, and the bar runs beside both lines */
   .row>button,.big .row>button{grid-template-columns:3px minmax(0,1fr) 16px;gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
   .row .tm{grid-column:2/-1;justify-items:start}
-  .row>button::before{grid-area:1/1/span 2}.nopk .row>button::before{grid-area:auto}
+  .row>button::before{grid-area:1/1/span 2}
+  .nopk .row>button{grid-template-columns:20px minmax(0,1fr) 16px}
+  .row>button>.si{width:20px;height:20px}
   .what b,.big .what b{font-size:15px}
   .row .chev{width:16px;height:16px}
   .panel{padding:2px 11px 10px}

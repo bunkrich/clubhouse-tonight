@@ -48,6 +48,14 @@ Note from the Phase D session: P1's code is on `main`. It is not on `v2` yet, be
 - `v2-design/src/`: the throwaway script that fills the screens from frozen copies of `data.js` and `history.json` (as of Dec 7) and from the Extras sources. **It is not the v2 build** and is deleted with `/v2-design/` at cutover. `netlify.toml` returns 404 for `/v2-design/src/*`.
 - `netlify.toml`: `X-Robots-Tag: noindex, nofollow` on every path of the `v2` branch and its previews. Every mockup page also carries a `noindex, nofollow` meta tag. Nothing was added to the sitemap. `build.py`, `check.js`, `validate.py`, the workflows and every generated file are untouched.
 
+### Added after the PR opened (Brent's asks, Dec 12; D-34 point 9)
+
+- **The edge light comes in softer.** A card's edge light fades in over 0.7 s on `cubic-bezier(.4,0,.2,1)` (it was 0.35 s on `--ease`, which does most of the change in the first 100 ms); it still fades out at 0.35 s. Measured in Chromium: 9% bright 100 ms after the mouse arrives (it was about 70%), full at 0.7 s. In `src/ui/motion.css`, so every page's cards get it.
+- **An open row stands apart:** 18 px below it (closed rows stay 10 px apart), and its panel's bottom padding is 16 px, as at its sides. A first try also put 18 px above it; Brent saw the row jump down 8 px when tapped, so that came out: the row you tap never moves.
+- **Opening a row, smoothly.** Measured before: the row jumped 8 px down, the time hopped 5 px, and the panel appeared in one frame (the rows below jumped about 190 px). Now, frame by frame in Chromium: the row stays put; the panel grows from 0 to its height in about 0.3 s and shrinks back on close (`interpolate-size` and `display` with `allow-discrete`; other browsers just show it); the time glides up as the icon's room grows; the icon turns in from half size, 25 degrees, with no overshoot (0.5 s), and flares in the show's colour (0.9 s); the panel's lines rise in 50 ms apart. Homepage only (`home.css`). Reduced motion turns it off.
+- **A quiet Today card** (nothing new tonight) has 16 px under its heading instead of 12 px, so the room under "Tonight" matches the room above the date. Other quiet nights are unchanged.
+- `tests/test_motion.py` (new, 8 tests) holds all of it; DESIGN.md section 6 states them; the edge light's 0.7 s is the one exception to its 0.2 to 0.35 s.
+
 ### Checks that were run
 
 - Every one of the 16 pages was opened in headless Chromium at 430, 1180 and 1920 px, in light and in dark (96 renders), and each render was tested by script:
@@ -1181,6 +1189,8 @@ All 42 token pairs pass in both themes. The tightest row figure is the episode t
 
 ### Claude's calls (not Brent's decisions)
 
+Brent said yes to every one of these after the PR opened (D-34, points 6 and 7), and approved the merge into `v2` once its checks passed (point 8).
+
 - One wash recipe for every row, with a softer start (26%) on the Tonight card's tall rows.
 - In light mode a show's icon is its colour mixed 55% towards black (`--icm`), so it passes on its own wash; in dark it is the neon colour itself.
 - The wash does not move. The canvas's motion belongs to a later step.
@@ -1482,3 +1492,64 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 - **Brent chose to raise the "Tests" limit** (a pop-up, Dec 11: "Raise it to 20 min"). Claude opened #104 into `main` (one number in `.github/workflows/tests.yml`, 10 to 20 minutes) and Brent merged it himself on Dec 12.
 - **`main` was merged into `v2` again and up all four step branches**, to bring that limit and the Dec 12 daily refresh. Every conflict was a built file; each branch kept its own and was rebuilt from `main`'s data. `v2`: 845 tests pass and parity shows zero differences, pushed. This branch: 1,010 tests pass, 1 skipped, and parity shows zero differences in 13 cases, both run after the merge. Steps 1 to 3 were built and pushed for GitHub to test; Claude did not run their full suites locally.
 - **Sizes after that merge** (`gzip -9`): homepage 38,950 of 42,000 (the new data added 90 bytes), the shared files 9,599 of 12,000, RHOBH season 1 11,916 of 12,000.
+
+## Afterglow step 5 of 8: the Peacock view (Dec 12, 2026)
+
+- **Branch / PR:** `afterglow-5-peacock` into `v2`, draft PR #105, branched off `v2` at `c12bbc0` (steps 1 to 4 merged, D-33, and `main` merged in first), then moved to `a4632e5` when `main`'s Dec 12 prefetch snapshot was merged into `v2` (only `prefetch/` changed; the build reads none of it). It merges only with Brent's yes.
+- **Scope:** Brent's step 5 decisions (D-34): the Peacock view's rows and what an open row holds. No feed, no address and no fact changed. Nothing from steps 6 to 8.
+
+### What was built
+
+- **A Peacock row has no time and no colour bar.** The show's icon sits at the left (24 px; 20 px in the 7-day strip), closed or open; the name starts 12 px after it. Every other part is the step 2 row: the wash, the name with its season pill, the episode title, the arrow. The tall rows on Today's card stay tall (at least 92 px).
+- **Every Peacock row starts closed** (D-23, unchanged, now tested here too).
+- **An open Peacock row:** the arrow flips up, then the summary, then **the Peacock line**, then the small pills.
+- **The Peacock line** is the row's own line about where the episode came from ("Aired on Bravo Sun 8:00 PM ET"; an After Show's "Online Tue 9:00 PM ET"), in the secondary text colour (`--mute`, 12.5 px) with a 6 px gold dot in front. Its words did not change. The dot is drawn inline, so it stays with the first word when the line wraps in a narrow column. A WWHL row has no gold-dot line: its facts line holds only a status pill.
+- **Small pills, 30 px tall with a 44 px tap area, in every row** (both views, one build): the Peacock pill, then **Show page**. Once the episode has dropped the Peacock pill is the gold **Watch on Peacock** with its play triangle and its soft gold glow (unchanged); before that it is the neutral `Peacock · Tue 6 AM` pill, now with words only. No calendar pill.
+- **"Show page"** replaces "All episodes" and WWHL's "All guests" on the row's link pill, and its list icon is gone. Parity is told the new words are the same fact (`SAME` in `src/checks/page_facts.py`); the link's address is still compared on its own.
+- **No style leaves the homepage.** Every new rule is in `src/ui/home.css` (built to `/assets/home.css`, which only the homepage loads). `/assets/site.css` and `/assets/site.js` are byte for byte the same as before; every other page changed only its build ID.
+- **Files:** `src/render/schedule.js` (the icon first in a Peacock row, the gold-dot line, the pill words), `src/ui/home.css`, `src/checks/page_facts.py` (one `SAME` entry), `DESIGN.md` (4.2, 4.3, 4.5), `docs/v2/DECISIONS.md` (D-33, D-34), `CLAUDE.md` (the merge rule after D-33, and step 5's paragraph), `tests/test_peacock_rows.py` (new), `tests/test_rows.py` (the old Peacock-view test, now step 5's rule), `tests/parity/manifest.json` (the new test file).
+
+### Claude's calls (not Brent's decisions)
+
+- **The Peacock line's words.** Brent's rule says "the Peacock line"; the page had no line about Peacock in a Peacock row. Claude marked the row's existing line ("Aired on Bravo Sun 8:00 PM ET") with the gold dot and kept its words, because a new sentence would be a new fact parity cannot compare with `main`. When the episode lands is on the Peacock pill below it.
+- **"Show page" everywhere a row links its show's page, WWHL included,** and in the Bravo view too, because the row is one build (DESIGN rule 1). The canvas's open row says "Show page".
+- **Small pills in the Bravo view's open rows too**, for the same reason. The Bravo view's open row is otherwise unchanged (its Peacock line is not built; that is a later step).
+- **The small Watch pill keeps its glow.** DESIGN 4.2 names the open row's Watch as the main Peacock action, so Claude read "the main Peacock button keeps its soft gold glow" as covering it. Nothing else glows: the gold dot has a 1 px ring, not a glow.
+- **The coming pill (`Peacock · Tue 6 AM`) lost its play mark** in rows, following "the play triangle appears only inside a Watch button". The show pages' coming pill still has it (step 6).
+- **The icon is 24 px in a Peacock row** (as the canvas's Peacock screen draws it), 20 px in the 7-day strip, against 20 px above a time in the Bravo view.
+- **Today's card in the Peacock view keeps its gold "Today"** and wears its shows' colours (step 3's call). Brent's rules for step 5 did not mention it.
+
+### Checks that were run
+
+- **Build:** `python3 build.py` passes (on `a4632e5` plus this branch).
+- **Tests:** `python3 -m unittest discover tests`: 1,024 tests, all pass (1 skipped, as on `v2`), run on `c12bbc0` plus this branch. After the prefetch merge, the 242 tests that read `prefetch/` were run again (`test_bravo_grid`, `test_bundle`, `test_gates`, `test_incidents`, `test_logcheck`, `test_output_rules`): all pass. `tests/test_peacock_rows.py` adds 14 (the row's build, the CSS rules, and a browser that measures the columns, the dot, the pills and their tap area at 430 and 1920 px).
+- **Parity:** `python3 tests/parity/run.py`: zero differences in 13 cases, 388 files (146 identical, 36 compared as facts, 19 by design, 170 new, 17 retired).
+- **Lighthouse** (`lighthouserc.json`, 3 runs a page, budgets unchanged): 100 / 100 / 100 / 100 on all 7 pages, and on `/?view=peacock` run on its own. Homepage 43 KB in all.
+- **Sizes** (gzip, as N01 counts them), `v2` → this branch:
+
+  | | before | after | budget |
+  |---|---|---|---|
+  | homepage in all (HTML + linked CSS and JS) | 39,050 | 39,066 | 42,000 |
+  | `index.html` | 15,804 | 15,690 | |
+  | `assets/home.css` | 3,381 | 3,460 | |
+  | `assets/home.js` | 10,310 | 10,361 | |
+  | `assets/site.css`, `assets/site.js` | 6,512, 3,043 | the same bytes | |
+  | `/extras/episodes/rhobh/season-1/` | 11,905 | 11,905 | 12,000 |
+
+  Nothing was trimmed and no budget changed.
+- **Leaks:** `git diff` against `v2`: every page except the homepage differs only in its build ID; the shared CSS and JS are byte for byte the same.
+- **Screenshots** (in `.screenshots/afterglow-5/`, not committed): both views at 430, 1180 and 1920 px, light and dark, once on the real clock (Saturday, a quiet Peacock day) and once with the clock fixed at Monday Dec 14, 10 AM ET (a Peacock drop is live, so the gold Watch pill shows). No page errors, no sideways scroll.
+
+### Found on the way
+
+- The first full run failed parity because the new test file was not in `tests/parity/manifest.json`. Added.
+- The gold dot first sat in a flex line, and at 1920 px it wrapped onto a line of its own. The line is now a block with the dot inline.
+
+### Not tested
+
+- A real iPhone and Safari, a screen reader, and the deploy preview itself (it builds when the PR opens).
+
+### Next
+
+- Step 6 of 8, the show pages (their coming pill still has its play mark).
+- Brent's call (D-35): finish steps 6 to 8 first, then one polish pass over everything before the cutover.
