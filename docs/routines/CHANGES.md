@@ -178,7 +178,7 @@ A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `st
 
 Not covered yet: a run that never pushes at all (Healthchecks still catches that), the weekly deep dive, and the other two sites.
 
-## The routines on v2 (draft, Dec 13, 2026; waiting for Brent's word-by-word yes, PLAN 7.4 "the routine check")
+## The routines on v2 (draft, Dec 13, 2026; waiting for Brent's word-by-word yes, PLAN.md Phase 5, "the routine check")
 
 This change goes into `v2`, so the live routines keep their current text until the cutover makes `v2` the new `main`. It changes
 only lines that name files or steps v2 removed; every other word of `daily.md` and `weekly.md` stays.
