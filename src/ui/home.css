@@ -89,18 +89,21 @@
 [aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
 .what .st{margin-top:5px}
 .row .chev{width:18px;height:18px;color:var(--mute)}
-.panel{display:none;padding:4px 16px 16px}
-/* an open row stands apart: more room around it than between closed rows (Brent, Dec 12) */
-.row:has(>[aria-expanded=true]){margin-block:18px}
-.row:first-child:has(>[aria-expanded=true]){margin-top:10px}
-[aria-expanded=true]+.panel{display:block}
-/* an opening panel fades and settles in (reduced motion turns it off: see motion) */
-[aria-expanded=true]+.panel{transition:opacity .35s var(--ease),translate .35s var(--ease)}
-@starting-style{[aria-expanded=true]+.panel{opacity:0;translate:0 -8px}}
-/* opening a row: the show's icon spins in and flares in its colour, then settles; the panel's lines rise in one after
-   another. Brent asked for it (Dec 12), the one stated exception to "nothing bounces". Reduced motion turns it off. */
-[aria-expanded=true] .si{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both,flare .9s ease-out}
-@keyframes pop{from{opacity:0;scale:.3;rotate:-35deg}}
+/* A row opens and closes smoothly: its panel grows from nothing and shrinks back (where the browser can animate to
+   "auto"; elsewhere it simply appears). The row you tapped never moves: the extra room an open row gets is below it. */
+.row{transition:margin-bottom .35s var(--ease)}
+.row:has(>[aria-expanded=true]){margin-bottom:18px}
+.panel{display:none;height:0;opacity:0;padding:0 16px;overflow:clip;overflow-clip-margin:8px;transition:height .35s var(--ease),padding .35s var(--ease),opacity .25s var(--ease),display .35s allow-discrete}
+[aria-expanded=true]+.panel{display:block;height:auto;opacity:1;padding:4px 16px 16px}
+@starting-style{[aria-expanded=true]+.panel{height:0;opacity:0;padding-block:0}}
+/* opening a row (Brent, Dec 12): the show's icon turns in and flares in its colour as it lands, with no overshoot; in
+   the Bravo view the space it takes above the time grows, so the time glides up instead of hopping. The panel's lines
+   rise in one after another. Reduced motion turns it all off. */
+[aria-expanded=true] .si{animation:pop .5s var(--ease) both,flare .9s ease-out}
+.row .tm>.si{height:0;margin:0;transition:height .35s var(--ease),margin .35s var(--ease),display .35s allow-discrete}
+.big .row .tm>.si,.row>[aria-expanded=true]>.tm>.si{height:20px;margin-bottom:5px}
+@starting-style{.row>[aria-expanded=true]>.tm>.si{height:0;margin-bottom:0}}
+@keyframes pop{from{opacity:0;scale:.5;rotate:-25deg}}
 @keyframes flare{30%{filter:drop-shadow(0 0 9px var(--c1)) drop-shadow(0 0 3px var(--c1))}}
 [aria-expanded=true]+.panel>*{animation:rise .4s var(--ease) both}
 [aria-expanded=true]+.panel>:nth-child(2){animation-delay:.05s}[aria-expanded=true]+.panel>:nth-child(3){animation-delay:.1s}[aria-expanded=true]+.panel>:nth-child(n+4){animation-delay:.15s}

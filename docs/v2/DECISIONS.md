@@ -364,8 +364,15 @@ Claude recommended these; Brent agreed to all nine.
   6. **Answered in the pop-up after the PR opened (Dec 12):** the Peacock line keeps the row's own words ("Aired on Bravo Sun 8:00 PM ET") with the gold dot in front; the small Watch on Peacock pill in an open row keeps the soft gold glow; the row's link pill says "Show page" everywhere, WWHL and the Bravo view included.
   7. **Answered one at a time in pop-ups (Dec 12), all as built:** the small pills are used in the Bravo view's open rows too; the coming pill (`Peacock · Mon 6 AM`) has no play triangle, which is only for Watch; the icon is 24 px in a Peacock row and 20 px in the 7-day strip; Today's card in the Peacock view keeps its gold "Today" and its shows' colour ring; a WWHL row has no gold-dot line; and CLAUDE.md's merge rule stands (take `main`'s data, never its generated files over `v2`'s).
   8. **Brent approved merging PR 105 into `v2`** once its checks pass (pop-up, Dec 12).
-  9. **Asked for while the PR's checks ran (Dec 12):** a card's edge light comes in softer under the mouse (now 0.7 s on a gentle ease-in-out; it leaves at 0.35 s); an open row gets more room around it (18 px above and below, 16 px at the bottom of its panel); and opening a row animates its icon in a "cooler" way; and a quiet Today card (nothing new) gets more room at its bottom (16 px under its heading, was 12 px). How it looks (the spin, the overshoot, the flare, the lines rising in) is Claude's call, shown to Brent on the preview. Both motions are stated exceptions to DESIGN section 6's 0.2 to 0.35 s and "nothing bounces".
+  9. **Asked for while the PR's checks ran (Dec 12):** a card's edge light comes in softer under the mouse (now 0.7 s on a gentle ease-in-out; it leaves at 0.35 s); an open row gets more room around it (18 px below it, 16 px at the bottom of its panel); and opening a row animates its icon in a "cooler" way; and a quiet Today card (nothing new) gets more room at its bottom (16 px under its heading, was 12 px). How it looks is Claude's call. Brent's first look (Dec 13): the row jumped and moved down on a tap, and the animations needed work. So the row you tap never moves (the extra room is below it only), the panel grows open and shrinks closed, the time glides instead of hopping, and the icon's spin lost its overshoot. The edge light's 0.7 s fade-in is the one stated exception to DESIGN section 6's 0.2 to 0.35 s.
 - **Not decided.** Nothing left from step 5.
+
+### D-35. Polish in one pass after step 8 (Dec 13, 2026)
+
+- **How it was asked.** Brent, in chat during step 5's checks: "i think it would be better to finish all the steps then do a singel pass of everything".
+- **Decision.** Afterglow steps 6 to 8 are built as planned, without stopping to fine-tune looks and motion. Once step 8 is in `v2`, one polish pass goes over the whole site (spacing, motion, small looks), before the cutover.
+- **What stays from step 5's tweaks.** The four Dec 12 asks are in (D-34 point 9), with the opening made smooth so a tapped row no longer jumps. Anything more Brent noticed goes to the polish pass.
+
 ---
 
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)

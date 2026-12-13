@@ -51,10 +51,10 @@ Note from the Phase D session: P1's code is on `main`. It is not on `v2` yet, be
 ### Added after the PR opened (Brent's asks, Dec 12; D-34 point 9)
 
 - **The edge light comes in softer.** A card's edge light fades in over 0.7 s on `cubic-bezier(.4,0,.2,1)` (it was 0.35 s on `--ease`, which does most of the change in the first 100 ms); it still fades out at 0.35 s. Measured in Chromium: 9% bright 100 ms after the mouse arrives (it was about 70%), full at 0.7 s. In `src/ui/motion.css`, so every page's cards get it.
-- **An open row stands apart:** 18 px above and below it (closed rows stay 10 px apart), and its panel's bottom padding is 16 px, as at its sides.
-- **Opening a row:** the show's icon spins in from a third of its size, turned 35 degrees, with a slight overshoot (0.55 s), and flares in the show's colour (0.9 s); the panel's lines rise in 50 ms apart. Homepage only (`home.css`). Reduced motion turns it off.
+- **An open row stands apart:** 18 px below it (closed rows stay 10 px apart), and its panel's bottom padding is 16 px, as at its sides. A first try also put 18 px above it; Brent saw the row jump down 8 px when tapped, so that came out: the row you tap never moves.
+- **Opening a row, smoothly.** Measured before: the row jumped 8 px down, the time hopped 5 px, and the panel appeared in one frame (the rows below jumped about 190 px). Now, frame by frame in Chromium: the row stays put; the panel grows from 0 to its height in about 0.3 s and shrinks back on close (`interpolate-size` and `display` with `allow-discrete`; other browsers just show it); the time glides up as the icon's room grows; the icon turns in from half size, 25 degrees, with no overshoot (0.5 s), and flares in the show's colour (0.9 s); the panel's lines rise in 50 ms apart. Homepage only (`home.css`). Reduced motion turns it off.
 - **A quiet Today card** (nothing new tonight) has 16 px under its heading instead of 12 px, so the room under "Tonight" matches the room above the date. Other quiet nights are unchanged.
-- `tests/test_motion.py` (new, 8 tests) holds all of it; DESIGN.md section 6 states the two motions as exceptions.
+- `tests/test_motion.py` (new, 8 tests) holds all of it; DESIGN.md section 6 states them; the edge light's 0.7 s is the one exception to its 0.2 to 0.35 s.
 
 ### Checks that were run
 
@@ -1552,3 +1552,4 @@ All 51 token pairs pass in both themes (46 at step 3). The tightest new figure i
 ### Next
 
 - Step 6 of 8, the show pages (their coming pill still has its play mark).
+- Brent's call (D-35): finish steps 6 to 8 first, then one polish pass over everything before the cutover.

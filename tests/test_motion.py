@@ -46,23 +46,36 @@ class TheEdgeLight(unittest.TestCase):
 
 
 class OpeningARow(unittest.TestCase):
-    """An open row stands apart, and its icon and lines arrive with some life (Brent, Dec 12; DESIGN.md section 6)."""
+    """An open row stands apart and opens smoothly without moving, and its icon and lines arrive with some life (Brent, Dec 12; DESIGN.md section 6)."""
 
     def setUp(self):
         with open(os.path.join(ROOT, "assets", "home.css"), encoding="utf-8") as f:
             self.css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
 
-    def test_an_open_row_has_more_room_around_it(self):
-        self.assertIn("margin-block:18px", rule(self.css, ".row:has(>[aria-expanded=true])") or "")
+    def test_an_open_row_has_more_room_below_it_and_never_moves(self):
+        self.assertIn("margin-bottom:18px", rule(self.css, ".row:has(>[aria-expanded=true])") or "")
         self.assertIn("margin-top:10px", rule(self.css, ".row") or "")
-        self.assertIn("padding:4px 16px 16px", rule(self.css, ".panel") or "")
+        self.assertNotIn("margin-block", self.css, "extra room above an open row would move the row you tapped")
+        self.assertIn("padding:4px 16px 16px", rule(self.css, "[aria-expanded=true]+.panel") or "")
 
-    def test_the_icon_spins_in_and_flares(self):
+    def test_the_panel_grows_open_and_shrinks_closed(self):
+        closed = rule(self.css, ".panel") or ""
+        for d in ("display:none", "height:0", "overflow:clip", "transition:height .35s", "display .35s allow-discrete"):
+            self.assertIn(d, closed)
+        self.assertIn("height:auto", rule(self.css, "[aria-expanded=true]+.panel") or "")
+        self.assertIn("@starting-style{[aria-expanded=true]+.panel{height:0", self.css)
+
+    def test_the_icon_turns_in_and_flares_with_no_overshoot(self):
         on = rule(self.css, "[aria-expanded=true] .si") or ""
-        self.assertIn("pop .55s", on)
+        self.assertIn("pop .5s var(--ease)", on)
         self.assertIn("flare .9s", on)
-        self.assertIn("@keyframes pop{from{opacity:0;scale:.3;rotate:-35deg}}", self.css)
+        self.assertIn("@keyframes pop{from{opacity:0;scale:.5;rotate:-25deg}}", self.css)
         self.assertIn("@keyframes flare{", self.css)
+        self.assertNotRegex(self.css, r"cubic-bezier\([^)]*,1\.[0-9]+,", "an overshoot is a bounce")
+
+    def test_the_time_glides_instead_of_hopping(self):
+        self.assertIn("transition:height .35s", rule(self.css, ".row .tm>.si") or "")
+        self.assertIn("@starting-style{.row>[aria-expanded=true]>.tm>.si{height:0", self.css)
 
     def test_the_lines_rise_in_one_after_another(self):
         self.assertIn("rise .4s", rule(self.css, "[aria-expanded=true]+.panel>*") or "")

@@ -260,7 +260,7 @@ The same footer on every page: the site's other links (`#menu`, the list the Mor
   - On a row, the show tile tips and glows, the edge light previews, and the arrow dips.
   - A text link's underline rises into place. The play mark on a Peacock pill steps forward.
   - On a press, the show tile shrinks slightly.
-- **Opening a row** (Brent, Dec 12, 2026, a stated exception to "nothing bounces"): the show's icon spins in from a small, turned start with a slight overshoot (0.55 s) and flares in the show's colour as it lands (0.9 s); the panel's lines rise in one after another, 50 ms apart. An open row has 18 px of room above and below it (closed rows sit 10 px apart), and its panel has 16 px of padding at the bottom, as at the sides. Reduced motion turns all of it off.
+- **Opening a row** (Brent, Dec 12, 2026): the row you tapped never moves. Its panel grows open from nothing and shrinks back closed (0.35 s; a browser that cannot animate to "auto" just shows it). The show's icon turns in from half size and flares in the show's colour as it lands, with no overshoot; in the Bravo view the room it takes above the time grows, so the time glides up. The panel's lines rise in one after another, 50 ms apart. An open row has 18 px of room below it (closed rows sit 10 px apart) and 16 px of padding at the bottom of its panel, as at the sides. Reduced motion turns all of it off.
 - On every device: an opening row fades and settles in, a fold glides open and shut, and one page cross-fades into the next.
 - Always-on motion is limited to the ring and the glow's slow pulse on tonight's card (both dark mode only), the "on now" pulse and the loading sweep.
 - `prefers-reduced-motion: reduce` turns all of it off: transitions, animations and smooth scroll.
