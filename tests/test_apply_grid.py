@@ -158,6 +158,49 @@ class EachKind(Base):
         self.assertEqual((a[0], a[1][-5:], a[3]), (198, "03:45", 45))
 
 
+class GridGaps(Base):
+    """Bravo's grid sometimes leaves out a WWHL episode number or an end time (the reader saves null)."""
+
+    def gap(self, night, show, field):
+        g = copy.deepcopy(self.grid)
+        hits = [r for r in g["rows"] if r["night"] == night and show in r["show"] and r.get("premiere")]
+        self.assertTrue(hits)
+        for r in hits:
+            r[field] = None
+        return g
+
+    def test_new_wwhl_without_a_number_is_handed_over(self):
+        r = self.by(self.run_it(grid=self.gap("2026-12-15", reconcile.WWHL, "episode"))[0])
+        got = r[("WWHL|2026-12-15", "wwhl_missing")]
+        self.assertEqual(got["result"], "handed_over")
+        self.assertIn("no WWHL episode number", got["reason"])
+        self.assertIn("no number", got["to"])
+        self.assertNotIn("2026-12-15", self.site()["WWHL"]["airings"])
+        self.assertEqual(r[("WWHL|2026-12-14", "wwhl_missing")]["result"], "applied")  # the other nights still go in
+
+    def test_existing_wwhl_number_is_kept(self):
+        self.run_it(grid=self.gap("2026-12-07", reconcile.WWHL, "episode"))
+        self.assertEqual(self.site()["WWHL"]["airings"]["2026-12-07"][0], 198)
+
+    def test_edit_airing_never_writes_an_empty_number(self):
+        with open(self.data) as f:
+            lines = f.read().split("\n")
+        item = {"key": "WWHL|2026-12-07", "night": "2026-12-07", "kind": "wwhl_number", "site": 198, "grid": None}
+        with self.assertRaises(apply_grid.Skip):
+            apply_grid.edit_airing(lines, item, self.site())
+
+    def test_new_rows_without_a_runtime_leave_the_field_out(self):
+        g = self.gap("2026-12-17", "Southern Charm", "runtime")
+        for r in g["rows"]:
+            if r["night"] == "2026-12-15" and r["show"] == reconcile.WWHL and r.get("premiere"):
+                r["runtime"] = None
+        r = self.by(self.run_it(grid=g)[0])
+        self.assertEqual(r[("EP|2026-12-17|Southern Charm", "missing_episode")]["result"], "applied")
+        self.assertEqual(r[("WWHL|2026-12-15", "wwhl_missing")]["result"], "applied")
+        self.assertEqual(len(self.ep("2026-12-17", "Southern Charm")), 6)
+        self.assertEqual(len(self.site()["WWHL"]["airings"]["2026-12-15"]), 3)
+
+
 class Never(Base):
     def test_never_deletes_an_episode(self):
         self.mutate_text('["2026-12-07","20:00","Below Deck"', '["2026-12-11","20:00","Southern Charm","S12 E9","li",""],\n  ["2026-12-07","20:00","Below Deck"')
