@@ -115,7 +115,7 @@ class Folder(unittest.TestCase):
 # What the site serves today. A new kind of file in the published folder fails the test below until someone decides
 # whether it is public (add its ending here) or private (add a 404 rule in netlify.toml).
 SERVED = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".ics", ".png", ".jpg", ".svg", ".webmanifest"}
-PRIVATE = ["build.py", "template.html", "widget.tpl.html", "developers.tpl.html", "README.md", "CLAUDE.md", "package.json",
+PRIVATE = ["build.py", "template.html", "widget.tpl.html", "developers.tpl.html", "README.md", "CLAUDE.md", "AGENTS.md", "package.json",
            "netlify.toml", "public_folder.py", "checked.json", "logs/ops-log.csv", "docs/routines/daily.md",
            "tests/test_public_folder.py", "netlify/functions/submission-created.js", "extras/make.py",
            "scripts/extras/validate.py", ".github/workflows/heartbeat.yml"]
