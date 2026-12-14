@@ -1,0 +1,161 @@
+"""Brent's iPhone findings of Dec 13 (D-41): the strip behind the status bar, two headings, and the other nights' cards.
+
+    python3 -m unittest tests.test_iphone
+
+1. In light mode the strip above the logo came out navy on an iPhone. A fixed strip in the page colour now sits behind
+   the status bar on every page (src/ui/kit.css), the height of the safe area, so it is 0px tall where there is no notch.
+2. "Put it in your calendar" and "Coming Up" start where the words in their card do, not at the card's edge.
+3. On a phone the other nights' cards come out to a 10px gutter, and their rows get the Tonight card's inner padding.
+   The Tonight card itself is unchanged.
+
+The first classes read the sources and the built stylesheets; class InABrowser needs headless Chrome. A desktop
+browser has no notch, so the strip's colour is held here by its rule; Brent checks it on his iPhone.
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+
+from parity import draw, fixture_home  # noqa: E402
+
+NOW = fixture_home.NOW
+HAVE_CHROME = draw.browser() is not None
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def rule(css, sel):
+    m = re.search(r"(?:^|[}\n])\s*" + re.escape(sel) + r"\{([^}]*)\}", css)
+    return m and m.group(1)
+
+
+class TheStatusBarStrip(unittest.TestCase):
+    kit = read("src", "ui", "kit.css")
+
+    def test_a_solid_strip_in_the_page_colour_sits_behind_the_status_bar(self):
+        strip = rule(self.kit, "body::after")
+        self.assertTrue(strip, "the strip is body::after in kit.css")
+        for decl in ('content:""', "position:fixed", "top:0", "left:0", "right:0", "height:env(safe-area-inset-top)",
+                     "background:var(--bg)", "pointer-events:none"):
+            self.assertIn(decl, strip)
+
+    def test_it_is_above_the_top_bar(self):
+        bar = int(re.search(r"z-index:(\d+)", rule(self.kit, ".bar")).group(1))
+        strip = int(re.search(r"z-index:(\d+)", rule(self.kit, "body::after")).group(1))
+        self.assertGreater(strip, bar)
+
+    def test_the_page_colour_is_the_one_the_browser_is_told(self):
+        """--bg in each theme is the theme-color each page gives: white-lilac in light, the dark page in dark."""
+        tokens = read("src", "ui", "tokens.css")
+        light = re.search(r"--bg:(#[0-9a-f]{6})", tokens).group(1)
+        dark = re.search(r"--bg:(#[0-9a-f]{6})", tokens[tokens.index("prefers-color-scheme:dark"):]).group(1)
+        self.assertEqual((light, dark), ("#f1ecff", "#08051c"))
+        for f in ("index.html", "about.html", "wwhl.html", "holiday-schedule.html"):
+            html = read(f)
+            self.assertIn('<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)">', html, f)
+            self.assertIn('<meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">', html, f)
+
+    def test_it_is_built_into_the_stylesheet_every_page_loads(self):
+        self.assertIn("body::after{", read("assets", "site.css"))
+
+
+class TheHomepageStyles(unittest.TestCase):
+    home = read("src", "ui", "home.css")
+
+    def test_the_two_headings_start_where_their_cards_words_do(self):
+        self.assertEqual(rule(self.home, "#calh,#comh"), "padding-left:19px")
+        self.assertEqual(rule(self.home, ".cal"), "padding:18px")
+        self.assertEqual(rule(self.home, ".prem"), "padding:18px")
+        page = read("src", "pages", "home.html")
+        self.assertIn('<h2 class="sec" id="calh">Put it in your calendar</h2><div class="cal card">', page)
+        self.assertIn('<h2 class="sec" id="comh">Coming Up</h2><div class="premgrid"', page)
+
+    def test_on_a_phone_the_other_nights_rows_get_the_tonight_cards_padding(self):
+        phone = re.search(r"@media \(max-width:599\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)
+        self.assertIn(".day:not(.now){margin-inline:-6px}", phone)
+        big = re.search(r"padding:([^;}]*)", rule(self.home, ".big .row>button")).group(1)
+        self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:64px;padding:%s}" % big, phone)
+        self.assertNotIn(".now", phone.replace(":not(.now)", ""), "the Tonight card is left as it is")
+
+
+FRAME_AT = """function(){if(top!==window)return;var f=d.getElementById("fr");if(f)f.remove();f=d.createElement("iframe");f.id="fr";f.style.cssText="width:%dpx;height:900px;border:0";f.src="/";d.body.appendChild(f)}"""
+READY = """function(){var f=d.getElementById("fr"),D=f&&f.contentDocument;return !!(D&&D.readyState==="complete"&&D.querySelector(".day")&&f.contentWindow.getComputedStyle(D.querySelector(".day")).paddingLeft!=="0px")}"""
+MEASURE = """function(){
+  var W=d.getElementById("fr").contentWindow,D=W.document;
+  function r(e){var b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(W.innerWidth-b.right)]}
+  function t(e){var g=D.createRange();g.selectNodeContents(e);var b=g.getBoundingClientRect();return [Math.round(b.left),Math.round(b.height)]}
+  function pad(e){var s=W.getComputedStyle(e);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].join(" ")}
+  var now=D.querySelector(".day.now"),next=D.querySelector(".day:not(.now)"),nr=next&&next.querySelector(".row>button"),tr=now&&now.querySelector(".row>button");
+  return JSON.stringify({w:W.innerWidth,sideways:D.documentElement.scrollWidth>W.innerWidth,now:r(now),next:r(next),nowBig:now.classList.contains("big"),
+    nowPad:tr&&pad(tr),nextPad:nr&&pad(nr),cal:t(D.getElementById("calh")),calText:t(D.querySelector(".cal p")),com:t(D.getElementById("comh")),
+    prem:D.querySelector(".prem")?r(D.querySelector(".prem"))[0]+19:null})}"""
+FOLDER = None
+
+
+def setUpModule():
+    global FOLDER
+    if HAVE_CHROME:
+        FOLDER = fixture_home.build()
+
+
+def tearDownModule():
+    if FOLDER:
+        shutil.rmtree(FOLDER, ignore_errors=True)
+
+
+@unittest.skipUnless(HAVE_CHROME, "the browser tests need headless Chrome")
+class InABrowser(unittest.TestCase):
+    """The homepage as a browser draws it, at an iPhone's widths and at an iPad's."""
+    seen = {}
+
+    def look(self, width):
+        if width not in self.seen:
+            plan = '[["loaded", %s, %s, %s]]' % (FRAME_AT % width, MEASURE, READY)
+            got = draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=8000)
+            self.assertFalse(got.get("error"), got.get("error"))
+            self.seen[width] = json.loads(draw.notes(got)["loaded"])
+        return self.seen[width]
+
+    def test_on_an_iphone_the_other_nights_come_out_to_an_even_10px_gutter(self):
+        for width in (375, 393, 430):
+            with self.subTest(width=width):
+                s = self.look(width)
+                self.assertEqual(s["w"], width)
+                self.assertFalse(s["sideways"], "nothing scrolls sideways")
+                edge = round(max(16, width * .04))
+                self.assertEqual(s["now"], [edge, edge], "the Tonight card is unchanged")
+                self.assertEqual(s["next"], [edge - 6, edge - 6])
+                self.assertLessEqual(edge - 6, 12)
+
+    def test_their_rows_have_the_tonight_cards_inner_padding(self):
+        s = self.look(393)
+        self.assertTrue(s["nowBig"], "the fixture's Tonight card has the tall rows")
+        self.assertEqual(s["nextPad"], s["nowPad"])
+        self.assertEqual(s["nextPad"], "14px 12px 14px 16px")
+
+    def test_the_two_headings_line_up_with_their_cards_words_on_one_line(self):
+        for width in (375, 393, 430, 1180):
+            with self.subTest(width=width):
+                s = self.look(width)
+                self.assertEqual(s["cal"][0], s["calText"][0], "Put it in your calendar")
+                if s["prem"] is not None:
+                    self.assertEqual(s["com"][0], s["prem"], "Coming Up")
+                self.assertLess(s["cal"][1], 45, "one line, no wrap")
+                self.assertLess(s["com"][1], 45, "one line, no wrap")
+
+    def test_from_600px_the_cards_keep_the_page_edge(self):
+        s = self.look(1180)
+        self.assertEqual(s["now"][0], s["next"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()

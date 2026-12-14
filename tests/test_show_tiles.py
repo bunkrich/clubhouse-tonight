@@ -107,6 +107,11 @@ class TheBuiltPages(unittest.TestCase):
                 self.assertEqual(t.group(3), str(int(d)), slug)
                 self.assertEqual(t.group(2), ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(mo) - 1], slug)
                 when = re.search(r'data-fact="when">(.*?)</p>', body).group(1)
+                if when.startswith("Tonight · "):
+                    # an airing on the day the page is built keeps its word, which says the date for every reader (whenOn() in src/build/shows.js)
+                    self.assertNotIn('class="sr"', when, slug)
+                    seen += 1
+                    continue
                 self.assertIn('<span class="sr">%s, %s %s · </span>' % (t.group(1), t.group(2), int(d)), when,
                               slug + ": the card's line still says the date in full, for screen readers")
                 seen += 1

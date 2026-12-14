@@ -326,9 +326,9 @@ class InABrowser(unittest.TestCase):
         self.assertGreater(len(later), 5)
         for r in later:
             self.assertEqual(r["cols"][:2] + r["cols"][3:], [62, 3, 18], r["name"])
-            self.assertEqual(r["pad"], [9, 12, 9, 16], r["name"])
-            self.assertGreaterEqual(r["h"], 58, r["name"])
-            self.assertLess(r["h"], 92, r["name"])
+            self.assertEqual(r["pad"], [14, 12, 14, 16], r["name"] + ": on a phone, the Tonight card's padding (D-41)")
+            self.assertGreaterEqual(r["h"], 64, r["name"])
+            self.assertLess(r["h"], 102, r["name"] + ": still the short row (92 px, plus the 10 px more padding D-41 gives it)")
             self.assertEqual((r["radius"], r["barw"]), (18, 3), r["name"])
             self.assertFalse(r["icon"], r["name"] + ": a closed row in the week has no icon")
 

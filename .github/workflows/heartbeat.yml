@@ -41,6 +41,13 @@ jobs:
         with:
           fetch-depth: 2
 
+      # A push can carry several commits, so compare with where main was before the push, not with the last commit's parent.
+      - name: Find where main was before this push
+        if: ${{ github.event_name == 'push' }}
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: echo "BASE=$(bash .github/scripts/push_base.sh "$BEFORE")" >> "$GITHUB_ENV"
+
       - name: Ping Healthchecks for each log that changed
         if: ${{ !inputs.force_fail }}
         env:
@@ -51,7 +58,7 @@ jobs:
           TODAY=$(TZ=America/New_York date +%F)
           ping_for () {  # $1 = kind (daily or weekly), $2 = log file, $3 = ping URL, $4 = label
             local kind="$1" log="$2" url="$3" label="$4"
-            if [ "$EVENT" = "push" ] && git diff --quiet HEAD~1 HEAD -- "$log" 2>/dev/null; then
+            if [ "$EVENT" = "push" ] && git diff --quiet "$BASE" HEAD -- "$log" 2>/dev/null; then
               echo "$label: $log unchanged in this push"; return 0
             fi
             local out verdict reason suffix=""
@@ -77,7 +84,7 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           changed () {  # true when this push touched the log (a manual run always posts)
-            [ "$EVENT" != "push" ] || ! git diff --quiet HEAD~1 HEAD -- "$1" 2>/dev/null
+            [ "$EVENT" != "push" ] || ! git diff --quiet "$BASE" HEAD -- "$1" 2>/dev/null
           }
           outcome () { tail -n 1 "$1" | cut -d, -f5; }
           if changed logs/ops-log.csv; then
@@ -109,7 +116,7 @@ jobs:
               --context-file "$RUNNER_TEMP/incident-context.txt" || true
             exit 0
           fi
-          if [ "$EVENT" = "push" ] && git diff --quiet HEAD~1 HEAD -- logs/ops-log.csv 2>/dev/null; then
+          if [ "$EVENT" = "push" ] && git diff --quiet "$BASE" HEAD -- logs/ops-log.csv 2>/dev/null; then
             echo "daily log unchanged in this push: nothing to check"; exit 0
           fi
           TODAY=$(TZ=America/New_York date +%F)

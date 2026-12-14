@@ -1756,3 +1756,36 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - Headings keep `main`'s words and case ("Put it in your calendar" beside "Coming Up"): words are `main`'s until the cutover.
 - A full-page screenshot at 1920 px shows a hard edge in the background at 1,080 px. It is the fixed background layer in a screenshot taller than the window, not something a visitor sees.
 - Still open before the cutover: the real-iPhone Safari pass (D-38).
+
+---
+
+## Brent's iPhone findings (D-41) — Dec 13 to 14, 2026
+
+- **Asked:** Brent's three findings from Safari on his iPhone (Dec 13, in the Notion task "Afterglow iPhone polish"). He chose "Just the 3 fixes" in a pop-up: no dark default for now, the theme keeps following the phone (D-11). Branch `afterglow-iphone`, a draft PR into `v2`.
+- **First:** merged `main` into `v2` (the Dec 13 refresh and the pipeline fixes, #114) by the CLAUDE.md steps: `main`'s data, logs, prefetch, `.github/` and `reconcile.py`; `v2`'s generated files; rebuilt.
+
+### What changed
+
+- **The strip behind the status bar:** a fixed strip in the page colour, the safe area's height, above the top bar, on every page (`body::after` in `src/ui/kit.css`). `main` has the same strip; it was not carried into `v2`'s new top bar.
+- **"Put it in your calendar" and "Coming Up"** start 19 px in, where their card's words do (`#calh,#comh` in `src/ui/home.css`).
+- **On a phone, the other nights' cards** come out to a 10 px gutter and their rows get the Tonight card's padding (14 px above and below). The Tonight card is unchanged.
+
+### Measured
+
+- Homepage (gzip, with its shared files): **41,609 of 42,000** (41,523 after the `main` merge; 391 left).
+- At 375, 393 and 430 px: nothing scrolls sideways; the Tonight card keeps a 16 to 17 px gutter and the cards under it have 10 to 11 px; both headings are one line and start at their card's words (also at 1180 px).
+- Not measured: the strip's colour on a real iPhone. This container has no Safari, and a desktop browser draws a 0 px strip (no notch). Brent checks it.
+
+### Tests
+
+- `tests/test_iphone.py` (new, 10): the strip's rule and its place above the bar, the page colours each page gives the browser, the two headings' inset, the phone rule for the other nights, and in a browser at 375, 393, 430 and 1180 px the gutters, the row padding, the headings' line-up and no sideways scroll.
+- `tests/test_rows.py`: a phone's rows in the rest of the week have the new padding (14 px), so a short row is now under 102 px, not 92.
+- **Two older tests fixed** that failed whenever the build runs on a day a show airs (found here; they fail the same on `v2` without this change, built at the same time):
+  - `tests/test_looks.py` read the Tonight card's timeline bars as if they were rows; it now checks their colours and leaves out their place.
+  - `tests/test_show_tiles.py` missed the next card's "Tonight · 8:00 PM ET", which keeps its word on purpose (`whenOn()` in `src/build/shows.js`).
+
+### Seen, not changed
+
+- The Tonight card is now 6 px narrower on each side than the cards under it, because Brent asked for it to stay as it is. Worth a look on the phone.
+- On a home-screen web app (not Safari), the status bar's words are white (`black-translucent`, `main`'s setting). In light mode they would be hard to read over the new light strip. Not changed: Brent uses Safari, and it is `main`'s setting.
+

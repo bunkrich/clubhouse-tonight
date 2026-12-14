@@ -6,6 +6,9 @@
 /* The glass is on ::before, not on the bar itself: a blurred element would trap the tab bar, which is fixed to the screen's foot. */
 .bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),transparent) var(--bar);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
+/* the strip behind the status bar: solid page colour, fixed, above the bar. Safari on iPhone tints the very top from a fixed
+   element there, so without it the strip came out navy in light mode (Brent's iPhone, Dec 13; D-41). 0px tall where there is no notch. */
+body::after{content:"";position:fixed;top:0;left:0;right:0;z-index:51;height:env(safe-area-inset-top);background:var(--bg);pointer-events:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar::before{background:var(--solid)}}
 .bar-in{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:54px}
 .brand{font-weight:800;font-size:17px;letter-spacing:-.025em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
