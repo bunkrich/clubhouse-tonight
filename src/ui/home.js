@@ -34,13 +34,7 @@
   }
   /* the Tonight card's pill, and the day strip opening with today's tile in the middle */
   function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(Date.now()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
-  /* Afterglow step 7: the timeline's "now" tick, and the page's light in tonight's show colours (a quiet night: pink and purple, by CSS) */
-  function line(now) {
-    d.querySelectorAll(".tl[data-s]").forEach(function (el) {
-      var s = +el.getAttribute("data-s"), z = +el.getAttribute("data-z"), p = Math.min(100, Math.max(0, (now - s) / (z - s) * 100));
-      el.style.setProperty("--now", p.toFixed(2) + "%"); el.classList.toggle("go", p > 0 && p < 100);
-    });
-  }
+  /* Afterglow step 7: the page's light in tonight's show colours (a quiet night: pink and purple, by CSS) */
   function light() {
     var c = d.querySelector(".day.now.glow"), b = d.body, g = function (k) { return c ? c.style.getPropertyValue(k) : ""; };
     b.classList.toggle("tn", !!c);
@@ -50,7 +44,7 @@
   function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
   function tick() {
     var now = Date.now();
-    pill(); line(now);
+    pill();
     d.querySelectorAll(".count").forEach(function (el) {
       var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now);
       el.innerHTML = R.countHtml(t); el.classList.toggle("c2", t.length === 2);

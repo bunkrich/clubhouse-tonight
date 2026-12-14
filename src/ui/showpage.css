@@ -6,9 +6,10 @@
    its night cards keep show.css's rules, which are built into this file ahead of these. */
 /* One surface from the top edge of the screen down (D-42): --top is the page colour with --bd1 of the show's colour in it. The strip
    behind the status bar (kit.css), the top bar and the first --bh of the band are all exactly that colour, with no line between
-   them, and the band only fades from there. The page's theme-color is the same mix, worked out by src/build/shows.js. */
-.showpg{--bd1:22%;--bd2:8%;--bi:color-mix(in srgb,var(--c1) 70%,#000);--bo:.1;--nb:var(--rline);--nsh:var(--rsh);--bh:calc(55px + env(safe-area-inset-top));--top:color-mix(in srgb,var(--c1) var(--bd1),var(--bg))}
-@media (prefers-color-scheme:dark){.showpg{--bd1:32%;--bd2:14%;--bi:#fff;--bo:1;--nb:rgba(255,255,255,.2);--nsh:inset 0 1px 0 rgba(255,255,255,.34),0 2.5px 0 rgba(0,0,0,.35),0 30px 60px -22px rgba(0,0,0,.8)}}
+   them, and the band only fades from there. The page's theme-color is the same mix, worked out by src/build/shows.js. A show whose
+   colour turns to mud at that strength has its own (--bl light, --bk dark, from looks.json; D-43). --pane: the glass its cards are made of. */
+.showpg{--bd1:var(--bl,22%);--bd2:8%;--pane:rgba(255,255,255,.5);--bi:color-mix(in srgb,var(--c1) 70%,#000);--bo:.1;--nb:var(--rline);--nsh:var(--rsh);--bh:calc(55px + env(safe-area-inset-top));--top:color-mix(in srgb,var(--c1) var(--bd1),var(--bg))}
+@media (prefers-color-scheme:dark){.showpg{--bd1:var(--bk,32%);--bd2:14%;--pane:rgba(26,20,54,.42);--bi:#fff;--bo:1;--nb:rgba(255,255,255,.2);--nsh:inset 0 1px 0 rgba(255,255,255,.34),0 2.5px 0 rgba(0,0,0,.35),0 30px 60px -22px rgba(0,0,0,.8)}}
 
 /* the band: the show's colour, fading out down the page, and its icon scattered in faint white (the show's colour, darker, in light) */
 .band{position:absolute;top:0;left:0;right:0;height:calc(clamp(300px,28vw,380px) + var(--bh));z-index:-1;pointer-events:none;overflow:hidden;
@@ -16,6 +17,10 @@
   -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent);mask-image:linear-gradient(180deg,#000 58%,transparent)}
 .band svg+svg{--k:1;position:absolute;translate:0 var(--bh);width:calc(var(--s)*var(--k));height:calc(var(--s)*var(--k));rotate:var(--r);opacity:calc(var(--o)*var(--bo));fill:none;stroke:var(--bi);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:900px){.band svg+svg{--k:1.5}}
+/* a show with a stronger top (--bk) has its icons lit like a neon sign in dark, with a pool of the same light behind the big one, where no words are */
+@media (prefers-color-scheme:dark){.showpg[style*="--bk"]{--bi:var(--c1);--bo:5}
+  .showpg[style*="--bk"] .band svg+svg{filter:drop-shadow(0 0 7px var(--c1))}
+  .showpg[style*="--bk"] .band::after{content:"";position:absolute;right:-110px;top:calc(var(--bh) + 4px);width:320px;height:160px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 70%,transparent),transparent)}}
 .band>:nth-child(2){--s:150px;--r:14deg;--o:.13;right:-26px;top:6px}
 .band>:nth-child(3){--s:110px;--r:-12deg;--o:.08;left:-30px;top:70px}
 .band>:nth-child(4){--s:46px;--r:-9deg;--o:.1;left:38%;top:14px}
@@ -23,25 +28,24 @@
 .band>:nth-child(6){--s:30px;--r:8deg;--o:.09;left:55%;top:60px}
 .band>:nth-child(7){--s:40px;--r:-18deg;--o:.07;right:38%;top:190px}
 .band>:nth-child(8){--s:54px;--r:16deg;--o:.06;left:7%;top:206px}
-/* the top bar is the same surface: no line under it, and solid enough that the page sliding behind it never changes its colour much.
+/* the top bar is the same surface: no line under it, and solid, not glass. Safari paints the strip behind the phone's clock from the bar's
+   own colour (kit.css), so on these pages that has to be the whole of --top, not a trace of it (D-43).
    The logo word is deeper in light and lighter in dark than on the other pages, so it reads on every show's tint */
-.showpg .bar{border-color:transparent}
-.showpg .bar::before{background:color-mix(in srgb,var(--top) 94%,transparent)}
+.showpg .bar{border-color:transparent;background-color:var(--top)}
+.showpg .bar::before{display:none}
 .showpg .brand b{background-image:linear-gradient(95deg,#8c0c55,#4a25b5)}
 @media (prefers-color-scheme:dark){.showpg .brand b{background-image:linear-gradient(95deg,#ffc9e8,#e4d7ff)}}
-@media (prefers-reduced-transparency:reduce){.showpg .bar::before{background:var(--top)}}
 
-/* the top: no bubble, but inset as if it sat in one, so its left edge lines up with the text in the cards below */
-.showpg .top{padding-top:10px}
-.showpg .top>*{padding-inline:var(--ins)}
-.showpg .top>.eyebrow{padding-left:calc(var(--ins) - 6px)}
+/* the top: no bubble, and as wide as the cards under it (Brent, Dec 14; D-43), with a section's space before the first one */
+.showpg .top{padding-top:10px;padding-bottom:var(--sep)}
+.showpg .top>.eyebrow{margin-left:-6px}   /* the back arrow's own drawing starts 6px in */
 .hero .title{margin-top:6px;font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
 .hero .full{font-size:15px;font-weight:600;color:var(--mute);margin-top:4px}
 .showpg .answer{font-size:16px;line-height:1.5;margin-top:12px}
 .showpg .top .note{font-size:14px;margin-top:6px}
 
 /* the next-up card: plain glass with a touch of the show's colour; the date in a square tile */
-.next{padding:var(--pad);border-radius:30px;border-color:var(--nb);box-shadow:var(--nsh);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 20%,transparent),transparent 55%) var(--card)}
+.next{padding:var(--pad);border-radius:30px;border-color:var(--nb);box-shadow:var(--nsh);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--pane)}
 .nt{display:grid;grid-template-columns:66px minmax(0,1fr);gap:16px;align-items:center}
 .nt.nd{grid-template-columns:minmax(0,1fr)}
 .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;border-radius:18px;font-style:normal;line-height:1;text-transform:uppercase;color:var(--ink);
@@ -73,7 +77,7 @@
 
 /* one tile per episode, in Coming Up and in the season so far: the date centred in its column, the show's colour in a bar */
 .ep.dr{display:grid;grid-template-columns:44px 3px minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:var(--pad2) var(--pad2) var(--pad2) var(--pad);border:1px solid var(--rline);border-radius:var(--r);
-  background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) 24%,transparent),var(--wash2) 58%) border-box;box-shadow:var(--rsh)}
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 58%) border-box,var(--pane) border-box;box-shadow:var(--rsh)}
 .ep.dr[hidden]{display:none}
 .ep.dr::before{content:"";grid-area:1/2/3/3;align-self:stretch;border-radius:3px;background:var(--c1)}
 .ep.dr.un{border-style:dashed;border-color:var(--line2)}

@@ -1849,3 +1849,70 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **Built as of** Dec 13, 10:00 PM ET, with the clock held there: `v2` holds that day's data, and after midnight the build refuses until the morning refresh. The homepage's countdown to a premiere says 23 hours instead of 21 for that reason.
 - **Checks:** `python3 build.py` passes. 1,161 tests ran on a Mac, all passed, 5 skipped for tools this Mac lacks (Playwright, `tomllib`). Parity: zero differences in 12 of 13 cases in the full run; in the other, headless Chrome did not finish drawing in 180 seconds, which parity counts as a failure. Run again by itself, twice, that case has zero differences. On GitHub (PR 120): 1,162 tests pass, 4 skipped, and parity has zero differences in all 13
 - **Not tested:** Safari, a real iPhone.
+- **Brought up to date** later on Dec 14, with the iPhone round (PR 131) and the catch-up with the live site (PR 132), and built again on that day's data. The numbers above are from before that; the new ones are in PR 120.
+
+## Brent's second iPhone round (D-43): Dec 14, 2026
+
+- **Asked:** Brent, in chat, after a look at the `v2` preview on his iPhone: eight notes, and a ninth (the widths of the homepage's cards) while the work was under way. Branch `v2-iphone-notes-dec14`, one PR into `v2`. D-43 lists each note in his words with what it replaced.
+- **Started by** merging `main` (the Dec 14 refresh) into `v2`, by the rules. The only conflicts were in built files.
+
+### What changed
+
+- **Homepage:** the Tonight card's timeline is gone, with its script and styles. Every card has the same edges on a phone.
+- **The navy strip in light mode.** Reproduced for the first time, in Safari's own engine on a Mac: open a page in dark, switch the system to light, and the top stays `#08051d`, even after a scroll. A page opened in light was always right. Safari takes that colour from the top bar and only reads it again on a change of theme if the bar itself has a background colour. Ours had it on a layer inside. D-41's fixed strip was not what Safari reads.
+- **Show pages:** the text at the top is as wide as the cards, with 36 px before the first one. The cards are see-through, with 13% of the show's colour in light and 17% in dark, where it was 20 to 24%.
+- **Small Town Trouble: Texas** has its own orange and its own strength at the top of its page (`band` in `looks.json`, checked by N20).
+- **WWHL:** every earlier night with an episode number has the Peacock button.
+- **Extras:** the "Season 1" and era cards, the Christmas picks and the Watch guide's plan card are the show pages' glass, with no glowing line on the left edge.
+
+### Found on the way, and fixed
+
+- The first fix for the strip was a trace of colour on the bar (4%). It was right on the homepage and wrong on show pages: Safari mixed it with the page's colour, so WWHL's strip came out navy over a teal bar. On show pages the bar is now solid.
+
+### Measured
+
+- **Safari's engine, dark to light:** the strip matched the bar on all six pages tried: `/`, `/wwhl`, `/small-town-trouble-texas`, `/holiday-schedule`, `/extras/watch/rhori/` and `/about`. Light to dark was tried on two, WWHL and Small Town Trouble, and matched too.
+- **Card widths:** the homepage at 375, 402, 430 and 768 px, and 13 more pages at 402 px. All even on both sides.
+- **Contrast on real pixels** at the top of five show pages, four widths, both themes: the lowest is 4.68 to 1 ("Tonight's schedule" on Small Town Trouble in dark, at 375 px). The rule is 4.5.
+- **Homepage weight** (N01): 40,917 of 42,000 bytes, down from 41,725.
+
+### Tests
+
+- Tests that held the old look were changed to hold the new one: the timeline, the 10 px gutter, the 94% bar, Small Town Trouble's orange, and the Christmas pick's wash in dark.
+- New: the bar has a colour of its own; every homepage card has the same edges in a browser; no timeline in the page, its style or its script; words on a lit card pass contrast for every show in both themes; `band` takes two percents and nothing else; the earlier WWHL buttons go to one address only.
+- 1,156 tests ran on a Mac, 5 of them skipped for tools it lacks. In the full run four modules (`test_tabs`, `test_rows`, `test_shows`, `test_parity`) failed only because headless Chrome did not finish in time: the Mac was busy with other work. Run again one at a time, they passed.
+- `python3 tests/parity/run.py`: zero differences in 13 cases.
+- **Parity has one new exception,** for those WWHL buttons (D-43). It is narrow, and it is Brent's to approve with the PR.
+
+### Seen, not changed
+
+- Episode titles in the homepage's rows cut off a little sooner on a phone: the rows are 12 px narrower than before.
+- Below Deck's top is brownish in dark too (gold on navy). Brent named only Small Town Trouble, so it was left alone. One line in `looks.json` would change it.
+- `main` still has no Peacock button on WWHL's earlier nights. The live site gets it at cutover.
+- **Not tested:** a real iPhone. The strip is the one to check there: open the preview in dark, then switch the phone to light.
+
+## Catch-up with the live site: Dec 14, 2026
+
+- **Asked:** Brent, in chat ("Yes, start it"). Ten PRs went into `main` on Dec 14 after `v2`'s last merge (121 to 130). Branch `v2-catchup-dec14`, one PR into `v2`.
+- **Merged by the rules.** The conflicts were in built files and in sources `v2` has retired. Two files were put together by hand: `extras/BUILD-NOTE.md` keeps both sides' entries, and `tests/test_public_folder.py` keeps `v2`'s list with `main`'s new `AGENTS.md`.
+
+### Ported by hand, because `v2` draws these pages itself
+
+- **The privacy line on `/about`** (PR 123; Brent approved the sentence). `v2` still said a message goes "only to Brent". It is stored by Netlify and copied to a private Discord channel, and the page now says so, in `main`'s words. The form itself did not change.
+- **The 192 px PNG icon link** (PR 123), on every public page: `src/pages/home.html`, `show.html`, `holiday.html` and `src/build/pages.js`. `/me`, the 404 page and the beta page do not have it on `main` either.
+- **The rewritten Extras text** (PR 121). The Christmas blurbs come from `data/extras/`, which `v2` reads, so they needed no port. The three RHOBH season 1 cards did: `v2` keeps the page's data in `src/pages/extras/rhobh-s01.json` (it was inside `main`'s `extras/src/cards.html`). The three texts are `main`'s now, word for word. The first build still had the old ones, and a look at the page showed it. `test_cards_page_matches_card_data` compared only titles and facts; it compares the two texts of every card now.
+- **The season 1 page went 1 byte over its budget** with the new cards and the icon link (12,001 of 12,000), and the build stopped. Two things that did nothing were taken out: `rel="noopener"` on a link that opens in the same tab, and an option that is the browser's default.
+
+### Fixed on the way
+
+- **A number on top of a line.** On the Christmas page, a pick's number stands in its card's top right corner, and "New York City · Season 10, Episode 9" ran into it on a phone: three cards at 402 px, five at 375 px. It was there before this branch. The line now stops short of the number. A new test draws the page at 320, 375, 402 and 440 px, and it failed before the fix.
+
+### Came over as they are
+
+The accuracy log, the ledger check, the speed history, the Extras refresh's alerts, the prefetch's alarm rule, the hourly site check (off until it has a ping address), `AGENTS.md` and the routines' new text.
+
+### Checked
+
+- **The seven approved routine edits** (`ROUTINES-AT-CUTOVER.md`) still match `main`'s text word for word after today's changes. Number 4 moved from line 110 to line 111 of `daily.md`.
+- New tests: the privacy list says where a message goes, and every page in the sitemap links the PNG icon.
+- **Parity:** zero differences in 13 cases, against `main` at `07c0a22`. The test results are in PR 132.

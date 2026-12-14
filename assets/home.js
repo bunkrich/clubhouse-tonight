@@ -178,25 +178,6 @@ const dk = n => sh(n)[5] || sh(n)[1], a = names[0], b = names[names.length - 1];
 const ring = names.length > 1 ? names.map(dk).concat(dk(a)) : [dk(a), sh(a)[2], dk(a)];
 return `--a1:${sh(a)[1]};--a2:${sh(b)[1]};--b1:${dk(a)};--b2:${dk(b)};--ring:${ring.join(",")}`;
 };
-const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
-const timeline = (d, eps, w, now) => {
-const it = eps.filter(e => e[1]).map(e => ({ n: e[2], t: e[1], a: mins(e[1]), z: mins(e[1]) + runtime(e) }));
-if (w && !w.off && w.t && !w.late) it.push({ n: "WWHL", t: w.t, a: mins(w.t), z: mins(w.t) + w.mins });
-if (!it.length) return "";
-it.sort((x, y) => x.a - y.a);
-it.forEach((x, k) => { if (it[k + 1]) x.z = Math.min(x.z, it[k + 1].a); });
-const a0 = it[0].a, len = Math.max(...it.map(x => x.z)) - a0, pc = v => +((v - a0) / len * 100).toFixed(2);
-const s0 = etMs(d, String(Math.floor(a0 / 60)).padStart(2, "0") + ":" + String(a0 % 60).padStart(2, "0")), z0 = s0 + len * 6e4, at = Math.min(100, Math.max(0, +((now - s0) / (z0 - s0) * 100).toFixed(2)));
-let bars = "", lbls = "", last = -99, ap = "";
-it.forEach(x => {
-const l = pc(x.a), p = parts(x.t);
-if (x.z > x.a) bars += `<i style="${vars(x.n)};left:${l}%;width:${+(pc(x.z) - l).toFixed(2)}%"></i>`;
-if (l - last < 14) return;
-lbls += `<span style="${l > 82 ? "right:0" : `left:${l}%`}">${p[0].replace(":00", "")}${p[1] === ap ? "" : " " + p[1]}</span>`;
-last = l; ap = p[1];
-});
-return `<div class="tl${at > 0 && at < 100 ? " go" : ""}" aria-hidden="true" data-s="${s0}" data-z="${z0}" style="--now:${at}%"><div class="tb">${bars}</div><div class="tx">${lbls}</div></div>`;
-};
 const lands = (d, eps, w, now) => {
 const as = D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show));
 const n = eps.length + as.length + (w && !w.off ? 1 : 0);
@@ -253,7 +234,7 @@ const eps = E.filter(e => e[0] === d).sort(byTime), w = wwFor(d, now), off = (D.
 body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now, !i) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now, !i) : "") +
 off.map(k => offRow(k[1], k[2].replace(/^[^:]*: */, ""))).join("");
 if (!eps.length && (!w || w.off)) q = quiet(d);
-if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : timeline(d, eps, w, now) + lands(d, eps, w, now);
+if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
 if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
 }
 const big = !i && body && (body.match(/class="row"/g) || []).length < 4;
@@ -305,12 +286,6 @@ if (none) none.hidden = !!d.querySelector("#prem .prem:not([hidden])");
 if (ev) ev.hidden = !ev.querySelector(".ep:not([hidden])");
 }
 function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(Date.now()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
-function line(now) {
-d.querySelectorAll(".tl[data-s]").forEach(function (el) {
-var s = +el.getAttribute("data-s"), z = +el.getAttribute("data-z"), p = Math.min(100, Math.max(0, (now - s) / (z - s) * 100));
-el.style.setProperty("--now", p.toFixed(2) + "%"); el.classList.toggle("go", p > 0 && p < 100);
-});
-}
 function light() {
 var c = d.querySelector(".day.now.glow"), b = d.body, g = function (k) { return c ? c.style.getPropertyValue(k) : ""; };
 b.classList.toggle("tn", !!c);
@@ -320,7 +295,7 @@ b.style.setProperty("--dk1", g("--b1")); b.style.setProperty("--dk2", g("--b2"))
 function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
 function tick() {
 var now = Date.now();
-pill(); line(now);
+pill();
 d.querySelectorAll(".count").forEach(function (el) {
 var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now);
 el.innerHTML = R.countHtml(t); el.classList.toggle("c2", t.length === 2);

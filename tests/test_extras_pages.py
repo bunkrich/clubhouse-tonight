@@ -1048,6 +1048,30 @@ class WatchGuideInABrowser(Site):
 
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class ChristmasPicksOnAPhone(Site):
+    """A pick's number stands in its card's top right corner. Until Dec 14, 2026 a long line ("New York City · Season 10,
+    Episode 9") ran into it on a phone."""
+    FRAME = """function(){if(top!==window)return;var f=d.getElementById("fr");if(f)f.remove();f=d.createElement("iframe");f.id="fr";f.style.cssText="width:%dpx;height:900px;border:0";f.src="/";d.body.appendChild(f)}"""
+    READY = """function(){var f=d.getElementById("fr"),D=f&&f.contentDocument;return !!(D&&D.readyState==="complete"&&D.querySelector(".pick")&&f.contentWindow.innerWidth===%d&&f.contentWindow.getComputedStyle(D.querySelector(".pick .no")).position==="absolute")}"""
+    MEASURE = """function(){var W=d.getElementById("fr").contentWindow,D=W.document;
+      return JSON.stringify([].map.call(D.querySelectorAll(".pick"),function(p){var n=p.querySelector(".no").getBoundingClientRect(),s=p.querySelector(".k span"),g=D.createRange();g.selectNodeContents(s);
+        var b=[].filter.call(g.getClientRects(),function(b){return b.bottom>n.top&&b.top<n.bottom});
+        return [s.textContent,Math.round(n.left-Math.max.apply(null,b.map(function(b){return b.right}).concat(0)))]}))}"""
+
+    def test_the_number_never_touches_the_line_beside_it(self):
+        widths = (320, 375, 402, 440)
+        plan = "[" + ",".join('["%d", %s, %s, %s]' % (w, self.FRAME % w, self.MEASURE, self.READY % w) for w in widths) + "]"
+        got = draw.draw_extras(S["site"], "extras/watch/christmas/index.html", NOW, budget=12000, taps=draw.steps(plan))
+        self.assertFalse(got.get("error"), got.get("error"))
+        notes = draw.notes(got)
+        for w in widths:
+            picks = json.loads(notes[str(w)])
+            self.assertEqual(len(picks), 8, w)
+            for line, gap in picks:
+                self.assertGreaterEqual(gap, 8, f"{w} px: {line} is {gap} px from its number")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class HubInABrowser(Site):
     def test_the_season_banner_shows_in_december_and_the_page_sends_nothing_by_itself(self):
         plan = r"""[["as it opens", function(){}, function(){var b=d.querySelector(".banner");return JSON.stringify({banner:!!b&&!b.hidden&&b.offsetParent!==null,text:b?b.textContent:""})}]]"""

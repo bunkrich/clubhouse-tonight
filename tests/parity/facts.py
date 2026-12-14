@@ -330,10 +330,10 @@ def _v2_label(k):
         return True
     if k.tag == "b" and k.parent is not None and "lu-day" in k.parent.classes:   # a lineup day's name; the record's key carries it
         return True
-    # Afterglow step 3 (D-31): the Tonight card's pill ("Starts in 20 min"), timeline labels and Peacock line, and the day
+    # Afterglow step 3 (D-31): the Tonight card's pill ("Starts in 20 min") and Peacock line, and the day
     # strip's tiles. main has none of them, and each is worked out from facts that are tagged and compared in the rows and
     # the day cards (air times, runtimes, Peacock drops, which shows are on which night). tests/test_tonight.py holds them to those facts.
-    if {"tp", "tl", "pkl", "strip"} & set(k.classes):
+    if {"tp", "pkl", "strip"} & set(k.classes):
         return True
     # Afterglow step 7: "Aired" in the time's place, the sentence about a row's source in an open row, a quiet card's next
     # new episode, a night a show is off ("Off this week") and the holiday link. Each is worked out from facts tagged and
@@ -790,6 +790,18 @@ V2_SHOW_LINKS = {
     "/": "v2's bar and footer link home, and so does the line above the show's name; v1 linked home from its bar and its lineup button",
 }
 
+# D-43 (Brent, Dec 14): the nights under Earlier WWHL Guests carry the Watch on Peacock button the last 8 nights have. Main's rows state
+# the same night with no button, so the button is v2's own. Only in that one list, only on a row where main has none, only with those
+# words, and only to WWHL's own Peacock page: the address main's page gives under the same list ("Past episodes are streaming on Peacock").
+V2_WWHL_PK = re.compile(r"(earlier\[1\]/ep\[[^\]]+\])/pk(@?)")
+
+
+def wwhl_links(main_facts, v2_facts):
+    """The Peacock buttons v2 adds to the earlier WWHL nights, as facts. Anything else about them is compared like any other fact."""
+    theirs, home = {p for p, _ in main_facts}, dict(main_facts).get("earlier[1]/gaplink@")
+    return [(p, v) for p, v in v2_facts for m in [V2_WWHL_PK.fullmatch(p)]
+            if m and home and p not in theirs and m.group(1) + "/title" in theirs and v == (home if m.group(2) else "Watch on Peacock")]
+
 
 def compare_show_pages(main_html, v2_html, holiday=False, hidden=True, least=6):
     """Everything that differs between main's show page (or /wwhl, or /holiday-schedule) and v2's. Empty = the same facts.
@@ -803,7 +815,8 @@ def compare_show_pages(main_html, v2_html, holiday=False, hidden=True, least=6):
     fb = v2(B, hidden)
     if len(fa) < least or len(fb) < least:
         return [f"too few facts were read to compare anything (main {len(fa)}, v2 {len(fb)}): a reader has lost the page"]
-    out = differences(fa, fb)
+    added = [] if holiday else wwhl_links(fa, fb)
+    out = differences(fa, [f for f in fb if f not in added])
     if hidden and not holiday:
         out += differences(rolling(A), rolling(B))
     out += unread(A, fa, V1_SHOW_PARTS, V1_SHOW_LABELS, hidden)

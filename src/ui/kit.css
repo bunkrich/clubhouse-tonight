@@ -4,7 +4,10 @@
    later page needs arrive with that page. Built into /assets/site.css after tokens.css and base.css. */
 /* ---------- top bar ---------- */
 /* The glass is on ::before, not on the bar itself: a blurred element would trap the tab bar, which is fixed to the screen's foot. */
-.bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
+/* The faint --top on the bar itself is for Safari, not for the eye. Safari paints the strip behind the phone's clock from this bar, and only
+   notices a change of theme if the bar has a colour of its own: without one, a page opened in dark kept its navy strip in light (D-43).
+   It mixes that colour with the page's, so a trace is enough here, where the bar starts in the page's colour; a show's page gives it all of --top. */
+.bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background-color:color-mix(in srgb,var(--top) 4%,transparent)}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--top),transparent) var(--bar);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
 /* the strip behind the status bar: solid, fixed, above the bar, in the colour the bar starts with (--top), so the two are one
    surface. Safari on iPhone tints the very top from a fixed element there, so without it the strip came out navy in light

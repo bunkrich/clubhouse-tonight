@@ -118,7 +118,7 @@ SERVED = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".ics", ".png"
 # v2 (Phase 2): template.html is retired here (D-02), so the homepage's template is listed at its new place, with
 # the render code and the service worker's source. Phase 3B retired the widget and developers templates the same way.
 # This one list is the only line v2's copy changes.
-PRIVATE = ["build.py", "src/pages/home.html", "src/render/schedule.js", "src/sw/sw.js", "src/pages/widget.html", "src/pages/developers.html", "README.md", "CLAUDE.md", "package.json",
+PRIVATE = ["build.py", "src/pages/home.html", "src/render/schedule.js", "src/sw/sw.js", "src/pages/widget.html", "src/pages/developers.html", "README.md", "CLAUDE.md", "AGENTS.md", "package.json",
            "netlify.toml", "public_folder.py", "checked.json", "logs/ops-log.csv", "docs/routines/daily.md",
            "tests/test_public_folder.py", "netlify/functions/submission-created.js", "extras/make.py",
            "scripts/extras/validate.py", ".github/workflows/heartbeat.yml"]

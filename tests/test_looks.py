@@ -25,7 +25,7 @@ from src.data import loader  # noqa: E402
 AFTERGLOW = {
     "Southern Charm": ("#b6ff3a", "palm"), "WWHL": ("#22d3f0", "mic"), "RHOP": ("#ff4bd2", "flute"),
     "RHOSLC": ("#3da5ff", "snowflake"), "RHONY": ("#ff2d55", "city"), "Below Deck": ("#ffc53d", "anchor"),
-    "Small Town Trouble: Texas": ("#ff7a3d", "star"), "Wife Swap: RH Edition": ("#ffe14a", "house"),   # the doc says #ffe24a; data.js's #ffe14a is one step away and is kept (D-30)
+    "Small Town Trouble: Texas": ("#ff5f1f", "star"), "Wife Swap: RH Edition": ("#ffe14a", "house"),   # the doc says #ffe24a; data.js's #ffe14a is one step away and is kept (D-30). Small Town Trouble's orange is Brent's of Dec 14 (D-43): the doc's #ff7a3d came out brown
     "RHONJ": ("#ff9f43", "sunrise"), "RHOBH": ("#3dffc0", "diamond"), "RHOA": ("#ffab91", "peach"),
     "RHORI": ("#8fa8ff", "sailboat"), "Summer House": ("#5dff7a", "umbrella"), "Married to Medicine": ("#ff8fb1", "cross"),
 }
@@ -142,8 +142,7 @@ class Pages(unittest.TestCase):
 
     def test_the_homepage_rows(self):
         home = read("index.html")
-        # a bar in the Tonight card's timeline wears its show's colours too, then its place: the colours are what is checked here
-        styles = set(re.findall(r'style="(--c1:[^"]*?)(?:;left:[\d.]+%;width:[\d.]+%)?"', home))
+        styles = set(re.findall(r'style="(--c1:[^"]*?)"', home))
         self.assertTrue(styles)
         by_pair = {}
         for name, row in Looks.node_rows().items():

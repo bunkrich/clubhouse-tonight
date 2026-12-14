@@ -2,7 +2,7 @@
 
     python3 -m unittest tests.test_tonight
 
-The card: the date line above a 31 px heading, a pill that counts down to the first show, a timeline, a line that says
+The card: the date line above a 31 px heading, a pill that counts down to the first show, a line that says
 when the night lands on Peacock, a ring and a glow in the colours of the shows on it. The strip: one tile per day.
 Every new line is worked out from facts the rows already state (air times, runtimes, Peacock drops), and the tests
 below compare each one with those facts: the parity run lists them as v2-only labels, so this file is what holds them.
@@ -143,7 +143,7 @@ class TheCard(unittest.TestCase):
         c = card(one())
         kinds = [(k.tag, classes(k)[:1]) for k in c.kids if getattr(k, "tag", None)]
         rows = [k for k in kinds if k == ("div", ["row"])]
-        self.assertEqual(kinds, [("header", [])] + rows + [("div", ["tl"]), ("p", ["pkl"]), ("span", ["tg"])])
+        self.assertEqual(kinds, [("header", [])] + rows + [("p", ["pkl"]), ("span", ["tg"])])
         head = [(k.tag, classes(k)[:1]) for k in c.one("header").kids if getattr(k, "tag", None)]
         self.assertEqual(head, [("h2", []), ("span", ["date"]), ("span", ["tp"])], "the pill comes last in the heading")
 
@@ -157,7 +157,7 @@ class TheCard(unittest.TestCase):
             if c.get("data-date") != NIGHT:
                 self.assertNotIn("glow", classes(c), c.get("data-date"))
                 self.assertIsNone(c.get("style"), c.get("data-date"))
-                self.assertEqual([k for k in c.walk(False) if {"tg", "tp", "tl", "pkl"} & set(classes(k))], [], c.get("data-date"))
+                self.assertEqual([k for k in c.walk(False) if {"tg", "tp", "pkl"} & set(classes(k))], [], c.get("data-date"))
 
     def test_every_card_has_an_address_the_strip_can_jump_to(self):
         for c in one(past=True)["days"].all(".day"):
@@ -165,11 +165,11 @@ class TheCard(unittest.TestCase):
 
     def test_a_quiet_night_is_a_plain_card(self):
         """Step 3: no ring, no glow, 'Tonight' in plain text. Step 7: it names Bravo, then shows the next new episode
-        (tests/test_states.py holds that row and its Peacock line); no pill and no timeline."""
+        (tests/test_states.py holds that row and its Peacock line); no pill."""
         c = card(one(**QUIET))
         self.assertEqual(classes(c), ["day", "card", "now", "none"])
         self.assertIsNone(c.get("style"))
-        self.assertEqual([k for k in c.walk(False) if {"tg", "tp", "tl"} & set(classes(k))], [])
+        self.assertEqual([k for k in c.walk(False) if {"tg", "tp"} & set(classes(k))], [])
         self.assertEqual(c.one('[data-fact="quiet"]').text, "Nothing new on Bravo tonight")
         self.assertEqual(len(c.all(".row.nxt")), 1)
 
@@ -181,7 +181,7 @@ class TheCard(unittest.TestCase):
         self.assertIn("glow", classes(c))
         self.assertEqual(style(c)["--a1"], shows[on[0]][1])
         self.assertEqual(style(c)["--a2"], shows[on[-1]][1])
-        self.assertEqual([k for k in c.walk(False) if {"tp", "tl", "pkl"} & set(classes(k))], [], "the pill, the timeline and the Peacock line are about tonight on Bravo")
+        self.assertEqual([k for k in c.walk(False) if {"tp", "pkl"} & set(classes(k))], [], "the pill and the Peacock line are about tonight on Bravo")
 
 
 class ThePill(unittest.TestCase):
@@ -242,65 +242,22 @@ class ThePill(unittest.TestCase):
             self.assertEqual([(k.tag, k.get("id"), k.hidden, k.kids) for k in tp], [("span", "tp", True, [])], clock)
 
 
-def bars(seen):
-    tl = card(seen).one(".tl")
-    out = []
-    for i in tl.one(".tb").all("i"):
-        s = style(i)
-        out.append((s["--c1"], float(s["left"].rstrip("%")), float(s["width"].rstrip("%"))))
-    return out
+class NoTimeline(unittest.TestCase):
+    """The card had a small timeline under its rows (D-31). Brent cut it on Dec 14 (D-43): "it's just too much"."""
 
+    def test_no_night_draws_one(self):
+        busy = dict(eps=[ep("20:00", "RHOSLC"), ep("21:00", "Southern Charm", minutes=90)], ww={NIGHT: [1, NIGHT + " 23:00", "ok"]})
+        for kw in ({}, busy, QUIET):
+            for clock in ("15:00", "20:30", "23:50"):
+                c = card(drawn(at_={"now": at(clock)}, **kw)["now"])
+                self.assertEqual([k for k in c.walk(False) if {"tl", "tb", "tx"} & set(classes(k))], [], (kw, clock))
 
-def labels(seen):
-    return [(k.text, k.get("style")) for k in card(seen).one(".tx").all("span")]
-
-
-class TheTimeline(unittest.TestCase):
-    def test_one_bar_per_airing_before_midnight_as_long_as_its_runtime(self):
-        eps = [ep("20:00", "RHOSLC"), ep("21:00", "Southern Charm", minutes=90)]
-        got = drawn(eps=eps, ww={NIGHT: [1, NIGHT + " 23:00", "ok"]})
-        shows = got["shows"]
-        # 8:00 to 11:30 PM is 210 minutes: an hour, 90 minutes, a gap, and WWHL's 30 minutes
-        self.assertEqual(bars(got["now"]), [(shows["RHOSLC"][1], 0.0, 28.57), (shows["Southern Charm"][1], 28.57, 42.86), (shows["WWHL"][1], 85.71, 14.29)])
-
-    def test_the_labels_are_the_rows_own_start_times(self):
-        eps = [ep("20:00", "RHOSLC"), ep("21:30", "Southern Charm")]
-        seen = one(eps=eps, ww={NIGHT: [1, NIGHT + " 23:00", "ok"]})
-        self.assertEqual([t for t, _ in labels(seen)], ["8 PM", "9:30", "11"])
-        row_times = [r.one('[data-fact="time"]').text for r in card(seen).all(".row")]
-        self.assertEqual(row_times, ["8:00 PM", "9:30 PM", "11:00 PM"], "each label is one of these, cut short")
-
-    def test_a_label_too_close_to_the_one_before_is_left_out(self):
-        eps = [ep("20:00", "RHOSLC", minutes=15), ep("20:15", "Southern Charm", minutes=180)]
-        seen = one(eps=eps, ww=NO_WWHL)
-        self.assertEqual(len(bars(seen)), 2)
-        self.assertEqual([t for t, _ in labels(seen)], ["8 PM"])
-
-    def test_a_label_near_the_right_edge_is_pinned_to_it(self):
-        seen = one(eps=[ep("20:00", "RHOSLC", minutes=180)], ww={NIGHT: [1, NIGHT + " 23:00", "ok"]})
-        self.assertEqual(labels(seen), [("8 PM", "left:0%"), ("11", "right:0")])
-
-    def test_a_show_that_runs_into_the_next_one_stops_where_it_starts(self):
-        eps = [ep("20:00", "RHOSLC", minutes=120), ep("21:00", "Southern Charm")]
-        got = bars(one(eps=eps, ww=NO_WWHL))
-        self.assertEqual([(b[1], b[2]) for b in got], [(0.0, 50.0), (50.0, 50.0)])
-
-    def test_an_after_midnight_wwhl_stays_in_its_row(self):
-        seen = one()                                                      # the fixture's WWHL airs at 3:30 AM
-        self.assertEqual(names(card(seen)), ["RHONY", "WWHL"])
-        self.assertEqual(len(bars(seen)), 1)
-        self.assertEqual([t for t, _ in labels(seen)], ["8 PM"])
-
-    def test_a_show_with_no_time_and_an_after_show_have_no_bar(self):
-        seen = one(eps=[ep("20:00", "RHONY"), ep("", "RHOSLC")], ww=NO_WWHL)
-        self.assertEqual(len(card(seen).all(".row")), 3, "RHONY, its After Show and the show with no time")
-        self.assertEqual(len(bars(seen)), 1)
-
-    def test_no_timed_show_no_timeline(self):
-        self.assertEqual(card(one(eps=[ep("", "RHOSLC")], ww=NO_WWHL)).all(".tl"), [])
-
-    def test_it_is_a_drawing_so_a_screen_reader_skips_it(self):
-        self.assertEqual(card(one()).one(".tl").get("aria-hidden"), "true")
+    def test_nothing_of_it_is_left_in_the_page_its_style_or_its_script(self):
+        for path, gone in (("src/render/schedule.js", ("timeline", 'class="tl')), ("src/ui/home.css", (".tl", ".tb", ".tx", "--now,")), ("src/ui/home.js", (".tl", "--now")), ("index.html", ('class="tl', "data-z="))):
+            with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+                text = f.read()
+            for word in gone:
+                self.assertIsNone(re.search(re.escape(word) + r"(?![\w-])" if word[0] == "." else re.escape(word), text), "%s still has %s" % (path, word))
 
 
 PLAIN_AS = [{"show": "RHONY", "title": "RHONY After Show S16", "on": True, "time": "21:00", "pk": False, "url": "https://example.test/", "st": "ok"}]
@@ -504,7 +461,7 @@ MEASURE = """function(){
       a=D.activeElement;
   return JSON.stringify({w:W.innerWidth,dark:W.matchMedia("(prefers-color-scheme: dark)").matches,still:W.matchMedia("(prefers-reduced-motion: reduce)").matches,
     sideways:D.documentElement.scrollWidth>W.innerWidth,radius:px(cs.borderTopLeftRadius),
-    date:box(".date"),h2:box("h2"),tl:box(".tl"),pkl:box(".pkl"),name:first?px(first.getBoundingClientRect().left-c.getBoundingClientRect().left):null,
+    date:box(".date"),h2:box("h2"),pkl:box(".pkl"),name:first?px(first.getBoundingClientRect().left-c.getBoundingClientRect().left):null,
     head:[px(ds.fontSize),ds.fontWeight,ds.backgroundImage.slice(0,15),ds.color],
     pill:tp?[tp.textContent,tp.hidden,W.getComputedStyle(tp).display]:null,
     ring:[ring.content,ring.display,ring.animationName,ring.backgroundImage.slice(0,14)],glow:tg?[W.getComputedStyle(tg).animationName,W.getComputedStyle(tg).boxShadow!=="none"]:null,
@@ -572,7 +529,7 @@ class InABrowser(unittest.TestCase):
 
     def test_everything_on_the_card_starts_17_px_in(self):
         s = self.look()["loaded"]
-        self.assertEqual([s["date"]["x"], s["h2"]["x"], s["tl"]["x"], s["pkl"]["x"]], [18, 18, 18, 18], "17 px and the card's 1 px edge")
+        self.assertEqual([s["date"]["x"], s["h2"]["x"], s["pkl"]["x"]], [18, 18, 18], "17 px and the card's 1 px edge")
         self.assertEqual(s["name"] > 0, True)
 
     def test_the_pill_is_filled_in_by_the_page(self):

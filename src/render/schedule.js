@@ -246,29 +246,6 @@
       const ring = names.length > 1 ? names.map(dk).concat(dk(a)) : [dk(a), sh(a)[2], dk(a)];
       return `--a1:${sh(a)[1]};--a2:${sh(b)[1]};--b1:${dk(a)};--b2:${dk(b)};--ring:${ring.join(",")}`;
     };
-    const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
-    /* The timeline: one bar per show that starts before midnight, as long as its runtime (the "On now" rule), and its start
-       time under it. A drawing of facts the rows already state, so it is hidden from screen readers. An after-midnight WWHL stays in its row. */
-    const timeline = (d, eps, w, now) => {
-      const it = eps.filter(e => e[1]).map(e => ({ n: e[2], t: e[1], a: mins(e[1]), z: mins(e[1]) + runtime(e) }));
-      if (w && !w.off && w.t && !w.late) it.push({ n: "WWHL", t: w.t, a: mins(w.t), z: mins(w.t) + w.mins });
-      if (!it.length) return "";
-      it.sort((x, y) => x.a - y.a);
-      it.forEach((x, k) => { if (it[k + 1]) x.z = Math.min(x.z, it[k + 1].a); });
-      const a0 = it[0].a, len = Math.max(...it.map(x => x.z)) - a0, pc = v => +((v - a0) / len * 100).toFixed(2);
-      /* Afterglow step 7: what has aired dims, and a thin white tick marks the time now. The page's script moves it each minute (data-s, data-z). */
-      const s0 = etMs(d, String(Math.floor(a0 / 60)).padStart(2, "0") + ":" + String(a0 % 60).padStart(2, "0")), z0 = s0 + len * 6e4, at = Math.min(100, Math.max(0, +((now - s0) / (z0 - s0) * 100).toFixed(2)));
-      let bars = "", lbls = "", last = -99, ap = "";
-      it.forEach(x => {
-        const l = pc(x.a), p = parts(x.t);
-        if (x.z > x.a) bars += `<i style="${vars(x.n)};left:${l}%;width:${+(pc(x.z) - l).toFixed(2)}%"></i>`;
-        // too close to the label before it: the bar alone
-        if (l - last < 14) return;
-        lbls += `<span style="${l > 82 ? "right:0" : `left:${l}%`}">${p[0].replace(":00", "")}${p[1] === ap ? "" : " " + p[1]}</span>`;
-        last = l; ap = p[1];
-      });
-      return `<div class="tl${at > 0 && at < 100 ? " go" : ""}" aria-hidden="true" data-s="${s0}" data-z="${z0}" style="--now:${at}%"><div class="tb">${bars}</div><div class="tx">${lbls}</div></div>`;
-    };
     /* The Peacock line: said only when every row on the card lands on Peacock the next morning at 6:00 AM, which is what each
        row's own Peacock pill says. One early drop, one season already streaming, one row with no Peacock fact, one row with
        no air time, or one a press report or disagreeing sources stand behind, and the line is left out (a blank beats a guess). */
@@ -319,7 +296,7 @@
     };
 
     /** The day cards: the next 7 nights on Bravo (air dates) or the next 7 days on Peacock (drop dates). past adds the 7 before.
-        The Tonight card comes with its ring, glow, pill, timeline and Peacock line, and the day strip sits right under it. */
+        The Tonight card comes with its ring, glow, pill and Peacock line, and the day strip sits right under it. */
     const days = (now, view, past) => {
       rid = 0;
       const t0 = today(now), pk7 = view === "peacock";
@@ -341,7 +318,7 @@
           body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now, !i) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now, !i) : "") +
             off.map(k => offRow(k[1], k[2].replace(/^[^:]*: */, ""))).join("");
           if (!eps.length && (!w || w.off)) q = quiet(d);
-          if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : timeline(d, eps, w, now) + lands(d, eps, w, now);
+          if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
         }
         // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones

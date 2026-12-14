@@ -1,8 +1,8 @@
 {
- "today": "2026-12-13",
- "grid_read_at": "2026-12-14T02:09:30.461Z",
+ "today": "2026-12-14",
+ "grid_read_at": "2026-12-14T11:14:40.974Z",
  "window": [
-  "2026-12-13",
+  "2026-12-14",
   "2026-12-26"
  ],
  "items": [
@@ -31,8 +31,8 @@
   "movie": 5,
   "out_of_scope": 2,
   "unknown_show": 2,
-  "before_today": 0
+  "before_today": 1
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-14T02:09:55+00:00"
+ "generated_at": "2026-12-14T11:15:00+00:00"
 }

@@ -1,7 +1,7 @@
 /* Clubhouse Tonight v2: what only the homepage draws. DESIGN.md sections 4.5, 5 and 6.
    Day cards and rows, the Tonight card, the day strip, the weekly lineup, premiere cards and countdowns, and the
    calendar card. Built into /assets/home.css, which only the homepage loads, after /assets/site.css: so a name here
-   (.row, .sp, .tl) can never restyle another page's own part with the same name (Afterglow step 4).
+   (.row, .sp, .day) can never restyle another page's own part with the same name (Afterglow step 4).
    Day cards are one column, or a 7-day strip from 1440 px. Never anything in between. */
 /* ---------- the schedule: day cards and rows ---------- */
 .days{display:grid;gap:var(--gap)}
@@ -45,13 +45,8 @@
 .day.now h2 .dn{color:var(--ink)}
 .glow h2 .dn{background:linear-gradient(95deg,var(--h1),var(--h2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .pkview .glow h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
-/* the pill ("Starts in 20 min"), the timeline and the Peacock line: all start 17px in, like the heading and the words in a row */
+/* the pill ("Starts in 20 min"), and the Peacock line: both start 17px in, like the heading and the words in a row */
 .tp{min-height:28px;padding:7px 11px;border:1px solid var(--line2);border-radius:99px;background:var(--card2);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
-.tl{margin:10px 7px 0}
-.tb{position:relative;height:8px;border-radius:8px;background:var(--rbase);overflow:hidden}
-.tb i{position:absolute;top:0;bottom:0;border-right:2px solid transparent;border-radius:8px;background:color-mix(in srgb,var(--c1) var(--icm),#000) padding-box}
-.tx{position:relative;height:11px;margin-top:8px;font-size:11px;font-weight:600;line-height:1;color:var(--mute)}
-.tx span{position:absolute;white-space:nowrap}
 .pkl{display:flex;align-items:center;gap:8px;margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
 /* ---------- the day strip: phones and tablets (from 1440 px the 7 cards are the strip) ---------- */
 /* it runs edge to edge, so the dates slide off both sides of the screen; at rest the first and last line up with the cards.
@@ -140,9 +135,9 @@ span.dot{display:none}                                        /* the " · " betw
 .big .what b{font-size:16px}.big .what b.ln{font-size:15px}
 .big .et{font-size:13px;margin-top:4px}
 /* The other nights (D-41, D-42, from Brent's iPhone). Their rows get more room than the Tonight card's, 12px apart, and the day's name
-   and date start and end where the words in the rows do. On a phone the cards come out to a 10px gutter to pay for it.
-   The Tonight card itself is unchanged. */
-@media (max-width:599.98px){.day:not(.now){margin-inline:-6px}.live-tag{display:flex;margin:4px 0 0}}
+   and date start and end where the words in the rows do. Every card on the page is as wide as the next (Brent, Dec 14; D-41 had
+   let these come out 6px further on a phone). */
+@media (max-width:599.98px){.live-tag{display:flex;margin:4px 0 0}}
 @media (max-width:1439.98px){
   .day:not(.now){padding-bottom:12px}
   .day:not(.now)>header{padding:14px calc(var(--rp) + 3px) 2px}
@@ -257,9 +252,6 @@ span.dot{display:none}                                        /* the " · " betw
 .row .tm.w>[data-fact=time]{color:var(--mute)}                /* "TBA" in the secondary text colour */
 .tp.live{display:inline-flex;align-items:center;gap:6px}
 .tp.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t1);animation:pulse 2s infinite}
-.tb::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--now,0%);background:color-mix(in srgb,var(--rbase) 80%,transparent)}
-.tl.go .tb::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--now);width:2px;margin-left:-1px;border-radius:2px;background:var(--ink)}
-@media (prefers-color-scheme:dark){.tl.go .tb::before{background:#fff}}   /* the now tick: white in dark, the text colour in light */
 .row.off{--ws:10%}
 .row>.rb{display:grid;grid-template-columns:62px 3px minmax(0,1fr);column-gap:12px;align-items:center;min-height:58px;padding:9px 12px 9px 16px}
 .row>.rb::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1);opacity:.4}

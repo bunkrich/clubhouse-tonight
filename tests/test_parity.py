@@ -325,6 +325,14 @@ class ShowPageFacts(Two):
         self.said('/wwhl: one guest tag, "Guests: Listing" became "Guests: Confirmed"', probs,
                   r"^wwhl\.html: facts differ: only main says next\[2026-12-08\]/status = 'Guests: Listing'; only v2 says next\[2026-12-08\]/status = 'Guests: Confirmed'")
 
+    def test_2_a_peacock_button_on_an_earlier_wwhl_night(self):
+        """D-43: v2 gives the nights under Earlier WWHL Guests the button main gives the last 8. It may say one thing and go to one place."""
+        row = re.compile(r'(data-facts="earlier".*?<a class="pk pko" href=")[^"]+(")', re.S)
+        self.assertRegex(parity.read(os.path.join(self.v2, "wwhl.html")).decode("utf-8"), row, "the fixture day has earlier nights, with the button")
+        probs = self.tamper("wwhl.html", lambda s: row.sub(r"\g<1>https://www.peacocktv.com/watch-online/tv/another-show/1\2", s, count=1))
+        self.said("/wwhl: an earlier night's Peacock button goes to another show", probs,
+                  r"^wwhl\.html: facts differ: only v2 says earlier\[1\]/ep\[\d+\]/pk@ = 'https://www\.peacocktv\.com/watch-online/tv/another-show/1'")
+
     def test_3_a_fact_that_lost_its_tag(self):
         probs = self.tamper("rhony.html", lambda s: s.replace(' data-fact="syn">', ">", 1))
         self.said("Show page: one episode summary lost its data-fact tag", probs,

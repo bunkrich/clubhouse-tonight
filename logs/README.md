@@ -31,6 +31,19 @@ small tested script, `.github/heartbeat.py`:
 
 `partial` never alerts on its own. That is why a routine must always push its log row, even on a failed run.
 
+### The schedule prefetch
+
+`prefetch.yml` pings its own Healthchecks check at the end of every run. Since Dec 14, 2026 `.github/prefetch_alert.py` decides how:
+
+| What happened | Healthchecks | Discord | Incident routine |
+|---|---|---|---|
+| Bravo's grid was read (TVmaze complete or not) | success | #run-logs | no |
+| Grid not read, but an earlier run already read it today (ET) | `/log`: written down, status unchanged | #run-logs, as `partial` | no |
+| Grid not read today at all, or the job itself failed | **alert** | #run-logs and **#alerts** | yes |
+
+Before that, every run that couldn't read the grid alerted, so a failed evening re-read set off the alarm on a day whose
+morning read was fine (Dec 9 and Dec 11, 2026). A failed grid read is now tried once more before the run gives up.
+
 ## What `ok`, `partial` and `failed` mean (changed on the first run after P1 was switched on)
 
 The `outcome` column in `ops-log.csv` and `deep-dive-log.csv` changed meaning when Brent switched the scheduled tasks to
@@ -101,6 +114,11 @@ Rows marked "(backfilled)" were reconstructed on Dec 5, 2026 from the ops-log no
 ## `source-ledger.csv`: where each shipped fact came from
 
 Written by the daily refresh: one row for every fact it added or changed that shipped (two rows if two sources confirmed it).
+
+Since Dec 14, 2026 the daily refresh checks itself before it commits: `python3 logcheck.py --ledger` compares `data.js` with the
+last commit and lists every changed fact that has no row dated today. It is not part of the build and not part of plain
+`python3 logcheck.py`: the build runs before the ledger is written, and the weekly deep dive changes facts but doesn't write here.
+So facts changed by the weekly deep dive or by a build session still have no ledger rows.
 
 | Column | Meaning |
 |---|---|
@@ -208,7 +226,7 @@ How to read the rows:
   `not measured:` row and a `fail-log.csv` row, and a later build session fills nothing in (rows are never edited); the fix
   would be a new row added by a session that can read the record.
 
-## `prefetch/run-log.csv`: one row per Morning prefetch run (GitHub Action)
+## `prefetch/run-log.csv`: one row per Schedule prefetch run (GitHub Action)
 
 Written by `.github/workflows/prefetch.yml`, not by a routine. It lives in `prefetch/` next to the files that Action saves.
 
@@ -225,6 +243,31 @@ Written by `.github/workflows/prefetch.yml`, not by a routine. It lives in `pref
 | `needs_brent` | `yes` if the Action thinks a person has to look |
 | `errors` | Exact error text, if any |
 | `diff_items`, `diff_tonight_tomorrow` | Differences `reconcile.py` found between the site and the grid; how many are for tonight or tomorrow. Added Dec 6, 2026 |
+
+## `accuracy-log.csv`: was the site right? One row per night
+
+Added Dec 14, 2026. This grades the site itself; `source-grades.csv` grades its sources. After each night has aired,
+`.github/accuracy.py` compares two things from this repo's history: `data.js` as it stood at 8:00 PM ET that night (what a visitor
+saw before the shows), and the first saved Bravo grid that was read after the night ended at 6:00 AM ET. Code only, no AI. It runs
+in `.github/workflows/accuracy.yml` when the daily refresh pushes its log row. Totals so far: `python3 .github/accuracy.py --summary`.
+
+| Column | Meaning |
+|---|---|
+| `night` | The viewing night (an airing before 6 AM belongs to the night before) |
+| `site_commit`, `site_updated_et` | The version of `data.js` that was scored, and when it went up |
+| `grid_read_et` | When the Bravo grid it was compared with was read |
+| `outcome` | `scored`; `quiet` (nothing new on either side, so no percentage); `not_scored` (no grid read after the night still listed it; the note says so, and it is never guessed) |
+| `airings`, `right`, `pct_right` | New episodes and WWHL that night, on the site or on Bravo's grid; how many had everything right; the percentage |
+| `missing`, `extra` | On Bravo's grid but not on the site; on the site but not on Bravo's grid |
+| `wrong_time`, `wrong_episode`, `wrong_title`, `wrong_runtime` | Airings that were listed with that fact wrong. One airing can count in several |
+| `changed_late` | How many of the differences are Bravo changing its grid after the site's last comparison with it. They still count as misses |
+| `left_off` | Programs left off on purpose, with the reason in `checked.json`. Not counted as misses |
+| `misses` | Every difference in words: what the site said, what Bravo listed |
+| `note` | Anything else a reader needs to know |
+
+What it can't tell you: the grid is Bravo's schedule, not a recording of what went out, so a last-minute change Bravo never wrote
+into its schedule doesn't show. WWHL guests and Peacock links aren't on the grid and aren't scored. The rows for Dec 3 to 13, 2026
+were backfilled on Dec 14 from the saved grids. Earlier nights have no saved grid, so they have no row.
 
 ## `site-changes.csv`: what changed on the site, and when (the chart annotations)
 
@@ -248,6 +291,7 @@ Written by `.github/workflows/extras-refresh.yml` (code in `scripts/extras/refre
 episodes for the 13 Real Housewives franchises every Monday. It is separate from the daily, weekly and stats routines and
 never touches their logs. Append-only: `scripts/extras/validate.py` checks it against `main` in the Extras CI. Added Dec 9, 2026
 (Extras Phase 2). The Extras hub shows "Data checked [date]" from the newest `ok` row, in amber once that row is over 8 days old.
+Since Dec 14, 2026 each run also posts a Discord card to #run-logs, and to #alerts when it failed or `needs_brent` isn't blank.
 
 | Column | Meaning |
 |---|---|
@@ -263,6 +307,23 @@ never touches their logs. Append-only: `scripts/extras/validate.py` checks it ag
 | `validation_errors` | Schema or cross-file failures after the refresh |
 | `needs_brent` | Short plain-English list, or blank |
 | `pr` | Link to the draft PR with the data diff, or blank when nothing changed |
+
+## `lighthouse-log.csv`: speed and page weight, one row per page each week
+
+Added Dec 14, 2026. Every Saturday, when the weekly deep dive pushes its log row, `.github/workflows/lighthouse-log.yml` runs the same
+Lighthouse check the pull requests get (the pages in `lighthouserc.json`, phone settings, 3 runs each) on `main` and
+`.github/lighthouse_log.py` logs the median run of each page. It only measures; the budgets are enforced on pull requests.
+
+| Column | Meaning |
+|---|---|
+| `date`, `commit` | The day (New York) and the version of the repo that was measured |
+| `page` | `/`, `/rhony`, `/extras/watch/` and so on |
+| `performance`, `accessibility`, `best_practices`, `seo` | Lighthouse scores, 0 to 100 |
+| `lcp_ms`, `cls`, `tbt_ms` | Main content shown (ms), layout shift, time the page was blocked (ms). These and `performance` move a little from run to run with the test machine |
+| `total_kb`, `html_kb`, `requests` | What the page downloads, compressed (1 KB = 1,000 bytes). These don't depend on the machine, so they are the ones to watch for creep |
+| `lighthouse` | Lighthouse version. A jump in scores on the day this changes is the tool, not the site |
+
+The pages are served from the repo's own files, not from the live site, so analytics scripts and Netlify's own speed are not in here.
 
 ## Coming later
 

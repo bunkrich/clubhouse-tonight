@@ -198,7 +198,8 @@ class TheStyles(unittest.TestCase):
     def test_the_logo_word_and_the_bar_over_the_band(self):
         """D-42: the strip behind the status bar, the top bar and the band's start are one colour, with no line between them."""
         self.assertIn("--top:color-mix(in srgb,var(--c1) var(--bd1),var(--bg))", rule(self.css, ".showpg"))
-        self.assertIn(".showpg .bar::before{background:color-mix(in srgb,var(--top) 94%,transparent)}", self.css)
+        self.assertIn("background-color:var(--top)", rule(self.css, ".showpg .bar"), "solid: Safari paints the strip from the bar's own colour (D-43)")
+        self.assertIn(".showpg .bar::before{display:none}", self.css, "and no glass over it")
         self.assertIn("background:linear-gradient(180deg,var(--top) var(--bh),", rule(self.css, ".band"))
         self.assertRegex(self.css, r"\.showpg \.bar\{[^}]*border[^}]*(0|none|transparent)", "no hairline under the bar")
         for colours in ("#8c0c55,#4a25b5", "#ffc9e8,#e4d7ff"):
@@ -213,7 +214,9 @@ class TheStyles(unittest.TestCase):
                 continue
             c1 = re.search(r"--c1:(#[0-9a-f]{6})", body).group(1)
             neon = (re.search(r"--n1:(#[0-9a-f]{6})", body) or re.search(r"--c1:(#[0-9a-f]{6})", body)).group(1)
-            for theme, c, bg, k in (("light", c1, "#f1ecff", .22), ("dark", neon, "#08051c", .32)):
+            own = re.search(r";--bl:(\d+)%;--bk:(\d+)%", body)      # a show whose colour turns to mud at the usual strength has its own (D-43)
+            kl, kd = (int(own.group(1)) / 100, int(own.group(2)) / 100) if own else (.22, .32)
+            for theme, c, bg, k in (("light", c1, "#f1ecff", kl), ("dark", neon, "#08051c", kd)):
                 told = re.search(r'<meta name="theme-color" content="(#[0-9a-f]{6})" media="\(prefers-color-scheme: %s\)">' % theme, html).group(1)
                 want = mix(c, bg, k)
                 self.assertTrue(all(abs(int(told[i:i + 2], 16) - int(want[i:i + 2], 16)) <= 1 for i in (1, 3, 5)), "%s %s: %s, not %s" % (slug, theme, told, want))
@@ -246,8 +249,14 @@ class TheContrast(unittest.TestCase):
         hol = re.search(r'<body class="holiday showpg"[^>]*style="--c1:(#[0-9a-f]{6})', read("src", "pages", "holiday.html")).group(1)
         cls.hol = [("holiday", hol, hol)]   # the holiday page's band (polish pass, D-40), measured with the shows' bands
         css = read("src", "ui", "showpage.css")
-        cls.bd = {"light": float(re.search(r"\.showpg\{--bd1:([\d.]+)%", css).group(1)) / 100,
-                  "dark": float(re.search(r"\.showpg\{--bd1:([\d.]+)%;--bd2", css[css.index("prefers-color-scheme:dark"):]).group(1)) / 100}
+        usual = {"light": float(re.search(r"\.showpg\{--bd1:var\(--bl,([\d.]+)%\)", css).group(1)) / 100,
+                 "dark": float(re.search(r"\.showpg\{--bd1:var\(--bk,([\d.]+)%\);--bd2", css[css.index("prefers-color-scheme:dark"):]).group(1)) / 100}
+        looks = {O._look_key(k): v["band"] for k, v in O.looks(ROOT)["shows"].items() if "band" in v}
+        codes = {row[0]: O._look_key(name) for name, row in importlib.import_module("src.data.loader").data(ROOT)["SHOWS"].items()}
+        own = {code: dict(zip(("light", "dark"), (x / 100 for x in looks[key]))) for code, key in codes.items() if key in looks}
+        cls.own = own
+        cls.bd = staticmethod(lambda theme, code: own.get(code, usual)[theme])
+        cls.css = css
         cls.logo = {"light": ("#8c0c55", "#4a25b5"), "dark": ("#ffc9e8", "#e4d7ff")}
 
     def check(self, theme, pairs, least=4.5):
@@ -259,7 +268,7 @@ class TheContrast(unittest.TestCase):
         for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
             pairs = []
             for code, c1, _ in list(shows) + self.hol:
-                band = O._over(P(c1)[:3] + [self.bd[theme]], P(t["bg"]))
+                band = O._over(P(c1)[:3] + [self.bd(theme, code)], P(t["bg"]))
                 pairs += [(code + " " + k, O.ratio(P(t[k]), band)) for k in ("ink", "mute")]
                 pairs.append((code + " Updated pill", O.ratio(P(t["ok"]), O._over(P(t["ok-bg"]), P(t["bg"])))))
             self.check(theme, pairs)
@@ -269,10 +278,25 @@ class TheContrast(unittest.TestCase):
         for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
             pairs = []
             for code, c1, _ in list(shows) + self.hol:
-                top = O._over(P(c1)[:3] + [self.bd[theme]], P(t["bg"]))
-                for under in ("#ffffff", "#000000", c1):       # the bar is 94% --top: whatever scrolls behind it shows through the rest
-                    bar = O._over(top[:3] + [.94], P(under))
-                    pairs += [("%s logo %s over %s" % (code, w, under), O.ratio(P(w), bar)) for w in self.logo[theme]]
+                top = O._over(P(c1)[:3] + [self.bd(theme, code)], P(t["bg"]))       # the bar is solid --top (D-43)
+                pairs += [("%s logo %s" % (code, w), O.ratio(P(w), top)) for w in self.logo[theme]]
+            self.check(theme, pairs)
+
+    def test_the_show_with_its_own_band_is_the_one_brent_named(self):
+        self.assertEqual(self.own, {"STT": {"light": .42, "dark": .59}}, "orange on navy is brown at the usual 32%")
+
+    def test_words_on_a_card_lit_by_its_show(self):
+        """The next-up card and the tiles: see-through glass (--pane) with --lit of the show's colour on it, over the page's own glow (D-43)."""
+        P = O._rgba
+        pane = {"light": re.search(r"--pane:(rgba\([^)]*\))", self.css).group(1),
+                "dark": re.search(r"--pane:(rgba\([^)]*\))", self.css[self.css.index("prefers-color-scheme:dark"):]).group(1)}
+        pct = lambda v: float(v.rstrip("%")) / 100
+        for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
+            pairs = []
+            for code, c1, c2 in shows:
+                for glow in (P(t["bg"]), O._over(P(c1)[:3] + [pct(t["lw1"])], P(t["bg"])), O._over(P(c2)[:3] + [pct(t["lw2"])], P(t["bg"]))):
+                    tile = O._over(P(c1)[:3] + [pct(t["lit"])], O._over(P(pane[theme]), glow))
+                    pairs += [(code + " " + k, O.ratio(P(t[k]), tile)) for k in ("ink", "mute", "time", "pkc")]
             self.check(theme, pairs)
 
     def test_the_date_tile(self):

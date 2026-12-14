@@ -34,3 +34,6 @@ date,run,source,error,impact,resolved
 2026-12-12,weekly,peacock,"Peacock RHOSLC season 7 page (stored copy Dec 5) lists E1-E12 only; Show More not in the fetched markup","no Peacock link for RHOSLC S7 E13",no
 2026-12-12,weekly,nbcumv,"No NBCUniversal press or Peacock page found by WebSearch for Wife Swap S2, RHONJ S15 or the RHONY/RHOSLC reunions","2 premieres + 6 episode rows + RHONY reunion dropped to rep; RHOSLC reunion to chk",no
 2026-12-12,weekly,interbridge,"Interbridge lineups page not returned by WebSearch","WWHL Dec 13-17 guests re-checked on TVmaze only; Dec 20-21 guests still unknown",yes: daily read Interbridge this morning
+2026-12-14,daily,interbridge,"Interbridge lineups page not returned by WebSearch (2 searches)","none, Rotten Tomatoes covered the second guest listing",yes: second listing
+2026-12-14,daily,epguides,"WebFetch SERVER_ERROR (There was an error while fetching.)","none, Rotten Tomatoes covered the second guest listing",yes: second listing
+2026-12-14,daily,tvinsider,"WebFetch client_error on RHOBH season 16 renewal story","RHOBH radar item re-verified from EntertainmentNow only",no

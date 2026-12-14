@@ -808,7 +808,7 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
         add("other", "Christmas page: pink headline end (large text)", AA_LARGE, lambda x: x.low(x.hol["accent2"], x.page, x.xmas))
     if shows:
         add("other", "Christmas pick: second-line text over the show's colour wash (lowest show)", AA_TEXT,
-            lambda x: min(x.low(x.t["mute"], x.tint(c1, .13), x.xmas) for _, c1, _ in x.shows))
+            lambda x: min(x.low(x.t["mute"], x.tint(c1, float(x.t["lit"].rstrip("%")) / 100), x.xmas) for _, c1, _ in x.shows))
     if shows:                                  # a countdown cell is the track colour on a premiere card; in dark its number wears the show's colour (D-23)
         cell = lambda x: (lambda b: _over(_rgba(x.t["track"]), x.on_card(b)))
         add("other", "Countdown number on a premiere card (large text; in dark, the lowest show colour)", AA_LARGE,
@@ -833,8 +833,6 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
             lambda x: min(min(x.low(x.icon(c1), x.wash(c1, base)) for base in x.tonight) for _, c1, _ in x.shows))
         # Afterglow step 3: the Tonight card's own parts, and the day strip under it
         add("other", "Tonight card: the pill (Starts in 20 min)", AA_TEXT, lambda x: x.now(x.t["ink"], x.t["card2"]))
-        add("other", "Tonight card: a show's bar on the timeline (a graphic; lowest show)", AA_GRAPHIC,
-            lambda x: min(x.now(x.icon(c1), x.t["rbase"]) for _, c1, _ in x.shows))
         # a tile is the card colour on the page, so its words are the "on a card" pairs above
         add("other", "Day strip: a show's dot on a tile (a graphic; lowest show)", AA_GRAPHIC, lambda x: min(x.low(x.icon(c1), x.on_card) for _, c1, _ in x.shows))
         add("other", "Day strip: the weekday, the number and the dots on today's tile, in tonight's colours (lowest show)", AA_TEXT,
@@ -892,7 +890,7 @@ def extras_colours(base):
 
 
 def looks(base):
-    """src/render/looks.json, checked: {"shows": {name: {neon, icon, light}}, "icons": {name: path data}}.
+    """src/render/looks.json, checked: {"shows": {name: {neon, icon, light, band}}, "icons": {name: path data}}.
     A wrong shape raises ValueError, because the builders write these values into every page as they stand."""
     d = json.loads(_read(base, LOOKS))
     if not (isinstance(d, dict) and isinstance(d.get("shows"), dict) and isinstance(d.get("icons"), dict)):
@@ -902,12 +900,14 @@ def looks(base):
             raise ValueError("%s: the icon %s must be plain path data (letters M L H V C S Q T A Z, numbers, spaces, commas, dots and minus signs)" % (LOOKS, name))
     seen = set()
     for name, v in d["shows"].items():
-        if not isinstance(v, dict) or not v or set(v) - {"neon", "icon", "light"}:
-            raise ValueError("%s: %s may hold neon, icon and light, and nothing else" % (LOOKS, name))
+        if not isinstance(v, dict) or not v or set(v) - {"neon", "icon", "light", "band"}:
+            raise ValueError("%s: %s may hold neon, icon, light and band, and nothing else" % (LOOKS, name))
         if "neon" in v and not (isinstance(v["neon"], str) and HEX.match(v["neon"])):
             raise ValueError("%s: %s's neon colour must be #rrggbb" % (LOOKS, name))
         if "light" in v and not (isinstance(v["light"], list) and len(v["light"]) == 2 and all(isinstance(x, str) and HEX.match(x) for x in v["light"])):
             raise ValueError("%s: %s's light pair must be [bright colour, deep colour], both #rrggbb" % (LOOKS, name))
+        if "band" in v and not (isinstance(v["band"], list) and len(v["band"]) == 2 and all(type(x) is int and 10 <= x <= 70 for x in v["band"])):
+            raise ValueError("%s: %s's band must be [light, dark], two whole percents from 10 to 70" % (LOOKS, name))
         if "icon" in v and v["icon"] not in d["icons"]:
             raise ValueError("%s: %s asks for the icon %s, which the icons list does not have" % (LOOKS, name, v["icon"]))
         if _look_key(name) in seen:
