@@ -291,6 +291,7 @@ Written by `.github/workflows/extras-refresh.yml` (code in `scripts/extras/refre
 episodes for the 13 Real Housewives franchises every Monday. It is separate from the daily, weekly and stats routines and
 never touches their logs. Append-only: `scripts/extras/validate.py` checks it against `main` in the Extras CI. Added Dec 9, 2026
 (Extras Phase 2). The Extras hub shows "Data checked [date]" from the newest `ok` row, in amber once that row is over 8 days old.
+Since Dec 14, 2026 each run also posts a Discord card to #run-logs, and to #alerts when it failed or `needs_brent` isn't blank.
 
 | Column | Meaning |
 |---|---|
