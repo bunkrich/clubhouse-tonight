@@ -7,6 +7,8 @@
 #   2. If those files changed: rebuilds the Extras pages and opens a DRAFT pull request with the diff. It never merges.
 #   3. Always: appends one row to logs/extras-log.csv (append-only) and pushes it to main with the rebuilt hub, so the
 #      hub's "Data checked" line and the log stay honest even when nothing changed or the run failed.
+#   4. Always: posts the run to Discord (added Dec 14, 2026): every run to #run-logs; a failed run, or one that needs Brent
+#      (for example GitHub refused the pull request), to #alerts too.
 # On a pull request that changes the refresh code it does a dry run instead: same pull, written to a scratch copy,
 # summary and diff in the job summary, nothing committed, no PR, no log row.
 name: Extras data refresh
@@ -136,7 +138,28 @@ jobs:
             python3 scripts/extras/refresh.py log --summary "$RUNNER_TEMP/summary.json" --pr "$PR_URL"
             python3 extras/make.py
             git add logs/extras-log.csv extras
-            git commit -m "Extras data refresh $DAY: log row" && git push origin HEAD:main && exit 0
+            git commit -m "Extras data refresh $DAY: log row [skip netlify]" && git push origin HEAD:main && exit 0
             sleep 10
           done
           echo "push failed after 3 tries"; exit 1
+
+      # Same card script and secrets as the prefetch and the Heartbeat: DISCORD_RUNLOGS_WEBHOOK, DISCORD_ALERTS_WEBHOOK; unset =
+      # skipped. Never fails the workflow. It can't report a Monday when GitHub never starts the run: the next run logs that week
+      # as "missed".
+      - name: Post to Discord
+        if: always()
+        env:
+          DISCORD_RUNLOGS_WEBHOOK: ${{ secrets.DISCORD_RUNLOGS_WEBHOOK }}
+          DISCORD_ALERTS_WEBHOOK: ${{ secrets.DISCORD_ALERTS_WEBHOOK }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          card () { python3 .github/scripts/discord_notify.py --site "Clubhouse Tonight" --job "Extras data refresh" "$@" || true; }
+          newest=$(tail -n 1 logs/extras-log.csv 2>/dev/null || true)
+          if [ "$(printf '%s' "$newest" | cut -c1-10)" != "$(TZ=America/New_York date +%F)" ]; then
+            card --status failed --summary "The run broke before it could write its log row."; exit 0
+          fi
+          status=$(printf '%s' "$newest" | cut -d, -f2)
+          if [ "$JOB_STATUS" != "success" ]; then status=failed; fi  # a step broke after the row's outcome was decided
+          card --status "$status" --from-csv logs/extras-log.csv --summary "{needs_brent}" \
+            --field "Franchises read={franchises_checked} of 13" --field "Seasons / episodes added={seasons_added} / {episodes_added}" \
+            --field "Pull request={pr}" --attention-if needs_brent

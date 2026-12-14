@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## 2026-12-14 · Own-words pass on the Christmas blurbs and three RHOBH S1 cards (PR, waiting for Brent)
+- **Why:** TVmaze's Bravo episode summaries are the network's own text (they match Bravo's and Peacock's episode pages), so its CC BY-SA licence doesn't cover them.
+- **Checked:** the weekly refresh stores titles, dates, runtimes and TVmaze links only. It never stores a summary. All 19 live Extras pages plus `trips.json` and `watch.json` were compared word by word with 2,180 TVmaze summaries (all 13 franchises, read Dec 14), and the Christmas, iconic and card text also with the 17 Bravo and 8 Peacock pages we cite.
+- **Found:** no full synopsis, but hand-written text that stayed too close to the network's: 1 full sentence (14 words in a row) and several runs of 5 to 8 words, in 6 Christmas blurbs, 2 hooks, 1 FAQ answer and 3 RHOBH S1 cards.
+- **Changed:** only those sentences, with the same facts and sources. What still matches is 5 words or fewer and is a name, a fact or a famous line (a party, a poker tournament, a quote).
+- **v2:** `holiday.json` and `rhobh-s01.json` are the same on `main` and `v2`, so `v2` needs the usual merge of `main` after this lands, then a rebuild.
+
 ## 2026-12-11 · v2 Phase 4B: the Watch guide and the 13 franchise guides move onto the v2 build ([PR #93](https://github.com/bunkrich/clubhouse-tonight/pull/93) into `v2`, not live)
 - **Where:** branch `v2-phase-4b`, a PR into `v2`. Nothing here is on the live site until cutover. The full record is in `docs/v2/BUILD-LOG.md` (Phase 4B) and `docs/v2/DECISIONS.md` (D-28).
 - **Shipped on `v2`:** `/extras/watch/` and one guide per franchise are drawn by `src/build/extras.js` in the shared Neon Night look. Every Extras page is v2's now. The words and numbers are `main`'s (parity compares them, and puts the planner through the same choices in a browser on both sides). `extras/data/watch.json` is `main`'s byte for byte and has a size budget of 4,000 bytes.

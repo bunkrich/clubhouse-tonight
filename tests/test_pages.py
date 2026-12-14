@@ -213,6 +213,24 @@ class Starting(Site):
         """DESIGN.md section 10 leaves the thank-you note's wording to Brent. Until he says, it is v1's."""
         self.assertIn('<div class="ok" role="status">Thanks, your message was sent! 💌</div>', self.page("about.html"))
 
+    def test_the_privacy_list_says_where_a_message_goes(self):
+        """Main's PR 123 (Dec 14, 2026): a message is stored by Netlify and copied to Discord, so "only to Brent" was not true."""
+        about = self.page("about.html")
+        self.assertIn("<li>Messages sent through the form are stored by the site's host, Netlify, and copied to a private Discord channel that only "
+                      "Brent can see. They are used only to reply or fix the site.</li>", about)
+        self.assertNotIn("go only to Brent", about)
+
+    def test_every_page_in_the_sitemap_links_the_png_icon(self):
+        """Main's PR 123: the 192 px PNG stands next to the SVG, for anything that cannot read an SVG icon."""
+        pages = re.findall(r"<loc>https://clubhousetonight\.com(/[^<]*)</loc>", read(os.path.join(self.site, "sitemap.xml")))
+        pages = [p for p in pages if not p.endswith(".md")]
+        self.assertGreater(len(pages), 30)
+        for p in pages:
+            f = "index.html" if p == "/" else p[1:] + "index.html" if p.endswith("/") else p[1:] + ".html"
+            self.assertEqual(self.page(f).count('<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">'), 1, f)
+        with open(os.path.join(ROOT, "icon-192.png"), "rb") as png:
+            self.assertEqual(png.read(24)[16:], bytes([0, 0, 0, 192, 0, 0, 0, 192]), "icon-192.png is not 192 x 192")
+
 
 # ------------------------------------------------------------------------------------------------ N15 the contact form
 FORM_OPEN = '<form name="contact" method="POST" action="/about?sent=1#contact" data-netlify="true" netlify-honeypot="company">'

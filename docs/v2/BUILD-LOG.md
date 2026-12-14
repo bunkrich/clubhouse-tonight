@@ -1879,3 +1879,31 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - Below Deck's top is brownish in dark too (gold on navy). Brent named only Small Town Trouble, so it was left alone. One line in `looks.json` would change it.
 - `main` still has no Peacock button on WWHL's earlier nights. The live site gets it at cutover.
 - **Not tested:** a real iPhone. The strip is the one to check there: open the preview in dark, then switch the phone to light.
+
+## Catch-up with the live site: Dec 14, 2026
+
+- **Asked:** Brent, in chat ("Yes, start it"). Ten PRs went into `main` on Dec 14 after `v2`'s last merge (121 to 130). Branch `v2-catchup-dec14`, one PR into `v2`.
+- **Merged by the rules.** The conflicts were in built files and in sources `v2` has retired. Two files were put together by hand: `extras/BUILD-NOTE.md` keeps both sides' entries, and `tests/test_public_folder.py` keeps `v2`'s list with `main`'s new `AGENTS.md`.
+
+### Ported by hand, because `v2` draws these pages itself
+
+- **The privacy line on `/about`** (PR 123; Brent approved the sentence). `v2` still said a message goes "only to Brent". It is stored by Netlify and copied to a private Discord channel, and the page now says so, in `main`'s words. The form itself did not change.
+- **The 192 px PNG icon link** (PR 123), on every public page: `src/pages/home.html`, `show.html`, `holiday.html` and `src/build/pages.js`. `/me`, the 404 page and the beta page do not have it on `main` either.
+- **The rewritten Extras text** (PR 121). The Christmas blurbs come from `data/extras/`, which `v2` reads, so they needed no port. The three RHOBH season 1 cards did: `v2` keeps the page's data in `src/pages/extras/rhobh-s01.json` (it was inside `main`'s `extras/src/cards.html`). The three texts are `main`'s now, word for word. The first build still had the old ones, and a look at the page showed it. `test_cards_page_matches_card_data` compared only titles and facts; it compares the two texts of every card now.
+- **The season 1 page went 1 byte over its budget** with the new cards and the icon link (12,001 of 12,000), and the build stopped. Two things that did nothing were taken out: `rel="noopener"` on a link that opens in the same tab, and an option that is the browser's default.
+
+### Fixed on the way
+
+- **A number on top of a line.** On the Christmas page, a pick's number stands in its card's top right corner, and "New York City · Season 10, Episode 9" ran into it on a phone: three cards at 402 px, five at 375 px. It was there before this branch. The line now stops short of the number. A new test draws the page at 320, 375, 402 and 440 px, and it failed before the fix.
+
+### Came over as they are
+
+The accuracy log, the ledger check, the speed history, the Extras refresh's alerts, the prefetch's alarm rule, the hourly site check (off until it has a ping address), `AGENTS.md` and the routines' new text.
+
+### Checked
+
+- **The seven approved routine edits** (`ROUTINES-AT-CUTOVER.md`) still match `main`'s text word for word after today's changes. Number 4 moved from line 110 to line 111 of `daily.md`.
+- New tests: the privacy list says where a message goes, and every page in the sitemap links the PNG icon.
+- **Tests:** 1,228 ran on a Mac, 5 of them skipped for tools it lacks. One failed: `test_loader`, because `main`'s new ledger check in `logcheck.py` opens `data.js` and was not on the list of files that may. Brent was asked, and said yes to adding it. It passes since.
+- **Parity:** zero differences in 13 cases, against `main` at `07c0a22`.
+- **Not tested:** a real iPhone.

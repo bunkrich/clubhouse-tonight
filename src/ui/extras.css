@@ -80,6 +80,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .picks{display:grid;gap:var(--gap)}
 .pick{padding:var(--pad);display:grid;gap:0 18px;background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card)}
 .ph{display:flex;align-items:center;gap:12px}
+.pick .ph{padding-right:2em}
 .pick .no{position:absolute;right:20px;top:20px;font-family:var(--num);font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0}
 .pick .k{display:grid;font-size:14px;color:var(--mute);font-weight:500}
 .pick .k span:first-child{font-size:15px;font-weight:600;color:var(--ink)}
@@ -87,7 +88,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .pick .blurb{font-size:17px;line-height:1.55;margin-top:10px;max-width:60ch;text-wrap:pretty}
 .srcs{font-size:13px;color:var(--faint);margin-top:10px}
 .srcs a{position:relative}.srcs a::after{content:"";position:absolute;inset:-10px -2px}
-@media (min-width:760px){.pick{grid-template-columns:64px minmax(0,1fr);padding:28px}.pick>*{grid-column:2}.pick .no{position:static;grid-column:1;font-size:34px;letter-spacing:-.04em;line-height:1;grid-row:1/span 6}}
+@media (min-width:760px){.pick{grid-template-columns:64px minmax(0,1fr);padding:28px}.pick>*{grid-column:2}.pick .ph{padding-right:0}.pick .no{position:static;grid-column:1;font-size:34px;letter-spacing:-.04em;line-height:1;grid-row:1/span 6}}
 .rank li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .rank li:first-child{border-top:0}
 .rank li>b{font-family:var(--num);font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
