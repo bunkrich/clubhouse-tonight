@@ -1830,3 +1830,12 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - A franchise's name on the Watch guide's timeline is a 34 px row, under the 44 px rule. Thirteen rows of 44 px would make the card a third taller. The same choice is in the planner above it at full size.
 - Headings keep `main`'s capitals until cutover.
 - **Not tested:** a real iPhone. WebKit on a Mac is Safari's engine, not Safari on a phone: no notch, no toolbar, no finger. Brent's pass is still the check that counts.
+
+## Merge of `main`: the Dec 23 double listing — Dec 13, 2026
+
+- **Asked:** Brent, in chat, said yes to a PR that brings `main`'s Dec 23 fix into `v2`. Branch `v2-merge-main-dec23`.
+- **What came over:** `main`'s PR 117 and four prefetch runs of Dec 13. The daily refresh and the pipeline fixes (#114) were already here: PR 115 brought them, but it was squashed, so git had lost track of that and showed 20 conflicts. All were files a rule decides: `main`'s `prefetch/`, `v2`'s built pages (then rebuilt), and `prerendered.json`, which `v2` no longer has. **Merge this PR with a merge commit, not a squash**, so the next merge of `main` starts from here.
+- **The fix** is `main`'s, unchanged: in `holiday.py`, a show with a new episode that night, at any time, gets no "No new episode listed" and no "not announced yet" line. Wed, Dec 23 now lists Small Town Trouble: Texas once, at 9:15 PM ET. The note about it under the consistency pass (above) is settled.
+- **The test is not `main`'s as it stands.** `holiday.py` writes no HTML on `v2`, so all nine tests failed on how they read the page. `tests/test_holiday.py` keeps the nine cases and reads each night's lines, in the page's words, from the model. Without the fix the same three fail as on `main`. At the next merge keep this version of the file, and carry over any test `main` has added to its own.
+- **Parity** compares `tests/` byte for byte, so it failed on that file, and on nothing else, until `tests/parity/manifest.json` listed it as different on purpose. `holiday.py` and three more of `main`'s tests are listed the same way.
+- **Checks:** `python3 build.py` passes; the homepage is 41,755 of 42,000 bytes. 1,159 tests ran on a Mac; the one failure was parity's, on that file, and it passes since. Parity: zero differences in 13 cases.

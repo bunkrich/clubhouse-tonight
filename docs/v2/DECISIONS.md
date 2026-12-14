@@ -471,6 +471,8 @@ Brent used the Afterglow preview on his iPhone and handed over one list of findi
 
 **Not done, on purpose.** Recaps stay a separate proposal: nothing new is fetched, written by AI or loaded from another service. Headings keep `main`'s capitals until cutover, because parity compares the words.
 
+**Merged.** Brent said "Yes, merge it" in chat on Dec 13, 2026, and PR 116 went into `v2` with every check passed. Claude's own choices above stay open for Brent to change.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

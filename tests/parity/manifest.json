@@ -114,6 +114,13 @@
     },
     {
       "class": "by-design",
+      "match": ["tests/test_holiday.py"],
+      "decision": "PLAN 8, Phase 3A (files: holiday.py keeps the logic; the look is rebuilt)",
+      "check": "source",
+      "why": "Main's tests of the holiday page's nights (PR 117) read the HTML that main's holiday.py writes. On v2 it writes none and returns the page as a model, so v2's copy reads the same nights from that model, in the page's own words. The nine cases and their made-up week are main's. The holiday page itself is compared fact for fact below"
+    },
+    {
+      "class": "by-design",
       "match": ["tests/test_public_folder.py"],
       "decision": "D-02 (template.html is retired on v2, Phase 2)",
       "check": "source",

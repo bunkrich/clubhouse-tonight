@@ -49,6 +49,7 @@ def build(c, sp, active, chip):
         for x in sorted([x for x in c["EPISODES"] if x[0] == ds], key=lambda x: x[1] or "99"):
             out.append((x[1] or "99", x[2], "new", x[3], x[4], x[1]))
             used.add((x[2], x[1]))
+        airs = {x[2] for x in c["EPISODES"] if x[0] == ds}  # shows with a new episode that night, whatever the time
         times = {x[1] for x in c["EPISODES"] if x[0] == ds}
         for g in c["GRID"]:
             if g[0] != dow(d):
@@ -61,6 +62,8 @@ def build(c, sp, active, chip):
                 sk = next((k for k in skips if k[0] == ds and k[1] == sl[1]), None)
                 if sk:
                     out.append((sl[0], sl[1], "skip", sk[2], "ok", sl[0]))
+                elif sl[1] in airs:  # it airs at another time that night (9:15 PM, not its usual 9:00 PM), so it isn't off
+                    continue
                 elif ds > listed:
                     out.append((sl[0], sl[1], "tba", "", "", sl[0]))
                 else:
