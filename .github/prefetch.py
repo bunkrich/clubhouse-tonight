@@ -113,7 +113,9 @@ def tvmaze(today, errors):
             rows.append({
                 "date": ep.get("airdate"), "time": ep.get("airtime") or None, "runtime": ep.get("runtime"),
                 "show": show.get("name"), "season": ep.get("season"), "episode": ep.get("number"),
-                "title": clean(ep.get("name")) or None, "summary": clean(ep.get("summary")) or None, "url": ep.get("url"),
+                # TVmaze's episode summary is left out on purpose (Dec 14, 2026): it is often the network's own text word for word,
+                # this file is public on GitHub, and nothing reads it. Synopses are written from Bravo's grid or Peacock.
+                "title": clean(ep.get("name")) or None, "url": ep.get("url"),
             })
     rows.sort(key=lambda r: ((r["date"] or "") + (r["time"] or ""), r["show"] or ""))
     return rows, days_ok
