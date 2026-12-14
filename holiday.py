@@ -197,6 +197,7 @@ def build(c, sp, active, cvars):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{sp.SITE}/{SLUG}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Clubhouse Tonight">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
