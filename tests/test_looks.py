@@ -142,7 +142,8 @@ class Pages(unittest.TestCase):
 
     def test_the_homepage_rows(self):
         home = read("index.html")
-        styles = set(re.findall(r'style="(--c1:[^"]*)"', home))
+        # a bar in the Tonight card's timeline wears its show's colours too, then its place: the colours are what is checked here
+        styles = set(re.findall(r'style="(--c1:[^"]*?)(?:;left:[\d.]+%;width:[\d.]+%)?"', home))
         self.assertTrue(styles)
         by_pair = {}
         for name, row in Looks.node_rows().items():

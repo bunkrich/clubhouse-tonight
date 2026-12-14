@@ -1779,6 +1779,10 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 ### Tests
 
 - `tests/test_iphone.py` (new, 10): the strip's rule and its place above the bar, the page colours each page gives the browser, the two headings' inset, the phone rule for the other nights, and in a browser at 375, 393, 430 and 1180 px the gutters, the row padding, the headings' line-up and no sideways scroll.
+- `tests/test_rows.py`: a phone's rows in the rest of the week have the new padding (14 px), so a short row is now under 102 px, not 92.
+- **Two older tests fixed** that failed whenever the build runs on a day a show airs (found here; they fail the same on `v2` without this change, built at the same time):
+  - `tests/test_looks.py` read the Tonight card's timeline bars as if they were rows; it now checks their colours and leaves out their place.
+  - `tests/test_show_tiles.py` missed the next card's "Tonight · 8:00 PM ET", which keeps its word on purpose (`whenOn()` in `src/build/shows.js`).
 
 ### Seen, not changed
 
