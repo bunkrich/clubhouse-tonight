@@ -61,6 +61,7 @@ template ─┘            ├─► index.html (+ headless-Chrome pre-render fo
 - **Only the public files are published.** Netlify serves `_public/`, a copy of the repo that `public_folder.py` makes on every deploy with the private files (sources, scripts, logs, docs, tests) left out. What is private is decided by the 404 rules in `netlify.toml`. Blocking addresses was not enough on its own: Netlify finds a file in any letter case but matches a rule exactly, so `/Build.py` served `build.py` until Dec 9, 2026. A file that isn't published can't be served at any address. Nothing is compiled; the built pages are still committed.
 - **No framework, no bundler.** A single HTML page with inline CSS and about 25 KB of vanilla JavaScript (gzipped page about 30 KB), plus Python for the build.
 - **Privacy.** No cookies, no ads, no cookie banner. Analytics are cookie-free (Cloudflare Web Analytics + Umami), live site only, and `/me` opts the owner out.
+- **Site check.** `netlify/functions/uptime.mjs` opens the home page and `version.txt` every hour and reports to its own Healthchecks check when the site is down, or still shows an old date after noon ET. It is off until the Netlify environment variable `HEALTHCHECK_UPTIME_URL` holds that check's ping address.
 
 ### Run it locally
 
