@@ -7,6 +7,7 @@
     "  icon  = a name in icons. Left out, the show keeps the icon data.js names (crown, tv, glass, ...).",
     "  light = [bright, deep] in place of data.js's pair, for a show whose Afterglow colour is a different hue (RHORI: teal in data.js, periwinkle here).",
     "  A show Extras alone draws keeps its everyday pair in src/pages/extras/shows.json, as before.",
+    "  band  = [light, dark]: how many percent of the show's colour the top of its own page is, for a show the usual 22 and 32 turn to mud (orange on navy is brown; Brent, Dec 14).",
     "icons: the inside of a 24 by 24 line drawing, stroke only (round caps, round joins, 1.9 wide). The first 14 are the canvas's; crown, tv and glass were drawn for the shows Afterglow does not list, and tree for the holiday page's band (polish pass, D-40).",
     "Wife Swap: the rules doc says #ffe24a; data.js has #ffe14a, one step away in one channel. They are treated as one colour, so its rows carry no second value.",
     "Check N20 (src/checks/output.py) reads this file on every build: every neon colour is measured, and a wrong shape stops the build."
@@ -18,7 +19,7 @@
     "RHOSLC": {"neon": "#3da5ff", "icon": "snowflake"},
     "RHONY": {"icon": "city"},
     "Below Deck": {"icon": "anchor"},
-    "Small Town Trouble: Texas": {"icon": "star"},
+    "Small Town Trouble: Texas": {"neon": "#ff5f1f", "icon": "star", "light": ["#ff7a1a", "#c43a08"], "band": [42, 59]},
     "Wife Swap: RH Edition": {"icon": "house"},
     "RHONJ": {"neon": "#ff9f43", "icon": "sunrise"},
     "RHORI": {"icon": "sailboat", "light": ["#8fa8ff", "#2f3f9e"]},

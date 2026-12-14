@@ -103,7 +103,8 @@ const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m
 const TOP = { light: ["#f1ecff", .22], dark: ["#08051c", .32] };
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (c, [bg, p]) => "#" + hex(c).map((v, i) => Math.round(v * p + hex(bg)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
-const tops = c => ({ topl: mix(c[0], TOP.light), topd: mix(c[2] || c[0], TOP.dark) });
+/* own: a show's own [light, dark] percents ("band" in looks.json); the page gets them as --bl and --bk */
+const tops = (c, own) => ({ topl: mix(c[0], [TOP.light[0], own ? own[0] / 100 : TOP.light[1]]), topd: mix(c[2] || c[0], [TOP.dark[0], own ? own[1] / 100 : TOP.dark[1]]) });
 const head = (m, build) => ({
   build, slug: m.slug, title: esc(m.title), desc: esc(m.desc), og: esc(m.og),
   ld: m.ld.map(b => `<script type="application/ld+json">${b}</script>`).join("\n"),
@@ -130,8 +131,9 @@ function show(m, o, srcA) {
     throw new Error(`the ${m.slug} page has a section of a kind this builder does not know: ${s.t}`);
   };
   const main = m.cards.map(c => card(c, m)).join("") + m.sections.filter(s => !s.side).map(section).join("");
-  return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2)), {
-    show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}`, band: band(icons[m.show] || "tv"),
+  const own = looks.look(m.show).band;
+  return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2), own), {
+    show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
     top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
     notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
       (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : ""),

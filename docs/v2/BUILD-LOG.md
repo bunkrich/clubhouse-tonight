@@ -1839,3 +1839,43 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **The test is not `main`'s as it stands.** `holiday.py` writes no HTML on `v2`, so all nine tests failed on how they read the page. `tests/test_holiday.py` keeps the nine cases and reads each night's lines, in the page's words, from the model. Without the fix the same three fail as on `main`. At the next merge keep this version of the file, and carry over any test `main` has added to its own.
 - **Parity** compares `tests/` byte for byte, so it failed on that file, and on nothing else, until `tests/parity/manifest.json` listed it as different on purpose. `holiday.py` and three more of `main`'s tests are listed the same way.
 - **Checks:** `python3 build.py` passes; the homepage is 41,755 of 42,000 bytes. 1,159 tests ran on a Mac; the one failure was parity's, on that file, and it passes since. Parity: zero differences in 13 cases.
+
+## Brent's second iPhone round (D-43): Dec 14, 2026
+
+- **Asked:** Brent, in chat, after a look at the `v2` preview on his iPhone: eight notes, and a ninth (the widths of the homepage's cards) while the work was under way. Branch `v2-iphone-notes-dec14`, one PR into `v2`. D-43 lists each note in his words with what it replaced.
+- **Started by** merging `main` (the Dec 14 refresh) into `v2`, by the rules. The only conflicts were in built files.
+
+### What changed
+
+- **Homepage:** the Tonight card's timeline is gone, with its script and styles. Every card has the same edges on a phone.
+- **The navy strip in light mode.** Reproduced for the first time, in Safari's own engine on a Mac: open a page in dark, switch the system to light, and the top stays `#08051d`, even after a scroll. A page opened in light was always right. Safari takes that colour from the top bar and only reads it again on a change of theme if the bar itself has a background colour. Ours had it on a layer inside. D-41's fixed strip was not what Safari reads.
+- **Show pages:** the text at the top is as wide as the cards, with 36 px before the first one. The cards are see-through, with 13% of the show's colour in light and 17% in dark, where it was 20 to 24%.
+- **Small Town Trouble: Texas** has its own orange and its own strength at the top of its page (`band` in `looks.json`, checked by N20).
+- **WWHL:** every earlier night with an episode number has the Peacock button.
+- **Extras:** the "Season 1" and era cards, the Christmas picks and the Watch guide's plan card are the show pages' glass, with no glowing line on the left edge.
+
+### Found on the way, and fixed
+
+- The first fix for the strip was a trace of colour on the bar (4%). It was right on the homepage and wrong on show pages: Safari mixed it with the page's colour, so WWHL's strip came out navy over a teal bar. On show pages the bar is now solid.
+
+### Measured
+
+- **Safari's engine, dark to light:** the strip matched the bar on all six pages tried: `/`, `/wwhl`, `/small-town-trouble-texas`, `/holiday-schedule`, `/extras/watch/rhori/` and `/about`. Light to dark was tried on two, WWHL and Small Town Trouble, and matched too.
+- **Card widths:** the homepage at 375, 402, 430 and 768 px, and 13 more pages at 402 px. All even on both sides.
+- **Contrast on real pixels** at the top of five show pages, four widths, both themes: the lowest is 4.68 to 1 ("Tonight's schedule" on Small Town Trouble in dark, at 375 px). The rule is 4.5.
+- **Homepage weight** (N01): 40,917 of 42,000 bytes, down from 41,725.
+
+### Tests
+
+- Tests that held the old look were changed to hold the new one: the timeline, the 10 px gutter, the 94% bar, Small Town Trouble's orange, and the Christmas pick's wash in dark.
+- New: the bar has a colour of its own; every homepage card has the same edges in a browser; no timeline in the page, its style or its script; words on a lit card pass contrast for every show in both themes; `band` takes two percents and nothing else; the earlier WWHL buttons go to one address only.
+- 1,156 tests ran on a Mac, 5 of them skipped for tools it lacks. In the full run four modules (`test_tabs`, `test_rows`, `test_shows`, `test_parity`) failed only because headless Chrome did not finish in time: the Mac was busy with other work. Run again one at a time, they passed.
+- `python3 tests/parity/run.py`: zero differences in 13 cases.
+- **Parity has one new exception,** for those WWHL buttons (D-43). It is narrow, and it is Brent's to approve with the PR.
+
+### Seen, not changed
+
+- Episode titles in the homepage's rows cut off a little sooner on a phone: the rows are 12 px narrower than before.
+- Below Deck's top is brownish in dark too (gold on navy). Brent named only Small Town Trouble, so it was left alone. One line in `looks.json` would change it.
+- `main` still has no Peacock button on WWHL's earlier nights. The live site gets it at cutover.
+- **Not tested:** a real iPhone. The strip is the one to check there: open the preview in dark, then switch the phone to light.

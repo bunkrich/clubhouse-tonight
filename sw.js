@@ -7,12 +7,12 @@
    Extras is saved when visited, never ahead of time (PLAN 7.2.6): its pages (LATER) and the files only they
    load (LAZY) go into this build's cache the first time a visitor asks for them.
    Never saved: /extras/data/*.json, version.txt, the feeds and analytics. They stay live from the network. */
-const BUILD="40e2042a9956";
+const BUILD="fbc52dfaa74c";
 const CACHE="ct-"+BUILD;
 const PAGES=["/", "/rhop", "/below-deck", "/rhony", "/rhoslc", "/small-town-trouble-texas", "/southern-charm", "/wife-swap-rh-edition", "/rhonj", "/wwhl", "/holiday-schedule", "/about", "/widget", "/developers"];           /* clean URLs of every page, e.g. "/", "/rhony". Saved best-effort */
-const SHARED=["/assets/home.css?v=40e2042a9956", "/assets/home.js?v=40e2042a9956", "/assets/show.js?v=40e2042a9956", "/assets/showpage.css?v=40e2042a9956", "/assets/site.css?v=40e2042a9956", "/assets/site.js?v=40e2042a9956"];         /* the shared CSS and JS, with this build's ?v= in the address. Required */
+const SHARED=["/assets/home.css?v=fbc52dfaa74c", "/assets/home.js?v=fbc52dfaa74c", "/assets/show.js?v=fbc52dfaa74c", "/assets/showpage.css?v=fbc52dfaa74c", "/assets/site.css?v=fbc52dfaa74c", "/assets/site.js?v=fbc52dfaa74c"];         /* the shared CSS and JS, with this build's ?v= in the address. Required */
 const LATER=["/extras/", "/extras/iconic/", "/extras/watch/christmas/", "/extras/episodes/rhobh/season-1/", "/extras/trips/", "/extras/watch/", "/extras/watch/rhoc/", "/extras/watch/rhony/", "/extras/watch/rhoa/", "/extras/watch/rhonj/", "/extras/watch/rhobh/", "/extras/watch/rhom/", "/extras/watch/rhop/", "/extras/watch/rhoslc/", "/extras/watch/rhodubai/", "/extras/watch/rhori/", "/extras/watch/rhugt/", "/extras/watch/rhod/", "/extras/watch/rhodc/"];           /* the Extras pages, e.g. "/extras/trips/". Saved when visited, never at install */
-const LAZY=["/assets/extras.css?v=40e2042a9956", "/assets/trips.js?v=40e2042a9956", "/assets/watch.js?v=40e2042a9956"];             /* the CSS and JS only Extras pages load, with this build's ?v=. Saved when first asked for */
+const LAZY=["/assets/extras.css?v=fbc52dfaa74c", "/assets/trips.js?v=fbc52dfaa74c", "/assets/watch.js?v=fbc52dfaa74c"];             /* the CSS and JS only Extras pages load, with this build's ?v=. Saved when first asked for */
 const ASSETS=["/icon.svg","/apple-touch-icon.png","/site.webmanifest"];
 const OFFLINE=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Offline · Clubhouse Tonight</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1ecff;color:#1a1033;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{color:#574c78;margin:0 0 18px}a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(74,40,150,.08);border:1px solid rgba(52,28,110,.22);color:#1a1033;font-weight:700;text-decoration:none}

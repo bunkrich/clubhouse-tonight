@@ -13,8 +13,8 @@
    and whenitsout for later nights ("li" until Bravo confirms). To get bravotv.com/schedule as a search result, search
    "Bravo TV schedule today what's on Bravo tonight listings bravotv.com/schedule". Peacock links: search "peacocktv.com <show>
    season <N>", fetch that season page and copy each episode link exactly as it appears. Times are written "8:00 PM". */
-const UPDATED = "2026-12-13";
-const TBA_CHECK = {date:"2026-12-13", sources:["Bravo schedule (prefetch grid read 2026-12-13 11:14 UTC)","TVmaze Bravo listing (prefetch)","Interbridge lineups (updated 12/11)","Peacock WWHL season 23","LateNighter (search)"], note:"Every episode in the next 7 nights has a Bravo airtime; WWHL guests listed for every WWHL night through Dec 17. Dec 20 WWHL guests not published by any source yet."};
+const UPDATED = "2026-12-14";
+const TBA_CHECK = {date:"2026-12-14", sources:["Bravo schedule (prefetch grid read 2026-12-14 11:14 UTC)","TVmaze Bravo listing (prefetch)","Rotten Tomatoes WWHL season 23 episode list","Peacock WWHL season 23 (search)","Seat42F / LateNighter / Interbridge (search, no current page found)"], note:"Every episode in the next 7 nights has a Bravo airtime; WWHL guests listed for every WWHL night through Dec 17. Dec 20 and Dec 21 WWHL guests not published by any source yet."};
 const LISTED_THROUGH = "2026-12-25";
 const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
@@ -180,12 +180,12 @@ const CHANGES = [ /* logged, change (may use <b>), status, source URL */
   ["Nov","<b>Still Flipping Out</b> S1 ended; Mon 9:00 PM is open","li","https://whenitsout.com/tv/channel/bravo/"]
 ];
 const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD). Remove an item the day it premieres and add it to HISTORY. check.js fails the build if any item is unverified for 7+ days. */
-  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-13"],
-  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-13"],
-  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-13"],
-  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-13"],
-  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-13"],
-  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24, so no new Southern Charm that night; New Year's week not on the grid yet","ok","https://www.bravotv.com/schedule","2026-12-13"]
+  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-14"],
+  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-14"],
+  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-14"],
+  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-14"],
+  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-14"],
+  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24, so no new Southern Charm that night; New Year's week not on the grid yet","ok","https://www.bravotv.com/schedule","2026-12-14"]
 ];
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],

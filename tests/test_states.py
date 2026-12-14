@@ -5,7 +5,6 @@
 - On now: the row is marked "onair", "On now" takes the time's place, the time stays in the page (parity reads it), and
   the Tonight card's pill says when it ends.
 - Aired: on the Tonight card only, a row whose runtime is over is marked "aired" and says "Aired".
-- The timeline dims what has aired and carries a tick at the time now; the page's script moves it (data-s, data-z).
 - A quiet Tonight card names Bravo, then shows the next new episode as one row and when it lands on Peacock.
 - A night a show is off (SKIPS, WWHL.off) gets a dimmed "Off this week" row.
 - A holiday names itself in a pill and links the holiday schedule.
@@ -113,21 +112,6 @@ class OnNowAndAired(unittest.TestCase):
         self.assertEqual(drawn("21:00", eps=long, ww=NO_WWHL)["soon"], "On now · until 10:15 PM")
 
 
-class TheTimeline(unittest.TestCase):
-    def tl(self, clock):
-        return card(drawn(clock, eps=TWO, ww=NO_WWHL)).one(".tl")
-
-    def test_it_spans_the_night_from_the_first_start_to_the_last_end(self):
-        t = self.tl("15:00")
-        self.assertEqual(int(t.get("data-s")), ms(at("20:00")))
-        self.assertEqual(int(t.get("data-z")), ms(at("22:00")))
-
-    def test_the_tick_shows_only_while_the_night_is_on(self):
-        self.assertEqual((classes(self.tl("15:00")), self.tl("15:00").get("style")), (["tl"], "--now:0%"))
-        self.assertEqual((classes(self.tl("21:00")), self.tl("21:00").get("style")), (["tl", "go"], "--now:50%"))
-        self.assertEqual((classes(self.tl("23:00")), self.tl("23:00").get("style")), (["tl"], "--now:100%"), "all of it has aired: dimmed, no tick")
-
-
 class TheQuietCard(unittest.TestCase):
     def quiet(self, eps=(), **kw):
         later = [ep("20:00", "RHOP", night="2026-12-10")] + list(eps)
@@ -211,7 +195,7 @@ class TheStylesheet(unittest.TestCase):
 
     def test_the_states_are_drawn(self):
         for rule in (r"\.row:is\(\.onair,\.aired\) \.tm>\[data-fact=time\]\{position:absolute", r"\.glow:has\(\.row\.onair\)::before\{opacity:1\}",
-                     r"\.row\.aired \.si,\.row\.aired>button::before\{opacity:\.45\}", r"\.tl\.go \.tb::before\{",
+                     r"\.row\.aired \.si,\.row\.aired>button::before\{opacity:\.45\}",
                      r"@media \(prefers-reduced-transparency:reduce\)\{:root\{--rbase:var\(--solid\)"):
             self.assertRegex(self.CSS, rule)
 

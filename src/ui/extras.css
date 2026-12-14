@@ -78,8 +78,7 @@ h2.sec .cnt{font-family:var(--num);font-size:.6em;font-weight:700;color:var(--mu
 h2.sec .dot{width:14px;height:14px;margin-right:6px}
 /* ---------- editorial picks (the Christmas guide) ---------- */
 .picks{display:grid;gap:var(--gap)}
-.pick{padding:var(--pad);display:grid;gap:0 18px;background:radial-gradient(90% 60% at 0 0,color-mix(in srgb,var(--c1) 13%,transparent),transparent 70%),var(--card)}
-.pick::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
+.pick{padding:var(--pad);display:grid;gap:0 18px;background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card)}
 .ph{display:flex;align-items:center;gap:12px}
 .pick .no{position:absolute;right:20px;top:20px;font-family:var(--num);font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0}
 .pick .k{display:grid;font-size:14px;color:var(--mute);font-weight:500}
@@ -242,8 +241,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .ctl input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--fill2);cursor:pointer}
 .tix{display:grid;gap:var(--gap)}
 /* the plan: a card lit by the picked show's colour, or by the brand's when the plan is every show */
-.tkt{--c1:var(--accent);padding:var(--pad);background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%),var(--card)}
-.tkt::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
+.tkt{--c1:var(--accent);padding:var(--pad);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card)}
 .tk-name{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
 .tk-sub{color:var(--mute);font-size:15px;margin-top:4px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:16px}
@@ -320,10 +318,9 @@ nav.chips+.tbl{margin-top:14px}
 .box .lab{margin-bottom:2px}
 .box p:not(.lab){margin-top:8px}
 .box .btn{margin-top:14px}
-.box.start{background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c1) 18%,transparent),transparent 70%),var(--card)}
-.box.start::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
+.box.start{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card)}
 .eras{display:flex;gap:4px}
-.eras li{padding:12px var(--pad);border-radius:var(--r2);background:color-mix(in srgb,var(--c1) 16%,var(--card));border:1px solid var(--line);min-width:0}
+.eras li{padding:var(--pad2) var(--pad);border-radius:var(--r);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card);border:1px solid var(--rline);box-shadow:var(--rsh);min-width:0}
 .eras b{display:block;font-size:15px;line-height:1.25}
 .eras span{font-size:13px;color:var(--mute)}
 .tblc{padding:6px var(--pad)}

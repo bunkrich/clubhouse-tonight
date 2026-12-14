@@ -8,8 +8,10 @@ section's heading starts, and the other nights' cards.
    there is no notch. --top is the page colour, and on a show's page that colour tinted by the show (tests/test_show_tiles.py).
 2. Every section's heading starts where the words in the card under it do, not at the card's edge (D-42: all of them, by one
    rule; D-41 had done two).
-3. On a phone the other nights' cards come out to a 10px gutter. Their rows get more room than the Tonight card's, 12px
-   apart (D-42; D-41 had given them the same). The Tonight card itself is unchanged.
+3. Every card on the homepage is as wide as the next, the Tonight card and the calendar card included (D-43, Dec 14; D-41 had let
+   the other nights come out 6px further on a phone). Their rows get more room than the Tonight card's, 12px apart (D-42).
+4. The strip was still navy in light on Dec 14: Safari paints it from the top bar, and only notices a change of theme when the bar
+   itself has a colour. It has a trace of --top; a show's page, whose --top is tinted, has all of it (D-43).
 
 The first classes read the sources and the built stylesheets; class InABrowser needs headless Chrome. A desktop
 browser has no notch, so the strip's colour is held here by its rule; Brent checks it on his iPhone.
@@ -68,6 +70,12 @@ class TheStatusBarStrip(unittest.TestCase):
             self.assertIn('<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)">', html, f)
             self.assertIn('<meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">', html, f)
 
+    def test_the_bar_has_a_colour_of_its_own_so_safari_follows_a_change_of_theme(self):
+        """Measured in WebKit on Dec 14: with the colour only on .bar::before, a page opened in dark and switched to light kept #08051d
+        at the top for good. With a colour on .bar itself it turns at once. It is mixed with the page's, so a trace does where --top is the page's colour."""
+        self.assertIn("background-color:color-mix(in srgb,var(--top) 4%,transparent)", rule(self.kit, ".bar"))
+        self.assertIn("background-color:var(--top)", rule(read("src", "ui", "showpage.css"), ".showpg .bar"), "a tinted --top needs all of it, or the strip is the page's colour")
+
     def test_it_is_built_into_the_stylesheet_every_page_loads(self):
         self.assertIn("body::after{", read("assets", "site.css"))
 
@@ -88,7 +96,7 @@ class TheHomepageStyles(unittest.TestCase):
         self.assertIn('<h2 class="sec" id="comh">Coming Up</h2><div class="premgrid"', page)
 
     def test_the_other_nights_rows_get_more_room_than_the_tonight_cards(self):
-        self.assertIn("@media (max-width:599.98px){.day:not(.now){margin-inline:-6px}", self.home)
+        self.assertNotIn("margin-inline:-", re.sub(r"\.strip\{[^}]*\}", "", self.home), "no card comes out past the page's edge")
         rows = re.search(r"@media \(max-width:1439\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)
         self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}", rows)
         self.assertIn(".day:not(.now) .row{margin-top:var(--gap2)}", rows)
@@ -105,6 +113,7 @@ MEASURE = """function(){
   var now=D.querySelector(".day.now"),next=D.querySelector(".day:not(.now)"),nr=next&&next.querySelector(".row>button"),tr=now&&now.querySelector(".row>button");
   return JSON.stringify({w:W.innerWidth,sideways:D.documentElement.scrollWidth>W.innerWidth,now:r(now),next:r(next),nowBig:now.classList.contains("big"),
     nowPad:tr&&pad(tr),nextPad:nr&&pad(nr),cal:t(D.getElementById("calh")),calText:t(D.querySelector(".cal p")),com:t(D.getElementById("comh")),
+    cards:[].filter.call(D.querySelectorAll("main .card"),function(e){return e.offsetWidth&&!e.parentNode.closest(".card")}).map(function(e){return [e.id||e.className].concat(r(e))}),
     prem:D.querySelector(".prem")?r(D.querySelector(".prem>header"))[0]:null,
     heads:[].map.call(D.querySelectorAll("h2.sec"),function(h){var c=h.parentNode.querySelector(".card")||h.closest(".wrap").querySelector(".card"),s=W.getComputedStyle(c);
       return [h.textContent,t(h)[0],Math.round(c.getBoundingClientRect().left+parseFloat(s.borderLeftWidth)+parseFloat(W.getComputedStyle(D.documentElement).getPropertyValue("--pad")))]})})}"""
@@ -135,16 +144,16 @@ class InABrowser(unittest.TestCase):
             self.seen[width] = json.loads(draw.notes(got)["loaded"])
         return self.seen[width]
 
-    def test_on_an_iphone_the_other_nights_come_out_to_an_even_10px_gutter(self):
+    def test_on_an_iphone_every_card_is_as_wide_as_the_next(self):
         for width in (375, 393, 430):
             with self.subTest(width=width):
                 s = self.look(width)
                 self.assertEqual(s["w"], width)
                 self.assertFalse(s["sideways"], "nothing scrolls sideways")
                 edge = round(max(16, width * .04))
-                self.assertEqual(s["now"], [edge, edge], "the Tonight card is unchanged")
-                self.assertEqual(s["next"], [edge - 6, edge - 6])
-                self.assertLessEqual(edge - 6, 12)
+                self.assertEqual(s["now"], [edge, edge], "the Tonight card")
+                self.assertGreaterEqual(len(s["cards"]), 10)
+                self.assertEqual([c for c in s["cards"] if c[1:] != [edge, edge]], [], "every other card")
 
     def test_their_rows_have_more_room_than_the_tonight_cards_which_is_unchanged(self):
         s = self.look(393)

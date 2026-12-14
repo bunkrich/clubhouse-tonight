@@ -342,6 +342,8 @@ def run():
                         row["when"] = wwhl_when(d, n["at"])
                     if n.get("ep"):
                         row["meta"] = f"Episode {n['ep']}"
+                    if n.get("ep") and w.get("peacock"):   # v2 only (Brent, Dec 14; D-43): the same button the last 8 nights have. An aired, numbered night is on Peacock by now
+                        row["pk"] = {"k": "pko", "u": w["peacock"], "aria": "Watch on Peacock: the " + nice(d) + " WWHL"}
                     return row
                 sec = {"t": "list", "id": "earlier", "h2": "Earlier WWHL Guests", "rows": [old_li(d) for d in older[:5]]}
                 if older[5:]:
