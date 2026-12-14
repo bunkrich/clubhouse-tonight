@@ -1860,7 +1860,7 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 
 ### Measured
 
-- **Safari's engine, dark to light and back:** the strip matched the bar on every page tried: `/`, `/wwhl`, `/small-town-trouble-texas`, `/holiday-schedule`, `/extras/watch/rhori/` and `/about`.
+- **Safari's engine, dark to light:** the strip matched the bar on all six pages tried: `/`, `/wwhl`, `/small-town-trouble-texas`, `/holiday-schedule`, `/extras/watch/rhori/` and `/about`. Light to dark was tried on two, WWHL and Small Town Trouble, and matched too.
 - **Card widths:** the homepage at 375, 402, 430 and 768 px, and 13 more pages at 402 px. All even on both sides.
 - **Contrast on real pixels** at the top of five show pages, four widths, both themes: the lowest is 4.68 to 1 ("Tonight's schedule" on Small Town Trouble in dark, at 375 px). The rule is 4.5.
 - **Homepage weight** (N01): 40,917 of 42,000 bytes, down from 41,725.
@@ -1869,6 +1869,8 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 
 - Tests that held the old look were changed to hold the new one: the timeline, the 10 px gutter, the 94% bar, Small Town Trouble's orange, and the Christmas pick's wash in dark.
 - New: the bar has a colour of its own; every homepage card has the same edges in a browser; no timeline in the page, its style or its script; words on a lit card pass contrast for every show in both themes; `band` takes two percents and nothing else; the earlier WWHL buttons go to one address only.
+- 1,156 tests ran on a Mac, 5 of them skipped for tools it lacks. In the full run four modules (`test_tabs`, `test_rows`, `test_shows`, `test_parity`) failed only because headless Chrome did not finish in time: the Mac was busy with other work. Run again one at a time, they passed.
+- `python3 tests/parity/run.py`: zero differences in 13 cases.
 - **Parity has one new exception,** for those WWHL buttons (D-43). It is narrow, and it is Brent's to approve with the PR.
 
 ### Seen, not changed
