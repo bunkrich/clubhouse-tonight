@@ -308,6 +308,23 @@ Since Dec 14, 2026 each run also posts a Discord card to #run-logs, and to #aler
 | `needs_brent` | Short plain-English list, or blank |
 | `pr` | Link to the draft PR with the data diff, or blank when nothing changed |
 
+## `lighthouse-log.csv`: speed and page weight, one row per page each week
+
+Added Dec 14, 2026. Every Saturday, when the weekly deep dive pushes its log row, `.github/workflows/lighthouse-log.yml` runs the same
+Lighthouse check the pull requests get (the pages in `lighthouserc.json`, phone settings, 3 runs each) on `main` and
+`.github/lighthouse_log.py` logs the median run of each page. It only measures; the budgets are enforced on pull requests.
+
+| Column | Meaning |
+|---|---|
+| `date`, `commit` | The day (New York) and the version of the repo that was measured |
+| `page` | `/`, `/rhony`, `/extras/watch/` and so on |
+| `performance`, `accessibility`, `best_practices`, `seo` | Lighthouse scores, 0 to 100 |
+| `lcp_ms`, `cls`, `tbt_ms` | Main content shown (ms), layout shift, time the page was blocked (ms). These and `performance` move a little from run to run with the test machine |
+| `total_kb`, `html_kb`, `requests` | What the page downloads, compressed (1 KB = 1,000 bytes). These don't depend on the machine, so they are the ones to watch for creep |
+| `lighthouse` | Lighthouse version. A jump in scores on the day this changes is the tool, not the site |
+
+The pages are served from the repo's own files, not from the live site, so analytics scripts and Netlify's own speed are not in here.
+
 ## Coming later
 
 - `logs/grid-apply-log.csv` (Track P2, from Dec 8, 2026): one row for every grid difference `apply_grid.py` looked at each morning. Append-only.
