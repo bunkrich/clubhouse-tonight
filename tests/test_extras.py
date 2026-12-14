@@ -171,6 +171,7 @@ class Pages(unittest.TestCase):
         for pe, c in zip(page["episodes"], cards["episodes"]):
             norm = lambda t: re.sub(r"[^a-z0-9]", "", t.casefold())   # TVmaze re-cases and re-punctuates titles
             self.assertEqual(norm(pe["title"]), norm(eps[c["episodeId"]]["title"]))
+            self.assertEqual((pe["logline"], pe["drama"]), (c["logline"], c["drama"]), pe["id"])   # Dec 14, 2026: main rewrote three, and v2's copy kept the old ones
             self.assertEqual([(f["text"], status.get(f["status"], f["status"])) for f in pe["facts"]],
                              [(f["text"], f["confidence"]) for f in c["facts"]], pe["id"])
 

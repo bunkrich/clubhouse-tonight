@@ -68,6 +68,7 @@ class BravoGridEmptyTabs(unittest.TestCase):
         out = json.loads(r.stdout)
         self.assertEqual(len(out["rows"]), 4)
         self.assertEqual(out["not_listed_yet"], [])
+        self.assertEqual(sorted(out["page_copy"]), ["age", "cache", "last_modified"])  # how old Bravo's copy of the page is
 
     def test_an_empty_newest_tab_is_not_listed_yet(self):
         r = self.read("2026-12-14")

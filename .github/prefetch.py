@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Morning pre-fetch for Clubhouse Tonight.
+"""Schedule pre-fetch for Clubhouse Tonight.
 
-Runs in GitHub Actions (which has open internet) about an hour before the 6:13 AM ET daily refresh.
+Runs in GitHub Actions (which has open internet): when the 6:13 AM ET daily refresh asks for it, and again whenever GitHub gets
+to the timed backups (in practice the afternoon or evening).
 It saves raw schedule data into prefetch/ so the daily refresh can read it from the cloned repo
 instead of fetching pages itself (its web tools are often blocked).
 
@@ -52,9 +53,29 @@ def changed(old_rows, new_rows, key):
     return sum(1 for k in n if k not in o or o[k] != n[k]) + sum(1 for k in o if k not in n)
 
 
+GRID_TRIES = 2
+GRID_RETRY_WAIT_S = 20
+
+
 def bravo_grid(errors):
+    """Bravo's grid, or None. One bad read isn't the answer: on Dec 6, 2026 (9:29 AM) a read timed out that worked two hours
+    later, so a failed read is tried once more. A first failure stays in errors even when the second try works."""
+    for i in range(GRID_TRIES):
+        if i:
+            time.sleep(GRID_RETRY_WAIT_S)
+        tried = []
+        data = read_grid(tried)
+        errors += [e if i == 0 else f"{e} (try {i + 1})" for e in tried]
+        if data is not None:
+            if i:
+                errors.append(f"bravo_grid: try {i + 1} worked")
+            return data
+    return None
+
+
+def read_grid(errors):
     try:
-        r = subprocess.run(["node", "bravo_grid.js", "--all"], capture_output=True, text=True, timeout=600)
+        r = subprocess.run(["node", "bravo_grid.js", "--all"], capture_output=True, text=True, timeout=240)
     except Exception as e:  # noqa: BLE001
         errors.append(f"bravo_grid: {type(e).__name__}: {e}")
         return None
@@ -113,7 +134,9 @@ def tvmaze(today, errors):
             rows.append({
                 "date": ep.get("airdate"), "time": ep.get("airtime") or None, "runtime": ep.get("runtime"),
                 "show": show.get("name"), "season": ep.get("season"), "episode": ep.get("number"),
-                "title": clean(ep.get("name")) or None, "summary": clean(ep.get("summary")) or None, "url": ep.get("url"),
+                # TVmaze's episode summary is left out on purpose (Dec 14, 2026): it is often the network's own text word for word,
+                # this file is public on GitHub, and nothing reads it. Synopses are written from Bravo's grid or Peacock.
+                "title": clean(ep.get("name")) or None, "url": ep.get("url"),
             })
     rows.sort(key=lambda r: ((r["date"] or "") + (r["time"] or ""), r["show"] or ""))
     return rows, days_ok
@@ -166,9 +189,9 @@ def main():
     status = {
         "date_et": today.isoformat(), "finished_et": end.isoformat(timespec="seconds"), "outcome": outcome,
         "bravo_grid": {"ok": grid_ok, "rows": len(grid_rows), "premieres": sum(1 for r in grid_rows if r.get("premiere")),
-                       "tabs": (grid or {}).get("tabs", []),
+                       "tabs": (grid or {}).get("tabs", []), "page_copy": (grid or {}).get("page_copy"),
                        "not_listed_yet": (grid or {}).get("not_listed_yet", []), "file": f"{OUT}/bravo-grid.json" if grid_ok else None,
-                       "note": None if grid_ok else "not read this morning; bravo-grid.json (if any) is from an earlier run, check its read_at"},
+                       "note": None if grid_ok else "not read by this run; bravo-grid.json (if any) is from an earlier run, check its read_at"},
         "tvmaze": {"state": tv_state, "days_ok": days_ok, "rows": len(tv_rows), "wwhl_rows": wwhl,
                    "file": f"{OUT}/tvmaze-bravo.json" if days_ok else None},
         "errors": errors,

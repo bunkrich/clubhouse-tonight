@@ -45,6 +45,7 @@ ${p.robots ? `<meta name="robots" content="${p.robots}">\n` : ""}<meta name="col
 ` : `<meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${SITE}/${p.slug}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Clubhouse Tonight">
 <meta property="og:title" content="${esc(p.og)}"><meta property="og:description" content="${esc(p.ogdesc)}">

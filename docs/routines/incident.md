@@ -2,7 +2,7 @@
 
 This file is the full instruction for the **incident-responder** Claude Code routine (Self-Healing CT, added Dec 10, 2026).
 The routine's own prompt only attaches this repo and says "follow `docs/routines/incident.md`". It is started by an API trigger
-from `.github/scripts/fire_incident.py` when the daily refresh or the morning prefetch fails. Change this file only through a PR
+from `.github/scripts/fire_incident.py` when the daily refresh or the schedule prefetch fails. Change this file only through a PR
 that Brent approves, and list the change in `docs/routines/CHANGES.md`.
 
 Model: Sonnet 5.5 (Brent's choice, to save usage). Connectors: Notion (Brent HQ) and GitHub.
@@ -12,7 +12,7 @@ Model: Sonnet 5.5 (Brent's choice, to save usage). Connectors: Notion (Brent HQ)
 The trigger message has these lines:
 
 ```
-job: Daily refresh | Morning prefetch | Forced test
+job: Daily refresh | Schedule prefetch | Forced test
 reason: one line saying what failed
 run_url: the GitHub Actions run that failed
 fingerprint: 10 characters (or test-<run id>)
