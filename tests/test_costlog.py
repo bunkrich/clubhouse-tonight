@@ -171,6 +171,15 @@ class Sessions(unittest.TestCase):
         for s in ("session_01Abc9", "cse_01Abc9", "https://claude.ai/code/session_01Abc9", " https://claude.ai/code/session_01Abc9\n"):
             self.assertEqual(costlog.norm_session(s), "session_01Abc9")
 
+    def test_a_desktop_session_keeps_its_own_id(self):
+        d = "desktop_11111111-2222-3333-4444-555555555555"
+        self.assertEqual(costlog.norm_session(d), d)
+        self.assertEqual(costlog.session_cell(d), d)
+        self.assertEqual(costlog.session_cell("session_01Abc9"), "https://claude.ai/code/session_01Abc9")
+        for bad in ("desktop_", "desktop_not-an-id", d + "0"):
+            with self.assertRaises(ValueError):
+                costlog.norm_session(bad)
+
     def test_not_a_session(self):
         for s in ("", None, "https://github.com/x/y/pull/3"):
             with self.assertRaises(ValueError):
@@ -410,6 +419,14 @@ class Previous(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         return r.stdout
 
+    def test_a_commit_made_in_utc(self):
+        """Git writes UTC as Z. Python 3.9, the one on Brent's Mac, can't read that by itself, and `previous` crashed there."""
+        self.assertEqual(costlog.ny_date("2026-12-08T03:26:18Z"), "2026-12-07")
+        self.assertEqual(costlog.ny_date("2026-12-08T03:26:18-05:00"), "2026-12-08")
+        self.env["TZ"] = "UTC"
+        self.commit("Fix from a cloud session", "session_01BuildUTC")
+        self.assertIn("session_01BuildUTC", self.previous("build"))
+
     def test_daily_lists_earlier_runs_once_and_never_itself(self):
         out = self.previous("daily")
         self.assertEqual(out.count("Record this daily run"), 2)
@@ -546,3 +563,54 @@ class SelfMeasure(unittest.TestCase):
         self.write(self.sid + ".jsonl", [self.call("m1", "2026-12-10T11:13:00Z")])
         self.run_self(); self.run_self()
         self.assertEqual(len(self.rows()), 1)
+
+
+class BuildMeasuresItself(SelfMeasure):
+    """`costlog.py self --kind build` (Dec 14, 2026). A session in the Claude desktop app has no claude.ai/code link, so it
+    can only be measured from its own transcript, by itself."""
+
+    def run_self(self, *extra, sid=None, remote=None, date="2026-12-10"):
+        env = dict(os.environ, CLAUDE_CODE_SESSION_ID=self.sid if sid is None else sid)
+        env.pop("CLAUDE_CODE_REMOTE_SESSION_ID", None)
+        if remote:
+            env["CLAUDE_CODE_REMOTE_SESSION_ID"] = remote
+        return subprocess.run([sys.executable, os.path.join(ROOT, "costlog.py"), "self", "--kind", "build", "--log", self.log,
+                               "--transcripts", os.path.join(self.tmp, "projects"), *(["--date", date] if date else []), *extra],
+                              capture_output=True, text=True, env=env)
+
+    def test_each_call_counted_once_and_helpers_included(self):
+        a = self.call("m1", "2026-12-10T11:13:00Z")
+        self.write(self.sid + ".jsonl", [a, a, self.call("m2", "2026-12-10T15:20:00Z")])
+        self.write(os.path.join(self.sid, "subagents", "agent-1.jsonl"), [self.call("m3", "2026-12-10T11:15:00Z", model="claude-haiku-5-5")])
+        r = self.run_self()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        row = self.rows()[-1]
+        self.assertEqual((row["kind"], row["date"], row["steps"], row["tokens_reread"]), ("build", "2026-12-10", "3", "3000000"))
+        self.assertEqual(row["session"], "desktop_" + self.sid)  # an id, never a made-up link
+        self.assertEqual(row["minutes"], "")  # four hours between the two calls, mostly waiting
+        self.assertIn("anything after it is not included", row["note"])
+        self.assertIn("1 helper transcript", row["note"])
+        self.assertNotIn("cost sheet row", r.stdout)
+
+    def test_a_cloud_build_session_keeps_its_link(self):
+        self.write(self.sid + ".jsonl", [self.call("m1", "2026-12-10T11:13:00Z")])
+        self.assertEqual(self.run_self(remote="cse_01BUILDaaaa").returncode, 0)
+        self.assertEqual(self.rows()[-1]["session"], "https://claude.ai/code/session_01BUILDaaaa")
+
+    def test_missing_transcript_gives_blank_row(self):
+        """Not for a build: a blank row would keep the real numbers out later (one row per session)."""
+        r = self.run_self(sid="99999999-2222-3333-4444-555555555555")
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("nothing added", r.stderr)
+        self.assertFalse(os.path.exists(self.log))
+
+    def test_no_session_id_adds_nothing(self):
+        self.assertEqual(self.run_self(sid="").returncode, 2)
+        self.assertFalse(os.path.exists(self.log))
+
+    def test_the_date_is_asked_for_not_guessed(self):
+        self.write(self.sid + ".jsonl", [self.call("m1", "2026-12-10T11:13:00Z")])
+        r = self.run_self(date=None)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("first commit", r.stderr)
+        self.assertFalse(os.path.exists(self.log))

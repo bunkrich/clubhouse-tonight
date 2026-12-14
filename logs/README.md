@@ -168,8 +168,12 @@ the daily and weekly runs measure themselves: `costlog.py self` reads the run's 
 every API call's measured token counts and prices them at API list prices (the price table is in `costlog.py`; its Opus 5.5 row
 reproduces the platform's own totals to the cent). The commit and push after that step are not in the row. Before Dec 9 each
 run recorded the run before it through the `list_events` tool, which scheduled runs turned out not to have, so the Dec 8 row is
-blank. Build sessions still record a session after the fact (`costlog.py add --kind build`). If a record can't be read, the row
+blank. Cloud build sessions are still recorded after the fact (`costlog.py add --kind build`). If a record can't be read, the row
 is still added with the number cells blank and a note that starts `not measured:`.
+
+From Dec 14, 2026 a build session can measure itself too: `costlog.py self --kind build --date <day of its first commit>`, as its
+last step. A session in the Claude desktop app has to, because it has no claude.ai/code link: nothing can find it or read its
+record afterwards. If it can't be measured, no row is added.
 
 Brent also keeps one Google Sheet with the cost of all his scheduled tasks. For a daily or weekly run, `costlog.py add` prints
 the same row in that sheet's shape (`cost sheet row: [...]`: date, start time, task, then the columns below from `minutes` on),
@@ -180,16 +184,16 @@ scheduled task's prompt, not in this public repo.
 |---|---|
 | `date` | The day the run happened (New York). For a build session: the day of its first commit |
 | `kind` | `daily`, `weekly` or `build` |
-| `minutes` | How long the run's turn took, start to finish. Blank for build sessions (not in their record) |
-| `model` | The model that cost the most in the run. For build sessions: the model the session last ran on |
-| `steps` | The number of steps (model turns) in the run. Blank for build sessions |
+| `minutes` | How long the run's turn took, start to finish. Blank for build sessions (not in their record, or mostly time spent waiting for Brent) |
+| `model` | The model that cost the most in the run. For build sessions recorded after the fact: the model the session last ran on |
+| `steps` | The number of steps (model turns) in the run. Blank for build sessions recorded after the fact |
 | `tokens_new` | Input the model read for the first time at full price (`inputTokens`) |
 | `tokens_reread` | Input re-read from the cache at the cheap rate (`cacheReadInputTokens`). Usually the biggest number: the whole conversation so far is re-read on every step |
 | `tokens_written` | Input saved to the cache (`cacheCreationInputTokens`) |
 | `tokens_out` | What the model wrote, thinking included (`outputTokens`) |
 | `cost_usd_list` | Total at API list prices, US dollars, four decimals |
-| `cost_by_model` | The split when helpers ran on another model, for example `claude-opus-5-5=2.1425;claude-haiku-5-5=0.0332`. Blank for build sessions |
-| `session` | The link to the session |
+| `cost_by_model` | The split when helpers ran on another model, for example `claude-opus-5-5=2.1425;claude-haiku-5-5=0.0332`. Blank for build sessions recorded after the fact |
+| `session` | The link to the session. `desktop_<id>` for a session in the Claude desktop app, which has no link |
 | `note` | Anything a reader needs to know about the row |
 
 How to read the rows:
@@ -198,8 +202,8 @@ How to read the rows:
   the same session later, those turns are left out and the note says how many. If the scheduled turn stopped before doing any
   work (Nov 30, 2026: a usage limit) the turn that did the run is counted, and the note says so. Two turns started by the
   schedule in one session are added together (Dec 1, 2026, run 2).
-- **Build rows are whole-session totals** as they stood on the day in the note. A session that was continued after that day
-  cost more than its row says; rows are not updated.
+- **Build rows are whole-session totals** as they stood on the day in the note, or at the step where the session measured
+  itself. A session that was continued after that cost more than its row says; rows are not updated.
 - **Backfill.** Rows dated Nov 25 to Dec 7, 2026 were backfilled on Dec 7, 2026 from the session records, which all still
   existed. One build session (Nov 26) could not be read: the session link in its commit is one character short. Sessions that
   never pushed a commit with a session link (questions, reviews, the Claude Project chats) can't be found this way and are
