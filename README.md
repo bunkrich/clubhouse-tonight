@@ -80,4 +80,8 @@ Every verified Netlify Forms submission triggers `netlify/functions/submission-c
 
 ## Run logs → Discord
 
+The live site is checked too: `netlify/functions/uptime.mjs` opens the home page and `version.txt` every hour and reports to its own
+Healthchecks check when the site is down, or still shows an old date after noon ET. It is off until the Netlify environment variable
+`HEALTHCHECK_UPTIME_URL` holds that check's ping address.
+
 Every routine run posts one card to `#run-logs` on the same server: the daily refresh and weekly deep dive (via `heartbeat.yml`, when their log row is pushed) and the morning prefetch. A run that failed or flags "manual help needed" also posts to `#alerts`. Healthchecks.io stays the alarm for a run that never happens and posts to `#health` itself. The cards come from `.github/scripts/discord_notify.py` (the same file in every project repo, so every message looks the same). The webhook URLs live only in the GitHub Actions secrets `DISCORD_RUNLOGS_WEBHOOK` and `DISCORD_ALERTS_WEBHOOK`; a missing secret skips that channel and never fails a workflow.
