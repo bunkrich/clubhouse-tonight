@@ -115,6 +115,7 @@ class Loader(unittest.TestCase):
             "reconcile.py": "main owns it (PLAN 2.4), so v2 does not rewire it; it parses data.js with Node, like the loader",
             "apply_grid.py": "main owns it (PLAN 2.4); the routine's own tool, no build runs it",
             "costlog.py": "main owns it; no build runs it",
+            "logcheck.py": "main owns it; its ledger check hands the path to apply_grid.py's reader (Brent said yes, Dec 14, 2026)",
         }
         pat = re.compile(r"""(?:readFileSync|open)\([^)\n]*data\.js|["']data\.js["']\s*\)""")
         found = set()

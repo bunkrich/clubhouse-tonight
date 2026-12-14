@@ -1904,3 +1904,6 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 
 - **The seven approved routine edits** (`ROUTINES-AT-CUTOVER.md`) still match `main`'s text word for word after today's changes. Number 4 moved from line 110 to line 111 of `daily.md`.
 - New tests: the privacy list says where a message goes, and every page in the sitemap links the PNG icon.
+- **Tests:** 1,228 ran on a Mac, 5 of them skipped for tools it lacks. One failed: `test_loader`, because `main`'s new ledger check in `logcheck.py` opens `data.js` and was not on the list of files that may. Brent was asked, and said yes to adding it. It passes since.
+- **Parity:** zero differences in 13 cases, against `main` at `07c0a22`.
+- **Not tested:** a real iPhone.
