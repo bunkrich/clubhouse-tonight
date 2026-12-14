@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start the incident-responder Claude Code routine when a Clubhouse Tonight job fails (Self-Healing CT, Dec 10, 2026).
 
-Called by the Heartbeat workflow (daily refresh failed) and the Morning prefetch workflow (scraper failed). It POSTs one
+Called by the Heartbeat workflow (daily refresh failed) and the Schedule prefetch workflow (scraper failed). It POSTs one
 message to the routine's API trigger; the routine follows docs/routines/incident.md.
 
 Dedupe: every failure gets a fingerprint (job + error text with dates, times and numbers stripped). The routine always pushes
@@ -12,7 +12,7 @@ Secrets (Settings > Secrets and variables > Actions): CT_INCIDENT_ROUTINE_URL, C
 The token is only ever sent to api.anthropic.com and is never printed. This script always exits 0, so it can't break a job.
 
 Usage:
-  python3 .github/scripts/fire_incident.py --job "Morning prefetch" --reason "Bravo grid not read" \
+  python3 .github/scripts/fire_incident.py --job "Schedule prefetch" --reason "Bravo grid not read" \
     --run-url https://github.com/... [--context-file out.txt] [--test --run-id 123] [--dry-run]
 """
 import argparse, hashlib, json, os, re, subprocess, sys, urllib.request
