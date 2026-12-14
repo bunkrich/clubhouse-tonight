@@ -473,6 +473,26 @@ Brent used the Afterglow preview on his iPhone and handed over one list of findi
 
 **Merged.** Brent said "Yes, merge it" in chat on Dec 13, 2026, and PR 116 went into `v2` with every check passed. Claude's own choices above stay open for Brent to change.
 
+### D-43. Brent's second iPhone round (Dec 14, 2026)
+
+Brent looked at the `v2` preview on his iPhone on Dec 14 and wrote eight notes in chat, and a ninth while the work was under way. His words are quoted; what each one replaced is beside it. The PR into `v2` is for him to approve.
+
+| Brent's note | Before | Now |
+|---|---|---|
+| "let's cut the little TIMELINE on the bottom of TODAY", "it's just too much" | The Tonight card's timeline (D-31) and its tick (step 7) | Gone, with its script and styles |
+| In light mode the navy bar at the top "is there" | D-41's fixed strip, which Safari does not read | The top bar has a colour of its own. Cause: Safari paints that strip from the bar and only re-reads it on a change of theme if the bar itself has a colour. Reproduced in Safari's engine on a Mac: opened in dark, switched to light, the strip stayed `#08051d` |
+| "why don't EARLIER episodes have Peacock links?" (WWHL) | Only the last 8 nights had a button, here and on `main` | Every earlier night with an episode number has the same button, to the same page |
+| Small Town Trouble is "TOO BROWN", "more NEON orange" | 32% of its orange in navy | Its own neon orange (`#ff5f1f` in dark, `#ff7a1a` in light) and its own strength at the top of its page |
+| The text at the top of the show pages should be as "wide as the bubbles" | Inset to the words in the cards (D-36) | From the cards' left edge, and on a phone to their right edge |
+| "more space between that blurb and first CARD" | 16 px | A section's space, 36 px |
+| "THE GRADIENT cards with the SHOW info, need to be a little transparent", "too saturated" | 20 to 24% of the show's colour on near-solid glass | 13% in light and 17% in dark (`--lit`), on glass you can see the page through |
+| "old styling on the CARDS for 'season 1' of RHORI" | Flat colour blocks and a glowing line on the left edge | The show pages' glass |
+| "the today bubbles go out further than the lower bubbles" | The other nights were 6 px wider each side on a phone (D-41) | Every card has the same edges. 13 more pages were measured: all even already |
+
+**Claude's choices inside the notes, for Brent to judge.** The two orange values and their strength. The neon-sign stars at the top of the Small Town Trouble page in dark, and only there. The same card cleanup on the Christmas picks and the Watch guide's plan card, which wore the same glowing line. The homepage's own rows keep their stronger wash: the note was about the show pages.
+
+**A narrow exception in parity.** `main` has no Peacock button on WWHL's earlier nights, so parity lets `v2` add one there and nowhere else: those words, to the one address `main`'s own page gives for WWHL on Peacock (`V2_WWHL_PK` in `tests/parity/facts.py`, held by `tests/test_facts.py` and `tests/test_parity.py`). It follows D-42's card links. Brent's yes to the PR is the yes to this.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

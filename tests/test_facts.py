@@ -218,6 +218,19 @@ class Audits(unittest.TestCase):
                       ("week[1]/day[2026-12-08]/ep[1]/title@", "/rhoslc"), ("coming[1]/radar[1]/title@", "https://example.com/"), ("coming[1]/radar[1]/title@", "/extras/watch/rhobh/season-16/"), ("coming[1]/radar[1]/title@", None)):
             self.assertEqual(facts.card_links([], [other]), [], other)
 
+    def test_the_peacock_buttons_on_earlier_wwhl_nights(self):
+        """D-43: main's earlier nights have no button. v2's is let through only there, with those words, to WWHL's own page."""
+        home = "https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/1"
+        theirs = [("earlier[1]/ep[1]/title", "Gail Simmons & Austen Kroll"), ("earlier[1]/gaplink@", home), ("nights[1]/ep[1]/title", "Someone")]
+        ok = [("earlier[1]/ep[1]/pk", "Watch on Peacock"), ("earlier[1]/ep[1]/pk@", home)]
+        self.assertEqual(facts.wwhl_links(theirs, theirs + ok), ok)
+        for what, fact in (("another page", ("earlier[1]/ep[1]/pk@", home + "/seasons/9")), ("other words", ("earlier[1]/ep[1]/pk", "Peacock · Thu 6 AM")),
+                           ("another list", ("nights[1]/ep[1]/pk@", home)), ("a night main does not list", ("earlier[1]/ep[2]/pk@", home)),
+                           ("another show's season list", ("season[1]/ep[1]/pk@", home))):
+            self.assertEqual(facts.wwhl_links(theirs, [fact]), [], what)
+        self.assertEqual(facts.wwhl_links(theirs + ok, ok), [], "once main has the button too, the two are compared")
+        self.assertEqual(facts.wwhl_links(theirs[:1], ok), [], "main gives no Peacock page to hold it to")
+
 
 class TheHead(unittest.TestCase):
     def differs(self, change):
