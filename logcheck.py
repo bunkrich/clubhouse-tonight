@@ -24,6 +24,7 @@ APPEND_ONLY = [
     "logs/grid-apply-log.csv",
     "logs/site-changes.csv",
     "prefetch/run-log.csv",
+    "logs/lighthouse-log.csv",
 ]
 
 

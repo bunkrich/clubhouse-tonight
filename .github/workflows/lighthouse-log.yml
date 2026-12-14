@@ -1,0 +1,50 @@
+# Speed history (added Dec 14, 2026; Brent approved the idea Dec 7): once a week, run the same Lighthouse check as lighthouse.yml
+# on main and add one row per page to logs/lighthouse-log.csv, so slow creep in page weight or scores shows as a trend.
+# It only measures: budgets are enforced on pull requests by lighthouse.yml, which this doesn't change.
+# It starts when the Saturday deep dive pushes its log row, because GitHub's own timer has been starting runs hours late.
+# It commits only the log file, with [skip netlify]. A commit made with the workflow's own token starts no other workflow.
+name: Lighthouse history
+
+on:
+  push:
+    branches: [main]
+    paths: ["logs/deep-dive-log.csv"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lighthouse-history
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Lighthouse CI
+        run: npx -y @lhci/cli@0.14 autorun || echo "::warning::a page is over budget; its numbers are logged anyway"
+
+      - name: Add the rows and commit the log
+        run: |
+          python3 .github/lighthouse_log.py --commit "$(git rev-parse --short=7 HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "clubhouse-lighthouse[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/lighthouse-log.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "lighthouse: weekly speed history [skip netlify]"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "push failed after 3 tries"; exit 1
