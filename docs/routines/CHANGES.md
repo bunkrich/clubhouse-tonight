@@ -163,6 +163,15 @@ New prompt:
 The row covers the run up to the cost step; the commit and push after it are not included, and the note says so. The scheduled-task
 prompts don't change.
 
+## Every changed fact needs a ledger row (Dec 14, 2026; Brent approved the idea Dec 7)
+
+| Step | Change | Why |
+|---|---|---|
+| Daily 9 (source ledger) | **New last bullet:** run `python3 logcheck.py --ledger`, add the rows it asks for, run it once more. It never holds up the refresh: what is still open after the second try goes in the fail log | The rule "one row per changed fact" was only words. Replayed on the daily runs of Dec 2 to 14, one fact had slipped through: the RHONY reunion text on Dec 7 |
+
+It compares the data itself, not the run's own `facts_changed` count: on Dec 9 that count was 1 for a synopsis, which needs no
+ledger row. `weekly.md` is unchanged and must not run `--ledger`: it changes facts but may not write in the source ledger.
+
 ## Self-Healing CT: a new incident-responder routine (Dec 10, 2026; Brent: "yes" to the proof of concept, "please handle this for me")
 
 A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `stats.md`.
@@ -177,12 +186,3 @@ A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `st
 | Model | Sonnet 5.5 | Brent's choice (Dec 10) to save usage |
 
 Not covered yet: a run that never pushes at all (Healthchecks still catches that), the weekly deep dive, and the other two sites.
-
-## Every changed fact needs a ledger row (Dec 14, 2026; Brent approved the idea Dec 7)
-
-| Step | Change | Why |
-|---|---|---|
-| Daily 9 (source ledger) | **New last bullet:** run `python3 logcheck.py --ledger`, add the rows it asks for, run it once more. It never holds up the refresh: what is still open after the second try goes in the fail log | The rule "one row per changed fact" was only words. Replayed on the daily runs of Dec 2 to 14, one fact had slipped through: the RHONY reunion text on Dec 7 |
-
-It compares the data itself, not the run's own `facts_changed` count: on Dec 9 that count was 1 for a synopsis, which needs no
-ledger row. `weekly.md` is unchanged and must not run `--ledger`: it changes facts but may not write in the source ledger.
