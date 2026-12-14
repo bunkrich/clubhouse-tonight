@@ -1839,3 +1839,13 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **The test is not `main`'s as it stands.** `holiday.py` writes no HTML on `v2`, so all nine tests failed on how they read the page. `tests/test_holiday.py` keeps the nine cases and reads each night's lines, in the page's words, from the model. Without the fix the same three fail as on `main`. At the next merge keep this version of the file, and carry over any test `main` has added to its own.
 - **Parity** compares `tests/` byte for byte, so it failed on that file, and on nothing else, until `tests/parity/manifest.json` listed it as different on purpose. `holiday.py` and three more of `main`'s tests are listed the same way.
 - **Checks:** `python3 build.py` passes; the homepage is 41,755 of 42,000 bytes. 1,159 tests ran on a Mac; the one failure was parity's, on that file, and it passes since. Parity: zero differences in 13 cases.
+
+## The cutover rehearsal, and a page that went back to the old build — Dec 14, 2026
+
+- **Asked:** Brent, in chat: "Yes, start it" (a practice run of the cutover), then "do the next step(S)!". Branch `v2-fresh-after-update`.
+- **Found:** after an update, a returning visitor in Chrome could be shown the old build again. The page's one reload was answered with the copy Chrome had loaded ahead of time. The full story and the practice run's results are in `CUTOVER-PREFLIGHT.md`, Run 2.
+- **Changed:** `src/ui/site.js`, and the built files (`assets/site.js`, the build ID in the rest). No page's words, facts or look.
+- **Tests:** `tests/test_sw.py` expected the plain reload, so that line is replaced by the opposite: the shared script may not contain one. Three new tests run the script in Node: it moves to the new build once, by a new address, keeping the view and the place on the page; it asks for a newer worker only when one is already in charge; and both tests fail when the fix is taken out.
+- **Built as of** Dec 13, 10:00 PM ET, with the clock held there: `v2` holds that day's data, and after midnight the build refuses until the morning refresh. The homepage's countdown to a premiere says 23 hours instead of 21 for that reason.
+- **Checks:** `python3 build.py` passes. 1,161 tests ran on a Mac, all passed, 5 skipped for tools this Mac lacks (Playwright, `tomllib`). Parity: zero differences in 12 of 13 cases in the full run; in the other, headless Chrome did not finish drawing in 180 seconds, which parity counts as a failure. Run again by itself, twice, that case has zero differences
+- **Not tested:** Safari, a real iPhone.

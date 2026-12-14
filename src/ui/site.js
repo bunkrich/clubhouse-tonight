@@ -4,7 +4,7 @@
      2. tap tracking: cookie-free, no personal data. An element says which event it is with data-track="<name>";
         this file fills in the details and hands them to Umami. /?me turns the owner's own visits off.
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
-     4. the service worker (/sw.js) is registered, and its "ct-build" message reloads the page once
+     4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
      5. More: the footer's links rise as a sheet from the tab bar
    The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
@@ -102,6 +102,9 @@
   /* Matters most for a page saved to the Home Screen, which can stay open for days with no pull-to-refresh.
      The ?v= on the reload skips any saved copy of the old page, and is taken off the address again on arrival. */
   try { var u = new URL(loc.href); if (u.searchParams.has("v")) { u.searchParams.delete("v"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } catch (e) { }
+  /* Never a plain reload: Chrome may answer one with the copy of this page it loaded ahead of time (the speculation
+     rules), which is the old build again. An address with the new ?v= has no such copy. */
+  var fresh = function (v) { var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash); };
   var last = 0;
   var checkBuild = function () {
     if (!BUILD || Date.now() - last < 60000 || loc.protocol === "file:") return;
@@ -111,7 +114,7 @@
       if (!/^[0-9a-f]{12}$/.test(v) || v === BUILD) return;
       // no storage: never reload by itself
       try { if (sessionStorage.getItem("ctReloadFor") === v) return; sessionStorage.setItem("ctReloadFor", v); } catch (e) { return; }
-      var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash);
+      fresh(v);
     }).catch(function () { });
   };
   window.ctCheckBuild = checkBuild;
@@ -125,10 +128,11 @@
     navigator.serviceWorker.addEventListener("message", function (e) {
       if (e.data && e.data.type === "ct-build" && had) {
         try { if (sessionStorage.getItem("ctSwFor") === e.data.build) return; sessionStorage.setItem("ctSwFor", e.data.build); } catch (x) { return; }
-        loc.reload();
+        fresh(e.data.build);
       }
     });
-    var go = function () { navigator.serviceWorker.register("/sw.js").catch(function () { }); };
+    // a page Chrome loaded ahead of time never passed through the worker, so nothing looked for a newer one: ask here
+    var go = function () { navigator.serviceWorker.register("/sw.js").then(function (r) { if (had) return r.update(); }).catch(function () { }); };
     d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
   }
 
