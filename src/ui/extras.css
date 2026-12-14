@@ -7,14 +7,23 @@
    No light-dark() and no theme switch (D-11): colours are tokens, with the dark values in the media query. */
 :root{--sea:#dfeaf3;--land:#f6f5f1;--coast:#c9c7bf}
 @media (prefers-color-scheme:dark){:root{--sea:#0b0f15;--land:#25272c;--coast:#3d4047}}
-/* the row of Extras pages in the bar (only Extras pages have it, so it lives here, off the homepage's budget).
-   On a phone it scrolls: its right edge fades, so a cut-off name reads as "more this way", and the end padding
-   lets the last name scroll clear of the fade (polish pass). */
-.jumps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 0 100%;margin:0 -8px;padding:0 28px 4px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-.jumps::-webkit-scrollbar{display:none}
-.jumps a{position:relative;flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;padding:0 9px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px}
-.jumps a::after{content:"";position:absolute;inset:-5px 0}
-.jumps a:hover,.jumps a[aria-current]{color:var(--ink)}
+/* the Extras menu (D-42): a button at the bar's right end that names the page you are on, and the More sheet's twin hung from the
+   bar (its look is nav:popover-open in kit.css). Only Extras pages have it, so it lives here, off the homepage's budget. */
+.xb{margin-left:auto}
+.xb::before{content:"";order:1;width:7px;height:7px;margin:-3px 0 0 2px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+#xm a{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:600;text-decoration:none}
+#xm:popover-open{inset:calc(62px + env(safe-area-inset-top)) 12px auto}
+@media (min-width:900px){.xb{margin-left:6px}#xm:popover-open{left:auto;right:max(var(--gr),calc(50vw - 600px + var(--gr)));grid-template-columns:1fr;padding:8px 18px}}
+/* a browser with no popover: the list itself, under the bar's first line, and no button */
+@supports not selector(:popover-open){.xb{display:none}#xm{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 16px}}
+/* ---------- identity: the show tile (DESIGN 4.6), and a chip that is picked ---------- */
+/* A glossy tile in the show's bright colour, with a dark code. Same in both themes. */
+.badge{display:grid;place-items:center;width:40px;height:40px;border-radius:32%;flex:none;color:var(--badge-ink);font-weight:800;font-size:12px;line-height:1;letter-spacing:-.02em;
+  background:var(--c1);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c1) 76%,#fff) 0%,var(--c1) 46%,color-mix(in srgb,var(--c1) 64%,var(--c2)) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 14px rgba(0,0,0,.13),0 0 0 1px rgba(255,255,255,.12),var(--tile)}
+.badge.b4{font-size:10px;letter-spacing:-.03em}
+.chip[aria-pressed=true],.chip[aria-current]{background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);border-color:transparent}
 /* ---------- editorial hero ---------- */
 /* left-aligned like every other page top (Brent, polish pass, D-40); it was centred */
 .hero{padding-top:clamp(36px,7vw,88px);padding-bottom:clamp(20px,3vw,36px)}
@@ -26,29 +35,29 @@
 /* ---------- tiles, tool cards, the banner, the rail ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{padding:16px 18px}
+.tile{padding:var(--pad2) var(--pad)}
 .tile .k{font-size:13px;color:var(--mute);font-weight:600}
 .tile .v{font-family:var(--num);font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--faint);margin-top:2px}
-.checked{font-size:13px;color:var(--faint);margin-top:12px}
+.checked{font-size:13px;color:var(--faint);margin-top:12px;padding-left:var(--ins)}
 .checked.old{color:var(--bad)}
-.tools{display:grid;gap:14px}
+.tools{display:grid;gap:var(--gap)}
 @media (min-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tool{padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.tool{padding:var(--pad);text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .tool .em{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--fill1),var(--fill2));display:grid;place-items:center;font-size:24px;margin-bottom:6px}
 .tool .k{font-size:13px;font-weight:600;color:var(--mute)}
 .tool h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .tool p{font-size:15px;color:var(--mute)}
 .tool .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--accent)}
-.banner{display:block;text-decoration:none;color:#fff;border-radius:var(--r);padding:22px;background:linear-gradient(120deg,#c2163a,#8a1b9c);box-shadow:var(--shadow)}
+.banner{display:block;text-decoration:none;color:#fff;border-radius:var(--r);padding:calc(var(--pad) + 1px);background:linear-gradient(120deg,#c2163a,#8a1b9c);box-shadow:var(--shadow)}
 .banner h2{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .banner p{font-size:16px;opacity:.94;margin-top:4px;max-width:48ch}
 .banner .btn{margin-top:14px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}
-.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,290px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);margin:14px calc(var(--edge)*-1) 0;padding:2px var(--edge) 14px;scrollbar-width:none}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,290px);gap:var(--gap2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gr) 0 var(--gl);margin:14px calc(var(--gr)*-1) 0 calc(var(--gl)*-1);padding:4px var(--gr) 14px var(--gl);scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
 .hscroll>*{scroll-snap-align:start}
-.mini{padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.mini{padding:var(--pad);text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .mini .k{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
 .mini h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .mini p{font-size:15px;color:var(--mute)}
@@ -68,8 +77,8 @@ h2.sec .shl{color:inherit;font-weight:inherit;text-underline-offset:5px}
 h2.sec .cnt{font-family:var(--num);font-size:.6em;font-weight:700;color:var(--mute);letter-spacing:0;vertical-align:.25em;margin-left:4px}
 h2.sec .dot{width:14px;height:14px;margin-right:6px}
 /* ---------- editorial picks (the Christmas guide) ---------- */
-.picks{display:grid;gap:14px}
-.pick{padding:20px;display:grid;gap:0 18px;background:radial-gradient(90% 60% at 0 0,color-mix(in srgb,var(--c1) 13%,transparent),transparent 70%),var(--card)}
+.picks{display:grid;gap:var(--gap)}
+.pick{padding:var(--pad);display:grid;gap:0 18px;background:radial-gradient(90% 60% at 0 0,color-mix(in srgb,var(--c1) 13%,transparent),transparent 70%),var(--card)}
 .pick::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
 .ph{display:flex;align-items:center;gap:12px}
 .pick .no{position:absolute;right:20px;top:20px;font-family:var(--num);font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -88,7 +97,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .rank p{font-size:15px;color:var(--mute);margin-top:2px}
 .fold .em{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;font-size:18px}
 /* ---------- the episode guide ---------- */
-.chart{padding:18px}
+.chart{padding:var(--pad)}
 .chart .k{font-size:13px;font-weight:600;color:var(--mute)}
 .chart h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 10px}
 .vbars{position:relative;display:flex;align-items:flex-end;gap:clamp(2px,1vw,8px);height:220px;padding:22px 0 0 26px}
@@ -101,7 +110,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--c1)}
 .key .re{background:var(--accent2)}.key .sp{background:var(--faint)}
-.epl{display:grid;gap:10px}
+.epl{display:grid;gap:var(--gap2)}
 .epc{scroll-margin-top:calc(var(--barH,96px) + 12px)}
 .epc>summary{grid-template-columns:36px minmax(0,1fr) 20px;align-items:start;padding:14px 0}
 .epc>summary .n{font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
@@ -132,11 +141,11 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .badges{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:14px}
 .badges+.cred{margin-top:16px}.cred+.acts{margin-top:14px}
 /* ---------- Trip Atlas ---------- */
-.filters{padding:12px;display:grid;gap:10px}
+.filters{padding:var(--pad2);display:grid;gap:10px}
 .filters .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.filters .row label{flex:1 1 200px}
+.filters .row label{flex:1 1 150px}
 .filters select.inp{width:auto;flex:0 1 auto}
-.filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:3px 12px}
+.filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad2)*-1);padding:3px var(--pad2);overscroll-behavior-x:contain}
 .filters .chips::-webkit-scrollbar{display:none}
 @media (min-width:1100px){.filters .chips{flex-wrap:wrap}}
 .stage{display:grid;gap:14px;align-items:start}
@@ -156,11 +165,11 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .atlas .zoom button:first-child{border-top:0}
 .atlas .zoom button:hover{background:var(--track)}
 .atlas .credit{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--faint)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px;padding-inline:var(--ins)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .lg{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
 .lg.v{width:9px;height:9px}.lg.d{border-style:dashed}
-.trip{padding:16px 18px}
+.trip{padding:var(--pad2) var(--pad)}
 .sheet{min-height:200px}
 @media (min-width:980px){.sheet{max-height:min(70vh,640px);overflow:auto}}
 .sheet .ph{display:block;text-align:center;padding:46px 8px}
@@ -175,14 +184,14 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .trip .pn{display:flex;gap:8px;margin-top:14px}
 .facts3{display:grid;gap:12px}
 @media (min-width:760px){.facts3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.fact{padding:18px;text-align:left;display:block;width:100%;font:inherit;color:inherit}
+.fact{padding:var(--pad);text-align:left;display:block;width:100%;font:inherit;color:inherit}
 button.fact{cursor:pointer}
 .fact .e{font-size:28px;line-height:1}
 .fact b{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-top:10px}
 .fact p{font-size:14px;color:var(--mute);margin-top:4px}
 .grid2{display:grid;gap:12px;margin-top:12px}
 @media (min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2>.w2{grid-column:1/-1}}
-.bars{padding:18px}
+.bars{padding:var(--pad)}
 .bars .k{font-size:13px;font-weight:600;color:var(--mute)}
 .bars h3{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 12px;text-wrap:balance}
 .bars li{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-radius:8px}
@@ -221,9 +230,9 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 #tip b{display:block;font-size:14px}
 @media (max-width:759.98px){.atlas{height:56vh}}
 /* ---------- the Watch guide: the planner ---------- */
-.planner{display:grid;gap:14px;align-items:start}
+.planner{display:grid;gap:var(--gap);align-items:start}
 @media (min-width:900px){.planner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.ctl{padding:18px}
+.ctl{padding:var(--pad)}
 .field+.field{margin-top:16px}
 .lab{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
 .ctl .seg{display:flex}
@@ -231,9 +240,9 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .rg{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .rg b{font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums}
 .ctl input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--fill2);cursor:pointer}
-.tix{display:grid;gap:14px}
+.tix{display:grid;gap:var(--gap)}
 /* the plan: a card lit by the picked show's colour, or by the brand's when the plan is every show */
-.tkt{--c1:var(--accent);padding:clamp(18px,3vw,28px);background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%),var(--card)}
+.tkt{--c1:var(--accent);padding:var(--pad);background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%),var(--card)}
 .tkt::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
 .tk-name{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
 .tk-sub{color:var(--mute);font-size:15px;margin-top:4px}
@@ -244,7 +253,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .tkt .why{font-size:16px;max-width:60ch;margin-top:14px}
 .tkt .alt{font-size:14px;color:var(--mute);margin-top:8px}
 .tkt .btn{margin-top:14px;white-space:normal;padding:8px 18px;text-align:left}
-.itin{padding:16px 18px 14px}
+.itin{padding:var(--pad) var(--pad) var(--pad2)}
 .itin h2,.wcard h2,.box h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .itin h2{margin-bottom:6px}
 .it{border-top:1px solid var(--line)}
@@ -258,7 +267,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .stops .star{margin:0;vertical-align:1px}
 .planner+.sr+.banner{margin-top:14px}
 /* ---------- the Watch guide: twenty years on one line ---------- */
-.tl{--lab:4.6em;position:relative;padding:8px 12px 30px}
+.tl{--lab:4.6em;--x:calc(var(--pad) - 6px);position:relative;padding:8px 12px 30px var(--x)}   /* --x: where the rows, the years and today's line all start, so a name lines up with the heading above */
 .tr{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:34px;border-radius:10px}
 .tr.sel{background:var(--track)}
 .tl-lab{border:0;background:none;font-size:13px;font-weight:600;min-height:34px;text-align:left;padding:0 0 0 6px;cursor:pointer;border-radius:8px}
@@ -270,18 +279,18 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .tt .b.st{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
 .tt .b:focus-visible{outline:3px solid var(--focus);outline-offset:2px;z-index:2;opacity:1}
 .tt .ts{position:absolute;top:-3px;transform:translateX(-50%);font-size:11px;color:var(--accent);line-height:1;pointer-events:none}
-.tax{position:absolute;left:calc(12px + var(--lab));right:12px;bottom:6px;height:16px;font-size:12px;color:var(--mute)}
+.tax{position:absolute;left:calc(var(--x) + var(--lab));right:12px;bottom:6px;height:16px;font-size:12px;color:var(--mute)}
 .tax span{position:absolute;transform:translateX(-50%)}
 .tax span:last-child{transform:translateX(-100%)}
-.now{position:absolute;top:8px;bottom:26px;left:calc(12px + var(--lab) + var(--t,0)*(100% - 24px - var(--lab)));width:0;border-left:2px dashed var(--accent);pointer-events:none}
+.now{position:absolute;top:8px;bottom:26px;left:calc(var(--x) + var(--lab) + var(--t,0)*(100% - 12px - var(--x) - var(--lab)));width:0;border-left:2px dashed var(--accent);pointer-events:none}
 .tl-say{font-size:14px;font-weight:600;padding:0 14px 10px;min-height:0}
 .tl-say:empty{display:none}
-.tlk i{background:var(--mute);width:14px;height:10px;border-radius:2px}
+.tlk{padding-inline:var(--ins)}.tlk i{background:var(--mute);width:14px;height:10px;border-radius:2px}
 .tlk .k-st{outline:2px solid var(--ink);outline-offset:1px}
 .tlk .k-pa{opacity:.5}
 .tlk b{color:var(--accent)}
 /* ---------- the Watch guide: the city bars, the numbers, the season table ---------- */
-.wcard{padding:18px}
+.wcard{padding:var(--pad)}
 .wcard .sub{font-size:15px;margin-top:4px}
 .cbars{display:grid;gap:4px;margin-top:10px}
 .cb{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;font-size:14px;cursor:pointer;border-radius:10px;padding:6px 4px;min-height:44px}
@@ -298,32 +307,32 @@ nav.chips+.tbl{margin-top:14px}
 .tbl>summary{grid-template-columns:minmax(0,1fr) 20px;min-height:56px}
 .scroll-x{overflow-x:auto}
 .data{border-collapse:collapse;width:100%;font-size:14px}
-.data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.data tr>:first-child{padding-left:0}.data tr>:last-child{padding-right:0}
 .data thead th{font-size:13px;color:var(--mute);font-weight:600}
 .data .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:600px){.tl{--lab:3.9em}.tax span:nth-child(even){display:none}.stops li{grid-template-columns:2.6em minmax(0,1fr)}.stops time{grid-column:2;color:var(--mute)}.cb{grid-template-columns:6.5em minmax(0,1fr) 4.4em}.it summary{grid-template-columns:auto minmax(0,1fr) auto 20px}.it summary span{display:none}}
 /* ---------- a franchise's guide ---------- */
 .fhero .badge{margin-top:12px}
 .fhero .eyebrow a{color:inherit;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-.duo{display:grid;gap:12px}
+.duo{display:grid;gap:var(--gap)}
 @media (min-width:760px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.box{padding:20px}
+.box{padding:var(--pad)}
 .box .lab{margin-bottom:2px}
 .box p:not(.lab){margin-top:8px}
 .box .btn{margin-top:14px}
 .box.start{background:radial-gradient(90% 70% at 0 0,color-mix(in srgb,var(--c1) 18%,transparent),transparent 70%),var(--card)}
 .box.start::before{content:"";position:absolute;left:-1px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--c1);box-shadow:0 0 12px var(--c1)}
 .eras{display:flex;gap:4px}
-.eras li{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c1) 16%,var(--card));border:1px solid var(--line);min-width:0}
+.eras li{padding:12px var(--pad);border-radius:var(--r2);background:color-mix(in srgb,var(--c1) 16%,var(--card));border:1px solid var(--line);min-width:0}
 .eras b{display:block;font-size:15px;line-height:1.25}
 .eras span{font-size:13px;color:var(--mute)}
-.tblc{padding:6px 14px}
+.tblc{padding:6px var(--pad)}
 .data th[scope=row]{font-weight:600}
-.data th .tag,.data th .star{margin:0 0 0 4px;vertical-align:1px}
+.data th .tag,.data th .star{margin:0;vertical-align:1px}
 .data tr:target{background:color-mix(in srgb,var(--c1) 18%,transparent)}
 .data tr{scroll-margin-top:calc(var(--barH,96px) + 12px)}
 .ftrips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 14px}
 .ftrips li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
 .ftrips a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .ftrips span{font-size:13px;color:var(--mute);white-space:nowrap}
-@media (max-width:759.98px){.eras{flex-direction:column}.eras li{flex:none!important}}
+@media (max-width:759.98px){.eras{flex-direction:column;gap:var(--gap2)}.eras li{flex:none!important}}

@@ -126,10 +126,26 @@ class TheBuiltPages(unittest.TestCase):
     def test_lists_are_one_tile_build(self):
         seen = 0
         for slug, html in self.pages.items():           # a page may have no list yet (a show between seasons)
-            tiles = re.findall(r'<div class="ep dr( un)?" data-facts="ep"', html)
+            tiles = re.findall(r'<div class="ep dr( un)?( gf)?" data-facts="ep"', html)
             self.assertEqual(len(tiles), html.count('data-facts="ep"'), slug)
+            self.assertEqual(len([t for t in tiles if t[1]]), len(tiles) if slug == "wwhl" else 0, slug + ": guests first on WWHL's page, and only there (D-42)")
             seen += len(tiles)
         self.assertGreater(seen, 0)
+
+    def test_wwhl_puts_the_guests_first_and_the_number_in_a_pill(self):
+        """D-42: who is on is the first thing a tile says, then when, then "Episode 203" in the season pill's look."""
+        html = self.pages["wwhl"]
+        tiles = re.findall(r'<div class="ep dr(?: un)? gf" data-facts="ep".*?(?=<div class="ep |</section>|</details>)', html, re.S)
+        self.assertGreater(len(tiles), 5)
+        numbered = 0
+        for t in tiles:
+            who, when = t.index('data-fact="title"'), re.search(r'data-fact="(?:when|time|air)"', t)
+            self.assertTrue(when is None or who < when.start(), "the guests come first: " + t[:160])
+            n = re.search(r'<span class="spl">(Episode \d+)</span>', t)
+            if "Episode " in re.sub(r"<[^>]+>", " ", t):
+                self.assertTrue(n, "the number is a pill: " + t[:200])
+                numbered += 1
+        self.assertGreater(numbered, 0)
 
     def test_the_play_triangle_is_watchs_alone(self):
         for slug, html in self.pages.items():
@@ -142,6 +158,11 @@ class TheBuiltPages(unittest.TestCase):
         self.assertNotIn("late night, airs", html.replace('class="sr"', ""))
         if "airs " in html:
             self.assertIn("Late night · airs ", html)
+
+
+def BuiltPages():
+    """Every page with the open top: the shows', WWHL's and the holiday schedule."""
+    return {f[:-5]: t for f in sorted(os.listdir(ROOT)) if f.endswith(".html") for t in [read(f)] if 'showpg' in t[t.index("<body"):t.index("<body") + 400]}
 
 
 class TheStyles(unittest.TestCase):
@@ -161,7 +182,7 @@ class TheStyles(unittest.TestCase):
         self.assertEqual(px(d, "font-size"), 10.5)
         inset = re.search(r"\.ep\.dr \.pk::after\{inset:-(\d+)px 0\}", self.css)
         self.assertTrue(inset)
-        self.assertEqual(22 + 2 * int(inset.group(1)), 44)
+        self.assertEqual(22 - 2 + 2 * int(inset.group(1)), 44, "the ::after is placed inside the pill's 1 px edge (D-42)")
 
     def test_the_date_is_centred_in_its_column(self):
         d = rule(self.css, ".ep .d")
@@ -175,9 +196,27 @@ class TheStyles(unittest.TestCase):
         self.assertNotIn(".sh::before", self.css)
 
     def test_the_logo_word_and_the_bar_over_the_band(self):
-        dark = self.css[self.css.index("@media (prefers-color-scheme:dark){\n  .showpg .bar::before"):]
-        self.assertIn("linear-gradient(95deg,#ffb6e0,#dccbff)", dark)
-        self.assertIn(".showpg .bar::before{background:linear-gradient(180deg,rgba(8,5,28,.84),rgba(8,5,28,.62))}", dark)
+        """D-42: the strip behind the status bar, the top bar and the band's start are one colour, with no line between them."""
+        self.assertIn("--top:color-mix(in srgb,var(--c1) var(--bd1),var(--bg))", rule(self.css, ".showpg"))
+        self.assertIn(".showpg .bar::before{background:color-mix(in srgb,var(--top) 94%,transparent)}", self.css)
+        self.assertIn("background:linear-gradient(180deg,var(--top) var(--bh),", rule(self.css, ".band"))
+        self.assertRegex(self.css, r"\.showpg \.bar\{[^}]*border[^}]*(0|none|transparent)", "no hairline under the bar")
+        for colours in ("#8c0c55,#4a25b5", "#ffc9e8,#e4d7ff"):
+            self.assertIn("linear-gradient(95deg,%s)" % colours, self.css)
+
+    def test_the_browser_is_told_the_same_colour(self):
+        """theme-color is what Safari paints above the page: --top, worked out at build time because a meta tag cannot read a token."""
+        mix = lambda c, bg, k: "#" + "".join("%02x" % int(int(c[i:i + 2], 16) * k + int(bg[i:i + 2], 16) * (1 - k) + .5) for i in (1, 3, 5))
+        for slug, html in list(BuiltPages().items()):
+            body = re.search(r"<body[^>]*>", html).group(0)
+            if "showpg" not in body:
+                continue
+            c1 = re.search(r"--c1:(#[0-9a-f]{6})", body).group(1)
+            neon = (re.search(r"--n1:(#[0-9a-f]{6})", body) or re.search(r"--c1:(#[0-9a-f]{6})", body)).group(1)
+            for theme, c, bg, k in (("light", c1, "#f1ecff", .22), ("dark", neon, "#08051c", .32)):
+                told = re.search(r'<meta name="theme-color" content="(#[0-9a-f]{6})" media="\(prefers-color-scheme: %s\)">' % theme, html).group(1)
+                want = mix(c, bg, k)
+                self.assertTrue(all(abs(int(told[i:i + 2], 16) - int(want[i:i + 2], 16)) <= 1 for i in (1, 3, 5)), "%s %s: %s, not %s" % (slug, theme, told, want))
 
     def test_only_show_page_rules(self):
         """Every rule here is scoped to a show page's own parts, so a short name cannot leak (the file only loads there)."""
@@ -209,6 +248,7 @@ class TheContrast(unittest.TestCase):
         css = read("src", "ui", "showpage.css")
         cls.bd = {"light": float(re.search(r"\.showpg\{--bd1:([\d.]+)%", css).group(1)) / 100,
                   "dark": float(re.search(r"\.showpg\{--bd1:([\d.]+)%;--bd2", css[css.index("prefers-color-scheme:dark"):]).group(1)) / 100}
+        cls.logo = {"light": ("#8c0c55", "#4a25b5"), "dark": ("#ffc9e8", "#e4d7ff")}
 
     def check(self, theme, pairs, least=4.5):
         bad = ["%s %s: %.2f to 1" % (theme, name, r) for name, r in pairs if r < least]
@@ -229,12 +269,10 @@ class TheContrast(unittest.TestCase):
         for theme, shows, t in (("light", self.L, self.light), ("dark", self.D, self.dark)):
             pairs = []
             for code, c1, _ in list(shows) + self.hol:
-                band = O._over(P(c1)[:3] + [1 - (1 - self.bd[theme]) ** 2], P(t["bg"]))
-                if theme == "dark":       # the dark fade, where it is thinnest
-                    bar, words = O._over([8, 5, 28, .62], band), ("#ffb6e0", "#dccbff")
-                else:                     # the bar's glass, and its own fade from the page colour, halfway down where the logo sits
-                    bar, words = O._over(P(t["bg"])[:3] + [.5], O._over(P(t["bar"]), band)), (t["accent"], t["accent2"])
-                pairs += [(code + " logo " + w, O.ratio(P(w), bar)) for w in words]
+                top = O._over(P(c1)[:3] + [self.bd[theme]], P(t["bg"]))
+                for under in ("#ffffff", "#000000", c1):       # the bar is 94% --top: whatever scrolls behind it shows through the rest
+                    bar = O._over(top[:3] + [.94], P(under))
+                    pairs += [("%s logo %s over %s" % (code, w, under), O.ratio(P(w), bar)) for w in self.logo[theme]]
             self.check(theme, pairs)
 
     def test_the_date_tile(self):

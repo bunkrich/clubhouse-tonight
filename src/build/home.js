@@ -40,6 +40,9 @@ const XSHOWS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pages", "e
    stylesheet draws, so the date is said once, in the card's own line. */
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const tile = iso => `<i class="pt" aria-hidden="true" data-w="${R.dow(iso)}" data-m="${MON[+iso.slice(5, 7) - 1]}"><b data-d="${+iso.slice(8, 10)}"></b></i>`;
+/* the shows that have a Watch guide in Extras (the pages src/build/extras.js draws, one per line of this file) */
+const GUIDES = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "extras", "franchises.json"), "utf8")).franchises.map(f => f.key));
+const HOLIDAY = "--c1:#e8263f;--c2:#1c9a52";   // the holiday page's own pair (src/pages/holiday.html)
 const safeB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, "<$1b>");   // the changes log may bold a show's name, and nothing else
 
 /** The whole homepage as text. o: {root, build, pages, desc (the social line), seo (the search line), now (ms; optional, for tests)} */
@@ -69,17 +72,22 @@ function render(o) {
   const fold = (id, icon, title, sub, inner) => `<details class="fold card" id="${id}" data-track="section_open"><summary><span class="fi">${IC[icon]}</span><span><b>${title}</b><span>${esc(sub)}</span></span>${CHEV}</summary><div class="in">${inner}</div></details>`;
   /* A card about a show on Coming up wears its colours and its icon (Afterglow, Brent, Dec 11): the show by its
      data.js name, or a radar line's name before its season ("RHOBH S16"), dressed as everywhere else (looks.js), with
-     Extras' colours for a show the schedule does not carry. A line about no show ("Holiday weeks") stays plain. */
+     Extras' colours for a show the schedule does not carry. "Holiday weeks" wears the holiday page's red and its tree (D-42).
+     to: the page the whole card opens, and only one the site has: the show's own page, else its Watch guide in Extras,
+     else nothing, and the card stays a card. There is no page for a single season of a show that is off the air, so none is made up. */
   const icons2 = new Set();
   const who = t => {
-    const n = String(t).replace(/ S\d+$/, ""), r = all.SHOWS[n], x = XSHOWS[n.toLowerCase().replace(/[^a-z0-9]/g, "")], k = looks.look(n);
+    const n = String(t).replace(/ S\d+$/, "");
+    if (n === "Holiday weeks") { icons2.add("tree"); return { style: HOLIDAY, icon: "tree", to: "/holiday-schedule" }; }
+    const to = S.hasPage(n) ? "/" + S.slug(n) : GUIDES.has(S.slug(n)) ? `/extras/watch/${S.slug(n)}/` : "", r = all.SHOWS[n], x = XSHOWS[n.toLowerCase().replace(/[^a-z0-9]/g, "")], k = looks.look(n);
     const c = r ? [r[1], r[2], r[5]] : x ? looks.colours(n, x[1], x[2]) : k.light ? looks.colours(n) : null, ic = k.icon || (r && r[3]);
     if (!c || !ic) return null;
     icons2.add(ic);
-    return { style: looks.style(c), icon: ic };
+    return { style: looks.style(c), icon: ic, to };
   };
-  const item = (kind, title, st, body, links, attrs, w) => `<div class="ep${w ? " sc" : ""}" data-facts="${kind}"${w ? ` style="${w.style}"` : ""}${attrs || ""}>` +
-    `${w ? `<svg class="si" aria-hidden="true"><use href="#i-${w.icon}"/></svg>` : ""}<h3><span data-fact="title">${esc(title)}</span> ${pill(st)}</h3>${body}${links || ""}</div>`;
+  const use = n => `<svg class="si" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const item = (kind, title, st, body, links, attrs, w) => `<div class="ep${w ? " sc" + (w.cls || "") : ""}" data-facts="${kind}"${w ? ` style="${w.style}"` : ""}${attrs || ""}>` +
+    `${w ? use(w.icon) : ""}<h3>${w && w.to ? `<a class="go" href="${w.to}" data-fact="title" data-track="show_link">${esc(title)}</a>` : `<span data-fact="title">${esc(title)}</span>`} ${pill(st)}</h3>${body}${links || ""}</div>`;
   const name = (s, label) => S.hasPage(s) ? `<a class="shl" href="/${S.slug(s)}" data-fact="name" data-track="show_link">${esc(label)}</a>` : `<span data-fact="name">${esc(label)}</span>`;
 
   // ---- Coming Up: premiere cards with a countdown ----
@@ -90,7 +98,7 @@ function render(o) {
       `<p class="when"><span data-fact="when">${dmd(p.date)} · ${esc(p.time ? p.when.replace(/^(\d+:\d\d [AP]M)(?! ET)/, "$1 ET") : p.when)}</span> ${pill(p.st)}</p></div></header>` +
       `<div class="count${t.length === 2 ? " c2" : ""}" role="timer" aria-label="Countdown to ${esc(p.title)}" data-date="${p.date}" data-time="${p.time || ""}" data-fact="count">${R.countHtml(t)}</div>` +
       `<ul class="kv">${p.eps.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` +
-      (p.early || trailer ? `<div class="acts">${p.early ? `<span class="nolink" data-fact="early">Early on Peacock ${md(p.early)}</span>` : ""}${trailer ? `<a class="txt" href="${esc(trailer)}" data-fact="trailer" data-track="trailer">Trailer</a>` : ""}</div>` : "") + "</article>";
+      (p.early || trailer ? `<div class="acts">${p.early ? `<span class="nolink" data-fact="early">Early on Peacock ${md(p.early)}</span>` : ""}${trailer ? page.trailer(trailer) : ""}</div>` : "") + "</article>";
   }).join("") + `<p class="sub" id="noprem" data-fact="none"${prem.length ? " hidden" : ""}>No dated premieres right now.</p>`;
 
   // ---- the folds: every section v1's "More" drawers had ----
@@ -106,14 +114,18 @@ function render(o) {
     `<ul class="log">${C.map(c => `<li data-facts="change"><b data-fact="when">${esc(c[0])}</b><span><span data-fact="text">${safeB(c[1])}</span> ${pill(c[2])}${c[3] ? " " + srcA(c[3]) : ""}</span></li>`).join("")}</ul>`);
   const on = all.AFTERSHOWS.filter(a => a.on);
   const after = fold("s-after", "after", "After shows", on.length ? on.map(a => `${a.title.replace(" After Show", "")} · ${a.when}`).join(" · ") : "None running right now",
-    all.AFTERSHOWS.map(a => item("aftershow", a.title, a.st,
-      `<p class="meta" data-fact="state">${a.on ? "Running now" : "Not running"}</p><ul class="kv"><li><b>When</b><span data-fact="when">${esc(a.when)}</span></li><li><b>Where</b><span data-fact="where">${esc(a.where)}</span></li><li><b>Next</b><span data-fact="next">${esc(a.next)}</span></li></ul><p data-fact="note">${esc(a.note)}</p>`)).join(""));
+    /* one card per After Show: whose it is and whether it is running, then when, where and what is next, then the note.
+       One that is not running steps back (.idle); a "next" with nothing in it ("—") is kept for readers and not drawn. */
+    all.AFTERSHOWS.map(a => [a, who(a.show)]).map(([a, w]) => item("aftershow", a.title, a.st,
+      `<p class="meta${a.on ? " run" : ""}" data-fact="state">${a.on ? "Running now" : "Not running"}</p><ul class="kv"><li><b>When</b><span data-fact="when">${esc(a.when)}</span></li><li><b>Where</b><span data-fact="where">${esc(a.where)}</span></li><li${a.next === "—" ? ' class="sr"' : ""}><b>Next</b><span data-fact="next">${esc(a.next)}</span></li></ul><p data-fact="note">${esc(a.note)}</p>`,
+      "", "", w && Object.assign(w, { cls: a.on ? "" : " idle" }))).join(""));
   const history = fold("s-history", "history", "Recent premieres", `${all.HISTORY.length} premieres, newest first`,
-    `<ul class="kv dated">${all.HISTORY.map(x => `<li data-facts="hist"><b data-fact="date">${mdy(x[0])}</b><span>${name(x[1], S.fn(x[1]))} · <span data-fact="what">${esc(x[2])} · ${esc(x[3])}</span></span></li>`).join("")}</ul>`);
+    /* a show with a look of its own wears its icon; any other gets the plain TV, so every name starts in one line */
+    `<ul class="pl">${all.HISTORY.map(x => { const w = who(x[1]); return `<li data-facts="hist"${w ? ` style="${w.style}"` : ""}>${use(w ? w.icon : "tv")}<span>${name(x[1], S.fn(x[1]))}<small data-fact="what">${esc(x[2])} · ${esc(x[3])}</small></span><b data-fact="date">${mdy(x[0])}</b></li>`; }).join("")}</ul>`);
   const coveredShows = [...new Set([...all.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.PREMIERES.map(p => p.show).filter(Boolean), "WWHL"])]
     .sort((a, b) => S.fn(a).localeCompare(S.fn(b))).filter(S.hasPage);
   const covered = fold("s-covered", "covered", "What's covered", `${coveredShows.length} show schedules`,
-    `<div class="chips" id="covered">${coveredShows.map(s => `<a class="chip" href="/${S.slug(s)}" data-fact="show@" data-track="show_link"><i class="dot" style="${S.vars(s)}" aria-hidden="true"></i>${esc(s)}</a>`).join("")}</div>` +
+    `<div class="chips" id="covered">${coveredShows.map(s => `<a class="chip" href="/${S.slug(s)}" data-fact="show@" data-track="show_link" style="${S.vars(s)}"><svg aria-hidden="true"><use href="#i-${(icons2.add(S.sh(s)[3]), S.sh(s)[3])}"/></svg>${esc(s)}</a>`).join("")}</div>` +
     `<p class="note" data-fact="rule">Only new episodes that premiere on Bravo are listed. Shows that stream on Peacock first and get a later Bravo run (like Married at First Sight), reruns and NBC News specials aren't included.</p>`);
   const sources = fold("s-src", "sources", "Sources", "Where every date comes from",
     `<ul class="legend">${Object.keys(LEGEND).map(k => `<li data-facts="legend">${pill(k)} <span data-fact="means">${LEGEND[k]}</span></li>`).join("")}</ul>` +

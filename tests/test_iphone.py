@@ -1,12 +1,15 @@
-"""Brent's iPhone findings of Dec 13 (D-41): the strip behind the status bar, two headings, and the other nights' cards.
+"""Brent's iPhone findings of Dec 13 (D-41, and the consistency pass, D-42): the strip behind the status bar, where a
+section's heading starts, and the other nights' cards.
 
     python3 -m unittest tests.test_iphone
 
-1. In light mode the strip above the logo came out navy on an iPhone. A fixed strip in the page colour now sits behind
-   the status bar on every page (src/ui/kit.css), the height of the safe area, so it is 0px tall where there is no notch.
-2. "Put it in your calendar" and "Coming Up" start where the words in their card do, not at the card's edge.
-3. On a phone the other nights' cards come out to a 10px gutter, and their rows get the Tonight card's inner padding.
-   The Tonight card itself is unchanged.
+1. In light mode the strip above the logo came out navy on an iPhone. A fixed strip in the colour the bar starts with
+   (--top) sits behind the status bar on every page (src/ui/kit.css), the height of the safe area, so it is 0px tall where
+   there is no notch. --top is the page colour, and on a show's page that colour tinted by the show (tests/test_show_tiles.py).
+2. Every section's heading starts where the words in the card under it do, not at the card's edge (D-42: all of them, by one
+   rule; D-41 had done two).
+3. On a phone the other nights' cards come out to a 10px gutter. Their rows get more room than the Tonight card's, 12px
+   apart (D-42; D-41 had given them the same). The Tonight card itself is unchanged.
 
 The first classes read the sources and the built stylesheets; class InABrowser needs headless Chrome. A desktop
 browser has no notch, so the strip's colour is held here by its rule; Brent checks it on his iPhone.
@@ -41,12 +44,13 @@ def rule(css, sel):
 class TheStatusBarStrip(unittest.TestCase):
     kit = read("src", "ui", "kit.css")
 
-    def test_a_solid_strip_in_the_page_colour_sits_behind_the_status_bar(self):
+    def test_a_solid_strip_in_the_bars_colour_sits_behind_the_status_bar(self):
         strip = rule(self.kit, "body::after")
         self.assertTrue(strip, "the strip is body::after in kit.css")
         for decl in ('content:""', "position:fixed", "top:0", "left:0", "right:0", "height:env(safe-area-inset-top)",
-                     "background:var(--bg)", "pointer-events:none"):
+                     "background:var(--top)", "pointer-events:none"):
             self.assertIn(decl, strip)
+        self.assertIn("--top:var(--bg);", read("src", "ui", "tokens.css"), "the page colour, unless a page tints its top")
 
     def test_it_is_above_the_top_bar(self):
         bar = int(re.search(r"z-index:(\d+)", rule(self.kit, ".bar")).group(1))
@@ -59,7 +63,7 @@ class TheStatusBarStrip(unittest.TestCase):
         light = re.search(r"--bg:(#[0-9a-f]{6})", tokens).group(1)
         dark = re.search(r"--bg:(#[0-9a-f]{6})", tokens[tokens.index("prefers-color-scheme:dark"):]).group(1)
         self.assertEqual((light, dark), ("#f1ecff", "#08051c"))
-        for f in ("index.html", "about.html", "wwhl.html", "holiday-schedule.html"):
+        for f in ("index.html", "about.html", "widget.html", "extras/index.html"):   # a show's page: tests/test_show_tiles.py
             html = read(f)
             self.assertIn('<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)">', html, f)
             self.assertIn('<meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">', html, f)
@@ -71,20 +75,24 @@ class TheStatusBarStrip(unittest.TestCase):
 class TheHomepageStyles(unittest.TestCase):
     home = read("src", "ui", "home.css")
 
-    def test_the_two_headings_start_where_their_cards_words_do(self):
-        self.assertEqual(rule(self.home, "#calh,#comh"), "padding-left:19px")
-        self.assertEqual(rule(self.home, ".cal"), "padding:18px")
-        self.assertEqual(rule(self.home, ".prem"), "padding:18px")
+    def test_every_heading_starts_where_its_cards_words_do(self):
+        tokens = read("src", "ui", "tokens.css")
+        self.assertEqual(rule(read("src", "ui", "kit.css"), "h2.sec,h2.sec+.sub"), "padding-left:var(--ins)")
+        self.assertIn("--ins:calc(var(--pad) + 1px);", tokens, "a card's padding, and its 1px edge")
+        self.assertIn("@media (min-width:600px){:root{--pad:24px}}", tokens)
+        self.assertNotIn("#calh", self.home, "one rule for every heading, not one each")
+        for card in (".cal", ".prem"):
+            self.assertEqual(rule(self.home, card), "padding:var(--pad)", card)
         page = read("src", "pages", "home.html")
         self.assertIn('<h2 class="sec" id="calh">Put it in your calendar</h2><div class="cal card">', page)
         self.assertIn('<h2 class="sec" id="comh">Coming Up</h2><div class="premgrid"', page)
 
-    def test_on_a_phone_the_other_nights_rows_get_the_tonight_cards_padding(self):
-        phone = re.search(r"@media \(max-width:599\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)
-        self.assertIn(".day:not(.now){margin-inline:-6px}", phone)
-        big = re.search(r"padding:([^;}]*)", rule(self.home, ".big .row>button")).group(1)
-        self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:64px;padding:%s}" % big, phone)
-        self.assertNotIn(".now", phone.replace(":not(.now)", ""), "the Tonight card is left as it is")
+    def test_the_other_nights_rows_get_more_room_than_the_tonight_cards(self):
+        self.assertIn("@media (max-width:599.98px){.day:not(.now){margin-inline:-6px}", self.home)
+        rows = re.search(r"@media \(max-width:1439\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)
+        self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}", rows)
+        self.assertIn(".day:not(.now) .row{margin-top:var(--gap2)}", rows)
+        self.assertNotIn(".now", rows.replace(":not(.now)", ""), "the Tonight card is left as it is")
 
 
 FRAME_AT = """function(){if(top!==window)return;var f=d.getElementById("fr");if(f)f.remove();f=d.createElement("iframe");f.id="fr";f.style.cssText="width:%dpx;height:900px;border:0";f.src="/";d.body.appendChild(f)}"""
@@ -97,7 +105,9 @@ MEASURE = """function(){
   var now=D.querySelector(".day.now"),next=D.querySelector(".day:not(.now)"),nr=next&&next.querySelector(".row>button"),tr=now&&now.querySelector(".row>button");
   return JSON.stringify({w:W.innerWidth,sideways:D.documentElement.scrollWidth>W.innerWidth,now:r(now),next:r(next),nowBig:now.classList.contains("big"),
     nowPad:tr&&pad(tr),nextPad:nr&&pad(nr),cal:t(D.getElementById("calh")),calText:t(D.querySelector(".cal p")),com:t(D.getElementById("comh")),
-    prem:D.querySelector(".prem")?r(D.querySelector(".prem"))[0]+19:null})}"""
+    prem:D.querySelector(".prem")?r(D.querySelector(".prem>header"))[0]:null,
+    heads:[].map.call(D.querySelectorAll("h2.sec"),function(h){var c=h.parentNode.querySelector(".card")||h.closest(".wrap").querySelector(".card"),s=W.getComputedStyle(c);
+      return [h.textContent,t(h)[0],Math.round(c.getBoundingClientRect().left+parseFloat(s.borderLeftWidth)+parseFloat(W.getComputedStyle(D.documentElement).getPropertyValue("--pad")))]})})}"""
 FOLDER = None
 
 
@@ -136,11 +146,19 @@ class InABrowser(unittest.TestCase):
                 self.assertEqual(s["next"], [edge - 6, edge - 6])
                 self.assertLessEqual(edge - 6, 12)
 
-    def test_their_rows_have_the_tonight_cards_inner_padding(self):
+    def test_their_rows_have_more_room_than_the_tonight_cards_which_is_unchanged(self):
         s = self.look(393)
         self.assertTrue(s["nowBig"], "the fixture's Tonight card has the tall rows")
-        self.assertEqual(s["nextPad"], s["nowPad"])
-        self.assertEqual(s["nextPad"], "14px 12px 14px 16px")
+        self.assertEqual(s["nowPad"], "14px 12px 14px 16px")
+        self.assertEqual(s["nextPad"], "17px 14px 17px 18px")
+
+    def test_every_heading_lines_up_with_the_words_in_its_card(self):
+        for width in (375, 393, 430):
+            with self.subTest(width=width):
+                heads = self.look(width)["heads"]
+                self.assertGreaterEqual(len(heads), 5)
+                for name, heading, words in heads:
+                    self.assertEqual(heading, words, name)
 
     def test_the_two_headings_line_up_with_their_cards_words_on_one_line(self):
         for width in (375, 393, 430, 1180):

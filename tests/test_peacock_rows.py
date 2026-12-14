@@ -153,11 +153,22 @@ class TheLook(unittest.TestCase):
         self.assertIn("display:none", "".join(rules(self.home, ".nopk .row>button::before")))
         self.assertIn("grid-template-columns:24px minmax(0,1fr) 18px", "".join(rules(self.home, ".nopk .row>button")))
 
+    def test_the_coming_line_is_quiet_words_with_an_empty_gold_ring(self):
+        """D-42 (Brent's iPhone feedback of Dec 13), in place of the grey pill: no fill and no border, one look on every page."""
+        base = re.search(r"(?m)^\.pk\{([^}]*)\}", self.kit).group(1)
+        self.assertNotIn("background", base)
+        self.assertNotRegex(base, r"border:")
+        self.assertIn("min-height:36px", base)
+        ring = re.search(r"(?m)^\.pk:not\(\.live,\.pko\)::before\{([^}]*)\}", self.kit).group(1)
+        self.assertIn("solid var(--gold-edge)", ring)
+        self.assertNotIn("background", ring, "empty: the gold dot that fills it means out now")
+        self.assertRegex(self.kit, r"(?m)^\.pk:is\(\.live,\.pko\)\{[^}]*padding:0 14px;border:1px solid transparent")
+
     def test_the_small_pills_are_30px_with_a_44px_tap_area(self):
         self.assertIn("min-height:30px", "".join(rules(self.home, ".row .pk")))
         self.assertIn("min-height:30px", "".join(rules(self.home, ".row .txt")))
         tap = "".join(rules(self.home, ".row .pk::after"))
-        self.assertIn("inset:-7px 0", tap)
+        self.assertIn("inset:-8px 0", tap, "30 px with a 1 px edge is 28 inside it, where the ::after is placed: 28 and 8 each side is 44 (D-42)")
         self.assertEqual(tap, "".join(rules(self.home, ".row .txt::after")), "one tap area for both pills")
 
     def test_the_peacock_line_is_secondary_text_with_a_gold_dot_and_no_glow(self):
@@ -193,7 +204,7 @@ class InABrowser(unittest.TestCase):
     line:gd?{color:W.getComputedStyle(gd).color,mute:W.getComputedStyle(D.body).getPropertyValue("--mute").trim(),dot:[px(dot.width),dot.backgroundColor],
       dotTop:px(gd.getBoundingClientRect().top),textTop:px(gd.querySelector("span").getBoundingClientRect().top)}:null,
     pills:[].map.call(p.querySelectorAll(".acts a"),function(a){var q=a.getBoundingClientRect(),af=W.getComputedStyle(a,"::after");
-      return {words:a.textContent,h:px(q.height),tap:px(q.height)-2*px(af.top),live:a.classList.contains("live")}})})}"""
+      return {words:a.textContent,h:px(q.height),tap:a.clientHeight-2*px(af.top),live:a.classList.contains("live")}})})}"""
 
     def look(self, width):
         if width not in self.seen:

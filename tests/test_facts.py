@@ -207,7 +207,16 @@ class Audits(unittest.TestCase):
     def test_every_link_v2_adds_has_its_reason_written_down(self):
         for url, why in facts.V2_ONLY_LINKS.items():
             self.assertTrue(len(why) > 20, url)
-        self.assertEqual(sorted(facts.V2_ONLY_LINKS), ["/"])
+        self.assertEqual(sorted(facts.V2_ONLY_LINKS), ["/", "https://creativecommons.org/licenses/by-sa/4.0/"])
+
+    def test_only_the_three_kinds_of_card_may_add_a_link_and_only_to_the_sites_own_pages(self):
+        """D-42. Everything else a card says, and a link main's card has as well, is still compared."""
+        ok = [("coming[1]/radar[1]/title@", "/extras/watch/rhobh/"), ("coming[1]/reunion[2]/title@", "/rhoslc"), ("notes[1]/aftershow[1]/title@", "/southern-charm"), ("coming[1]/radar[6]/title@", "/holiday-schedule")]
+        self.assertEqual(facts.card_links([], ok), ok)
+        self.assertEqual(facts.card_links([("coming[1]/reunion[2]/title@", "/rhony")], ok[1:2]), [], "main has a link there: the two are compared")
+        for other in (("coming[1]/radar[1]/title", "RHOBH S16"), ("coming[1]/radar[1]/source@", "/rhoslc"), ("coming[1]/premiere[1]/title@", "/rhoslc"), ("coming[1]/event[1]/title@", "/rhoslc"),
+                      ("week[1]/day[2026-12-08]/ep[1]/title@", "/rhoslc"), ("coming[1]/radar[1]/title@", "https://example.com/"), ("coming[1]/radar[1]/title@", "/extras/watch/rhobh/season-16/"), ("coming[1]/radar[1]/title@", None)):
+            self.assertEqual(facts.card_links([], [other]), [], other)
 
 
 class TheHead(unittest.TestCase):

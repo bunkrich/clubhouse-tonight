@@ -370,7 +370,21 @@ def links(html, hidden=False):
     return {a.get("href") for a in root.walk(not hidden) if a.tag == "a" and a.get("href") and not a.get("href").startswith("#")}
 
 
-V2_ONLY_LINKS = {"/": "v2's bar and footer link home; v1's brand link jumped to the top of the same page"}
+V2_ONLY_LINKS = {
+    "/": "v2's bar and footer link home; v1's brand link jumped to the top of the same page",
+    "https://creativecommons.org/licenses/by-sa/4.0/": "the footer's TVmaze credit links the licence it names (D-42); v1 wrote its name without a link",
+}
+# D-42 (Brent's feedback of Dec 13): a card on On the radar, Reunions or After shows opens the page the site has for its show. Main's
+# cards state the same title with no link, so the address is v2's own. Only these three kinds of card, only where main's card has no
+# link of its own, and only these kinds of address; that the page is there is tests/test_coming.py's to hold.
+V2_CARD_LINK = re.compile(r"(?:coming\[1\]/(?:radar|reunion)|notes\[1\]/aftershow)\[\d+\]/title@")
+V2_CARD_PAGE = re.compile(r"/(?:[a-z]+(?:-[a-z]+)*|extras/watch/[a-z]+/)")
+
+
+def card_links(main_facts, v2_facts):
+    """The card links v2 adds, as (path, address). A link main's card has too is compared like any other fact."""
+    theirs = {p for p, _ in main_facts}
+    return [(p, u) for p, u in v2_facts if V2_CARD_LINK.fullmatch(p) and p not in theirs and V2_CARD_PAGE.fullmatch(u or "")]
 
 
 def differences(a, b, a_name="main", b_name="v2"):
@@ -393,12 +407,13 @@ def compare_pages(main_html, v2_html):
     fb = v2(B)
     if len(fa) < 40 or len(fb) < 40:
         return [f"too few facts were read to compare anything (main {len(fa)}, v2 {len(fb)}): a reader has lost the page"]
-    out = differences(fa, fb)
+    added = card_links(fa, fb)
+    out = differences(fa, [f for f in fb if f not in added])
     out += unread(A, fa)
     out += untagged(B)
     la, lb = links(A), links(B)
     out += [f"main links to {u} and v2 does not" for u in sorted(la - lb)]
-    out += [f"v2 links to {u} and main does not (a link v2 adds must be listed in V2_ONLY_LINKS with its reason)" for u in sorted(lb - la - set(V2_ONLY_LINKS))]
+    out += [f"v2 links to {u} and main does not (a link v2 adds must be listed in V2_ONLY_LINKS with its reason)" for u in sorted(lb - la - set(V2_ONLY_LINKS) - {u for _, u in added})]
     return out
 
 
@@ -834,23 +849,26 @@ _HOME = "v1's footer was one link home; v2 has the shared footer, and its bar li
 _SITE_NAME = "v2 adds the site's name to the share tags of every public page (PLAN 2.7.9, check N06); v1 had none here"
 _NOTCH = "the beta page takes the shared <head>: the viewport and Home Screen tags every other page has"
 _BACK = "the back link home: v1 drew its arrow as a character; v2's polish pass (D-40) draws it as an icon (hidden from screen readers), the show pages' one back link, so the words are the same less the arrow"
+_FOOT = "said once, in the footer every page has (D-42): a page no longer repeats it above the footer. tests/test_home.py holds the footer to it"
 UTILITY = {
     "about.html": {
-        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com": _HOME, "← Tonight's schedule": _BACK},
+        "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com": _HOME, "← Tonight's schedule": _BACK,
+                      "Not affiliated with Bravo, NBCUniversal or Peacock. Show names and trademarks belong to their owners. Episode details are summarized in our own words, with links to official sources. Listings are cross-checked with data from TVmaze, licensed CC BY-SA 4.0.": _FOOT},
         "v2_only": {"Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},
     },
     "widget.html": {
         "main_only": {"Clubhouse Tonight": _BAR,
                       "Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable. · About & contact":
-                          "v1's footer line. v2 says the sentence as the last line of the page (below), and the link to About is in the shared footer",
+                          "v1's footer line. The shared footer says the times are Eastern, that the site is not affiliated with Bravo, NBCUniversal or Peacock, and links About; Scriptable is named on this page alone (below)",
                       "← Tonight's schedule": _BACK},
-        "v2_only": {"Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable.": "v1's footer sentence, word for word, now the last line of the page",
+        "v2_only": {"Not affiliated with Scriptable.": "the part of v1's footer sentence the shared footer does not say, now the last line of the page (D-42)",
                     "Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},
     },
     "developers.html": {
         "main_only": {"Clubhouse Tonight": _BAR, "clubhousetonight.com · About & contact": "v1's footer: a link home and a link to About. Both are in v2's shared bar and footer",
+                      "Not affiliated with Bravo, NBCUniversal or Peacock. Show names and trademarks belong to their owners.": _FOOT,
                       "← Tonight's schedule": _BACK},
         "v2_only": {"Tonight's schedule": _BACK},
         "head": {"meta og:site_name": _SITE_NAME},

@@ -36,6 +36,8 @@ const titled = t => { const m = SE.exec(t); return m ? `<span class="spl">${esc(
     line says the date in full. A card without a date (nothing listed yet) has no tile. */
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const tile = iso => /^\d{4}-\d\d-\d\d/.test(iso || "") ? `<i class="dt" aria-hidden="true" data-w="${dow(iso.slice(0, 10))}" data-m="${MON[+iso.slice(5, 7) - 1]}"><b data-d="${+iso.slice(8, 10)}"></b></i>` : "";
+/** WWHL's episode number in the same pill as a season's ("Episode 203 · on Peacock ..."). The words are unchanged (D-42). */
+const epPill = s => { const m = /^(Episode \d+)(?: · (.+))?$/.exec(s); return m ? `<span class="spl">${m[1]}</span>` + (m[2] ? `<span class="sr"> · </span><span>${esc(m[2])}</span>` : "") : esc(s); };
 /** The card's "when" line: with a tile beside it, the date part is said for readers but not drawn twice, and what is
     left starts with a capital: "Late night · airs Mon 3:00 AM ET" (the plan's WWHL rule), "Time TBA". Parity reads
     v1's "late night, airs" and "time TBA" as the same words (say() in page_facts.py). */
@@ -56,25 +58,30 @@ function peacock(p) {
 }
 const acts = h => h ? `<div class="acts">${h}</div>` : "";
 
-/** A next-up card, lit in the show's two colours. Only the first is shown; src/ui/show.js rolls on to the next. */
+/** A next-up card, lit in the show's two colours. Only the first is shown; src/ui/show.js rolls on to the next.
+    On /wwhl the guests come before the time (gf, guest first): who is on is what people open that page for (D-42). */
 function card(c, m) {
   const roll = c.key ? ` data-key="${esc(c.key)}" data-start="${esc(c.start)}" data-end="${esc(c.end)}" data-ans="${esc(answer(c.ans))}"` : "";
-  const t = c.when ? tile(c.key || c.start) : "";
-  return `<article class="next card" style="${vars(m.c1, m.c2)}" data-facts="next"${roll}${c.hidden ? " hidden" : ""}>` +
+  const t = c.when ? tile(c.key || c.start) : "", gf = m.slug === "wwhl";
+  const when = c.when ? `<p class="big" data-fact="when">${whenOn(c.when, t)}</p>` : "", title = `<h2${c.tba ? ' class="tba"' : ""} data-fact="title">${titled(c.title)}</h2>`;
+  return `<article class="next card${gf ? " gf" : ""}" style="${vars(m.c1, m.c2)}" data-facts="next"${roll}${c.hidden ? " hidden" : ""}>` +
     `<div class="nt${t ? "" : " nd"}">${t}<div><p class="k"><span data-fact="label">${esc(c.label)}</span>${pill(c.st, c.stpre)}</p>` +
-    (c.when ? `<p class="big" data-fact="when">${whenOn(c.when, t)}</p>` : "") +
-    `<h2${c.tba ? ' class="tba"' : ""} data-fact="title">${titled(c.title)}</h2></div></div>` +
+    (gf ? title + when : when + title) + "</div></div>" +
     (c.syn ? `<p data-fact="syn">${esc(c.syn)}</p>` : "") + (c.note ? `<p data-fact="note">${esc(c.note)}</p>` : "") +
-    (c.meta ? `<p class="meta" data-fact="meta">${esc(c.meta)}</p>` : "") + acts(peacock(c.pk)) + "</article>";
+    (c.meta ? `<p class="meta" data-fact="meta">${gf ? epPill(c.meta) : esc(c.meta)}</p>` : "") + acts(peacock(c.pk)) + "</article>";
 }
 
-/** One row of a list: the date in its rail, then the time, the title, and what goes with it. */
-function row(r) {
+/** One row of a list: the date in its rail, then the time, the title, and what goes with it. gf: /wwhl's guests come first. */
+function row(r, gf) {
   const roll = (r.key ? ` data-key="${esc(r.key)}"` : "") + attr("data-end", r.end) + (r.hidden ? " hidden" : "");
   const when = r.when ? `<p class="when"><span data-fact="time">${timed(r.when)}</span>${pill(r.st)}</p>` : r.st ? `<p class="when">${pill(r.st)}</p>` : "";
-  return `<div class="ep dr${r.tba ? " un" : ""}" data-facts="ep"${roll}>${rail(r)}<div class="bd">${when}<h3${r.tba ? ' class="tba"' : ""} data-fact="title">${titled(r.title)}</h3>` +
+  const title = `<h3${r.tba ? ' class="tba"' : ""} data-fact="title">${titled(r.title)}</h3>`, pk = (r.already ? '<span class="nolink" data-fact="already">Already on Peacock</span>' : "") + peacock(r.pk);
+  const open = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>${rail(r)}<div class="bd">`;
+  if (gf) return open + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
+    (r.meta || pk ? `<div class="ft"><span${r.meta ? ' data-fact="meta"' : ""}>${r.meta ? epPill(r.meta) : ""}</span>${acts(pk)}</div>` : "") + "</div></div>";
+  return open + when + title +
     (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") + (r.meta ? `<p class="meta" data-fact="meta">${esc(r.meta)}</p>` : "") +
-    acts((r.already ? '<span class="nolink" data-fact="already">Already on Peacock</span>' : "") + peacock(r.pk)) + "</div></div>";
+    acts(pk) + "</div></div>";
 }
 
 /** Quick Answers. A show page puts the heading outside the card (Afterglow step 6, out = true); the holiday page keeps it inside. */
@@ -84,15 +91,23 @@ const qa = (list, out) => list.length ? (out ? `<section class="blk" data-facts=
    The icon is drawn once (a symbol) and used seven times; showpage.css places, sizes and turns each one. */
 const band = name => `<div class="band" aria-hidden="true"><svg class="spr"><symbol id="pi" viewBox="0 0 24 24"><path d="${looks.icon(name)}"/></symbol></svg>` +
   '<svg><use href="#pi"/></svg>'.repeat(7) + "</div>";
-/** The other shows' pages. data-nosnippet keeps a row of links out of search snippets (check N22). */
-const more = (title, nav) => `<section class="more" data-nosnippet data-facts="more"><h2 class="sec">${title}</h2><div class="chips">` +
-  nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav"><i class="dot" style="${vars(n[2], n[3])}" aria-hidden="true"></i>${esc(n[1])}</a>`).join("") +
+/** The other shows' pages, in the homepage's show chips: the icon and the colour on the edge. The icons are drawn once, here,
+    and used by name. data-nosnippet keeps a row of links out of search snippets (check N22). */
+const iconOf = n => icons[n[1]] || "tv";
+const more = (title, nav) => `<section class="more" data-nosnippet data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
+  nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav" style="${vars(n[2], n[3])}"><svg aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>${esc(n[1])}</a>`).join("") +
   `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a></p></section>`;
 const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m.updated)}</span>`;
+/** The colour of the very top of a page (--top in showpage.css), for its theme-color tags: the page colour with this much of the
+    show's colour in it. A browser mixes it the same way (color-mix in srgb); tests/test_show_tiles.py holds the two together. */
+const TOP = { light: ["#f1ecff", .22], dark: ["#08051c", .32] };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (c, [bg, p]) => "#" + hex(c).map((v, i) => Math.round(v * p + hex(bg)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
+const tops = c => ({ topl: mix(c[0], TOP.light), topd: mix(c[2] || c[0], TOP.dark) });
 const head = (m, build) => ({
   build, slug: m.slug, title: esc(m.title), desc: esc(m.desc), og: esc(m.og),
   ld: m.ld.map(b => `<script type="application/ld+json">${b}</script>`).join("\n"),
-  header: page.header({ area: "tonight", page: m.slug === "holiday-schedule" ? "holiday" : m.slug }), footer: page.footer(), updated: updated(m), answer: answer(m.ans),
+  header: page.header({ area: "tonight", page: m.slug === "holiday-schedule" ? "holiday" : m.slug }), footer: page.footer({ at: "/" + m.slug }), updated: updated(m), answer: answer(m.ans),
 });
 
 /** A show's page, or the WWHL page. */
@@ -102,8 +117,9 @@ function show(m, o, srcA) {
   const section = s => {
     const head = `<section class="blk${s.roll ? " roll" : ""}" data-facts="${s.id || s.t}"><h2 class="sh" data-fact="h2">${esc(s.h2)}</h2>`;
     const open = head + `<div class="pad card${s.t === "prem" ? "" : " prose"}">`;
-    if (s.t === "list") return head + s.rows.map(row).join("") +
-      (s.more ? `<details class="drawer"><summary><span data-fact="more">${esc(s.more.label)}</span>${PLUS}</summary>${s.more.rows.map(row).join("")}</details>` : "") +
+    const tile = r => row(r, m.slug === "wwhl");
+    if (s.t === "list") return head + s.rows.map(tile).join("") +
+      (s.more ? `<details class="drawer"><summary><span data-fact="more">${esc(s.more.label)}</span>${PLUS}</summary>${s.more.rows.map(tile).join("")}</details>` : "") +
       (s.gap ? `<p class="note gap"><span data-fact="gap">${esc(s.gap[0])}</span> <a href="${esc(s.gap[2])}" data-fact="gaplink">${esc(s.gap[1])}</a>.</p>` : "") + "</section>";
     if (s.t === "prem") return open + `<p class="lead"><b data-fact="date">${esc(s.date)}</b>${s.when ? ` · <span data-fact="when">${esc(s.when)}</span>` : ""}</p>` +
       (s.items.length ? `<ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` : "") + "</div></section>";
@@ -114,7 +130,7 @@ function show(m, o, srcA) {
     throw new Error(`the ${m.slug} page has a section of a kind this builder does not know: ${s.t}`);
   };
   const main = m.cards.map(c => card(c, m)).join("") + m.sections.filter(s => !s.side).map(section).join("");
-  return page.fill(o.templates.show, Object.assign(head(m, o.build), {
+  return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2)), {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}`, band: band(icons[m.show] || "tv"),
     top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
     notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
@@ -138,7 +154,7 @@ function holiday(m, o, srcA) {
       c.rows.map(r => `<div class="ep hrow ${r.state}" data-facts="line"><p class="hs">${chip(r.show, "show_link")}</p><p class="hw"><span data-fact="what">${answer(r.what)}</span> ${pill(r.st)}</p></div>`).join("") + "</article>";
   const last = m.last.length ? `<section class="pad card prose" data-facts="last"><h2 data-fact="h2">Last Year, for Reference</h2><ul>` +
     m.last.map(x => `<li data-facts="ly"><span data-fact="text">${esc(x[0])}</span> ${srcA(x[1])}</li>`).join("") + `</ul><p class="note" data-fact="note">${esc(m.last_note)}</p></section>` : "";
-  return page.fill(o.templates.holiday, Object.assign(head(m, o.build), {
+  return page.fill(o.templates.holiday, Object.assign(head(m, o.build), tops(/--c1:(#[0-9a-f]{6})/.exec(o.templates.holiday).slice(1)), {
     band: band("tree"), h1: esc(m.h1), slot: esc(m.slot), main: m.days.map(day).join(""), side: qa(m.qa) + last + more("Show Schedules", m.nav),
   }));
 }

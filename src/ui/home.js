@@ -13,7 +13,8 @@
   var d = document, R = window.CTRender, box = d.getElementById("ct-data"), $ = function (id) { return d.getElementById(id); };
   if (!R || !box) return;
   var C = JSON.parse(box.textContent), S = R.schedule(C.D, C.pages), track = window.ctTrack || function () { };
-  var view = "bravo", past = false, drawn = { day: C.day, view: "bravo", past: false, sig: C.sig };   // drawn: what the page shows right now
+  // drawn: what the page shows right now
+  var view = "bravo", past = false, drawn = { day: C.day, view: "bravo", past: false, sig: C.sig };
   try { var q = new URLSearchParams(location.search).get("view"); view = q === "peacock" || q === "bravo" ? q : localStorage.getItem("ctView") === "peacock" ? "peacock" : "bravo"; } catch (e) { }
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* a view transition where the browser has them; the change always happens, even if a transition stalls */
@@ -71,7 +72,7 @@
     $("today").textContent = R.dmd(day);
     d.body.classList.toggle("pkview", pk7); days.classList.toggle("nopk", pk7);
     d.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === view)); });
-    $("pastB").lastChild.textContent = past ? "Back to tonight" : "Past 7 days";
+    $("pastB").innerHTML = past ? R.ICO.back + "<span>Back to tonight</span>" : R.ICO.clock + "<span>Past 7 days</span>";
     drawn = { day: day, view: view, past: past, sig: S.sig(now) };
     window.ctToday = day;
     tidy(day); stale(); pill(); centre(); light();

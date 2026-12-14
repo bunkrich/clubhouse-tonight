@@ -50,19 +50,42 @@ class TheExtrasTops(unittest.TestCase):
                 self.assertNotIn('style="text-align:center', html[html.index('<header class="hero wrap">'):][:2000], f)
 
 
-class TheExtrasRow(unittest.TestCase):
-    def test_it_lives_in_the_extras_stylesheet(self):
-        """Only Extras pages have the row, so its rules are not in the stylesheet the homepage loads (and weighs)."""
-        self.assertNotIn(".jumps", read("src", "ui", "kit.css"))
-        self.assertNotIn(".jumps", read("assets", "site.css"))
-        self.assertIn(".jumps{", read("src", "ui", "extras.css"))
-        self.assertNotIn('class="jumps"', read("index.html"))
+class ADropDown(unittest.TestCase):
+    """D-42: found by drawing the pages in Safari's engine. With no appearance:none, Safari ignores the height and the padding."""
 
-    def test_it_fades_at_its_right_edge(self):
-        row = re.search(r"(?m)^\.jumps\{([^}]*)\}", read("src", "ui", "extras.css")).group(1)
-        self.assertIn("mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)", row)
-        self.assertIn("-webkit-mask-image:", row)
-        self.assertRegex(row, r"padding:0 28px 4px 0", "the last name can scroll clear of the fade")
+    def test_every_page_with_one_gets_our_box_and_arrow(self):
+        rule = re.search(r"(?m)^select\.inp,form\[name=contact\] select\[name\]\{([^}]*)\}", read("src", "ui", "show.css")).group(1)
+        self.assertIn("-webkit-appearance:none;appearance:none", rule)
+        self.assertIn("background-image:linear-gradient(", rule)
+        for f in ("about.html", "beta/slc-receipts/index.html", "extras/trips/index.html"):
+            page = read(*f.split("/"))
+            self.assertIn("<select", page)
+            self.assertTrue("select.inp,form[name=contact] select[name]{" in page or "/assets/extras.css" in page, f)
+
+
+class TheExtrasMenu(unittest.TestCase):
+    """The consistency pass (D-42): the sideways row of Extras pages, which a finger could drag, is a button that names the
+    page you are on and opens a menu like More. tests/test_tabs.py holds what it says and how it opens."""
+
+    def test_it_lives_in_the_extras_stylesheet(self):
+        """Only Extras pages have the menu, so its rules are not in the stylesheet the homepage loads (and weighs)."""
+        for name in (".xb", "#xm"):
+            self.assertNotIn(name, read("assets", "site.css"))
+            self.assertIn(name + "{" if name == ".xb" else name + ":popover-open{", read("src", "ui", "extras.css"))
+            self.assertNotIn(name[1:] + '"', read("index.html"))
+
+    def test_the_draggable_row_is_gone(self):
+        for f in ("src/ui/kit.css", "src/ui/extras.css", "assets/site.css", "assets/extras.css"):
+            self.assertNotIn(".jumps", read(*f.split("/")), f)
+
+    def test_it_is_the_more_sheets_look(self):
+        kit = read("src", "ui", "kit.css")
+        sheet = re.search(r"(?m)^nav:popover-open\{([^}]*)\}", kit).group(1)
+        for part in ("border-radius:26px", "background:var(--solid)", "overscroll-behavior:contain", "max-height:"):
+            self.assertIn(part, sheet)
+        for f, sel in ((kit, "#menu"), (read("src", "ui", "extras.css"), "#xm")):
+            own = re.search(r"(?m)^%s:popover-open\{([^}]*)\}" % sel, f).group(1)
+            self.assertRegex(own, r"^inset:[^;]*$", sel + " adds only where it opens")
 
 
 if __name__ == "__main__":

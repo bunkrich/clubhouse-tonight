@@ -16,7 +16,7 @@
   --fill1:#4dc9ff; --fill2:#a67aff; --on-fill:#140b24;      /* the switch, the main button, a picked chip: cyan to violet */
   --gold:#ffd21a; --g1:#ffd257; --g2:#ffb020; --gold-edge:#e6a700; --on-gold:#1c1300; /* Peacock: main action (gold gradient) */
   --gold-tint:#fff2cc; --gold-line:#e0bd5b; --gold-text:#6f4b00; /* Peacock: action in a list */
-  --ok:#063d22; --ok-bg:#4be8a0; --bad:#5e0a1f; --bad-bg:#ffa3b6;   /* status pills: the bright dark-theme colours as the fill, dark words on top */
+  --ok:#063d22; --ok-bg:#4be8a0; --bad:#5e0a1f; --bad-bg:#ffa3b6; --rep:#08305a; --rep-bg:#a3d4ff;   /* status pills: the bright dark-theme colours as the fill, dark words on top. Mint is Confirmed, sky is Reported, rose is Unconfirmed */
   --focus:#5b3fd6; --badge-ink:#111114;
   --time:#1a1033; --link:#006f7a; --dn:#5b3fd6; --pkc:#2a1d4d; --bar:rgba(241,236,255,.72); /* air times, text links, day names, the Peacock coming pill, the top bar */
   --mesh1:#ff4fae; --mesh2:#4dc9ff; --mesh3:#a67aff; --w1:20%; --w2:20%; --w3:18%; /* the glow: three lights and how strong each is */
@@ -25,10 +25,16 @@
   --ws:30%; --icm:55%; --pill:rgba(255,255,255,.6); --pill-line:rgba(26,16,51,.2); /* how strong a row's wash starts; a show's icon is its colour mixed this far towards black (100% = the colour itself); the season pill */
   --nw:12%; --tt:36%; --tb:86%; --glow:.35; --tile:0 4px 10px -5px var(--c2); /* how strong the Tonight card's tint of its shows' colours is, and today's tile's in the day strip; how solid the tab bar's glass is; glow strength (the logo, the Tonight card's edges); show-tile shadow */
   --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(60,30,120,.10);
-  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
+  --r:22px; --r2:18px; --ease:cubic-bezier(.2,.8,.2,1);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --num:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;   /* rounded numerals: times and counts */
-  --edge:max(16px,4vw);
+  /* spacing (the consistency pass, D-42). A page takes its gutter, its card padding, its gaps and its heading inset from
+     here and nowhere else. --gl and --gr: the page's side gutters, safe area included. --pad: inside a card; --pad2: inside a
+     tile or a row. --gap: between two cards; --gap2: between two tiles. --sep: between two sections. --ins: where a
+     section's heading starts, so it lines up with the words in the card under it (the card's padding and its 1px edge).
+     --top: the colour of the very top of the page, behind the status bar and the bar (a show's page tints it). */
+  --edge:max(16px,4vw); --gl:max(var(--edge),env(safe-area-inset-left)); --gr:max(var(--edge),env(safe-area-inset-right));
+  --pad:20px; --pad2:16px; --gap:16px; --gap2:12px; --sep:36px; --ins:calc(var(--pad) + 1px); --top:var(--bg);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -39,7 +45,7 @@
     --fill1:#5cc8ff; --fill2:#a78bfa; --on-fill:#0b0620;
     --gold-edge:#ffb020;
     --gold-tint:rgba(255,210,87,.10); --gold-line:rgba(255,210,87,.38); --gold-text:#ffd257;
-    --ok:#4be8a0; --ok-bg:rgba(75,232,160,.13); --bad:#ffa3b6; --bad-bg:rgba(255,112,144,.15);
+    --ok:#4be8a0; --ok-bg:rgba(75,232,160,.13); --bad:#ffa3b6; --bad-bg:rgba(255,112,144,.15); --rep:#9fd2ff; --rep-bg:rgba(92,180,255,.17);
     --focus:#4dc9ff;
     --time:#f8f5ff; --link:#3ee6ea; --dn:#cdbdff; --pkc:#ddd3f5; --bar:rgba(8,5,28,.6);
     --w1:30%; --w3:22%;
@@ -50,6 +56,7 @@
     --shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.28);
   }
 }
+@media (min-width:600px){:root{--pad:24px}}
 /* Presets: same components, a different glow. */
 .pkview{--mesh1:var(--pkm1);--mesh2:var(--pkm2);--mesh3:var(--pkm3);--w1:var(--pkw);--w2:var(--pkw);--w3:var(--pkw)}
 .holiday{--mesh1:var(--hm1);--mesh2:var(--hm2);--mesh3:var(--hm1);--w1:var(--hw);--w2:var(--hw);--w3:var(--hw);--accent:#b3122b;--accent2:#a3147a}
