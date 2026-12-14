@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## 2026-12-14 · Own-words pass on the Christmas blurbs and three RHOBH S1 cards (PR, waiting for Brent)
+- **Why:** TVmaze's Bravo episode summaries are the network's own text (they match Bravo's and Peacock's episode pages), so its CC BY-SA licence doesn't cover them.
+- **Checked:** the weekly refresh stores titles, dates, runtimes and TVmaze links only. It never stores a summary. All 19 live Extras pages plus `trips.json` and `watch.json` were compared word by word with 2,180 TVmaze summaries (all 13 franchises, read Dec 14), and the Christmas, iconic and card text also with the 17 Bravo and 8 Peacock pages we cite.
+- **Found:** no full synopsis, but hand-written text that stayed too close to the network's: 1 full sentence (14 words in a row) and several runs of 5 to 8 words, in 6 Christmas blurbs, 2 hooks, 1 FAQ answer and 3 RHOBH S1 cards.
+- **Changed:** only those sentences, with the same facts and sources. What still matches is 5 words or fewer and is a name, a fact or a famous line (a party, a poker tournament, a quote).
+- **v2:** `holiday.json` and `rhobh-s01.json` are the same on `main` and `v2`, so `v2` needs the usual merge of `main` after this lands, then a rebuild.
+
 ## 2026-12-09 · First data refresh, 5 iconic episodes promoted, data-proof tests (PR)
 - **Shipped:** the weekly refresh's first real run ([run 48341540573](https://github.com/bunkrich/clubhouse-tonight/actions/runs/48341540573), workflow_dispatch after Phase 2 merged): TVmaze ids for the other 9 franchises (RHOC 846, RHOA 597, RHONJ 521, RHOM 5493, RHODubai 61377, RHORI 88426, RHUGT 59007, RHOD 14239, RHODC 15368), `episodes/*.json` filled (2,185 added, 2,231 records), 3 season counts corrected, finale dates filled. The 5 pinned iconic ideas are promoted by hand to confirmed and shown: RHONJ S1 E6, RHONY S3 E12, RHOA S2 E1, RHOBH S9 E8, RHOSLC S2 E10 (14 iconic episodes from 6 franchises now on `/extras/iconic/`).
 - **Data counts:** 13 franchises, 121 seasons, 2,231 episodes, 14 iconic flags (all confirmed), 128 sources (+1 Peacock page).
