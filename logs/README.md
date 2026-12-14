@@ -226,6 +226,31 @@ Written by `.github/workflows/prefetch.yml`, not by a routine. It lives in `pref
 | `errors` | Exact error text, if any |
 | `diff_items`, `diff_tonight_tomorrow` | Differences `reconcile.py` found between the site and the grid; how many are for tonight or tomorrow. Added Dec 6, 2026 |
 
+## `accuracy-log.csv`: was the site right? One row per night
+
+Added Dec 14, 2026. This grades the site itself; `source-grades.csv` grades its sources. After each night has aired,
+`.github/accuracy.py` compares two things from this repo's history: `data.js` as it stood at 8:00 PM ET that night (what a visitor
+saw before the shows), and the first saved Bravo grid that was read after the night ended at 6:00 AM ET. Code only, no AI. It runs
+in `.github/workflows/accuracy.yml` when the daily refresh pushes its log row. Totals so far: `python3 .github/accuracy.py --summary`.
+
+| Column | Meaning |
+|---|---|
+| `night` | The viewing night (an airing before 6 AM belongs to the night before) |
+| `site_commit`, `site_updated_et` | The version of `data.js` that was scored, and when it went up |
+| `grid_read_et` | When the Bravo grid it was compared with was read |
+| `outcome` | `scored`; `quiet` (nothing new on either side, so no percentage); `not_scored` (no grid read after the night still listed it; the note says so, and it is never guessed) |
+| `airings`, `right`, `pct_right` | New episodes and WWHL that night, on the site or on Bravo's grid; how many had everything right; the percentage |
+| `missing`, `extra` | On Bravo's grid but not on the site; on the site but not on Bravo's grid |
+| `wrong_time`, `wrong_episode`, `wrong_title`, `wrong_runtime` | Airings that were listed with that fact wrong. One airing can count in several |
+| `changed_late` | How many of the differences are Bravo changing its grid after the site's last comparison with it. They still count as misses |
+| `left_off` | Programs left off on purpose, with the reason in `checked.json`. Not counted as misses |
+| `misses` | Every difference in words: what the site said, what Bravo listed |
+| `note` | Anything else a reader needs to know |
+
+What it can't tell you: the grid is Bravo's schedule, not a recording of what went out, so a last-minute change Bravo never wrote
+into its schedule doesn't show. WWHL guests and Peacock links aren't on the grid and aren't scored. The rows for Dec 3 to 13, 2026
+were backfilled on Dec 14 from the saved grids. Earlier nights have no saved grid, so they have no row.
+
 ## `site-changes.csv`: what changed on the site, and when (the chart annotations)
 
 Added Dec 8, 2026 (Analytics phase 1). One row for every change that could move traffic or search numbers: a page title or

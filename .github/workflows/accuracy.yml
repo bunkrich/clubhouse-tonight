@@ -1,0 +1,63 @@
+# Site accuracy (added Dec 14, 2026; Brent approved the idea Dec 7): after each night has aired, compare what the site said at
+# 8 PM ET with Bravo's own listing read the next morning, and add one row to logs/accuracy-log.csv. Code only, no AI run.
+# The scoring is .github/accuracy.py (tests: tests/test_accuracy.py). It starts when the daily refresh pushes its log row, because
+# that is the one thing that happens reliably every morning; GitHub's own timer has been starting runs 8 to 17 hours late.
+# It only ever commits the log file, with [skip netlify]. A commit made with the workflow's own token starts no other workflow.
+name: Site accuracy
+
+on:
+  push:
+    branches: [main]
+    paths: ["logs/ops-log.csv"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: accuracy
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # it reads the site and the grids as they were on earlier days
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Score the nights that have aired
+        shell: bash  # pipefail: an error in the script fails the step
+        run: python3 .github/accuracy.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the log
+        id: commit
+        run: |
+          git config user.name "clubhouse-accuracy[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/accuracy-log.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "accuracy: $(tail -n 1 logs/accuracy-log.csv | cut -d, -f1) scored [skip netlify]"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then echo "new=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "push failed after 3 tries"; exit 1
+
+      # Only a night with a miss, or one that couldn't be scored, gets a card in #run-logs. Never #alerts, never a failed job.
+      - name: Tell Discord about a miss
+        if: steps.commit.outputs.new == 'yes'
+        env:
+          DISCORD_RUNLOGS_WEBHOOK: ${{ secrets.DISCORD_RUNLOGS_WEBHOOK }}
+        run: |
+          read_col () { python3 -c "import csv,sys;print(list(csv.DictReader(open('logs/accuracy-log.csv',encoding='utf-8')))[-1][sys.argv[1]])" "$1"; }
+          if [ -z "$(read_col misses)" ] && [ "$(read_col outcome)" != "not_scored" ]; then echo "no miss, no card"; exit 0; fi
+          python3 .github/scripts/discord_notify.py --site "Clubhouse Tonight" --job "Site accuracy" --status partial \
+            --from-csv logs/accuracy-log.csv --summary "{misses} {note}" --field "Night={night}" --field "Right={right} of {airings}" || true
