@@ -6,6 +6,7 @@ No installs, no browser. Three things are held here:
 - v2's worker passes every case, as source (src/sw/sw.js) and as built (/sw.js), against main's worker
 - a worker with one rule broken fails the case for that rule (so a green run means something)
 - /sw.js and /version.txt keep their no-cache header, and the page side listens for the "ct-build" message
+- the page side is run too: it asks for a newer worker, and moves to a new build once, by an address Chrome has no old copy of
 """
 import json
 import os
@@ -215,14 +216,63 @@ class Headers(unittest.TestCase):
 
 
 class PageSide(unittest.TestCase):
-    """The page's half of the handover: it registers /sw.js and reloads once on "ct-build" (v1's pages do the same)."""
+    """The page's half of the handover: it registers /sw.js and loads itself again, once, on "ct-build".
+
+    v1's pages do that with location.reload(). v2's may not (the cutover rehearsal, Dec 14, 2026): Chrome can answer a
+    plain reload with the copy of the page it loaded ahead of time, so a returning visitor got yesterday's page again."""
+
+    # the shared script, run in Node with a stand-in for the browser. SCRIPT, CONTROLLED and MESSAGES are filled in
+    RUN = r"""
+const out = { replaced: [], reloaded: 0, updates: 0, registered: [] }, store = {}, on = {};
+const nothing = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => "" : k === "length" ? 0 : k === "forEach" ? () => {} : nothing(), apply: () => nothing(), set: () => true });
+const root = { getAttribute: k => k === "data-build" ? "aaaaaaaaaaaa" : null, style: { setProperty() {} }, classList: { add() {}, remove() {}, toggle() {} }, dataset: {} };
+globalThis.document = { documentElement: root, readyState: "complete", visibilityState: "visible", body: nothing(), head: nothing(), addEventListener() {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], createElement: () => nothing() };
+globalThis.location = { href: "http://localhost/wwhl?view=peacock#tue", search: "?view=peacock", pathname: "/wwhl", hash: "#tue", hostname: "localhost", protocol: "http:", host: "localhost", origin: "http://localhost", replace: a => out.replaced.push(a), reload: () => out.reloaded++ };
+globalThis.window = globalThis; globalThis.history = { replaceState() {} }; globalThis.addEventListener = () => {}; globalThis.setInterval = () => 0;
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} }); globalThis.fetch = () => Promise.resolve({ ok: false, text: () => "" });
+globalThis.localStorage = globalThis.sessionStorage = { getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); } };
+const worker = { controller: CONTROLLED ? {} : null, addEventListener: (k, f) => { on[k] = f; }, register: a => { out.registered.push(a); return Promise.resolve({ update: () => { out.updates++; return Promise.resolve(); } }); } };
+Object.defineProperty(globalThis, "navigator", { value: { serviceWorker: worker, userAgent: "" }, configurable: true });
+new Function(SCRIPT)();
+for (const m of MESSAGES) on.message({ data: m });
+setTimeout(() => console.log(JSON.stringify(out)), 20);
+"""
+
+    def run_page(self, messages=(), controlled=True, js=None):
+        code = self.RUN.replace("SCRIPT", json.dumps(js or read(os.path.join(ROOT, "assets", "site.js")))) \
+            .replace("CONTROLLED", json.dumps(controlled)).replace("MESSAGES", json.dumps(list(messages)))
+        r = subprocess.run(["node", "-"], input=code, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        return json.loads(r.stdout)
 
     def test_the_shared_script_registers_the_worker_and_listens(self):
         js = read(os.path.join(ROOT, "assets", "site.js"))
         self.assertIn('navigator.serviceWorker.register("/sw.js")', js)
         self.assertIn('e.data.type === "ct-build"', js)
-        self.assertIn("loc.reload()", js)
         self.assertIn('sessionStorage.getItem("ctSwFor")', js, "the reload happens once per build, never in a loop")
+        self.assertNotIn(".reload(", js, "a plain reload can bring the old build back: use the address with the new ?v=")
+
+    def test_a_new_build_loads_the_page_again_once_by_a_new_address(self):
+        new = {"type": "ct-build", "build": "bbbbbbbbbbbb"}
+        got = self.run_page([new, new])
+        self.assertEqual(got["replaced"], ["/wwhl?view=peacock&v=bbbbbbbbbbbb#tue"], "once, and the page, its view and its place are kept")
+        self.assertEqual(got["reloaded"], 0)
+        self.assertEqual(self.run_page([{"type": "something-else"}])["replaced"], [])
+        self.assertEqual(self.run_page([new], controlled=False)["replaced"], [], "a first visit has no old page to leave")
+
+    def test_a_returning_page_asks_for_a_newer_worker(self):
+        got = self.run_page()
+        self.assertEqual((got["registered"], got["updates"], got["replaced"]), (["/sw.js"], 1, []))
+        self.assertEqual(self.run_page(controlled=False)["updates"], 0, "a first visit has just fetched it")
+
+    def test_the_two_page_checks_can_fail(self):
+        js = read(os.path.join(ROOT, "assets", "site.js"))
+        reload_again = re.sub(r"fresh\(e\.data\.build\)", "loc.reload()", js)
+        never_asks = js.replace("return r.update()", "return r")
+        self.assertTrue(js != reload_again and js != never_asks, "the two breaks no longer match the script")
+        got = self.run_page([{"type": "ct-build", "build": "bbbbbbbbbbbb"}], js=reload_again)
+        self.assertEqual((got["replaced"], got["reloaded"]), ([], 1))
+        self.assertEqual(self.run_page(js=never_asks)["updates"], 0)
 
 
 PROOF = []   # (what was broken, what the case said), for the table in the pull request

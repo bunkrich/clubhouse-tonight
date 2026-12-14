@@ -1840,6 +1840,17 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - **Parity** compares `tests/` byte for byte, so it failed on that file, and on nothing else, until `tests/parity/manifest.json` listed it as different on purpose. `holiday.py` and three more of `main`'s tests are listed the same way.
 - **Checks:** `python3 build.py` passes; the homepage is 41,755 of 42,000 bytes. 1,159 tests ran on a Mac; the one failure was parity's, on that file, and it passes since. Parity: zero differences in 13 cases.
 
+## The cutover rehearsal, and a page that went back to the old build — Dec 14, 2026
+
+- **Asked:** Brent, in chat: "Yes, start it" (a practice run of the cutover), then "do the next step(S)!". Branch `v2-fresh-after-update`.
+- **Found:** after an update, a returning visitor in Chrome could be shown the old build again. The page's one reload was answered with the copy Chrome had loaded ahead of time. The full story and the practice run's results are in `CUTOVER-PREFLIGHT.md`, Run 2.
+- **Changed:** `src/ui/site.js`, and the built files (`assets/site.js`, the build ID in the rest). No page's words, facts or look.
+- **Tests:** `tests/test_sw.py` expected the plain reload, so that line is replaced by the opposite: the shared script may not contain one. Three new tests run the script in Node: it moves to the new build once, by a new address, keeping the view and the place on the page; it asks for a newer worker only when one is already in charge; and both tests fail when the fix is taken out.
+- **Built as of** Dec 13, 10:00 PM ET, with the clock held there: `v2` holds that day's data, and after midnight the build refuses until the morning refresh. The homepage's countdown to a premiere says 23 hours instead of 21 for that reason.
+- **Checks:** `python3 build.py` passes. 1,161 tests ran on a Mac, all passed, 5 skipped for tools this Mac lacks (Playwright, `tomllib`). Parity: zero differences in 12 of 13 cases in the full run; in the other, headless Chrome did not finish drawing in 180 seconds, which parity counts as a failure. Run again by itself, twice, that case has zero differences. On GitHub (PR 120): 1,162 tests pass, 4 skipped, and parity has zero differences in all 13
+- **Not tested:** Safari, a real iPhone.
+- **Brought up to date** later on Dec 14, with the iPhone round (PR 131) and the catch-up with the live site (PR 132), and built again on that day's data. The numbers above are from before that; the new ones are in PR 120.
+
 ## Brent's second iPhone round (D-43): Dec 14, 2026
 
 - **Asked:** Brent, in chat, after a look at the `v2` preview on his iPhone: eight notes, and a ninth (the widths of the homepage's cards) while the work was under way. Branch `v2-iphone-notes-dec14`, one PR into `v2`. D-43 lists each note in his words with what it replaced.

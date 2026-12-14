@@ -75,6 +75,7 @@ var c = e.pointerType === "mouse" && e.target.closest && e.target.closest(".card
 if (c) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }
 }, { passive: true });
 try { var u = new URL(loc.href); if (u.searchParams.has("v")) { u.searchParams.delete("v"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } catch (e) { }
+var fresh = function (v) { var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash); };
 var last = 0;
 var checkBuild = function () {
 if (!BUILD || Date.now() - last < 60000 || loc.protocol === "file:") return;
@@ -83,7 +84,7 @@ fetch("/version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r
 v = v.trim();
 if (!/^[0-9a-f]{12}$/.test(v) || v === BUILD) return;
 try { if (sessionStorage.getItem("ctReloadFor") === v) return; sessionStorage.setItem("ctReloadFor", v); } catch (e) { return; }
-var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash);
+fresh(v);
 }).catch(function () { });
 };
 window.ctCheckBuild = checkBuild;
@@ -95,10 +96,10 @@ var had = !!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener("message", function (e) {
 if (e.data && e.data.type === "ct-build" && had) {
 try { if (sessionStorage.getItem("ctSwFor") === e.data.build) return; sessionStorage.setItem("ctSwFor", e.data.build); } catch (x) { return; }
-loc.reload();
+fresh(e.data.build);
 }
 });
-var go = function () { navigator.serviceWorker.register("/sw.js").catch(function () { }); };
+var go = function () { navigator.serviceWorker.register("/sw.js").then(function (r) { if (had) return r.update(); }).catch(function () { }); };
 d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
 var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went, keys = 1;
