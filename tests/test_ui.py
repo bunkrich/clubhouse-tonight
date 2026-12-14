@@ -200,7 +200,7 @@ class WellFormed(unittest.TestCase):
             self.assertEqual(re.sub(r"\s+", "", rules[-1]), "@media(prefers-reduced-transparency:reduce)", os.path.basename(f))
         order = subprocess.run(["node", "-e", 'console.log(JSON.stringify(require(process.argv[1]).CSS))', os.path.join(ROOT, "src", "build", "assets.js")],
                                capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(order.stdout), ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/show.css", "ui/motion.css"])
+        self.assertEqual(json.loads(order.stdout), ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/motion.css"])
 
 
 class Built(unittest.TestCase):
@@ -241,11 +241,28 @@ class Built(unittest.TestCase):
 
     def test_the_stylesheet_keeps_every_rule(self):
         """Comments and spacing go; every rule and every value stays, in the same order."""
-        src = "".join(read(os.path.join(ROOT, "src", f)) + "\n" for f in ("ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/show.css", "ui/motion.css"))
+        src = "".join(read(os.path.join(ROOT, "src", f)) + "\n" for f in ("ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/motion.css"))
         bare = lambda css: re.sub(r"\s+", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S)).replace(";}", "}")
         self.assertEqual(bare(self.fresh["site.css"]), bare(src))
         self.assertEqual(len(top_level(self.fresh["site.css"])), len(top_level(src)))
         self.assertNotIn("/*", self.fresh["site.css"])
+
+
+class NothingIsDrawnOffTheScreen(unittest.TestCase):
+    """D-42. The skip link waits 999 px to the left until the keyboard reaches it. Its rule was ".skip", and the holiday schedule's lines
+    for a show with no new episode are class "skip" too (holiday.py's word for them), so from Phase 3A to this pass those lines were
+    in the page and nobody could see them."""
+
+    def test_the_rule_is_the_skip_links_alone(self):
+        for f in glob.glob(os.path.join(UI, "*.css")) + glob.glob(os.path.join(ROOT, "src", "pages", "**", "*.css"), recursive=True):
+            css = re.sub(r"/\*.*?\*/", "", read(f), flags=re.S)
+            for sel in re.findall(r"([^{}]+)\{[^{}]*left:-\d{3,}px", css):
+                self.assertIn(sel.strip(), ("a.skip", ".hp"), "%s moves %r off the screen: only the skip link and the contact form's trap may be" % (os.path.basename(f), sel.strip()))
+
+    def test_the_holiday_pages_quiet_lines_are_not_skip_links(self):
+        page = read(os.path.join(ROOT, "holiday-schedule.html"))
+        self.assertEqual(len(re.findall(r'<a class="skip"', page)), 1)
+        self.assertNotRegex(page, r'<a class="[^"]*\bhrow\b')
 
 
 class WhoUsesThem(unittest.TestCase):

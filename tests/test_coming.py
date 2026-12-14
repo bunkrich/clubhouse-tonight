@@ -4,8 +4,13 @@
 
 Brent's decisions (Dec 11, 2026): a dated premiere gets a card with the same 66 px square date tile as the show page.
 Cards under On the radar and Reunions carry the show's icon and a wash of its colour, with the status word at the right
-and the source. Event cards stay plain. Status words on Coming up use shape, not colour: a check mark for Confirmed, a
-solid outline pill for Reported, a dashed outline pill for Unconfirmed.
+and the source. Event cards stay plain.
+
+The consistency pass (D-42, from Brent's real-iPhone feedback of Dec 13) changed two of them. Statuses are coloured pills, one
+look on the whole site: mint for Confirmed, sky for Reported, rose for Unconfirmed, plain for a TV listing, always with the
+word. "Holiday weeks" wears the holiday page's red and tree, so its words start where the other cards' do. And a card opens
+the page the site has for its show, when it has one: the name is the link, stretched over the card, and the source link sits
+on top of it, so neither is inside the other.
 
 The page is drawn by the real build step from the Dec 8 fixture day, whose radar lists five shows and one line about
 no show ("Holiday weeks"), whose reunions are three shows, and whose premieres are two.
@@ -59,7 +64,7 @@ class TheRadarAndReunions(unittest.TestCase):
         want = {"RHOBH S16": "diamond", "RHOA S18": "peach", "RHORI S2": "sailboat", "Summer House S11": "umbrella", "Married to Medicine S13": "cross"}
         got = {}
         for tag, body in cards("s-radar"):
-            t = re.search(r'data-fact="title">([^<]+)<', body).group(1)
+            t = re.search(r'data-fact="title"[^>]*>([^<]+)<', body).group(1)
             got[t] = tag
             if t in want:
                 self.assertIn(' class="ep sc"', tag, t)
@@ -68,11 +73,16 @@ class TheRadarAndReunions(unittest.TestCase):
                 self.assertIn(f'<symbol id="i-{want[t]}"', PAGE, f"the icon sheet carries {want[t]}")
         self.assertEqual(set(want) - set(got), set(), "every radar show is drawn")
 
-    def test_a_line_about_no_show_and_the_events_stay_plain(self):
-        plain = [tag for tag, body in cards("s-radar") if "Holiday weeks" in body]
-        self.assertEqual(len(plain), 1)
-        self.assertNotIn(" sc", plain[0])
-        self.assertNotIn("style=", plain[0])
+    def test_holiday_weeks_lines_up_with_the_other_cards(self):
+        hol = [(tag, body) for tag, body in cards("s-radar") if "Holiday weeks" in body]
+        self.assertEqual(len(hol), 1)
+        self.assertIn(' class="ep sc"', hol[0][0])
+        self.assertIn('<use href="#i-tree"/>', hol[0][1])
+        self.assertIn('<symbol id="i-tree"', PAGE)
+        pair = re.search(r'<body class="holiday[^>]*style="(--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6})"', read("src", "pages", "holiday.html")).group(1)
+        self.assertIn('style="%s"' % pair, hol[0][0], "the holiday page's own colours")
+
+    def test_the_events_stay_plain(self):
         for tag, body in cards("s-events"):
             self.assertNotIn(" sc", tag)
             self.assertNotIn("<svg", body)
@@ -88,14 +98,43 @@ class TheRadarAndReunions(unittest.TestCase):
         """At the right of the card: the heading is a row with the title first and the status last."""
         for fid in ("s-radar", "s-reunion"):
             for _, body in cards(fid):
-                self.assertRegex(body, r'<h3><span data-fact="title">[^<]+</span> <span class="st[^"]*" data-fact="status">[^<]+</span></h3>')
-        self.assertTrue(rules(css("home.css"), "#cf h3"), "the heading is laid out as a row")
-        self.assertIn("justify-content:space-between", rules(css("home.css"), "#cf h3")[0])
+                self.assertRegex(body, r'<h3><(a|span)[^>]* data-fact="title"[^>]*>[^<]+</\1> <span class="st[^"]*" data-fact="status">[^<]+</span></h3>')
+        self.assertTrue(rules(css("home.css"), ".folds .ep h3"), "the heading is laid out as a row")
+        self.assertIn("justify-content:space-between", rules(css("home.css"), ".folds .ep h3")[0])
 
+    def test_a_card_opens_the_page_the_site_has_for_its_show_and_no_other(self):
+        got = {}
+        for fid in ("s-radar", "s-reunion", "s-after"):
+            for _, body in cards(fid):
+                t = re.search(r'data-fact="title"[^>]*>([^<]+)<', body).group(1)
+                go = re.findall(r'<a class="go" href="([^"]+)"', body)
+                self.assertLessEqual(len(go), 1, t)
+                got[t] = go[0] if go else None
+        self.assertEqual({k: got[k] for k in ("RHOBH S16", "RHOA S18", "RHORI S2", "Summer House S11", "Married to Medicine S13", "Holiday weeks")},
+                         {"RHOBH S16": "/extras/watch/rhobh/", "RHOA S18": "/extras/watch/rhoa/", "RHORI S2": "/extras/watch/rhori/",
+                          "Summer House S11": None, "Married to Medicine S13": None, "Holiday weeks": "/holiday-schedule"})
+        self.assertTrue([h for h in got.values() if h and not h.startswith("/extras/") and h != "/holiday-schedule"], "a reunion opens its show's page")
+        for t, h in got.items():               # nothing is made up: every page a card opens is a file this build has
+            if h:
+                f = os.path.join(ROOT, h.strip("/"), "index.html") if h.endswith("/") else os.path.join(ROOT, h.strip("/") + ".html")
+                self.assertTrue(os.path.exists(f), "%s opens %s, which the site does not have" % (t, h))
+
+    def test_the_card_link_and_the_source_link_are_side_by_side(self):
+        seen = 0
+        for fid in ("s-radar", "s-reunion", "s-after"):
+            for tag, body in cards(fid):
+                self.assertNotRegex(tag, r"onclick|role=|tabindex", "the card is not a control; its name is the link")
+                self.assertNotRegex(body, r"<a\b(?:(?!</a>).)*<(a|button)\b", "a link inside a link")
+                seen += 'class="go"' in body and "Source:" in body
+        self.assertGreater(seen, 0, "some card has both")
+        c = css("home.css")
+        self.assertIn("inset:0", rules(c, ".go::before")[0])
+        self.assertIn("position:relative", rules(c, ".sc")[0], "the stretched link stops at its own card")
+        self.assertIn("position:relative", rules(c, ".sc .acts")[0], "the source link sits on top of it")
 
     def test_a_link_on_a_wash_is_ink(self):
         """The teal link colour measured 3.69 to 1 on RHONY's light wash; on a wash a link is ink (as in a row, step 5)."""
-        self.assertIn("color:var(--ink)", rules(css("home.css"), ".sc .txt")[0])
+        self.assertIn("color:var(--ink)", rules(css("home.css"), ".folds .ep .txt")[0])
 
 
 class ThePremiereCard(unittest.TestCase):
@@ -118,16 +157,25 @@ class ThePremiereCard(unittest.TestCase):
         self.assertEqual(dark(home, ".pt"), dark(show, ".dt"))
 
 
-class StatusIsAShape(unittest.TestCase):
-    def test_confirmed_reported_and_unconfirmed(self):
-        c = css("home.css")
-        base = rules(c, "#coming .st")[0]
-        self.assertIn("background:none", base)
-        self.assertRegex(base, r"border:1px solid ")
-        self.assertIn("border-style:dashed", rules(c, "#coming .st.chk")[0])
-        ok = rules(c, "#coming .st.ok")[0]
-        self.assertIn("border-color:transparent", ok)
-        self.assertIn("color:var(--ink)", ok, "Confirmed is told by its check mark, not by green")
+class OneSetOfStatusPills(unittest.TestCase):
+    """D-42: the same four pills on every page. N20 measures each of them (tests/test_output_rules.py)."""
+
+    def test_each_status_has_its_colour_and_no_page_changes_it(self):
+        k = css("kit.css")
+        self.assertIn("background:linear-gradient(var(--sb),var(--sb)) var(--solid)", rules(k, ".st")[0], "the tint sits on a solid fill")
+        for cls, t in (("ok", "ok"), ("rep", "rep"), ("chk", "bad")):
+            self.assertEqual(rules(k, ".st." + cls), ["--sb:var(--%s-bg);color:var(--%s)" % (t, t)])
+        for f in ("home.css", "showpage.css", "extras.css", "schedule.css"):
+            for sel in re.findall(r"([^{}]*\.st\b[^{}]*)\{[^{}]*(?:background|color|border)[^{}]*\}", css(f)):
+                self.fail("%s gives a status pill a look of its own: %s" % (f, sel.strip()))
+
+    def test_a_word_always_wears_the_same_class(self):
+        want = {"✓ Confirmed": "st ok", "Listing": "st", "Reported": "st rep", "Unconfirmed": "st chk"}
+        found = re.findall(r'<span class="(st[^"]*)" data-fact="status">([^<]+)</span>', PAGE)
+        self.assertGreater(len(found), 10)
+        for cls, word in found:
+            if word in want:
+                self.assertEqual(cls, want[word], word)
 
     def test_every_status_on_coming_up_is_one_of_the_four_words(self):
         sec = re.search(r'<section class="a2" id="coming".*?</section>', PAGE, re.S).group(0)

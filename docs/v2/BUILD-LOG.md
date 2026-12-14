@@ -1789,3 +1789,44 @@ Brent said yes to every call below in pop-ups on Dec 13, after the PR opened (D-
 - The Tonight card is now 6 px narrower on each side than the cards under it, because Brent asked for it to stay as it is. Worth a look on the phone.
 - On a home-screen web app (not Safari), the status bar's words are white (`black-translucent`, `main`'s setting). In light mode they would be hard to read over the new light strip. Not changed: Brent uses Safari, and it is `main`'s setting.
 
+## The consistency pass (D-42) — Dec 13, 2026
+
+- **Asked:** Brent's list from another round on his iPhone ("Afterglow Final Design Consistency Pass", pasted into the session). Branch `afterglow-consistency`, started on `afterglow-iphone` (D-41) and moved onto `v2` once PR 115 was merged, for a PR into `v2`. No merge and no cutover were asked for.
+- **Not asked for, and not done:** recaps. They stay a proposal of their own.
+
+### What changed
+
+- **Spacing is tokens** (`--pad`, `--pad2`, `--gap`, `--gap2`, `--sep`, `--ins`, `--gl`, `--gr`), and every section heading starts where its card's words do, by one rule.
+- **Homepage:** a day strip from edge to edge; roomier rows on every night but tonight; a coming Peacock line in plain words with an empty gold ring; Back to tonight at the left under its title; a row's colour slides across as it opens; a trailer tile; one look for Schedule Notes, After shows, Recent premieres and the radar, and cards that open their show's page.
+- **Navigation:** no outline and no blue flash after a tap on More, the full ring from the keyboard, and an Extras menu in place of the sideways row.
+- **Show pages:** one surface from the status bar to the foot of the bar, more room inside and between tiles. **WWHL** puts the guests first and the number in a pill.
+- **Statuses** are the same four coloured pills everywhere. **The footer** says the disclaimer, the clock and the sources once.
+- `show.css` left the homepage's stylesheet, which paid for the rest.
+
+### Found on the way, and fixed
+
+- **The holiday schedule's "No new episode" lines were invisible on `v2`**, from Phase 3A until now. They were in the page, 999 px off its left edge: the skip link's rule was `.skip`, and those lines are class `skip` too. Parity reads the page's words, so it never saw it. The rule is now `a.skip`, with a test.
+- **The dots of a show's colour were hidden on Extras and the holiday schedule**: a homepage rule (`.dot{display:none}`) sat in a shared file.
+- **Small pills had a 42 px tap area, not 44.** The area is placed inside the pill's 1 px edge, and the sums had left that out. The test made the same mistake and is fixed too.
+- **Drop-downs on /about, Trip Atlas and the beta page** were Safari's own small grey control. Found by drawing the pages in WebKit.
+- **N20 could have read the wrong theme**: it took the second `:root` block for the dark one. It now finds the dark block by its media query.
+
+### Measured
+
+- **Homepage weight** (N01): 41,781 of 42,000 bytes, 219 left. It was 41,609 on `v2`.
+- **Layout:** 20 page views at 320, 375, 390, 430, 768, 1180, 1440 and 1920 px, light and dark (320 in all), in Chrome: nothing scrolls sideways, no strip can be dragged up or down, headings line up with their cards, no script errors. The same pages at 320, 390 and 1180 px in WebKit, with no overflow there either.
+- **Taps and keys** in Chrome: More and the Extras menu open and close by tap, by a tap outside and by Esc, and the focus goes back to their button. The ring shows for the keyboard only. Opening a row moves it 0 px, and Reduce Motion goes straight to the end. The safe areas of an iPhone (47 and 34 px upright, 47 px on its side) are kept.
+- **Lighthouse** on this Mac, the repo's 7 pages, 3 runs each: 100 for performance, accessibility, SEO and best practices on every page by the middle run. One of the 21 runs, the homepage's first on a cold browser, scored 64 for performance. Five more runs of the homepage scored 100, and so did five of `v2`'s before this change. The heaviest page is 46,654 bytes, and there are no third-party requests.
+
+### Tests
+
+- 1,150 tests ran. 1,148 passed. Two did not, and both were the test's own fault: one deletes a sentence this pass reworded, and one took the wrong row out when the page was built while a show was on the air. Both are fixed and pass.
+- `python3 tests/parity/run.py --no-fetch`: zero differences in 13 cases.
+- New or tighter: the Extras menu, the ring after a tap, drop-downs, one set of status pills, card links that go only to pages that exist, the said-once footer, nothing drawn off the screen, and N20's way of finding each theme.
+
+### Seen, not changed
+
+- The holiday schedule lists Small Town Trouble: Texas twice on Dec 23, once as "No new episode listed" and once as new at 9:15 PM. `main`'s page says the same; it comes from the data rules, which this pass does not touch.
+- A franchise's name on the Watch guide's timeline is a 34 px row, under the 44 px rule. Thirteen rows of 44 px would make the card a third taller. The same choice is in the planner above it at full size.
+- Headings keep `main`'s capitals until cutover.
+- **Not tested:** a real iPhone. WebKit on a Mac is Safari's engine, not Safari on a phone: no notch, no toolbar, no finger. Brent's pass is still the check that counts.

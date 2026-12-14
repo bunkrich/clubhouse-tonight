@@ -628,12 +628,13 @@ def tokens(base):
             if part.startswith("--") and ":" in part:
                 out[part[2:part.index(":")].strip()] = part[part.index(":") + 1:].strip()
         return out
-    roots = [block(m) for m in re.findall(r":root\{([^}]*)\}", css)]
+    light = re.match(r"\s*:root\{([^}]*)\}", css)
+    dark = re.search(r"@media \(prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}", css)     # by what it is, not by its place: a width's block is not a theme
     hol = [block(m) for m in re.findall(r"\.holiday\{([^}]*)\}", css)]
-    if len(roots) < 2:
+    if not light or not dark:
         raise ValueError("%s needs a light :root block and a dark one" % TOKENS)
-    light = roots[0]
-    return light, {**light, **roots[1]}, hol[0] if hol else {}, hol[1] if len(hol) > 1 else {}
+    light = block(light.group(1))
+    return light, {**light, **block(dark.group(1))}, hol[0] if hol else {}, hol[1] if len(hol) > 1 else {}
 
 
 @functools.lru_cache(maxsize=None)
@@ -789,12 +790,15 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
     add("other", "Gradient headline word, pink end (large text)", AA_LARGE, lambda x: x.low(x.t["accent"], x.page))
     add("other", "Gradient headline word, violet end (large text)", AA_LARGE, lambda x: x.low(x.t["accent2"], x.page))
     add("other", "Status: Confirmed", AA_TEXT, lambda x: x.pill(x.t["ok"], x.t["ok-bg"]))
-    add("other", "Status: Listing, Reported", AA_TEXT, lambda x: x.pill(x.t["mute"], x.t["track"]))
+    # the consistency pass (D-42): a pill's tint sits on a solid fill on every page, and Reported has a colour of its own.
+    # Both are measured: the tint on the card behind it (the harder one), and on its own fill.
+    add("other", "Status: Listing", AA_TEXT, lambda x: min(x.pill(x.t["mute"], x.t["track"]), x.solid(x.t["mute"], x.t["track"])))
+    add("other", "Status: Reported", AA_TEXT, lambda x: min(x.pill(x.t["rep"], x.t["rep-bg"]), x.solid(x.t["rep"], x.t["rep-bg"])))
     add("other", "Status: Unconfirmed", AA_TEXT, lambda x: x.pill(x.t["bad"], x.t["bad-bg"]))
     add("peacock", "Peacock: Watch on Peacock and the Peacock switch, gold start", AA_TEXT, lambda x: x.flat(x.t["on-gold"], x.t["g1"]))
     add("peacock", "Peacock: Watch on Peacock and the Peacock switch, gold end", AA_TEXT, lambda x: x.flat(x.t["on-gold"], x.t["g2"]))
     add("peacock", "Peacock: Watch in a list (tinted gold)", AA_TEXT, lambda x: x.pill(x.t["gold-text"], x.t["gold-tint"]))
-    add("peacock", "Peacock: the coming pill", AA_TEXT, lambda x: x.pill(x.t["pkc"], x.t["card2"]))
+    add("peacock", "Peacock: the coming line, on the page or a card", AA_TEXT, lambda x: min(x.low(x.t["pkc"], x.page), x.now(x.t["pkc"])))
     add("peacock", "Peacock: the On Peacock now tag", AA_TEXT, lambda x: x.now(x.t["gold-text"]))
     add("other", "Switch, main button and picked chip, cyan end", AA_TEXT, lambda x: x.flat(x.t["on-fill"], x.t["fill1"]))
     add("other", "Switch, main button and picked chip, violet end", AA_TEXT, lambda x: x.flat(x.t["on-fill"], x.t["fill2"]))
@@ -814,10 +818,15 @@ def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows
         add("other", "Episode title, summary and the arrow on a show row's wash (lowest show)", AA_TEXT, lambda x: x.on_rows(x.t["mute"]))
         add("other", "Season pill on a show row's wash (lowest show)", AA_TEXT, lambda x: x.on_rows(x.t["mute"], x.t["pill"]))
         # in a row a pill has a solid fill under its tint, so the wash does not reach it
-        add("other", "Status in a show row: Listing, Reported", AA_TEXT, lambda x: x.solid(x.t["mute"], x.t["track"]))
+        add("other", "Status in a show row: Listing", AA_TEXT, lambda x: x.solid(x.t["mute"], x.t["track"]))
+        add("other", "Status in a show row: Reported", AA_TEXT, lambda x: x.solid(x.t["rep"], x.t["rep-bg"]))
         add("other", "Status in a show row: Unconfirmed", AA_TEXT, lambda x: x.solid(x.t["bad"], x.t["bad-bg"]))
         add("other", "Status in a show row: Confirmed", AA_TEXT, lambda x: x.solid(x.t["ok"], x.t["ok-bg"]))
-        add("peacock", "Peacock: the coming pill in an open show row", AA_TEXT, lambda x: x.solid(x.t["pkc"], x.t["card2"]))
+        # with no fill of its own since D-42, the coming line is measured on the wash itself
+        add("peacock", "Peacock: the coming line in an open show row (lowest show)", AA_TEXT, lambda x: x.on_rows(x.t["pkc"]))
+        add("other", "Trailer link: the site's name on its tile", AA_TEXT, lambda x: x.low(x.t["mute"], cell(x)))
+        add("other", "Trailer link: the film strip on its tile (a graphic; lowest show)", AA_GRAPHIC, lambda x: min(x.low(x.icon(c1), cell(x)) for _, c1, _ in x.shows))
+        add("other", "A show's icon on its chip (a graphic; lowest show)", AA_GRAPHIC, lambda x: min(x.low(x.icon(c1), lambda b, s=s: _over(_rgba(x.t["rbase"]), s(b))) for s in (x.page, x.on_card) for _, c1, _ in x.shows))
         add("other", "Pill link in an open show row (lowest show)", AA_TEXT,
             lambda x: min(min(x.low(x.t["ink"], (lambda b, w=x.wash(c1, base), c=_rgba(c1)[:3] + [.14]: _over(c, w(b)))) for base in x.tonight) for _, c1, _ in x.shows))
         add("other", "A show's icon on its own row's wash (a graphic; lowest show)", AA_GRAPHIC,

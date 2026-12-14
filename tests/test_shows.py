@@ -305,8 +305,8 @@ class N17JsOff(Site):
 
     def test_a_list_that_repeats_the_card(self):
         page = self.page("wwhl.html")
-        self.assertRegex(page, r'<div class="ep dr" data-facts="ep" data-key="2026-12-08"[^>]* hidden>')
-        with self.changed("wwhl.html", lambda s: re.sub(r'(<div class="ep dr" data-facts="ep" data-key="2026-12-08"[^>]*) hidden>', r"\1>", s, count=1)):
+        self.assertRegex(page, r'<div class="ep dr gf" data-facts="ep" data-key="2026-12-08"[^>]* hidden>')
+        with self.changed("wwhl.html", lambda s: re.sub(r'(<div class="ep dr gf" data-facts="ep" data-key="2026-12-08"[^>]*) hidden>', r"\1>", s, count=1)):
             self.says("N17", "/wwhl's list repeats tonight's card", output.js_off(self.site),
                       r"^N17 wwhl\.html: a list repeats the next-up card \(2026-12-08\); the row must start hidden \(DESIGN 4\.7\)$")
 

@@ -42,14 +42,14 @@ const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<
 /* The Extras pages, in the order the bar lists them. */
 const NAV = [["All Extras", "/extras/", "hub"], ["Watch guide", "/extras/watch/", "watch"], ["Christmas", "/extras/watch/christmas/", "christmas"],
   ["Trips", "/extras/trips/", "trips"], ["Iconic", "/extras/iconic/", "iconic"], ["Episodes", "/extras/episodes/rhobh/season-1/", "episodes"]];
-const header = cur => page.header({ area: "extras", jumps: NAV.map(n => [n[0], n[1], n[2] === cur]), jumpsLabel: "Clubhouse Extras" });
+const header = cur => page.header({ area: "extras", menu: NAV.map(n => [n[0], n[1], n[2] === cur]) });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
 function head(build, p) {
   const more = `<link rel="stylesheet" href="/assets/extras.css?v=${build}">\n${p.more || ""}`;
   return pages.head({ build, slug: p.slug, title: p.title, og: p.title, desc: p.desc, ogdesc: p.desc }).replace("</head>", more + "</head>");
 }
-const shell = (build, cur, p) => ({ head: head(build, p), header: header(cur), footer: page.footer() });
+const shell = (build, cur, p) => ({ head: head(build, p), header: header(cur), footer: page.footer({ at: `/${p.slug}` }) });
 
 /* ------------------------------------------------------------------------------------------------- the hub */
 function hub(o) {

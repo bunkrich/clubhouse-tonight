@@ -56,7 +56,7 @@ class OpeningARow(unittest.TestCase):
         self.assertIn("margin-bottom:18px", rule(self.css, ".row:has(>[aria-expanded=true])") or "")
         self.assertIn("margin-top:10px", rule(self.css, ".row") or "")
         self.assertNotIn("margin-block", self.css, "extra room above an open row would move the row you tapped")
-        self.assertIn("padding:4px 16px 16px", rule(self.css, "[aria-expanded=true]+.panel") or "")
+        self.assertIn("padding:4px var(--rp) var(--rp)", rule(self.css, "[aria-expanded=true]+.panel") or "")
 
     def test_the_panel_grows_open_and_shrinks_closed(self):
         closed = rule(self.css, ".panel") or ""

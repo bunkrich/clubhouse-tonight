@@ -119,8 +119,9 @@ class TheRow(unittest.TestCase):
             css = f.read()
         self.assertIn(".row>button::before{content:\"\";align-self:stretch;border-radius:3px;background:var(--c1)}", css)
         self.assertRegex(css, r"\.row\{[^}]*background:var\(--rbase\) linear-gradient\(90deg,color-mix\(in srgb,var\(--c1\) var\(--ws\),transparent\),var\(--wash2\) var\(--wstop\)\)")
-        self.assertRegex(css, r"\.row>button\{[^}]*grid-template-columns:62px 3px minmax\(0,1fr\) 18px;[^}]*min-height:58px;padding:9px 12px 9px 16px")
-        self.assertRegex(css, r"\.big \.row>button\{min-height:92px;padding:14px 12px 14px 16px\}")
+        self.assertRegex(css, r"\.row>button\{[^}]*grid-template-columns:62px 3px minmax\(0,1fr\) 18px;[^}]*min-height:58px;padding:9px 12px 9px var\(--rp\)")
+        self.assertRegex(css, r"\.big \.row>button\{min-height:92px;padding:14px 12px 14px var\(--rp\)\}")
+        self.assertRegex(css, r"(?m)^(?:\.day,)?\.row\{[^}]*--rp:16px|:root\{[^}]*--rp:16px|\.day\{[^}]*--rp:16px", "16 px, unless a night asks for more (D-42)")
 
 
 class SeasonPill(unittest.TestCase):
@@ -156,8 +157,12 @@ class SeasonPill(unittest.TestCase):
         self.assertEqual(self.line(BUSY_PAGE, "Ladies of London: The New Reign").one(".et").text, "Tea & No Sympathy")
 
     def test_the_dot_between_them_is_for_readers_of_the_fact_not_the_eye(self):
-        with open(os.path.join(ROOT, "src", "ui", "schedule.css"), encoding="utf-8") as f:
-            self.assertIn("\n.dot{display:none}\n", f.read())
+        with open(os.path.join(ROOT, "src", "ui", "home.css"), encoding="utf-8") as f:
+            self.assertIn("\nspan.dot{display:none}", f.read())
+        # D-42: until then the rule was ".dot" in a file every page loads, and it hid every show's colour dot on Extras too
+        for name in ("schedule.css", "kit.css", "show.css", "extras.css"):
+            with open(os.path.join(ROOT, "src", "ui", name), encoding="utf-8") as f:
+                self.assertNotIn(".dot{display:none}", f.read(), name)
 
     def test_a_row_that_is_not_an_episode_has_a_line_and_no_pill(self):
         for name in ("WWHL", "RHONY After Show"):
@@ -267,7 +272,9 @@ class Icons(unittest.TestCase):
     def test_an_icon_is_decoration_and_says_nothing(self):
         for page in (PAGE, BUSY_PAGE):
             self.assertNotIn("<title", re.search(r'<svg class="spr".*?</svg>', page, re.S).group(0))
-            self.assertEqual(len(self.used(page)), page.count('<svg class="si"'), "every icon is hidden from a screen reader")
+            # all from the sheet, but one: the film strip of a trailer link, which is no show's (D-42)
+            film = re.findall(r'<a class="trl"[^>]*><svg class="si" viewBox="0 0 24 24" aria-hidden="true">', page)
+            self.assertEqual(len(self.used(page)) + len(film), page.count('<svg class="si"'), "every icon is hidden from a screen reader")
 
 
 # The page is measured inside a frame of the width asked for: headless Chrome's own window is never narrower than
@@ -326,9 +333,9 @@ class InABrowser(unittest.TestCase):
         self.assertGreater(len(later), 5)
         for r in later:
             self.assertEqual(r["cols"][:2] + r["cols"][3:], [62, 3, 18], r["name"])
-            self.assertEqual(r["pad"], [14, 12, 14, 16], r["name"] + ": on a phone, the Tonight card's padding (D-41)")
-            self.assertGreaterEqual(r["h"], 64, r["name"])
-            self.assertLess(r["h"], 102, r["name"] + ": still the short row (92 px, plus the 10 px more padding D-41 gives it)")
+            self.assertEqual(r["pad"], [17, 14, 17, 18], r["name"] + ": more room than the Tonight card's rows (D-42)")
+            self.assertGreaterEqual(r["h"], 74, r["name"])
+            self.assertLess(r["h"], 108, r["name"] + ": still the short row (92 px, plus the 16 px more padding D-42 gives it)")
             self.assertEqual((r["radius"], r["barw"]), (18, 3), r["name"])
             self.assertFalse(r["icon"], r["name"] + ": a closed row in the week has no icon")
 

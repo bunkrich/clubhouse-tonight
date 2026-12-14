@@ -22,12 +22,16 @@
   const dt = s => new Date(s + "T12:00:00Z");
   const addDays = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const dow = s => DOW[dt(s).getUTCDay()], dowl = s => DOWL[dt(s).getUTCDay()];
-  const md = s => MON[dt(s).getUTCMonth()] + " " + dt(s).getUTCDate();           // Dec 9
-  const dmd = s => dow(s) + ", " + md(s);                                         // Wed, Dec 9
-  const mdy = s => md(s) + ", " + dt(s).getUTCFullYear();                         // Dec 9, 2026
+  // Dec 9
+  const md = s => MON[dt(s).getUTCMonth()] + " " + dt(s).getUTCDate();
+  // Wed, Dec 9
+  const dmd = s => dow(s) + ", " + md(s);
+  // Dec 9, 2026
+  const mdy = s => md(s) + ", " + dt(s).getUTCFullYear();
   const diff = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
   const parts = t => { let [h, m] = t.split(":").map(Number); const p = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return [h + ":" + String(m).padStart(2, "0"), p]; };
-  const t12 = t => t ? parts(t).join(" ") : "time TBA";                           // 9:00 PM
+  // 9:00 PM
+  const t12 = t => t ? parts(t).join(" ") : "time TBA";
   const NY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   /** The New York wall clock at an instant: {d: "2026-12-09", h: 20, m: 15}. */
   const ny = ms => { const f = NY.formatToParts(new Date(ms)), g = t => f.find(x => x.type === t).value; return { d: g("year") + "-" + g("month") + "-" + g("day"), h: +g("hour") % 24, m: +g("minute") }; };
@@ -41,17 +45,18 @@
   /** "Today" is a TV day: it rolls over at 6:00 AM ET, so a 3 AM WWHL still sits under last night and the Peacock day starts with the 6 AM drops. */
   const tvDay = n => n.h < 6 ? addDays(n.d, -1) : n.d;
   const today = now => tvDay(ny(now));
-  const isLive = (d, now) => now >= etMs(d, "06:00");                             // has that morning's 6:00 AM Peacock drop happened?
+  // has that morning's 6:00 AM Peacock drop happened?
+  const isLive = (d, now) => now >= etMs(d, "06:00");
 
   // ---- drawing bits ----
   const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const PLAY = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>';
   const ic = d => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
-  const ICO = { play: ic('<path d="M7.5 4.5v15l12-7.5z"/>'), list: ic('<path d="M8.5 6h12M8.5 12h12M8.5 18h12M3.6 6h.01M3.6 12h.01M3.6 18h.01"/>'), clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>') };
+  const ICO = { play: ic('<path d="M7.5 4.5v15l12-7.5z"/>'), list: ic('<path d="M8.5 6h12M8.5 12h12M8.5 18h12M3.6 6h.01M3.6 12h.01M3.6 18h.01"/>'), clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'), back: ic('<path d="m14 6-6 6 6 6"/>') };
   const ST = { ok: "Confirmed", li: "Listing", rep: "Reported", chk: "Unconfirmed" };
   const unsure = k => k === "li" || k === "rep" || k === "chk";
   /** A status pill. Same four words on every page (DESIGN 4.4). */
-  const pill = (k, pre) => ST[k] ? `<span class="st${k === "ok" ? " ok" : k === "chk" ? " chk" : ""}" data-fact="status">${k === "ok" ? "✓ " : ""}${pre || ""}${ST[k]}</span>` : "";
+  const pill = (k, pre) => ST[k] ? `<span class="st${k === "li" ? "" : " " + k}" data-fact="status">${k === "ok" ? "✓ " : ""}${pre || ""}${ST[k]}</span>` : "";
   /* The open panel shows the pill only for Confirmed; anything else is named in words on the closed row (tag, below). */
   const okPill = k => unsure(k) ? "" : pill(k);
   /* Afterglow step 7: on a schedule row a source is named in words on the second line, with no badge and no colour.
@@ -85,16 +90,17 @@
     const sh = n => D.SHOWS[n] || [n.replace(/[^A-Z]/g, "").slice(0, 3) || n.slice(0, 2).toUpperCase(), "#7b6be0", "#3f2f9c", "tv", ""];
     const fn = n => (D.FULL && D.FULL[n]) || n;
     const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-    const hasPage = s => P.has(slug(s));                 // only shows that have their own page get linked
+    // only shows that have their own page get linked
+    const hasPage = s => P.has(slug(s));
     /* a show's colours for a component: its everyday pair, and its neon colour for dark mode when the build gave it one (the sixth field; src/build/looks.js) */
     const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}` + (s[5] ? `;--n1:${s[5]}` : ""); };
-    const badge = (n, own) => { const c = sh(n)[0]; return `<span class="badge${c.length > 3 ? " b4" : ""}"${own ? ` style="${vars(n)}"` : ""} aria-hidden="true">${esc(c)}</span>`; };
     const full = n => fn(n) !== n ? `<p class="full" data-fact="full">${esc(fn(n))}</p>` : "";
     const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">Show page</a>` : "";
     const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">Show page</a>`;
     const acts = h => h ? `<div class="acts">${h}</div>` : "";
     const facts = h => h ? `<p class="facts">${h}</p>` : "";
-    const gd = h => `<p class="facts gd">${h}</p>`;      // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
+    // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
+    const gd = h => `<p class="facts gd">${h}</p>`;
 
     // ---- Peacock (DESIGN 4.2: three states, one look each). Only real links from the data; no link, no button. ----
     const peacockUrl = (show, ep) => ep || sh(show)[4] || "";
@@ -161,7 +167,8 @@
       const at = a ? a[1] : "", ad = at.slice(0, 10), t = at.slice(11), late = !!at && ad > d;
       return {
         nm: g ? g[0] : "", t, late, ad, mins: +(a && a[3]) || 30, live: !!at && airing(ad, t, +(a && a[3]) || 30, now),
-        when: late ? `Late ${dow(d)} · airs ${dow(ad)} ${t12(t)} ET` : "",   // a primetime airing already shows its time; only after-midnight nights need the line
+        // a primetime airing already shows its time; only after-midnight nights need the line
+        when: late ? `Late ${dow(d)} · airs ${dow(ad)} ${t12(t)} ET` : "",
         st: g ? g[1] : a ? a[2] : null,
         /* guests and airtime have their own sources: an unconfirmed guest pair reads "Guests: Listing", an unconfirmed time just "Listing" */
         gq: g && unsure(g[1]) ? [g[1], "Guests: "] : a && unsure(a[2]) ? [a[2], ""] : null,
@@ -218,7 +225,8 @@
 
     // ---- the Tonight card (Afterglow step 3, D-31) ----
     const byTime = (a, b) => a[1].localeCompare(b[1]);
-    const first = D.FIRST || E.map(e => e[0]).sort()[0];   // the night tracking began: the build sends it, since it trims older nights (step 8)
+    // the night tracking began: the build sends it, since it trims older nights (step 8)
+    const first = D.FIRST || E.map(e => e[0]).sort()[0];
     /* What a night says when it has nothing: v1's three lines. night is the Bravo night (in the Peacock view, the night before the drop). */
     const none = (night, t0) => night < (first || t0) ? "Not tracked yet" : night <= D.LISTED_THROUGH ? "Nothing new" : "Not listed yet";
     /** The shows on one day's card, in the card's order, each once. No HTML: the day strip and the card's colours read it. */
@@ -254,7 +262,8 @@
       it.forEach(x => {
         const l = pc(x.a), p = parts(x.t);
         if (x.z > x.a) bars += `<i style="${vars(x.n)};left:${l}%;width:${+(pc(x.z) - l).toFixed(2)}%"></i>`;
-        if (l - last < 14) return;                                   // too close to the label before it: the bar alone
+        // too close to the label before it: the bar alone
+        if (l - last < 14) return;
         lbls += `<span style="${l > 82 ? "right:0" : `left:${l}%`}">${p[0].replace(":00", "")}${p[1] === ap ? "" : " " + p[1]}</span>`;
         last = l; ap = p[1];
       });
@@ -335,7 +344,8 @@
           if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : timeline(d, eps, w, now) + lands(d, eps, w, now);
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
         }
-        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;   // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
+        // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
+        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;
         const look = i ? "" : tone(showsOn(d, pk7, now));
         out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
           (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? `<span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
@@ -362,7 +372,7 @@
       return `<div class="lu card">${rows.map((g, i) => `<div class="lu-day${i === wd ? " today" : ""}" data-facts="lu" data-key="${g[0]}"><b${i === wd ? ' data-fact="today"' : ""}>${g[0]}</b><div>${g[1].length ? g[1].map(slot).join("") : '<p class="lu-none" data-fact="none">No new originals</p>'}</div></div>`).join("")}</div>` +
         `<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
     };
-    return { days, lineup, sig, soon, wwFor, onNow, sh, fn, slug, hasPage, vars, badge };
+    return { days, lineup, sig, soon, wwFor, onNow, sh, fn, slug, hasPage, vars };
   }
 
   return { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic };

@@ -123,8 +123,49 @@ class OnEveryPage(unittest.TestCase):
     def test_the_old_tonight_extras_switch_and_the_homepages_jump_row_are_gone(self):
         for f in PAGES:
             self.assertEqual([n for n in page(f).walk(False) if n.tag == "nav" and "area" in n.classes], [], f)
-        self.assertEqual([n for n in page("index.html").walk(False) if n.tag == "nav" and "jumps" in n.classes], [], "the homepage's sections are tabs now")
-        self.assertEqual(len([n for n in page("extras/trips/index.html").walk(False) if n.tag == "nav" and "jumps" in n.classes]), 1, "an Extras page keeps its row of Extras pages")
+            self.assertEqual([n for n in page(f).walk(False) if n.tag == "nav" and "jumps" in n.classes], [], f + ": the row of links a finger could drag (D-42)")
+
+    def test_the_footers_link_to_the_page_you_are_on_is_marked(self):
+        """D-42: in the footer, and so in the More sheet too."""
+        here = lambda f: [a.text for n in page(f).walk(False) if n.get("id") == "menu" for a in n.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]
+        self.assertEqual({f: here(f) for f in ("index.html", "about.html", "widget.html", "developers.html", "wwhl.html", "holiday-schedule.html", "rhoslc.html", "extras/watch/christmas/index.html")},
+                         {"index.html": [], "about.html": ["About"], "widget.html": ["iPhone widget"], "developers.html": ["For developers"], "wwhl.html": ["WWHL"],
+                          "holiday-schedule.html": ["Holiday schedule"], "rhoslc.html": [], "extras/watch/christmas/index.html": ["Christmas episodes"]})
+
+
+XPAGES = [("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Christmas", "/extras/watch/christmas/"), ("Trips", "/extras/trips/"),
+          ("Iconic", "/extras/iconic/"), ("Episodes", "/extras/episodes/rhobh/season-1/")]
+
+
+class TheExtrasMenu(unittest.TestCase):
+    """D-42: every Extras page has a button in the bar that names the page you are on, and a menu of them all. It is the browser's
+    own popover, so it needs no script: Esc, a tap outside and a second tap on the button close it."""
+
+    def test_every_extras_page_has_the_button_and_the_list_and_no_other_page_does(self):
+        for f in PAGES:
+            x = [n for n in page(f).walk(False) if n.get("id") == "xm"]
+            b = [n for n in page(f).walk(False) if n.tag == "button" and n.get("popovertarget") == "xm"]
+            if f not in output.EXTRAS:
+                self.assertEqual((x, b), ([], []), f)
+                continue
+            self.assertEqual((len(x), len(b)), (1, 1), f)
+            self.assertEqual((x[0].tag, x[0].get("aria-label")), ("nav", "Extras"), f)
+            self.assertIsNotNone(x[0].get("popover"), f)
+            links = [a for a in x[0].walk(False) if a.tag == "a"]
+            self.assertEqual([(a.text, a.get("href")) for a in links], XPAGES, f)
+            here = [a.text for a in links if a.get("aria-current") == "page"]
+            self.assertEqual(len(here), 1, f)
+            self.assertEqual(b[0].text, here[0], f + ": the button names the page you are on")
+            self.assertTrue(b[0].get("aria-label").startswith(here[0]), f + ": what is said starts with what is shown")
+            at = "/" + f.replace("index.html", "")
+            if at in dict((h, t) for t, h in XPAGES):
+                self.assertEqual([a.get("href") for a in links if a.get("aria-current")], [at], f)
+
+    def test_a_browser_with_no_popover_shows_the_list(self):
+        self.assertIn("@supports not selector(:popover-open){.xb{display:none}#xm{", read("src", "ui", "extras.css"))
+
+    def test_its_links_are_a_full_touch_target(self):
+        self.assertIn("min-height:48px", re.search(r"(?m)^#xm a\{([^}]*)\}", read("src", "ui", "extras.css")).group(1))
 
 
 class TheHomepage(unittest.TestCase):
@@ -210,8 +251,8 @@ class TheStyles(unittest.TestCase):
         self.assertIn("@media (max-width:899.98px){html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}}", self.kit)
 
     def test_the_sheet_is_the_footers_list_shown_as_a_popover(self):
-        rule = re.search(r"\n#menu:popover-open\{([^}]*)\}", self.kit).group(1)
-        for part in ("position:fixed", "inset:auto 12px calc(90px + env(safe-area-inset-bottom))", "grid-template-columns:1fr 1fr", "overflow:auto", "background:var(--solid)"):
+        rule = "".join(re.search(r"\n%s:popover-open\{([^}]*)\}" % s, self.kit).group(1) + ";" for s in ("nav", "#menu"))
+        for part in ("position:fixed", "inset:auto 12px calc(90px + env(safe-area-inset-bottom))", "grid-template-columns:1fr 1fr", "overflow:auto", "overscroll-behavior:contain", "background:var(--solid)"):
             self.assertIn(part, rule)
         self.assertIn("#menu:popover-open{inset:calc(var(--barH,54px) + 8px) var(--mr,16px) auto auto;", self.kit, "from 900 px it drops from the bar, under More")
 
@@ -220,6 +261,15 @@ class TheStyles(unittest.TestCase):
         self.assertIn('more.popover = "auto"; more.showPopover();', self.js)
         self.assertIn('more.removeAttribute("popover")', self.js, "closed, the list is plain footer links again")
         self.assertIn('mb.setAttribute("aria-expanded", String(open));', self.js)
+
+    def test_a_tap_draws_no_blue_and_the_keyboard_keeps_its_ring(self):
+        """D-42: Safari's tap highlight is off and a press shows as a tint instead; the focus ring itself is untouched."""
+        base = read("src", "ui", "base.css")
+        self.assertRegex(base, r"(?m)^html\{[^}]*-webkit-tap-highlight-color:transparent")
+        self.assertIn(".tabs a:active{opacity:1;background:var(--track)}", self.kit)
+        self.assertRegex(base, r":focus-visible\{[^}]*outline:\d", "the ring every control has from the keyboard")
+        off = re.findall(r"([^{}\n]+)\{[^}]*outline:(?:0|none)", re.sub(r"/\*.*?\*/", "", self.kit, flags=re.S))
+        self.assertEqual(off, ["nav:popover-open:focus", ".tabs [data-tap]"][::-1], "the only two places with no ring: the sheet itself, and More after a tap")
 
     def test_reduce_transparency_turns_the_bars_solid(self):
         self.assertIn("@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.tabs,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}", self.motion)
@@ -242,6 +292,10 @@ MEASURE = """function(){
     open:m.matches(":popover-open"),attr:m.hasAttribute("popover"),said:more.getAttribute("aria-expanded"),sheet:r(m),focus:(D.activeElement.textContent||"").trim().slice(0,12),
     week:Math.round(D.getElementById("week").getBoundingClientRect().top),hash:W.location.hash,lit:[].map.call(nav.querySelectorAll("[aria-current],[aria-expanded=true]"),function(a){return a.textContent.trim()})})}"""
 TAP = """function(){if(top!==window)return;d.getElementById("fr").contentDocument.querySelector('.tabs [href="%s"]').click()}"""
+# the same tap as a finger makes it: the browser says pointerdown first, and the script answers with no ring (D-42)
+FINGER = """function(){if(top!==window)return;var W=d.getElementById("fr").contentWindow,a=W.document.querySelector('.tabs [href="#menu"]');a.dispatchEvent(new W.PointerEvent("pointerdown",{bubbles:true}));a.click()}"""
+RING = """function(){var W=d.getElementById("fr").contentWindow,D=W.document,e=D.activeElement;return JSON.stringify({on:e.id||e.textContent.trim(),tap:e.hasAttribute("data-tap"),ring:W.getComputedStyle(e).outlineStyle})}"""
+KEY = """function(){if(top!==window)return;var W=d.getElementById("fr").contentWindow;W.document.activeElement.dispatchEvent(new W.KeyboardEvent("keydown",{key:"Shift",bubbles:true}))}"""
 IS_OPEN = """function(){return d.getElementById("fr").contentDocument.getElementById("menu").matches(":popover-open")}"""
 IS_SHUT = """function(){var m=d.getElementById("fr").contentDocument.getElementById("menu");return !m.matches(":popover-open")&&!m.hasAttribute("popover")}"""
 # the test page stops every link's own jump (tests/parity/draw.py), so the Week tab's address is set by hand: where it lands is what is measured
@@ -302,6 +356,16 @@ class InABrowser(unittest.TestCase):
         a = self.look(430)["again"]
         self.assertEqual((a["open"], a["attr"], a["said"]), (False, False, "false"))
         self.assertEqual(a["focus"], "More", "the keyboard is not left on a link at the foot of the page")
+
+    def test_a_finger_gets_no_ring_and_the_focus_still_follows(self):
+        plan = '[["loaded", %s, %s, %s], ["open", %s, %s, %s], ["shut", %s, %s, %s], ["key", %s, %s]]' % (
+            FRAME_AT % 390, RING, READY, FINGER, RING, IS_OPEN, FINGER, RING, IS_SHUT, KEY, RING)
+        got = draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=12000)
+        self.assertFalse(got.get("error"), got.get("error"))
+        s = {k: json.loads(v) for k, v in draw.notes(got).items()}
+        self.assertEqual((s["open"]["on"], s["open"]["ring"]), ("menu", "none"), "the sheet has the focus, not its first link")
+        self.assertEqual(s["shut"], {"on": "More", "tap": True, "ring": "none"}, "back on More, with no ring")
+        self.assertEqual((s["key"]["on"], s["key"]["tap"]), ("More", False), "the next key brings the ring back")
 
     def test_the_week_tab_lands_the_week_just_under_the_top_bar(self):
         for width in (430, 1180):

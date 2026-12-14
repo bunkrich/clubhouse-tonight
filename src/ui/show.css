@@ -1,24 +1,25 @@
 /* Clubhouse Tonight v2: what the holiday schedule shares with the show pages, and the card sections the utility pages
-   use. DESIGN.md section 4.7. The one-line answer, sections in cards, and Quick Answers as folds.
+   and Extras use. DESIGN.md section 4.7. The one-line answer, sections in cards, and Quick Answers as folds.
    A show's own page, the WWHL page and the holiday page add src/ui/showpage.css (Afterglow step 6; the holiday page
    since the polish pass, D-40, for its top), which only they load.
-   Built into /assets/site.css after schedule.css, whose .ep and .kv rules these add to. */
+   On every page but the homepage, which uses none of it and so does not carry it (D-42): first in /assets/showpage.css and
+   /assets/extras.css, and in the utility pages' own <style>. Always after schedule.css, whose .ep and .kv rules these add to. */
 .answer{font-size:18px;line-height:1.4;margin-top:14px;max-width:60ch;text-wrap:pretty}
 .answer b{font-weight:700}
 .answer~.note{font-size:14px;color:var(--mute);margin-top:6px;max-width:60ch}
-.cols,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
-@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}}
+.cols,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-content:start}
+@media (max-width:999.98px){.showpg .cols{gap:var(--sep)}}
+@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}}
 /* a section in a card, and the lists inside it */
-.pad{padding:18px 18px 8px}
-.pad>h2{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:4px}
-.pad.prose{padding-bottom:18px}
-@media (min-width:600px){.pad{padding:22px 24px 10px}.pad.prose{padding-bottom:22px}}
+.pad{padding:var(--pad) var(--pad) 10px}
+.pad>h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:4px}
+.pad.prose{padding-bottom:var(--pad)}
 .pad>.ep:not(.ep:not([hidden])~.ep){border-top:0}   /* the first row on show: rows hidden ahead of it are skipped */
 .plus{width:18px;height:18px;flex:none;color:var(--accent)}
 details[open]>summary .plus{transform:rotate(45deg)}
 .qa{border-top:1px solid var(--line)}
 .pad>h2+.qa{border-top:0}
-.qa>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 0;font-weight:600;font-size:16px;line-height:1.3}
+.qa>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 0;font-weight:600;font-size:16px;line-height:1.3}
 .qa p{font-size:16px;line-height:1.5;color:var(--mute);padding:0 0 16px;max-width:64ch}
 .prose p,.prose ul{margin-top:10px;max-width:66ch}.prose .soft,.pad .soft{color:var(--mute)}
 .prose ul{display:grid;gap:8px;padding-left:20px;list-style:disc}
@@ -35,3 +36,9 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .pad>h2 .st{vertical-align:3px;margin-left:4px}
 .st.hol{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on-gold);font-weight:700}
 .pad>h2 .soft{font-weight:600;font-size:15px;letter-spacing:-.01em}
+/* a show's colour as a dot, for chips and tight lists (DESIGN 4.6) */
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;background:var(--c1);box-shadow:0 0 0 1px rgba(255,255,255,.14),var(--tile)}
+.kv.dated li{grid-template-columns:104px minmax(0,1fr)}
+/* A drop-down (D-42). Safari draws its own small grey one over our box until it is told not to; the arrow is then ours to draw. */
+select.inp,form[name=contact] select[name]{-webkit-appearance:none;appearance:none;padding-right:38px;background-repeat:no-repeat;background-size:7px 7px;background-position:calc(100% - 21px) 50%,calc(100% - 15px) 50%;
+  background-image:linear-gradient(45deg,transparent calc(50% - 1px),var(--mute) 0 calc(50% + 1px),transparent 0),linear-gradient(-45deg,transparent calc(50% - 1px),var(--mute) 0 calc(50% + 1px),transparent 0)}

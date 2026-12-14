@@ -19,7 +19,8 @@
     if (new URLSearchParams(loc.search).has("me")) { localStorage.setItem("umami.disabled", "1"); loc.replace("/me"); return; }
     me = !!localStorage.getItem("umami.disabled");
   } catch (e) { }
-  var later = function (f) { d.prerendering ? d.addEventListener("prerenderingchange", f, { once: true }) : f(); };   // a pre-rendered page counts only once it is shown
+  // a pre-rendered page counts only once it is shown
+  var later = function (f) { d.prerendering ? d.addEventListener("prerenderingchange", f, { once: true }) : f(); };
   /* Each address is written out where it is loaded, on purpose: check N18 reads ".src = <address>" to prove the page
      loads from nowhere but this site and these two hosts. A helper that took the address as an argument would hide it. */
   if (!me && LIVE) later(function () {
@@ -37,9 +38,11 @@
   var area = function (el) { var s = el.closest("details[id],section[id]"); return s ? s.id : "page"; };
   var night = function (el) { var c = el.closest("[data-date]"); return c ? c.getAttribute("data-date") : ""; };
   var host = function (el) { try { return new URL(el.href).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
-  var own = function (el) { return txt(el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : el); };   // a link's own words, without a small tag inside it
+  // a link's own words, without a small tag inside it
+  var own = function (el) { return txt(el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : el); };
   var showOf = function (el) { var c = el.closest("[data-facts]"); return txt(c && c.querySelector('[data-fact="show"],[data-fact="title"]')) || own(el); };
-  var show = d.body.getAttribute("data-show");   // a show's own page (also /wwhl and "holiday"): its taps are counted as v1's show pages counted them
+  // a show's own page (also /wwhl and "holiday"): its taps are counted as v1's show pages counted them
+  var show = d.body.getAttribute("data-show");
   var PROPS = {
     calendar_add: function (el) { return { app: el.getAttribute("data-app") }; },
     nav: function (el, h) { return { to: h.replace("#", "") || "top" }; },
@@ -49,14 +52,17 @@
     peacock: function (el) { return show ? { show: show, area: "show_page" } : { show: showOf(el), area: area(el), night: night(el) }; },
     show_page_nav: function (el) { return { from: show, to: txt(el) }; },
     show_link: function (el) { return { show: own(el), area: area(el) }; },
-    tiktok_click: function () { },   // /about: v1 sent the name alone
-    feed_click: function (el, h) { return { file: h }; },   // /developers: which feed file
+    // /about: v1 sent the name alone
+    tiktok_click: function () { },
+    // /developers: which feed file
+    feed_click: function (el, h) { return { file: h }; },
   };
   d.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-track],a");
     if (!el) return;
     var name = el.getAttribute("data-track"), h = el.getAttribute("href") || "";
-    if (name === "row_open") {   // 1. rows: tap anywhere on the row to open or close it
+    // 1. rows: tap anywhere on the row to open or close it
+    if (name === "row_open") {
       var open = el.getAttribute("aria-expanded") !== "true";
       el.setAttribute("aria-expanded", String(open));
       if (open) track(name, { show: showOf(el), night: night(el), tonight: night(el) === window.ctToday });
@@ -66,7 +72,8 @@
     if (!name && h && h.charAt(0) !== "#") track("outbound", { host: host(el), area: area(el) });
     /* view_switch, past_toggle and section_open are reported by the code that makes the change, once it is real */
   });
-  d.addEventListener("toggle", function (e) {   // toggle does not bubble, so it is caught on the way down
+  // toggle does not bubble, so it is caught on the way down
+  d.addEventListener("toggle", function (e) {
     var t = e.target;
     if (t.open && t.getAttribute && t.getAttribute("data-track") === "section_open") track("section_open", { id: t.id });
   }, true);
@@ -102,7 +109,8 @@
     fetch("/version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
       v = v.trim();
       if (!/^[0-9a-f]{12}$/.test(v) || v === BUILD) return;
-      try { if (sessionStorage.getItem("ctReloadFor") === v) return; sessionStorage.setItem("ctReloadFor", v); } catch (e) { return; }   // no storage: never reload by itself
+      // no storage: never reload by itself
+      try { if (sessionStorage.getItem("ctReloadFor") === v) return; sessionStorage.setItem("ctReloadFor", v); } catch (e) { return; }
       var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash);
     }).catch(function () { });
   };
@@ -126,9 +134,14 @@
 
   // ---- 5. More: the footer's links, lifted into a sheet ----
   /* More is a real link to the footer's links (#menu). Where the browser has popovers, a tap lifts that same list
-     into a sheet instead: Esc or a tap outside closes it, and the list goes back to the footer. Nothing is copied. */
-  var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went;
+     into a sheet instead: Esc or a tap outside closes it, and the list goes back to the footer. Nothing is copied.
+     Where the focus goes follows the hand that opened it (D-42). From the keyboard: the first link, and back to More at the
+     end, each with its ring. From a finger or a mouse: the sheet itself, and back to More, neither with a ring (data-tap,
+     until the next key is pressed). Safari rings whatever a script focuses, even after a tap: that drew the blue outline on "Shows". */
+  var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went, keys = 1;
   if (more && mb && more.showPopover) {
+    d.addEventListener("pointerdown", function () { keys = 0; }, true);
+    d.addEventListener("keydown", function () { keys = 1; mb.removeAttribute("data-tap"); }, true);
     mb.addEventListener("click", function (e) {
       e.preventDefault();
       // A tap on More while the sheet is open is a tap outside the sheet, so the browser has just closed it: leave it closed.
@@ -139,10 +152,11 @@
     more.addEventListener("toggle", function (e) {
       var open = e.newState === "open";
       mb.setAttribute("aria-expanded", String(open));
-      if (open) return more.querySelector("a").focus();
+      if (open) { if (!keys) more.tabIndex = -1; return (keys ? more.querySelector("a") : more).focus({ preventScroll: true }); }
       // closed: the list is plain footer links again. The keyboard goes back to More, unless a link in the sheet was followed.
       shut = e.timeStamp; more.removeAttribute("popover");
-      if (!went && more.contains(d.activeElement)) mb.focus();
+      if (!went && more.contains(d.activeElement)) { if (!keys) mb.setAttribute("data-tap", ""); mb.focus({ preventScroll: true }); }
+      more.removeAttribute("tabindex");
       went = 0;
     });
     more.addEventListener("click", function () { if (more.popover) { went = 1; more.hidePopover(); } });

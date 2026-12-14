@@ -159,6 +159,8 @@ process.stdout.write(JSON.stringify(out));""", ROOT], capture_output=True, text=
         self.assertEqual(r.returncode, 0, r.stderr[-300:])
         for pair, neon in json.loads(r.stdout).items():
             by_pair.setdefault(pair, neon)
+        # "Holiday weeks" on the radar wears the holiday page's own pair (D-42)
+        by_pair[re.search(r'<body class="holiday[^>]*style="(--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6})"', read("src", "pages", "holiday.html")).group(1)] = ""
         for st in styles:
             m = re.fullmatch(r"(--c1:#[0-9a-f]{6};--c2:#[0-9a-f]{6})(?:;--n1:(#[0-9a-f]{6}))?", st)
             self.assertTrue(m, st)

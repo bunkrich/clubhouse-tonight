@@ -436,8 +436,8 @@ class UtilityPageFacts(Two):
     def test_06_a_difference_made_on_purpose_that_is_no_longer_there(self):
         probs = self.tamper("about.html", lambda s: s.replace('<meta property="og:site_name" content="Clubhouse Tonight">', "", 1))
         self.said("About: og:site_name, listed as added on purpose, was not added", probs, r"head: <meta og:site_name> is listed as a difference made on purpose and no longer differs")
-        probs = self.tamper("widget.html", lambda s: s.replace('<p class="note">Times are Eastern. Not affiliated with Bravo, NBCUniversal, Peacock or Scriptable.</p>\n', "", 1))
-        self.said("Widget: the sentence moved up from v1's footer is missing", probs, r"^widget\.html: facts differ: v2's page no longer says 'Times are Eastern\. Not affiliated with Bravo, NBCUniversal, Peacock or', which is listed as a difference made on purpose")
+        probs = self.tamper("widget.html", lambda s: s.replace('<p class="note">Not affiliated with Scriptable.</p>\n', "", 1))
+        self.said("Widget: the sentence kept from v1's footer is missing", probs, r"^widget\.html: facts differ: v2's page no longer says 'Not affiliated with Scriptable\.', which is listed as a difference made on purpose")
 
     def test_07_the_widget_code(self):
         probs = self.tamper("widget.html", lambda s: s.replace("const FEED = ", "const  FEED = ", 1))

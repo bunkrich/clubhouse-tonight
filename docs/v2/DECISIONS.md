@@ -441,6 +441,36 @@ Brent, in chat: yes to making "100s on the live domain" an official cutover rule
 - **Weight.** The homepage went from 41,523 to 41,609 bytes compressed (391 left of 42,000).
 - **Still open.** Brent's check on his iPhone, in light and dark, after which the Notion task can be ticked. The real-iPhone Safari pass (D-38) as a whole is still open.
 
+### D-42. The consistency pass: one set of spacing, statuses and surfaces (Dec 13, 2026)
+
+Brent used the Afterglow preview on his iPhone and handed over one list of findings ("Afterglow Final Design Consistency Pass", written up from his notes by ChatGPT and pasted by him). It asks for a consistent site, "not another redesign". This entry says what the list settles, what it replaces, and which details are Claude's and still his to judge.
+
+**What the list asks for, in short.** Shared spacing and component tokens; section headings that line up with the words in their cards; more room inside cards; a full-width day strip; a quieter Peacock line for what is coming; a gentle gradient when a row opens; one trailer component; no blue outline or flash on More; an Extras menu like More in place of the sideways row; coloured Confirmed and Reported pills; cards that open their show's page; a guest-first WWHL page; one footer. It keeps the Tonight card, the More sheet's look, the show pages' direction, the data, and the glow rule (D-30).
+
+**What it replaces.**
+
+| Before | Now |
+|---|---|
+| The coming pill: neutral grey glass (D-36, DESIGN 4.2) | Plain words beside an empty gold ring. The gold dot fills in when the episode is out |
+| On Coming up a status is a shape, not a colour (Brent, Dec 11; D-39) | One set of coloured pills on every page: mint Confirmed, sky Reported, rose Unconfirmed, grey Listing. The word is always there |
+| "Holiday weeks" on the radar stays plain (step 8) | It wears the holiday page's red and tree, so its words line up with the others |
+| The other nights' rows have the Tonight card's padding (D-41) | More: 18 px at the side, 17 px above and below, 12 px apart |
+| Two headings are inset by hand (D-41) | Every section heading is, by one rule |
+| The Extras pages' row of links that scrolls sideways (phase 4A; polished in D-40) | A button that names the page, and a menu |
+| The non-affiliation line repeated above the footer on /about, /developers and /widget | Said once, in the footer. /widget still names Scriptable, which the footer does not |
+
+**Claude's choices inside the list, for Brent to judge on the preview.** None of these was asked for by name:
+
+1. Sky blue for Reported (`--rep`). Amber was free but too close to Peacock gold.
+2. The empty gold ring as the sign for "coming to Peacock".
+3. Opening a row slides its own colour across to the far edge (0.7 s) instead of adding a new gradient.
+4. The trailer tile names the site it opens, because the Wife Swap "trailer" is an article on bravotv.com with the video in it. It has a film strip, not a play triangle: the triangle is Watch on Peacock's alone (D-34).
+5. A radar card for a show with no page of its own opens its Watch guide in Extras. Summer House and Married to Medicine have neither, so those cards open nothing.
+6. The Extras menu button sits at the right end of the top bar.
+7. The top of a show page is one flat tint (22% of the show's colour in light, 32% in dark) from the status bar to the foot of the top bar, with no line under it.
+
+**Not done, on purpose.** Recaps stay a separate proposal: nothing new is fetched, written by AI or loaded from another service. Headings keep `main`'s capitals until cutover, because parity compares the words.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

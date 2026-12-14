@@ -4,8 +4,14 @@
    (.row, .sp, .tl) can never restyle another page's own part with the same name (Afterglow step 4).
    Day cards are one column, or a 7-day strip from 1440 px. Never anything in between. */
 /* ---------- the schedule: day cards and rows ---------- */
-.days{display:grid;gap:14px}
-.day{padding:4px 10px 14px}                                   /* rows sit 10px in; the heading lines up with the text inside them (17px) */
+.days{display:grid;gap:var(--gap)}
+/* the page's top: the heading, the line under it, then what changes the nights below ("Past 7 days" / "Back to tonight"),
+   always at the left. From 900px the button sits beside the heading (D-42) */
+.viewbar{display:grid;justify-items:start;margin-top:8px}
+.viewbar .title{margin:0}
+.viewbar .btn{margin-top:14px}
+@media (min-width:900px){.viewbar{grid-template-columns:auto 1fr;align-items:center}.viewbar .btn{grid-area:1/2;margin:0 0 0 18px}.viewbar .lede{grid-column:1/-1}}
+.day{padding:4px 10px 14px}                                   /* rows sit 10px in */
 .day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 7px 0}
 .day h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
@@ -48,7 +54,10 @@
 .tx span{position:absolute;white-space:nowrap}
 .pkl{display:flex;align-items:center;gap:8px;margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
 /* ---------- the day strip: phones and tablets (from 1440 px the 7 cards are the strip) ---------- */
-.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
+/* it runs edge to edge, so the dates slide off both sides of the screen; at rest the first and last line up with the cards.
+   overflow hidden up and down: a finger can only move it sideways. The 4px above and below leave room for the focus ring */
+.strip{display:flex;gap:6px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;position:relative;margin:-4px calc(var(--gr)*-1) -4px calc(var(--gl)*-1);padding:4px var(--gr) 4px var(--gl)}
+@media (min-width:900px){.strip{margin:-4px;padding:4px}}
 .strip::-webkit-scrollbar{display:none}
 .strip>:first-child{margin-left:auto}.strip>:last-child{margin-right:auto}
 .dt{flex:0 0 45px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase}
@@ -69,15 +78,14 @@
    The row wears a wash of the show's colour that fades from left to right, and its panel opens inside it.
    The bar is the button's ::before; the time is moved in front of it (order). The Peacock view's row (step 5) has
    no time and no bar: its icon sits at the left. */
-.row{margin-top:10px;border:1px solid var(--rline);border-radius:18px;background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
-.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:62px 3px minmax(0,1fr) 18px;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 12px 9px 16px;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row{--rp:16px;margin-top:10px;border:1px solid var(--rline);border-radius:var(--r2);background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:62px 3px minmax(0,1fr) 18px;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 12px 9px var(--rp);border-radius:inherit;cursor:pointer}
 .row>button::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1)}
 .row>button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .row .tm{order:-1;justify-self:start;display:grid;justify-items:center}
 .row .tm.w{justify-self:center}                               /* a word in place of a time ("TBA") is centred in the column */
 .tm .ap{font-size:11px;font-weight:650}
 /* the show's icon: above the time on the Tonight card and in an open row; a closed row in the week has none */
-.spr{position:absolute;width:0;height:0}
 .si{display:none;width:20px;height:20px;margin-bottom:5px;fill:none;stroke:color-mix(in srgb,var(--c1) var(--icm),#000);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .big .si,[aria-expanded=true] .si{display:block}
 .what{display:block}
@@ -90,10 +98,13 @@
 .row .chev{width:18px;height:18px;color:var(--mute)}
 /* A row opens and closes smoothly: its panel grows from nothing and shrinks back (where the browser can animate to
    "auto"; elsewhere it simply appears). The row you tapped never moves: the extra room an open row gets is below it. */
-.row{transition:margin-bottom .35s var(--ease)}
-.row:has(>[aria-expanded=true]){margin-bottom:18px}
-.panel{display:none;height:0;opacity:0;padding:0 16px;overflow:clip;overflow-clip-margin:8px;transition:height .35s var(--ease),padding .35s var(--ease),opacity .25s var(--ease),display .35s allow-discrete}
-[aria-expanded=true]+.panel{display:block;height:auto;opacity:1;padding:4px 16px 16px}
+/* As it opens, the wash of the show's colour slides across the row to its far edge, and back as it closes (D-42). Only where the
+   wash ends moves (--wstop), never how strong it starts, so every word keeps the contrast N20 measures. */
+@property --wstop{syntax:"<percentage>";inherits:true;initial-value:50%}
+.row{transition:margin-bottom .35s var(--ease),--wstop .7s var(--ease)}
+.row:has(>[aria-expanded=true]){margin-bottom:18px;--wstop:100%}
+.panel{display:none;height:0;opacity:0;padding:0 var(--rp);overflow:clip;overflow-clip-margin:8px;transition:height .35s var(--ease),padding .35s var(--ease),opacity .25s var(--ease),display .35s allow-discrete}
+[aria-expanded=true]+.panel{display:block;height:auto;opacity:1;padding:4px var(--rp) var(--rp)}
 @starting-style{[aria-expanded=true]+.panel{height:0;opacity:0;padding-block:0}}
 /* opening a row (Brent, Dec 12): the show's icon turns in and flares in its colour as it lands, with no overshoot; in
    the Bravo view the space it takes above the time grows, so the time glides up instead of hopping. The panel's lines
@@ -109,15 +120,12 @@
 @keyframes rise{from{opacity:0;translate:0 6px}}
 .panel .full{font-weight:700;margin-bottom:4px}
 .panel p{font-size:13px;line-height:1.5;color:var(--mute);max-width:64ch}
-/* On a wash, a see-through pill and a coloured link lose contrast (N20). So in a row a pill sits on a solid fill with
-   its tint on top, and a text link is a small pill in the show's colour with plain words. */
-.row .st,.row .pk:not(.live){background:var(--solid);box-shadow:inset 0 0 0 9em var(--track)}
-.row .st.ok{box-shadow:inset 0 0 0 9em var(--ok-bg)}
-.row .pk:not(.live){box-shadow:inset 0 0 0 9em var(--card2)}
+span.dot{display:none}                                        /* the " · " between the season pill and the title: in the page's words, not drawn */
+/* On a wash a coloured link loses contrast (N20), so in a row a text link is a small pill in the show's colour with plain words. */
 .row .txt{min-height:30px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);background:color-mix(in srgb,var(--c1) 14%,transparent);font-size:12.5px;font-weight:650;color:var(--ink);text-decoration:none}
 /* a row's actions are small pills, 30px tall with a 44px tap area: Show page, and the Peacock pill (step 5). Watch keeps its gold and its soft glow */
-.row .pk{min-height:30px;padding:0 12px;gap:6px;font-size:12.5px}
-.row .txt::after,.row .pk::after{content:"";position:absolute;inset:-7px 0}
+.row .pk{min-height:30px;font-size:12.5px}.row .pk.live{padding:0 12px;gap:6px}
+.row .txt::after,.row .pk::after{content:"";position:absolute;inset:-8px 0}
 /* the Peacock line in an open Peacock row: the small gold dot, secondary text */
 .gd{display:block;font-size:12.5px;line-height:1.4}                 /* a block, so the dot stays with the first word when the line wraps */
 .gd::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:1px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
@@ -128,14 +136,19 @@
 .row>button>.si{display:block;width:24px;height:24px;margin:0}
 /* the Tonight card, on a night with fewer than 4 shows: the tall row */
 .big .row{border-radius:22px;--ws:26%}
-.big .row>button{min-height:92px;padding:14px 12px 14px 16px}
+.big .row>button{min-height:92px;padding:14px 12px 14px var(--rp)}
 .big .what b{font-size:16px}.big .what b.ln{font-size:15px}
 .big .et{font-size:13px;margin-top:4px}
-/* phones (D-41, Brent's iPhone, Dec 13): the other nights' cards come out to a 10px gutter, and their rows get the Tonight card's
-   inner padding with the room that frees. The Tonight card itself is unchanged. */
-@media (max-width:599.98px){
-  .day:not(.now){margin-inline:-6px}
-  .day:not(.now) .row>:is(button,.rb){min-height:64px;padding:14px 12px 14px 16px}
+/* The other nights (D-41, D-42, from Brent's iPhone). Their rows get more room than the Tonight card's, 12px apart, and the day's name
+   and date start and end where the words in the rows do. On a phone the cards come out to a 10px gutter to pay for it.
+   The Tonight card itself is unchanged. */
+@media (max-width:599.98px){.day:not(.now){margin-inline:-6px}.live-tag{display:flex;margin:4px 0 0}}
+@media (max-width:1439.98px){
+  .day:not(.now){padding-bottom:12px}
+  .day:not(.now)>header{padding:14px calc(var(--rp) + 3px) 2px}
+  .day:not(.now),.day:not(.now) .row{--rp:18px}
+  .day:not(.now) .row{margin-top:var(--gap2)}
+  .day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}
 }
 @media (prefers-color-scheme:dark){
   .row>button::before{box-shadow:0 0 10px var(--c1)}
@@ -147,7 +160,7 @@
 @keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media (min-width:600px){.day{padding:6px 16px 16px}}
 /* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
-.split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sep);margin-top:var(--sep)}
 @media (min-width:900px) and (max-width:1439.98px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}.split>aside{margin-top:0}}
 @media (min-width:1440px){
   .days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:12px}
@@ -168,10 +181,10 @@
   .what b,.big .what b{font-size:15px}
   .row .chev{width:16px;height:16px}
   .panel{padding:2px 11px 10px}
-  .split>aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:14px;margin-top:14px;align-items:start}.split>aside>.a2{grid-column:2;grid-row:1/span 2}
+  .split>aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:var(--sep) var(--gap);align-items:start}.split>aside>.a2{grid-column:2;grid-row:1/span 2}
 }
 /* weekly lineup */
-.lu{padding:4px 18px}
+.lu{padding:4px var(--pad)}
 .lu-day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:12px 0;border-top:1px solid var(--line)}
 .lu-day:first-child{border-top:0}
 .lu-day>b{font-size:14px;font-weight:700;color:var(--mute);padding-top:6px}
@@ -187,43 +200,47 @@
 .lu-none{font-size:14px;color:var(--mute);padding-top:6px}
 @media (min-width:1440px){
   .lu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0}
-  .lu-day{display:block;border-top:0;border-left:1px solid var(--line);padding:16px 14px}.lu-day:first-child{border-left:0}
+  .lu-day{display:block;border-top:0;border-left:1px solid var(--line);padding:16px 14px}.lu-day:first-child{border-left:0;padding-left:var(--pad)}
   .lu-day>b{display:block;padding:0 0 8px}
   .lu-it{padding:8px 0}.lu-it .nm,.lu-it .nt{grid-column:1/-1}.lu-it .pk{grid-row:1}
 }
 /* premieres */
-.prem{padding:18px}
-.prem>header{display:flex;gap:12px;align-items:center}
+.prem{padding:var(--pad)}
+.prem>header{display:flex;gap:14px;align-items:center}
 .prem h3{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
 .prem h3 .shl{color:inherit;font-weight:inherit}
 .prem .when{font-size:14px;color:var(--mute);margin-top:2px}
-.count{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .count div{background:var(--track);border-radius:14px;padding:10px 6px;text-align:center}
 .count b{display:block;font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
 .count span{font-size:12px;color:var(--mute);font-weight:600}
 @media (prefers-color-scheme:dark){.count b{color:var(--c1,var(--ink));text-shadow:0 0 10px color-mix(in srgb,var(--c1,transparent) 45%,transparent)}}
-.premgrid{display:grid;gap:14px}
+.premgrid{display:grid;gap:var(--gap)}
 @media (min-width:1440px){.premgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .count.c2{grid-template-columns:repeat(2,1fr)}
-.folds{display:grid;gap:10px}
-.premgrid+.folds{margin-top:14px}
+.folds{display:grid;gap:var(--gap)}
+.premgrid+.folds{margin-top:var(--gap)}
 .lbl>.folds{margin-top:14px}
-@media (min-width:900px){.lbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}.lbl>.folds{margin-top:0}}
+@media (min-width:900px){.lbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:start}.lbl>.folds{margin-top:0}}
 .links li{border-top:1px solid var(--line)}.links li:first-child{border-top:0}
 .links a{display:flex;align-items:center;min-height:46px;font-size:15px;text-underline-offset:3px;text-decoration-color:var(--line2)}
 .fold .fi{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}
 /* calendar card */
-.cal{padding:18px}
-#calh,#comh{padding-left:19px}                            /* these two headings start where the words in their card do: 18px padding + the 1px edge (D-41) */
+.cal{padding:var(--pad)}
 .cal p{font-size:15px;color:var(--mute)}
 .cal .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.split>aside h2.sec{margin:8px 0 14px}
+.split>aside h2.sec{margin-bottom:14px}
 .cal .btns button{grid-column:1/-1}
 /* ---------- added in Phase 2: things the mockups did not draw ---------- */
 .lu-it>*{grid-column:1}                                       /* a slot with no Peacock button still stacks in one column */
 .tm .on{display:flex}                                         /* "On now" sits under the time */
-.chips#covered{padding:4px 0 10px}
-.prem .acts{margin-top:12px}
+.chips#covered{padding:4px 0 6px}
+.prem .acts{margin-top:14px}.prem .when .st{margin-top:5px}
+/* the trailer link (trailer() in src/build/page.js): one quiet tile, full width, that says what it opens and where */
+.trl{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 var(--pad2);border:1px solid var(--line);border-radius:var(--r2);background:var(--track);font-size:15px;font-weight:650;text-decoration:none;transition:border-color .25s}
+.trl:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent)}
+.trl::after{content:attr(data-on) " ↗";margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
+.trl .si{display:block;margin:0}
 .cal .inp{margin-top:8px}
 /* ---------- Afterglow step 7: the states (DESIGN 4.5) ----------
    On now: a stronger wash, the border in the show's colour, "On now" in the time's place, the icon pulsing, the ring at
@@ -266,8 +283,8 @@ body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with sh
 @media (prefers-reduced-transparency:reduce){:root{--rbase:var(--solid);--card2:var(--solid);--pill:var(--solid)}}
 /* Afterglow step 8: Coming up (Brent, Dec 11). A premiere card has the show page's 66 px date tile (the same rules as
    .dt in showpage.css; tests/test_coming.py holds the two together). A card about a show carries its icon and the
-   row's wash; every status here is a shape, not a colour, at the right of the card: a check mark for Confirmed, a solid
-   outline for Reported or Listing, a dashed outline for Unconfirmed. */
+   row's wash, with its status at the right. Where the site has a page for the show, the whole card opens it (.go): the name is
+   the link, stretched over the card, and the Source link sits on top of it, so neither is inside the other (D-42). */
 .pt{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;border-radius:18px;font-style:normal;line-height:1;text-transform:uppercase;color:var(--ink);
   background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 14%,#fff),color-mix(in srgb,var(--c1) 34%,#fff));box-shadow:inset 0 1px 0 #fff,0 8px 18px -10px rgba(40,20,90,.5)}
 .pt::before{content:attr(data-w);font-size:10.5px;font-weight:800;letter-spacing:.08em}
@@ -276,18 +293,32 @@ body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with sh
 .pt::after{content:attr(data-m);font-size:10.5px;font-weight:700;letter-spacing:.06em}
 @media (prefers-color-scheme:dark){.pt{color:#08051c;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 45%,#fff),var(--c1));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 22px -10px #000}}
 .pt{flex:none}
-#cf h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-#cf h3 .st{margin:2px 0 0;flex:none}
-#coming .st{background:none;border:1px solid color-mix(in srgb,var(--mute) 60%,transparent);color:var(--mute);padding:2px 8px}
-#coming .st.chk{border-style:dashed}
-#coming .st.ok{border-color:transparent;color:var(--ink);padding-inline:0}
-.sc{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--rline);border-radius:18px;
+.folds .ep h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0}
+.folds .ep h3 .st{margin:2px 0 0;flex:none}
+.sc{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;margin-top:var(--gap2);padding:var(--pad2);border:1px solid var(--rline);border-radius:var(--r2);
   background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
 .fold .in>.sc:first-child{border-top:1px solid var(--rline)}
 .sc>*{grid-column:2}
 .sc>.si{display:block;grid-column:1;grid-row:1/span 3;width:22px;height:22px;margin:1px 0 0}
-.sc+.ep:not(.sc){border-top:0}
-.sc .txt{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}   /* a link on a wash is ink, like a row's Show page pill (step 5): teal measured 3.7 to 1 on RHONY's light wash */
+.go{text-decoration:none}
+.go::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.go::after{content:" ›"/"";color:var(--mute)}
+.go:hover{text-decoration:underline;text-underline-offset:3px}
+.sc .acts{position:relative;justify-self:start;margin-top:0}
+/* After shows: the one running now leads with a dot in its show's colour; the others step back */
+.sc>.kv,.sc>.kv+p{grid-column:1/-1}
+.sc>.kv{margin-top:10px;border-top:1px solid var(--line)}
+.run{font-weight:650}.ep .run{color:var(--ink)}
+.run::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:color-mix(in srgb,var(--c1) var(--icm),#000)}
+.idle{--ws:9%}
+/* Recent premieres: the show's icon, its name over what premiered, the date at the right */
+.pl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:13px 0;border-top:1px solid var(--line);font-size:16px;font-weight:650;line-height:1.3;letter-spacing:-.015em}
+.pl li:first-child{border-top:0}
+.pl .si{display:block;width:22px;height:22px;margin:0}
+.pl .shl{color:inherit;font-weight:inherit}
+.pl small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.pl b{padding-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.folds .ep .txt{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}   /* a link on a wash is ink, like a row's Show page pill (step 5): teal measured 3.7 to 1 on RHONY's light wash */
 /* The Tonight card's rows: the wash drifts slowly (the rules' motion list). Only light moves; reduced motion stops it. */
 .big .row{background-size:180% 100%;animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{background-position:100% 0}}

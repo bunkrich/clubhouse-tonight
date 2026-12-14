@@ -794,7 +794,7 @@ class N20Contrast(Base):
     def test_the_show_row_is_measured_on_every_shows_wash(self):
         light, dark, hol_l, hol_d = output.tokens(self.site)
         rows = [r for r in output.contrast_pairs(light, dark, output.show_colours(self.site), hol_l, hol_d) if "show row" in r["what"] or "row's wash" in r["what"]]
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), 10)
         for r in rows:
             self.assertGreaterEqual(min(r["light"], r["dark"]), r["need"], r["what"])
         self.assertEqual([r["need"] for r in rows if "icon" in r["what"]], [output.AA_GRAPHIC])
@@ -825,7 +825,9 @@ class N20Contrast(Base):
         """In light a show's icon is its colour mixed towards black (--icm). At 100% it is the colour itself, on a wash of that colour."""
         with self.changed(self.T, self.token("icm", "100%")):
             said = output.contrast(self.site)
-            self.assertEqual(len(said), 3, said)             # step 3: the timeline's bars and the day strip's dots are drawn in the same colour
+            self.assertEqual(len(said), 5, said)             # step 3: the timeline's bars and the day strip's dots are drawn in the same colour; D-42: so are a chip's icon and a trailer's film strip
+            self.assertRegex(said.pop(0), self.ROW % ("Trailer link: the film strip on its tile \\(a graphic; lowest show\\)", "light", "3"))
+            self.assertRegex(said.pop(0), self.ROW % ("A show's icon on its chip \\(a graphic; lowest show\\)", "light", "3"))
             self.assertRegex(said[0], self.ROW % ("A show's icon on its own row's wash \\(a graphic; lowest show\\)", "light", "3"))
             self.assertRegex(said[1], self.ROW % ("Tonight card: a show's bar on the timeline \\(a graphic; lowest show\\)", "light", "3"))
             self.assertRegex(said[2], self.ROW % ("Day strip: a show's dot on a tile \\(a graphic; lowest show\\)", "light", "3"))
@@ -936,6 +938,12 @@ class N20Contrast(Base):
         with self.changed(self.T, self.token("time", "var(--ink)")):
             self.assertEqual(output.contrast(self.site), ["N20 src/ui/tokens.css: not a plain colour: var(--ink)"])
 
+    def test_a_width_is_not_a_theme(self):
+        """D-42 gave cards more padding from 600 px with a third :root block. Without the dark one, that block must not be read in its place."""
+        self.assertIn("@media (min-width:600px){:root{", output._read(self.site, self.T))
+        dark = output.tokens(self.site)[1]
+        self.assertEqual((dark["bg"], dark["pad"]), ("#08051c", "20px"))
+
     def test_no_dark_block(self):
         with self.changed(self.T, lambda s: s.replace(":root{", ":rootless{", 2).replace(":rootless{", ":root{", 1)):
             self.assertEqual(output.contrast(self.site), ["N20 src/ui/tokens.css needs a light :root block and a dark one"])
@@ -1043,11 +1051,11 @@ class N20Contrast(Base):
         self.assertEqual(len(banner), 1, "the one row the tokens cannot answer yet (its two colours live in the Extras stylesheet)")
         rows = [x for x in theirs["rows"] if x not in banner]
         mine = output.contrast_pairs(light, dark, [tuple(x) for x in shows], hol_l, hol_d, more_glows=["#00a7a0"])
-        later = [x for x in mine if x["what"].startswith("Countdown number")]
-        self.assertEqual(len(later), 1, "the one pair added after the mockups (D-23, Dec 10): their script does not have it")
+        later = [x for x in mine if x["what"].startswith(("Countdown number", "Status: Reported", "Trailer link:", "A show's icon on its chip"))]
+        self.assertEqual(len(later), 5, "added after the mockups: the countdown (D-23, Dec 10), Reported's own colour, the trailer link and a chip's icon (D-42)")
         mine = [x for x in mine if x not in later]
         row = [x for x in mine if "show row" in x["what"] or "row's wash" in x["what"]]
-        self.assertEqual(len(row), 9, "the show row's pairs (Afterglow step 2, D-30): the mockups have no such row, so their script has none of these")
+        self.assertEqual(len(row), 10, "the show row's pairs (Afterglow step 2, D-30; Reported is one of its own since D-42): the mockups have no such row, so their script has none of these")
         mine = [x for x in mine if x not in row]
         card = [x for x in mine if x["what"].startswith(("Tonight card:", "Day strip:"))]
         self.assertEqual(len(card), 4, "the Tonight card's pill and timeline and the day strip (Afterglow step 3, D-31): the mockups have none of them")
@@ -1056,15 +1064,23 @@ class N20Contrast(Base):
         self.assertEqual(len(bar), 5, "the tab bar, the More sheet and the logo's coloured word (Afterglow step 4, D-32): the mockups have none of them")
         mine = [x for x in mine if x not in bar]
         self.assertEqual(len(mine), len(rows))
-        heading = 0
+        heading = moved = 0
         for a, b in zip(mine, rows):
             self.assertEqual(a["need"], b["need"], a["what"])
+            if a["what"] == "Status: Listing":                # D-42: also measured on the solid fill a pill has now, so ours is never the easier number
+                moved += 1
+                self.assertLessEqual((a["light"], a["dark"]), (b["l"] + 1e-9, b["d"] + 1e-9), a["what"])
+                continue
+            if a["what"].startswith("Peacock: the coming line"):   # D-42: plain words on the page or a card; the mockups' was a pill with a fill
+                moved += 1
+                self.assertTrue(b["what"].startswith("Peacock: coming pill"), b["what"])
+                continue
             self.assertAlmostEqual(a["light"], b["l"], places=9, msg=a["what"])
             if a["what"].startswith("Tonight heading"):       # in dark the heading wears its shows' colours now (step 3); the mockups' was pink to violet
                 heading += 1
                 continue
             self.assertAlmostEqual(a["dark"], b["d"], places=9, msg=a["what"])
-        self.assertEqual(heading, 2)
+        self.assertEqual((heading, moved), (2, 2))
         tiles = output.tile_pairs([tuple(x) for x in shows], light["badge-ink"])
         self.assertEqual([t["code"] for t in tiles], [t["code"] for t in theirs["tiles"]])
         for a, b in zip(tiles, theirs["tiles"]):
@@ -1269,9 +1285,8 @@ class N08Events(Home):
 
 class N17JavaScriptOff(Home):
     def row(self, s):
-        """The first episode row of the built page, whole."""
-        a = s.index('<div class="row"')
-        b = s.index('<div class="row"', a + 1)
+        """The first episode row of the built page, whole. A page built while its show is on the air marks that row (.onair)."""
+        a, b = [m.start() for m in re.finditer(r'<div class="row[ "]', s)][:2]
         return s[a:b]
 
     def test_a_row_missing_from_the_built_page(self):

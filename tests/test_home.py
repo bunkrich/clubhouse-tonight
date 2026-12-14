@@ -120,7 +120,7 @@ class TheBuiltPage(unittest.TestCase):
         self.assertEqual(skipped(levels), [])
         days = re.findall(r'<article class="day[^>]*><header><h([1-6])>', PAGE)
         self.assertEqual(days, ["2"] * 7, "a day's name sits right under the page's heading")
-        items = re.findall(r'<div class="ep" data-facts="[a-z]+"[^>]*><h([1-6])>', PAGE)
+        items = re.findall(r'<div class="ep[^"]*" data-facts="[a-z]+"[^>]*>(?:<svg.*?</svg>)?<h([1-6])>', PAGE)
         self.assertGreater(len(items), 5)
         self.assertEqual(set(items), {"3"}, "an item inside a fold sits under its section's <h2>")
 
@@ -152,15 +152,16 @@ class TheBuiltPage(unittest.TestCase):
 
     def test_the_page_keeps_clear_of_the_notch_and_the_bar_reaches_the_top(self):
         """The page asks for the whole screen (viewport-fit=cover), so the styles must leave room on all four sides. The top bar
-        starts in the page colour, which is the colour a phone paints behind its status bar, so the two read as one (D-23)."""
+        starts in the colour the strip behind the status bar has (--top), so the two read as one (D-23, D-42)."""
         self.assertIn("viewport-fit=cover", PAGE)
         css = read(FOLDER, "assets", "site.css")
         rule = lambda sel: re.search(r"(?:^|})" + re.escape(sel) + r"\{([^}]*)\}", css).group(1)
         self.assertIn("padding-top:env(safe-area-inset-top)", rule(".bar"))
-        self.assertIn("linear-gradient(var(--bg),transparent)", rule(".bar::before"))   # the bar's glass is a layer of its own since Afterglow step 4
+        self.assertIn("linear-gradient(var(--top),transparent)", rule(".bar::before"))   # the bar's glass is a layer of its own since Afterglow step 4
         self.assertIn("position:sticky;top:0", rule(".bar"))
         for side in ("left", "right"):
-            self.assertIn("env(safe-area-inset-%s)" % side, rule(".wrap"))
+            self.assertRegex(css, r"--g%s:max\(var\(--edge\),env\(safe-area-inset-%s\)\)" % (side[0], side), "the gutter is the notch's inset where that is wider")
+            self.assertIn("var(--g%s)" % side[0], rule(".wrap"))
         self.assertIn("env(safe-area-inset-bottom)", rule(".foot"))
 
     def test_countdown_numbers_glow_in_dark_only(self):
@@ -181,8 +182,17 @@ class TheBuiltPage(unittest.TestCase):
         for word in ("Brent", "Unkrich", "ibe coded", "Claude", "Designed and built"):
             self.assertNotIn(word, foot)
         self.assertIn("Not affiliated with Bravo, NBCUniversal or Peacock", foot)
-        self.assertIn('<a href="https://www.tvmaze.com">TVmaze</a> (CC BY-SA)', foot)
+        self.assertIn('<a href="https://www.tvmaze.com">TVmaze</a>', foot)
+        self.assertIn('<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>', foot, "the licence asks for its own link (D-42)")
         self.assertIn('<a href="/about">About</a>', foot)
+
+    def test_the_disclaimer_the_clock_and_the_credit_are_said_once(self):
+        """D-42: one footer says who we are not, which clock the times are on and where the data comes from; no page says it twice."""
+        for f in ("index.html", "about.html", "widget.html", "developers.html", "wwhl.html", "holiday-schedule.html", "extras/index.html"):
+            words = re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", read(ROOT, *f.split("/")), flags=re.S))
+            self.assertEqual(words.count("Not affiliated with Bravo"), 1, f)
+            if not f.startswith("extras/"):            # an Extras page also credits the exact data it took (episode counts, a season's synopses)
+                self.assertEqual(words.count("CC BY-SA"), 1, f)
 
     def test_no_pictures_and_no_fonts_from_anywhere(self):
         """PLAN 2.7: no logos or cast photos, and nothing loaded from another site."""

@@ -24,6 +24,7 @@ const tpl = n => read(n).replace(/<!--[\s\S]*?-->\n?/g, "");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const style = files => `<style>${files.map(f => assets.css(read(f))).join("").trim()}</style>`;
 const script = f => assets.js(read(f)).trim();
+const CARDS = "../ui/show.css";   // sections in cards: shared with the show pages and Extras, and kept off the homepage (src/build/assets.js)
 const SITE = "https://clubhousetonight.com";
 const SPEC = '<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/me"}},{"not":{"href_matches":"/*\\\\.*"}}]},"eagerness":"moderate"}]}</script>';
 const PLUS = '<svg class="plus" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -53,11 +54,11 @@ ${p.robots ? `<meta name="robots" content="${p.robots}">\n` : ""}<meta name="col
 ${p.css && p.css.length ? style(p.css) + "\n" : ""}${p.robots ? "" : `<script src="/assets/site.js?v=${p.build}" defer></script>\n`}</head>`;
 }
 
-const shell = () => ({ header: page.header({ area: "tonight" }), footer: page.footer(), spec: SPEC });
+const shell = at => ({ header: page.header({ area: "tonight" }), footer: page.footer({ at }), spec: SPEC });
 
 function about(o) {
-  return page.fill(tpl("about.html"), Object.assign(shell(), {
-    head: head({ build: o.build, slug: "about", title: "About & Contact · Clubhouse Tonight", og: "About Clubhouse Tonight", css: ["about.css"],
+  return page.fill(tpl("about.html"), Object.assign(shell("/about"), {
+    head: head({ build: o.build, slug: "about", title: "About & Contact · Clubhouse Tonight", og: "About Clubhouse Tonight", css: [CARDS, "about.css"],
       desc: "Clubhouse Tonight is a free, fan-made guide to what's new on Bravo each night, checked every morning against official sources. Send a schedule fix or an idea.",
       ogdesc: "About Clubhouse Tonight, a free fan-made guide to new Bravo episodes, WWHL guests and Peacock drops. Send a schedule fix or say hello." }),
     script: script("about.js"),
@@ -67,8 +68,8 @@ function about(o) {
 /** /widget. The code in the box is widget.js itself, every byte (PLAN 2.7.4): only the five characters HTML needs
     escaped are, and a browser hands the same text back. The build's check N23 and the parity script both compare it. */
 function widget(o) {
-  return page.fill(tpl("widget.html"), Object.assign(shell(), {
-    head: head({ build: o.build, slug: "widget", title: "Bravo Schedule iPhone Widget · Clubhouse Tonight", og: "Clubhouse Tonight iPhone widget", css: ["docs.css"],
+  return page.fill(tpl("widget.html"), Object.assign(shell("/widget"), {
+    head: head({ build: o.build, slug: "widget", title: "Bravo Schedule iPhone Widget · Clubhouse Tonight", og: "Clubhouse Tonight iPhone widget", css: [CARDS, "docs.css"],
       desc: "Put tonight's Bravo lineup, WWHL guests or Peacock drops on your iPhone home screen with a free widget. Setup takes two minutes.",
       ogdesc: "A free iPhone home-screen widget that shows the next new Bravo episodes or Peacock drops at a glance." }),
     code: esc(fs.readFileSync(path.join(o.root || ".", "widget.js"), "utf8")), script: script("widget.js"),
@@ -78,8 +79,8 @@ function widget(o) {
 /** /developers. o.weekly is the build's list of the weekly Markdown files that exist: [[file, name], ...]. */
 function developers(o) {
   if (!o.weekly || !o.weekly.length) throw new Error("the developers page was given no weekly Markdown files to list");
-  return page.fill(tpl("developers.html"), Object.assign(shell(), {
-    head: head({ build: o.build, slug: "developers", title: "Free Bravo Schedule API (JSON) · Clubhouse Tonight", og: "Free Bravo schedule data · Clubhouse Tonight", css: ["docs.css"],
+  return page.fill(tpl("developers.html"), Object.assign(shell("/developers"), {
+    head: head({ build: o.build, slug: "developers", title: "Free Bravo Schedule API (JSON) · Clubhouse Tonight", og: "Free Bravo schedule data · Clubhouse Tonight", css: [CARDS, "docs.css"],
       desc: "Free Bravo schedule API: JSON feed of new episodes, WWHL guests and Peacock drops, an episode archive, and weekly Markdown for subreddit mods. CORS on, no key.",
       ogdesc: "A free, CORS-enabled JSON feed of new Bravo episodes, WWHL guests and Peacock drops, plus copy-paste Markdown for Reddit weekly threads." }),
     weekly: o.weekly.map(w => `<a class="chip" href="/${esc(w[0])}" data-track="feed_click">${esc(w[1])}</a>`).join(""),
@@ -111,7 +112,7 @@ function beta(o) {
     `<h3>${esc(r.title)}</h3><p>${esc(r.body)}</p><details><summary>${PLUS}Check the receipt</summary><p>${esc(r.detail)}</p>` +
     `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.source)}</a></details></article>`;
   return page.fill(tpl("beta.html"), {
-    head: head({ build: o.build, robots: "noindex,nofollow,noarchive", title: "The Receipts · Salt Lake City | Clubhouse Tonight", css: ["beta.css"] }),
+    head: head({ build: o.build, robots: "noindex,nofollow,noarchive", title: "The Receipts · Salt Lake City | Clubhouse Tonight", css: [CARDS, "beta.css"] }),
     body: `--mesh1:${b.colors[0]};--mesh2:${b.colors[1]};` + require("./looks.js").vars(b.show, b.colors[0], b.colors[1]),
     header: page.header({ area: "extras" }), footer: page.footer(),
     options: b.stages.map(s => `<option value="${esc(s.key)}" data-end="${esc(s.through)}" data-sum="${esc(s.summary)}">${esc(s.label)}</option>`).join(""),
