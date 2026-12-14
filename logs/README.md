@@ -102,6 +102,11 @@ Rows marked "(backfilled)" were reconstructed on Dec 5, 2026 from the ops-log no
 
 Written by the daily refresh: one row for every fact it added or changed that shipped (two rows if two sources confirmed it).
 
+Since Dec 14, 2026 the daily refresh checks itself before it commits: `python3 logcheck.py --ledger` compares `data.js` with the
+last commit and lists every changed fact that has no row dated today. It is not part of the build and not part of plain
+`python3 logcheck.py`: the build runs before the ledger is written, and the weekly deep dive changes facts but doesn't write here.
+So facts changed by the weekly deep dive or by a build session still have no ledger rows.
+
 | Column | Meaning |
 |---|---|
 | `date_logged` | The day the fact went on the site |
