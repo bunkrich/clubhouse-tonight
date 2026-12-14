@@ -46,6 +46,10 @@ const prevDay = d => {
     const page = await context.newPage();
     const res = await page.goto(SCHEDULE_URL, { waitUntil: 'domcontentloaded', timeout: 45000 });
     if (!res || res.status() >= 400) throw new Error(`${SCHEDULE_URL} returned HTTP ${res ? res.status() : 'none'}`);
+    // Bravo's servers can hand out a saved copy of the page, so "read now" isn't always "written now". These headers say how
+    // old the copy is (age in seconds); they are only recorded, nothing decides on them.
+    const head = res.headers();
+    const pageCopy = { age: head['age'] || null, cache: head['x-cache'] || null, last_modified: head['last-modified'] || null };
     await page.waitForSelector('a.schedule-nav__item[data-date]', { timeout: 30000 });
     const dates = (await page.$$eval('a.schedule-nav__item[data-date]', els => els.map(e => e.dataset.date))).slice(0, DAYS);
     const rows = [];
@@ -85,7 +89,7 @@ const prevDay = d => {
       }
     }
     rows.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-    console.log(JSON.stringify({ source: 'https://www.bravotv.com/schedule', read_at: new Date().toISOString(), tabs: dates, not_listed_yet: notListedYet, rows }, null, 1));
+    console.log(JSON.stringify({ source: 'https://www.bravotv.com/schedule', read_at: new Date().toISOString(), page_copy: pageCopy, tabs: dates, not_listed_yet: notListedYet, rows }, null, 1));
   } finally {
     await browser.close();
   }

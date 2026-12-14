@@ -31,6 +31,19 @@ small tested script, `.github/heartbeat.py`:
 
 `partial` never alerts on its own. That is why a routine must always push its log row, even on a failed run.
 
+### The schedule prefetch
+
+`prefetch.yml` pings its own Healthchecks check at the end of every run. Since Dec 14, 2026 `.github/prefetch_alert.py` decides how:
+
+| What happened | Healthchecks | Discord | Incident routine |
+|---|---|---|---|
+| Bravo's grid was read (TVmaze complete or not) | success | #run-logs | no |
+| Grid not read, but an earlier run already read it today (ET) | `/log`: written down, status unchanged | #run-logs, as `partial` | no |
+| Grid not read today at all, or the job itself failed | **alert** | #run-logs and **#alerts** | yes |
+
+Before that, every run that couldn't read the grid alerted, so a failed evening re-read set off the alarm on a day whose
+morning read was fine (Dec 9 and Dec 11, 2026). A failed grid read is now tried once more before the run gives up.
+
 ## What `ok`, `partial` and `failed` mean (changed on the first run after P1 was switched on)
 
 The `outcome` column in `ops-log.csv` and `deep-dive-log.csv` changed meaning when Brent switched the scheduled tasks to
@@ -208,7 +221,7 @@ How to read the rows:
   `not measured:` row and a `fail-log.csv` row, and a later build session fills nothing in (rows are never edited); the fix
   would be a new row added by a session that can read the record.
 
-## `prefetch/run-log.csv`: one row per Morning prefetch run (GitHub Action)
+## `prefetch/run-log.csv`: one row per Schedule prefetch run (GitHub Action)
 
 Written by `.github/workflows/prefetch.yml`, not by a routine. It lives in `prefetch/` next to the files that Action saves.
 

@@ -177,3 +177,12 @@ A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `st
 | Model | Sonnet 5.5 | Brent's choice (Dec 10) to save usage |
 
 Not covered yet: a run that never pushes at all (Healthchecks still catches that), the weekly deep dive, and the other two sites.
+
+## The prefetch's name and its alarm (Dec 14, 2026)
+
+The GitHub Action "Morning prefetch" is now called "Schedule prefetch" in `daily.md`, `weekly.md` and `incident.md`, because most
+of its runs start in the afternoon or evening. Nothing a routine does changes: the workflow file is still `prefetch.yml`, and the
+fresh read is still started by a push to `prefetch/request.txt`.
+
+The incident routine is started less often: not when a re-read fails on a day whose grid is already saved
+(`.github/prefetch_alert.py`; the table is in `logs/README.md`).
