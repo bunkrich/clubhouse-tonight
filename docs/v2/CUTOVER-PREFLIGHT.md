@@ -47,7 +47,7 @@ Only change from `main` outside the pages: `site.webmanifest` gets v2's darker b
 
 **Setup.** The whole cutover, done for practice in throwaway copies on a Mac: `v2` at `2816632`, `main` at `652baa4`, the stage flipped to live, the noindex header and `/v2-design/` gone, the seven approved routine edits in, and `lighthouserc.json` raised to 12 pages. Both sites were then served from one local address, and a real headless Chrome went from one to the other with the old site already saved. Nothing was pushed, and the live site was not touched.
 
-**Verdict: one real bug, fixed in this PR. The cutover PR needs five lines in parity's list, and Brent's yes to them.** A real iPhone and Safari are still untested.
+**Verdict: one real bug, fixed in this PR. The cutover PR must also tell parity about five files it changes on purpose, with Brent's yes.** A real iPhone and Safari are still untested.
 
 ### What passed
 
@@ -58,7 +58,7 @@ Only change from `main` outside the pages: `site.webmanifest` gets v2's darker b
 | Addresses | No 404s in the rehearsal. The only public files that go away are the four old `/extras/ui/` ones, which answer 301 |
 | Lighthouse, at the raised bar | 100 / 100 / 100 / 100 on all 12 pages, 3 runs each, on this Mac. This is not the live site, so D-37's check after the flip still decides |
 | The routines | The seven replacements still match `main`'s text exactly, and the two new check commands run |
-| Tests and parity on the cutover build | 40 of 41 test files pass (1,158 tests ran), before the fix below. The one that did not is `test_parity.py`: parity's list does not know three of the files the cutover changes on purpose (see **For the cutover PR**) |
+| Tests and parity on the cutover build | 40 of 41 test files pass (1,158 tests ran), before the fix below. The one that did not is `test_parity.py`: parity's list does not know the files the cutover changes on purpose. With the fix and the list below in place, that test's check of the two builds passes and parity has zero differences on that day's `main` (its 3 cases; the other 10 were not run again) |
 
 ### The bug: a returning visitor could get the old build again
 
@@ -85,7 +85,10 @@ Each was tried four ways: opening the homepage, opening a show page, tapping fro
 
 ### For the cutover PR
 
-1. **Parity's list.** Five files change on purpose and parity holds them to `main`'s bytes: `docs/routines/daily.md`, `docs/routines/weekly.md`, `docs/routines/CHANGES.md`, `lighthouserc.json` and `README.md`. Without entries in `tests/parity/manifest.json` the cutover PR fails its own check. Entries loosen a check, so they need Brent's yes in that PR. The practice run proved the first, second and fourth; it did not change the other two.
+1. **Parity's list.** Five files change on purpose and parity holds them to `main`'s bytes, so without this the cutover PR fails its own check. It loosens a check, so it needs Brent's yes in that PR. All five are blocked from the public. Tried in the practice copy, with all five changed:
+   - In `tests/parity/manifest.json`, one `by-design` entry for `README.md` and `lighthouserc.json`, and one for `docs/routines/daily.md`, `weekly.md` and `CHANGES.md`.
+   - Put them right after the `CLAUDE.md` and `DESIGN.md` entry. The first match wins, and the broad `*.json` and `*.md` entry further down takes the two root files if they come after it.
+   - Add `README.md` and `lighthouserc.json` to the short `allowed` list in `test_facts_never_go_in_by_design` (`tests/test_parity.py`).
 2. **`netlify.toml`** keeps a rule for `/v2-design/src/*`. It is marked "Deleted with /v2-design/ at cutover"; delete it.
 3. **`README.md`** still describes v1.
 4. **`tests.yml`** stops at 20 minutes and the tests take about 17 on GitHub.
