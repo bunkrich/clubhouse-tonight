@@ -13,6 +13,7 @@
 <meta name="msvalidate.01" content="7765178C1DBE782AD28A32F0FE0C4DCD">
 <meta name="theme-color" content="#0b0718">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
@@ -514,7 +515,7 @@ h1,h2,h3{text-wrap:balance}
 <section id="coming" aria-labelledby="cmT"><div class="wrap">
   <h2 id="cmT"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Coming Up</h2>
   <div class="grid" id="prem" style="--min:340px;align-items:start"><article class="prem glass" style="--c1:#ffe14a;--c2:#ff8a00"><div class="ph"><span class="badge ink" style="--c1:#ffe14a;--c2:#ff8a00" aria-hidden="true">WS</span><div><h3>Wife Swap: The Real Housewives Edition S2</h3><div class="ds">Wed, Dec 30 · 9:00 PM · two-episode premiere, then Wednesdays</div></div></div>
-<div class="cd" id="cd0" role="timer" aria-label="Countdown to Wife Swap: The Real Housewives Edition S2"><div><b>2</b><span>weeks</span></div><div><b>2</b><span>days</span></div><div><b>14</b><span>hrs</span></div></div><ul class="list"><li><b>Dec 30</b><span>Lisa Barlow and Angela Oakley</span></li><li><b>Jan 6</b><span>Gina Kirschenheiter</span></li><li><b>Jan 13</b><span>Stephanie Hollman</span></li><li><b>Jan 20</b><span>Phaedra Parks</span></li><li><b>Jan 27</b><span>Crystal Kung-Minkoff · finale</span></li></ul><div class="metaln" style="margin-top:0"><span class="pill p-rep"><svg class="i" aria-hidden="true"><use href="#i-mega"></use></svg>Reported</span><a class="pk trl" href="https://www.bravotv.com/the-daily-dish/wife-swap-real-housewives-edition-season-2-everything-to-know"><svg class="i" aria-hidden="true"><use href="#i-film"></use></svg>Trailer</a></div></article><article class="prem glass" style="--c1:#ffa451;--c2:#6d2fb0"><div class="ph"><span class="badge ink" style="--c1:#ffa451;--c2:#6d2fb0" aria-hidden="true">NJ</span><div><h3>The Real Housewives of New Jersey S15</h3><div class="ds">Tue, Jan 19 · Time not announced yet</div></div></div>
+<div class="cd" id="cd0" role="timer" aria-label="Countdown to Wife Swap: The Real Housewives Edition S2"><div><b>2</b><span>weeks</span></div><div><b>2</b><span>days</span></div><div><b>10</b><span>hrs</span></div></div><ul class="list"><li><b>Dec 30</b><span>Lisa Barlow and Angela Oakley</span></li><li><b>Jan 6</b><span>Gina Kirschenheiter</span></li><li><b>Jan 13</b><span>Stephanie Hollman</span></li><li><b>Jan 20</b><span>Phaedra Parks</span></li><li><b>Jan 27</b><span>Crystal Kung-Minkoff · finale</span></li></ul><div class="metaln" style="margin-top:0"><span class="pill p-rep"><svg class="i" aria-hidden="true"><use href="#i-mega"></use></svg>Reported</span><a class="pk trl" href="https://www.bravotv.com/the-daily-dish/wife-swap-real-housewives-edition-season-2-everything-to-know"><svg class="i" aria-hidden="true"><use href="#i-film"></use></svg>Trailer</a></div></article><article class="prem glass" style="--c1:#ffa451;--c2:#6d2fb0"><div class="ph"><span class="badge ink" style="--c1:#ffa451;--c2:#6d2fb0" aria-hidden="true">NJ</span><div><h3>The Real Housewives of New Jersey S15</h3><div class="ds">Tue, Jan 19 · Time not announced yet</div></div></div>
 <div class="cd" id="cd1" role="timer" aria-label="Countdown to The Real Housewives of New Jersey S15"><div><b>5</b><span>weeks</span></div><div><b>1</b><span>day</span></div><div><b>TBA</b><span>time</span></div></div><ul class="list"><li><b>Cast</b><span>Teresa, Melissa and Dolores, plus five new Housewives</span></li></ul><div class="metaln" style="margin-top:0"><span class="pill p-rep"><svg class="i" aria-hidden="true"><use href="#i-mega"></use></svg>Reported</span></div></article></div>
 </div></section>
 
@@ -813,7 +814,7 @@ const freshen=()=>{const n=nyNow();if(stamp(n)!==loadStamp)return location.reloa
 {const nx=now.h<6?etMs(now.d,"06:00"):etMs(addDays(now.d,1),"00:00");setTimeout(freshen,Math.max(1000,nx-Date.now()+1500))}
 /* a new build went live (schedule fix or design update): reload once. Matters most for people who saved the site to their Home Screen,
    where the page can stay open for days and there's no pull-to-refresh. The ?v= on the reload skips any cached copy of the old page. */
-const BUILD="fb132dd75cc6";let lastCheck=0;
+const BUILD="d4dc081f354f";let lastCheck=0;
 try{const u=new URL(location.href);if(u.searchParams.has("v")){u.searchParams.delete("v");history.replaceState(null,"",u.pathname+u.search+u.hash)}}catch(e){}
 const checkBuild=()=>{if(Date.now()-lastCheck<60000||location.protocol==="file:")return;lastCheck=Date.now();
   fetch("/version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(!/^[0-9a-f]{12}$/.test(v)||v===BUILD)return;

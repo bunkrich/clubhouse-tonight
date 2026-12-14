@@ -42,7 +42,7 @@ def page(meta, head, body):
 <link rel="canonical" href="{SITE}{canon}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE}/og.jpg">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/extras/ui/extras.css">
 <script src="/extras/ui/extras.js"></script>
 {"".join(f'<script src="{u.strip()}" defer></script>' for u in meta.get("js", "").split(",") if u.strip())}
