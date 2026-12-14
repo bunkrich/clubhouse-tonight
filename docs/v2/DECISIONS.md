@@ -428,6 +428,19 @@ Brent, in chat: yes to making "100s on the live domain" an official cutover rule
 - **Weight.** The homepage went from 41,626 to 41,510 bytes compressed (490 left of 42,000): the Extras row's rules and the holiday page's old badge top left the shared stylesheet, and the back link joined it.
 - **Not changed.** Headings keep `main`'s words and case ("Put it in your calendar" next to "Coming Up"): words are `main`'s until the cutover. The real-iPhone Safari pass (D-38) is still open.
 
+### D-41. Brent's iPhone findings (Dec 13 to 14, 2026)
+
+- **How it was asked.** Brent looked at the `v2` preview in Safari on his iPhone on Dec 13 and logged three findings and a question about a dark default in Notion (the task "Afterglow iPhone polish: top strip, headings and Tomorrow card spacing"). Claude asked in a pop-up what to do; Brent chose **"Just the 3 fixes"**.
+- **Decisions (Brent, Dec 13, 2026).**
+  1. **Fix the three findings now** (branch `afterglow-iphone`, a draft PR into `v2`).
+  2. **The theme keeps following the phone (D-11).** No dark default and no theme switch for now; it can come back later as its own decision.
+- **The three fixes.**
+  1. **The strip behind the status bar.** In light mode it was navy on his iPhone, under a white-lilac bar. Every page now has a fixed strip in the page colour (`--bg`: `#f1ecff` light, `#08051c` dark) behind the status bar, the height of the safe area, above the top bar (`body::after` in `src/ui/kit.css`). It is `main`'s own fix (`template.html` has the same strip), in both themes' colours. Safari on iPhone tints the very top from a fixed element there. Not reproducible here: this container has no Safari, and a desktop browser has no notch, so Brent checks it on his iPhone.
+  2. **"Put it in your calendar" and "Coming Up" start where the words in their card do**: 19 px in (the card's 18 px padding and its 1 px edge), at every width. Only these two headings changed, as Brent asked.
+  3. **On a phone (under 600 px) the other nights' cards come out to a 10 px gutter** (6 px wider each side), **and their rows get the Tonight card's inner padding** (14 px above and below, at least 64 px tall). The Tonight card is unchanged, so it now sits 6 px further in than the cards under it.
+- **Weight.** The homepage went from 41,523 to 41,609 bytes compressed (391 left of 42,000).
+- **Still open.** Brent's check on his iPhone, in light and dark, after which the Notion task can be ticked. The real-iPhone Safari pass (D-38) as a whole is still open.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

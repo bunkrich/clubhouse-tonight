@@ -131,6 +131,12 @@
 .big .row>button{min-height:92px;padding:14px 12px 14px 16px}
 .big .what b{font-size:16px}.big .what b.ln{font-size:15px}
 .big .et{font-size:13px;margin-top:4px}
+/* phones (D-41, Brent's iPhone, Dec 13): the other nights' cards come out to a 10px gutter, and their rows get the Tonight card's
+   inner padding with the room that frees. The Tonight card itself is unchanged. */
+@media (max-width:599.98px){
+  .day:not(.now){margin-inline:-6px}
+  .day:not(.now) .row>:is(button,.rb){min-height:64px;padding:14px 12px 14px 16px}
+}
 @media (prefers-color-scheme:dark){
   .row>button::before{box-shadow:0 0 10px var(--c1)}
   .si{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c1) 65%,transparent))}
@@ -208,6 +214,7 @@
 .fold .fi{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}
 /* calendar card */
 .cal{padding:18px}
+#calh,#comh{padding-left:19px}                            /* these two headings start where the words in their card do: 18px padding + the 1px edge (D-41) */
 .cal p{font-size:15px;color:var(--mute)}
 .cal .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .split>aside h2.sec{margin:8px 0 14px}

@@ -128,7 +128,7 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 - **The Bravo / Peacock switch sits at the right end of the bar, on the homepage only**: it is the one page with two views.
 - The tab icons are one drawing in the stylesheet, never in the page: every page has a 12,000-byte budget.
 - An Extras page lists the Extras pages on a second row under the bar (it scrolls sideways on a phone).
-- **The bar reaches the top of the screen** (D-23). It starts in the page colour, which is the colour a phone paints behind its clock and battery, and turns to frosted glass on the way down, so the two read as one. The bar, the page's sides, the tab bar and the footer keep clear of the notch and the home bar (`env(safe-area-inset-*)`). The bar's glass is a layer of its own (`.bar::before`): a blur on the bar itself would trap the tab bar inside it.
+- **The bar reaches the top of the screen** (D-23). It starts in the page colour, which is the colour a phone paints behind its clock and battery, and turns to frosted glass on the way down, so the two read as one. The bar, the page's sides, the tab bar and the footer keep clear of the notch and the home bar (`env(safe-area-inset-*)`). The bar's glass is a layer of its own (`.bar::before`): a blur on the bar itself would trap the tab bar inside it. A fixed strip in the page colour sits behind the status bar (`body::after`, the safe area's height, D-41): Safari on iPhone tints the very top from it.
 - A jump must land its heading just below the bar, every time. The page measures the real bar height (`--barH`). Don't hard-code header heights. The foot of the page and a link reached with the keyboard keep clear of the tab bar.
 - The swipe between nights is a later feature (D-32). `goNight(id)` in `src/ui/home.js` is the one place that moves the page to a night; a swipe calls it.
 
@@ -176,6 +176,8 @@ The row is Afterglow's (D-30, step 2). It is built the same in every list on the
 - **Long names:** a name over 20 characters is set at 15 px, so it fits on two lines.
 - **The time column is 62 px.** A real time sits flush left. A word in place of a time ("On now", "Aired", "TBA", "Off this week") is centred. "TBA" is `--mute`. In the 7-day strip there is no time column, so a word sits flush left like the times.
 - **Padding:** words start 16 px from the row's left wall and end 12 px from its right. A day card's heading lines up with the words inside its rows (17 px in).
+- **On a phone** (under 600 px, D-41) every night but tonight has a 10 px gutter and its rows have the Tonight card's inner padding (14 px above and below, at least 64 px tall). The Tonight card keeps the page's edge.
+- **"Put it in your calendar" and "Coming Up"** start where the words in their card do (19 px in), like the section headings on a show's page (D-41).
 - **Nothing in a row uses `--faint`.** Second-line words, the summary and the arrow are `--mute`.
 - **Every row starts closed, in both views** (D-23). The visitor opens what they want. With JavaScript off every panel shows.
 - **Open:** the arrow flips up, the bar stays, and the panel shows the summary, a facts line, then the actions (4.3).
