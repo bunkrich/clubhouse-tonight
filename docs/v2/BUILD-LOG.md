@@ -1955,3 +1955,4 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Parity: zero differences in 13 cases, `sitemap.xml` byte for byte. Each side dates a page against its own last committed pages. If parity ever flags a sitemap date, look there first.
 - Tests: 1,255 run, 4 skipped. One fails: `test_tonight`'s light-mode test, the same way on untouched `v2`, because this Mac is in Dark mode. Run from a folder with no space in its path, as before.
 - **Not tested:** a real iPhone (no page looks different).
+- **Then PR 136 (robots.txt).** It went into `main` at 10:48 PM ET, three minutes before this PR's checks ran, and parity failed on GitHub: `robots.txt` must be `main`'s byte for byte. `main` was merged in again with no conflicts. `robots.txt` and `tests/test_robots.py` are `main`'s, unchanged, along with the prefetch snapshot. Parity: zero differences against `main` at `7927ab3`. The robots, parity, public-folder and sitemap tests pass (102).
