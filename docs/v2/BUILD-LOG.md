@@ -1956,3 +1956,14 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Tests: 1,255 run, 4 skipped. One fails: `test_tonight`'s light-mode test, the same way on untouched `v2`, because this Mac is in Dark mode. Run from a folder with no space in its path, as before.
 - **Not tested:** a real iPhone (no page looks different).
 - **Then PR 136 (robots.txt).** It went into `main` at 10:48 PM ET, three minutes before this PR's checks ran, and parity failed on GitHub: `robots.txt` must be `main`'s byte for byte. `main` was merged in again with no conflicts. `robots.txt` and `tests/test_robots.py` are `main`'s, unchanged, along with the prefetch snapshot. Parity: zero differences against `main` at `7927ab3`. The robots, parity, public-folder and sitemap tests pass (102).
+
+## Catch-up with the live site: Dec 15, 2026 (PR 139)
+
+- **Why:** Brent brought the cutover forward to Dec 16, conditional on the release gates (Dec 15). The preview had to show the newest `v2` with today's data for his iPhone Safari and Home Screen check.
+- **What:** `main` at `328fc21` (the Dec 15 daily refresh, prefetch, accuracy score, Extras log row) merged into `v2` under the merge rule. Data only: no source, workflow, test or Extras-data file came from `main`. `prerendered.json` stays retired.
+- **Checked:** `python3 build.py` passes (build `34051b11e2aa`). Parity: zero differences in 13 cases. Tests: 1,258 run. Two failed in this session's folder for the known Mac reasons (the space in "Application Support", and Dark mode), and both passed from a folder without a space with Chrome set to light. GitHub: `tests`, `v2 checks` and Lighthouse green.
+- **The one preview build:** the PR's own commits carried `[skip netlify]`; its merge commit (`dfe75f8`) did not, so Netlify built the v2 branch once. The preview serves `34051b11e2aa`, and all 96 public files match the tested build byte for byte, apart from Netlify's own rewrites (the contact form on `/about`, and pretty-URL links in the 16 `/v2-design/` mockups).
+
+## Phase 5: cutover PR (Dec 15, 2026, for Dec 16)
+
+The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every PageSpeed score here (D-37), the misses included.
