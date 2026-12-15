@@ -356,7 +356,9 @@ def _tracked(root):
     return site_files(root)
 
 
-PUBLISH = {"publish": "_public", "command": "python3 public_folder.py"}   # main's fix for the capital-letter gap (PR #82)
+# main's fix for the capital-letter gap (PR #82). Since PR 133 (Dec 14, 2026) the IndexNow list is written after it: "&&" means a
+# folder public_folder.py refuses to make still stops the deploy, and indexnow.py only adds one file to _public/.
+PUBLISH = {"publish": "_public", "command": "python3 public_folder.py && python3 scripts/indexnow.py _public clubhousetonight.com"}
 
 
 def published_folder(base, cfg=None):

@@ -170,9 +170,10 @@ class N02Titles(Site):
             self.assertLessEqual(len(showpages.page_title(show)), output.TITLE_MAX, show)
 
     def test_a_title_that_already_fits_keeps_its_words(self):
-        self.assertEqual(showpages.page_title("RHONY"), "RHONY Tonight: Next New Episode, Time & Peacock")
-        self.assertEqual(showpages.page_title("Small Town Trouble: Texas"), "Small Town Trouble: Texas – Next New Episode, Time & Peacock")
-        self.assertEqual(showpages.page_title("Below Deck Down Under"), "Below Deck Down Under Tonight: Next Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("RHONY"), "Is RHONY On Tonight? Next New Episode, Time & Peacock")
+        self.assertEqual(showpages.page_title("Southern Charm"), "What Night & Time Is Southern Charm On? Next Episode & Peacock")
+        self.assertEqual(showpages.page_title("Small Town Trouble: Texas"), "Small Town Trouble: Texas – Next Episode, Night & Time")
+        self.assertEqual(showpages.page_title("Below Deck Down Under"), "Below Deck Down Under – Next Episode, Night & Time")
 
     def test_a_name_too_long_for_every_ending_still_stops_the_build(self):
         self.assertGreater(len(showpages.page_title("X" * 60)), output.TITLE_MAX)

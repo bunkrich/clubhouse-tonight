@@ -243,14 +243,14 @@ class TheHead(unittest.TestCase):
 
     def test_what_is_read(self):
         h = facts.head(PAGE)
-        self.assertEqual(h["title"], ["Bravo Schedule Tonight & WWHL Guests · Clubhouse Tonight"])
+        self.assertEqual(h["title"], ["Bravo TV Schedule Tonight & This Week · Clubhouse Tonight"])
         self.assertEqual(h["html lang"], ["en"])
         self.assertEqual(h["link canonical"], ["https://clubhousetonight.com/"])
         self.assertEqual(h["meta og:image"], ["https://clubhousetonight.com/og.jpg?v=3"])
         self.assertEqual(len(h["json-ld"]), 1)
 
     def test_a_changed_title(self):
-        got = self.differs(lambda p: p.replace("<title>Bravo Schedule Tonight", "<title>Bravo Tonight", 1))
+        got = self.differs(lambda p: p.replace("<title>Bravo TV Schedule Tonight", "<title>Bravo Tonight", 1))
         self.assertEqual(len(got), 1)
         self.assertIn("<title> differs", got[0])
 
@@ -283,20 +283,31 @@ class TheHead(unittest.TestCase):
 
 
 class LongTitles(unittest.TestCase):
-    """main has no title limit and v2 has one (N02). Where main's show-page title is too long, parity asks v2 for the short
-    form, and for nothing else."""
+    """Until PR 133 (Dec 14, 2026) main had no title limit and v2 had one (N02). Where main's show-page title in the old
+    wording is too long, parity asks v2 for the short form, and for nothing else. Since PR 133 main keeps its titles to 62
+    characters itself, so both sides build the same title."""
     PAGE = '<head><title>%s Next New Episode, Time &amp; Peacock</title><script type="application/ld+json">{"@type": "WebPage", "name": "%s Next New Episode, Time & Peacock"}</script></head>'
 
     def pages(self, lead, short):
         return self.PAGE % (lead, lead), (self.PAGE % (lead, lead)).replace(lead + " Next New Episode, Time &amp; Peacock", short.replace("&", "&amp;")) \
             .replace(lead + " Next New Episode, Time & Peacock", short)
 
-    def test_the_short_forms_are_the_ones_the_show_pages_use(self):
-        for show, lead in (("Below Deck Down Under", " Tonight:"), ("Ladies of London: The New Reign", " –"), ("Vanderpump Rules: Lisa Las Vegas", " –")):
-            a, b = self.pages(show + lead, showpages.page_title(show))
+    def test_an_old_long_title_gets_the_old_short_form(self):
+        for show, lead, short in (("Below Deck Down Under", " Tonight:", "Below Deck Down Under Tonight: Next Episode, Time & Peacock"),
+                                  ("Ladies of London: The New Reign", " –", "Ladies of London: The New Reign – Next Episode, Time & Peacock"),
+                                  ("Vanderpump Rules: Lisa Las Vegas", " –", "Vanderpump Rules: Lisa Las Vegas – Next Episode & Peacock")):
+            a, b = self.pages(show + lead, short)
             self.assertNotEqual(a, b)
             self.assertEqual(facts.head_differences(facts.with_short_title(a), b), [], show)
             self.assertEqual(len(facts.head_differences(facts.with_short_title(a), a)), 2, f"{show}: the long title on v2 must be reported, in the title and the JSON-LD")
+
+    def test_main_and_v2_now_build_the_same_title(self):
+        """PR 133: the show pages' titles fit on main too, so parity has nothing to shorten."""
+        for show in ("Below Deck Down Under", "Ladies of London: The New Reign", "Vanderpump Rules: Lisa Las Vegas", "RHONY", "Southern Charm"):
+            title = showpages.page_title(show)
+            self.assertLessEqual(len(title), 62, show)
+            page = '<head><title>%s</title><script type="application/ld+json">{"@type": "WebPage", "name": "%s"}</script></head>' % (title.replace("&", "&amp;"), title)
+            self.assertEqual(facts.with_short_title(page), page, show)
 
     def test_a_title_that_fits_is_left_alone(self):
         for lead in ("RHONY Tonight:", "Southern Hospitality Tonight:"):   # 47 characters, and 62 exactly

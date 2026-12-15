@@ -358,8 +358,10 @@ class N03PrivateFiles(Base):
             self.says("N03", "netlify.toml was set to publish the repo's own folder again, as it did before Dec 9", said,
                       re.compile(r'^N03 netlify\.toml: \[build\] publish must be "_public", not "\."'), row="N03 capital letters")
             self.assertEqual(len(said), 1)
-        with self.changed("netlify.toml", lambda s: s.replace('command = "python3 public_folder.py"', 'command = ""')):
-            self.assertRegex(output.published_folder(self.site)[0], r'^N03 netlify\.toml: \[build\] command must be "python3 public_folder\.py", not ""')
+        with self.changed("netlify.toml", lambda s: s.replace('command = "python3 public_folder.py && python3 scripts/indexnow.py _public clubhousetonight.com"', 'command = ""')):
+            self.assertRegex(output.published_folder(self.site)[0], r'^N03 netlify\.toml: \[build\] command must be "python3 public_folder\.py && python3 scripts/indexnow\.py _public clubhousetonight\.com", not ""')
+        with self.changed("netlify.toml", lambda s: s.replace(" && python3 scripts/indexnow.py _public clubhousetonight.com", "")):
+            self.assertRegex(output.published_folder(self.site)[0], r'^N03 netlify\.toml: \[build\] command must be ')   # main's command, word for word
         with self.changed("public_folder.py", None):
             self.assertEqual(output.published_folder(self.site), ["N03 public_folder.py is missing: it makes _public/, the only folder Netlify may serve"])
 

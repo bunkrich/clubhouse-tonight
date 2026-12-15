@@ -465,9 +465,10 @@ def head_differences(main_html, v2_html):
     return out
 
 
-# main has no title limit; v2's N02 stops a title over 62 characters. So where main's show-page title is too long, and only
-# there, v2 must say the first of these shorter endings that fits (showpages.page_title), in the title and in the JSON-LD.
-# Written out again here rather than imported, so a slip in showpages.py shows up as a difference.
+# Until Dec 14, 2026 main had no title limit, while v2's N02 stops a title over 62 characters. So where main's show-page
+# title was too long, and only there, v2 had to say the first of these shorter endings that fits, in the title and in the
+# JSON-LD. Since PR 133 main keeps its own titles to 62 characters (showpages.first_fit), so main and v2 build the same
+# title and this rule only ever meets a title in the old wording. Written out here rather than imported, on purpose.
 _LONG_TITLE = re.compile(r"^(.+?)( Tonight:| –) Next New Episode, Time &amp; Peacock$")
 
 
