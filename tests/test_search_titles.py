@@ -81,12 +81,19 @@ class Pages(unittest.TestCase):
                 self.assertNotIn(title, seen)
                 seen.add(title)
 
-    def test_wwhl_names_this_weeks_guests(self):
+    def test_wwhl_names_this_weeks_guests_on_the_page(self):
         h = html.unescape(self.pages["wwhl"])
-        m = re.search(r'"WWHL guests this week: |content="WWHL guests this week: (.*?)"', h)
-        if not m:
+        if not re.search(r"Who are the WWHL guests this week\?", h):
             self.skipTest("no guests announced in this data")
-        self.assertIn("Who are the WWHL guests this week?", h)
+        self.assertIn("Guests are from", h)
+
+    def test_descriptions_carry_no_date(self):
+        """Google can show a description days after it read the page, so it never names a day or a date."""
+        days = r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d"
+        for page, h in self.pages.items():
+            desc = html.unescape(re.search('name="description" content="(.*?)"', h).group(1))
+            with self.subTest(page=page):
+                self.assertNotRegex(desc, days)
 
 
 if __name__ == "__main__":
