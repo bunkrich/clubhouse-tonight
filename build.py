@@ -61,6 +61,14 @@ old=[]
 try: old=json.load(open("showpages.json"))
 except Exception: pass
 import showpages
+# Sitemap dates (Dec 14, 2026): a page's <lastmod> moves only when what it says changed, by the same fingerprint that
+# decides what Bing hears about (scripts/indexnow.py). Before, every page said "changed today" every morning, which teaches
+# search engines to ignore the date. The last build's pages and sitemap are the record: nothing extra to keep.
+sys.path.insert(0,"scripts"); import indexnow
+def _seen(slug): return indexnow.fingerprint(open(slug+".html").read()) if os.path.exists(slug+".html") else None
+_before={s:_seen(s) for s in set(old)|{"holiday-schedule"}}
+try: _prev=dict(re.findall(r"<loc>https://clubhousetonight\.com/([^<]*)</loc><lastmod>([^<]+)</lastmod>",open("sitemap.xml").read()))
+except OSError: _prev={}
 pages=showpages.run()
 for p in old:
   for f in (p+".html", "weekly-"+p+".md"):
@@ -85,6 +93,9 @@ _shows=subprocess.run(["node","src/build/shows.js"],input=json.dumps({"root":"."
 if _shows.returncode:
   sys.stderr.write(_shows.stderr)
   sys.exit("build stopped: the show pages could not be drawn, so nothing was changed. Fix the render code (the error is above) and rebuild.")
+# Sitemap dates, v2: main reads each page's new fingerprint right after showpages.run(), which writes the pages there.
+# On v2 the pages exist only now that shows.js has drawn them, so this is the first moment "after" means this build's page.
+dates=showpages.sitemap_dates(pages+["holiday-schedule"],_before,{s:_seen(s) for s in pages+["holiday-schedule"]},_prev,lm)
 
 # The utility pages (v2, Phase 3B): /about, /me, /widget, /developers, the 404 page and /beta/slc-receipts/, drawn by
 # src/build/pages.js from the templates in src/pages/. The widget page's code box is widget.js itself, so it never drifts;
@@ -98,7 +109,7 @@ if _util.returncode:
 # (src/build/extras.py and extras.js, stamped with this build's ID). A page that cannot be drawn stops the build.
 _x=subprocess.run([sys.executable,"extras/make.py"],env={**os.environ,"CT_BUILD":BUILD})
 if _x.returncode: sys.exit("build stopped: the Extras pages could not be built, so nothing was changed. Fix the cause (the error is above) and rebuild.")
-urls=[("https://clubhousetonight.com/",lm,"daily")]+[(f"https://clubhousetonight.com/{p}",lm,"daily") for p in pages]+[("https://clubhousetonight.com/holiday-schedule",lm,"daily"),("https://clubhousetonight.com/about","",""),("https://clubhousetonight.com/widget","",""),("https://clubhousetonight.com/developers","","")]+[(f"https://clubhousetonight.com/extras/{x}","","") for x in ["","watch/","watch/christmas/","trips/","episodes/rhobh/season-1/","iconic/"]+[f"watch/{f['key']}/" for f in json.load(open("data/extras/franchises.json"))["franchises"]]]
+urls=[("https://clubhousetonight.com/",lm,"daily")]+[(f"https://clubhousetonight.com/{p}",dates[p],"daily") for p in pages]+[("https://clubhousetonight.com/holiday-schedule",dates["holiday-schedule"],"daily"),("https://clubhousetonight.com/about","",""),("https://clubhousetonight.com/widget","",""),("https://clubhousetonight.com/developers","","")]+[(f"https://clubhousetonight.com/extras/{x}","","") for x in ["","watch/","watch/christmas/","trips/","episodes/rhobh/season-1/","iconic/"]+[f"watch/{f['key']}/" for f in json.load(open("data/extras/franchises.json"))["franchises"]]]
 body="".join(f"<url><loc>{u}</loc>"+(f"<lastmod>{l}</lastmod>" if l else "")+(f"<changefreq>{c}</changefreq>" if c else "")+"</url>" for u,l,c in urls)
 open("sitemap.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n')
 # service worker: per-build cache of every page, plus the shared CSS and JS, so taps between pages are instant (see src/sw/sw.js)

@@ -392,14 +392,12 @@ def run():
             # this week's guests by name: the next 7 days, each night once, per Bravo or TV listings
             week = [(d, w["guests"][d]) for d in upn if d in w.get("guests", {}) and (D(d) - today).days < 7]
             if week:
-                names = [f"{nice(d) if i == 0 else D(d).strftime('%a')} {g[0]}" for i, (d, g) in enumerate(week)]
                 per = "Bravo" if all(g[1] == "ok" for _, g in week) else "TV listings" if all(g[1] != "ok" for _, g in week) else "Bravo and TV listings"
                 qa.insert(1, ("Who are the WWHL guests this week?", "; ".join(f"{nice(d)}: {g[0]}" for d, g in week) + f". Guests are from {per}, and can change."))
-                head, tail = "WWHL guests this week: ", ". Air times updated daily."
-                n = next((n for n in range(len(names), 0, -1) if len(head + "; ".join(names[:n]) + tail) <= 158), 1)
-                desc = head + "; ".join(names[:n]) + tail
-            elif upn:
-                desc = f"Next WWHL: {nice(upn[0])}, guests not announced yet. Who's on Watch What Happens Live, every air time and Peacock drop, updated daily."
+            # The description stays true whenever Google shows it (it can be a week after it read the page): this week's
+            # guests by name are on the page itself, in the answer above, not in the search result.
+            if upn:
+                desc = "Who's on Watch What Happens Live this week: every guest Bravo has announced, each air time and Peacock drop, checked every morning."
             else:
                 desc = "No new WWHL on the schedule right now. Who's on Watch What Happens Live, every air time and Peacock drop, updated daily."
         else:
@@ -505,20 +503,22 @@ def run():
             if up:
                 n0 = up[0]
                 pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM."
+                # No dates in the description: Google showed one for days after it passed (Southern Charm, "Dec 3", seen
+                # Dec 14, 2026). The usual night stays true all season; the next date is on the page itself.
                 if usual:
                     who = f"{name} ({label})" if label != name and ":" not in label else label
-                    desc = f"{who} airs {slot_txt} on Bravo. Next new episode: {nice(n0[0])}, {pk_}"
+                    desc = f"{who} airs {slot_txt} on Bravo. When the next new episode airs and when it hits Peacock."
                 else:
-                    desc = f"Next new {label} episode airs {nice(n0[0])}{at_time(n0[1])} on Bravo, {'' if streaming(n0) else 'then '}{pk_}"
+                    desc = f"When the next new {label} episode airs on Bravo and when it hits Peacock."
             elif drops:
-                desc = f"Latest {label} episode aired {nice(drops[0][0])}; it hits Peacock {nice(drop_of(drops[0]))} at 6 AM."
+                desc = f"When the latest {label} episode hits Peacock, and the next new one once Bravo schedules it."
             elif off_air and season:
                 desc = f"{label} Season {season} has wrapped. Every episode, where to stream it on Peacock, and the next season's premiere date once Bravo announces it."
             else:
                 desc = f"No new {label} episodes are on the schedule right now."
             if not (off_air and season):
                 # the longest ending that still fits, so Google doesn't cut the sentence
-                tails = ([f" {name} schedule, updated every morning."] if label != name and not usual else []) + [" Air times and Peacock drops, updated every morning.", " Updated every morning.", ""]
+                tails = ([f" {name} schedule, updated every morning."] if label != name and not usual else []) + [" Updated every morning.", ""]
                 desc += next(t for t in tails if len(desc + t) <= 158 or not t)
             qa = []
             cap = lambda t: t[0].upper() + t[1:]
@@ -663,5 +663,12 @@ def run():
     return pages
 
 
+def sitemap_dates(slugs, before, after, previous, today):
+    """Each page's <lastmod>: the day it last changed what it says. before/after are its fingerprints from the last build
+    and this one (scripts/indexnow.py), previous the dates in the last sitemap. New, changed or undated: today."""
+    return {s: previous[s] if before.get(s) and before.get(s) == after.get(s) and previous.get(s) else today for s in slugs}
+
+
 if __name__ == "__main__":
     run()
+

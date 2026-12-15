@@ -1938,3 +1938,21 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - `test_tonight`'s light-mode test fails on untouched `v2` too on this Mac, because the Mac is in Dark mode. It is left to GitHub's run.
 - The WWHL page at 430 px: the new "Who are the WWHL guests this week?" sits in Quick Answers like the others.
 - **Not tested:** a real iPhone.
+
+## Catch-up with the live site: Dec 14, 2026, late evening (PR 134)
+
+- **Asked:** Brent, in chat ("Yes, catch up now"). PR 134 went into `main` at 10:22 PM ET: show-page and WWHL descriptions name no date or guests, and a page's sitemap date moves only when the page changed. Branch `v2-catchup-sitemap-dec14`, one PR into `v2`.
+- **The one conflict:** `build.py`, next to `v2`'s utility and Extras steps. Resolved to `v2`'s steps and `main`'s dated address list, which is otherwise the same list.
+
+### Ported by hand
+- **When the dates are worked out.** On `main`, `showpages.run()` writes the show pages, so `main` reads each page's new fingerprint right after it. On `v2`, `src/build/shows.js` draws them later, so `v2` reads the fingerprints once the pages are drawn. Read where `main` reads them, the check would compare yesterday's page with yesterday's page.
+- **`tests/test_sitemap_v2.py`** (new, `v2` only): it builds the fixture day twice. Before the second build, every page gets an old sitemap date and one page is made to say something else. The changed page must get the build's date, and the others keep the old one. With the dates read where `main` reads them, the test fails (checked).
+- **`tests/test_search_titles.py`:** `main`'s new no-date check runs over `main`'s pages. The holiday page, which only `v2`'s copy reads, names its fixed window (Dec 20 – Jan 3).
+- `tests/test_sitemap_dates.py` is `main`'s file, unchanged.
+
+### Checked
+- `python3 build.py` passes. Every show page and the holiday page has a sitemap date.
+- Parity: zero differences in 13 cases, `sitemap.xml` byte for byte. Each side dates a page against its own last committed pages. If parity ever flags a sitemap date, look there first.
+- Tests: 1,255 run, 4 skipped. One fails: `test_tonight`'s light-mode test, the same way on untouched `v2`, because this Mac is in Dark mode. Run from a folder with no space in its path, as before.
+- **Not tested:** a real iPhone (no page looks different).
+- **Then PR 136 (robots.txt).** It went into `main` at 10:48 PM ET, three minutes before this PR's checks ran, and parity failed on GitHub: `robots.txt` must be `main`'s byte for byte. `main` was merged in again with no conflicts. `robots.txt` and `tests/test_robots.py` are `main`'s, unchanged, along with the prefetch snapshot. Parity: zero differences against `main` at `7927ab3`. The robots, parity, public-folder and sitemap tests pass (102).
