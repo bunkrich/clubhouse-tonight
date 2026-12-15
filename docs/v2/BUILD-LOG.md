@@ -1956,3 +1956,16 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Tests: 1,255 run, 4 skipped. One fails: `test_tonight`'s light-mode test, the same way on untouched `v2`, because this Mac is in Dark mode. Run from a folder with no space in its path, as before.
 - **Not tested:** a real iPhone (no page looks different).
 - **Then PR 136 (robots.txt).** It went into `main` at 10:48 PM ET, three minutes before this PR's checks ran, and parity failed on GitHub: `robots.txt` must be `main`'s byte for byte. `main` was merged in again with no conflicts. `robots.txt` and `tests/test_robots.py` are `main`'s, unchanged, along with the prefetch snapshot. Parity: zero differences against `main` at `7927ab3`. The robots, parity, public-folder and sitemap tests pass (102).
+
+## Final v2 polish (D-44): Dec 15, 2026
+
+- **Asked:** Brent's consolidated review in Notion ("Clubhouse Tonight: final v2 polish brief") and his message of Dec 15: one top-right glass menu on every page and width, a wider seven-column breakpoint, Peacock cards that open without jumping, the homepage, show page, Extras and Watch guide fixes, and a visual audit of every public template. One draft PR into `v2` (branch `claude/gallant-cerf-vxyg8s`), built and checked locally first, so Netlify builds once. PR 140 (the cutover) is untouched.
+- **Done:** the menu (`MENU` in `src/build/page.js`, `.mb` and `#nav.mn` in `src/ui/kit.css`, a native popover; the tab bar, the bar's row of links, the More sheet, the Extras menu and the footer's link list are gone); date tiles without dots; section headings at the card's outer left edge; the calendar section last on the homepage; seven columns from 1,840 px (two panes from 900 to 1,839 px); Peacock rows that open and close in one smooth run; show pages' earlier-episode drawers spaced like every other list; Extras emojis replaced with the site's line icons; centred toggles and wrapping chips in the Watch guide; Cast Trips with separate Season and Episodes columns; Season One's tiles and badge key tidied; the Every Season table without a scrollbar. The full list, with what each was before, is D-44.
+- **Not done, waiting on Brent:** On the Radar. Three options were drawn with real data (A, B, C; screenshots in the PR and in Notion). The current cards stay until he picks.
+
+### Checked
+- `python3 build.py` passes. Sizes (gzip): homepage 41,411 of 42,000 bytes; shared CSS and JS 9,214 of 12,000; the Season 1 guide 11,989 of 12,000 (it fits because the footer list went); the Watch guide 11,098.
+- Parity: zero differences in 13 cases. One new homepage link (the menu's `/extras/iconic/`) is listed in `V2_ONLY_LINKS` with its reason.
+- Tests: 1,253 run, 1 skipped. Three fail, all in `test_accuracy.RealHistory`, and they need `data.js`'s git history, which this session's shallow clone does not have; nothing in this PR touches those files. A menu test first failed once by measuring the sheet mid-way through its opening animation; it now waits for the animation to end (3 runs clean).
+- No page scrolls sideways from 320 to 1,920 px. Before and after screenshots at 430 and 1,920 px, light and dark, of every public template, are in the git-ignored `.screenshots/` folder and in Notion.
+- **Not tested:** a real iPhone. iPhone approval is not complete.

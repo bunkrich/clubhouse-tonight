@@ -2,7 +2,8 @@
    Day cards and rows, the Tonight card, the day strip, the weekly lineup, premiere cards and countdowns, and the
    calendar card. Built into /assets/home.css, which only the homepage loads, after /assets/site.css: so a name here
    (.row, .sp, .day) can never restyle another page's own part with the same name (Afterglow step 4).
-   Day cards are one column, or a 7-day strip from 1440 px. Never anything in between. */
+   Day cards are one column, or a 7-day strip from 1840 px. Never anything in between. Brent raised the strip from 1440 px on
+   Dec 15, 2026: a day card is never narrower than about 240 px, so a show's name and title read in full (D-44). */
 /* ---------- the schedule: day cards and rows ---------- */
 .days{display:grid;gap:var(--gap)}
 /* the page's top: the heading, the line under it, then what changes the nights below ("Past 7 days" / "Back to tonight"),
@@ -48,24 +49,20 @@
 /* the pill ("Starts in 20 min"), and the Peacock line: both start 17px in, like the heading and the words in a row */
 .tp{min-height:28px;padding:7px 11px;border:1px solid var(--line2);border-radius:99px;background:var(--card2);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
 .pkl{display:flex;align-items:center;gap:8px;margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
-/* ---------- the day strip: phones and tablets (from 1440 px the 7 cards are the strip) ---------- */
+/* ---------- the day strip: phones and tablets (from 1840 px the 7 cards are the strip) ---------- */
 /* it runs edge to edge, so the dates slide off both sides of the screen; at rest the first and last line up with the cards.
    overflow hidden up and down: a finger can only move it sideways. The 4px above and below leave room for the focus ring */
 .strip{display:flex;gap:6px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;position:relative;margin:-4px calc(var(--gr)*-1) -4px calc(var(--gl)*-1);padding:4px var(--gr) 4px var(--gl)}
 @media (min-width:900px){.strip{margin:-4px;padding:4px}}
 .strip::-webkit-scrollbar{display:none}
 .strip>:first-child{margin-left:auto}.strip>:last-child{margin-right:auto}
-.dt{flex:0 0 45px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.dt{flex:0 0 45px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase}
 .dt>span,.old b{color:var(--mute)}
 .dt b{font:500 17px/1 var(--num);letter-spacing:0}
-.ds{display:flex;gap:3px;align-items:center;height:5px}
-.ds i{width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--c1) var(--icm),#000)}
-.ds .no{width:8px;height:2px;border-radius:2px;background:var(--mute)}
 .nl{border-style:dashed}
 .dt[aria-current]{border-color:var(--line2);background:linear-gradient(135deg,color-mix(in srgb,var(--t1) var(--tt),transparent),color-mix(in srgb,var(--t2) var(--tt),transparent)),var(--card)}
 .dt[aria-current] span{color:inherit}
 .dt[aria-current] b{font-weight:800}
-.dt[aria-current] .ds i{background:var(--ink)}
 .live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
 .live-tag::before,.pkl::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
 /* ---------- the show row (Afterglow step 2, D-30) ----------
@@ -88,8 +85,12 @@
 .what b.ln{font-size:15px}                                    /* a name over 20 characters, so it fits on two lines */
 /* the season pill sits beside the last word of the name; when it does not fit it drops under the name, flush left */
 .sp{display:inline-block;padding:2px 6px;border-radius:99px;border:1px solid var(--pill-line);background:var(--pill);font-weight:650;font-size:11px;line-height:1;letter-spacing:.02em;color:var(--mute);white-space:nowrap;vertical-align:1px}
+/* the episode title: up to two lines, open or closed, so opening a row never makes its top line jump (Brent, Dec 15, 2026: it
+   used to be one cut-off line that unfolded when the row opened). A longer title is cut at two lines, and an open row shows it all */
 .et{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [aria-expanded=true] .et{white-space:normal}                  /* an open row shows the whole title */
+/* a Peacock row's title shows up to two lines, shut or open, so opening one does not make its button jump (D-44) */
+.pkview .et{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}.pkview [aria-expanded=true] .et{-webkit-line-clamp:unset}
 .row .chev{width:18px;height:18px;color:var(--mute)}
 /* A row opens and closes smoothly: its panel grows from nothing and shrinks back (where the browser can animate to
    "auto"; elsewhere it simply appears). The row you tapped never moves: the extra room an open row gets is below it. */
@@ -99,7 +100,9 @@
 .row{transition:margin-bottom .35s var(--ease),--wstop .7s var(--ease)}
 .row:has(>[aria-expanded=true]){margin-bottom:18px;--wstop:100%}
 .panel{display:none;height:0;opacity:0;padding:0 var(--rp);overflow:clip;overflow-clip-margin:8px;transition:height .35s var(--ease),padding .35s var(--ease),opacity .25s var(--ease),display .35s allow-discrete}
-[aria-expanded=true]+.panel{display:block;height:auto;opacity:1;padding:4px var(--rp) var(--rp)}
+/* flow-root, not block: as a closing panel's padding reaches nothing, its first line's top margin would slip out through it and
+   push the row 10px taller for a frame (the Peacock rows' jump, Brent, Dec 15, 2026) */
+[aria-expanded=true]+.panel{display:flow-root;height:auto;opacity:1;padding:4px var(--rp) var(--rp)}
 @starting-style{[aria-expanded=true]+.panel{height:0;opacity:0;padding-block:0}}
 /* opening a row (Brent, Dec 12): the show's icon turns in and flares in its colour as it lands, with no overshoot; in
    the Bravo view the space it takes above the time grows, so the time glides up instead of hopping. The panel's lines
@@ -138,7 +141,7 @@ span.dot{display:none}                                        /* the " · " betw
    and date start and end where the words in the rows do. Every card on the page is as wide as the next (Brent, Dec 14; D-41 had
    let these come out 6px further on a phone). */
 @media (max-width:599.98px){.live-tag{display:flex;margin:4px 0 0}}
-@media (max-width:1439.98px){
+@media (max-width:1839.98px){
   .day:not(.now){padding-bottom:12px}
   .day:not(.now)>header{padding:14px calc(var(--rp) + 3px) 2px}
   .day:not(.now),.day:not(.now) .row{--rp:18px}
@@ -156,8 +159,11 @@ span.dot{display:none}                                        /* the " · " betw
 @media (min-width:600px){.day{padding:6px 16px 16px}}
 /* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
 .split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sep);margin-top:var(--sep)}
-@media (min-width:900px) and (max-width:1439.98px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}.split>aside{margin-top:0}}
-@media (min-width:1440px){
+/* two panes, 900 to 1839 px: the nights in one column, never wider than reads well, and Coming up and the notes beside them */
+@media (min-width:900px) and (max-width:1839.98px){.split{display:grid;grid-template-columns:minmax(0,860px) minmax(300px,1fr);gap:var(--gap2) 22px;align-items:start}.split>aside{margin-top:0}}
+/* the 7-day strip: the page's sides come in to 40 px, so each night gets about 240 px at 1840 and 252 px at 1920 */
+@media (min-width:1840px){.wrap.wide{max-width:1920px;--gl:max(40px,env(safe-area-inset-left));--gr:max(40px,env(safe-area-inset-right))}}
+@media (min-width:1840px){
   .days{grid-template-columns:repeat(7,minmax(0,1fr));align-items:start;gap:12px}
   .day{padding:4px 8px 10px}
   .day>header{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding-inline:6px}
@@ -175,8 +181,8 @@ span.dot{display:none}                                        /* the " · " betw
   .row>button>.si{width:20px;height:20px}
   .what b,.big .what b{font-size:15px}
   .row .chev{width:16px;height:16px}
-  .panel{padding:2px 11px 10px}
-  .split>aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:var(--sep) var(--gap);align-items:start}.split>aside>.a2{grid-column:2;grid-row:1/span 2}
+  .row{--rp:11px}                                          /* the panel's sides; shut, it has no height and no padding at all, so it closes without a jump */
+  .split>aside{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--sep) var(--gap);align-items:start}
 }
 /* weekly lineup */
 .lu{padding:4px var(--pad)}
@@ -193,7 +199,7 @@ span.dot{display:none}                                        /* the " · " betw
 .lu-it .nt{font-size:13px;color:var(--mute)}
 .lu-it .pk{grid-column:2;grid-row:1/span 2}
 .lu-none{font-size:14px;color:var(--mute);padding-top:6px}
-@media (min-width:1440px){
+@media (min-width:1840px){
   .lu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0}
   .lu-day{display:block;border-top:0;border-left:1px solid var(--line);padding:16px 14px}.lu-day:first-child{border-left:0;padding-left:var(--pad)}
   .lu-day>b{display:block;padding:0 0 8px}
@@ -211,7 +217,7 @@ span.dot{display:none}                                        /* the " · " betw
 .count span{font-size:12px;color:var(--mute);font-weight:600}
 @media (prefers-color-scheme:dark){.count b{color:var(--c1,var(--ink));text-shadow:0 0 10px color-mix(in srgb,var(--c1,transparent) 45%,transparent)}}
 .premgrid{display:grid;gap:var(--gap)}
-@media (min-width:1440px){.premgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1840px){.premgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .count.c2{grid-template-columns:repeat(2,1fr)}
 .folds{display:grid;gap:var(--gap)}
 .premgrid+.folds{margin-top:var(--gap)}
@@ -267,7 +273,7 @@ span.dot{display:none}                                        /* the " · " betw
 body:has(.day.now.none):not(.pkview){--mesh2:var(--mesh3)}   /* a quiet night: the page's light turns pink and purple */
 body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with shows: lit by the first and last show's colours (home.js) */
 @media (prefers-color-scheme:dark){body.tn:not(.pkview){--mesh1:var(--dk1);--mesh2:var(--dk2)}}
-@media (min-width:1440px){
+@media (min-width:1840px){
   .row>.rb{grid-template-columns:3px minmax(0,1fr);gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
   .row>.rb::before{grid-area:1/1/span 2}
   .row.off .tm,.row .tm.w{grid-column:2/-1;justify-self:start;justify-items:start}

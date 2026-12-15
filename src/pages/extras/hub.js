@@ -7,7 +7,7 @@
   if (s) {
     if (!(t >= thx || (t.getMonth() === 0 && t.getDate() <= 1))) s.hidden = true;
     else if ((t.getMonth() === 11 && t.getDate() > 25) || t.getMonth() === 0) {
-      s.querySelector("h2").textContent = "🎄 Still in a holiday mood? Keep the Christmas episodes going.";
+      s.querySelector("h2").lastChild.textContent = "Still in a holiday mood? Keep the Christmas episodes going.";   // after the icon
       s.querySelector("p").textContent = s.getAttribute("data-after");
     }
   }

@@ -7,15 +7,6 @@
    No light-dark() and no theme switch (D-11): colours are tokens, with the dark values in the media query. */
 :root{--sea:#dfeaf3;--land:#f6f5f1;--coast:#c9c7bf}
 @media (prefers-color-scheme:dark){:root{--sea:#0b0f15;--land:#25272c;--coast:#3d4047}}
-/* the Extras menu (D-42): a button at the bar's right end that names the page you are on, and the More sheet's twin hung from the
-   bar (its look is nav:popover-open in kit.css). Only Extras pages have it, so it lives here, off the homepage's budget. */
-.xb{margin-left:auto}
-.xb::before{content:"";order:1;width:7px;height:7px;margin:-3px 0 0 2px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
-#xm a{display:flex;align-items:center;min-height:48px;font-size:15px;font-weight:600;text-decoration:none}
-#xm:popover-open{inset:calc(62px + env(safe-area-inset-top)) 12px auto}
-@media (min-width:900px){.xb{margin-left:6px}#xm:popover-open{left:auto;right:max(var(--gr),calc(50vw - 600px + var(--gr)));grid-template-columns:1fr;padding:8px 18px}}
-/* a browser with no popover: the list itself, under the bar's first line, and no button */
-@supports not selector(:popover-open){.xb{display:none}#xm{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 16px}}
 /* ---------- identity: the show tile (DESIGN 4.6), and a chip that is picked ---------- */
 /* A glossy tile in the show's bright colour, with a dark code. Same in both themes. */
 .badge{display:grid;place-items:center;width:40px;height:40px;border-radius:32%;flex:none;color:var(--badge-ink);font-weight:800;font-size:12px;line-height:1;letter-spacing:-.02em;
@@ -33,25 +24,28 @@
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:14px;color:var(--mute)}
 .crumb a{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);text-underline-offset:3px}
 /* ---------- tiles, tool cards, the banner, the rail ---------- */
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{padding:var(--pad2) var(--pad)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{padding:var(--pad2) var(--pad);container-type:inline-size}
 .tile .k{font-size:13px;color:var(--mute);font-weight:600}
-.tile .v{font-family:var(--num);font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .v{font-family:var(--num);font-size:clamp(20px,17cqi,46px);white-space:nowrap;   /* sized by its tile, so "2010–2011" stays on one line */
+  font-weight:800;letter-spacing:-.045em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
 .tile .s{font-size:13px;color:var(--faint);margin-top:2px}
-.checked{font-size:13px;color:var(--faint);margin-top:12px;padding-left:var(--ins)}
+.checked{font-size:13px;color:var(--faint);margin-top:12px}
 .checked.old{color:var(--bad)}
 .tools{display:grid;gap:var(--gap)}
 @media (min-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tool{padding:var(--pad);text-decoration:none;display:flex;flex-direction:column;gap:6px}
-.tool .em{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--fill1),var(--fill2));display:grid;place-items:center;font-size:24px;margin-bottom:6px}
+.tool .em{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--fill1),var(--fill2));color:var(--on-fill);display:grid;place-items:center;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+/* a line icon from the menu's sheet (--mi in kit.css), by its place there (--i): Extras draws no emoji (Dec 15 review) */
+.ic{--s:26px;display:block;flex:none;width:var(--s);height:var(--s);background:currentColor;-webkit-mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(19*var(--s)) var(--s);mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(19*var(--s)) var(--s)}
 .tool .k{font-size:13px;font-weight:600;color:var(--mute)}
 .tool h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .tool p{font-size:15px;color:var(--mute)}
 .tool .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--accent)}
 .banner{display:block;text-decoration:none;color:#fff;border-radius:var(--r);padding:calc(var(--pad) + 1px);background:linear-gradient(120deg,#c2163a,#8a1b9c);box-shadow:var(--shadow)}
-.banner h2{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.banner h2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .banner p{font-size:16px;opacity:.94;margin-top:4px;max-width:48ch}
 .banner .btn{margin-top:14px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}
 .hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,290px);gap:var(--gap2);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gr) 0 var(--gl);margin:14px calc(var(--gr)*-1) 0 calc(var(--gl)*-1);padding:4px var(--gr) 14px var(--gl);scrollbar-width:none}
@@ -95,7 +89,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .rank h3{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
 .rank .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .rank p{font-size:15px;color:var(--mute);margin-top:2px}
-.fold .em{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;font-size:18px}
+.fold .em{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}.fold .em .ic{--s:20px}
 /* ---------- the episode guide ---------- */
 .chart{padding:var(--pad)}
 .chart .k{font-size:13px;font-weight:600;color:var(--mute)}
@@ -138,8 +132,14 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .people{display:flex;flex-wrap:wrap;gap:6px}
 .people li{font-size:14px;background:var(--track);border-radius:999px;padding:5px 12px}
 @media (min-width:900px){.epc .in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 28px}.epc .in>.full{grid-column:1/-1}}
-.badges{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:14px}
-.badges+.cred{margin-top:16px}.cred+.acts{margin-top:14px}
+/* the season's notes under the list: the badge key in a card of its own, one badge a line, then the cast, the filming
+   dates and the two ways to watch (Dec 15 review: they read as loose lines) */
+.badges{display:grid;gap:8px;margin-top:var(--gap);padding:var(--pad2) var(--pad);border:1px solid var(--rline);border-radius:var(--r2);background:var(--card);box-shadow:var(--rsh);font-size:14px;color:var(--mute)}
+.badges>span:first-child{font-size:13px;font-weight:700;color:var(--ink)}
+.badges>span:has(.st){display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:10px;align-items:baseline}
+.badges .st{justify-content:center}
+@media (min-width:760px){.badges{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.badges>span:first-child,.badges>span:last-child{grid-column:1/-1}}
+.badges+.cred{margin-top:var(--gap)}.cred+.acts{margin-top:16px}
 /* ---------- Trip Atlas ---------- */
 .filters{padding:var(--pad2);display:grid;gap:10px}
 .filters .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -165,7 +165,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .atlas .zoom button:first-child{border-top:0}
 .atlas .zoom button:hover{background:var(--track)}
 .atlas .credit{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--faint)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px;padding-inline:var(--ins)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .lg{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
 .lg.v{width:9px;height:9px}.lg.d{border-style:dashed}
@@ -236,7 +236,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .field+.field{margin-top:16px}
 .lab{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
 .ctl .seg{display:flex}
-.ctl .seg button{flex:1;font-size:14px;font-weight:700;padding:0 8px;min-height:44px}
+.ctl .seg button{flex:1 1 0;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:0 8px;min-height:44px;line-height:1.2}
 .rg{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .rg b{font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums}
 .ctl input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--fill2);cursor:pointer}
@@ -284,7 +284,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .now{position:absolute;top:8px;bottom:26px;left:calc(var(--x) + var(--lab) + var(--t,0)*(100% - 12px - var(--x) - var(--lab)));width:0;border-left:2px dashed var(--accent);pointer-events:none}
 .tl-say{font-size:14px;font-weight:600;padding:0 14px 10px;min-height:0}
 .tl-say:empty{display:none}
-.tlk{padding-inline:var(--ins)}.tlk i{background:var(--mute);width:14px;height:10px;border-radius:2px}
+.tlk i{background:var(--mute);width:14px;height:10px;border-radius:2px}
 .tlk .k-st{outline:2px solid var(--ink);outline-offset:1px}
 .tlk .k-pa{opacity:.5}
 .tlk b{color:var(--accent)}
@@ -303,12 +303,16 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .wf strong{display:block;font-family:var(--num);font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
 .wf p{color:var(--mute);font-size:14px;margin-top:4px}
 nav.chips+.tbl{margin-top:14px}
+/* the franchise pickers: even pills on a grid, not a ragged wrap (Dec 15 review) */
+.ctl .chips,nav.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 4px),168px),1fr));gap:8px}
+.ctl .chips .chip,nav.chips .chip{min-width:0;padding:4px 12px;white-space:normal;line-height:1.2}
 .tbl>summary{grid-template-columns:minmax(0,1fr) 20px;min-height:56px}
-.scroll-x{overflow-x:auto}
+.scroll-x{overflow-x:auto;overflow-y:hidden}   /* one axis only: a table never scrolls up and down inside the page (Dec 15 review) */
 .data{border-collapse:collapse;width:100%;font-size:14px}
 .data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.data tr>:first-child{padding-left:0}.data tr>:last-child{padding-right:0}
 .data thead th{font-size:13px;color:var(--mute);font-weight:600}
 .data .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:399.98px){.data{font-size:13px}.data th,.data td{padding:8px 4px}}
 @media (max-width:600px){.tl{--lab:3.9em}.tax span:nth-child(even){display:none}.stops li{grid-template-columns:2.6em minmax(0,1fr)}.stops time{grid-column:2;color:var(--mute)}.cb{grid-template-columns:6.5em minmax(0,1fr) 4.4em}.it summary{grid-template-columns:auto minmax(0,1fr) auto 20px}.it summary span{display:none}}
 /* ---------- a franchise's guide ---------- */
 .fhero .badge{margin-top:12px}
@@ -329,8 +333,14 @@ nav.chips+.tbl{margin-top:14px}
 .data th .tag,.data th .star{margin:0;vertical-align:1px}
 .data tr:target{background:color-mix(in srgb,var(--c1) 18%,transparent)}
 .data tr{scroll-margin-top:calc(var(--barH,96px) + 12px)}
-.ftrips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 14px}
-.ftrips li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
-.ftrips a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.ftrips span{font-size:13px;color:var(--mute);white-space:nowrap}
+/* a franchise's cast trips: one card, three columns (season, place, episodes), every line a link to its pin */
+.ftrips{padding:6px var(--pad)}
+.ftrips li,.fth{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
+.ftrips li:last-child{border-bottom:0}
+.fth{min-height:40px;font-size:13px;font-weight:600;color:var(--mute)}
+.fth span:last-child,.ftrips li>span{text-align:right}
+.ftrips b{font-variant-numeric:tabular-nums}
+.ftrips a{min-height:44px;display:flex;align-items:center;padding:4px 0;text-decoration:none;font-weight:600;line-height:1.25}
+.ftrips a:hover{text-decoration:underline}
+.ftrips li>span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 @media (max-width:759.98px){.eras{flex-direction:column;gap:var(--gap2)}.eras li{flex:none!important}}

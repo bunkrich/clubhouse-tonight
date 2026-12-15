@@ -191,13 +191,15 @@ class AsBuilt(Site):
                 self.assertIn(need, page, f)
             for gone in ("themebtn", "/extras/ui/", "light-dark(", 'class="xnav"', 'class="xfoot"', "v1 prototype"):
                 self.assertNotIn(gone, page, f"{f} still carries v1's {gone}")
-            # Afterglow step 4: the Tonight / Extras switch became the site's links (the tab bar on a phone); tests/test_tabs.py holds the rest
-            areas = [(a.text, a.get("aria-current")) for a in root.walk(False) if a.tag == "a" and a.parent.tag == "nav" and "tabs" in a.parent.classes]
-            self.assertEqual([x[0] for x in areas], ["Tonight", "This week", "Coming up", "WWHL", "Holidays", "Extras", "More"], f)
-            self.assertEqual([x for x in areas if x[1]], [("Extras", "true")], f"{f}: the site's links do not mark Extras, or mark something else")
-            marked = [a.get("href") for a in root.walk(False) if a.tag == "a" and a.get("aria-current") == "page" and a.inside("nav") is not None and a.get("href", "").startswith("/extras/")]
+            # Afterglow step 4, in the one menu since D-44 (tests/test_tabs.py holds the rest): the menu marks Extras, and the page itself
+            menu = [n for n in root.walk(False) if n.get("id") == "nav"][0]
+            areas = [(a.text, a.get("aria-current")) for a in menu.walk(False) if a.tag == "a"]
+            self.assertEqual(len(areas), 19, f)
+            self.assertIn(dict(areas).get("All Extras"), ("true", "page"), f"{f}: the menu does not mark Extras")
+            self.assertEqual([x for x in areas if x[1] and not x[0] == "All Extras" and not x[1] == "page"], [], f"{f}: the menu marks something else")
+            marked = [a.get("href") for a in menu.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]
             here = "/extras/watch/" if f in GUIDES else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it
-            self.assertIn(here, marked, f"{f}: the Extras menu does not mark the page it is on")
+            self.assertIn(here, marked, f"{f}: the menu does not mark the page it is on")
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "footer"]), 1, f)
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "h1"]), 1, f)
         self.assertIn(f'src="/assets/trips.js?v={build}" defer', self.page(TRIPS))

@@ -42,7 +42,7 @@ feed_click: function (el, h) { return { file: h }; },
 d.addEventListener("click", function (e) {
 var el = e.target.closest && e.target.closest("[data-track],a");
 if (!el) return;
-var name = el.getAttribute("data-track"), h = el.getAttribute("href") || "";
+var name = el.getAttribute("data-track") || (el.closest(".mn") ? "nav" : null), h = el.getAttribute("href") || "";
 if (name === "row_open") {
 var open = el.getAttribute("aria-expanded") !== "true";
 el.setAttribute("aria-expanded", String(open));
@@ -102,25 +102,9 @@ fresh(e.data.build);
 var go = function () { navigator.serviceWorker.register("/sw.js").then(function (r) { if (had) return r.update(); }).catch(function () { }); };
 d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
-var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went, keys = 1;
-if (more && mb && more.showPopover) {
-d.addEventListener("pointerdown", function () { keys = 0; }, true);
-d.addEventListener("keydown", function () { keys = 1; mb.removeAttribute("data-tap"); }, true);
-mb.addEventListener("click", function (e) {
-e.preventDefault();
-if (more.popover || e.timeStamp - shut < 60) { if (more.matches(":popover-open")) more.hidePopover(); return; }
-more.style.setProperty("--mr", innerWidth - mb.getBoundingClientRect().right + "px");
-more.popover = "auto"; more.showPopover();
-});
-more.addEventListener("toggle", function (e) {
-var open = e.newState === "open";
-mb.setAttribute("aria-expanded", String(open));
-if (open) { if (!keys) more.tabIndex = -1; return (keys ? more.querySelector("a") : more).focus({ preventScroll: true }); }
-shut = e.timeStamp; more.removeAttribute("popover");
-if (!went && more.contains(d.activeElement)) { if (!keys) mb.setAttribute("data-tap", ""); mb.focus({ preventScroll: true }); }
-more.removeAttribute("tabindex");
-went = 0;
-});
-more.addEventListener("click", function () { if (more.popover) { went = 1; more.hidePopover(); } });
+var nav = d.getElementById("nav"), mb = d.querySelector(".mb");
+if (nav && mb && nav.showPopover) {
+nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") nav.style.setProperty("--mr", Math.max(12, root.clientWidth - mb.getBoundingClientRect().right) + "px"); });
+nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
 }
 })();

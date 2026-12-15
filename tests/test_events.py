@@ -53,7 +53,7 @@ PLAN = r"""[
   ["load", function(){}, null, function(){return got.length>=5}],
   ["calendar: Google", function(){tap('[data-track="calendar_add"][data-app="google"]')}, null, sent],
   ["calendar: Apple", function(){tap('[data-track="calendar_add"][data-app="apple"]')}, null, sent],
-  ["bar link to a section", function(){tap('a[href="#coming"][data-track="nav"]')}, null, sent],
+  ["bar link to a section", function(){tap('#nav a[href="#coming"]')}, null, sent],
   ["the Clubhouse mark", function(){tap('a.brand')}, null, sent],
   ["a premiere's trailer", function(){tap('[data-track="trailer"]')}, null, sent],
   ["a Source link in a fold", function(){tap('#s-radar [data-track="source"]')}, null, sent],
@@ -61,7 +61,7 @@ PLAN = r"""[
   ["a Peacock button", function(){tap('#days [data-track="peacock"]')}, null, sent],
   ["a show's name under Coming up", function(){tap('#coming [data-track="show_link"]')}, null, sent],
   ["an untagged link to another site", function(){tap('#days a[data-fact="online"]')}, null, sent],
-  ["an untagged link on this site", function(){tap('footer a[href="/about"]')}, null, sent],
+  ["an untagged link on this site", function(){tap('#s-extras a[href="/extras/"]')}, null, sent],
   ["the skip link", function(){tap('a.skip')}],
   ["a row: open", function(){tap('#days [data-track="row_open"]')}, function(){return q('#days [data-track="row_open"]').getAttribute("aria-expanded")}, sent],
   ["the same row: close", function(){tap('#days [data-track="row_open"]')}, function(){return q('#days [data-track="row_open"]').getAttribute("aria-expanded")}],
@@ -182,7 +182,7 @@ class EveryEvent(unittest.TestCase):
 
     def test_outbound_is_any_other_link_that_leaves_the_spot(self):
         self.one("an untagged link to another site", "outbound", {"host": "bravotv.com", "area": "week"})
-        self.one("an untagged link on this site", "outbound", {"host": "127.0.0.1", "area": "page"})
+        self.one("an untagged link on this site", "outbound", {"host": "127.0.0.1", "area": "s-extras"})   # D-44: the footer's links went into the menu, whose links are all "nav"
 
     def test_a_link_within_the_page_that_has_no_name_sends_nothing(self):
         self.nothing("the skip link")

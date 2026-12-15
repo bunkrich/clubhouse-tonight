@@ -5,7 +5,7 @@
         this file fills in the details and hands them to Umami. /?me turns the owner's own visits off.
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
      4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
-     5. More: the footer's links rise as a sheet from the tab bar
+     5. the menu: hung under its button, and closed when a link in it is followed
    The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
@@ -60,7 +60,7 @@
   d.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-track],a");
     if (!el) return;
-    var name = el.getAttribute("data-track"), h = el.getAttribute("href") || "";
+    var name = el.getAttribute("data-track") || (el.closest(".mn") ? "nav" : null), h = el.getAttribute("href") || "";
     // 1. rows: tap anywhere on the row to open or close it
     if (name === "row_open") {
       var open = el.getAttribute("aria-expanded") !== "true";
@@ -136,33 +136,12 @@
     d.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
   }
 
-  // ---- 5. More: the footer's links, lifted into a sheet ----
-  /* More is a real link to the footer's links (#menu). Where the browser has popovers, a tap lifts that same list
-     into a sheet instead: Esc or a tap outside closes it, and the list goes back to the footer. Nothing is copied.
-     Where the focus goes follows the hand that opened it (D-42). From the keyboard: the first link, and back to More at the
-     end, each with its ring. From a finger or a mouse: the sheet itself, and back to More, neither with a ring (data-tap,
-     until the next key is pressed). Safari rings whatever a script focuses, even after a tap: that drew the blue outline on "Shows". */
-  var more = d.getElementById("menu"), mb = d.querySelector('.tabs [href="#menu"]'), shut = 0, went, keys = 1;
-  if (more && mb && more.showPopover) {
-    d.addEventListener("pointerdown", function () { keys = 0; }, true);
-    d.addEventListener("keydown", function () { keys = 1; mb.removeAttribute("data-tap"); }, true);
-    mb.addEventListener("click", function (e) {
-      e.preventDefault();
-      // A tap on More while the sheet is open is a tap outside the sheet, so the browser has just closed it: leave it closed.
-      if (more.popover || e.timeStamp - shut < 60) { if (more.matches(":popover-open")) more.hidePopover(); return; }
-      more.style.setProperty("--mr", innerWidth - mb.getBoundingClientRect().right + "px");
-      more.popover = "auto"; more.showPopover();
-    });
-    more.addEventListener("toggle", function (e) {
-      var open = e.newState === "open";
-      mb.setAttribute("aria-expanded", String(open));
-      if (open) { if (!keys) more.tabIndex = -1; return (keys ? more.querySelector("a") : more).focus({ preventScroll: true }); }
-      // closed: the list is plain footer links again. The keyboard goes back to More, unless a link in the sheet was followed.
-      shut = e.timeStamp; more.removeAttribute("popover");
-      if (!went && more.contains(d.activeElement)) { if (!keys) mb.setAttribute("data-tap", ""); mb.focus({ preventScroll: true }); }
-      more.removeAttribute("tabindex");
-      went = 0;
-    });
-    more.addEventListener("click", function () { if (more.popover) { went = 1; more.hidePopover(); } });
+  // ---- 5. the menu: hung under its button; following a link in it closes it ----
+  /* The menu is the browser's own popover (src/build/page.js), so it opens and closes with no script. Here it is only placed
+     under the button's right edge, and closed when a link in it is followed (a jump down the page you are on stays on the page). */
+  var nav = d.getElementById("nav"), mb = d.querySelector(".mb");
+  if (nav && mb && nav.showPopover) {
+    nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") nav.style.setProperty("--mr", Math.max(12, root.clientWidth - mb.getBoundingClientRect().right) + "px"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
   }
 })();
