@@ -1,3 +1,15 @@
+# AI training robots may not copy this site (Brent's choice, Dec 14, 2026).
+# AI search robots that link back to the site stay welcome under "*" below:
+# OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User.
+# Google-Extended stays allowed too, so Gemini answers can still cite the site.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
+
 User-agent: *
 Allow: /
 
