@@ -31,7 +31,7 @@
         "tests/v1_validate.py", "tests/test_parity.py", "tests/test_data_rules.py", "tests/test_bundle.py", "tests/test_gates.py",
         "tests/test_output_rules.py", "tests/test_loader.py", "tests/test_ui.py", "tests/test_v2_workflow.py",
         "tests/test_sw.py", "tests/test_home.py", "tests/test_events.py", "tests/test_facts.py", "tests/test_shows.py",
-        "tests/test_pages.py", "tests/test_extras_pages.py", "tests/test_looks.py", "tests/test_rows.py", "tests/test_tonight.py", "tests/test_tabs.py", "tests/test_peacock_rows.py", "tests/test_motion.py", "tests/test_show_tiles.py", "tests/test_states.py", "tests/test_coming.py", "tests/test_polish.py", "tests/test_iphone.py"
+        "tests/test_pages.py", "tests/test_extras_pages.py", "tests/test_looks.py", "tests/test_rows.py", "tests/test_tonight.py", "tests/test_tabs.py", "tests/test_peacock_rows.py", "tests/test_motion.py", "tests/test_show_tiles.py", "tests/test_states.py", "tests/test_coming.py", "tests/test_polish.py", "tests/test_iphone.py", "tests/test_sitemap_v2.py"
       ],
       "why": "v2's own tests, the parity script and its fixture days (Phase 1), the homepage, service worker, event and facts tests (Phase 2), the show-page tests (Phase 3A) and the utility-page tests (Phase 3B)"
     },
@@ -124,7 +124,7 @@
       "match": ["tests/test_search_titles.py"],
       "decision": "PLAN 8, Phase 3A (files: showpages.py keeps the logic; the pages are drawn by src/build/shows.js)",
       "check": "source",
-      "why": "Main's tests of the search titles and descriptions (PR 133) read the HTML that main's showpages.py writes. On v2 it writes none, so v2's copy builds the fixture day with v2 (as tests/test_shows.py does) and checks the real pages: the same title and description limits, no 'tonight' in a description, structured data that names the title, and every FAQ answer readable on the page. The title tests are main's, unchanged"
+      "why": "Main's tests of the search titles and descriptions (PR 133) read the HTML that main's showpages.py writes. On v2 it writes none, so v2's copy builds the fixture day with v2 (as tests/test_shows.py does) and checks the real pages: the same title and description limits, no 'tonight' in a description, structured data that names the title, and every FAQ answer readable on the page. It reads the holiday page too, which main's showpages.run() never makes, so the no-date check (PR 134) leaves that page out: its description names its fixed window. The title tests are main's, unchanged"
     },
     {
       "class": "by-design",
