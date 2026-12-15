@@ -121,6 +121,13 @@
     },
     {
       "class": "by-design",
+      "match": ["tests/test_search_titles.py"],
+      "decision": "PLAN 8, Phase 3A (files: showpages.py keeps the logic; the pages are drawn by src/build/shows.js)",
+      "check": "source",
+      "why": "Main's tests of the search titles and descriptions (PR 133) read the HTML that main's showpages.py writes. On v2 it writes none, so v2's copy builds the fixture day with v2 (as tests/test_shows.py does) and checks the real pages: the same title and description limits, no 'tonight' in a description, structured data that names the title, and every FAQ answer readable on the page. The title tests are main's, unchanged"
+    },
+    {
+      "class": "by-design",
       "match": ["tests/test_public_folder.py"],
       "decision": "D-02 (template.html is retired on v2, Phase 2)",
       "check": "source",
@@ -216,7 +223,7 @@
     },
     {
       "class": "identical",
-      "match": ["logs/**", "prefetch/**", "docs/**", ".github/**", "tests/**", "data/extras/**", "scripts/extras/**"],
+      "match": ["logs/**", "prefetch/**", "docs/**", ".github/**", "tests/**", "data/extras/**", "scripts/extras/**", "scripts/indexnow.py"],
       "why": "Main owns these (PLAN 2.4). v2 carries them unchanged. data/extras/ and scripts/extras/ came with Extras Phase 1 and 2 on Dec 9, 2026; main blocks both from the public"
     }
   ]

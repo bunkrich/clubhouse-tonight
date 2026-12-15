@@ -1918,3 +1918,23 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - **Tests:** 1,228 ran on a Mac, 5 of them skipped for tools it lacks. One failed: `test_loader`, because `main`'s new ledger check in `logcheck.py` opens `data.js` and was not on the list of files that may. Brent was asked, and said yes to adding it. It passes since.
 - **Parity:** zero differences in 13 cases, against `main` at `07c0a22`.
 - **Not tested:** a real iPhone.
+
+## Catch-up with the live site: Dec 14, 2026, evening (PR 133)
+
+- **Asked:** Brent, in chat ("Yes, fix it"). PR 133 (search titles, WWHL guests this week, IndexNow) went into `main` at 7:00 PM ET and conflicted with `v2`. Branch `v2-catchup-search-dec14`, one PR into `v2`.
+- **The two conflicts.** `template.html`: `v2` retired it; `main` changed its one title line, which is now in `src/pages/home.html`. `showpages.py`: both sides had a `page_title()`. The merged file has `main`'s search wording, which keeps the same 62-character limit through `first_fit()`, with `v2`'s notes on N02 and its `MODELS` list.
+
+### Ported by hand, because `v2` has its own copy
+
+- **N03** (`src/checks/output.py`): `main`'s Netlify command now runs `scripts/indexnow.py` after `public_folder.py`. The check asks for the new command word for word, as it did for the old one, and a new test line catches the IndexNow step going missing.
+- **`tests/test_search_titles.py`** builds the fixture day with `v2` and reads the real pages, because `v2`'s `showpages.run()` writes no HTML. Its title tests are `main`'s. A visitor-readable check replaces an exact-markup one, because `v2` writes an apostrophe as `&#39;` where `main` writes `&#x27;`. Listed as by-design in the parity manifest.
+- **Tests that named the old titles** now name the new ones: N02's examples, the home title in `test_facts.py` and `test_home.py`. Parity's long-title rule stays for titles in the old wording; since PR 133 `main` and `v2` build the same title, and a new test says so.
+- **`scripts/indexnow.py`** joins the files `main` owns and `v2` carries unchanged. It and the Netlify function send nothing outside production, so `v2`'s branch deploys never tell Bing anything.
+
+### Checked
+
+- `python3 build.py` passes.
+- Tests and parity were run from a folder without a space in its path. In this session's own folder ("Application Support"), `test_data_rules` fails on untouched `v2` too: its v1 process is started with an unquoted path.
+- `test_tonight`'s light-mode test fails on untouched `v2` too on this Mac, because the Mac is in Dark mode. It is left to GitHub's run.
+- The WWHL page at 430 px: the new "Who are the WWHL guests this week?" sits in Quick Answers like the others.
+- **Not tested:** a real iPhone.
