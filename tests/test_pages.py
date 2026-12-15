@@ -177,9 +177,10 @@ class Starting(Site):
             self.assertNotIn("{{", raw, f"{f}: every slot of the template is filled")
             self.assertNotIn("<!--", raw, f"{f}: the template's notes stay in the source")
             self.assertNotIn("Brent Unkrich", raw.split("<footer", 1)[1], f"{f}: no personal credit in the footer (CLAUDE.md, attribution)")
-        # Afterglow step 4: the side of the site a page belongs to is marked "true"; "page" is kept for the page itself
-        self.assertIn('aria-current="true" data-track="nav">Extras</a>', self.page(BETA), "the beta page sits under Extras")
-        self.assertIn('aria-current="true" data-track="nav">Tonight</a>', self.page("about.html"))
+        # Afterglow step 4, in the one menu since D-44: the side of the site a page belongs to is marked "true"; "page" is the page itself
+        self.assertIn('<a href="/extras/" style="--i:7" aria-current="true">All Extras</a>', self.page(BETA), "the beta page sits under Extras")
+        self.assertIn('<a href="/" style="--i:0" aria-current="true">Tonight</a>', self.page("about.html"))
+        self.assertIn('<a href="/about" style="--i:15" aria-current="page">About</a>', self.page("about.html"))
 
     def test_the_public_three_load_the_site_script_and_the_other_three_load_no_script_file(self):
         build = self.page("version.txt").strip()

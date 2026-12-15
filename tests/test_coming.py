@@ -178,7 +178,7 @@ class OneSetOfStatusPills(unittest.TestCase):
                 self.assertEqual(cls, want[word], word)
 
     def test_every_status_on_coming_up_is_one_of_the_four_words(self):
-        sec = re.search(r'<section class="a2" id="coming".*?</section>', PAGE, re.S).group(0)
+        sec = re.search(r'<section id="coming".*?</section>', PAGE, re.S).group(0)
         words = re.findall(r'<span class="st[^"]*" data-fact="status">([^<]+)</span>', sec)
         self.assertTrue(words)
         self.assertLessEqual(set(words), {"✓ Confirmed", "Listing", "Reported", "Unconfirmed"})

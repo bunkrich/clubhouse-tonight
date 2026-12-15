@@ -200,7 +200,7 @@ for (let i = -7; i < 7; i++) {
 const d = addDays(t0, i), names = showsOn(d, pk7, now), q = names.length ? "" : none(pk7 ? addDays(d, -1) : d, t0);
 const say = (i ? "" : pk7 ? ", today" : ", tonight") + ", " + (names.length ? names.length + (names.length === 1 ? " show" : " shows") : q.toLowerCase());
 h += `<a class="dt${i < 0 ? " old" : ""}${q && q !== "Nothing new" ? " nl" : ""}" href="#n-${d}"${i ? "" : ` aria-current="date"${look ? ` style="${look.split(";--ring")[0]}"` : ""}`}>` +
-`<span>${dow(d)}</span><b>${dt(d).getUTCDate()}</b><span class="ds" aria-hidden="true">${names.length ? names.slice(0, 5).map(n => `<i style="${vars(n)}"></i>`).join("") : q === "Nothing new" ? '<i class="no"></i>' : ""}</span><span class="sr">${say}</span></a>`;
+`<span>${dow(d)}</span><b>${dt(d).getUTCDate()}</b><span class="sr">${say}</span></a>`;
 }
 return `<nav class="strip" aria-label="${pk7 ? "Jump to a day" : "Jump to a night"}">${h}</nav>`;
 };

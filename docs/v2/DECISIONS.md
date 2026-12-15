@@ -493,6 +493,29 @@ Brent looked at the `v2` preview on his iPhone on Dec 14 and wrote eight notes i
 
 **A narrow exception in parity.** `main` has no Peacock button on WWHL's earlier nights, so parity lets `v2` add one there and nowhere else: those words, to the one address `main`'s own page gives for WWHL on Peacock (`V2_WWHL_PK` in `tests/parity/facts.py`, held by `tests/test_facts.py` and `tests/test_parity.py`). It follows D-42's card links. Brent's yes to the PR is the yes to this.
 
+### D-44. The final polish pass: one menu, a wider strip, steady Peacock cards (Dec 15, 2026)
+
+Brent's Dec 15 visual review (the approved brief in Brent HQ, "Recover Dec 15 visual review") asked for one pass over every public page. The PR into `v2` is a draft for him to approve; nothing here is on `main` or live.
+
+| Brent's ask | Before | Now |
+|---|---|---|
+| Remove the bottom tab bar and the desktop row of links; "the same top-right Liquid Glass dropdown on every screen", consistent line icons, every route reachable | A tab bar under 900 px, links in the bar from 900 px, a More sheet, and a separate Extras menu (D-32, D-42) | One round glass button at the bar's top-right on every page and width, opening one sheet in three groups (Schedule, Extras, Site), each link with a line icon. The Bravo / Peacock switch stays in the bar, beside the button |
+| Raise the seven-column breakpoint; a readable minimum card width | The 7-day strip from 1440 px, where a day card was 179 px | Two panes up to 1839 px; the strip from 1840 px, where a card is 241 px (253 px at 1920) |
+| Section headings at the outer left edge of the card | Inset to the card's words (D-42) | At the card's edge, on every page |
+| Remove the dots under the day tiles | One dot per show | No dots. The count is still said to screen readers |
+| Peacock cards jump when they open and close | Three causes, measured frame by frame: the title went from one line to wrapped, the panel's padding changed at the end of the close, and a margin collapsed through the panel | In the Peacock view a title shows up to two lines whether the row is open or shut (Bravo rows keep their one line, which opens to the full title as before); the padding is the same at both ends; the panel is its own block (`flow-root`). The close now shrinks in one smooth run |
+| "Put it in your calendar" to the bottom | In the side pane, under the week | The last section of the page, before the footer |
+| Earlier episodes: even gaps | The drawer's cards touched (the `::details-content` slot ate the grid gap) | The drawer's cards sit in their own grid, the same gap as every list |
+| Watch guide: awkward pill wrapping; the toggles' words off centre | A ragged wrap; words at the left of each half | The franchise pills on an even grid, two columns on a phone; each toggle's words centred in equal halves |
+| Cast trips: separate Season and Episode columns | "S2 Lanai, Hawaii … S2 E17" in loose lines | One card, three columns (Season, Destination, Episodes); a screen reader still hears each line as before |
+| Extras: no emoji | 🗓️ 🎄 ✈️ 🃏 | The menu's line icons |
+| Every season table: no scrollbars | The table scrolled both ways inside its card | The franchise table fits with no scroller; the Watch guide's wide table scrolls sideways only, and only under 375 px |
+| Season One: tidy the organisation | "2010–2011" broke over two lines; the badge key was loose lines | Tile numbers are sized by their tile; the badge key is a card, one badge a line |
+
+**Claude's choices, for Brent to judge.** The footer's list of links is gone: the menu has every link, and the Season 1 guide was 6 bytes from its 12,000-byte budget with both. The menu's groups and words. The 1840 px breakpoint (1,600 to 1,839 px keeps two panes, 860 px of cards and a wide side pane). In the Peacock view, an episode title in a shut row shows two lines at most (it was one, then wrapped in full on opening); a title longer than two lines still opens to its full length, so only those rows grow. Bravo rows are unchanged. Giving every row two lines is Brent's call.
+
+**Left for Brent to decide.** On the radar: three options are in the PR, with the current cards kept until he picks one.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.

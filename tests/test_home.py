@@ -184,7 +184,8 @@ class TheBuiltPage(unittest.TestCase):
         self.assertIn("Not affiliated with Bravo, NBCUniversal or Peacock", foot)
         self.assertIn('<a href="https://www.tvmaze.com">TVmaze</a>', foot)
         self.assertIn('<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>', foot, "the licence asks for its own link (D-42)")
-        self.assertIn('<a href="/about">About</a>', foot)
+        self.assertNotIn("<nav", foot, "D-44: the footer is its three lines; the menu holds every link")
+        self.assertIn('<a href="/about" style="--i:15">About</a>', re.search(r'<nav class="mn".*?</nav>', PAGE, re.S).group(0), "who made it is one tap away, in the menu")
 
     def test_the_disclaimer_the_clock_and_the_credit_are_said_once(self):
         """D-42: one footer says who we are not, which clock the times are on and where the data comes from; no page says it twice."""

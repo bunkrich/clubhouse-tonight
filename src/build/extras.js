@@ -39,10 +39,9 @@ const neonRules = keys => { const n = keys.filter(k => col(k)[2]).map(k => `.k-$
 const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
-/* The Extras pages, in the order the bar lists them. */
-const NAV = [["All Extras", "/extras/", "hub"], ["Watch guide", "/extras/watch/", "watch"], ["Christmas", "/extras/watch/christmas/", "christmas"],
-  ["Trips", "/extras/trips/", "trips"], ["Iconic", "/extras/iconic/", "iconic"], ["Episodes", "/extras/episodes/rhobh/season-1/", "episodes"]];
-const header = cur => page.header({ area: "extras", menu: NAV.map(n => [n[0], n[1], n[2] === cur]) });
+/* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", trips: "/extras/trips/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
 function head(build, p) {
@@ -66,10 +65,10 @@ function hub(o) {
     tiles: tile("Episodes counted", h.episodes_fmt, `${h.franchises} US franchises`) + tile("Hours of Housewives", h.hours_fmt, "streaming, no ads") +
       tile("Cast trips mapped", h.trips_fmt, `${h.trips_confirmed} confirmed`) + tile("Holiday episodes", h.holiday, `${h.holiday_franchises} franchises`),
     checked, picks: h.picks,
-    tools: tool("/extras/watch/", "🗓️", `${h.franchises} franchises · ${h.episodes_fmt} episodes`, "Watch guide", "Where to start each city, how long it all takes, and the night you'd finish at your pace.", "Plan a binge →") +
-      tool("/extras/watch/christmas/", "🎄", `${h.holiday} episodes · ${h.picks} to start with`, "Christmas episodes", `The ${h.picks_word} best holiday episodes, each with a Peacock link, plus all ${h.holiday} ranked.`, "See the picks →") +
-      tool("/extras/trips/", "✈️", `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
-      tool("/extras/episodes/rhobh/season-1/", "🃏", h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
+    tools: tool("/extras/watch/", '<i class="ic" style="--i:8"></i>', `${h.franchises} franchises · ${h.episodes_fmt} episodes`, "Watch guide", "Where to start each city, how long it all takes, and the night you'd finish at your pace.", "Plan a binge →") +
+      tool("/extras/watch/christmas/", '<i class="ic" style="--i:9"></i>', `${h.holiday} episodes · ${h.picks} to start with`, "Christmas episodes", `The ${h.picks_word} best holiday episodes, each with a Peacock link, plus all ${h.holiday} ranked.`, "See the picks →") +
+      tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
+      tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:12"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
   }));
@@ -206,9 +205,17 @@ function franchise(o, f) {
   const ld = { "@context": "https://schema.org", "@type": "TVSeries", name: f.name, alternateName: f.abbr, numberOfSeasons: f.seasons, numberOfEpisodes: f.episodes, url: `https://clubhousetonight.com/extras/watch/${key}/` };
   const row = s => `<tr id="season-${s.season}"><th scope="row">Season ${s.season}${s.start ? ' <span class="tag">Start here</span>' : ""}${s.star ? ' <span class="star">Iconic</span>' : ""}${s.partial ? ' <span class="tag">Still airing</span>' : ""}</th>` +
     `<td>${s.year}</td><td class="n">${s.episodes}</td><td class="n">${s.hours}</td></tr>`;
+  /* A cast trip, in three columns: season, place, episodes (Dec 15 review). The season is said once, on its own; a
+     screen reader still hears each line as main's page says it ("S2 Lanai, Hawaii", "S2 E17"), so the hidden words
+     carry the season into the two cells that need it (the space after them is outside, where a reader keeps it). A trip whose episodes are not pinned says "S4" alone. */
+  const trip = t => {
+    const s = `S${t.season}`, sr = `<span class="sr">${s}</span> `, ep = t.label.startsWith(s + " ") ? t.label.slice(s.length + 1) : "";
+    return `<li><b aria-hidden="true">${s}</b><a href="/extras/trips/#${esc(t.id)}">${sr}${esc(t.destination)}</a>` +
+      (ep ? `<span>${sr}${esc(ep)}</span>` : `<span><span class="sr">${esc(t.label)}</span><i aria-hidden="true">–</i></span>`) + "</li>";
+  };
   const trips = f.trips.length ? `<section class="band" aria-labelledby="h-tr"><div class="wrap"><h2 class="sec" id="h-tr">${esc(f.abbr)} cast trips</h2>` +
-    `<p class="sub">${f.trips.length} confirmed trip${f.trips.length !== 1 ? "s" : ""}, oldest first. Each opens on the Trip Atlas map.</p><ul class="ftrips">` +
-    f.trips.map(t => `<li><a href="/extras/trips/#${esc(t.id)}"><b>S${t.season}</b> ${esc(t.destination)}</a><span>${esc(t.label)}</span></li>`).join("") + "</ul></div></section>" : "";
+    `<p class="sub">${f.trips.length} confirmed trip${f.trips.length !== 1 ? "s" : ""}, oldest first. Each opens on the Trip Atlas map.</p><div class="card ftrips"><p class="fth" aria-hidden="true"><span>Season</span><span>Destination</span><span>Episodes</span></p><ul>` +
+    f.trips.map(trip).join("") + "</ul></div></div></section>" : "";
   return page.fill(tpl("franchise.html"), Object.assign(shell(o.build, "watch", {
     slug: `extras/watch/${key}/`, title: f.title, desc: f.desc,
     more: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,

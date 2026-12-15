@@ -373,6 +373,7 @@ def links(html, hidden=False):
 V2_ONLY_LINKS = {
     "/": "v2's bar and footer link home; v1's brand link jumped to the top of the same page",
     "https://creativecommons.org/licenses/by-sa/4.0/": "the footer's TVmaze credit links the licence it names (D-42); v1 wrote its name without a link",
+    "/extras/iconic/": "the site's one menu (D-44) links every Extras page from every page; main's homepage reaches Iconic episodes only through the Extras pages",
 }
 # D-42 (Brent's feedback of Dec 13): a card on On the radar, Reunions or After shows opens the page the site has for its show. Main's
 # cards state the same title with no link, so the address is v2's own. Only these three kinds of card, only where main's card has no
@@ -1018,10 +1019,14 @@ _X_COMMON = {
              "meta apple-mobile-web-app-status-bar-style": _X_HEAD, "meta og:site_name": _X_SHARE, "meta og:image": _X_SHARE,
              "meta og:image:width": _X_SHARE, "meta og:image:height": _X_SHARE, "meta twitter:card": _X_SHARE},
 }
+_X_TREE = ("D-44 (Brent's Dec 15 review: no emoji on Extras): the Christmas banner's heading starts with a line icon a screen reader skips, "
+           "where main's starts with the 🎄 emoji, which a screen reader reads out")
 EXTRAS = {
     "extras/index.html": {
-        "main_only": {"the ones fans still quote. gold star means iconic, everywhere in extras": "v2's Iconic chip is the brand pink, not gold: gold is Peacock's alone (DESIGN.md)"},
-        "v2_only": {"the ones fans still quote. a star means iconic, everywhere in extras": "the same line without the colour"},
+        "main_only": {"the ones fans still quote. gold star means iconic, everywhere in extras": "v2's Iconic chip is the brand pink, not gold: gold is Peacock's alone (DESIGN.md)",
+                      "🎄 the housewives christmas episodes": _X_TREE},
+        "v2_only": {"the ones fans still quote. a star means iconic, everywhere in extras": "the same line without the colour",
+                    "the housewives christmas episodes": _X_TREE},
         "head": {"title": _X_TITLE, "meta og:title": _X_TITLE},
     },
     "extras/iconic/index.html": {},
@@ -1049,7 +1054,7 @@ EXTRAS = {
         "joined": "v1 ran two lines together in one block (\"Pick a pin.Or tap a trip card below\", \"Trip status Confirmed\"); v2 says each on its own",
     },
 }
-EXTRAS["extras/watch/index.html"] = {}
+EXTRAS["extras/watch/index.html"] = {"main_only": {"🎄 christmas episodes": _X_TREE}, "v2_only": {"christmas episodes": _X_TREE}}
 EXTRAS_FRANCHISE = {}
 _X_PLAN = ("main's other-way-in card offers \"Plan it\" for a season the planner cannot start at (it starts at Season 1 or at the recommended season), "
            "so the button opened a Season 1 plan. v2 keeps the card and its advice and leaves that button out")

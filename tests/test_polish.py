@@ -64,29 +64,25 @@ class ADropDown(unittest.TestCase):
 
 
 class TheExtrasMenu(unittest.TestCase):
-    """The consistency pass (D-42): the sideways row of Extras pages, which a finger could drag, is a button that names the
-    page you are on and opens a menu like More. tests/test_tabs.py holds what it says and how it opens."""
+    """The consistency pass (D-42) made the sideways row of Extras pages a button with a menu of its own. The final polish
+    (D-44) folded that menu into the site's one menu, the same on every page; tests/test_tabs.py holds it."""
 
-    def test_it_lives_in_the_extras_stylesheet(self):
-        """Only Extras pages have the menu, so its rules are not in the stylesheet the homepage loads (and weighs)."""
-        for name in (".xb", "#xm"):
-            self.assertNotIn(name, read("assets", "site.css"))
-            self.assertIn(name + "{" if name == ".xb" else name + ":popover-open{", read("src", "ui", "extras.css"))
-            self.assertNotIn(name[1:] + '"', read("index.html"))
+    def test_the_extras_menu_is_gone_from_every_stylesheet_and_page(self):
+        for f in ("src/ui/kit.css", "src/ui/extras.css", "assets/site.css", "assets/extras.css", "index.html", "extras/index.html", "extras/watch/index.html"):
+            text = read(*f.split("/"))
+            self.assertNotIn(".xb", text, f)
+            self.assertNotIn("#xm", text, f)
+            self.assertNotIn('popovertarget="xm"', text, f)
 
     def test_the_draggable_row_is_gone(self):
         for f in ("src/ui/kit.css", "src/ui/extras.css", "assets/site.css", "assets/extras.css"):
             self.assertNotIn(".jumps", read(*f.split("/")), f)
 
-    def test_it_is_the_more_sheets_look(self):
-        kit = read("src", "ui", "kit.css")
-        sheet = re.search(r"(?m)^nav:popover-open\{([^}]*)\}", kit).group(1)
-        for part in ("border-radius:26px", "background:var(--solid)", "overscroll-behavior:contain", "max-height:"):
-            self.assertIn(part, sheet)
-        for f, sel in ((kit, "#menu"), (read("src", "ui", "extras.css"), "#xm")):
-            own = re.search(r"(?m)^%s:popover-open\{([^}]*)\}" % sel, f).group(1)
-            self.assertRegex(own, r"^inset:[^;]*$", sel + " adds only where it opens")
-
+    def test_every_extras_page_reaches_every_other_from_the_one_menu(self):
+        want = ["/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/iconic/", "/extras/episodes/rhobh/season-1/"]
+        for f in ("extras/index.html", "extras/trips/index.html", "extras/watch/rhobh/index.html"):
+            nav = re.search(r'<nav class="mn" id="nav" popover aria-label="Site">(.*?)</nav>', read(*f.split("/")), re.S).group(1)
+            self.assertEqual([h for h in re.findall(r'href="([^"]+)"', nav) if h.startswith("/extras/")], want, f)
 
 if __name__ == "__main__":
     unittest.main()

@@ -72,7 +72,7 @@
 .blk{display:grid;gap:var(--gap2);align-content:start}
 .blk[hidden]{display:none}
 .showpg .stack>:is(.blk,.more):not(:first-child){margin-top:var(--pad2)}
-.sh{font-size:22px;font-weight:780;letter-spacing:-.03em;line-height:1.15;padding:0 var(--ins)}
+.sh{font-size:22px;font-weight:780;letter-spacing:-.03em;line-height:1.15}
 .blk>.pad>.qa:first-child{border-top:0}
 
 /* one tile per episode, in Coming Up and in the season so far: the date centred in its column, the show's colour in a bar */
@@ -109,12 +109,14 @@
 .next.gf .spl{order:0}
 
 /* the drawer for a long list: its rows are the same tiles */
-.blk .drawer{display:grid;gap:var(--gap2)}
-.drawer>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--ins);font-weight:650;font-size:15px}
+/* the rows sit in a box of their own: an open <details> lays its content out in a slot of its own, so the drawer's grid gap never
+   reached them and the earlier episodes touched (Brent, Dec 15, 2026) */
+.blk .drawer,.drawer .dw{display:grid;gap:var(--gap2)}
+.drawer>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:650;font-size:15px}
 .drawer .plus{width:18px;height:18px;flex:none;color:var(--accent)}
 details[open]>summary .plus{transform:rotate(45deg)}
-.blk .gap{padding:4px var(--ins) 0;font-size:14px;color:var(--mute);margin:0}
+.blk .gap{padding:4px 0 0;font-size:14px;color:var(--mute);margin:0}
 
 /* the other shows' pages */
 .showpg .more h2.sec{font-size:22px;letter-spacing:-.03em;line-height:1.15}
-.showpg .more>:not(h2){padding-left:var(--ins)}
+

@@ -55,7 +55,7 @@ ${p.robots ? `<meta name="robots" content="${p.robots}">\n` : ""}<meta name="col
 ${p.css && p.css.length ? style(p.css) + "\n" : ""}${p.robots ? "" : `<script src="/assets/site.js?v=${p.build}" defer></script>\n`}</head>`;
 }
 
-const shell = at => ({ header: page.header({ area: "tonight" }), footer: page.footer({ at }), spec: SPEC });
+const shell = at => ({ header: page.header({ area: "tonight", at }), footer: page.footer({ at }), spec: SPEC });
 
 function about(o) {
   return page.fill(tpl("about.html"), Object.assign(shell("/about"), {

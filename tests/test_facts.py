@@ -207,7 +207,7 @@ class Audits(unittest.TestCase):
     def test_every_link_v2_adds_has_its_reason_written_down(self):
         for url, why in facts.V2_ONLY_LINKS.items():
             self.assertTrue(len(why) > 20, url)
-        self.assertEqual(sorted(facts.V2_ONLY_LINKS), ["/", "https://creativecommons.org/licenses/by-sa/4.0/"])
+        self.assertEqual(sorted(facts.V2_ONLY_LINKS), ["/", "/extras/iconic/", "https://creativecommons.org/licenses/by-sa/4.0/"])   # D-44 added the menu's Iconic link
 
     def test_only_the_three_kinds_of_card_may_add_a_link_and_only_to_the_sites_own_pages(self):
         """D-42. Everything else a card says, and a link main's card has as well, is still compared."""
