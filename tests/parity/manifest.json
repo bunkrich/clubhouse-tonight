@@ -141,6 +141,20 @@
       "why": "Session notes and the design rulebook, both blocked from the public. v2 has its own versions"
     },
     {
+      "class": "by-design",
+      "match": ["README.md", "lighthouserc.json"],
+      "decision": "PLAN Phase 5 (README.md rewritten for v2; lighthouserc.json's page list and thresholds raised); CUTOVER-PREFLIGHT Run 2, item 1",
+      "check": "source",
+      "why": "The cutover PR changes both on purpose, and both are blocked from the public (404 rules in netlify.toml). Added by the cutover PR only, with Brent's yes"
+    },
+    {
+      "class": "by-design",
+      "match": ["docs/routines/daily.md", "docs/routines/weekly.md", "docs/routines/CHANGES.md"],
+      "decision": "PLAN Phase 5 (the routine check); the seven line changes Brent approved on Dec 13, 2026 (docs/v2/ROUTINES-AT-CUTOVER.md)",
+      "check": "source",
+      "why": "The cutover PR applies the approved routine wording, so these differ from main's on purpose until the merge. Blocked from the public (/docs/*). Added by the cutover PR only, with Brent's yes"
+    },
+    {
       "class": "facts",
       "match": ["about.html", "me.html", "widget.html", "developers.html", "404.html"],
       "reader": "utility",

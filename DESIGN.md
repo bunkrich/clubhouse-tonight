@@ -3,9 +3,9 @@
 The rulebook for how the v2 site looks and behaves: the schedule pages and Extras, as one site. Every v2 page, component and style follows this. If a change needs to break a rule, update this file in the same PR and say why.
 
 - **Approved.** Brent picked Afterglow on Dec 11, 2026 (D-30), after Neon Night (Dec 8, D-17 and D-20). Afterglow was built in 8 steps, Dec 11 to 13 (D-30 to D-36); step 8 rewrote this file to it. The decisions behind each rule are in `docs/v2/DECISIONS.md`.
-- **The pictures.** Afterglow's rules and canvas (the approved design doc and its 7 newer screens) are the reference when a rule here is unclear. The Neon Night mockups in `/v2-design/` are history and leave at cutover.
+- **The pictures.** Afterglow's rules and canvas (the approved design doc and its 7 newer screens) are the reference when a rule here is unclear. The Neon Night mockups that lived in `/v2-design/` were deleted at cutover (they stay in git history).
 - **Source of truth for values.** `src/ui/tokens.css`, and `src/render/looks.json` for each show's neon colour and icon. The token table below is held to `tokens.css` by `tests/test_ui.py`.
-- **The live site is still v1.** Until cutover, pages built by the v1 generators follow the v1 rulebook, which is `DESIGN.md` on `main`. When `main` is merged into `v2`, keep this file.
+- **Live since the cutover (Dec 16, 2026).** Every page on the site is built by v2's code and follows this file.
 
 **North star:** the fastest answer to "when is it on, and when is it on Peacock?", in a look that feels like the glow after a night out: a dark sky lit by tonight's shows, neon in dark mode and soft in light, glass cards. Polished on the newest iPhone first, still fine on older devices.
 
