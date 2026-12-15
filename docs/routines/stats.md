@@ -58,6 +58,27 @@ GATHER (each source is independent: if one fails, keep its exact error, mark it 
    (ok / partial / failed / missed), sum `minutes` where filled, and sum `facts_changed` where filled (ops log). From
    `logs/cost-log.csv`: sum `cost_usd_list` for rows dated in the window whose `kind` isn't `build` (measured routine cost),
    and separately for `build` rows. From `logs/site-changes.csv`: every row. Only exact sums of filled cells; blanks stay out.
+8b. ALL FOUR SITES, SEARCH (added Dec 14, 2026; this step and the report's 🔎 section cover every Bunkrich Labs site, the rest of
+    this file stays about Clubhouse Tonight). For each property below read Search Console for the last settled 7 days and the 7
+    before, the same way as step 4 (Windsor, or Chrome if it is unreachable or its trial has ended): totals first from the
+    date-only view, then query + page rows. Named searches add up to less than the totals because Google hides rare ones: never
+    add them up as a total, and never say "0 clicks" from them when the total shows clicks.
+    - 🎄 North Pole Picks `sc-domain:northpolepicks.com` · 🍸 Clubhouse Tonight `sc-domain:clubhousetonight.com` ·
+      🏈 Iowa Game Today `https://iowagametoday.com/` (the older property; never add the `sc-domain:` one to it) ·
+      🎲 Score Game Night `sc-domain:scoregamenight.com`
+    For each site find: pages gaining or losing impressions; searches at position 5 to 20 with the most impressions; pages with many
+    impressions and few clicks; a search that lands on the wrong page; a new topic we already have a good answer for. Then:
+    - **Indexing:** Search Console → Pages (Chrome): indexed, not indexed, and any reason that grew by more than 10%.
+    - **AI and other search referrals:** Umami → each site → Referrers, last 7 days (the same lists as step 3).
+    - **Useful visits:** on those Umami pages keep only the site's real address (its Hostname filter), and read its useful taps:
+      Peacock and calendar (Clubhouse), watch links and quiz (North Pole), calendar and where-to-watch (Iowa), games started and
+      finished (Score). Read event names from the page; never guess one.
+    - **Bing:** https://www.bing.com/webmasters, only if it opens signed in. Otherwise say "not set up yet".
+    - **Experiments due:** read the experiment log in each repo (`docs/search-experiments.md`; North Pole Picks:
+      `docs/search-growth-2026-12.md`). For every row with a live date that is 10, 17 or 31 days old this week, compare equal windows before
+      and after, next to that log's control pages, and say keep, revise or put back. Fewer than 100 impressions in a window = "too early".
+    A site whose source fails is marked `failed: <exact short error>` in the `notes` cell of the runs row. Nothing is written to the
+    sheet for this step, and nothing is changed on any site.
 9. Close every Chrome tab you opened.
 
 WRITE THE SHEET (append rows with the Google Sheets append tool, range = the tab name; never edit or delete existing rows)
@@ -96,7 +117,14 @@ REPORT
     🔍 Google (clicks/impressions/avg position vs last week, top queries with positions, any new page-1 wins 🔥, the top
     "rewrite this title" page), 🤖 Bots & feeds (AI crawler reads, widget and calendar reads), ⚡ Speed (Web Vitals, if read),
     ✅ Site health (deploy state, routine runs this week), 🎓 Metric of the week (the lesson and the experiment),
+    🔎 All four sites (step 8b: one line per site with clicks, impressions and position against last week; what rose or fell;
+    anything wrong with indexing; AI referrals; useful taps; results of experiments due; then the week's 3 to 5 actions, below),
     and a link to the Looker report: https://datastudio.google.com/reporting/7d6f1e30-c088-405e-b6fc-c0652d98e195 .
     Note that Brent's own visits are mostly excluded via /me. Say plainly which sources failed. Mark any question for Brent
     with 💜. Keep it to about one screen.
+    **The 3 to 5 actions**, best first, across all four sites together. Each is a short block: the number behind it · what the
+    person searching wants · the exact change (page, old title, new title) · what it should do · how sure (low / medium / high) ·
+    effort (minutes / hours / days) · who (Brent, Kim or Claude) · how we'll know · review date. Fewer good ones beat five. Leave out
+    anything already in an experiment log or an open Task. They are suggestions: never make the change, open a project or add a Task.
+    Never promise a ranking. If it doesn't fit one screen, put the other sites' details under the actions, not before them.
 19. Then do the task prompt's COST LOG step, last, as it says.

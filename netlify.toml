@@ -4,7 +4,7 @@
 # rules below exactly, so capital letters got past them (Dec 9, 2026). A file that isn't published can't be served.
 [build]
   publish = "_public"
-  command = "python3 public_folder.py"
+  command = "python3 public_folder.py && python3 scripts/indexnow.py _public clubhousetonight.com"
 
 [[headers]]
   for = "/*"
