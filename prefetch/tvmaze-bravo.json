@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-15T04:07:17+00:00",
+ "read_at": "2026-12-15T11:15:43+00:00",
  "days": [
-  "2026-12-14",
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
@@ -20,30 +19,11 @@
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-14",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "Below Deck",
-   "season": 13,
-   "episode": 10,
-   "title": "Nauti Boys",
-   "url": "https://www.tvmaze.com/episodes/3824021/below-deck-13x10-nauti-boys"
-  },
-  {
-   "date": "2026-12-14",
-   "time": "21:00",
-   "runtime": 30,
-   "show": "Watch What Happens Live",
-   "season": 23,
-   "episode": 202,
-   "title": "Julianne Moore, Jesse Eisenberg",
-   "url": "https://www.tvmaze.com/episodes/3858343/watch-what-happens-live-23x202-julianne-moore-jesse-eisenberg"
-  },
   {
    "date": "2026-12-15",
    "time": "20:00",
@@ -223,6 +203,26 @@
    "episode": 16,
    "title": "TBA",
    "url": "https://www.tvmaze.com/episodes/3843194/the-real-housewives-of-new-york-city-16x16-tba"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "21:00",
+   "runtime": 60,
+   "show": "Wife Swap: The Real Housewives Edition",
+   "season": 2,
+   "episode": 1,
+   "title": "TBA",
+   "url": "https://www.tvmaze.com/episodes/3825305/wife-swap-the-real-housewives-edition-2x01-tba"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "22:00",
+   "runtime": 60,
+   "show": "Wife Swap: The Real Housewives Edition",
+   "season": 2,
+   "episode": 2,
+   "title": "TBA",
+   "url": "https://www.tvmaze.com/episodes/3825306/wife-swap-the-real-housewives-edition-2x02-tba"
   }
  ]
 }
