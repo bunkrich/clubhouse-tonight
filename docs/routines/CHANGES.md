@@ -195,3 +195,13 @@ fresh read is still started by a push to `prefetch/request.txt`.
 
 The incident routine is started less often: not when a re-read fails on a day whose grid is already saved
 (`.github/prefetch_alert.py`; the table is in `logs/README.md`).
+
+## Weekly stats reads search for all four sites (Dec 14, 2026; proposed in the search growth work, live only once Brent merges it)
+
+| Step | Change | Why |
+|---|---|---|
+| Stats 8b (new) | Search Console for North Pole Picks, Iowa Game Today and Score Game Night next to Clubhouse Tonight; indexing, Bing, AI referrals, useful taps, and results of search experiments that are due | One Sunday review for every product instead of a second reporting system |
+| Stats 18 | A 🔎 section, and 3 to 5 actions for the week with the number, the reason, effort, owner and review date | A report nobody acts on is only a report |
+
+Nothing else changes: same time, same task, same sheet, read only. It adds no new sheet tab, dashboard or scheduled task. The run will
+take longer (three more sites to read).

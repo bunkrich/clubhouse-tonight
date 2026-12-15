@@ -105,13 +105,34 @@ UNSURE = ("li", "rep", "chk")   # the statuses a page shows a pill for; a confir
 TITLE_MAX = 62   # check N02's limit (src/checks/output.py); tests/test_shows.py holds the two together
 
 
-def page_title(label):
-    """A show page's <title>. A name that would push it past N02's 62 characters gets the first shorter ending that fits,
-    so a long-named show coming back (Below Deck Down Under, Ladies of London) never stops the morning build.
-    A name too long for every ending keeps the shortest one, and N02 still stops the build and says so."""
-    lead = " –" if ":" in label else " Tonight:"
-    ends = [lead + " Next New Episode, Time & Peacock", lead + " Next Episode, Time & Peacock", " – Next Episode & Peacock", " – Episodes & Peacock"]
-    return next((label + e for e in ends if len(label + e) <= TITLE_MAX), label + ends[-1])
+def first_fit(titles):
+    """The first title that fits N02's 62 characters, so a long-named show coming back (Below Deck Down Under,
+    Ladies of London) never stops the morning build. When none fits it keeps the last, shortest one, and N02 still
+    stops the build and says so."""
+    return next((t for t in titles if len(t) <= TITLE_MAX), titles[-1])
+
+
+def page_title(label, wrapped=""):
+    """A show page's <title>, in the words people search (Search Console, Dec 14, 2026). It is the same every day and
+    never says a new episode is on tonight: Google can show a title days after it read the page. The Housewives are
+    looked up as "is RHONY on tonight", the other shows as "what night / what time is Southern Charm on".
+    wrapped: the season number when the season has ended and nothing new is scheduled."""
+    if wrapped:
+        return first_fit([f"When Is {label} Back? Season {wrapped} Episodes & Peacock", f"{label} – Season {wrapped} Episodes & Peacock", f"{label} – Episodes & Peacock"])
+    if label.startswith("RH"):
+        return first_fit([f"Is {label} On Tonight? Next New Episode, Time & Peacock", f"{label} – Next Episode & Peacock"])
+    return first_fit([f"What Night & Time Is {label} On? Next Episode & Peacock", f"{label} – Next Episode, Night & Time", f"{label} – Next Episode & Peacock",
+                      f"{label} – Episodes & Peacock"])
+
+
+def wwhl_title(nights, today):
+    """nights: the dates still to come. "Tonight" only on a day with a show, "This Week" only with one in the next 7 days."""
+    days = [(D(d) - today).days for d in nights]
+    if 0 in days:
+        return "WWHL Guests Tonight & This Week: Watch What Happens Live"
+    if any(0 < n < 7 for n in days):
+        return "WWHL Guests This Week: Watch What Happens Live Schedule"
+    return "WWHL Guests & Schedule: Watch What Happens Live"
 
 
 SHORT = {}   # page slug -> data.js show name ("RHOP", "Below Deck"); filled by run(), used by weekly.py and build.py
@@ -367,13 +388,20 @@ def run():
             else:
                 qa.append(("What time is WWHL on tonight?", "It changes night to night, and some episodes air after midnight. Every time on this page is copied from Bravo's own schedule, in Eastern time."))
             qa.append(("When does WWHL come out on Peacock?", "Each episode streams on Peacock the next morning at 6:00 AM ET."))
-            title = "WWHL Guests Tonight: Watch What Happens Live Schedule"
-            if upn:
-                g0 = w.get("guests", {}).get(upn[0])
-                desc = f"Next WWHL: {ww_when_txt(upn[0])}, " + (f"with {g0[0]}." if g0 else "guests not announced yet.")
+            title = wwhl_title(upn, today)
+            # this week's guests by name: the next 7 days, each night once, per Bravo or TV listings
+            week = [(d, w["guests"][d]) for d in upn if d in w.get("guests", {}) and (D(d) - today).days < 7]
+            if week:
+                names = [f"{nice(d) if i == 0 else D(d).strftime('%a')} {g[0]}" for i, (d, g) in enumerate(week)]
+                per = "Bravo" if all(g[1] == "ok" for _, g in week) else "TV listings" if all(g[1] != "ok" for _, g in week) else "Bravo and TV listings"
+                qa.insert(1, ("Who are the WWHL guests this week?", "; ".join(f"{nice(d)}: {g[0]}" for d, g in week) + f". Guests are from {per}, and can change."))
+                head, tail = "WWHL guests this week: ", ". Air times updated daily."
+                n = next((n for n in range(len(names), 0, -1) if len(head + "; ".join(names[:n]) + tail) <= 158), 1)
+                desc = head + "; ".join(names[:n]) + tail
+            elif upn:
+                desc = f"Next WWHL: {nice(upn[0])}, guests not announced yet. Who's on Watch What Happens Live, every air time and Peacock drop, updated daily."
             else:
-                desc = "No new WWHL on the schedule right now."
-            desc += " Who's on Watch What Happens Live this week, every air time and Peacock drop, updated daily."
+                desc = "No new WWHL on the schedule right now. Who's on Watch What Happens Live, every air time and Peacock drop, updated daily."
         else:
             when_bits = []
             if slots:
@@ -469,13 +497,19 @@ def run():
             if extras:
                 sections.append({"t": "extras", "side": True, "h2": "After Show & Reunion", "items": extras})
             label = s if s != name else name  # fans search the short name (RHONY), so titles lead with it
-            title = page_title(label)
+            title = page_title(label, season if off_air and season else "")
             slot_txt = " and ".join(f"{days_full[d]} at {t12(t)} ET" for d, t in slots)
             # meta description: the answer first (Google shows ~155 characters), then what the page is
+            # the usual night leads ("what night is ... on"), but only when the next episode keeps to it
+            usual = bool(up and len(slots) == 1 and up[0][1] == slots[0][1] and D(up[0][0]).strftime("%a") == slots[0][0])
             if up:
                 n0 = up[0]
-                desc = (f"Next new {label} episode airs {nice(n0[0])}{at_time(n0[1])} on Bravo, "
-                        + ("already streaming on Peacock." if streaming(n0) else f"then hits Peacock {nice(drop_of(n0))} at 6 AM."))
+                pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM."
+                if usual:
+                    who = f"{name} ({label})" if label != name and ":" not in label else label
+                    desc = f"{who} airs {slot_txt} on Bravo. Next new episode: {nice(n0[0])}, {pk_}"
+                else:
+                    desc = f"Next new {label} episode airs {nice(n0[0])}{at_time(n0[1])} on Bravo, {'' if streaming(n0) else 'then '}{pk_}"
             elif drops:
                 desc = f"Latest {label} episode aired {nice(drops[0][0])}; it hits Peacock {nice(drop_of(drops[0]))} at 6 AM."
             elif off_air and season:
@@ -483,7 +517,9 @@ def run():
             else:
                 desc = f"No new {label} episodes are on the schedule right now."
             if not (off_air and season):
-                desc += f" {name} schedule, updated every morning." if label != name else " Air times and Peacock drops, updated every morning."
+                # the longest ending that still fits, so Google doesn't cut the sentence
+                tails = ([f" {name} schedule, updated every morning."] if label != name and not usual else []) + [" Air times and Peacock drops, updated every morning.", " Updated every morning.", ""]
+                desc += next(t for t in tails if len(desc + t) <= 158 or not t)
             qa = []
             cap = lambda t: t[0].upper() + t[1:]
             if tonight:
@@ -499,7 +535,7 @@ def run():
                 qa.append((f"Is there a new {label} tonight?",
                            f"Not tonight{' (' + why + ')' if why else ''}. Next up is {ep_phrase(n0)}, {nice(n0[0])}{at_time(n0[1])} on Bravo."))
             if slot_txt:
-                qa.append((f"What time and channel is {label} on?", f"Bravo, {slot_txt}. Holidays and specials sometimes shift it, so this page follows Bravo's own schedule."))
+                qa.append((f"What night and time is {label} on?", f"{slot_txt}, on Bravo. Holidays and specials sometimes shift it, so this page follows Bravo's own schedule."))
             pk_next = drops[0] if drops else None
             qa.append((f"When does {label} come out on Peacock?",
                        "New episodes stream on Peacock the next morning at 6:00 AM ET."

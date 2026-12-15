@@ -141,7 +141,8 @@ class ThisRepo(unittest.TestCase):
     def test_netlify_serves_the_folder_this_script_makes(self):
         build = self.toml.split("[build]", 1)[1].split("\n[", 1)[0]
         self.assertRegex(build, r'(?m)^\s*publish\s*=\s*"_public"\s*$')
-        self.assertRegex(build, r'(?m)^\s*command\s*=\s*"python3 public_folder\.py"\s*$')
+        # it runs first, and "&&" means a folder it refuses to make still stops the deploy; IndexNow only adds one file after it
+        self.assertRegex(build, r'(?m)^\s*command\s*=\s*"python3 public_folder\.py && python3 scripts/indexnow\.py _public clubhousetonight\.com"\s*$')
         with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as f:
             self.assertIn("_public/", f.read().split())  # made on Netlify at deploy time, never committed
 
