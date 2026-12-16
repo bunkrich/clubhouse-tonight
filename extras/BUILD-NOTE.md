@@ -1,5 +1,10 @@
 # Clubhouse Extras build note
 
+## 2026-12-16 · Christmas guide score and hook fixes from Brent (same PR, #145)
+- **Shipped (data):** RHONY S13 E12 hook rewritten (boxing, a joint birthday party, and the cast joins Luann to record her charity Christmas song) and its Christmas score goes 1 → 3. RHOBH S11 E13 Christmas score 3 → 4.5, so it moves up to #22, after RHOD S2 E10 and before RHOC S9 E4; `playlistRank` renumbered 1-30. RHOM S7 E17 hook now includes Stephanie's Christmas party, where the Julia–Adriana feud blows up. The top 8 picks don't change.
+- **Decisions:** Brent (Dec 16, in chat): the three edits above, and RHONY S13 E12 stays on the list.
+- **Checked:** see the PR for validator, `make.py --check` and test results.
+
 ## 2026-12-15 · Christmas guide re-ranked by a Christmas Meter, with a Drama Meter for a second sort (PR, data on main)
 - **Why:** Brent watched the old #1 (RHONJ S7 E1) and it wasn't very Christmas. The list ranked by fame (the Dec 6 "iconic" picks), not by how much Christmas is on screen.
 - **Shipped (data):** `holiday.json` re-ranked: `playlistRank` is now the Christmas order. Two new optional fields, `christmasScore` (setting 3, screen time 3, sparkle 2, heart 2) and `dramaScore` (iconic moment 4, fight heat 3, rewatch fun 3), both 0-10 in halves; the schema says so. New Year's Eve and Lunar New Year rows have no scores and sit last. New picks (top 8 by Christmas): RHONJ S3 E11, S6 E2, S7 E2, S3 E10, RHOA S8 E17, RHONJ S3 E8, RHOC S9 E8, RHOA S13 E18; new blurbs in our own words and Peacock links checked Dec 15. Added RHOBH S12 E11 "The Weight of Words" (Diana's Christmas party starts there): 30 holiday episodes. Relabels: RHONJ S3 E8 and RHONY S5 E10 are Christmas parties (Bravo's blogs); RHONY S13 E12 is Sort-of Christmas (only the song pitch). FAQ: new top three, a "how we score" answer, all 30. 16 new sources (Peacock, Bravo episode pages, blogs and recap photos, one What to Watch recap).
