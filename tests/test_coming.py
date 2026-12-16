@@ -137,6 +137,18 @@ class TheRadarAndReunions(unittest.TestCase):
         self.assertIn("color:var(--ink)", rules(css("home.css"), ".folds .ep .txt")[0])
 
 
+    def test_option_a_a_plain_card_led_by_a_52px_icon_tile(self):
+        """Brent's pick of Dec 15 (D-45): no wash; the show's icon white on a tile in its two colours; the source quieter, still a link."""
+        c, sel = css("home.css"), ":is(#s-radar,#s-reunion) .sc"
+        self.assertIn("background:var(--card2)", rules(c, sel)[0], "no wash behind the words")
+        self.assertIn("grid-template-columns:52px", rules(c, sel)[0])
+        tile = rules(c, sel + ">.si")[0]
+        for want in ("width:52px", "height:52px", "stroke:#fff", "linear-gradient(140deg,var(--c1),var(--c2))"):
+            self.assertIn(want, tile)
+        self.assertIn("color:var(--mute)", rules(c, sel + " .txt")[0])
+        self.assertNotIn("text-decoration:none", rules(c, sel + " .txt")[0], "the source stays an underlined link")
+
+
 class ThePremiereCard(unittest.TestCase):
     def test_a_dated_premiere_has_the_date_tile_and_no_code_tile(self):
         arts = re.findall(r'<article class="prem card".*?</article>', PAGE, re.S)

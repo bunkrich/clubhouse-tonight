@@ -516,6 +516,14 @@ Brent's Dec 15 visual review (the approved brief in Brent HQ, "Recover Dec 15 vi
 
 **Left for Brent to decide.** On the radar: three options are in the PR, with the current cards kept until he picks one.
 
+### D-45. On the radar: Option A, and Brent keeps Claude's D-44 choices (Dec 15, 2026)
+
+Brent approved PR 142 (D-44) in chat on Dec 15 ("looks good!", then "Yes, merge #142" in the question pop-up). In the same pop-up he picked **Option A** for On the radar and kept all four of Claude's D-44 choices: the footer list gone, the menu's groups and words, seven columns from 1,840 px, and two-line titles in the Peacock view only.
+
+- **Option A:** a plain card (no wash) led by the show's icon, white, on a 52 px tile in its two colours; the status at the right; the line in `--mute`; the source a 13 px underlined link in `--mute`. B (poster cards) and C (a timeline by month, which needed a new field in the frozen `data.js`) were not chosen.
+- **Reunions get it too** (Claude's call, by rule #1): a Reunions card is the same card as an On the radar card. Events and After shows keep their look.
+- `tests/test_coming.py` holds it.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.
