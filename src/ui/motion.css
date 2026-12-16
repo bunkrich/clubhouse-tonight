@@ -22,4 +22,4 @@
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* "reduce transparency": every glass surface turns solid and stops blurring. Last, so no component rule outranks it. */
-@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.tabs,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.mb,.mn,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}

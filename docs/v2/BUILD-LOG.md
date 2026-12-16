@@ -1967,3 +1967,29 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 ## Phase 5: cutover PR (Dec 15, 2026, for Dec 16)
 
 The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every PageSpeed score here (D-37), the misses included.
+
+## Final v2 polish (D-44): Dec 15, 2026
+
+- **Asked:** Brent's consolidated review in Notion ("Clubhouse Tonight: final v2 polish brief") and his message of Dec 15: one top-right glass menu on every page and width, a wider seven-column breakpoint, Peacock cards that open without jumping, the homepage, show page, Extras and Watch guide fixes, and a visual audit of every public template. One draft PR into `v2` (branch `claude/gallant-cerf-vxyg8s`), built and checked locally first, so Netlify builds once. PR 140 (the cutover) is untouched.
+- **Done:** the menu (`MENU` in `src/build/page.js`, `.mb` and `#nav.mn` in `src/ui/kit.css`, a native popover; the tab bar, the bar's row of links, the More sheet, the Extras menu and the footer's link list are gone); date tiles without dots; section headings at the card's outer left edge; the calendar section last on the homepage; seven columns from 1,840 px (two panes from 900 to 1,839 px); Peacock rows that open and close in one smooth run; show pages' earlier-episode drawers spaced like every other list; Extras emojis replaced with the site's line icons; centred toggles and wrapping chips in the Watch guide; Cast Trips with separate Season and Episodes columns; Season One's tiles and badge key tidied; the Every Season table without a scrollbar. The full list, with what each was before, is D-44.
+- **Not done, waiting on Brent:** On the Radar. Three options were drawn with real data (A, B, C; screenshots in the PR and in Notion). The current cards stay until he picks.
+
+### Checked
+- `python3 build.py` passes. Sizes (gzip): homepage 41,411 of 42,000 bytes; shared CSS and JS 9,214 of 12,000; the Season 1 guide 11,989 of 12,000 (it fits because the footer list went); the Watch guide 11,098.
+- Parity: zero differences in 13 cases. One new homepage link (the menu's `/extras/iconic/`) is listed in `V2_ONLY_LINKS` with its reason.
+- Tests: 1,253 run, 1 skipped. Three fail, all in `test_accuracy.RealHistory`, and they need `data.js`'s git history, which this session's shallow clone does not have; nothing in this PR touches those files. A menu test first failed once by measuring the sheet mid-way through its opening animation; it now waits for the animation to end (3 runs clean).
+- No page scrolls sideways from 320 to 1,920 px. Before and after screenshots at 430 and 1,920 px, light and dark, of every public template, are in the git-ignored `.screenshots/` folder and in Notion.
+- **Not tested:** a real iPhone. iPhone approval is not complete.
+
+## On the radar, Option A (D-45): Dec 15, 2026, evening
+
+- **Asked:** Brent approved PR 142 in chat and merged it into `v2` at `8dd9bbd` (Claude merged on his "Yes, merge #142"), picked Option A for On the radar, and kept Claude's four D-44 choices. Branch `claude/gallant-cerf-vxyg8s` restarted from `v2`; one draft PR.
+- **Done:** four rules in `src/ui/home.css` for On the radar and Reunions cards; DESIGN.md's Coming up line; a test in `tests/test_coming.py`.
+- **Not done:** cutover PR 140 is not refreshed yet. It is refreshed once, after this PR, in the Dec 16 catch-up, so its pre-flight runs on the final `v2`.
+
+### Checked
+- `python3 build.py` passes; no page scrolls sideways at 430 or 1,920 px; the tile measures 52 by 52 px in both modes.
+- **`main` moved during the work:** PR 143 (Brent, Dec 15, 5:21 PM ET) added a Netlify guard rail to `netlify.toml`: pull-request previews and branch deploys no longer build. Parity failed on it (`v2` may only add lines), as it should. `main` was merged into this branch; the merge had no conflicts. So this PR gets no Netlify preview: check it locally or from the gallery.
+- Parity after the merge: zero differences in 13 cases.
+- Tests before the merge: 1,254 run, 1 skipped; three failed: the two shallow-clone `test_accuracy.RealHistory` tests (GitHub's run passes them) and parity's proof, for `main`'s `netlify.toml`. After the merge, the parity, Coming up, public folder, rows, home, iPhone, UI, events and Tonight tests pass (317). One `test_home` test errored once, only when `test_parity` ran first in a hand-picked order. It passes on its own, in two full `test_home` runs, and in the full alphabetical run.
+- **Not tested:** a real iPhone.

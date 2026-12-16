@@ -120,7 +120,7 @@ function show(m, o, srcA) {
     const open = head + `<div class="pad card${s.t === "prem" ? "" : " prose"}">`;
     const tile = r => row(r, m.slug === "wwhl");
     if (s.t === "list") return head + s.rows.map(tile).join("") +
-      (s.more ? `<details class="drawer"><summary><span data-fact="more">${esc(s.more.label)}</span>${PLUS}</summary>${s.more.rows.map(tile).join("")}</details>` : "") +
+      (s.more ? `<details class="drawer"><summary><span data-fact="more">${esc(s.more.label)}</span>${PLUS}</summary><div class="dw">${s.more.rows.map(tile).join("")}</div></details>` : "") +
       (s.gap ? `<p class="note gap"><span data-fact="gap">${esc(s.gap[0])}</span> <a href="${esc(s.gap[2])}" data-fact="gaplink">${esc(s.gap[1])}</a>.</p>` : "") + "</section>";
     if (s.t === "prem") return open + `<p class="lead"><b data-fact="date">${esc(s.date)}</b>${s.when ? ` · <span data-fact="when">${esc(s.when)}</span>` : ""}</p>` +
       (s.items.length ? `<ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` : "") + "</div></section>";

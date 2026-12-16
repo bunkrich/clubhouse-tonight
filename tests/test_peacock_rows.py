@@ -242,7 +242,7 @@ class InABrowser(unittest.TestCase):
     def test_an_open_row_has_the_arrow_up_the_gold_dot_line_and_small_pills(self):
         for width in (430, 1920):
             got = self.look(width)["open"]
-            self.assertEqual((got["open"], got["shown"]), ("true", "block"), width)
+            self.assertEqual((got["open"], got["shown"]), ("true", "flow-root"), width)   # its own block, so no margin collapses through it as it closes (D-44)
             self.assertTrue(got["chev"].startswith("matrix(-1, "), "the arrow flips up: " + got["chev"])
             line = got["line"]
             self.assertIsNotNone(line)

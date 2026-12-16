@@ -2,57 +2,45 @@
 /* The parts every v2 page shares: the bar at the top and the footer (DESIGN 4.1). Build-time only; the browser never loads this.
    Phase 2 uses it for the homepage. Each later phase's pages take the same functions. */
 
-/* The site's links (Afterglow step 4, D-32). One list, two looks: on a phone it is the tab bar that floats at the bottom
-   (the five marked true; the stylesheet draws their icons, by their place in this list), on a wide screen it is the row
-   of links in the bar (all but Tonight: the mark is the way home).
-   [label, address, the area or page it stands for, true for a phone tab]. A jump down the homepage is "#week" on the
-   homepage itself. Change the order here and the icons in src/ui/kit.css (.tabs a:nth-child) move with it. */
-const TABS = [
-  ["Tonight", "/", "tonight", true],
-  ["<span><i>This </i>week</span>", "/#week", "", true],
-  ["Coming up", "/#coming", "", true],
-  ["WWHL", "/wwhl", "wwhl"], ["Holidays", "/holiday-schedule", "holiday"],
-  ["Extras", "/extras/", "extras", true],
-  ["More", "#menu", "", true],
+/* The site's menu (final polish, Dec 15, 2026: Brent replaced the phone's tab bar, the wide screen's row of links and the
+   Extras menu with one menu at the bar's right end, the same on every screen). It is the browser's own popover
+   (popovertarget), so it needs no script: Esc, a tap outside and a second tap on the button close it. Every address the
+   tab bar, the bar's links, the More sheet and the Extras menu had is in it.
+   [group, [[label, address, icon, the area or page it stands for], ...]]. A jump down the homepage is "#week" on the
+   homepage itself. The icon is a place in the one drawing src/ui/kit.css holds (.mn a::before), so change the two together. */
+const MENU = [
+  ["Schedule", [["Tonight", "/", 0, "tonight"], ["This week", "/#week", 1], ["Coming up", "/#coming", 2], ["Past 7 days", "/#past", 3],
+    ["WWHL", "/wwhl", 4, "wwhl"], ["Holidays", "/holiday-schedule", 5, "holiday"], ["Shows", "/#lineup", 6]]],
+  ["Extras", [["All Extras", "/extras/", 7, "extras"], ["Watch guide", "/extras/watch/", 8], ["Christmas episodes", "/extras/watch/christmas/", 9],
+    ["Trip Atlas", "/extras/trips/", 10], ["Iconic episodes", "/extras/iconic/", 11], ["Season 1 episodes", "/extras/episodes/rhobh/season-1/", 12]]],
+  ["Site", [["Calendar feed", "/calendar.ics", 13], ["iPhone widget", "/widget", 14], ["About", "/about", 15], ["Send a schedule fix", "/about#contact", 16],
+    ["For developers", "/developers", 17], ["Privacy", "/about#privacy", 18]]],
 ];
 const here = (href, home) => home && href.startsWith("/#") ? href.slice(1) : href;
+const BARS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
-/** The sticky bar: the mark, "Clubhouse Tonight", the site's links and, on the homepage, the Bravo / Peacock switch.
+/** The sticky bar: the mark, "Clubhouse Tonight", on the homepage the Bravo / Peacock switch, then the menu button.
     o: {area: "tonight" | "extras", page: "wwhl" | "holiday" on those two pages, home: true on the homepage,
-        end: HTML for the bar's right end (the homepage's switch), wide: true for the full-width pages}
-    An Extras page has a small button at the bar's right end that names the Extras page you are on and opens a menu of them
-    all (D-42): menu: [[label, address, true on the page itself], ...]. It is the browser's own popover (popovertarget), so
-    it needs no script: Esc, a tap outside and a second tap on the button all close it. src/ui/extras.css has its look, and
-    draws the list as plain links in a browser with no popover.
-    More is a real link to the footer's links (#menu); the shared script lifts them into a sheet (src/ui/site.js). */
+        end: HTML before the menu button (the homepage's switch, which stays in sight: Brent, Dec 15), wide: true for the full-width pages,
+        at: the page's own address, so its line in the menu is marked}
+    In the menu the page itself is aria-current="page"; the side of the site it belongs to (Tonight or All Extras) is "true".
+    The menu's links report the nav event with no data-track of their own: the site's script counts every link in .mn as one. */
 function header(o) {
-  const at = (o.menu || []).find(j => j[2]);
-  const menu = at ? `<button class="btn sm xb" popovertarget="xm" aria-label="${at[0]}: Extras menu">${at[0]}</button>` +
-    `<nav id="xm" popover aria-label="Extras">${o.menu.map(j => `<a href="${j[1]}"${j[2] ? ' aria-current="page"' : ""} data-track="nav">${j[0]}</a>`).join("")}</nav>` : "";
-  // the page itself is aria-current="page"; the side of the site a page belongs to (Tonight or Extras) is "true"
-  const cur = t => t[2] && t[2] === o.page || o.home && t[1] === "/" ? ' aria-current="page"' : t[2] && t[2] === o.area ? ' aria-current="true"' : "";
-  const tabs = TABS.map(t => `<a${t[3] ? "" : ' class="wd"'} href="${here(t[1], o.home)}"${cur(t)} data-track="nav">${t[0]}</a>`).join("");
+  const cur = t => o.at === t[1] || t[3] && t[3] === o.page || o.home && t[1] === "/" ? ' aria-current="page"' : t[3] && t[3] === o.area ? ' aria-current="true"' : "";
+  const list = MENU.map(g => `<p>${g[0]}</p><ul>${g[1].map(t => `<li><a href="${here(t[1], o.home)}" style="--i:${t[2]}"${cur(t)}>${t[0]}</a></li>`).join("")}</ul>`).join("");
   return `<header class="bar"><div class="wrap${o.wide ? " wide" : ""} bar-in"><a class="brand" href="/" aria-label="Clubhouse Tonight home" data-track="nav"><i aria-hidden="true"></i>Clubhouse <b>Tonight</b></a>` +
-    `<nav class="tabs" aria-label="Site">${tabs}</nav>${o.end || ""}${menu}</div></header>`;
+    `${o.end || ""}<button class="mb" popovertarget="nav" aria-label="Menu">${BARS}<span>Menu</span></button><nav class="mn" id="nav" popover aria-label="Site">${list}</nav></div></header>`;
 }
 
-/* The footer's links, which are also the More sheet: what the sheet lists first, then the rest of the site's links.
-   Tonight and Extras are not repeated here: every page's bar links to both. */
-const LINKS = [
-  ["Shows", "/#lineup"], ["Past 7 days", "/#past"], ["Holiday schedule", "/holiday-schedule"], ["WWHL", "/wwhl"], ["Calendar feed", "/calendar.ics"],
-  ["iPhone widget", "/widget"], ["About", "/about"], ["Send a schedule fix", "/about#contact"], ["For developers", "/developers"],
-  ["Christmas episodes", "/extras/watch/christmas/"], ["Privacy", "/about#privacy"],
-];
-
-/** The footer. data-nosnippet keeps it out of search snippets (check N22). o: {wide, home: true on the homepage, at: the
-    page's own address, so the link to it is marked in the footer and in the More sheet}
+/** The footer. data-nosnippet keeps it out of search snippets (check N22). o is accepted for the callers' sake (wide: the
+    full-width pages).
     It is the one place that says the site is fan-made, whose trademarks these are, that times are Eastern and where the
     facts come from (D-42): three short lines, on every page, and no page says them a second time.
-    Its links are the More sheet's links too (id="menu"): they stay in the footer, and the shared script lifts them
-    into a sheet when More is tapped. With no script, or in a browser with no popover, More jumps down to them.
+    Its list of links was the More sheet's; since the menu (Dec 15, 2026) holds every one of them, it is gone, so no page
+    carries the same links twice.
     No personal name, "vibe coded" or AI-tool credit here: who made the site and how is on /about (main's PR 84, the BUNKRICH Stack rule). */
 function footer(o) {
-  return `<footer class="foot" data-nosnippet><div class="wrap${o && o.wide ? " wide" : ""}"><nav id="menu" aria-label="More">${LINKS.map(f => `<a href="${here(f[1], o && o.home)}"${o && o.at === f[1] ? ' aria-current="page"' : ""}>${f[0]}</a>`).join("")}</nav>` +
+  return `<footer class="foot" data-nosnippet><div class="wrap${o && o.wide ? " wide" : ""}">` +
     `<p><b>Fan-made. Not affiliated with Bravo, NBCUniversal or Peacock.</b> Show names and trademarks belong to their owners.</p>` +
     `<p>All times Eastern. Updated every morning. Bravo's own schedule comes first; anything not confirmed by Bravo is tagged.</p>` +
     `<p>Episode details are summarized in our own words, with links to official sources. Listings are cross-checked with data from <a href="https://www.tvmaze.com">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p></div></footer>`;
@@ -86,4 +74,4 @@ function fill(template, slots) {
   });
 }
 
-module.exports = { header, footer, fill, sourceLink, trailer, LINKS };
+module.exports = { header, footer, fill, sourceLink, trailer, MENU };

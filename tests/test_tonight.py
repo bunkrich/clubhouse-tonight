@@ -335,35 +335,24 @@ class TheStrip(unittest.TestCase):
         for x in tiles(one(past=True)):
             self.assertIn(x.get("href")[1:], ids)
 
-    def test_a_tile_has_a_dot_for_each_show_on_that_days_card(self):
+    def test_a_tile_says_how_many_shows_that_days_card_has(self):
+        """Brent took the dots under the date away (Dec 15, 2026). The count is still said, in words a screen reader reads."""
         for view in ("bravo", "peacock"):
             seen = one(view=view, past=True)
             for x in tiles(seen):
                 c = card(seen, x.get("href")[3:])
-                on, dots = names(c), x.one(".ds").all("i")
+                on = names(c)
+                self.assertIsNone(x.one(".ds"), (view, x.get("href")))
+                self.assertEqual(x.all("i"), [], "no dot and no dash: the tile is the weekday and the date")
                 if on:
-                    self.assertEqual(len(dots), min(5, len(on)), (view, x.get("href")))
                     self.assertEqual(x.one(".sr").text.split(", ")[-1], "%d show%s" % (len(on), "" if len(on) == 1 else "s"))
-                else:
-                    self.assertEqual([classes(d) for d in dots], [["no"]] if "Nothing new" in c.one('[data-fact="quiet"]').text else [], (view, x.get("href")))
 
-    def test_a_dot_is_its_shows_colour(self):
-        got = drawn(past=True)
-        shows = got["shows"]
-        for x in tiles(got["now"]):
-            on = names(card(got["now"], x.get("href")[3:]))
-            self.assertEqual([style(d).get("--c1") for d in x.one(".ds").all("i") if "no" not in classes(d)], [shows[n][1] for n in on[:5]])
-            self.assertEqual([style(d).get("--n1", "") for d in x.one(".ds").all("i") if "no" not in classes(d)], [shows[n][5] for n in on[:5]])
-            self.assertEqual([style(d).get("--c2") for d in x.one(".ds").all("i") if "no" not in classes(d)], [shows[n][2] for n in on[:5]], "the full dress, like a row")
-
-    def test_a_busy_night_stops_at_5_dots_and_still_says_how_many(self):
+    def test_a_busy_night_still_says_how_many(self):
         x = tiles(one(eps=BUSY))[7]
-        self.assertEqual(len(x.one(".ds").all("i")), 5)
         self.assertRegex(x.one(".sr").text, r", tonight, [67] shows$")
 
-    def test_a_night_with_nothing_new_gets_a_dash(self):
+    def test_a_night_with_nothing_new_says_so(self):
         x = tiles(one(**QUIET))[7]
-        self.assertEqual([classes(d) for d in x.one(".ds").all("i")], [["no"]])
         self.assertEqual(x.one(".sr").text, ", tonight, nothing new")
         self.assertNotIn("nl", classes(x))
 
@@ -371,7 +360,6 @@ class TheStrip(unittest.TestCase):
         got = drawn(at_={"now": at("15:00", "2026-12-28")})["now"]       # the fixture is listed through a date before this
         last = tiles(got)[-1]
         self.assertIn("nl", classes(last))
-        self.assertEqual(last.one(".ds").all("i"), [])
         self.assertEqual(last.one(".sr").text, ", not listed yet")
         self.assertEqual(card(got, last.get("href")[3:]).one('[data-fact="quiet"]').text, "Not listed yet", "the tile and the card say the same")
 
@@ -387,9 +375,9 @@ class TheStrip(unittest.TestCase):
         self.assertIsNone(tiles(one(**QUIET))[7].get("style"), "a quiet night: a plain tile")
         self.assertEqual(tiles(one(view="peacock"))[7].one(".sr").text.split(", ")[1], "today")
 
-    def test_the_dots_are_a_drawing_and_the_count_is_said_in_words(self):
+    def test_the_count_is_said_in_words(self):
         for x in tiles(one()):
-            self.assertEqual(x.one(".ds").get("aria-hidden"), "true")
+            self.assertTrue(x.one(".sr").text)
             self.assertIsNone(x.get("aria-label"), "the tile's name is its own words, so what is seen and what is read match")
         self.assertEqual(one()["days"].one(".strip").get("aria-label"), "Jump to a night")
         self.assertEqual(one(view="peacock")["days"].one(".strip").get("aria-label"), "Jump to a day")
@@ -427,14 +415,16 @@ class TheStyles(unittest.TestCase):
         self.assertIn(".glow h2 .dn{background:linear-gradient(95deg,var(--h1),var(--h2));", self.css)
         self.assertIn(".pkview .glow h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}", self.css)
 
-    def test_from_1440_the_seven_cards_are_the_strip(self):
-        wide = self.css[self.css.index("@media (min-width:1440px){"):]
+    def test_from_1840_the_seven_cards_are_the_strip(self):
+        """D-44: at 1440 px a day card was 179 px and its titles were cut off; from 1840 px it is at least 240 px."""
+        wide = self.css[self.css.index("@media (min-width:1840px){"):]
         self.assertIn(".strip{display:none}", wide)
-        self.assertNotIn(".strip{display:none}", self.css[:self.css.index("@media (min-width:1440px){")])
+        self.assertNotIn(".strip{display:none}", self.css[:self.css.index("@media (min-width:1840px){")])
+        self.assertNotIn("1440px", self.css)
 
     def test_on_a_wide_screen_the_empty_pill_keeps_its_place(self):
         """There the pill has a line of its own under the heading. If it took no room until the script filled it, the card would grow and push the page down."""
-        wide = self.css[self.css.index("@media (min-width:1440px){"):]
+        wide = self.css[self.css.index("@media (min-width:1840px){"):]
         self.assertIn(".tp[hidden]{display:block;visibility:hidden}", wide)
         self.assertIn(".tp{min-height:28px;", self.css)
 
@@ -571,7 +561,7 @@ class InABrowser(unittest.TestCase):
         s = self.look()["loaded"]["strip"]
         self.assertEqual((s["show"], s["tiles"]), ("flex", 14))
         self.assertLessEqual(abs(s["off"]), 2, "today's tile is centred in the strip")
-        self.assertEqual(s["tile"], [45, 60], "a tile is at least 44 px wide to tap")
+        self.assertEqual(s["tile"], [45, 54], "a tile is at least 44 px wide to tap (54 px tall since its dots went, D-44)")
         self.assertGreaterEqual(s["small"], 11)
 
     def test_a_busy_night_keeps_the_strip_and_does_not_scroll_sideways(self):
@@ -579,10 +569,12 @@ class InABrowser(unittest.TestCase):
         self.assertFalse(s["sideways"])
         self.assertEqual(s["strip"]["tiles"], 14)
 
-    def test_from_1440_the_strip_is_hidden(self):
-        s = self.look(width=1500)["loaded"]
-        self.assertEqual(s["w"], 1500)
+    def test_from_1840_the_strip_is_hidden(self):
+        s = self.look(width=1900)["loaded"]
+        self.assertEqual(s["w"], 1900)
         self.assertEqual(s["strip"]["show"], "none")
+        s = self.look(width=1500)["loaded"]
+        self.assertEqual((s["w"], s["strip"]["show"]), (1500, "flex"), "two panes below 1840 px keep the strip (D-44)")
 
     def test_a_tap_on_a_later_day_goes_to_its_card(self):
         """Asked with reduced motion, so the jump is at once: this harness's frozen clock never finishes a smooth scroll."""

@@ -83,11 +83,12 @@ class TheStatusBarStrip(unittest.TestCase):
 class TheHomepageStyles(unittest.TestCase):
     home = read("src", "ui", "home.css")
 
-    def test_every_heading_starts_where_its_cards_words_do(self):
-        tokens = read("src", "ui", "tokens.css")
-        self.assertEqual(rule(read("src", "ui", "kit.css"), "h2.sec,h2.sec+.sub"), "padding-left:var(--ins)")
-        self.assertIn("--ins:calc(var(--pad) + 1px);", tokens, "a card's padding, and its 1px edge")
-        self.assertIn("@media (min-width:600px){:root{--pad:24px}}", tokens)
+    def test_every_heading_starts_at_its_cards_outer_edge(self):
+        """D-44 (Brent's Dec 15 review): a section's heading starts at the card's outer left edge. D-42 had inset it to the
+        card's words; no rule pads a heading, or the line under it, in from the edge any more."""
+        kit = read("src", "ui", "kit.css")
+        self.assertIsNone(rule(kit, "h2.sec,h2.sec+.sub"))
+        self.assertNotRegex(re.sub(r"/\*.*?\*/", "", kit, flags=re.S), r"h2\.sec[^{]*\{[^}]*padding-(?:left|inline)")
         self.assertNotIn("#calh", self.home, "one rule for every heading, not one each")
         for card in (".cal", ".prem"):
             self.assertEqual(rule(self.home, card), "padding:var(--pad)", card)
@@ -97,7 +98,7 @@ class TheHomepageStyles(unittest.TestCase):
 
     def test_the_other_nights_rows_get_more_room_than_the_tonight_cards(self):
         self.assertNotIn("margin-inline:-", re.sub(r"\.strip\{[^}]*\}", "", self.home), "no card comes out past the page's edge")
-        rows = re.search(r"@media \(max-width:1439\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)
+        rows = re.search(r"@media \(max-width:1839\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)   # under the 7-day strip (1840 px since D-44)
         self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}", rows)
         self.assertIn(".day:not(.now) .row{margin-top:var(--gap2)}", rows)
         self.assertNotIn(".now", rows.replace(":not(.now)", ""), "the Tonight card is left as it is")
@@ -112,11 +113,11 @@ MEASURE = """function(){
   function pad(e){var s=W.getComputedStyle(e);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].join(" ")}
   var now=D.querySelector(".day.now"),next=D.querySelector(".day:not(.now)"),nr=next&&next.querySelector(".row>button"),tr=now&&now.querySelector(".row>button");
   return JSON.stringify({w:W.innerWidth,sideways:D.documentElement.scrollWidth>W.innerWidth,now:r(now),next:r(next),nowBig:now.classList.contains("big"),
-    nowPad:tr&&pad(tr),nextPad:nr&&pad(nr),cal:t(D.getElementById("calh")),calText:t(D.querySelector(".cal p")),com:t(D.getElementById("comh")),
+    nowPad:tr&&pad(tr),nextPad:nr&&pad(nr),cal:t(D.getElementById("calh")),calCard:r(D.querySelector(".cal"))[0],com:t(D.getElementById("comh")),
     cards:[].filter.call(D.querySelectorAll("main .card"),function(e){return e.offsetWidth&&!e.parentNode.closest(".card")}).map(function(e){return [e.id||e.className].concat(r(e))}),
-    prem:D.querySelector(".prem")?r(D.querySelector(".prem>header"))[0]:null,
+    prem:D.querySelector(".prem")?r(D.querySelector(".prem>header"))[0]:null,premCard:D.querySelector(".prem")?r(D.querySelector(".prem"))[0]:null,
     heads:[].map.call(D.querySelectorAll("h2.sec"),function(h){var c=h.parentNode.querySelector(".card")||h.closest(".wrap").querySelector(".card"),s=W.getComputedStyle(c);
-      return [h.textContent,t(h)[0],Math.round(c.getBoundingClientRect().left+parseFloat(s.borderLeftWidth)+parseFloat(W.getComputedStyle(D.documentElement).getPropertyValue("--pad")))]})})}"""
+      return [h.textContent,t(h)[0],Math.round(c.getBoundingClientRect().left)]})})}"""
 FOLDER = None
 
 
@@ -161,21 +162,24 @@ class InABrowser(unittest.TestCase):
         self.assertEqual(s["nowPad"], "14px 12px 14px 16px")
         self.assertEqual(s["nextPad"], "17px 14px 17px 18px")
 
-    def test_every_heading_lines_up_with_the_words_in_its_card(self):
+    def test_every_heading_lines_up_with_its_cards_outer_edge(self):
         for width in (375, 393, 430):
             with self.subTest(width=width):
                 heads = self.look(width)["heads"]
                 self.assertGreaterEqual(len(heads), 5)
-                for name, heading, words in heads:
-                    self.assertEqual(heading, words, name)
+                for name, heading, edge in heads:
+                    self.assertEqual(heading, edge, name)
 
-    def test_the_two_headings_line_up_with_their_cards_words_on_one_line(self):
+    def test_the_two_headings_line_up_with_their_cards_edge_on_one_line(self):
         for width in (375, 393, 430, 1180):
             with self.subTest(width=width):
                 s = self.look(width)
-                self.assertEqual(s["cal"][0], s["calText"][0], "Put it in your calendar")
+                if width < 900:
+                    self.assertEqual(s["cal"][0], s["calCard"], "Put it in your calendar")
+                else:   # from 900 px the last section is laid out like About This Schedule: its heading in a column of its own, at the page's edge
+                    self.assertEqual(s["cal"][0], s["now"][0], "Put it in your calendar")
                 if s["prem"] is not None:
-                    self.assertEqual(s["com"][0], s["prem"], "Coming Up")
+                    self.assertEqual(s["com"][0], s["premCard"], "Coming Up")
                 self.assertLess(s["cal"][1], 45, "one line, no wrap")
                 self.assertLess(s["com"][1], 45, "one line, no wrap")
 
