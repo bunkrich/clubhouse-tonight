@@ -1073,6 +1073,62 @@ class ChristmasPicksOnAPhone(Site):
                 self.assertGreaterEqual(gap, 8, f"{w} px: {line} is {gap} px from its number")
 
 
+def _holiday_rows():
+    with open(os.path.join(ROOT, "data", "extras", "editorial", "holiday.json"), encoding="utf-8") as f:
+        return sorted(json.load(f)["episodes"], key=lambda r: r["playlistRank"])
+
+
+def _drama_order(rows):
+    """D-46: "Most good" is the drama score, ties by the Christmas score, then by the Christmas order; unscored rows last."""
+    scored = [r for r in rows if r.get("dramaScore") is not None]
+    return sorted(scored, key=lambda r: (-r["dramaScore"], -r["christmasScore"], r["playlistRank"])) + [r for r in rows if r.get("dramaScore") is None]
+
+
+class ChristmasScores(Site):
+    """D-46 (Brent, Dec 15, 2026): every scored episode says its Christmas and drama scores, out of 10, and the full
+    list carries both for its switch. The switch is in the built page but hidden: without JavaScript the list stays in
+    its Christmas order."""
+
+    def test_every_row_carries_its_place_and_both_scores(self):
+        rows, root = _holiday_rows(), dom.parse(self.page(XMAS))
+        lis = [n for n in root.walk(False) if n.tag == "li" and n.inside("ol") is not None and "rank" in n.inside("ol").classes]
+        self.assertEqual([li.get("data-r") for li in lis], [str(r["playlistRank"]) for r in rows], "the built list is in the Christmas order")
+        num = lambda v: "" if v is None else (str(int(v)) if v == int(v) else str(v))
+        for li, r in zip(lis, rows):
+            self.assertEqual((li.get("data-x"), li.get("data-d")), (num(r.get("christmasScore")), num(r.get("dramaScore"))), r["episodeId"])
+
+    def test_each_score_is_said_out_of_10_and_the_switch_waits_for_its_script(self):
+        page, rows = self.page(XMAS), _holiday_rows()
+        said = re.findall(r'<p class="sc"><span>Christmas <b>([\d.]+)</b><span class="sr"> out of 10</span><span aria-hidden="true">/10</span></span> · '
+                          r'<span>Drama <b>([\d.]+)</b><span class="sr"> out of 10</span><span aria-hidden="true">/10</span></span></p>', page)
+        picks = [r for r in rows if r.get("blurb")]
+        self.assertEqual(len(said), len([r for r in rows if r.get("christmasScore") is not None]) + len(picks), "once in the list, and again on each pick")
+        self.assertIn('<div class="seg sort" role="group" aria-label="Order the list" hidden>', page)
+        self.assertIn('<button type="button" aria-pressed="true" data-k="x">Most Christmassy</button><button type="button" aria-pressed="false" data-k="d">Most good</button>', page)
+        self.assertNotIn("data-track", page.split('class="seg sort"', 1)[1].split("</div>", 1)[0], "the switch adds no event: nothing new is counted")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class ChristmasSwitchInABrowser(Site):
+    ROWS = r"""function(){return JSON.stringify({shown:!d.querySelector(".sort").hidden,pressed:[].map.call(d.querySelectorAll(".sort button"),function(b){return b.getAttribute("aria-pressed")}),
+      rows:[].map.call(d.querySelectorAll("ol.rank li"),function(li){return [li.getAttribute("data-r"),li.querySelector("b").textContent]})})}"""
+
+    def test_most_good_reorders_the_rows_and_numbers_them_and_back(self):
+        plan = ('[["as it opens", function(){}, %s], ["most good", function(){d.querySelector(\'.sort [data-k="d"]\').click()}, %s], '
+                '["most christmassy", function(){d.querySelector(\'.sort [data-k="x"]\').click()}, %s]]') % (self.ROWS, self.ROWS, self.ROWS)
+        steps = visit(XMAS, plan)
+        rows = _holiday_rows()
+        numbered = lambda rs: [[str(r["playlistRank"]), str(i)] for i, r in enumerate(rs, 1)]
+        first, good, back = (json.loads(steps[k]["note"]) for k in ("as it opens", "most good", "most christmassy"))
+        self.assertTrue(first["shown"], "the script shows the switch")
+        self.assertEqual(first["pressed"], ["true", "false"])
+        self.assertEqual(first["rows"], numbered(rows))
+        self.assertEqual(good["pressed"], ["false", "true"])
+        self.assertEqual(good["rows"], numbered(_drama_order(rows)), "drama first, ties by Christmas, the New Year's and Lunar New Year rows last")
+        self.assertEqual(back["rows"], numbered(rows))
+        self.assertEqual(back["pressed"], ["true", "false"])
+
+
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class HubInABrowser(Site):
     def test_the_season_banner_shows_in_december_and_the_page_sends_nothing_by_itself(self):
