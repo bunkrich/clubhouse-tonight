@@ -2027,3 +2027,25 @@ The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every Pag
 - **Checks:** `build.py` passes; 1,254 tests run, all pass except the 2 `test_accuracy` history tests that fail only in a shallow clone (B6 failed on the first run and was fixed by the test update above; re-run with `test_extras_pages` and `test_sw`: 93 OK); parity: zero differences in 13 cases.
 - **Decisions by Brent:** "Can we fix the issues before we launch" (Dec 16). The way (move the script, not raise the budget) is Claude's call, following the repo's rule.
 - **Not done:** cutover PR #140 still needs `main` ed44db4 and this branch merged in. That is the cutover session's branch, so it was not touched.
+
+## Phase 5: launch day (Dec 16, 2026)
+
+- **Launched:** on Brent's final yes, PR 140 merged into `main` at 18:04:48 UTC as `fdeb3cd`. The live site answered with build `07e65b2b6e7c` at 18:05:22 UTC.
+- **Live checks (all passed):** no `X-Robots-Tag` on `/`. 200 on `/`, `/rhony`, `/wwhl`, `/widget`, `/about`, `/holiday-schedule`, `/extras/`, `/extras/watch/`, `/extras/watch/christmas/`, `/extras/trips/`, `/me`, `/sitemap.xml`, `/robots.txt`, `/calendar.ics`, `/schedule.json`, `/widget.js`, `/llms.txt`, `/tonight.txt`, `/sw.js`, `/assets/site.css`, `/site.webmanifest`. 404 on `/v2-design/`, `/src/build/page.js`, `/docs/v2/PLAN.md` and an unknown address. The live `index.html`, `sitemap.xml`, `robots.txt`, `schedule.json`, `calendar.ics`, `sw.js`, `rhony.html` and `extras/watch/christmas/index.html` match `main` byte for byte. In a real browser (iPhone 15 Pro emulation and 1920 px desktop) the menu opens, its WWHL link goes to `/wwhl`, the page carries the build ID, analytics (Cloudflare and Umami) load on the live host, and there are no page errors.
+- **D-37 scores, not yet official.** PageSpeed Insights' shared API quota was used up for the day (HTTP 429), so the official runs are still to do. In their place, Lighthouse 12.8.2 (the engine PageSpeed uses), mobile, 3 runs per page from the cloud container against the live site. Performance / Accessibility / Best Practices / SEO:
+
+| Page | Run 1 | Run 2 | Run 3 | Median |
+|---|---|---|---|---|
+| `/` | 95 / 100 / 96 / 100 | 99 / 100 / 96 / 100 | 99 / 100 / 96 / 100 | 99 / 100 / 96 / 100 |
+| `/` (re-run) | 99 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 99 / 100 / 96 / 100 | 99 / 100 / 96 / 100 |
+| `/rhony` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/wwhl` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/widget` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/about` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/holiday-schedule` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 99 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/extras/` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/extras/watch/` | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+
+- **What the misses are.** Best Practices 96 on every page is the container, not the site: its network refuses the two analytics hosts, and Lighthouse counts those two failed loads as console errors. With those two hosts blocked before the request, Best Practices is 100 on `/` and `/rhony`. The homepage's Performance stays at 99 here after the one re-run: total blocking time 121 to 231 ms on the container's throttled CPU, where every other page sits under 60 ms. Lighthouse on a shared cloud container is not PageSpeed's own servers, so this is not the D-37 measure, and the site was not rolled back on it. Brent decides once the official PageSpeed runs are in.
+- **Still to do:** the official PageSpeed runs (3 mobile runs a page, a re-run of 3 for any miss); Brent's iPhone check of the menu and Add to Home Screen on the live site; the first daily refresh on v2's code (Dec 17, about 6:13 AM ET).
+- **PR 147 shipped on Brent's yes (later on Dec 16).** The other session had brought PR 147 up to the live `main` (`fdeb3cd`, rebuilt with stage `live`) and pointed it at `main`; it merged into `main` as `e44e5cb` (tests, check and lighthouse green on its head `0a04a2c`). The RHOBH S1 guide measured 12,048 bytes under zlib-ng before (11,988 under standard zlib) and 11,836 / 11,774 after, so the daily refresh's build no longer depends on which compressor its container has. The merge carried `[skip netlify]`; the next production build publishes it.
