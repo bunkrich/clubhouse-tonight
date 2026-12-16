@@ -805,7 +805,7 @@ class Manifest(unittest.TestCase):
         the point (the build ID, the worker, the manifest's colours) or that the public cannot open."""
         import fnmatch
         public_kinds = ("*.html", "*.json", "*.ics", "*.txt", "*.xml", "*.md")
-        allowed = {"version.txt", "CLAUDE.md", "DESIGN.md"}
+        allowed = {"version.txt", "CLAUDE.md", "DESIGN.md", "README.md", "lighthouserc.json"}   # the last two: the cutover PR (Brent's yes)
         for r in parity.load_manifest():
             if r["class"] == "by-design":
                 for pat in r["match"]:

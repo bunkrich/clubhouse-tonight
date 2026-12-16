@@ -95,6 +95,94 @@ Each was tried four ways: opening the homepage, opening a show page, tapping fro
 5. **Timing.** Merge after the 6:13 AM refresh has landed. Between midnight and then, `build.py` rightly refuses, because tonight's rows have not been checked that day.
 6. **Not covered:** Safari, a real iPhone, the Home Screen app, a screen reader.
 
+## Run 3: Tue Dec 15, 2026, about 9:45 AM to 1 PM ET (the cutover PR, for Dec 16)
+
+**Setup.** Brent brought the cutover forward to Wed Dec 16, conditional on the release gates. Small cosmetic flaws are no longer blockers (they get fixed after launch); broken function still is. No new features. The Dec 20 freeze is unchanged. `main` at `328fc21` (the Dec 15 refresh) was merged into `v2` (PR 139, `v2` now `dfe75f8`). The cutover branch `v2-cutover-dec16` is that `v2` plus the cutover changes below. Nothing went to `main`.
+
+**Verdict: ready to merge on Dec 16 morning, once Brent has done three things: the iPhone pass, a yes on parity's by-design list, and his final approval of the PR.** Every automated gate passes on the cutover build.
+
+### The cutover changes (this PR)
+
+| Change | Where |
+|---|---|
+| Stage flipped to live; the preview's `X-Robots-Tag: noindex` header and the `/v2-design/src/*` rule removed; `/v2-design/` deleted (N14 checks all three together) | `src/stage.json`, `netlify.toml`, `v2-design/` |
+| The seven routine lines Brent approved on Dec 13, applied word for word, with the `CHANGES.md` entry dated Dec 16. Each "Now" line still matched `main`'s text exactly on Dec 15 (daily line 110 had moved to 111; the text is the same) | `docs/routines/daily.md`, `weekly.md`, `CHANGES.md` |
+| Lighthouse: 12 pages (adds `/about`, `/holiday-schedule`, `/extras/`, `/extras/trips/`, `/extras/watch/christmas/`); performance 0.95; accessibility and SEO 1.0; best practices an error, not a warning | `lighthouserc.json` |
+| Parity's by-design list for the five files above that differ from `main` on purpose (Run 2, item 1). **This loosens a check, so it needs Brent's yes** | `tests/parity/manifest.json`, `tests/test_parity.py` |
+| README and DESIGN.md describe v2 as live | `README.md`, `DESIGN.md` |
+
+### What passed
+
+| Gate | Result |
+|---|---|
+| `python3 build.py` (cutover build `531e891106ce`) | Passes, N14 included |
+| `python3 -m unittest discover tests` (cutover build) | **1,258 tests pass**, 6 skipped (Playwright and shallow-clone skips). Run from a folder without a space in its path, with Chrome set to light (the two known Mac issues; see the build log) |
+| `python3 tests/parity/run.py` (cutover build) | **Zero differences**, 13 frozen-clock cases, all 36 pages on v2's code, against `main` at `328fc21`. It passes with the by-design list above and only with it (Run 2). A first run, made while the test suite had Chrome busy, stopped on `main`'s side: v1's Chrome pre-render timed out after 120 s in one case. Run alone, every case passed |
+| GitHub on PR 140 | Lighthouse **passes at the raised bar** (12 pages); `tests` and `check` green |
+| The preview (`v2--bravo-watch.netlify.app`) | Serves `v2` `dfe75f8`, build `34051b11e2aa`. All 96 public files match the tested build (Netlify's own form and pretty-URL rewrites aside). The 33 sitemap pages, the manifest and the three Home Screen icons answer 200. No Netlify drawer is injected |
+| PageSpeed Insights, mobile, on the preview (D-37, before the flip) | `/`, `/rhony`, `/wwhl`, `/widget`, `/about`, `/holiday-schedule`, `/extras/` and `/extras/watch/`: **100 / 100 / 100** in Performance, Accessibility and Best Practices on every page. SEO 66 on every page, from one audit only: "Page is blocked from indexing", the preview's own noindex. One run per page (Google's API refused keyless runs; these were run on pagespeed.web.dev). The 3-run median rule applies after the flip |
+| Routines | Daily refresh `ok` on Dec 13, 14 and 15 (Dec 15: 06:14 to 06:18, no help needed); prefetch `ok`; Heartbeat, Site accuracy and Extras refresh green on Dec 15 |
+| Uptime check (`netlify/functions/uptime.mjs`) | v2's homepage has the title and `dateModified` it reads, and `version.txt` is a 12-character build ID |
+| SEO | Canonicals, titles, descriptions and share tags compared by parity; `sitemap.xml` and `robots.txt` byte-identical to `main`; after the merge, no noindex header (N14) and IndexNow pings on the production deploy |
+| Caching | HTML `max-age=300, must-revalidate`; images 7 days; `assets/` asked for with `?v=<build>`; the service worker's handover (v1 to v2, v2 to v2, and rollback) held by `tests/test_sw.py` and the Run 2 fix in `src/ui/site.js` |
+| Rollback | `main`'s v1 worker deletes every other `ct-` cache and posts `ct-build`; v2's `site.js` listens for it and reloads once. The data pipeline is the same on both sides |
+
+### Not covered
+
+- A real iPhone in Safari and the Home Screen app: Brent's pass on the rebuilt preview (Notion: "Test v2 in iPhone Safari").
+- VoiceOver or any screen reader. Lighthouse accessibility is 100, but no one has listened to a page.
+- Open PR 138 (the bot's Extras data refresh, draft, into `main`). If it merges before the cutover, the cutover branch needs one more catch-up. Leave it until after.
+
+### Cutover morning, Wed Dec 16
+
+1. Wait for the 6:13 AM refresh to land on `main`: a new `ok` row in `logs/ops-log.csv`, Heartbeat green. Before then `build.py` rightly refuses.
+2. Merge that `main` into `v2-cutover-dec16` under the merge rule, rebuild, run the tests and parity, and push with `[skip netlify]` on the commit (no deploy-preview build).
+3. GitHub checks green on PR 140. Brent says yes in chat.
+4. Merge PR 140 with a merge commit whose message does **not** contain `[skip netlify]` (Netlify must build production). Netlify deploys `main`, and IndexNow pings.
+5. Right after: `version.txt` shows the new build; `curl -I` shows no `X-Robots-Tag` on `/`; `/v2-design/` answers 404; `/sitemap.xml`, `/robots.txt`, `/calendar.ics`, `/schedule.json` and a show page answer; analytics load on clubhousetonight.com only.
+6. D-37: PageSpeed mobile, 3 runs on each of the 8 pages; every median 100 in all four categories, one re-run of 3 allowed. Record every score in `BUILD-LOG.md`.
+7. Any page still under 100, or anything broken: **roll back that morning** (approved in advance, D-37). Revert the cutover merge with a new commit (`git revert -m 1 <merge commit>` on a branch, PR into `main`, merge), never a force-push. Then fix on `v2` and cut over again.
+8. Dec 17, 6:13 AM: the first refresh on v2's code must pass (the routine text above). Dec 18 and 19: two more supervised refreshes before the Dec 20 freeze.
+
+## Run 4: Wed Dec 16, 2026 (the final candidate, after the 6:13 AM refresh)
+
+**Setup.** Brent asked for PR 140 to be brought up to `main` and the approved v2 polish, with no new features and no other PR. PRs 145 and 146 (Christmas guide scores and sorting) stay out: the Christmas guide ships as it is on `v2`. Brent approved the five by-design parity files on Dec 15.
+
+**What went in.** `v2` at `68edffd` (PR 142, the polish, D-44; PR 144, On the radar Option A, D-45; both approved by Brent on Dec 15), then `main` at `1c4970e` (the Dec 16 refresh, prefetch and accuracy score). The merge rule held: `main`'s `data.js`, `checked.json`, `history.json`, `logs/`, `prefetch/`, `reconcile.py`, `scripts/extras/` and Extras data are taken as they are (`v2` keeps its two `unconfirmed` trip stops, D-26); generated files were rebuilt with stage `live`; `prerendered.json` stays deleted. The only hand-resolved source file was `BUILD-LOG.md` (both entries kept). Every commit carries `[skip netlify]`.
+
+### What passed
+
+| Gate | Result |
+|---|---|
+| `python3 build.py` | Passes, N14 included. Cutover build **`a577b6ea9bb3`** |
+| Parity, `main` `1c4970e` against the candidate | **Zero differences**, 13 cases, 393 files, all 36 pages on v2's code (by-design 26 files, 0 differences) |
+| `python3 -m unittest discover tests` | 1,254 run, 2 skipped. Two fail, both in `test_accuracy.RealHistory`, which reads `data.js`'s git history; this cloud checkout is shallow. GitHub's `tests` run on PR 140 has the full history |
+| Today's refresh | `logs/ops-log.csv` Dec 16: `ok`, 06:13 to 06:16, no help needed |
+| Stage | `live`; no site-wide `X-Robots-Tag`; `/v2-design/` gone |
+| Uptime check | The homepage title and `"dateModified":"2026-12-16"` are there; `version.txt` is a 12-character ID |
+
+### The preview
+
+Since PR 143 (Dec 15), `main`'s `netlify.toml` cancels pull-request and branch builds, and the candidate has to carry that rule, so Netlify will not build a preview of it from GitHub. The candidate's preview is a manual draft deploy of the built `_public/` folder (`netlify deploy --no-build`, never `--prod`): no build minutes, no IndexNow ping (that runs only on production builds). The PageSpeed run before the flip (D-37) waits for that preview.
+
+### Not covered
+- A real iPhone (Brent: navigation and Add to Home Screen on the draft deploy).
+- VoiceOver or any screen reader.
+
+### Run 4, second pass: the Christmas page (Dec 16, later)
+
+Brent held the launch until the Christmas page was ready and approved the sequence: PR 145 (the Christmas data) merged into `main` (`ed44db4`; the one production build; the live Christmas page then matched `main` byte for byte), PR 146 (the scores and the Most Christmassy / Most good switch, D-46) caught up with that `main` (parity zero differences, GitHub green) and merged into `v2` (`b2d2266`), then `v2` merged into the cutover branch.
+
+| Gate | Result |
+|---|---|
+| `python3 build.py` | Passes, N14 included. Cutover build **`07e65b2b6e7c`** (commit `c4baf7f`) |
+| Parity, `main` `ed44db4` against the candidate | **Zero differences**, 13 cases |
+| `python3 -m unittest discover tests` | 1,257 run, 2 skipped; the only failures are the two `test_accuracy.RealHistory` history tests (shallow checkout) |
+| GitHub on `c4baf7f` | `tests`, `check` and `lighthouse` (12 pages, raised bar) pass |
+| Data | `data.js`, `checked.json`, `history.json`, `logs/`, `prefetch/`, `scripts/extras/` byte-identical to `main`; `data/extras/` differs only by `v2`'s two `unconfirmed` trip stops (D-26) |
+
+Brent is on his phone only, so the draft-deploy preview was not made. He chose to check the iPhone (navigation, Add to Home Screen) on the live site right after the merge, with the rollback ready (D-37). The PageSpeed run before the flip is skipped for the same reason; the three runs after the flip still apply.
+
 ## D-37. The 100s rule (Brent, Dec 11, 2026)
 
 Brent wants all 100s on the live site after the flip, with a rollback if a page falls short.

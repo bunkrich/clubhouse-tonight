@@ -1957,6 +1957,17 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - **Not tested:** a real iPhone (no page looks different).
 - **Then PR 136 (robots.txt).** It went into `main` at 10:48 PM ET, three minutes before this PR's checks ran, and parity failed on GitHub: `robots.txt` must be `main`'s byte for byte. `main` was merged in again with no conflicts. `robots.txt` and `tests/test_robots.py` are `main`'s, unchanged, along with the prefetch snapshot. Parity: zero differences against `main` at `7927ab3`. The robots, parity, public-folder and sitemap tests pass (102).
 
+## Catch-up with the live site: Dec 15, 2026 (PR 139)
+
+- **Why:** Brent brought the cutover forward to Dec 16, conditional on the release gates (Dec 15). The preview had to show the newest `v2` with today's data for his iPhone Safari and Home Screen check.
+- **What:** `main` at `328fc21` (the Dec 15 daily refresh, prefetch, accuracy score, Extras log row) merged into `v2` under the merge rule. Data only: no source, workflow, test or Extras-data file came from `main`. `prerendered.json` stays retired.
+- **Checked:** `python3 build.py` passes (build `34051b11e2aa`). Parity: zero differences in 13 cases. Tests: 1,258 run. Two failed in this session's folder for the known Mac reasons (the space in "Application Support", and Dark mode), and both passed from a folder without a space with Chrome set to light. GitHub: `tests`, `v2 checks` and Lighthouse green.
+- **The one preview build:** the PR's own commits carried `[skip netlify]`; its merge commit (`dfe75f8`) did not, so Netlify built the v2 branch once. The preview serves `34051b11e2aa`, and all 96 public files match the tested build byte for byte, apart from Netlify's own rewrites (the contact form on `/about`, and pretty-URL links in the 16 `/v2-design/` mockups).
+
+## Phase 5: cutover PR (Dec 15, 2026, for Dec 16)
+
+The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every PageSpeed score here (D-37), the misses included.
+
 ## Final v2 polish (D-44): Dec 15, 2026
 
 - **Asked:** Brent's consolidated review in Notion ("Clubhouse Tonight: final v2 polish brief") and his message of Dec 15: one top-right glass menu on every page and width, a wider seven-column breakpoint, Peacock cards that open without jumping, the homepage, show page, Extras and Watch guide fixes, and a visual audit of every public template. One draft PR into `v2` (branch `claude/gallant-cerf-vxyg8s`), built and checked locally first, so Netlify builds once. PR 140 (the cutover) is untouched.
@@ -1995,6 +2006,15 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Tests: 1,257 run, 5 skipped. The only failures were 5 parity tests, and all for one reason: parity compares with `origin/main`, and `main` does not have the data PR (#145) yet, so `data/extras/` is not byte for byte the same. In a copy where `main` has #145 (main + #145 merged into this branch, the way the next catch-up will), `tests/parity/run.py` shows zero differences in 13 cases and all 76 parity tests pass. Parity reads a score's "10" and its screen-reader "out of 10" as one line, and does not read the switch, which is hidden until its script runs; `EXTRAS` says so.
 - **Order:** merge #145 into `main` first, then this PR (after `main` is merged into it), then refresh cutover PR 140.
 - **Not tested:** a real iPhone.
+
+## Phase 5: the final cutover candidate (Dec 16, 2026)
+
+- **Asked:** Brent, Dec 16: bring PR 140 up to `main` and the approved polish, rerun the pre-flight, tests and parity; no new features, no other PR; keep PRs 145 and 146 out; send the preview link, then stop. Nothing merges or deploys before his final yes.
+- **Done:** `v2` `68edffd` (PRs 142 and 144, merged on Brent's yes on Dec 15) and `main` `1c4970e` (the Dec 16 refresh) merged into `v2-cutover-dec16`; rebuilt with stage `live` (build `a577b6ea9bb3`). Evidence: `CUTOVER-PREFLIGHT.md`, Run 4.
+- **Checked:** parity zero differences (13 cases); tests as Run 4 says; `check` green on GitHub at once.
+- **The preview:** PR 143's rule cancels Netlify preview builds of the candidate, so its preview is a manual draft deploy (no build minutes).
+- **Not tested:** a real iPhone (Brent's check on the draft deploy). The D-37 PageSpeed run before the flip waits for the preview.
+- **Later on Dec 16:** Brent held the launch until the Christmas page was ready. On his yes, PR 145 went into `main` (`ed44db4`) and PR 146 into `v2` (`b2d2266`), and the cutover branch took that `v2`: build `07e65b2b6e7c`, parity zero differences, GitHub green. Brent is phone-only, so no draft deploy: he checks the iPhone on the live site after the merge, with the rollback ready. Run 4, second pass, has the detail.
 ---
 
 ## Pre-launch fix: the RHOBH S1 episode guide's budget, and main ed44db4 (Dec 16, 2026)
