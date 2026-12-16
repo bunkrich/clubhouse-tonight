@@ -1143,5 +1143,19 @@ class HubInABrowser(Site):
         self.assertEqual([e for e in step["events"] if e[0] not in ("seen",)], [])
 
 
+class OnlyAnExceptionWearsAStatus(unittest.TestCase):
+    """Brent, Dec 16: "Confirmed" on every trip and stop read like our own checklist. The Trip Atlas card says a status
+    only for what is not confirmed, and a stop no longer says how exactly it is pinned."""
+
+    def test_the_trip_card_keeps_quiet_about_what_is_confirmed(self):
+        js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "ui", "trips.js"), encoding="utf-8").read()
+        self.assertIn('if (s === "confirmed") return "";', js, "a confirmed trip or stop wears no pill")
+        self.assertIn('t.status === "confirmed" ? "" : \'<p class="meta"><span>Trip status</span>\'', js, "the Trip status line is for exceptions")
+        for words in ("Pinned at town level", "Pinned at region level", "Venue pin"):
+            self.assertNotIn(words, js)
+        for label in ("Title only", "Unconfirmed"):
+            self.assertIn(label, js, "what is not confirmed still says so")
+
+
 if __name__ == "__main__":
     unittest.main()

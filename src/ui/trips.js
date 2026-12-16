@@ -138,16 +138,18 @@
     return trips.filter(function (t) { return on.has(t.franchise) && (!se || String(t.season) === se) && (!sure || t.status === "confirmed") && (!q || (t.destination + " " + t.country + " " + t.stops.map(function (s) { return s.name; }).join(" ") + " " + NAME[t.franchise]).toLowerCase().indexOf(q) >= 0); });
   }
   var badge = function (f) { return '<span class="fr"><i class="dot" style="' + cv(f) + '" aria-hidden="true"></i>' + esc(NAME[f]) + "</span>"; };
+  /* Brent, Dec 16: a visitor is told only what is not confirmed. A confirmed trip or stop wears no status, and a stop
+     no longer says how exactly it is pinned (the line under the page says how pins are placed). */
   var PILL = { confirmed: ["ok", "Confirmed"], "title-only": ["", "Title only"], unconfirmed: ["chk", "Unconfirmed"] };
-  var pill = function (s) { var p = PILL[s] || PILL.unconfirmed; return '<span class="st' + (p[0] ? " " + p[0] : "") + '">' + p[1] + "</span>"; };
+  var pill = function (s) { if (s === "confirmed") return ""; var p = PILL[s] || PILL.unconfirmed; return '<span class="st' + (p[0] ? " " + p[0] : "") + '">' + p[1] + "</span>"; };
   var sLabel = function (t) { return t.season ? "Season " + esc(t.season) : "Season TBC"; };
   var PH = '<div class="ph"><b>Pick a pin.</b><p>Or tap a trip card below. The details, stops and source show up here.</p></div>';
   function sheet(t) {
     if (!t) { $("sheet").innerHTML = PH; return; }
     var i = order.indexOf(t.id);
     $("sheet").innerHTML = "<div>" + badge(t.franchise) + '</div><h3 tabindex="-1">' + esc(t.destination) + '</h3><p class="meta">' + sLabel(t) + (t.year ? " · " + esc(t.year) : "") + " · " + esc(t.episodes) + '</p><p class="hook">' + esc(t.hook) + '</p><ul class="stops">' +
-      t.stops.map(function (s) { return "<li><span>" + esc(s.name) + "<small>" + (s.precision === "venue" ? "Venue pin" : s.precision === "city" ? "Pinned at town level" : "Pinned at region level") + "</small></span>" + pill(s.status) + "</li>"; }).join("") +
-      '</ul><p class="meta"><span>Trip status</span>' + pill(t.status) + '</p><p><a class="txt" href="' + esc(safeUrl(t.source)) + '" target="_blank" rel="noopener" data-track="source">Read the source ↗</a></p><div class="pn"><button class="btn" type="button" data-go="-1"' + (i <= 0 ? " disabled" : "") + '>‹ Previous</button><button class="btn p" type="button" data-go="1"' + (i < 0 || i >= order.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
+      t.stops.map(function (s) { return "<li><span>" + esc(s.name) + "</span>" + pill(s.status) + "</li>"; }).join("") +
+      "</ul>" + (t.status === "confirmed" ? "" : '<p class="meta"><span>Trip status</span>' + pill(t.status) + "</p>") + '<p><a class="txt" href="' + esc(safeUrl(t.source)) + '" target="_blank" rel="noopener" data-track="source">Read the source ↗</a></p><div class="pn"><button class="btn" type="button" data-go="-1"' + (i <= 0 ? " disabled" : "") + '>‹ Previous</button><button class="btn p" type="button" data-go="1"' + (i < 0 || i >= order.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
   }
   function arcs(t) {
     var g = $("arcs");

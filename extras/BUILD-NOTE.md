@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## 2026-12-16 · Trip Atlas: only what is not confirmed wears a status; the open trip's stop rows lose a stray grey box (draft PR #151, waiting for Brent)
+- **Why:** Brent's iPhone screenshots (Dec 16). (1) The stop row in the open trip card sat in a grey box with its words flush to the edge: the episode guide's `.stops li` rule (a rounded `--track` box) reached the Trip Atlas rows since both live in `extras.css`. (2) "Confirmed" on every stop and trip read like our own checklist, not something for a visitor.
+- **Changed:** `.trip .stops li` in `src/ui/extras.css` sets `background:none;border-radius:0`. In `src/ui/trips.js` a confirmed trip or stop wears no pill (in the open card and in the trip list), the "Trip status" line shows only for a trip that is not confirmed, and a stop no longer says "Pinned at town level", "Pinned at region level" or "Venue pin". "Title only" and "Unconfirmed" still show. No data changed.
+- **Kept:** the Confirmed tile, the Confirmed / + Unverified switch, the sourcing breakdown and the line under the page that says what confirmed means and how pins are placed.
+- **Decisions:** Brent (Dec 16, in a pop-up question): "Only flag exceptions": remove every Confirmed pill, the Trip status row and "Pinned at town level"; keep a flag on what we could not confirm and one methodology line. Claude's call: the other two pin-precision labels go with it.
+- **Checked:** see the PR for build and test results; the card looked at in headless Chrome at 430 px. Not checked: a real iPhone.
+
 ## 2026-12-16 · Christmas guide score and hook fixes from Brent (same PR, #145)
 - **Shipped (data):** RHONY S13 E12 hook rewritten (boxing, a joint birthday party, and the cast joins Luann to record her charity Christmas song) and its Christmas score goes 1 → 3. RHOBH S11 E13 Christmas score 3 → 4.5, so it moves up to #22, after RHOD S2 E10 and before RHOC S9 E4; `playlistRank` renumbered 1-30. RHOM S7 E17 hook now includes Stephanie's Christmas party, where the Julia–Adriana feud blows up. The top 8 picks don't change.
 - **Decisions:** Brent (Dec 16, in chat): the three edits above, and RHONY S13 E12 stays on the list.
