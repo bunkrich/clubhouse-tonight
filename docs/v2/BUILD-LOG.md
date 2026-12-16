@@ -1982,3 +1982,16 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Parity after the merge: zero differences in 13 cases.
 - Tests before the merge: 1,254 run, 1 skipped; three failed: the two shallow-clone `test_accuracy.RealHistory` tests (GitHub's run passes them) and parity's proof, for `main`'s `netlify.toml`. After the merge, the parity, Coming up, public folder, rows, home, iPhone, UI, events and Tonight tests pass (317). One `test_home` test errored once, only when `test_parity` ran first in a hand-picked order. It passes on its own, in two full `test_home` runs, and in the full alphabetical run.
 - **Not tested:** a real iPhone.
+
+---
+
+## Pre-launch fix: the RHOBH S1 episode guide's budget, and main ed44db4 (Dec 16, 2026)
+
+- **Branch / PR:** `v2-episodes-script-asset` into `v2`. Not merged: it waits for Brent's yes. Every commit `[skip netlify]`.
+- **Found:** `extras/episodes/rhobh/season-1/index.html` measured 12,049 bytes compressed in a Claude cloud session, over N01's 12,000. GitHub measures the same file at about 11,977 and passes. The difference is the compressor: the cloud session's Python runs zlib-ng (`zlib.ZLIB_RUNTIME_VERSION` 1.3.1.zlib-ng), GitHub's runs standard zlib. The daily refresh is a cloud run (docs/routines/daily.md), so after the cutover its `build.py` would have stopped on N01 every morning.
+- **Fixed by making the page leaner, not by loosening the budget:** the guide's one script (open the episode an address names) moved from the page to `/assets/episodes.js`, the way Trip Atlas's did. Source moved `src/pages/extras/episodes.js` → `src/ui/episodes.js`; listed in `assets.js`, `extras.ASSETS` and `output.EXTRAS_ONLY`, so the worker saves it with the other Extras-only files, when asked. The page now measures 11,838 (zlib-ng) / 11,760 (standard zlib).
+- **Also:** merged `main` at `ed44db4` (PR 145's Christmas data, the Dec 16 refresh) by the usual rule; `prerendered.json` stays deleted; `tests/test_extras.py` keeps v2's tile line with main's 30-episode count.
+- **Tests:** `test_extras_pages` checks the guide (and only the guide) loads the script; `test_gates` B6 checks `src/ui/episodes.js` changes the build ID and the guide asks for the file by this build's ID.
+- **Checks:** `build.py` passes; 1,254 tests run, all pass except the 2 `test_accuracy` history tests that fail only in a shallow clone (B6 failed on the first run and was fixed by the test update above; re-run with `test_extras_pages` and `test_sw`: 93 OK); parity: zero differences in 13 cases.
+- **Decisions by Brent:** "Can we fix the issues before we launch" (Dec 16). The way (move the script, not raise the budget) is Claude's call, following the repo's rule.
+- **Not done:** cutover PR #140 still needs `main` ed44db4 and this branch merged in. That is the cutover session's branch, so it was not touched.
