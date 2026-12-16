@@ -1,11 +1,11 @@
 {
  "date_et": "2026-12-16",
- "finished_et": "2026-12-16T06:15:12-05:00",
+ "finished_et": "2026-12-16T14:11:22-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
-  "rows": 318,
-  "premieres": 36,
+  "rows": 336,
+  "premieres": 37,
   "tabs": [
    "2026-12-15",
    "2026-12-16",
@@ -21,7 +21,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "page_copy": {
    "age": null,
@@ -44,8 +45,8 @@
  "diff": {
   "ok": true,
   "file": "prefetch/diff.json",
-  "items": 1,
+  "items": 3,
   "tonight_or_tomorrow": 0,
-  "grid_read_at": "2026-12-16T11:14:49.337Z"
+  "grid_read_at": "2026-12-16T19:11:02.098Z"
  }
 }
