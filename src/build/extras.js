@@ -143,14 +143,13 @@ function episodes(o) {
     slug: "extras/episodes/rhobh/season-1/", title: "RHOBH Season 1 Episode Guide: Every Episode, Places, Fun Facts",
     desc: "All 17 episodes of The Real Housewives of Beverly Hills Season 1: where they went, the drama in two sentences, and sourced fun facts for each one.",
   }), {
-    lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
+    build: o.build, lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
     tiles: tile("Episodes", S.episodes, `${S.regular} + reunion + specials`) + tile("Aired", esc(S.years.replace("-", "–")), `Premiered ${esc(S.premiere_fmt)}`) +
       tile("Places", S.locations.length, "Sacramento to New York") + tile("Peak audience", `${top.viewersM}M`, `Episode ${top.e}, the finale`),
     chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale.`, chart: svg,
     episodes: E.map(ep).join("\n"),
     badges: Object.keys(D.statusKey).filter(k => k !== "confirmed").map(k => `<span>${st(k, true).trim()} ${esc(D.statusKey[k])}</span>`).join(""),
     cast: esc(S.cast.join(", ")), friends: esc(S.friends.join(", ")), filmed: esc(S.filmed), peacock: esc(S.peacock),
-    script: script("episodes.js"),
   }));
 }
 

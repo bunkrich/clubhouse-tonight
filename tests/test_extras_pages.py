@@ -204,11 +204,14 @@ class AsBuilt(Site):
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "h1"]), 1, f)
         self.assertIn(f'src="/assets/trips.js?v={build}" defer', self.page(TRIPS))
         self.assertIn(f'src="/assets/watch.js?v={build}" defer', self.page(WATCH))
+        self.assertIn(f'src="/assets/episodes.js?v={build}" defer', self.page(EPISODES))   # Dec 16, 2026: out of the page for the 12,000-byte budget
         for f in extras.PAGES:
             if f != TRIPS:
                 self.assertNotIn("/assets/trips.js", self.page(f), f"{f} has no map and must not load its script")
             if f != WATCH:
                 self.assertNotIn("/assets/watch.js", self.page(f), f"{f} has no planner and must not load its script")
+            if f != EPISODES:
+                self.assertNotIn("/assets/episodes.js", self.page(f), f"{f} is not the episode guide and must not load its script")
 
     def test_no_name_or_tool_credit_in_the_footer(self):
         for f in extras.PAGES:
