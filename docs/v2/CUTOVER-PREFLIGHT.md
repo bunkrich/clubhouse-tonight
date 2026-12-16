@@ -144,6 +144,31 @@ Each was tried four ways: opening the homepage, opening a show page, tapping fro
 7. Any page still under 100, or anything broken: **roll back that morning** (approved in advance, D-37). Revert the cutover merge with a new commit (`git revert -m 1 <merge commit>` on a branch, PR into `main`, merge), never a force-push. Then fix on `v2` and cut over again.
 8. Dec 17, 6:13 AM: the first refresh on v2's code must pass (the routine text above). Dec 18 and 19: two more supervised refreshes before the Dec 20 freeze.
 
+## Run 4: Wed Dec 16, 2026 (the final candidate, after the 6:13 AM refresh)
+
+**Setup.** Brent asked for PR 140 to be brought up to `main` and the approved v2 polish, with no new features and no other PR. PRs 145 and 146 (Christmas guide scores and sorting) stay out: the Christmas guide ships as it is on `v2`. Brent approved the five by-design parity files on Dec 15.
+
+**What went in.** `v2` at `68edffd` (PR 142, the polish, D-44; PR 144, On the radar Option A, D-45; both approved by Brent on Dec 15), then `main` at `1c4970e` (the Dec 16 refresh, prefetch and accuracy score). The merge rule held: `main`'s `data.js`, `checked.json`, `history.json`, `logs/`, `prefetch/`, `reconcile.py`, `scripts/extras/` and Extras data are taken as they are (`v2` keeps its two `unconfirmed` trip stops, D-26); generated files were rebuilt with stage `live`; `prerendered.json` stays deleted. The only hand-resolved source file was `BUILD-LOG.md` (both entries kept). Every commit carries `[skip netlify]`.
+
+### What passed
+
+| Gate | Result |
+|---|---|
+| `python3 build.py` | Passes, N14 included. Cutover build **`a577b6ea9bb3`** |
+| Parity, `main` `1c4970e` against the candidate | **Zero differences**, 13 cases, 393 files, all 36 pages on v2's code (by-design 26 files, 0 differences) |
+| `python3 -m unittest discover tests` | 1,254 run, 2 skipped. Two fail, both in `test_accuracy.RealHistory`, which reads `data.js`'s git history; this cloud checkout is shallow. GitHub's `tests` run on PR 140 has the full history |
+| Today's refresh | `logs/ops-log.csv` Dec 16: `ok`, 06:13 to 06:16, no help needed |
+| Stage | `live`; no site-wide `X-Robots-Tag`; `/v2-design/` gone |
+| Uptime check | The homepage title and `"dateModified":"2026-12-16"` are there; `version.txt` is a 12-character ID |
+
+### The preview
+
+Since PR 143 (Dec 15), `main`'s `netlify.toml` cancels pull-request and branch builds, and the candidate has to carry that rule, so Netlify will not build a preview of it from GitHub. The candidate's preview is a manual draft deploy of the built `_public/` folder (`netlify deploy --no-build`, never `--prod`): no build minutes, no IndexNow ping (that runs only on production builds). The PageSpeed run before the flip (D-37) waits for that preview.
+
+### Not covered
+- A real iPhone (Brent: navigation and Add to Home Screen on the draft deploy).
+- VoiceOver or any screen reader.
+
 ## D-37. The 100s rule (Brent, Dec 11, 2026)
 
 Brent wants all 100s on the live site after the flip, with a rollback if a page falls short.

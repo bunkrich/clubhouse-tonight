@@ -1993,3 +1993,12 @@ The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every Pag
 - Parity after the merge: zero differences in 13 cases.
 - Tests before the merge: 1,254 run, 1 skipped; three failed: the two shallow-clone `test_accuracy.RealHistory` tests (GitHub's run passes them) and parity's proof, for `main`'s `netlify.toml`. After the merge, the parity, Coming up, public folder, rows, home, iPhone, UI, events and Tonight tests pass (317). One `test_home` test errored once, only when `test_parity` ran first in a hand-picked order. It passes on its own, in two full `test_home` runs, and in the full alphabetical run.
 - **Not tested:** a real iPhone.
+
+## Phase 5: the final cutover candidate (Dec 16, 2026)
+
+- **Asked:** Brent, Dec 16: bring PR 140 up to `main` and the approved polish, rerun the pre-flight, tests and parity; no new features, no other PR; keep PRs 145 and 146 out; send the preview link, then stop. Nothing merges or deploys before his final yes.
+- **Done:** `v2` `68edffd` (PRs 142 and 144, merged on Brent's yes on Dec 15) and `main` `1c4970e` (the Dec 16 refresh) merged into `v2-cutover-dec16`; rebuilt with stage `live` (build `a577b6ea9bb3`). Evidence: `CUTOVER-PREFLIGHT.md`, Run 4.
+- **Checked:** parity zero differences (13 cases); tests as Run 4 says; `check` green on GitHub at once.
+- **The preview:** PR 143's rule cancels Netlify preview builds of the candidate, so its preview is a manual draft deploy (no build minutes).
+- **Not tested:** a real iPhone (Brent's check on the draft deploy). The D-37 PageSpeed run before the flip waits for the preview.
+
