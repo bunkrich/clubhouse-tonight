@@ -524,6 +524,16 @@ Brent approved PR 142 (D-44) in chat on Dec 15 ("looks good!", then "Yes, merge 
 - **Reunions get it too** (Claude's call, by rule #1): a Reunions card is the same card as an On the radar card. Events and After shows keep their look.
 - `tests/test_coming.py` holds it.
 
+
+### D-46. The Christmas guide: ranked by how Christmassy, with a second order by drama (Dec 15, 2026)
+
+Brent watched the guide's #1 (RHONJ S7 E1, "Jingle Bells and Prison Cells") and said it wasn't very Christmas. The list was ranked by fame (the Dec 6 "iconic" picks), not by how much Christmas is on screen. In chat on Dec 15 he asked for the most Christmassy order with a reason for each place, then: "the page should have filters like by most Christmassy or most good", picked a 0-10 Drama Meter for "most good" in the question pop-up, and said "update the website with all that changes".
+
+- **Data (on `main` and `v2`, identical):** `holiday.json` re-ranked; `playlistRank` is the Christmas order. Two optional fields, `christmasScore` (setting 3, screen time 3, sparkle 2, heart 2) and `dramaScore` (iconic moment 4, fight heat 3, rewatch fun 3), 0-10 in halves. The New Year's Eve and Lunar New Year rows have none and sit last. The top 8 picks follow the new order, with new blurbs in our own words and Peacock links checked Dec 15. RHOBH S12 E11 added (Diana's Christmas party starts there): 30 episodes.
+- **Page (`v2` only):** every scored episode says both scores; the full list has a `.seg` switch, "Most Christmassy" (the built order) and "Most good" (drama, ties by Christmas, then the Christmas order). The script moves the rows and renumbers them, so a screen reader reads them as shown. Without JavaScript the switch stays hidden. No new event is counted.
+- **Claude's calls, for Brent to judge:** both rubrics and every score (editorial, from Bravo's and Peacock's episode pages and published recaps, not from watching); the tie rules; Christmas as the default order; the switch inside the "All 30" fold, not above the picks (the picks are the Christmas top 8 either way); the styles written into the page, because the Season 1 guide has 11 bytes of room left under its budget and every Extras page loads the shared `extras.css`. No public rating fits "most good": TVmaze shows no votes on these episodes, and IMDb's data is for non-commercial use only.
+- **Left for Brent:** NYC S13 E12 scores 1/10 (it is only Luann pitching her song); keep it or cut it.
+
 ## B. Decisions carried in from before Phase 0 (Dec 6 to 7, 2026)
 
 These came with the master prompt and the run guide. Phase 0 did not reopen them except where section C says so.
