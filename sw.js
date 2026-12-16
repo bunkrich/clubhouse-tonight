@@ -2,9 +2,9 @@
    build.py fills in BUILD and PAGES and writes sw.js. Every build gets its own cache, so a cached page
    always matches one published build (never a mix). When a new build deploys, sw.js changes, the
    browser installs the new worker in the background, and open pages reload once onto the new build. */
-const BUILD="5f44d3b162c9";
+const BUILD="c51cda23c57e";
 const CACHE="ct-"+BUILD;
-const PAGES=["/", "/below-deck", "/rhony", "/rhoslc", "/small-town-trouble-texas", "/southern-charm", "/rhop", "/wife-swap-rh-edition", "/rhonj", "/wwhl", "/holiday-schedule", "/about", "/widget", "/developers"];           /* clean URLs of every page, e.g. "/", "/rhony" */
+const PAGES=["/", "/rhony", "/rhoslc", "/small-town-trouble-texas", "/southern-charm", "/rhop", "/below-deck", "/wife-swap-rh-edition", "/rhonj", "/wwhl", "/holiday-schedule", "/about", "/widget", "/developers"];           /* clean URLs of every page, e.g. "/", "/rhony" */
 const ASSETS=["/icon.svg","/apple-touch-icon.png","/site.webmanifest"];
 const OFFLINE=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Offline · Clubhouse Tonight</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07041a;color:#f7f3ff;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{color:#b9aed6;margin:0 0 18px}a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#f7f3ff;font-weight:700;text-decoration:none}</style></head>
