@@ -248,6 +248,7 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - The hub and guides use the editorial hero: a big headline with one pink-to-violet word, left-aligned like every other page top (D-40).
 - The Christmas pages use a red-to-pink headline word and a red and green glow. The Christmas banner runs red into violet. Never blend red into green: it goes brown.
 - A Christmas pick carries the show's tile, a light wash of that show's colour (`--lit`, no line on the edge) and its number.
+- The Christmas guide's full list orders itself by "Most Christmassy" or "Most good" with the Watch guide's `.seg` toggle (equal halves, words centred). Each scored episode says "Christmas 9.5/10 · Drama 6/10" in the list's small grey type, the numbers in `--ink`; a screen reader hears "out of 10". The look is written into the page (`src/pages/extras/christmas.css`), so no other Extras page carries it. (D-46)
 - The "★ Iconic" chip is brand pink at an 8% tint, not gold.
 - Trip Atlas pins use the schedule's show colours. Doubtful pins are hidden by default, with the count shown. One pin at a time is in the Tab order; the arrow keys move between pins.
 - The Watch guide (Phase 4B): the controls are a glass card, with chips for the franchise, the `.seg` switch for the two-way choices and a slider for each number. The plan is a glass card lit by the franchise it plans (plain when it plans all of them). Each franchise wears its own colour everywhere: its dot, its timeline row, its guide's page.

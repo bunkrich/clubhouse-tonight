@@ -1983,6 +1983,18 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 - Tests before the merge: 1,254 run, 1 skipped; three failed: the two shallow-clone `test_accuracy.RealHistory` tests (GitHub's run passes them) and parity's proof, for `main`'s `netlify.toml`. After the merge, the parity, Coming up, public folder, rows, home, iPhone, UI, events and Tonight tests pass (317). One `test_home` test errored once, only when `test_parity` ran first in a hand-picked order. It passes on its own, in two full `test_home` runs, and in the full alphabetical run.
 - **Not tested:** a real iPhone.
 
+## The Christmas guide's scores and switch (D-46): Dec 15, 2026, late night
+
+- **Asked:** Brent, in chat (Dec 15, 11:01 to 11:17 PM ET): rank the Christmas episodes by how Christmassy they are, add "Most Christmassy" and "Most good" orders, "most good" is a Drama Meter Claude scores, and "update the website with all that changes". He went to bed before the PRs opened, so this PR into `v2` waits for his yes (the cutover is the next morning).
+- **Done:** the data change (also its own PR into `main`, identical files; its `extras/BUILD-NOTE.md` entry comes to `v2` with the next merge of `main`); `src/build/extras.py` hands each row its two scores; `src/build/extras.js` draws them and the rows' `data-r`, `data-x`, `data-d`; the switch in `src/pages/extras/christmas.html`; `src/pages/extras/christmas.js` and `christmas.css` written into the page; DESIGN.md's Christmas line; parity's `EXTRAS` lists the four v2-only lines; `tests/test_extras_pages.py` holds the scores and the switch (a browser test clicks both ways); `tests/test_extras.py` counts 30.
+- **Not done:** cutover PR 140 is not refreshed with this. If Brent approves this PR, it merges into `v2` and the Dec 16 catch-up refreshes PR 140 on it, as planned.
+
+### Checked
+- `python3 build.py` passes. This cloud machine's Python uses zlib-ng, which compresses about 0.5 to 1% larger than stock zlib, so untouched `v2` already reads the Season 1 guide at 12,050 bytes here (11,938 with stock zlib, through Node). The build was run with a local shim (never committed) that measures with Node's zlib, the stock one GitHub's runners use. The checks are unchanged; GitHub's run measures again.
+- Christmas page at 430, 1,180 and 1,920 px, light and dark, list sorted both ways: no page errors, no sideways scroll. Screenshots in `.screenshots/`.
+- Tests: 1,257 run, 5 skipped. The only failures were 5 parity tests, and all for one reason: parity compares with `origin/main`, and `main` does not have the data PR (#145) yet, so `data/extras/` is not byte for byte the same. In a copy where `main` has #145 (main + #145 merged into this branch, the way the next catch-up will), `tests/parity/run.py` shows zero differences in 13 cases and all 76 parity tests pass. Parity reads a score's "10" and its screen-reader "out of 10" as one line, and does not read the switch, which is hidden until its script runs; `EXTRAS` says so.
+- **Order:** merge #145 into `main` first, then this PR (after `main` is merged into it), then refresh cutover PR 140.
+- **Not tested:** a real iPhone.
 ---
 
 ## Pre-launch fix: the RHOBH S1 episode guide's budget, and main ed44db4 (Dec 16, 2026)
