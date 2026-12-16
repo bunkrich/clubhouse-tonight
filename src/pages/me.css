@@ -1,0 +1,8 @@
+/* /me: the one card that says whether this device is counted. Inlined into the page by src/build/pages.js. */
+.me{max-width:440px;margin:clamp(24px,8vh,80px) auto 0;padding:26px 24px 14px;text-align:center}
+.me .eyebrow,.me .acts{justify-content:center}
+.me .em{font-size:44px;line-height:1.2;margin-top:10px}
+.me .title{font-size:28px;margin-top:4px}
+.me #p{color:var(--mute);margin-top:8px}
+.me .btn{width:100%;margin-top:18px}
+.me[data-counted=yes] .btn{background:linear-gradient(90deg,var(--fill1),var(--fill2));border-color:transparent;color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2)}

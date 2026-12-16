@@ -1,0 +1,8 @@
+/* The Christmas guide's own look (D-46, Brent, Dec 15), written into its page so the other Extras pages carry none of it.
+   The two scores sit under a row's hook and a pick's title, in the list's small grey type. The switch is the Watch
+   guide's two-way toggle (DESIGN.md 4.3, rule #1: one look per job): the same .seg, equal halves, words centred. */
+.rank .sc,.pick .sc{font-size:13px;color:var(--mute);margin-top:4px}
+.pick .sc{font-size:14px;margin-top:8px}
+.sc b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sort{display:flex;margin-bottom:var(--gap)}
+.sort button{flex:1 1 0;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:0 8px;min-height:44px;line-height:1.2}

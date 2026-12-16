@@ -1,0 +1,52 @@
+<!-- Trip Atlas (/extras/trips/). The page is a shell: /assets/trips.js draws the map, the trip card, the charts and
+     the list from /extras/data/world.json and /extras/data/trips.json after first paint (PLAN 2.9). The four numbers
+     in the tiles are worked out at build from the same trips, so the page is right before the script runs.
+     Stops we could not verify get no pin until "+ Unverified" is picked (D-06, R-12); the count is on the Pins tile.
+     The words are main's (extras/src/trips.html, retired in Phase 4A). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="eyebrow">Clubhouse Extras · Trip Atlas</p><h1 class="title">Where the Housewives <span class="g">went</span></h1><p class="lede">Every cast trip we could pin, from Scary Island to Santorini. One source per trip, linked.</p></div>
+<div class="wrap"><div class="tiles">
+<div class="tile card"><div class="k">Trips</div><div class="v" id="nT">{{trips}}</div><div class="s">across {{shows}} shows</div></div>
+<div class="tile card"><div class="k">Countries</div><div class="v" id="nC">{{countries}}</div><div class="s">US territories count as US</div></div>
+<div class="tile card"><div class="k">Pins</div><div class="v" id="nS">{{pins}}</div><div class="s" id="nV">{{venues}}</div><div class="s" id="nH">{{hidden}}</div></div>
+<div class="tile card"><div class="k">Confirmed</div><div class="v" id="nP">100%</div><div class="s">of the trips in view</div></div>
+</div></div>
+<section class="band" aria-label="Filters"><div class="wrap"><div class="filters card" id="filters">
+<div class="row"><div class="seg" role="group" aria-label="Which trips"><button type="button" data-s="sure" aria-pressed="true">Confirmed</button><button type="button" data-s="all" aria-pressed="false">+ Unverified</button></div>
+<select class="inp" id="season" aria-label="Season"><option value="">All seasons</option></select>
+<label><span class="sr">Search places</span><input class="inp" type="search" id="q" placeholder="Search places"></label></div>
+<div class="chips" id="chips" role="group" aria-label="Franchises"></div>
+</div></div></section>
+<section class="band" id="atlas"><div class="wrap"><h2 class="sec">The atlas</h2><p class="sub">Tap a pin to open the trip; drag to move, pinch or scroll to zoom. Every pin is also in the list further down.</p>
+<div class="stage"><div>
+<div class="atlas card"><svg id="map" role="group" aria-label="World map of Real Housewives cast trips. Arrow keys move from pin to pin, Enter opens a trip, plus and minus zoom. The All trips list below has every trip."><g class="land" id="land" aria-hidden="true"></g><g id="arcs" aria-hidden="true"></g><g id="pins"></g></svg>
+<div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Show the whole world">⤢</button></div>
+<p class="credit">Shapes: Natural Earth</p></div>
+<p class="legend" id="legend"></p></div>
+<aside class="sheet trip card" id="sheet" aria-live="polite" aria-label="The trip you picked"><div class="ph"><b>Pick a pin.</b><p>Or tap a trip card below. The details, stops and source show up here.</p></div></aside>
+</div></div></section>
+<section class="band" id="numbers"><div class="wrap"><h2 class="sec">By the numbers</h2><p class="sub">Every chart follows the filters above, so you can compare one franchise against the rest.</p>
+<div class="facts3" id="facts"></div>
+<div class="grid2">
+<div class="bars card w2"><p class="k">Trips by year</p><h3 id="yrHead"></h3><div class="yrs" id="cols" role="group" aria-label="Trips by first-air year; the table below has the numbers"></div><div class="xl" id="xl"></div>
+<details><summary>See this as a table</summary><table id="yrTable"></table></details></div>
+<div class="bars card"><p class="k">Home or away</p><h3 id="dHead"></h3><div class="donut"><svg id="donut" width="132" height="132" viewBox="0 0 132 132" role="img"></svg><div class="dl" id="dl"></div></div></div>
+<div class="bars card"><p class="k">How sure are we</p><h3 id="mHead"></h3><div class="meter" id="meter"></div><div class="dl" id="ml"></div></div>
+<div class="bars card"><p class="k">Trips by franchise</p><h3 id="fHead"></h3><ul id="fBars"></ul></div>
+<div class="bars card"><p class="k">Favorite countries abroad</p><h3 id="cHead"></h3><ul id="cBars"></ul></div>
+</div></div></section>
+<section class="band" id="trips"><div class="wrap"><h2 class="sec">All trips</h2><p class="sub" id="listHead">Newest first.</p>
+<div class="tlist" id="list"></div><p class="more" id="moreP" hidden><button class="btn" type="button" id="more"></button></p></div></section>
+<section class="band"><div class="wrap"><p class="cred">Country shapes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Confirmed means a season guide or article names the trip; title-only means only an episode title points to it. Town and region pins sit on the town, never on a home. Public places only.</p></div></section>
+</main>
+<div id="tip" aria-hidden="true"></div>
+{{footer}}
+<script type="application/json" id="shows">{{showsjson}}</script>
+<script src="/assets/trips.js?v={{build}}" defer></script>
+</body>
+</html>

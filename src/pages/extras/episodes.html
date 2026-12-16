@@ -1,0 +1,27 @@
+<!-- The RHOBH Season 1 episode guide (/extras/episodes/rhobh/season-1/). Every episode is written into the page at
+     build (PLAN, Phase 4), one fold each, so it reads with JavaScript off; the small script only opens the fold an
+     address names (#e9). The facts are main's, from rhobh-s01.json beside this file (the data main's page carried
+     inside its own HTML; extras/src/cards.html, retired in Phase 4A). -->
+{{head}}
+<body class="lit" style="{{lit}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/watch/?f=rhobh">Beverly Hills</a><span aria-hidden="true">›</span><span>Season 1</span></p>
+<p class="eyebrow">The Real Housewives of Beverly Hills · {{years}}</p><h1 class="title">Season 1: where it <span class="g">all started</span></h1><p class="lede">Six women, one psychic and a limo. Tap any episode for its places, the drama and the fun facts.</p></div>
+<div class="wrap"><div class="tiles">{{tiles}}</div></div>
+<section class="band"><div class="wrap"><div class="chart card"><p class="k">Viewers per episode</p><h2>{{chart_head}}</h2>{{chart}}
+<p class="key"><span><i></i>Episode</span><span><i class="re"></i>Reunion</span><span><i class="sp"></i>Special</span><span>US viewers, millions</span></p></div></div></section>
+<section class="band" id="s1"><div class="wrap"><h2 class="sec">Every episode</h2>
+<div class="epl">{{episodes}}</div>
+<p class="badges"><span>Badges:</span>{{badges}}<span>No badge: stated by the linked source.</span></p>
+<p class="cred">Cast: {{cast}}. Friends: {{friends}}.</p>
+<p class="cred">Filmed: {{filmed}}.</p>
+<p class="acts"><a class="pk pko" href="{{peacock}}" data-track="peacock">Season 1 on Peacock ↗</a><a class="btn" href="/extras/watch/?f=rhobh">Plan an RHOBH binge</a></p></div></section>
+<section class="band"><div class="wrap"><p class="cred">Episode data partly from <a href="https://www.tvmaze.com/shows/745/the-real-housewives-of-beverly-hills">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and Wikipedia, rewritten in our own words. Viewer numbers as reported on Wikipedia's season article. Places are public venues or city level only.</p></div></section>
+</main>
+{{footer}}
+<script>{{script}}</script>
+</body>
+</html>

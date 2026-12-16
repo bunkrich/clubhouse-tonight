@@ -1,0 +1,48 @@
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap read top">
+<p class="eyebrow"><a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tonight's schedule</a></p>
+<h1 class="title">Bravo on your <span class="g">home screen</span></h1>
+<p class="lede">A free iPhone widget that shows the next new episodes (or Peacock drops) at a glance. Tap it to open the full schedule. It updates itself.</p>
+</div>
+<div class="wrap read stack">
+<section class="pad card prose">
+<h2>1. Get the free Scriptable app</h2>
+<p class="soft">Scriptable is a free, well-known iPhone app that runs small widgets like this one.</p>
+<div class="acts"><a class="btn" href="https://apps.apple.com/us/app/scriptable/id1405459188">Open in the App Store</a></div>
+</section>
+<section class="pad card prose" id="code">
+<h2>2. Copy the widget</h2>
+<div class="acts"><button class="btn p" id="copy" type="button">Copy widget code</button><span id="copyStatus" role="status"></span></div>
+<ol class="steps">
+<li>Open <b>Scriptable</b> and tap <b>+</b> (top right).</li>
+<li>Paste the code, then tap the title at the top and name it <b>Clubhouse Tonight</b>.</li>
+<li>Tap <b>▶</b> to preview it, then <b>Done</b>.</li>
+</ol>
+<textarea class="src" id="src" aria-label="Scriptable widget code" readonly>{{code}}</textarea>
+</section>
+<section class="pad card prose">
+<h2>3. Add it to your home screen</h2>
+<ol class="steps">
+<li>Long-press an empty spot on your home screen, tap <b>Edit</b> → <b>Add Widget</b>.</li>
+<li>Search <b>Scriptable</b>, pick the <b>Large</b> (most nights) or <b>Medium</b> size, and tap <b>Add Widget</b>.</li>
+<li>Long-press the new widget → <b>Edit Widget</b> → set <b>Script</b> to <b>Clubhouse Tonight</b>.</li>
+<li>Set <b>When Interacting</b> to <b>Open URL</b> and <b>URL</b> to <code>https://clubhousetonight.com</code> so a tap opens the schedule.</li>
+</ol>
+</section>
+<section class="pad card prose">
+<h2>Peacock person?</h2>
+<p>In <b>Edit Widget</b>, type <code>peacock</code> in <b>Parameter</b>. The widget switches to Peacock drop times (6:00 AM the morning after). You can add one of each.</p>
+</section>
+<p class="note">Not affiliated with Scriptable.</p>
+</div>
+</main>
+{{footer}}
+<script>{{script}}</script>
+{{spec}}
+</body>
+</html>

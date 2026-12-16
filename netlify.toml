@@ -306,11 +306,30 @@
     X-Robots-Tag = "noindex"
 
 # Clubhouse Extras (v1 prototype): page sources and the page builder stay private; old holiday-guide slug points at the playlist
+# (v2: extras/src/ held v1's page sources and Phase 4B deleted it; the rule stays, so the folder is private if a merge ever brings it back.)
 [[redirects]]
   from = "/extras/src/*"
   to = "/404.html"
   status = 404
   force = true
+# v1's Extras stylesheet and scripts (extras/ui/, deleted in v2's Phase 4B). Every address v1 served keeps answering
+# (PLAN 2.6.1, check N12; Brent, Dec 11, D-28): each one is sent on to the v2 file that took over its job.
+[[redirects]]
+  from = "/extras/ui/extras.css"
+  to = "/assets/extras.css"
+  status = 301
+[[redirects]]
+  from = "/extras/ui/extras.js"
+  to = "/assets/site.js"
+  status = 301
+[[redirects]]
+  from = "/extras/ui/plan.js"
+  to = "/assets/watch.js"
+  status = 301
+[[redirects]]
+  from = "/extras/ui/watch.js"
+  to = "/assets/watch.js"
+  status = 301
 [[redirects]]
   from = "/extras/make.py"
   to = "/404.html"
@@ -355,6 +374,14 @@
   force = true
 [[redirects]]
   from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# v2 Phase 1 (check N03): v2's sources stay private. The three build templates (/template, /widget.tpl and
+# /developers.tpl) were blocked here too until main got the same three rules on Dec 9, 2026; main's copy, above, is the one kept.
+[[redirects]]
+  from = "/src/*"
   to = "/404.html"
   status = 404
   force = true

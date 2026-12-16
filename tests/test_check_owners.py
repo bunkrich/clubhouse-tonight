@@ -49,6 +49,8 @@ def check(facts, **kw):
     d = tempfile.mkdtemp(prefix="ct-owners-")
     try:
         shutil.copy(os.path.join(ROOT, "check.js"), d)
+        if os.path.isdir(os.path.join(ROOT, "src")):  # v2: check.js is the entry point; its rules live in src/
+            shutil.copytree(os.path.join(ROOT, "src"), os.path.join(d, "src"), ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy(os.path.join(ROOT, "reconcile.py"), d)
         for name, text in (("data.js", data_js(**kw)),
                            ("history.json", json.dumps({"episodes": [], "wwhl": {}})),

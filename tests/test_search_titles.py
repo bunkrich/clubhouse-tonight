@@ -9,10 +9,10 @@ import shutil
 import sys
 import tempfile
 import unittest
-from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tests", "parity"))
 import showpages  # noqa: E402
 
 MON = dt.date(2026, 12, 14)
@@ -45,24 +45,29 @@ class Titles(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "needs node")
 class Pages(unittest.TestCase):
-    """The real pages, made from the real data.js in a throwaway folder."""
+    """The real pages. On v2 showpages.run() writes no HTML (src/build/shows.js draws the pages), so this is one v2 build
+    of the fixture day with the clock frozen, made the way tests/test_shows.py makes it."""
     @classmethod
     def setUpClass(cls):
-        cls.dir, cls.back = tempfile.mkdtemp(), os.getcwd()
-        for f in os.listdir(ROOT):
-            if f.endswith((".py", ".js", ".json")):
-                shutil.copy(os.path.join(ROOT, f), cls.dir)
-        updated = re.search(r'UPDATED\s*=\s*"([\d-]+)"', open(os.path.join(ROOT, "data.js")).read()).group(1)
-        os.chdir(cls.dir)
-        try:
-            with mock.patch.object(showpages, "today_ny", lambda: dt.date.fromisoformat(updated)):
-                cls.pages = {p: open(p + ".html").read() for p in showpages.run()}
-        finally:
-            os.chdir(cls.back)
+        import run as parity
+        from src.checks import output
+        cls.dir = tempfile.mkdtemp(prefix="ct-search-")
+        site = os.path.join(cls.dir, "site")
+        parity.clone("HEAD", site)
+        parity.overlay_working_tree(site)
+        parity.apply_fixture(os.path.join(ROOT, "tests", "fixtures", "day-dec08"), site)
+        parity.commit_copy(site)
+        b = parity.run_build(site, "2026-12-08T15:00:00-05:00", "v2")
+        if not b["ok"]:
+            raise RuntimeError("the fixture day did not build:\n" + b["out"][-1500:])
+        cls.pages = {}
+        for f, _ in output.show_pages(site):
+            with open(os.path.join(site, f), encoding="utf-8") as fh:
+                cls.pages[f[:-len(".html")]] = fh.read()
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.dir)
+        shutil.rmtree(cls.dir, ignore_errors=True)
 
     def test_title_description_and_structured_data_agree(self):
         seen = set()
@@ -76,8 +81,9 @@ class Pages(unittest.TestCase):
                 lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)]
                 self.assertEqual(next(x["name"] for x in lds if x["@type"] == "WebPage"), title)
                 faq = next((x for x in lds if x["@type"] == "FAQPage"), {"mainEntity": []})
+                text = html.unescape(re.sub(r"<[^>]+>", " ", h.split("</head>", 1)[-1]))   # what a visitor reads
                 for q in faq["mainEntity"]:                   # nothing for search engines that a visitor can't read
-                    self.assertIn(html.escape(q["acceptedAnswer"]["text"]), h)
+                    self.assertIn(q["acceptedAnswer"]["text"], text)
                 self.assertNotIn(title, seen)
                 seen.add(title)
 
@@ -91,6 +97,8 @@ class Pages(unittest.TestCase):
         """Google can show a description days after it read the page, so it never names a day or a date."""
         days = r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d"
         for page, h in self.pages.items():
+            if page == "holiday-schedule":   # v2 reads it too; main's showpages.run() never makes it. It names its fixed window
+                continue                     # (Dec 20 - Jan 3), which stays true, and holiday.py words it the same on both
             desc = html.unescape(re.search('name="description" content="(.*?)"', h).group(1))
             with self.subTest(page=page):
                 self.assertNotRegex(desc, days)

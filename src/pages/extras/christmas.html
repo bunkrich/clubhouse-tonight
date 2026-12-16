@@ -1,0 +1,21 @@
+<!-- The Christmas guide (/extras/watch/christmas/). Moved, not rewritten: the picks, the list and the answers are
+     main's, from data/extras/editorial/holiday.json (extras/src/christmas.html, retired in Phase 4A).
+     A Peacock button shows only while its link is exact and was checked in the last 30 days (scripts/extras/bundle.py).
+     The list's switch (D-46) is hidden until christmas.js runs: without JavaScript the list stays in its Christmas order. -->
+{{head}}
+<body class="holiday">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras · Christmas</p><h1>The Housewives Christmas <span class="g">episodes</span></h1><p class="lede">Start with these eight. What happens, why fans still talk about it, and where to watch, each one on Peacock.</p></header>
+<section class="band" aria-label="The eight to start with"><div class="wrap read"><h2 class="sr">The eight to start with</h2>
+<div class="picks">{{picks}}</div></div></section>
+<section class="band" id="all"><div class="wrap read"><details class="fold card" id="all-list" data-track="section_open"><summary><span class="em" aria-hidden="true"><i class="ic" style="--i:9"></i></span><span><b>All {{count}} holiday episodes</b><span>Every Christmas, holiday party and New Year’s episode, ranked.</span></span>{{chev}}</summary><div class="in"><div class="seg sort" role="group" aria-label="Order the list" hidden><button type="button" aria-pressed="true" data-k="x">Most Christmassy</button><button type="button" aria-pressed="false" data-k="d">Most good</button></div><ol class="rank">{{rows}}</ol></div></details></div></section>
+<section class="band"><div class="wrap read"><div class="pad card"><h2>Quick answers</h2>{{faq}}</div></div></section>
+<section class="band"><div class="wrap read"><p class="cred">Episode details come from each episode’s Peacock and Bravo pages and the published recaps linked on each card. The full list is from our own holiday research (Dec 6, 2026), checked against <a href="https://www.tvmaze.com/">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Picks and blurbs are our own words and opinions. Air dates are the original US Bravo dates.</p></div></section>
+</main>
+{{footer}}
+<script>{{script}}</script>
+</body>
+</html>

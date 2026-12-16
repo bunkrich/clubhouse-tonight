@@ -1,0 +1,87 @@
+{
+ "//": "The Receipts beta page (/beta/slc-receipts/): its stages and its timeline, moved here unchanged from v1's page (Phase 3B). src/build/pages.js draws the page from this file. A stage shows every entry dated on or before its 'through' date.",
+ "show": "RHOSLC",
+ "colors": [
+  "#5ab0ff",
+  "#1f31a8"
+ ],
+ "stages": [
+  {
+   "key": "premiere",
+   "label": "Season premiere · Episode 1",
+   "through": "2023-09-05",
+   "summary": "One side of a call. No name, no explanation."
+  },
+  {
+   "key": "finale",
+   "label": "Bermuda finale · Episode 16",
+   "through": "2024-01-02",
+   "summary": "The final dinner gives the premiere’s mysterious opening a second meaning."
+  },
+  {
+   "key": "reunion2",
+   "label": "Reunion Part 2 · Episode 18",
+   "through": "2024-01-16",
+   "summary": "Through Part 2, the last entry in this storyline is still the Bermuda dinner."
+  },
+  {
+   "key": "reunion3",
+   "label": "Reunion Part 3 · Episode 19",
+   "through": "2024-01-23",
+   "summary": "From the opening flash-forward to Monica’s own account at the reunion."
+  },
+  {
+   "key": "all",
+   "label": "Full archive · All spoilers",
+   "through": "9999",
+   "summary": "The complete beta collection, in the order these sources reached fans."
+  }
+ ],
+ "receipts": [
+  {
+   "date": "2023-09-05",
+   "kind": "On air",
+   "title": "A phone call with half the conversation missing",
+   "body": "The premiere opens in Bermuda. Heather takes a call and reacts to a woman whose identity the edit holds back. Then the season rewinds.",
+   "detail": "Happened during the Bermuda trip. Viewers saw this fragment months later, in the premiere.",
+   "link": "https://www.bravotv.com/the-real-housewives-of-salt-lake-city/season-4/episode-1/fresh-powder-fresh-start",
+   "source": "Bravo · Season 4 premiere"
+  },
+  {
+   "date": "2024-01-02",
+   "kind": "On air",
+   "title": "Dinner puts a name to the call",
+   "body": "At the final dinner, Heather confronts Monica about Reality Von Tease, an Instagram account that posted about the cast.",
+   "detail": "The finale supplies the context missing from Episode 1. Heather describes receiving material from her hairstylist. That is Heather’s account of how she learned about it.",
+   "link": "https://www.bravotv.com/the-daily-dish/monica-garcia-speaks-out-on-reality-von-tease-finale-drama",
+   "source": "Bravo · Finale recap"
+  },
+  {
+   "date": "2024-01-17",
+   "kind": "Behind the scenes",
+   "title": "When did the crew find out?",
+   "body": "Andy Cohen told TODAY that production learned about the account’s connection to the cast during the Bermuda trip.",
+   "detail": "This is Cohen’s account of production’s timing. January 17 is the update date of the Bravo report used here.",
+   "link": "https://www.bravotv.com/the-daily-dish/andy-cohen-reveals-behind-the-scenes-secret-on-rhoslc-finale",
+   "source": "Bravo · Cohen’s TODAY interview"
+  },
+  {
+   "date": "2024-01-23",
+   "kind": "Cast account",
+   "title": "Monica draws a line around her role",
+   "body": "At the reunion, Monica acknowledges posting to the account. She says she neither created it nor wrote every post.",
+   "detail": "Her admission establishes that she contributed. It does not establish who wrote any individual post.",
+   "link": "https://www.bravotv.com/the-daily-dish/everything-monica-garcia-revealed-on-part-3-rhoslc-reunion",
+   "source": "Bravo · Reunion Part 3 recap"
+  },
+  {
+   "date": "2024-01-23",
+   "kind": "On air",
+   "title": "A second set of receipts comes out",
+   "body": "Monica brings a pink burn book to the reunion. She presents it as a record of her posts and says some were complimentary.",
+   "detail": "The book’s appearance is on camera. The description of what it proves is Monica’s own interpretation.",
+   "link": "https://www.bravotv.com/the-real-housewives-of-salt-lake-city/season-4/episode-19/reunion-part-3",
+   "source": "Bravo · Watch Reunion Part 3"
+  }
+ ]
+}

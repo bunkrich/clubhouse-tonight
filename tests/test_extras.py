@@ -145,7 +145,7 @@ class Pages(unittest.TestCase):
         self.assertEqual((h["trips"], h["trips_confirmed"], h["countries"]), (166, 143, 37))
         self.assertGreaterEqual(len(h["iconic"]), 9)
         page = open(os.path.join(ROOT, "extras", "index.html"), encoding="utf-8").read()
-        self.assertIn(f'data-to="{eps}">{eps:,}<', page)
+        self.assertIn(f'<div class="k">Episodes counted</div><div class="v">{eps:,}</div>', page)   # v2's tile (Phase 4A); v1's counted up from data-to
         self.assertIn("30 episodes · 8 to start with", page)
 
     def test_unconfirmed_iconic_ideas_stay_hidden(self):
@@ -161,9 +161,9 @@ class Pages(unittest.TestCase):
         self.assertEqual(len(shown), len([x for x in data["iconic"] if x["confidence"] in common.PUBLIC]))
 
     def test_cards_page_matches_card_data(self):
-        """Until Phase 4 rebuilds the card page, its embedded JSON and editorial/cards must agree."""
-        raw = open(os.path.join(ROOT, "extras", "src", "cards.html"), encoding="utf-8").read()
-        page = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', raw, re.S).group(1))
+        """The episode guide's own data and editorial/cards must agree. On v2 (Phase 4A) that data is
+        src/pages/extras/rhobh-s01.json: the JSON v1 kept inside extras/src/cards.html, moved as it was."""
+        page = json.load(open(os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json"), encoding="utf-8"))
         cards = json.load(open(os.path.join(common.DATA, "editorial", "cards", "rhobh-s01.json"), encoding="utf-8"))
         eps = {e["id"]: e for e in json.load(open(os.path.join(common.DATA, "episodes", "rhobh.json"), encoding="utf-8"))["episodes"]}
         status = {"cast claim": "cast_claim"}
@@ -171,6 +171,7 @@ class Pages(unittest.TestCase):
         for pe, c in zip(page["episodes"], cards["episodes"]):
             norm = lambda t: re.sub(r"[^a-z0-9]", "", t.casefold())   # TVmaze re-cases and re-punctuates titles
             self.assertEqual(norm(pe["title"]), norm(eps[c["episodeId"]]["title"]))
+            self.assertEqual((pe["logline"], pe["drama"]), (c["logline"], c["drama"]), pe["id"])   # Dec 14, 2026: main rewrote three, and v2's copy kept the old ones
             self.assertEqual([(f["text"], status.get(f["status"], f["status"])) for f in pe["facts"]],
                              [(f["text"], f["confidence"]) for f in c["facts"]], pe["id"])
 
@@ -241,12 +242,12 @@ class FinishDateMath(unittest.TestCase):
 
     @unittest.skipUnless(NODE, "node not installed")
     def test_browser_math_matches(self):
-        """extras/ui/plan.js (what visitors run) gives the same plans as plan.py."""
+        """src/render/plan.js (what visitors run, inside /assets/watch.js; v1's extras/ui/plan.js, moved in Phase 4B) gives the same plans as plan.py."""
         cases = [dict(f=f, rec=r, pace=p, nights=n, st=st) for f in ("all", "rhony", "rhodc") for r in (True, False)
                  for p in (1, 2, 6) for n in (1, 5, 7) for st in (True, False)]
         js = ("const P=require(process.argv[1]);const [D,C]=JSON.parse(require('fs').readFileSync(0,'utf8'));"
               "process.stdout.write(JSON.stringify(C.map(o=>P.plan(D,o))))")
-        out = subprocess.run([NODE, "-e", js, os.path.join(ROOT, "extras", "ui", "plan.js")], input=json.dumps([self.D, cases]),
+        out = subprocess.run([NODE, "-e", js, os.path.join(ROOT, "src", "render", "plan.js")], input=json.dumps([self.D, cases]),
                              capture_output=True, text=True, check=True).stdout
         for o, got in zip(cases, json.loads(out)):
             want = plan.plan(self.D, o)
@@ -300,7 +301,7 @@ class WatchPages(unittest.TestCase):
     def test_iconic_page_shows_only_confirmed(self):
         page = self.read("extras/iconic/index.html")
         shown = [x for x in self.data["iconic"] if x["confidence"] in common.PUBLIC]
-        self.assertEqual(page.count('<li class="ic glass">'), len(shown))
+        self.assertEqual(page.count('<li class="mini card"'), len(shown))   # v2's card (Phase 4A); v1's was li.ic.glass
         for x in self.data["iconic"]:
             if x["confidence"] not in common.PUBLIC:
                 self.assertNotIn(x.get("label", "§"), page)
@@ -315,7 +316,7 @@ class WatchPages(unittest.TestCase):
         self.assertIn(f'data-d="{x["finishDay"]}"', page)            # its finish day, turned into a date by watch.js
         self.assertEqual(page.count('<i class="b'), len(data["seasons"]))  # one timeline bar per season
         self.assertIn('class="b st"', page)
-        self.assertIn('class="ts"', page)                       # gold star for a season with an iconic episode
+        self.assertIn('class="ts"', page)                       # a star for a season with an iconic episode
         self.assertEqual(json.loads(self.read("extras/data/watch.json")), bundle.watch(self.data))
 
     def test_sitemap_lists_every_extras_page(self):

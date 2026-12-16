@@ -1,0 +1,29 @@
+{
+  "about": "Dec 8, 2026 with seven things added that the live site has not had since the checks existed. Test data only: every added row says TEST FIXTURE or is listed below.",
+  "base": "day-dec08",
+  "source": "day-dec08, with data.js and checked.json edited.",
+  "synthetic": [
+    "data.js SKIPS: a row for RHONY on Dec 8. Tonight's RHONY (S16 E13) is moved to Dec 15 and the old Dec 15 row (S16 E14) is removed, so tonight has no new episode.",
+    "data.js WWHL: tonight's airing (E199) and its guests are removed, so tonight has nothing new at all.",
+    "data.js EPISODES: Small Town Trouble: Texas on Dec 9 is tagged chk (sources disagree) instead of ok.",
+    "data.js EPISODES: Southern Charm on Dec 10 gets an early Peacock drop date, the same day as its Bravo airing.",
+    "data.js EPISODES: RHOSLC on Dec 9 is marked \"streaming\" (already on Peacock before the Bravo airing).",
+    "data.js EPISODES: RHOP on Dec 13 has its air time blanked, so it shows as TBA.",
+    "data.js WWHL.off: an off week for Dec 22 to 28, tagged li.",
+    "checked.json decisions: two entries explaining why this fixture ignores Bravo's grid for tonight's RHONY and WWHL."
+  ],
+  "covers": [
+    "a quiet night with nothing new",
+    "a SKIPS row",
+    "a chk status",
+    "an early Peacock drop",
+    "a \"streaming\" row",
+    "an air time that is TBA",
+    "an upcoming WWHL off week",
+    "grid differences settled by checked.json decisions"
+  ],
+  "moments": [
+    {"label": "3:00 PM ET", "now": "2026-12-08T15:00:00-05:00"},
+    {"label": "8:30 PM ET (prime time on the quiet night)", "now": "2026-12-08T20:30:00-05:00"}
+  ]
+}

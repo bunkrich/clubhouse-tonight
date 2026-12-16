@@ -1,0 +1,52 @@
+<!-- The Watch guide (/extras/watch/): the binge planner, the timeline, the city bars and the season table.
+     Filled in by src/build/extras.js. The plan the page opens with (every franchise, the recommended starts, 2 a
+     night, 5 nights a week) is drawn at build by src/render/watch.js, the same code /assets/watch.js runs in the
+     browser when a choice changes; until that script runs, nights are numbers, not dates. The planner's controls
+     need the script, so a <noscript> rule in the <head> hides them when there is none.
+     The words are main's (extras/src/watch.html, retired in Phase 4B). Never mocked: built from the approved
+     Neon Night parts (D-26, D-28). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras · Watch guide</p><h1>Where to start the <span class="g">Housewives.</span></h1><p class="lede">Pick a city and a pace. You get the season to start on, how long it all takes, and the night you'd finish.</p></header>
+<div class="wrap" id="plan"><div class="planner">
+<section class="ctl card" aria-label="Plan your binge">
+<div class="field"><span class="lab" id="fl">Franchise</span><div class="chips" id="chips" role="group" aria-labelledby="fl">{{chips}}</div></div>
+<div class="field"><span class="lab" id="pl">Where to start</span><div class="seg" role="group" aria-labelledby="pl"><button type="button" id="p-rec" aria-pressed="true">Recommended</button><button type="button" id="p-one" aria-pressed="false">From Season 1</button></div></div>
+<div class="field"><div class="rg"><label class="lab" for="pace">Episodes a night</label><b id="pace-v">2</b></div><input type="range" id="pace" min="1" max="6" value="2"></div>
+<div class="field"><div class="rg"><label class="lab" for="nights">Nights a week</label><b id="nights-v">5</b></div><input type="range" id="nights" min="1" max="7" value="5"></div>
+<div class="field"><span class="lab" id="ml">Count time as</span><div class="seg" role="group" aria-labelledby="ml"><button type="button" id="m-st" aria-pressed="true">Streaming, no ads</button><button type="button" id="m-tv" aria-pressed="false">TV slot, with ads</button></div>
+<p class="note">Streaming time assumes about 43 minutes per hour-long episode. Your choices are saved on this device and in the page link, so you can share a plan.</p></div>
+</section>
+<div class="tix">
+<section class="tkt card" id="ticket" aria-label="Your plan">{{ticket}}</section>
+<section class="itin card" aria-labelledby="h-itin"><h2 id="h-itin">Your itinerary</h2><div id="itin">{{itin}}</div><p class="note" id="itin-note">{{itin_note}}</p></section>
+</div>
+</div>
+<p class="sr" aria-live="polite" id="say"></p>
+<a class="banner" href="/extras/watch/christmas/"><h2><i class="ic" style="--i:9" aria-hidden="true"></i>Christmas episodes</h2><p>The {{picks}} best Housewives holiday episodes, each with a Peacock link, plus all {{holiday}}.</p><span class="btn">See the picks</span></a>
+</div>
+<section class="band" aria-labelledby="h-tl"><div class="wrap">
+<h2 class="sec" id="h-tl">Twenty years on one line.</h2>
+<p class="sub" id="tl-sum">All {{seasons}} seasons since {{first_year}} at true time scale, one row per franchise. The outlined bar is where this guide says to start, a star marks a season with an iconic episode, and the dashed line is today. Tap a franchise to plan it.</p>
+<div class="card" id="tl">{{timeline}}<p class="tl-say" id="tl-say" aria-hidden="true"></p></div>
+<p class="key tlk" aria-hidden="true"><span><i class="k-st"></i>Start here</span><span><i class="k-pa"></i>Still airing</span><span><b>★</b> Iconic episode</span></p>
+</div></section>
+<section class="band"><div class="wrap grid2">
+<div class="card wcard"><h2>The full binge, by city.</h2><p class="sub" id="lb-sub">{{bars_sub}}</p><div class="cbars" id="bars">{{bars}}</div></div>
+<div class="card wcard"><h2>The numbers.</h2><div class="wfs" id="facts">{{facts}}</div></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2 class="sec">Every franchise.</h2><p class="sub">Start-here pick, eras, every season, iconic episodes and cast trips.</p>
+<nav class="chips" aria-label="Franchise guides">{{franchise_links}}</nav>
+<details class="fold card tbl" id="seasons" data-track="section_open"><summary><b>Season-by-season data</b>{{chev}}</summary><div class="in"><div class="scroll-x"><table class="data">{{table}}</table></div><p class="note">* Still airing; the count is the announced schedule. International franchises not included yet. Extended premieres and reunions are counted at regular length, so totals run a little low.</p></div></details>
+</div></section>
+<section class="band"><div class="wrap"><p class="cred">Episode counts from <a href="https://www.tvmaze.com/">TVmaze</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Status and streaming from Bravo's Real Housewives page, checked Nov 23, 2026. Start-here picks are our own opinions.</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/watch.js?v={{build}}" defer></script>
+</body>
+</html>

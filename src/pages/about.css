@@ -1,0 +1,16 @@
+/* /about: the contact form and its "sent" note. The form's markup is v1's, byte for byte (PLAN 2.7.8, check N15), so
+   its look comes from these selectors and not from classes on its fields. Inlined into the page by src/build/pages.js. */
+form[name=contact]{display:grid;gap:12px;margin-top:14px}
+form[name=contact] label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+form[name=contact] :is(input,select,textarea){width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);padding:10px 14px;font-size:16px;font-weight:400;color:var(--ink)}
+form[name=contact] textarea{min-height:130px;resize:vertical}
+/* the form's own .row (name and email side by side) is not a schedule row */
+form[name=contact] .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0}
+form[name=contact] .row::before{content:none}
+@media (max-width:560px){form[name=contact] .row{grid-template-columns:1fr}}
+form[name=contact] button{justify-self:start;min-height:44px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:15px;cursor:pointer;background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2)}
+form[name=contact] button:active{transform:scale(.97)}
+.hp{position:absolute;left:-9999px}
+#contact .ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-weight:600}
+.sent #contact .ok{display:block}
+.sent form[name=contact]{display:none}

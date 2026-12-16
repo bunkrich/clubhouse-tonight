@@ -1,0 +1,4 @@
+{
+  "_about": "Where v2 is in its life (check N14). \"preview\": v2 is a preview, so netlify.toml must send X-Robots-Tag: noindex on every page. \"live\": the cutover PR sets this, removes that header and deletes /v2-design/ in the same change; the build fails unless all three moved together. Only the cutover PR changes this file.",
+  "stage": "live"
+}
