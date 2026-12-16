@@ -1992,5 +1992,6 @@ The accuracy log, the ledger check, the speed history, the Extras refresh's aler
 ### Checked
 - `python3 build.py` passes. This cloud machine's Python uses zlib-ng, which compresses about 0.5 to 1% larger than stock zlib, so untouched `v2` already reads the Season 1 guide at 12,050 bytes here (11,938 with stock zlib, through Node). The build was run with a local shim (never committed) that measures with Node's zlib, the stock one GitHub's runners use. The checks are unchanged; GitHub's run measures again.
 - Christmas page at 430, 1,180 and 1,920 px, light and dark, list sorted both ways: no page errors, no sideways scroll. Screenshots in `.screenshots/`.
-- Extras tests: 126 run, 1 skipped, all pass (3 new). The full suite and parity: see the PR.
+- Tests: 1,257 run, 5 skipped. The only failures were 5 parity tests, and all for one reason: parity compares with `origin/main`, and `main` does not have the data PR (#145) yet, so `data/extras/` is not byte for byte the same. In a copy where `main` has #145 (main + #145 merged into this branch, the way the next catch-up will), `tests/parity/run.py` shows zero differences in 13 cases and all 76 parity tests pass. Parity reads a score's "10" and its screen-reader "out of 10" as one line, and does not read the switch, which is hidden until its script runs; `EXTRAS` says so.
+- **Order:** merge #145 into `main` first, then this PR (after `main` is merged into it), then refresh cutover PR 140.
 - **Not tested:** a real iPhone.
