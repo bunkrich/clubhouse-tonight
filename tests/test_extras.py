@@ -127,8 +127,8 @@ class Pages(unittest.TestCase):
 
     def test_christmas_counts_follow_data(self):
         data = bundle.load_all()
-        x = bundle.christmas(data, datetime.date(2026, 12, 8))
-        self.assertEqual(x["count"], 29)
+        x = bundle.christmas(data, datetime.date(2026, 12, 16))   # every pick's Peacock link was checked Dec 7 or Dec 15
+        self.assertEqual(x["count"], 30)
         self.assertEqual(len(x["picks"]), 8)
         self.assertEqual(x["franchises"], 8)
         self.assertEqual([r["playlistRank"] for r in x["picks"]], list(range(1, 9)))
@@ -146,7 +146,7 @@ class Pages(unittest.TestCase):
         self.assertGreaterEqual(len(h["iconic"]), 9)
         page = open(os.path.join(ROOT, "extras", "index.html"), encoding="utf-8").read()
         self.assertIn(f'<div class="k">Episodes counted</div><div class="v">{eps:,}</div>', page)   # v2's tile (Phase 4A); v1's counted up from data-to
-        self.assertIn("29 episodes · 8 to start with", page)
+        self.assertIn("30 episodes · 8 to start with", page)
 
     def test_unconfirmed_iconic_ideas_stay_hidden(self):
         data = bundle.load_all()
