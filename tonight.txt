@@ -1,16 +1,10 @@
 Clubhouse Tonight · What's new on Bravo, the next 7 nights
-Source: https://clubhousetonight.com · Updated Tue, Dec 15, 2026 · All times Eastern (ET)
+Source: https://clubhousetonight.com · Updated Wed, Dec 16, 2026 · All times Eastern (ET)
 TV days roll over at 6:00 AM ET, so a late-night airing stays under the night before.
 New Bravo episodes usually land on Peacock at 6:00 AM ET the next morning.
 If you use this schedule, please link to https://clubhousetonight.com (or the show's page).
 
-TONIGHT · TUE, DEC 15
-  Bravo 8:00 PM  The Real Housewives of New York City · S16 E14 · The Princess And The Private Plane
-  Bravo Wed 3:30 AM  Watch What Happens Live with Andy Cohen · Guests: Matt Rogers & Carole Radziwill
-  Peacock 6:00 AM  Below Deck · S13 E10 · Nauti Boys
-  Peacock 6:00 AM  Watch What Happens Live with Andy Cohen · Guests: Julianne Moore & Jesse Eisenberg
-
-WED, DEC 16
+TONIGHT · WED, DEC 16
   Bravo 8:00 PM  The Real Housewives of Salt Lake City · S7 E14 · Roast Redux
   Bravo 9:00 PM  Small Town Trouble: Texas · S1 E5 · Stand By Your Woman
   Bravo 10:15 PM  Watch What Happens Live with Andy Cohen · Guests: Ashe & Heather Gay
@@ -43,10 +37,15 @@ MON, DEC 21
   Peacock 6:00 AM  The Real Housewives of Potomac · S11 E11 · Glitch, Please
   Peacock 6:00 AM  Watch What Happens Live with Andy Cohen · guests not announced yet
 
+TUE, DEC 22
+  Bravo 8:00 PM  The Real Housewives of New York City · S16 E15
+  Peacock 6:00 AM  Below Deck · S13 E11 · New Sheriff On Deck
+  Peacock 6:00 AM  Watch What Happens Live with Andy Cohen · guests not announced yet
+
 UPCOMING PREMIERES
   Wed, Dec 30, 2026, 9:00 PM ET  Wife Swap: The Real Housewives Edition S2 · 9:00 PM · two-episode premiere, then Wednesdays
   Tue, Jan 19, 2027  The Real Housewives of New Jersey S15 · Time not announced yet
 
-Show pages: https://clubhousetonight.com/below-deck · https://clubhousetonight.com/rhony · https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/rhop · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
+Show pages: https://clubhousetonight.com/rhony · https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/rhop · https://clubhousetonight.com/below-deck · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
 JSON feed: https://clubhousetonight.com/schedule.json · Docs for developers: https://clubhousetonight.com/developers
 Not affiliated with Bravo, NBCUniversal or Peacock.
