@@ -2014,4 +2014,4 @@ The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every Pag
 - **Checked:** parity zero differences (13 cases); tests as Run 4 says; `check` green on GitHub at once.
 - **The preview:** PR 143's rule cancels Netlify preview builds of the candidate, so its preview is a manual draft deploy (no build minutes).
 - **Not tested:** a real iPhone (Brent's check on the draft deploy). The D-37 PageSpeed run before the flip waits for the preview.
-
+- **Later on Dec 16:** Brent held the launch until the Christmas page was ready. On his yes, PR 145 went into `main` (`ed44db4`) and PR 146 into `v2` (`b2d2266`), and the cutover branch took that `v2`: build `07e65b2b6e7c`, parity zero differences, GitHub green. Brent is phone-only, so no draft deploy: he checks the iPhone on the live site after the merge, with the rollback ready. Run 4, second pass, has the detail.

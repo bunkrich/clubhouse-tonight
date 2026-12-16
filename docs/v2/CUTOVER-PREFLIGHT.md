@@ -169,6 +169,20 @@ Since PR 143 (Dec 15), `main`'s `netlify.toml` cancels pull-request and branch b
 - A real iPhone (Brent: navigation and Add to Home Screen on the draft deploy).
 - VoiceOver or any screen reader.
 
+### Run 4, second pass: the Christmas page (Dec 16, later)
+
+Brent held the launch until the Christmas page was ready and approved the sequence: PR 145 (the Christmas data) merged into `main` (`ed44db4`; the one production build; the live Christmas page then matched `main` byte for byte), PR 146 (the scores and the Most Christmassy / Most good switch, D-46) caught up with that `main` (parity zero differences, GitHub green) and merged into `v2` (`b2d2266`), then `v2` merged into the cutover branch.
+
+| Gate | Result |
+|---|---|
+| `python3 build.py` | Passes, N14 included. Cutover build **`07e65b2b6e7c`** (commit `c4baf7f`) |
+| Parity, `main` `ed44db4` against the candidate | **Zero differences**, 13 cases |
+| `python3 -m unittest discover tests` | 1,257 run, 2 skipped; the only failures are the two `test_accuracy.RealHistory` history tests (shallow checkout) |
+| GitHub on `c4baf7f` | `tests`, `check` and `lighthouse` (12 pages, raised bar) pass |
+| Data | `data.js`, `checked.json`, `history.json`, `logs/`, `prefetch/`, `scripts/extras/` byte-identical to `main`; `data/extras/` differs only by `v2`'s two `unconfirmed` trip stops (D-26) |
+
+Brent is on his phone only, so the draft-deploy preview was not made. He chose to check the iPhone (navigation, Add to Home Screen) on the live site right after the merge, with the rollback ready (D-37). The PageSpeed run before the flip is skipped for the same reason; the three runs after the flip still apply.
+
 ## D-37. The 100s rule (Brent, Dec 11, 2026)
 
 Brent wants all 100s on the live site after the flip, with a rollback if a page falls short.
