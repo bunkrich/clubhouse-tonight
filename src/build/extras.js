@@ -93,19 +93,23 @@ function iconic(o) {
 /* -------------------------------------------------------------------------------------------- the Christmas guide */
 function christmas(o) {
   const x = o.christmas;
+  /* Brent, Dec 15 (D-46): every scored episode says its two scores, out of 10. A screen reader hears "out of 10"; the eye sees "/10".
+     The New Year's Eve and Lunar New Year episodes have none. */
+  const out10 = v => `<b>${v}</b><span class="sr"> out of 10</span><span aria-hidden="true">/10</span>`;
+  const score = r => r.xs == null ? "" : `<p class="sc"><span>Christmas ${out10(r.xs)}</span> · <span>Drama ${out10(r.ds)}</span></p>`;
   const pick = r => {
     const act = r.watch ? `<div class="acts"><a class="pk pko" href="${esc(r.watch)}" aria-label="${esc(r.label)}" data-track="peacock">${PLAY}Watch on Peacock</a></div>` : "";
     return `<article class="pick card" id="pick-${r.rank}" style="${cv(r.key)}"><span class="no" aria-hidden="true">${String(r.rank).padStart(2, "0")}</span><div class="ph">${badge(r.key)}<p class="k"><span>${esc(r.short)} · Season ${r.season}, Episode ${r.number}</span><span>First aired ${esc(r.aired_long)}</span></p></div>` +
-      `<h3>${esc(r.title)}</h3><p class="blurb">${esc(r.blurb)}</p>${act}<p class="srcs">Sources: ${r.sources.map(s => `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}</a>`).join(" · ")}</p></article>`;
+      `<h3>${esc(r.title)}</h3>${score(r)}<p class="blurb">${esc(r.blurb)}</p>${act}<p class="srcs">Sources: ${r.sources.map(s => `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}</a>`).join(" · ")}</p></article>`;
   };
-  const row = r => `<li><b>${r.rank}</b><div><h3>${esc(r.title)}</h3><p class="k">${dot(r.key)}${esc(r.short)} · S${r.season} E${r.number} · ${esc(r.holiday)} · ${r.year}</p><p>${esc(r.hook)}</p></div></li>`;
+  const row = r => `<li data-r="${r.rank}" data-x="${r.xs == null ? "" : r.xs}" data-d="${r.ds == null ? "" : r.ds}"><b>${r.rank}</b><div><h3>${esc(r.title)}</h3><p class="k">${dot(r.key)}${esc(r.short)} · S${r.season} E${r.number} · ${esc(r.holiday)} · ${r.year}</p><p>${esc(r.hook)}</p>${score(r)}</div></li>`;
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: x.faq.map(q => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) };
   return page.fill(tpl("christmas.html"), Object.assign(shell(o.build, "christmas", {
     slug: "extras/watch/christmas/", title: `Real Housewives Christmas Episodes: ${x.picks.length} to Watch, Plus All ${x.count}`,
     desc: `The eight best Real Housewives Christmas episodes, each with what happens and a link to watch it on Peacock, plus every holiday episode across ${x.franchises} franchises.`,
-    more: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,
+    more: `<style>${assets.css(read("christmas.css")).trim()}</style><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,
   }), {
-    picks: x.picks.map(pick).join("\n"), count: x.count, chev: CHEV, rows: x.rows.map(row).join(""),
+    picks: x.picks.map(pick).join("\n"), count: x.count, chev: CHEV, rows: x.rows.map(row).join(""), script: script("christmas.js"),
     faq: x.faq.map(q => `<details class="qa"><summary>${esc(q.q)}${PLUS}</summary><p>${esc(q.a)}</p></details>`).join(""),
   }));
 }

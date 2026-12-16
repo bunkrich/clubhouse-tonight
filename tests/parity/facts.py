@@ -1032,7 +1032,11 @@ EXTRAS = {
     "extras/iconic/index.html": {},
     "extras/watch/christmas/index.html": {
         "main_only": {"re:all \\d+ holiday episodesevery christmas, holiday party and new year’s episode, ranked": "the fold's two lines, which v1's markup ran together"},
-        "v2_only": {"re:all \\d+ holiday episodes": "the fold's first line", "every christmas, holiday party and new year’s episode, ranked": "the fold's second line"},
+        "v2_only": {"re:all \\d+ holiday episodes": "the fold's first line", "every christmas, holiday party and new year’s episode, ranked": "the fold's second line",
+                    # D-46 (Brent, Dec 15): two scores out of 10 on every scored episode ("10" and its screen-reader "out of 10" are read
+                    # here as one line). main has the same scores in data/extras/ but its v1 page shows none. The list's switch is not read:
+                    # it is hidden until its script runs. tests/test_extras_pages.py holds the scores and the switch
+                    "re:christmas \\d+(\\.5)? ?out of 10": "D-46: the Christmas score", "re:drama \\d+(\\.5)? ?out of 10": "D-46: the drama score"},
         "head": {"title": _X_TITLE, "meta og:title": _X_TITLE},
     },
     "extras/episodes/rhobh/season-1/index.html": {

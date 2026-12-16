@@ -95,7 +95,9 @@ def christmas(data, today):
     x = bundle.christmas(data, today)
     row = lambda r: {"rank": r["playlistRank"], "key": r["fr"]["key"], "short": r["fr"]["short"], "season": r["ep"]["season"],
                      "number": r["ep"]["number"], "title": r["ep"]["title"], "year": r["ep"]["aired"][:4],
-                     "holiday": r["holidayLabel"], "hook": r["hook"]}
+                     "holiday": r["holidayLabel"], "hook": r["hook"],
+                     # Brent, Dec 15 (D-46): two scores, 0-10, for the list's two orders. None on a bonus holiday (New Year's Eve, Lunar New Year)
+                     "xs": r.get("christmasScore"), "ds": r.get("dramaScore")}
     pick = lambda r: dict(row(r), aired_long=long_date(r["ep"]["aired"]), blurb=r["blurb"], watch=r["watch"],
                           label=f'Watch on Peacock: {r["fr"]["short"]} Season {r["ep"]["season"]} Episode {r["ep"]["number"]}, {r["ep"]["title"]}',  # starts with the button's own words (WCAG 2.5.3)
                           sources=[[u, t] for u, t in r["sourceLinks"]])

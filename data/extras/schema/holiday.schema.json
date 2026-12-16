@@ -99,6 +99,20 @@
      "checked": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "christmasScore": {
+      "description": "How Christmassy, 0-10 (setting 3, screen time 3, sparkle 2, heart 2). Editorial.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "multipleOf": 0.5
+     },
+     "dramaScore": {
+      "description": "How good as TV, 0-10 (iconic moment 4, fight heat 3, rewatch fun 3). Editorial.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "multipleOf": 0.5
      }
     }
    }
