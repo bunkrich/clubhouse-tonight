@@ -180,7 +180,6 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .trip .hook{font-size:16px;margin-top:8px}
 .trip .stops{margin-top:10px}
 .trip .stops li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px;border-radius:0;background:none}
-.trip .stops small{display:block;font-size:13px;color:var(--mute)}
 .trip .pn{display:flex;gap:8px;margin-top:14px}
 .facts3{display:grid;gap:12px}
 @media (min-width:760px){.facts3{grid-template-columns:repeat(3,minmax(0,1fr))}}
