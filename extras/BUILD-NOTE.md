@@ -1,5 +1,11 @@
 # Clubhouse Extras build note
 
+## 2026-12-16 · Trip Atlas: the open trip's stop rows lose a stray grey box (draft PR, waiting for Brent)
+- **Why:** Brent's iPhone screenshot (Dec 16): the stop row in the open trip card sat in a grey box with its words flush to the edge. The episode guide's `.stops li` rule (a rounded `--track` box) reached the Trip Atlas rows since both live in `extras.css`.
+- **Changed:** `.trip .stops li` in `src/ui/extras.css` sets `background:none;border-radius:0`. A stop is a plain row under a hairline again. No words, data or facts changed.
+- **Checked:** `build.py` passes, 1,198 tests pass (12 skipped), the card looked at in headless Chrome at 430 px. Not checked: a real iPhone.
+- **Open (Brent's question, same day):** whether the "Confirmed" pills, "Trip status" and the Confirmed / + Unverified switch belong on the public page at all. Not changed here.
+
 ## 2026-12-16 · Christmas guide score and hook fixes from Brent (same PR, #145)
 - **Shipped (data):** RHONY S13 E12 hook rewritten (boxing, a joint birthday party, and the cast joins Luann to record her charity Christmas song) and its Christmas score goes 1 → 3. RHOBH S11 E13 Christmas score 3 → 4.5, so it moves up to #22, after RHOD S2 E10 and before RHOC S9 E4; `playlistRank` renumbered 1-30. RHOM S7 E17 hook now includes Stephanie's Christmas party, where the Julia–Adriana feud blows up. The top 8 picks don't change.
 - **Decisions:** Brent (Dec 16, in chat): the three edits above, and RHONY S13 E12 stays on the list.

@@ -292,7 +292,7 @@ body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with sh
 @media (prefers-color-scheme:dark){.pt{color:#08051c;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 45%,#fff),var(--c1));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 22px -10px #000}}
 .pt{flex:none}
 .folds .ep h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0}
-.folds .ep h3 .st{margin:2px 0 0;flex:none}
+.folds .ep h3 .st{margin:2px 0 0 auto;flex:none}
 .sc{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;margin-top:var(--gap2);padding:var(--pad2);border:1px solid var(--rline);border-radius:var(--r2);
   background:var(--rbase) linear-gradient(90deg,color-mix(in srgb,var(--c1) var(--ws),transparent),var(--wash2) var(--wstop)) border-box;box-shadow:var(--rsh)}
 .fold .in>.sc:first-child{border-top:1px solid var(--rline)}
@@ -300,7 +300,7 @@ body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with sh
 .sc>.si{display:block;grid-column:1;grid-row:1/span 3;width:22px;height:22px;margin:1px 0 0}
 .go{text-decoration:none}
 .go::before{content:"";position:absolute;inset:0;border-radius:inherit}
-.go::after{content:" ›"/"";color:var(--mute)}
+h3:has(.go)::after{content:"›"/"";color:var(--mute);margin:0 -9px 0 -5px}
 .go:hover{text-decoration:underline;text-underline-offset:3px}
 .sc .acts{position:relative;justify-self:start;margin-top:0}
 /* After shows: the one running now leads with a dot in its show's colour; the others step back */

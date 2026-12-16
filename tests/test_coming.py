@@ -102,6 +102,14 @@ class TheRadarAndReunions(unittest.TestCase):
         self.assertTrue(rules(css("home.css"), ".folds .ep h3"), "the heading is laid out as a row")
         self.assertIn("justify-content:space-between", rules(css("home.css"), ".folds .ep h3")[0])
 
+    def test_a_linked_card_s_chevron_sits_at_the_top_right_after_the_status(self):
+        """Brent, Dec 16: the chevron is the heading's last item, so it never drops under the title and the status
+        stays on the title's row. It is drawn by the heading, not by the link's text."""
+        c = css("home.css")
+        self.assertFalse(rules(c, ".go::after"), "the chevron is not part of the title's text, where it wraps alone")
+        self.assertIn('content:"›"', rules(c, "h3:has(.go)::after")[0])
+        self.assertIn("auto", rules(c, ".folds .ep h3 .st")[0], "the status is pushed to the right, next to the chevron")
+
     def test_a_card_opens_the_page_the_site_has_for_its_show_and_no_other(self):
         got = {}
         for fid in ("s-radar", "s-reunion", "s-after"):
