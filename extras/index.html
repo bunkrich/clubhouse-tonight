@@ -43,7 +43,7 @@
   <div class="tile glass"><div class="k">Episodes counted</div><div class="v" data-to="2231">2,231</div><div class="s">13 US franchises</div></div>
   <div class="tile glass"><div class="k">Hours of Housewives</div><div class="v" data-to="1602">1,602</div><div class="s">streaming, no ads</div></div>
   <div class="tile glass"><div class="k">Cast trips mapped</div><div class="v" data-to="166">166</div><div class="s">143 confirmed</div></div>
-  <div class="tile glass"><div class="k">Holiday episodes</div><div class="v" data-to="29">29</div><div class="s">8 franchises</div></div>
+  <div class="tile glass"><div class="k">Holiday episodes</div><div class="v" data-to="30">30</div><div class="s">8 franchises</div></div>
  </div>
  <p class="checked" data-checked="2026-12-15">Data checked December 15, 2026</p>
 </header>
@@ -54,7 +54,7 @@
  <h2>The tools.</h2><p class="h2s">Four ways in. Every one works on your phone and remembers your choices.</p>
  <div class="tools">
   <a class="card glass tool" href="/extras/watch/"><span class="ic" aria-hidden="true">🗓️</span><span class="stat">13 franchises · 2,231 episodes</span><h3>Watch guide</h3><p>Where to start each city, how long it all takes, and the night you'd finish at your pace.</p><span class="go">Plan a binge →</span></a>
-  <a class="card glass tool xmas" href="/extras/watch/christmas/"><span class="ic" aria-hidden="true">🎄</span><span class="stat">29 episodes · 8 to start with</span><h3>Christmas episodes</h3><p>The eight best holiday episodes, each with a Peacock link, plus all 29 ranked.</p><span class="go">See the picks →</span></a>
+  <a class="card glass tool xmas" href="/extras/watch/christmas/"><span class="ic" aria-hidden="true">🎄</span><span class="stat">30 episodes · 8 to start with</span><h3>Christmas episodes</h3><p>The eight best holiday episodes, each with a Peacock link, plus all 30 ranked.</p><span class="go">See the picks →</span></a>
   <a class="card glass tool" href="/extras/trips/"><span class="ic" aria-hidden="true">✈️</span><span class="stat">166 trips · 37 countries</span><h3>Trip Atlas</h3><p>Every cast trip on one map, from Scary Island to Santorini, each with its source.</p><span class="go">Open the map →</span></a>
   <a class="card glass tool" href="/extras/episodes/rhobh/season-1/"><span class="ic" aria-hidden="true">🃏</span><span class="stat">RHOBH Season 1 · 17 episodes</span><h3>Episode cards</h3><p>Where they went, the drama in two sentences, and sourced fun facts for every episode.</p><span class="go">Start with Season 1 →</span></a>
  </div>
@@ -67,7 +67,7 @@
 const t=new Date(),y=t.getFullYear(),nov=new Date(y,10,1),thx=new Date(y,10,1+((11-nov.getDay())%7)+21);
 const inSeason=t>=thx||(t.getMonth()===0&&t.getDate()<=1);
 if(!inSeason)document.getElementById("season").hidden=true;
-else if((t.getMonth()===11&&t.getDate()>25)||t.getMonth()===0){const b=document.querySelector("#season b"),s=document.querySelector("#season .s");if(b)b.textContent="🎄 Still in a holiday mood? Keep the Christmas episodes going.";if(s)s.textContent="29 holiday episodes, ranked, for the week between Christmas and New Year’s."}
+else if((t.getMonth()===11&&t.getDate()>25)||t.getMonth()===0){const b=document.querySelector("#season b"),s=document.querySelector("#season .s");if(b)b.textContent="🎄 Still in a holiday mood? Keep the Christmas episodes going.";if(s)s.textContent="30 holiday episodes, ranked, for the week between Christmas and New Year’s."}
 {const c=document.querySelector(".checked[data-checked]");if(c){const [y,m,d]=c.dataset.checked.split("-").map(Number),t0=new Date();t0.setHours(0,0,0,0);if((t0-new Date(y,m-1,d))/864e5>8)c.classList.add("old")}}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){CTX.count(x.target,+x.target.dataset.to);io.unobserve(x.target)}}));
 document.querySelectorAll("[data-to]").forEach(el=>{el.dataset.v=0;el.textContent="0";io.observe(el)});
