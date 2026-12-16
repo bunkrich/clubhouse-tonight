@@ -2015,6 +2015,18 @@ The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every Pag
 - **The preview:** PR 143's rule cancels Netlify preview builds of the candidate, so its preview is a manual draft deploy (no build minutes).
 - **Not tested:** a real iPhone (Brent's check on the draft deploy). The D-37 PageSpeed run before the flip waits for the preview.
 - **Later on Dec 16:** Brent held the launch until the Christmas page was ready. On his yes, PR 145 went into `main` (`ed44db4`) and PR 146 into `v2` (`b2d2266`), and the cutover branch took that `v2`: build `07e65b2b6e7c`, parity zero differences, GitHub green. Brent is phone-only, so no draft deploy: he checks the iPhone on the live site after the merge, with the rollback ready. Run 4, second pass, has the detail.
+---
+
+## Pre-launch fix: the RHOBH S1 episode guide's budget, and main ed44db4 (Dec 16, 2026)
+
+- **Branch / PR:** `v2-episodes-script-asset` into `v2`. Not merged: it waits for Brent's yes. Every commit `[skip netlify]`.
+- **Found:** `extras/episodes/rhobh/season-1/index.html` measured 12,049 bytes compressed in a Claude cloud session, over N01's 12,000. GitHub measures the same file at about 11,977 and passes. The difference is the compressor: the cloud session's Python runs zlib-ng (`zlib.ZLIB_RUNTIME_VERSION` 1.3.1.zlib-ng), GitHub's runs standard zlib. The daily refresh is a cloud run (docs/routines/daily.md), so after the cutover its `build.py` would have stopped on N01 every morning.
+- **Fixed by making the page leaner, not by loosening the budget:** the guide's one script (open the episode an address names) moved from the page to `/assets/episodes.js`, the way Trip Atlas's did. Source moved `src/pages/extras/episodes.js` → `src/ui/episodes.js`; listed in `assets.js`, `extras.ASSETS` and `output.EXTRAS_ONLY`, so the worker saves it with the other Extras-only files, when asked. The page now measures 11,838 (zlib-ng) / 11,760 (standard zlib).
+- **Also:** merged `main` at `ed44db4` (PR 145's Christmas data, the Dec 16 refresh) by the usual rule; `prerendered.json` stays deleted; `tests/test_extras.py` keeps v2's tile line with main's 30-episode count.
+- **Tests:** `test_extras_pages` checks the guide (and only the guide) loads the script; `test_gates` B6 checks `src/ui/episodes.js` changes the build ID and the guide asks for the file by this build's ID.
+- **Checks:** `build.py` passes; 1,254 tests run, all pass except the 2 `test_accuracy` history tests that fail only in a shallow clone (B6 failed on the first run and was fixed by the test update above; re-run with `test_extras_pages` and `test_sw`: 93 OK); parity: zero differences in 13 cases.
+- **Decisions by Brent:** "Can we fix the issues before we launch" (Dec 16). The way (move the script, not raise the budget) is Claude's call, following the repo's rule.
+- **Not done:** cutover PR #140 still needs `main` ed44db4 and this branch merged in. That is the cutover session's branch, so it was not touched.
 
 ## Phase 5: launch day (Dec 16, 2026)
 
@@ -2036,3 +2048,4 @@ The evidence is `CUTOVER-PREFLIGHT.md`, Run 3. After the merge, record every Pag
 
 - **What the misses are.** Best Practices 96 on every page is the container, not the site: its network refuses the two analytics hosts, and Lighthouse counts those two failed loads as console errors. With those two hosts blocked before the request, Best Practices is 100 on `/` and `/rhony`. The homepage's Performance stays at 99 here after the one re-run: total blocking time 121 to 231 ms on the container's throttled CPU, where every other page sits under 60 ms. Lighthouse on a shared cloud container is not PageSpeed's own servers, so this is not the D-37 measure, and the site was not rolled back on it. Brent decides once the official PageSpeed runs are in.
 - **Still to do:** the official PageSpeed runs (3 mobile runs a page, a re-run of 3 for any miss); Brent's iPhone check of the menu and Add to Home Screen on the live site; the first daily refresh on v2's code (Dec 17, about 6:13 AM ET).
+- **PR 147 shipped on Brent's yes (later on Dec 16).** The other session had brought PR 147 up to the live `main` (`fdeb3cd`, rebuilt with stage `live`) and pointed it at `main`; it merged into `main` as `e44e5cb` (tests, check and lighthouse green on its head `0a04a2c`). The RHOBH S1 guide measured 12,048 bytes under zlib-ng before (11,988 under standard zlib) and 11,836 / 11,774 after, so the daily refresh's build no longer depends on which compressor its container has. The merge carried `[skip netlify]`; the next production build publishes it.
