@@ -1018,7 +1018,7 @@ def _franchise_pages():
 
 EXTRAS_FRANCHISES = _franchise_pages()
 EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]

@@ -38,7 +38,7 @@ def franchise_keys():
 FRANCHISE = lambda key: f"extras/watch/{key}/index.html"
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
          "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()]
-ASSETS = ["extras.css", "trips.js", "watch.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
