@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-16T20:01:29+00:00",
+ "read_at": "2026-12-17T11:14:59+00:00",
  "days": [
-  "2026-12-16",
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
@@ -20,40 +19,11 @@
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-16",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of Salt Lake City",
-   "season": 7,
-   "episode": 14,
-   "title": "Roast Redux",
-   "url": "https://www.tvmaze.com/episodes/3825326/the-real-housewives-of-salt-lake-city-7x14-roast-redux"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "21:00",
-   "runtime": 60,
-   "show": "Small Town Trouble: Texas",
-   "season": 1,
-   "episode": 5,
-   "title": "Stand By Your Woman",
-   "url": "https://www.tvmaze.com/episodes/3824922/small-town-trouble-texas-1x05-stand-by-your-woman"
-  },
-  {
-   "date": "2026-12-16",
-   "time": "22:15",
-   "runtime": 30,
-   "show": "Watch What Happens Live",
-   "season": 23,
-   "episode": 204,
-   "title": "Ashe, Heather Gay",
-   "url": "https://www.tvmaze.com/episodes/3858345/watch-what-happens-live-23x204-ashe-heather-gay"
-  },
   {
    "date": "2026-12-17",
    "time": "20:00",
@@ -111,8 +81,8 @@
    "show": "The Real Housewives of New York City",
    "season": 16,
    "episode": 15,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3842400/the-real-housewives-of-new-york-city-16x15-tba"
+   "title": "Alpaca Your Bags",
+   "url": "https://www.tvmaze.com/episodes/3842400/the-real-housewives-of-new-york-city-16x15-alpaca-your-bags"
   },
   {
    "date": "2026-12-23",
