@@ -1,0 +1,13 @@
+/* /widget and /developers: code, the numbered steps and the tables. Inlined into those two pages by src/build/pages.js. */
+code,pre,.src{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}
+code{background:var(--track);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--track);border-radius:14px;padding:14px;overflow-x:auto;margin:12px 0 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.steps{margin-top:12px;padding-left:22px;list-style:decimal;display:grid;gap:8px}
+.src{display:block;width:100%;height:170px;margin-top:14px;background:var(--track);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--mute);resize:vertical}
+#copyStatus{font-size:14px;font-weight:600;color:var(--mute)}
+.tbl{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--mute);border-top:0}
+td code{white-space:nowrap}

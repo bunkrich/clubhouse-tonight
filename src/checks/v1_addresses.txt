@@ -1,0 +1,69 @@
+# Every address the live site (v1) served on Dec 8, 2026 (main at d4c61c1), one per line. Read by check N12.
+# The build fails if one of these stops being served and has no 301 in netlify.toml (PLAN 2.6.1).
+# Left out on purpose: the per-show weekly files (/weekly-<show>.md), which the build adds and removes with the week's data.
+# Also left out: /template, /widget.tpl and /developers.tpl. v1 serves those three build templates by accident (it blocks
+# /template.html but not /template); v2 blocks them on purpose (check N03), so they are not addresses to keep.
+# Never remove a line. Add a line when the site gains a public address; the parity script says when main has one that is missing here.
+/
+/404
+/about
+/apple-touch-icon.png
+/below-deck
+/beta/slc-receipts/
+/calendar.ics
+/data.js
+/developers
+/extras/
+/extras/data/trips.json
+/extras/data/world.json
+/extras/episodes/rhobh/season-1/
+/extras/trips/
+/extras/ui/extras.css
+/extras/ui/extras.js
+/extras/watch/
+/extras/watch/christmas/
+/f96a2476a2e3ad8e9d79ae4c5d028d2c.txt
+/history.json
+/holiday-schedule
+/icon-192.png
+/icon-512.png
+/icon.svg
+/llms.txt
+/me
+/og.jpg
+/rhonj
+/rhony
+/rhop
+/rhoslc
+/robots.txt
+/schedule.json
+/site.webmanifest
+/sitemap.xml
+/small-town-trouble-texas
+/southern-charm
+/sw.js
+/tonight.txt
+/version.txt
+/weekly.md
+/widget
+/widget.js
+/wife-swap-rh-edition
+/wwhl
+# Added Dec 9, 2026 (main at db19bc8): the addresses Extras Phase 1 and 2 gave the live site.
+/extras/data/watch.json
+/extras/iconic/
+/extras/ui/plan.js
+/extras/ui/watch.js
+/extras/watch/rhoa/
+/extras/watch/rhobh/
+/extras/watch/rhoc/
+/extras/watch/rhod/
+/extras/watch/rhodc/
+/extras/watch/rhodubai/
+/extras/watch/rhom/
+/extras/watch/rhonj/
+/extras/watch/rhony/
+/extras/watch/rhop/
+/extras/watch/rhori/
+/extras/watch/rhoslc/
+/extras/watch/rhugt/

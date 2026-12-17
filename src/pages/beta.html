@@ -1,0 +1,33 @@
+{{head}}
+<body class="lit" style="{{body}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap read top">
+<p class="eyebrow"><i class="dot" aria-hidden="true"></i><span>Salt Lake City · Season 4</span><span class="st">Unlisted beta</span></p>
+<h1 class="title">The <span class="g">Receipts</span></h1>
+<p class="lede">A fan’s history of the Bermuda trip, one reveal at a time.</p>
+</div>
+<div class="wrap read">
+<div class="cut card">
+<label for="cut">How far have you watched?</label>
+<select class="inp" id="cut">{{options}}</select>
+<p class="note">The timeline stops at the end of your selected broadcast. Source sites may contain later spoilers.</p>
+</div>
+<section class="band" aria-labelledby="story">
+<p class="eyebrow">Storyline</p>
+<h2 class="sec" id="story">The Bermuda phone call</h2>
+<p class="sub" id="summary">{{summary}}</p>
+<div class="tl" id="timeline" aria-live="polite">{{timeline}}</div>
+<p class="acts"><button class="btn" id="share" type="button">Copy this timeline</button><span id="status" role="status"></span></p>
+<input class="inp" id="link" aria-label="Shareable timeline URL" readonly hidden>
+<noscript><p class="note">Enable JavaScript to explore the episode timeline.</p></noscript>
+<p class="note ends"><a href="/rhoslc">RHOSLC show guide</a><span>Independent fan archive</span></p>
+</section>
+</div>
+</main>
+{{footer}}
+<script>{{script}}</script>
+</body>
+</html>
