@@ -17,7 +17,7 @@ const MENU = [
     ["For developers", "/developers", 17], ["Privacy", "/about#privacy", 18]]],
 ];
 const here = (href, home) => home && href.startsWith("/#") ? href.slice(1) : href;
-const BARS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const BARS = '<i aria-hidden="true"></i>';
 
 /** The sticky bar: the mark, "Clubhouse Tonight", on the homepage the Bravo / Peacock switch, then the menu button.
     o: {area: "tonight" | "extras", page: "wwhl" | "holiday" on those two pages, home: true on the homepage,
