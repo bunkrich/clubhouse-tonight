@@ -99,7 +99,7 @@ class OnEveryPage(unittest.TestCase):
             self.assertEqual((b.get("popovertarget"), b.get("aria-label")), ("nav", "Menu"), f)
             self.assertEqual((m.tag, m.get("aria-label"), m.get("popover")), ("nav", "Site", ""), f)
             self.assertTrue(inside(b, bar(f)) and inside(m, bar(f)), f + ": the button and its sheet are the bar's")
-            self.assertEqual([n.get("aria-hidden") for n in b.walk(False) if n.tag == "svg"], ["true"], f + ": the three lines are a drawing")
+            self.assertEqual([n.get("aria-hidden") for n in b.walk(False) if n.tag == "i"], ["true"], f + ": the three lines are a drawing")
 
     def test_every_link_is_a_real_link_with_its_place_in_the_icon_drawing(self):
         for f in PAGES:
@@ -205,12 +205,24 @@ class TheStyles(unittest.TestCase):
         self.assertIn("@media (min-width:900px){.mb{width:auto;padding:0 16px 0 13px}.mb span{display:inline}}", self.kit, "the word Menu beside the lines from 900 px")
 
     def test_the_sheet_is_glass_hung_under_the_button(self):
-        r = self.rule(".mn:popover-open")
+        r = self.rule(".mn")
         for part in ("position:fixed", "inset:calc(var(--barH,54px) + 8px) var(--mr,12px) auto auto", "overflow:auto", "overscroll-behavior:contain",
                      "color-mix(in srgb,var(--solid) var(--tb),transparent)", "backdrop-filter:"):
             self.assertIn(part, r)
-        self.assertIn("@media (max-width:699.98px){.mn:popover-open{left:12px;right:12px;width:auto}}", self.kit)
+        self.assertIn("@media (max-width:699.98px){.mn{left:12px;right:12px;width:auto}}", self.kit)
         self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))", re.search(r"@media \(min-width:700px\)\{([^\n]*)", self.kit).group(1))
+
+    def test_the_lines_turn_into_an_x_and_the_sheet_animates_in_and_out(self):
+        """Brent, Dec 16, 2026: the three lines become an X while the sheet is open, and the sheet opens and closes with motion."""
+        for part in (".mb:has(+.mn:popover-open) i{background:transparent}", ".mb:has(+.mn:popover-open) i::before{translate:0 0;rotate:45deg}",
+                     ".mb:has(+.mn:popover-open) i::after{translate:0 0;rotate:-45deg}"):
+            self.assertIn(part, self.kit)
+        r = self.rule(".mn")
+        self.assertIn("opacity:0", r, "closed, the sheet is clear and a little smaller: that is where it animates to")
+        self.assertIn("display .22s allow-discrete", r, "it stays on screen while it leaves")
+        self.assertNotIn("display:grid", r, "the layout is on .mn itself so it does not jump while the sheet leaves; only display turns on with :popover-open")
+        self.assertIn(".mn:popover-open{display:grid;opacity:1;scale:1;translate:0 0}", self.kit)
+        self.assertIn("transition-delay:calc(60ms + var(--i)*9ms)", self.kit, "the links rise in one after another")
 
     def test_a_link_is_a_full_touch_target_with_its_icon(self):
         self.assertIn("min-height:44px", self.rule(".mn a"))

@@ -37,3 +37,6 @@ date,run,source,error,impact,resolved
 2026-12-14,daily,interbridge,"Interbridge lineups page not returned by WebSearch (2 searches)","none, Rotten Tomatoes covered the second guest listing",yes: second listing
 2026-12-14,daily,epguides,"WebFetch SERVER_ERROR (There was an error while fetching.)","none, Rotten Tomatoes covered the second guest listing",yes: second listing
 2026-12-14,daily,tvinsider,"WebFetch client_error on RHOBH season 16 renewal story","RHOBH radar item re-verified from EntertainmentNow only",no
+2026-12-17,daily,epguides,"WebFetch SERVER_ERROR (There was an error while fetching.)","none, Interbridge covered the second guest listing",yes: second listing
+2026-12-17,daily,rottentomatoes,"WWHL season 23 page has no episode list (static copy stops at E141)","none, Interbridge and Peacock covered it",yes: other sources
+2026-12-17,daily,grid_apply,"apply_grid.py added RHOSLC S7 E50 for Dec 30 from Bravo's grid; E50 is a placeholder number (no title, generic synopsis) and check.js stopped on C49 (E16-E49 missing)","row kept as a new RHOSLC episode at 8:00 PM with the number shown as not posted yet; Brent may want apply_grid to skip placeholder numbers",no

@@ -71,5 +71,5 @@ Before any v2 work, read `docs/v2/PLAN.md` (the plan and its hard rules), `docs/
 - Only decisions Brent actually made count as decisions.
 
 ## End of every session (or when Brent says "log the handoff")
-On `main`-branch work: run `python3 costlog.py previous build` and record the earlier build sessions it lists in `logs/cost-log.csv` (measured numbers only; the script's own output says how).
+On `main`-branch work: run `python3 costlog.py previous build` and record the earlier build sessions it lists in `logs/cost-log.csv` (measured numbers only; the script's own output says how). In the Claude desktop app, also record this session itself, as the last step: `python3 costlog.py self --kind build --date <day of its first commit>`. No later session can do it, because a desktop session has no link.
 In Notion: add a Handoff Log entry (what we did, decisions, next steps) linked to Clubhouse Tonight. Tick finished Tasks and set Completed On to today. Update the project's Next Step. If Notion isn't reachable, give Brent the entry as text to paste in.
