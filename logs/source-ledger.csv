@@ -66,3 +66,67 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-15,wwhl_guests,WWHL,2026-12-13,"CJ Perry & Sherri Shepherd",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23/episodes/december-9-2026-episode-200/eb844124-c4d1-3950-9220-cd9a10fed5e1",ok
 2026-12-15,wwhl_guests,WWHL,2026-12-14,"Julianne Moore & Jesse Eisenberg",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23/episodes/december-9-2026-episode-200/eb844124-c4d1-3950-9220-cd9a10fed5e1",ok
 2026-12-15,radar_item,,,"Holiday weeks: holiday movies Dec 24, MAF marathon Dec 27 (no new RHOP), no new WWHL Dec 22-27",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,episode_title,RHONY,2026-12-22,"Alpaca Your Bags",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,episode_added,RHONY,2026-12-29,"S16 E16 8:00 PM 75 min",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,episode_added,RHOSLC,2026-12-30,"S7 new episode 8:00 PM (grid number E50 not shown)",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,episode_number,Wife Swap: RH Edition,2026-12-30,"S2 E2–1",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,episode_title,Wife Swap: RH Edition,2026-12-30,"Mommy Cheerest / Nine Kids And A Baby Gorgeous",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,runtime,Wife Swap: RH Edition,2026-12-30,"120",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,wwhl_guests,WWHL,2026-12-15,"Matt Rogers & Carole Radziwill",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23",ok
+2026-12-17,wwhl_guests,WWHL,2026-12-16,"Ashe & Heather Gay",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23",ok
+2026-12-17,premiere_date,Wife Swap: RH Edition,2026-12-30,"2026-12-30 21:00 two-episode premiere",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-17,radar_item,,,"Holiday weeks: no new WWHL Dec 22–30; new RHONY Dec 29, RHOSLC and Wife Swap S2 Dec 30",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-15,episode_time,RHONY,2026-09-15,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-09-15,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHONY,2026-09-22,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-09-22,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-09-23,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-09-23,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHONY,2026-09-29,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-09-29,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-09-30,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-09-30,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHONY,2026-10-06,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-10-06,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-10-07,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-10-07,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHONY,2026-10-13,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-10-13,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-10-14,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-10-14,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHOP,2026-10-18,20:00,tvmaze,https://api.tvmaze.com/seasons/205608/episodes,li
+2026-12-15,episode_time,RHOP,2026-10-18,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhop-season-11-everything-to-know,ok
+2026-12-15,episode_time,Below Deck,2026-10-19,20:00,tvmaze,https://api.tvmaze.com/seasons/206334/episodes,li
+2026-12-15,episode_time,Below Deck,2026-10-19,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/captain-kerry-titheradge-fraser-olender-tease-below-deck-season-13-exclusive,ok
+2026-12-15,episode_time,RHONY,2026-10-20,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-10-20,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-10-21,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-10-21,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHOP,2026-10-25,20:00,tvmaze,https://api.tvmaze.com/seasons/205608/episodes,li
+2026-12-15,episode_time,RHOP,2026-10-25,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhop-season-11-everything-to-know,ok
+2026-12-15,episode_time,Below Deck,2026-10-26,20:00,tvmaze,https://api.tvmaze.com/seasons/206334/episodes,li
+2026-12-15,episode_time,Below Deck,2026-10-26,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/captain-kerry-titheradge-fraser-olender-tease-below-deck-season-13-exclusive,ok
+2026-12-15,episode_time,RHONY,2026-10-27,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-10-27,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-10-28,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-10-28,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHOP,2026-11-01,20:00,tvmaze,https://api.tvmaze.com/seasons/205608/episodes,li
+2026-12-15,episode_time,RHOP,2026-11-01,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhop-season-11-everything-to-know,ok
+2026-12-15,episode_time,Below Deck,2026-11-02,20:00,tvmaze,https://api.tvmaze.com/seasons/206334/episodes,li
+2026-12-15,episode_time,Below Deck,2026-11-02,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/captain-kerry-titheradge-fraser-olender-tease-below-deck-season-13-exclusive,ok
+2026-12-15,episode_time,RHONY,2026-11-03,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-11-03,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-11-04,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-11-04,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHOP,2026-11-08,20:00,tvmaze,https://api.tvmaze.com/seasons/205608/episodes,li
+2026-12-15,episode_time,RHOP,2026-11-08,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhop-season-11-everything-to-know,ok
+2026-12-15,episode_time,Below Deck,2026-11-09,20:00,tvmaze,https://api.tvmaze.com/seasons/206334/episodes,li
+2026-12-15,episode_time,Below Deck,2026-11-09,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/captain-kerry-titheradge-fraser-olender-tease-below-deck-season-13-exclusive,ok
+2026-12-15,episode_time,RHONY,2026-11-10,20:00,tvmaze,https://api.tvmaze.com/seasons/203525/episodes,li
+2026-12-15,episode_time,RHONY,2026-11-10,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/how-to-watch-stream-real-housewives-of-new-york-city-season-16,ok
+2026-12-15,episode_time,RHOSLC,2026-11-11,20:00,tvmaze,https://api.tvmaze.com/seasons/204013/episodes,li
+2026-12-15,episode_time,RHOSLC,2026-11-11,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhoslc-season-7-everything-to-know,ok
+2026-12-15,episode_time,RHOP,2026-11-15,20:00,tvmaze,https://api.tvmaze.com/seasons/205608/episodes,li
+2026-12-15,episode_time,RHOP,2026-11-15,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/rhop-season-11-everything-to-know,ok
+2026-12-15,episode_time,Below Deck,2026-11-16,20:00,tvmaze,https://api.tvmaze.com/seasons/206334/episodes,li
+2026-12-15,episode_time,Below Deck,2026-11-16,20:00,bravo_daily_dish,https://www.bravotv.com/the-daily-dish/captain-kerry-titheradge-fraser-olender-tease-below-deck-season-13-exclusive,ok

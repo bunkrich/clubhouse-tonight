@@ -2233,6 +2233,17 @@
    "type": "episode",
    "runtimeMin": 60,
    "tvmazeUrl": "https://www.tvmaze.com/episodes/3837829/the-real-housewives-of-potomac-11x11-glitch-please"
+  },
+  {
+   "id": "rhop-s11e12",
+   "franchise": "rhop",
+   "season": 11,
+   "number": 12,
+   "title": "London Calling",
+   "aired": "2026-12-27",
+   "type": "episode",
+   "runtimeMin": 60,
+   "tvmazeUrl": "https://www.tvmaze.com/episodes/3859758/the-real-housewives-of-potomac-11x12-london-calling"
   }
  ]
 }

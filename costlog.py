@@ -16,7 +16,15 @@ transcripts beside it), adds up every API call's measured token usage (each call
 list prices (PRICES below). The work after this step (logcheck, commit, push, summary) is not in the row; the note says so.
 If the transcript can't be read, it appends a blank row with the reason, as before.
 
-Build sessions (and any run whose record can be read with the tools) can still record a run after the fact:
+A BUILD SESSION CAN MEASURE ITSELF TOO (Dec 14, 2026; Brent: "Yes, fix it"), and one run in the Claude desktop app has to:
+it has no claude.ai/code link, so `previous build` can't find it and no tool can read its record later. As its last step:
+
+  python3 costlog.py self --kind build --date YYYY-MM-DD      (the day of its first commit)
+
+Its row holds "desktop_<session id>" where a cloud session's row holds a link, and minutes stay blank: the transcript's
+start and end include the hours spent waiting for Brent. If it can't be measured, nothing is added.
+
+Cloud build sessions (and any run whose record can be read with the tools) can still be recorded after the fact:
 
   1. python3 costlog.py previous daily        (or weekly, or build)
        -> names the earlier run(s) that have no row yet, found through the Claude-Session link in their commits.
@@ -47,6 +55,7 @@ KINDS = ("daily", "weekly", "build")
 SUBJECT = {"daily": r"^Daily refresh\b", "weekly": r"^Weekly deep dive\b"}
 LOOK_BACK_DAYS = {"daily": 7, "weekly": 21, "build": 14}
 LINK = "https://claude.ai/code/"
+DESKTOP = re.compile(r"desktop_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")  # a desktop-app session: no link to give
 SHEET_TASK = {"daily": "clubhouse-daily", "weekly": "clubhouse-weekly", "build": "clubhouse-build"}
 # API list prices, US dollars per million tokens: (input, cache write 5 min, cache write 1 hour, cache read, output).
 # The Opus 5.5 row reproduces the platform's own measured totals already in logs/cost-log.csv to the cent (Dec 7 rows);
@@ -65,11 +74,18 @@ class Unreadable(Exception):
 
 
 def norm_session(s):
-    """Any way a session is written (link, session_..., cse_...) -> 'session_<id>'."""
+    """Any way a session is written (link, session_..., cse_...) -> 'session_<id>'. A desktop session's id stays as it is."""
+    if DESKTOP.fullmatch(s or ""):
+        return s
     m = re.search(r"(?:session|cse)_([A-Za-z0-9]+)", s or "")
     if not m:
         raise ValueError(f"not a session id or link: {s!r}")
     return "session_" + m.group(1)
+
+
+def session_cell(session):
+    """What the session column holds: a link, or the bare id of a desktop session, which has no page to link to."""
+    return session if DESKTOP.fullmatch(session) else LINK + session
 
 
 def find_json(text):
@@ -194,12 +210,12 @@ def _row(date, kind, minutes, model, steps, tot, by_model, session, note):
     return {"date": date, "kind": kind, "minutes": minutes, "model": model, "steps": steps,
             "tokens_new": str(tot["new"]), "tokens_reread": str(tot["reread"]), "tokens_written": str(tot["written"]),
             "tokens_out": str(tot["out"]), "cost_usd_list": f"{tot['cost']:.4f}",
-            "cost_by_model": ";".join(f"{m}={c:.4f}" for c, m in by_model), "session": LINK + session, "note": note}
+            "cost_by_model": ";".join(f"{m}={c:.4f}" for c, m in by_model), "session": session_cell(session), "note": note}
 
 
 def blank_row(date, kind, session, why):
     row = dict.fromkeys(HEADER, "")
-    row.update(date=date, kind=kind, session=LINK + session, note="not measured: " + why)
+    row.update(date=date, kind=kind, session=session_cell(session), note="not measured: " + why)
     return row
 
 
@@ -417,7 +433,10 @@ def row_from_transcripts(paths, kind, date, session, note=""):
     tot["cost"] = sum(per_model.values())
     by_model = sorted(((c, m) for m, c in per_model.items()), reverse=True)
     notes = [note] if note else []
-    notes.append("measured by the run itself from its own transcript at the cost step; the commit and push after it are not included")
+    if kind == "build":
+        notes.append("measured by the session itself from its own transcript at the cost step; anything after it is not included")
+    else:
+        notes.append("measured by the run itself from its own transcript at the cost step; the commit and push after it are not included")
     if len(paths) > 1:
         notes.append(f"includes {len(paths) - 1} helper transcript{'s' if len(paths) > 2 else ''}")
     stamps.sort()
@@ -427,6 +446,8 @@ def row_from_transcripts(paths, kind, date, session, note=""):
         minutes = f"{(t1 - t0).total_seconds() / 60:.1f}"
     except (IndexError, ValueError):
         t0, minutes = None, ""
+    if kind == "build":
+        minutes = ""  # start to finish includes the hours a chat session waits for Brent
     model = by_model[0][1] if by_model else sorted(unpriced)[0]
     row = _row(date, kind, minutes, model, str(len(calls)), tot, by_model, session, "")
     if unpriced:
@@ -458,7 +479,7 @@ def _git(*args):
 
 def ny_date(iso):
     """A commit's date as a New York calendar date (standard library only; falls back to the commit's own offset)."""
-    t = dt.datetime.fromisoformat(iso)
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))  # git writes UTC as Z, which Python 3.9 and 3.10 can't read
     try:
         from zoneinfo import ZoneInfo
         return t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
@@ -503,9 +524,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("previous", help="list earlier runs that have no row yet")
     p.add_argument("kind", choices=KINDS)
-    me = sub.add_parser("self", help="measure THIS run from its own transcript and append its row (scheduled runs)")
-    me.add_argument("--kind", required=True, choices=("daily", "weekly"))
-    me.add_argument("--date", default=None, help="the run's day (New York), YYYY-MM-DD; default today")
+    me = sub.add_parser("self", help="measure THIS run or build session from its own transcript and append its row")
+    me.add_argument("--kind", required=True, choices=KINDS)
+    me.add_argument("--date", default=None, help="the run's day (New York), YYYY-MM-DD; default today. A build needs it: the day of its first commit")
     me.add_argument("--note", default="", help="extra note for the row")
     me.add_argument("--log", default=LOG, help=argparse.SUPPRESS)
     me.add_argument("--transcripts", default=None, help=argparse.SUPPRESS)  # tests: a projects folder to read instead
@@ -534,13 +555,20 @@ def main(argv=None):
         return 0
 
     if args.cmd == "self":
+        if args.kind == "build" and not args.date:
+            ap.error("a build needs --date: the day of its first commit (New York), YYYY-MM-DD")
         date = args.date or today_ny()
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
             ap.error("--date must be YYYY-MM-DD")
         raw = os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "")
+        if not raw and args.kind == "build":
+            raw = "desktop_" + os.environ.get("CLAUDE_CODE_SESSION_ID", "")
         try:
             session = norm_session(raw)
         except ValueError:
+            if args.kind == "build":
+                print("This session's id (CLAUDE_CODE_SESSION_ID) isn't set, so its transcript can't be found; nothing added.", file=sys.stderr)
+                return 2
             print("This session's id (CLAUDE_CODE_REMOTE_SESSION_ID) isn't set, so the row can't be linked to the run; nothing added.", file=sys.stderr)
             return 2
         if session in logged_sessions(args.log):
@@ -552,13 +580,17 @@ def main(argv=None):
                 raise Unreadable("this session's transcript was not found")
             row = row_from_transcripts(paths, args.kind, date, session, args.note)
         except Unreadable as ex:
+            if args.kind == "build":  # no blank row: one row per session, so it would keep the real numbers out later
+                print(f"Could not measure this session ({ex}); nothing added.", file=sys.stderr)
+                return 3
             row = blank_row(date, args.kind, session, str(ex))
             print(f"Could not measure this run ({ex}); appending a blank row with that reason. Add a fail-log row (source cost_log).", file=sys.stderr)
         append(row, args.log)
         out = io.StringIO()
         csv.writer(out, lineterminator="\n").writerow([row[h] for h in HEADER])
         print("added to logs/cost-log.csv: " + out.getvalue().strip())
-        print("cost sheet row: " + json.dumps(sheet_row(row), ensure_ascii=False))
+        if args.kind != "build":  # the sheet is for scheduled runs
+            print("cost sheet row: " + json.dumps(sheet_row(row), ensure_ascii=False))
         return 0
 
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):

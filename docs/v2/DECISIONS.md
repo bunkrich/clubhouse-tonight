@@ -638,3 +638,6 @@ These are Claude's calls on things the documents did not settle. R-01 and R-02 c
 - Wrote `docs/v2/PLAN.md` and this file. No product code was written.
 
 **Not tested.** See PLAN section 12. The main ones: the frozen-clock shims are a design, not a prototype; the 36,000-byte homepage budget and the Lighthouse targets can't be measured until pages exist; the cost-log backfill has only been tried on one run; and whether NBCUniversal's press site is readable by the AI is unknown.
+
+### D-45. The menu moves, and its button becomes an X (Dec 16, 2026)
+Brent asked for motion when the menu opens and for the three lines to turn into an X. The sheet's layout moved from `.mn:popover-open` to `.mn` (inside `@supports selector(:popover-open)`) so it can animate out without jumping; only `display` still turns on with `:popover-open`. The button's drawing is now one `<i>` and its two ends instead of an SVG (78 bytes less on every page). Open and close motion is in DESIGN.md section 6; `tests/test_tabs.py` holds it. Not testable here: how Safari on an iPhone draws the exit (it may close the sheet at once); the preview is the check.

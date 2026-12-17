@@ -1,9 +1,9 @@
 {
- "today": "2026-12-16",
- "grid_read_at": "2026-12-16T20:01:05.518Z",
+ "today": "2026-12-17",
+ "grid_read_at": "2026-12-17T16:51:50.537Z",
  "window": [
-  "2026-12-16",
-  "2026-12-29"
+  "2026-12-17",
+  "2026-12-30"
  ],
  "items": [
   {
@@ -20,44 +20,19 @@
    },
    "edit": "add EPISODES row [\"2026-12-19\",\"10:00\",\"Extra Mile Club\",\"S1 E10–11 · Extra Mile Club: Belgium Pt. 1 / Extra Mile Club: Belgium Pt. 2\",\"ok\"]",
    "tonight_or_tomorrow": false
-  },
-  {
-   "kind": "title",
-   "key": "EP|2026-12-22|RHONY",
-   "night": "2026-12-22",
-   "site": null,
-   "grid": "Alpaca Your Bags",
-   "edit": "RHONY 2026-12-22: add title \"Alpaca Your Bags\"",
-   "tonight_or_tomorrow": false
-  },
-  {
-   "kind": "missing_episode",
-   "key": "EP|2026-12-29|RHONY",
-   "night": "2026-12-29",
-   "site": null,
-   "grid": {
-    "time": "20:00",
-    "season": 16,
-    "episode": "16",
-    "title": "",
-    "runtime": 75
-   },
-   "edit": "add EPISODES row [\"2026-12-29\",\"20:00\",\"RHONY\",\"S16 E16\",\"ok\",\"\",null,\"\",75]",
-   "tonight_or_tomorrow": false
   }
  ],
  "counts": {
-  "missing_episode": 2,
-  "title": 1
+  "missing_episode": 1
  },
- "total": 3,
+ "total": 1,
  "tonight_or_tomorrow": 0,
  "skipped_grid_rows": {
   "movie": 5,
   "out_of_scope": 13,
   "unknown_show": 2,
-  "before_today": 1
+  "before_today": 2
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-16T20:01:29+00:00"
+ "generated_at": "2026-12-17T16:52:15+00:00"
 }
