@@ -1,0 +1,38 @@
+/* Clubhouse Tonight v2: the schedule parts more than one kind of page uses. DESIGN.md sections 5 and 6.
+   A time, an episode block, a fold (a card that opens), the key-and-value list and the changes log: the homepage, the
+   show pages and Extras all draw these. What only the homepage draws (day cards, the Tonight card, the day strip, the
+   show row, the lineup, premieres, the calendar card) is in home.css, built into /assets/home.css, so no other page
+   downloads it (Afterglow step 4). */
+/* the edge light every card has (see motion) and the Tonight card's ring and glow (home.css) share one recipe */
+.glow::before,.tg,.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.glow::before,.card::after{padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tm{font-family:var(--num);font-weight:720;font-size:15.5px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;color:var(--time)}
+.tm small{display:block;font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:0;margin-top:2px}
+.chev{width:20px;height:20px;color:var(--faint)}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.ep{padding:14px 0;border-top:1px solid var(--line)}
+.ep h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-top:2px}
+.ep p{font-size:16px;line-height:1.5;color:var(--mute);margin-top:4px;max-width:64ch}
+.ep .meta{font-size:14px;color:var(--mute);margin-top:2px}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+.kv{margin-top:8px}
+.kv li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.kv li:first-child{border-top:0}
+.kv b{font-weight:700;font-variant-numeric:tabular-nums}
+/* folds: a card that opens. Coming Up, Schedule Notes and About This Schedule are made of these. */
+.fold{padding:0 var(--pad)}
+.fold>summary{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:12px;align-items:center;min-height:72px;padding:12px 0}
+.fold summary b{display:block;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.fold summary span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold[open] .chev{transform:rotate(180deg)}
+.fold .in{padding:0 0 var(--pad)}
+.log li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.log li>b{font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+.log .st{margin-left:6px}
+.log a{text-underline-offset:3px;text-decoration-color:var(--line2)}
+.fold .in>.ep:first-child{border-top:0}
+.ep h3 .st{margin-left:4px}
+.ep .acts{margin:-6px 0 -8px}                                  /* a Source link sits close under the words it backs; its tap area stays 44px */
+.ep .kv li{font-size:14px;padding:6px 0}
+.legend{padding:0 0 8px}
+.legend li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;color:var(--mute)}

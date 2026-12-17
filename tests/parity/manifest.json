@@ -1,0 +1,244 @@
+{
+  "_about": [
+    "File classes for the parity script (PLAN 6.2). Read by tests/parity/run.py.",
+    "Every file that main's build or v2's build holds must match a rule here. A file that matches none fails parity.",
+    "Rules are read top to bottom and the first match wins, so the narrow rules sit above the wide ones.",
+    "'*' stays inside one folder; '**' crosses folders.",
+    "Classes: identical (same bytes), facts (same facts, read by a named reader), by-design (differs for a stated reason,",
+    "with a decision and a check), new (only v2 has it), retired (only main has it).",
+    "Facts never go in by-design. Each phase moves its pages from identical to facts, and lists its new files."
+  ],
+  "rules": [
+    {
+      "class": "new",
+      "match": ["src/**", "assets/**"],
+      "why": "v2's sources (blocked from the public by one 404 rule) and its built shared CSS and JS (R-04, R-14)"
+    },
+    {
+      "class": "new",
+      "match": ["v2-design/**"],
+      "why": "The Phase D mockups. They stay until the cutover PR deletes them (check N14)"
+    },
+    {
+      "class": "new",
+      "match": ["docs/v2/**"],
+      "why": "The plan, the decisions and the build log live on v2 only"
+    },
+    {
+      "class": "new",
+      "match": [
+        "tests/parity/**", "tests/js/**", "tests/fixtures/README.md", "tests/fixtures/derive_days.py", "tests/fixtures/record_uids.py", "tests/fixtures/day-*/**",
+        "tests/v1_validate.py", "tests/test_parity.py", "tests/test_data_rules.py", "tests/test_bundle.py", "tests/test_gates.py",
+        "tests/test_output_rules.py", "tests/test_loader.py", "tests/test_ui.py", "tests/test_v2_workflow.py",
+        "tests/test_sw.py", "tests/test_home.py", "tests/test_events.py", "tests/test_facts.py", "tests/test_shows.py",
+        "tests/test_pages.py", "tests/test_extras_pages.py", "tests/test_looks.py", "tests/test_rows.py", "tests/test_tonight.py", "tests/test_tabs.py", "tests/test_peacock_rows.py", "tests/test_motion.py", "tests/test_show_tiles.py", "tests/test_states.py", "tests/test_coming.py", "tests/test_polish.py", "tests/test_iphone.py", "tests/test_sitemap_v2.py"
+      ],
+      "why": "v2's own tests, the parity script and its fixture days (Phase 1), the homepage, service worker, event and facts tests (Phase 2), the show-page tests (Phase 3A) and the utility-page tests (Phase 3B)"
+    },
+    {
+      "class": "new",
+      "match": [".github/workflows/v2-checks.yml"],
+      "why": "The one workflow v2 adds: tests and parity on every PR into v2 (R-03). v2 never edits a workflow main has"
+    },
+    {
+      "class": "by-design",
+      "match": ["version.txt"],
+      "decision": "PLAN 6.2 and Phase 1 item 8",
+      "check": "build-id",
+      "why": "It is the build ID, which is a hash of the build's own source files, and v2's sources differ from main's. Nothing else may differ"
+    },
+    {
+      "class": "by-design",
+      "match": ["sw.js"],
+      "decision": "PLAN section 7 (Phase 2)",
+      "check": "sw-handover",
+      "why": "v2's service worker also saves the shared CSS and JS, and requires them. It is not compared byte for byte: it must pass every handover case of PLAN 7.3 against the worker main built that day, in both directions (cutover and rollback)"
+    },
+    {
+      "class": "facts",
+      "match": ["index.html"],
+      "reader": "homepage",
+      "why": "The homepage, migrated in Phase 2: built in Node from src/, restyled. Its facts must equal main's (tests/parity/facts.py). The Peacock view and Past 7 days are drawn in a browser on both sides and compared the same way"
+    },
+    {
+      "class": "by-design",
+      "match": ["site.webmanifest"],
+      "decision": "PLAN 2.7.7 and Phase 2 scope (site.webmanifest colours)",
+      "check": "manifest-colours",
+      "why": "The two colours become v2's page background. Nothing else in it may differ"
+    },
+    {
+      "class": "retired",
+      "match": ["template.html", "prerender.py", "prerendered.json"],
+      "why": "D-02: the homepage is rendered in Node by the code the browser loads, so the Chrome pre-render, its saved copy and v1's page template are gone on v2 (Phase 2)"
+    },
+    {
+      "class": "retired",
+      "match": ["sw.tpl.js"],
+      "why": "v1's service worker source. v2's is src/sw/sw.js (PLAN section 7); a frozen copy of main's stays in src/checks/v1_sw.js for the handover check"
+    },
+    {
+      "class": "by-design",
+      "match": ["netlify.toml"],
+      "decision": "PLAN 2.8.5 and Phase 1 item 7",
+      "check": "additions-only",
+      "why": "v2 adds the preview noindex header and the 404 rules for its own folders. It may add lines; it may not drop or move one of main's"
+    },
+    {
+      "class": "by-design",
+      "match": [".gitignore"],
+      "decision": "PLAN Phase 1 item 7",
+      "check": "additions-only",
+      "why": "v2 adds its own ignore entries (.parity/)"
+    },
+    {
+      "class": "by-design",
+      "match": ["build.py", "check.js", "validate.py", "showpages.py"],
+      "decision": "PLAN Phase 1 (files) and 4.2",
+      "check": "source",
+      "why": "Build scripts the public cannot open. Phase 1 gives them thin hooks into src/. What they produce is compared file by file above and below"
+    },
+    {
+      "class": "by-design",
+      "match": ["holiday.py"],
+      "decision": "PLAN 8, Phase 3A (files: holiday.py keeps the logic; the look is rebuilt)",
+      "check": "source",
+      "why": "A build script the public cannot open. Since Phase 3A it and showpages.py work out what their pages say and hand that to src/build/shows.js, which draws them. The pages they produce are compared fact for fact below; schedule.json and every other feed byte for byte"
+    },
+    {
+      "class": "by-design",
+      "match": ["tests/test_check_owners.py"],
+      "decision": "PLAN 5.1 (the data rules move into src/checks/data_rules.js, called by check.js)",
+      "check": "source",
+      "why": "Main's owner-source test copies check.js by itself into a temp folder. On v2 it copies the rule module too (two guarded lines). The tests in it are unchanged"
+    },
+    {
+      "class": "by-design",
+      "match": ["tests/test_holiday.py"],
+      "decision": "PLAN 8, Phase 3A (files: holiday.py keeps the logic; the look is rebuilt)",
+      "check": "source",
+      "why": "Main's tests of the holiday page's nights (PR 117) read the HTML that main's holiday.py writes. On v2 it writes none and returns the page as a model, so v2's copy reads the same nights from that model, in the page's own words. The nine cases and their made-up week are main's. The holiday page itself is compared fact for fact below"
+    },
+    {
+      "class": "by-design",
+      "match": ["tests/test_search_titles.py"],
+      "decision": "PLAN 8, Phase 3A (files: showpages.py keeps the logic; the pages are drawn by src/build/shows.js)",
+      "check": "source",
+      "why": "Main's tests of the search titles and descriptions (PR 133) read the HTML that main's showpages.py writes. On v2 it writes none, so v2's copy builds the fixture day with v2 (as tests/test_shows.py does) and checks the real pages: the same title and description limits, no 'tonight' in a description, structured data that names the title, and every FAQ answer readable on the page. It reads the holiday page too, which main's showpages.run() never makes, so the no-date check (PR 134) leaves that page out: its description names its fixed window. The title tests are main's, unchanged"
+    },
+    {
+      "class": "by-design",
+      "match": ["tests/test_public_folder.py"],
+      "decision": "D-02 (template.html is retired on v2, Phase 2)",
+      "check": "source",
+      "why": "Main's test of the published folder names template.html among the private files that must exist. v2 retired that file, so v2's copy names the homepage's template at its new place (src/pages/home.html), with the render code and the service worker's source; Phase 3B retired widget.tpl.html and developers.tpl.html the same way, and the list names their new places. Phase 4B: the list of public files that must be published names /assets/extras.css where main's names extras/ui/extras.css (D-28). Those lists are the only change; every test in it is unchanged"
+    },
+    {
+      "class": "by-design",
+      "match": ["CLAUDE.md", "DESIGN.md"],
+      "decision": "PLAN 2.8.7 (CLAUDE.md) and D-20 (DESIGN.md)",
+      "check": "source",
+      "why": "Session notes and the design rulebook, both blocked from the public. v2 has its own versions"
+    },
+    {
+      "class": "by-design",
+      "match": ["README.md", "lighthouserc.json"],
+      "decision": "PLAN Phase 5 (README.md rewritten for v2; lighthouserc.json's page list and thresholds raised); CUTOVER-PREFLIGHT Run 2, item 1",
+      "check": "source",
+      "why": "The cutover PR changes both on purpose, and both are blocked from the public (404 rules in netlify.toml). Added by the cutover PR only, with Brent's yes"
+    },
+    {
+      "class": "by-design",
+      "match": ["docs/routines/daily.md", "docs/routines/weekly.md", "docs/routines/CHANGES.md"],
+      "decision": "PLAN Phase 5 (the routine check); the seven line changes Brent approved on Dec 13, 2026 (docs/v2/ROUTINES-AT-CUTOVER.md)",
+      "check": "source",
+      "why": "The cutover PR applies the approved routine wording, so these differ from main's on purpose until the merge. Blocked from the public (/docs/*). Added by the cutover PR only, with Brent's yes"
+    },
+    {
+      "class": "facts",
+      "match": ["about.html", "me.html", "widget.html", "developers.html", "404.html"],
+      "reader": "utility",
+      "why": "The utility pages, migrated in Phase 3B: drawn in Node by src/build/pages.js from src/pages/, on the shared bar, footer and stylesheet. They hold no schedule, so they are compared as what they say: every block of words, every link (with its rel and target), every anchor, the contact form and its thank-you note byte for byte, the code box on /widget, and the <head> tag for tag (tests/parity/facts.py; UTILITY lists each difference made on purpose). /me draws its words in the browser, so it is also opened in headless Chrome on both sides, in both its states"
+    },
+    {
+      "class": "retired",
+      "match": ["widget.tpl.html", "developers.tpl.html"],
+      "why": "v1's two page templates. v2's are src/pages/widget.html and src/pages/developers.html (Phase 3B). netlify.toml still answers the old addresses with a 404"
+    },
+    {
+      "class": "facts",
+      "match": ["*.html"],
+      "reader": "showpage",
+      "why": "Every other page in the root is a show page, /wwhl or /holiday-schedule (the set follows data.js), migrated in Phase 3A: drawn in Node from src/, restyled. Its facts must equal main's (tests/parity/facts.py), the cards waiting their turn and the page's <head> included. Each is also drawn in a browser at later moments on both sides, so the card that rolls forward is compared too. A new root page that is none of these fails here until it gets a rule of its own"
+    },
+    {
+      "class": "identical",
+      "match": [
+        "*.json", "*.txt", "*.xml", "*.ics", "*.md", "*.webmanifest",
+        "*.png", "*.jpg", "*.svg", "*.py", "*.js", "*.toml"
+      ],
+      "why": "Everything else in the site's root: feeds, icons and the v1 scripts. schedule.json, calendar.ics, history.json, tonight.txt, llms.txt and the weekly files must match main byte for byte"
+    },
+    {
+      "class": "facts",
+      "match": ["beta/slc-receipts/index.html"],
+      "reader": "utility",
+      "why": "The unlisted beta page, migrated in Phase 3B (kept and designed into v2: Brent, Dec 6). Compared like the other utility pages. v1's page is empty until its script runs; v2's holds the first stage in its HTML and hides the rest, so built, v2 may say more than main, never less. In a browser the two are compared at every ?through= stage, after Back, and at an address with an unknown stage or none"
+    },
+    {
+      "class": "facts",
+      "match": ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html", "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html",
+                "extras/watch/index.html", "extras/watch/*/index.html"],
+      "reader": "extras",
+      "why": "Every Extras page: the five migrated in Phase 4A, and the Watch guide and its franchise pages (one per franchise in data/extras/franchises.json), migrated in Phase 4B. Drawn in Node by src/build/extras.js from src/pages/extras/, on the shared bar, footer and stylesheet. Compared as what they say (facts.EXTRAS lists every difference made on purpose, with its reason), their links, their anchors and their <head>. The episode guide and Trip Atlas are drawn by a script on main, so those two are also opened in a browser and compared view by view; the Watch guide's planner redraws the page on both sides, so it is opened in a browser too and put through the same choices, a shared link and a saved plan (check_extras_views in run.py). main's side is built for the same frozen day (main's build.py does not run extras/make.py, so the parity script runs it)"
+    },
+    {
+      "class": "by-design",
+      "match": ["extras/data/trips.json", "data/extras/editorial/trips.json"],
+      "decision": "PLAN Phase 4 and R-12 (the doubtful pins are marked unverified); D-26 (on v2 only, until cutover)",
+      "check": "trip-pins",
+      "why": "Trip Atlas's data. v2 marks the stops of two trips as not confirmed (rhony-6-032 and rhony-9-041; the third doubtful pin, rhoa-6-061, already was on main). The check fails if anything else in either file differs, or if those two stops stop differing"
+    },
+    {
+      "class": "retired",
+      "match": ["extras/src/hub.html", "extras/src/iconic.html", "extras/src/christmas.html", "extras/src/cards.html", "extras/src/trips.html"],
+      "why": "v1's sources for the five pages Phase 4A migrated. v2's are the templates in src/pages/extras/ (the episode guide's data moved, unchanged, from cards.html to src/pages/extras/rhobh-s01.json)"
+    },
+    {
+      "class": "retired",
+      "match": ["extras/src/watch.html", "extras/src/_franchise.html", "extras/ui/extras.css", "extras/ui/extras.js", "extras/ui/plan.js", "extras/ui/watch.js"],
+      "why": "v1's last Extras sources, gone in Phase 4B (D-28). The two templates are src/pages/extras/watch.html and franchise.html now. The planner's math (plan.js) moved, unchanged, to src/render/plan.js, and its page script is src/ui/watch.js with the HTML it draws in src/render/watch.js; all three are built into /assets/watch.js. extras.css and extras.js are /assets/extras.css and the shared /assets/site.js. Each of the four /extras/ui/ addresses was public, so each answers with a 301 to the file that replaced it (netlify.toml, check N12)"
+    },
+    {
+      "class": "by-design",
+      "match": ["extras/make.py"],
+      "decision": "D-26 (extras/make.py stays as the one entry point for Extras; main's two Extras workflows call it)",
+      "check": "source",
+      "why": "A build script the public cannot open. Since Phase 4B it asks src/build/extras.py for every Extras page and writes only the two data files itself (extras/data/trips.json and extras/data/watch.json), with main's code. Everything it writes is compared file by file: the pages as facts, watch.json byte for byte, trips.json by the trip-pins check"
+    },
+    {
+      "class": "by-design",
+      "match": ["extras/BUILD-NOTE.md"],
+      "decision": "PLAN Phase 4 (the Extras backlog items taken into the phase are logged where Extras logs its PRs)",
+      "check": "additions-only",
+      "why": "The Extras PR log. v2 adds Phase 4A's entry and changes nothing main wrote"
+    },
+    {
+      "class": "by-design",
+      "match": ["tests/test_extras.py"],
+      "decision": "PLAN Phase 4 (every Extras page is built by v2's code)",
+      "check": "source",
+      "why": "Main's Extras tests. Those that read v1's markup of a page v2 now builds read v2's page for the same thing, the one that read the episode guide's data from extras/src/cards.html reads it from src/pages/extras/rhobh-s01.json, and the one that runs the planner's math in Node runs src/render/plan.js (Phase 4B: the same file, moved). No test was dropped; tests/test_extras_pages.py adds the tests of v2's pages"
+    },
+    {
+      "class": "identical",
+      "match": ["beta/**", "extras/**", "netlify/**"],
+      "why": "Anything else under beta/, the Extras data (extras/data/watch.json and world.json among it: the planner's data must be main's byte for byte) and the Netlify functions"
+    },
+    {
+      "class": "identical",
+      "match": ["logs/**", "prefetch/**", "docs/**", ".github/**", "tests/**", "data/extras/**", "scripts/extras/**", "scripts/indexnow.py"],
+      "why": "Main owns these (PLAN 2.4). v2 carries them unchanged. data/extras/ and scripts/extras/ came with Extras Phase 1 and 2 on Dec 9, 2026; main blocks both from the public"
+    }
+  ]
+}

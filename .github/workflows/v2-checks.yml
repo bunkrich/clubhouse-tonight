@@ -1,0 +1,56 @@
+# v2 rebuild: every test and the parity comparison, on every PR into v2 (plan R-03; added in Phase 1, Dec 2026).
+# - No schedule, no secrets, nothing installed: it uses the Python, Node and Chrome that GitHub's runner already has.
+# - Parity builds main and the PR from the same data with the clock frozen, and fails on any difference that is not
+#   listed in tests/parity/manifest.json. Its summary table is printed on the run's page.
+# - This file lives on v2 only. v2 never edits a workflow that main has.
+name: v2 checks
+
+on:
+  pull_request:
+    branches: [v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v2-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # parity needs main's history as well as the PR's
+
+      - name: What this runner has
+        run: |
+          python3 --version
+          node --version
+          google-chrome --version || chromium --version
+
+      - name: Every test
+        run: python3 -m unittest discover tests
+
+      - name: Parity against main
+        run: python3 tests/parity/run.py --no-fetch
+
+      - name: Parity table on the run page
+        if: always()
+        run: |
+          if [ -f .parity/report.md ]; then
+            cat .parity/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Parity did not write a report." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Save the parity report and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-report
+          path: .parity
+          include-hidden-files: true
+          if-no-files-found: ignore

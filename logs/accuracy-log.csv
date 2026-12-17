@@ -1,0 +1,14 @@
+night,site_commit,site_updated_et,grid_read_et,outcome,airings,right,pct_right,missing,extra,wrong_time,wrong_episode,wrong_title,wrong_runtime,changed_late,left_off,misses,note
+2026-12-03,b924a62,2026-12-03 16:59,2026-12-04 16:37,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-04,d372a53,2026-12-04 06:16,2026-12-05 13:05,quiet,0,0,,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-05,03b2772,2026-12-05 13:42,2026-12-06 06:14,quiet,0,0,,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-06,a786a18,2026-12-06 09:27,2026-12-07 06:14,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-07,15444bf,2026-12-07 06:18,2026-12-08 09:30,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-08,b31605b,2026-12-08 09:32,2026-12-09 06:14,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-09,a22709e,2026-12-09 06:18,2026-12-10 08:21,scored,3,3,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-10,c616e4a,2026-12-10 08:26,2026-12-11 06:15,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-11,ab4dd86,2026-12-11 06:19,2026-12-12 06:14,quiet,0,0,,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-12,d49e35e,2026-12-12 13:43,2026-12-13 06:14,quiet,0,0,,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-13,4b0eee1,2026-12-13 06:18,2026-12-14 06:14,scored,2,2,100.0,0,0,0,0,0,0,0,0,,backfilled Dec 14 2026 from git history
+2026-12-14,a3da035,2026-12-14 06:17,2026-12-15 06:15,scored,2,2,100.0,0,0,0,0,0,0,0,0,,
+2026-12-15,12a2e11,2026-12-15 06:18,2026-12-16 06:14,scored,2,2,100.0,0,0,0,0,0,0,0,0,,

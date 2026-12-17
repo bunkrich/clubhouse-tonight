@@ -163,6 +163,15 @@ New prompt:
 The row covers the run up to the cost step; the commit and push after it are not included, and the note says so. The scheduled-task
 prompts don't change.
 
+## Every changed fact needs a ledger row (Dec 14, 2026; Brent approved the idea Dec 7)
+
+| Step | Change | Why |
+|---|---|---|
+| Daily 9 (source ledger) | **New last bullet:** run `python3 logcheck.py --ledger`, add the rows it asks for, run it once more. It never holds up the refresh: what is still open after the second try goes in the fail log | The rule "one row per changed fact" was only words. Replayed on the daily runs of Dec 2 to 14, one fact had slipped through: the RHONY reunion text on Dec 7 |
+
+It compares the data itself, not the run's own `facts_changed` count: on Dec 9 that count was 1 for a synopsis, which needs no
+ledger row. `weekly.md` is unchanged and must not run `--ledger`: it changes facts but may not write in the source ledger.
+
 ## Self-Healing CT: a new incident-responder routine (Dec 10, 2026; Brent: "yes" to the proof of concept, "please handle this for me")
 
 A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `stats.md`.
@@ -177,3 +186,39 @@ A third routine, `incident.md`. It doesn't change `daily.md`, `weekly.md` or `st
 | Model | Sonnet 5.5 | Brent's choice (Dec 10) to save usage |
 
 Not covered yet: a run that never pushes at all (Healthchecks still catches that), the weekly deep dive, and the other two sites.
+
+## The prefetch's name and its alarm (Dec 14, 2026)
+
+The GitHub Action "Morning prefetch" is now called "Schedule prefetch" in `daily.md`, `weekly.md` and `incident.md`, because most
+of its runs start in the afternoon or evening. Nothing a routine does changes: the workflow file is still `prefetch.yml`, and the
+fresh read is still started by a push to `prefetch/request.txt`.
+
+The incident routine is started less often: not when a re-read fails on a day whose grid is already saved
+(`.github/prefetch_alert.py`; the table is in `logs/README.md`).
+
+## Weekly stats reads search for all four sites (Dec 14, 2026; proposed in the search growth work, live only once Brent merges it)
+
+| Step | Change | Why |
+|---|---|---|
+| Stats 8b (new) | Search Console for North Pole Picks, Iowa Game Today and Score Game Night next to Clubhouse Tonight; indexing, Bing, AI referrals, useful taps, and results of search experiments that are due | One Sunday review for every product instead of a second reporting system |
+| Stats 18 | A 🔎 section, and 3 to 5 actions for the week with the number, the reason, effort, owner and review date | A report nobody acts on is only a report |
+
+Nothing else changes: same time, same task, same sheet, read only. It adds no new sheet tab, dashboard or scheduled task. The run will
+take longer (three more sites to read).
+
+## The routines on v2 (cutover, Dec 16, 2026; Brent, Dec 13, 2026: "Approve all 7 as drafted")
+
+Applied by the cutover PR, which makes `v2` the new `main`. It changes
+only lines that name files or steps v2 removed; every other word of `daily.md` and `weekly.md` stays.
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 2, weekly 1 (never change) | template.html, prerender.py, about.html, me.html | anything in src/ and build.py; about.html and me.html move to a new "never hand-edit a file the build writes" sentence | v2 deletes template.html and prerender.py; its code lives in src/; on v2 the build writes about.html and me.html (and stamps every page with the build ID), so "never change" would clash with daily step 11's "commit everything the build changed" |
+| Daily 7 (build) | The pre-render with headless Chrome, and what to do when it is incomplete | The build draws every page in Node with no browser; a page that fails to draw stops the build, which almost always means bad data | v2 has no pre-render and no Chrome in the build |
+| Daily 8, weekly BUILD AND SHIP (check) | Compile every inline `<script>` in index.html | Parse the page's data block (`ct-data`) and compile every script in assets/; must print "ok" | v2's homepage has no inline `<script>`, so the old check would print "ok" while checking nothing |
+| Daily 11 (commit) | including prerendered.json | including sw.js (prerendered.json removed) | v2 has no prerendered.json; the build rewrites sw.js |
+| Weekly 1 (read first) | check.js | check.js and the rules it runs (src/checks/data_rules.js) | On v2 check.js is a thin entry point; the 69 rules live in src/checks/data_rules.js (found by the Dec 12 audit) |
+| Weekly BUILD AND SHIP (rebase) | take origin's index.html, version.txt, prerendered.json | take origin's generated files (the pages, assets/, sw.js, version.txt and the feeds) | Same reason, and v2 writes more generated files |
+
+Tested on Dec 13 against a v2 build: the new check command, copied from `daily.md` exactly, prints "ok", and a page with a
+broken data block makes it fail. The scheduled-task prompts don't change.

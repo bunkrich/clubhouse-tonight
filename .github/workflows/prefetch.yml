@@ -1,7 +1,9 @@
-# Morning pre-fetch: saves Bravo's grid + TVmaze's Bravo listings into prefetch/ before the 6:13 AM ET daily refresh,
-# so that run can read them from the repo instead of fetching blocked pages. Read-only for the site: it never edits
-# data.js or rebuilds. Commits use [skip netlify] so they don't trigger a deploy.
-name: Morning prefetch
+# Schedule pre-fetch: saves Bravo's grid + TVmaze's Bravo listings into prefetch/, so the 6:13 AM ET daily refresh can read
+# them from the repo instead of fetching blocked pages. Read-only for the site: it never edits data.js or rebuilds.
+# Commits use [skip netlify] so they don't trigger a deploy.
+# It was called "Morning prefetch" until Dec 14, 2026. The morning read is the one the daily refresh asks for (a push to
+# prefetch/request.txt); the timed backups below have started 8 to 17 hours late so far, mostly in the evening.
+name: Schedule prefetch
 
 on:
   # GitHub's scheduler is best effort: on Dec 5, 2026 the 9:20 UTC run didn't start until 18:05 UTC. So there are
@@ -66,20 +68,32 @@ jobs:
           done
           echo "push failed after 3 tries"; exit 1
 
-      # Failure alarm (added Dec 7, 2026): ping Healthchecks.io after every run. Fails if the job failed or Bravo's grid
-      # wasn't read. Secret HC_PREFETCH_URL; unset = skipped. Never fails the workflow.
+      # How bad is this run? (added Dec 14, 2026) One tested decision for the three steps below, so an evening re-read that
+      # fails while this morning's grid is already saved is "partial", not an alarm. The levels are in .github/prefetch_alert.py.
+      # A broken script must never look like a healthy run: any error there counts as a failure.
+      - name: Decide how bad this run was
+        id: alert
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          out=$(python3 .github/prefetch_alert.py --job-status "$JOB_STATUS") \
+            || out=$(printf 'level=broken\nping=fail\ncard=failed\nincident=yes\nreason=alert script error (.github/prefetch_alert.py)\nincident_reason=Schedule prefetch alert script error')
+          printf '%s\n' "$out" | tee -a "$GITHUB_OUTPUT"
+
+      # Failure alarm (added Dec 7, 2026): ping Healthchecks.io after every run. A partial run with today's grid already saved
+      # goes to /log: written down, but the check doesn't change. Secret HC_PREFETCH_URL; unset = skipped. Never fails the workflow.
       - name: Ping Healthchecks
         if: always()
         env:
           HC_PREFETCH_URL: ${{ secrets.HC_PREFETCH_URL }}
-          JOB_STATUS: ${{ job.status }}
+          PING: ${{ steps.alert.outputs.ping }}
+          REASON: ${{ steps.alert.outputs.reason }}
         run: |
+          case "$PING" in success) suffix="" ;; log) suffix="/log" ;; *) suffix="/fail" ;; esac
+          echo "ping${suffix:- success}: $REASON"
           if [ -z "$HC_PREFETCH_URL" ]; then echo "no HC_PREFETCH_URL secret set, skipping"; exit 0; fi
-          grid_ok=$(python3 -c "import json;print(json.load(open('prefetch/status.json'))['bravo_grid']['ok'])" 2>/dev/null || echo False)
-          suffix=""
-          if [ "$JOB_STATUS" != "success" ] || [ "$grid_ok" != "True" ]; then suffix="/fail"; fi
-          echo "job=$JOB_STATUS grid_ok=$grid_ok -> ping${suffix:- success}"
-          curl -fsS -m 10 --retry 3 --data-raw "$(tail -n 1 prefetch/run-log.csv)" "$HC_PREFETCH_URL$suffix" > /dev/null || echo "::warning::Healthchecks ping failed"
+          curl -fsS -m 10 --retry 3 --data-raw "$REASON | $(tail -n 1 prefetch/run-log.csv)" "$HC_PREFETCH_URL$suffix" > /dev/null || echo "::warning::Healthchecks ping failed"
 
       # Discord (added Dec 8, 2026): every run to #run-logs; failed or "needs Brent" runs to #alerts too.
       # Secrets DISCORD_RUNLOGS_WEBHOOK, DISCORD_ALERTS_WEBHOOK; unset = skipped. Never fails the workflow.
@@ -88,17 +102,17 @@ jobs:
         env:
           DISCORD_RUNLOGS_WEBHOOK: ${{ secrets.DISCORD_RUNLOGS_WEBHOOK }}
           DISCORD_ALERTS_WEBHOOK: ${{ secrets.DISCORD_ALERTS_WEBHOOK }}
-          JOB_STATUS: ${{ job.status }}
+          CARD: ${{ steps.alert.outputs.card }}
+          LAST_READ: ${{ steps.alert.outputs.last_read }}
+          STARTED_BY: ${{ github.event_name == 'schedule' && 'timed backup' || github.event_name == 'push' && 'fresh-read request' || 'by hand' }}
         run: |
-          grid_ok=$(python3 -c "import json;print(json.load(open('prefetch/status.json'))['bravo_grid']['ok'])" 2>/dev/null || echo False)
-          status=$(tail -n 1 prefetch/run-log.csv | cut -d, -f4)
-          if [ "$JOB_STATUS" != "success" ] || [ "$grid_ok" != "True" ]; then status=failed; fi
-          python3 .github/scripts/discord_notify.py --site "Clubhouse Tonight" --job "Morning prefetch" \
-            --status "$status" --from-csv prefetch/run-log.csv --summary "{errors}" \
+          python3 .github/scripts/discord_notify.py --site "Clubhouse Tonight" --job "Schedule prefetch" \
+            --status "${CARD:-failed}" --from-csv prefetch/run-log.csv --summary "{errors}" \
+            --field "Started by=$STARTED_BY" --field "Newest saved grid=${LAST_READ:-unknown}" \
             --field "Bravo grid={bravo_grid} · {bravo_rows} rows" --field "TVmaze={tvmaze} · {tvmaze_rows} rows" \
             --field "Changes to review={diff_items}" --attention-if needs_brent || true
 
-      # Self-Healing CT (added Dec 10, 2026): when the job failed or Bravo's grid wasn't read, start the incident-responder
+      # Self-Healing CT (added Dec 10, 2026): when the job failed, or no grid from today is saved, start the incident-responder
       # routine (docs/routines/incident.md) with the fetch output and status. Dedupes on the incident/<fingerprint> branch,
       # so the backup runs don't start it again. Secrets CT_INCIDENT_ROUTINE_URL, CT_INCIDENT_ROUTINE_TOKEN; unset = skipped.
       - name: Start the incident routine when the prefetch failed
@@ -106,18 +120,17 @@ jobs:
         env:
           CT_INCIDENT_ROUTINE_URL: ${{ secrets.CT_INCIDENT_ROUTINE_URL }}
           CT_INCIDENT_ROUTINE_TOKEN: ${{ secrets.CT_INCIDENT_ROUTINE_TOKEN }}
-          JOB_STATUS: ${{ job.status }}
+          INCIDENT: ${{ steps.alert.outputs.incident }}
+          # The first Bravo grid error is in this text, and it is part of the fingerprint: different breakages, different incidents.
+          INCIDENT_REASON: ${{ steps.alert.outputs.incident_reason }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          grid_ok=$(python3 -c "import json;print(json.load(open('prefetch/status.json'))['bravo_grid']['ok'])" 2>/dev/null || echo False)
-          if [ "$JOB_STATUS" = "success" ] && [ "$grid_ok" = "True" ]; then echo "prefetch ok: no incident"; exit 0; fi
-          # The first Bravo grid error goes into the fingerprint, so different breakages become different incidents.
-          first=$(python3 -c "import json;e=[x for x in json.load(open('prefetch/status.json')).get('errors',[]) if x.startswith('bravo_grid')];print(e[0][:200] if e else '')" 2>/dev/null || true)
-          if [ "$JOB_STATUS" != "success" ]; then reason="Morning prefetch job failed"; else reason="Bravo grid was not read${first:+: $first}"; fi
+          if [ "$INCIDENT" = "no" ]; then echo "no incident"; exit 0; fi
           ctx="$RUNNER_TEMP/incident-context.txt"
-          { echo "== fetch output (last lines) =="; tail -n 60 "$RUNNER_TEMP/prefetch-output.txt" 2>/dev/null
-            echo "== prefetch/status.json =="; cat prefetch/status.json 2>/dev/null
-            echo "== prefetch/run-log.csv (newest row) =="; head -n 1 prefetch/run-log.csv 2>/dev/null; tail -n 1 prefetch/run-log.csv 2>/dev/null
+          # "|| true": this shell stops at the first error, and a job that broke early has no output file to show
+          { echo "== fetch output (last lines) =="; tail -n 60 "$RUNNER_TEMP/prefetch-output.txt" 2>/dev/null || true
+            echo "== prefetch/status.json =="; cat prefetch/status.json 2>/dev/null || true
+            echo "== prefetch/run-log.csv (newest row) =="; { head -n 1 prefetch/run-log.csv; tail -n 1 prefetch/run-log.csv; } 2>/dev/null || true
           } > "$ctx"
-          python3 .github/scripts/fire_incident.py --job "Morning prefetch" --reason "$reason" \
+          python3 .github/scripts/fire_incident.py --job "Schedule prefetch" --reason "${INCIDENT_REASON:-Schedule prefetch failed}" \
             --run-url "$RUN_URL" --context-file "$ctx" || true

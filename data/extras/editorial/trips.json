@@ -1028,7 +1028,7 @@
      "lat": 46.9163,
      "lng": -114.0906,
      "precision": "venue",
-     "confidence": "confirmed"
+     "confidence": "unconfirmed"
     }
    ]
   },
@@ -1288,7 +1288,7 @@
      "lat": 20.8826,
      "lng": -103.8366,
      "precision": "city",
-     "confidence": "confirmed"
+     "confidence": "unconfirmed"
     }
    ]
   },

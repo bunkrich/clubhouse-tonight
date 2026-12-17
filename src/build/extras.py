@@ -1,0 +1,232 @@
+"""What the Extras pages say (PLAN 8, Phases 4A and 4B): the hub, the Iconic page, the Christmas guide, the RHOBH
+Season 1 episode guide, Trip Atlas, the Watch guide and one guide per franchise. v2 builds every Extras page.
+
+This module works out every fact, from data/extras/ through scripts/extras/bundle.py and plan.py (main's rules,
+unchanged: which flags are public, when a Peacock button may show, how a trip's status reads, the planner's math),
+and hands one model per page to src/build/extras.js, which draws them. It writes nothing itself.
+
+    pages(build, today)   {"extras/index.html": "<html>...", ...} for every Extras page
+    PAGES                 those files, for whoever needs the list (extras/make.py, the checks, the tests): the five
+                          from Phase 4A, the Watch guide, then one page per franchise in data/extras/franchises.json
+    ASSETS                the files in /assets/ only Extras pages load
+
+Who calls it: extras/make.py, which build.py runs on every build and which still works on its own
+(python3 extras/make.py, --check in CI).
+"""
+import datetime
+import json
+import math
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "extras"))
+import bundle  # noqa: E402  (main's: joins data/extras/ into what each page shows)
+import plan  # noqa: E402  (main's: the planner's math, and the order the franchises are watched in)
+
+WATCH = "extras/watch/index.html"
+
+
+def franchise_keys():
+    """Every franchise with a guide of its own, in the data's order (data/extras/franchises.json, which main owns)."""
+    with open(os.path.join(ROOT, "data", "extras", "franchises.json"), encoding="utf-8") as f:
+        return [x["key"] for x in json.load(f)["franchises"]]
+
+
+FRANCHISE = lambda key: f"extras/watch/{key}/index.html"
+PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
+         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()]
+ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+
+
+def long_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}, {y}"            # December 5, 2012
+
+
+def short_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return d.strftime("%a, %b ") + f"{d.day}, {d.year}"   # Thu, Dec 16, 2010
+
+
+def hub(data):
+    h = bundle.hub(data)
+    checked = bundle.data_checked()
+    return {
+        "episodes_fmt": f"{h['episodes']:,}", "hours_fmt": f"{h['hours']:,}", "trips_fmt": f"{h['trips']:,}",
+        "franchises": h["franchises"], "trips_confirmed": h["trips_confirmed"], "countries": h["countries"],
+        "holiday": h["holiday"], "holiday_franchises": h["holiday_franchises"], "picks": h["picks"],
+        "picks_word": WORDS.get(h["picks"], h["picks"]), "card_label": h["card_label"],
+        "checked": checked, "checked_long": long_date(checked) if checked else "", "stale_after": bundle.STALE_AFTER_DAYS,
+        "iconic": [{"key": i["fr"]["key"], "short": i["fr"]["short"], "season": i["ep"]["season"], "number": i["ep"]["number"],
+                    "year": i["ep"]["aired"][:4], "title": i["ep"]["title"], "why": i["why"], "href": i["href"]} for i in h["iconic"]],
+    }
+
+
+def _iconic_links(data, x):
+    """Where an iconic episode leads: its card when it has one, the Christmas guide when it is on it, and its season in the watch guide."""
+    e = x["ep"]
+    f, s, n = e["franchise"], e["season"], e["number"]
+    out = []
+    if (f, s) in data["cards"]:
+        out.append([f"/extras/episodes/{f}/season-{s}/#e{n}", "Episode card"])
+    if any(r["episodeId"] == x["episodeId"] for r in data["holiday"]["episodes"]):
+        out.append(["/extras/watch/christmas/", "Christmas guide"])
+    out.append([bundle.watch_link(f, s), f"Season {s} in the watch guide"])
+    return out
+
+
+def iconic(data):
+    groups = bundle.iconic(data)
+    return {
+        "count": sum(len(xs) for _, xs in groups), "franchises": len(groups),
+        "groups": [{"key": fr["key"], "short": fr["short"],
+                    "items": [{"code": f'S{x["ep"]["season"]} E{x["ep"]["number"]}', "year": x["ep"]["aired"][:4], "title": x["ep"]["title"],
+                               "why": x["why"], "links": _iconic_links(data, x)} for x in xs]} for fr, xs in groups],
+    }
+
+
+def christmas(data, today):
+    x = bundle.christmas(data, today)
+    row = lambda r: {"rank": r["playlistRank"], "key": r["fr"]["key"], "short": r["fr"]["short"], "season": r["ep"]["season"],
+                     "number": r["ep"]["number"], "title": r["ep"]["title"], "year": r["ep"]["aired"][:4],
+                     "holiday": r["holidayLabel"], "hook": r["hook"],
+                     # Brent, Dec 15 (D-46): two scores, 0-10, for the list's two orders. None on a bonus holiday (New Year's Eve, Lunar New Year)
+                     "xs": r.get("christmasScore"), "ds": r.get("dramaScore")}
+    pick = lambda r: dict(row(r), aired_long=long_date(r["ep"]["aired"]), blurb=r["blurb"], watch=r["watch"],
+                          label=f'Watch on Peacock: {r["fr"]["short"]} Season {r["ep"]["season"]} Episode {r["ep"]["number"]}, {r["ep"]["title"]}',  # starts with the button's own words (WCAG 2.5.3)
+                          sources=[[u, t] for u, t in r["sourceLinks"]])
+    return {"picks": [pick(r) for r in x["picks"]], "rows": [row(r) for r in x["rows"]], "faq": x["faq"],
+            "count": x["count"], "franchises": x["franchises"]}
+
+
+def episodes():
+    with open(CARDS, encoding="utf-8") as f:
+        d = json.load(f)
+    d.pop("_about", None)
+    d["season"]["premiere_fmt"] = short_date(d["season"]["premiere"])
+    for e in d["episodes"]:
+        e["aired_fmt"] = short_date(e["aired"])
+    return d
+
+
+def trips(data):
+    """The four numbers Trip Atlas shows before its script runs: what the script itself counts for the view it opens
+    in (confirmed trips; a pin for every stop that is confirmed too)."""
+    all_trips = bundle.trips_legacy(data)["trips"]
+    sure = [t for t in all_trips if t["status"] == "confirmed"]
+    stops = [s for t in sure for s in t["stops"]]
+    pins = [s for s in stops if s["status"] == "confirmed"]
+    abbr = {f["abbr"]: f["key"] for f in data["franchises"]}
+    return {
+        "total": len(all_trips), "trips": len(sure), "shows": len({t["franchise"] for t in all_trips}),
+        "countries": len({t["country"] for t in sure}), "pins": len(pins), "hidden": len(stops) - len(pins),
+        "venues": sum(1 for s in pins if s["precision"] == "venue"),
+        "keys": sorted([a, abbr[a]] for a in {t["franchise"] for t in all_trips}),
+    }
+
+
+# ------------------------------------------------------------------------------------------- the Watch guide (Phase 4B)
+# The sums below are main's, moved here from extras/make.py line for line when v1's page code was retired.
+N = lambda n: f"{n:,}"
+H = lambda h: N(round(h)) if h >= 100 else f"{h:.1f}"
+
+
+def timeline(D):
+    """Every season at true time scale: where each bar starts and how wide it is, in percent of the line.
+    {"y0", "y1", "ticks": [[left, year]], "rows": [{"k", "a", "n", "bars": [[left, width, start-here?, still airing?,
+    title, star's left or None]]}]}."""
+    def yr(iso):
+        d = datetime.date.fromisoformat(iso)
+        return d.year + (d.timetuple().tm_yday - 1) / 365.25
+
+    def end(s):
+        if s[3]:
+            return s[3]
+        return (datetime.date.fromisoformat(s[2]) + datetime.timedelta(days=max(1, s[1] - 1) * 7)).isoformat()
+    y0 = 2006
+    y1 = math.floor(max(yr(end(s)) for f in D for s in f["s"])) + 1
+    x = lambda t: (t - y0) / (y1 - y0) * 100
+    by = {f["k"]: f for f in D}
+    rows = []
+    for k in plan.ORDER:
+        f = by[k]
+        bars = []
+        for s in f["s"]:
+            a, b = yr(s[2]), yr(end(s))
+            bars.append([f"{x(a):.2f}", f"{max(0.35, x(b) - x(a)):.2f}", s[0] == f["start"], bool(s[5]),
+                         f'{f["a"]} S{s[0]}: {s[1]} episodes, premiered {s[2]}', f"{x((a + b) / 2):.2f}" if s[0] in f["ic"] else None])
+        rows.append({"k": k, "a": f["a"], "n": f["n"], "bars": bars})
+    return {"y0": y0, "y1": y1, "ticks": [[f"{x(y):.2f}", y] for y in range(y0, y1 + 1, 2)], "rows": rows}
+
+
+def watch(data, today):
+    """The Watch guide. D is the bundle the page's script also loads (extras/data/watch.json, written by
+    extras/make.py from the same call); the three plans are the default one the page opens with and the two the
+    numbers card quotes. src/render/watch.js turns them into the page's words, in the build and in the browser."""
+    D = bundle.watch(data)
+    o = dict(plan.DEFAULT)
+    p = plan.plan(D, o)
+    x = bundle.christmas(data, today)   # the Watch guide names how many holiday episodes and picks there are
+    by = {f["k"]: f for f in D}
+    return {
+        "D": D, "order": [k for k in plan.ORDER if k in by], "opts": o, "plan": p, "finish": "in " + plan.span(p["finishDay"] + 1),
+        "every": plan.plan(D, dict(o, f="all", rec=False)), "rec": plan.plan(D, dict(o, f="all", rec=True)),
+        "holiday": x["count"], "picks": len(x["picks"]), "timeline": timeline(D),
+        "seasons": sum(len(f["s"]) for f in D), "first_year": min(s[2] for f in D for s in f["s"])[:4],
+        "table": [[by[k]["a"], f'{s[0]}{"*" if s[5] else ""}', s[1], s[2], f"{s[1] * s[4] / 60:.1f}"] for k in plan.ORDER if k in by for s in by[k]["s"]],
+    }
+
+
+def franchise(data, key, premieres):
+    """One franchise's guide: what bundle.franchise says, in the words main's page used."""
+    x = bundle.franchise(data, key, premieres)
+    f = x["fr"]
+    n_s = len(x["seasons"])
+    start = x["start"]["season"]
+    nx = x["next"]
+    if nx:
+        d = datetime.date.fromisoformat(nx["date"])
+        nxt = f'{"Season " + str(nx["season"]) + ": " if nx["season"] else ""}{d.strftime("%a")}, {MONTHS[d.month - 1][:3]} {d.day}, {d.year}'
+    other = x["other"]
+    return {
+        "key": key, "abbr": f["abbr"], "name": f["name"], "short": f["short"], "status": f["statusLabel"], "stream": f["streaming"] or "Not known",
+        "title": f'Where to Start {f["abbr"]}: Seasons, Hours & Watch Order',
+        "desc": (f'Start {f["name"]} at Season {start}: why, the other way in, all {n_s} season{"s" if n_s != 1 else ""} with episode counts and hours'
+                 f'{", iconic episodes" if x["iconic"] else ""}{" and cast trips" if x["trips"] else ""}.'),
+        "seasons": n_s, "episodes": x["episodes"], "episodes_fmt": N(x["episodes"]), "hours_fmt": H(x["hours"]),
+        "rec_episodes_fmt": N(x["rec_episodes"]), "rec_hours_fmt": H(x["rec_hours"]),
+        "start": start, "why": x["start"]["reason"],
+        "other": {"season": other["season"], "reason": other["reason"], "plan": other["season"] == 1} if other else None,   # the planner starts at Season 1 or at the recommended season, nowhere else
+        "eras": [{"name": e["name"], "from": e["from"], "to": e["to"]} for e in x["eras"]],
+        "rows": [{"season": s["season"], "year": s["year"], "episodes": s["episodeCount"], "hours": f'{s["episodeCount"] * s["streamMinEst"] / 60:.1f}',
+                  "start": s["season"] == start, "star": s["season"] in x["stars"], "partial": bool(s["partial"])} for s in x["seasons"]],
+        "next": nxt if nx else None, "next_when": nx["when"] if nx else None,
+        "iconic": [{"code": f'S{i["ep"]["season"]} E{i["ep"]["number"]}', "year": i["ep"]["aired"][:4], "title": i["ep"]["title"],
+                    "why": i["why"], "links": _iconic_links(data, i)} for i in x["iconic"]],
+        "trips": [{"id": t.get("legacyId", t["id"]), "season": t["season"], "destination": t["destination"], "label": t["episodesLabel"]} for t in x["trips"]],
+    }
+
+
+def models(data, today):
+    premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
+    return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data),
+            "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres) for f in data["franchises"]]}
+
+
+def pages(build, today, data=None):
+    """Every Extras page, drawn. Raises RuntimeError with Node's own message if a page cannot be drawn."""
+    data = data or bundle.load_all()
+    r = subprocess.run(["node", os.path.join(HERE, "extras.js")], input=json.dumps(dict(models(data, today), build=build)),
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("the Extras pages could not be drawn:\n" + r.stderr.strip()[-1500:])
+    out = json.loads(r.stdout)
+    if sorted(out) != sorted(PAGES):
+        raise RuntimeError(f"the Extras builder drew {sorted(out)}, not the {len(PAGES)} pages it is meant to ({sorted(PAGES)})")
+    return out

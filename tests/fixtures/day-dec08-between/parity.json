@@ -1,0 +1,19 @@
+{
+  "about": "Dec 8, 2026 with three shows added to the episode archive whose seasons have ended, so each gets a permanent \"between seasons\" page. Test data only: every added row says TEST FIXTURE.",
+  "base": "day-dec08",
+  "source": "day-dec08, with history.json edited.",
+  "synthetic": [
+    "history.json episodes: two RHORI Season 1 rows (May 31 and Jun 7, 2026), one with a Peacock link. RADAR in data.js already lists \"RHORI S2\", so the page gets a Next Season section.",
+    "history.json episodes: one Still Flipping Out Season 1 row (Nov 16, 2026). Nothing is known about another season.",
+    "history.json episodes: one Next Gen NYC row with no season code (Aug 26, 2026)."
+  ],
+  "covers": [
+    "a show's page between seasons, with a next season reported",
+    "a show's page between seasons, with nothing known",
+    "a show's page whose archive rows carry no season",
+    "a page with no next-up card at all"
+  ],
+  "moments": [
+    {"label": "3:00 PM ET", "now": "2026-12-08T15:00:00-05:00"}
+  ]
+}

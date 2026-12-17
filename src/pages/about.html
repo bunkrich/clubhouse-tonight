@@ -1,0 +1,69 @@
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap read top">
+<p class="eyebrow"><a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tonight's schedule</a></p>
+<h1 class="title">About Clubhouse <span class="g">Tonight</span></h1>
+<p class="lede">A free, fan-made guide to what's new on Bravo each night.</p>
+</div>
+<div class="wrap read stack">
+<section class="pad card prose">
+<h2>What it is</h2>
+<p>Every new Bravo episode for the next 7 nights, with air times, WWHL guests, After Shows, premieres and reunions, plus exactly when each episode drops on Peacock. One page, no clutter, built to check in a few seconds.</p>
+<p class="soft">Only new episodes that premiere on Bravo are listed. Shows that stream on Peacock first and get a later Bravo run (like Married at First Sight), reruns and NBC News specials aren't included.</p>
+</section>
+<section class="pad card prose">
+<h2>How it stays accurate</h2>
+<p>The schedule is checked every morning. Bravo's own schedule and announcements come first, then Peacock and TV listings. Anything Bravo hasn't confirmed is tagged, and every date on the radar links to its source.</p>
+<p>Clubhouse Tonight launched in November 2026. Episodes of the current seasons that aired before then were added from Peacock's episode pages and checked against TV listings. An air time is only shown when it was confirmed for that episode.</p>
+<p class="soft">Spot something wrong? Send a fix below and it'll get corrected.</p>
+</section>
+<section class="pad card prose">
+<h2>Who made it</h2>
+<p>Created by <a href="https://bunkrich.com">Brent Unkrich</a>, an independent product builder in New York City, for anyone who'd rather not dig through five sites to find out what's on tonight.</p>
+<div class="acts"><a class="btn" href="https://www.tiktok.com/@bunkrich" rel="me noopener" target="_blank" data-track="tiktok_click">Follow @bunkrich on TikTok</a></div>
+</section>
+<section class="pad card prose" id="how">
+<h2>How it's made</h2>
+<p>Brent leads the product: what's on the page, how it looks and what counts as confirmed. It's built with AI-assisted development (Claude), and Brent reviews and approves every design and code change before it goes live.</p>
+<p>Each morning an automated, AI-assisted routine reads Bravo's schedule, checks it against TV listings and rebuilds the page. Plain scripts do the comparing, automatic checks stop the update if anything doesn't add up, and Brent gets an alert when a run fails or needs him.</p>
+<p class="soft">A fast static site: HTML, CSS and JavaScript, built by a Python script and hosted on Netlify. No ads, no cookies, no accounts. <a href="https://github.com/bunkrich/clubhouse-tonight">Code and run logs on GitHub</a>.</p>
+</section>
+<section class="pad card prose" id="contact">
+<h2>Contact</h2>
+<p class="soft">Schedule fix, show request, idea or just a hello. Leave your email only if you'd like a reply.</p>
+<!-- The form below is v1's, byte for byte (PLAN 2.7.8). Check N15 fails the build if its name, action, honeypot or hidden
+     form-name changes, and the parity script compares the whole block with main's. Its look comes from src/pages/about.css. -->
+    <div class="ok" role="status">Thanks, your message was sent! 💌</div>
+    <form name="contact" method="POST" action="/about?sent=1#contact" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Don't fill this in <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label>Name (optional)<input name="name" autocomplete="name"></label>
+        <label>Email (optional, for a reply)<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>What's it about?
+        <select name="topic"><option>Schedule fix</option><option>Show or feature request</option><option>Idea or feedback</option><option>Something else</option></select>
+      </label>
+      <label>Message<textarea name="message" required maxlength="3000"></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+</section>
+<section class="pad card prose" id="privacy">
+<h2>Privacy</h2>
+<ul>
+<li><b>No cookies</b>, and no cookie banner, because there's nothing to consent to.</li>
+<li>Visits and taps are counted anonymously with Cloudflare Web Analytics and Umami, just to see which parts of the site people use. Neither one uses cookies or identifies you, and the data is never sold.</li>
+<li>Messages sent through the form are stored by the site's host, Netlify, and copied to a private Discord channel that only Brent can see. They are used only to reply or fix the site.</li>
+</ul>
+</section>
+</div>
+</main>
+{{footer}}
+<script>{{script}}</script>
+{{spec}}
+</body>
+</html>

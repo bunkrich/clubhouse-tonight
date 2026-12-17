@@ -115,7 +115,10 @@ class Folder(unittest.TestCase):
 # What the site serves today. A new kind of file in the published folder fails the test below until someone decides
 # whether it is public (add its ending here) or private (add a 404 rule in netlify.toml).
 SERVED = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".ics", ".png", ".jpg", ".svg", ".webmanifest"}
-PRIVATE = ["build.py", "template.html", "widget.tpl.html", "developers.tpl.html", "README.md", "CLAUDE.md", "package.json",
+# v2 (Phase 2): template.html is retired here (D-02), so the homepage's template is listed at its new place, with
+# the render code and the service worker's source. Phase 3B retired the widget and developers templates the same way.
+# This one list is the only line v2's copy changes.
+PRIVATE = ["build.py", "src/pages/home.html", "src/render/schedule.js", "src/sw/sw.js", "src/pages/widget.html", "src/pages/developers.html", "README.md", "CLAUDE.md", "AGENTS.md", "package.json",
            "netlify.toml", "public_folder.py", "checked.json", "logs/ops-log.csv", "docs/routines/daily.md",
            "tests/test_public_folder.py", "netlify/functions/submission-created.js", "extras/make.py",
            "scripts/extras/validate.py", ".github/workflows/heartbeat.yml"]
@@ -138,7 +141,8 @@ class ThisRepo(unittest.TestCase):
     def test_netlify_serves_the_folder_this_script_makes(self):
         build = self.toml.split("[build]", 1)[1].split("\n[", 1)[0]
         self.assertRegex(build, r'(?m)^\s*publish\s*=\s*"_public"\s*$')
-        self.assertRegex(build, r'(?m)^\s*command\s*=\s*"python3 public_folder\.py"\s*$')
+        # it runs first, and "&&" means a folder it refuses to make still stops the deploy; IndexNow only adds one file after it
+        self.assertRegex(build, r'(?m)^\s*command\s*=\s*"python3 public_folder\.py && python3 scripts/indexnow\.py _public clubhousetonight\.com"\s*$')
         with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as f:
             self.assertIn("_public/", f.read().split())  # made on Netlify at deploy time, never committed
 
@@ -162,7 +166,7 @@ class ThisRepo(unittest.TestCase):
     def test_the_feeds_and_site_files_are_in_the_folder(self):
         for name in ("index.html", "404.html", "about.html", "schedule.json", "history.json", "calendar.ics", "tonight.txt",
                      "llms.txt", "weekly.md", "version.txt", "robots.txt", "sitemap.xml", "site.webmanifest", "sw.js",
-                     "widget.js", "data.js", "icon.svg", "og.jpg", "extras/ui/extras.css", "extras/data/watch.json"):
+                     "widget.js", "data.js", "icon.svg", "og.jpg", "assets/extras.css", "extras/data/watch.json"):   # Phase 4B: main's extras/ui/extras.css is /assets/extras.css on v2
             self.assertIn(name, self.files)
         self.assertTrue([f for f in self.files if re.match(r"^[0-9a-f]{32}\.txt$", f)], "the IndexNow key file")
 

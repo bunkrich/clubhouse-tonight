@@ -46,7 +46,7 @@ Everything uses a **TV day that rolls over at 6 AM ET** (homepage, show pages, w
 | `history.json` | The archive (public at /history.json), with a `sources` section. Updated by the build; hand edits only for sourced backfill or corrections (the weekly deep dive may; the daily task never does) | careful |
 | `aifiles.py` | Writes tonight.txt and llms.txt from data.js | ✅ |
 | `prerender.py` | Headless Chrome bakes the rendered schedule into index.html for SEO / no-JS | ✅ |
-| `netlify/functions/deploy-succeeded.js` | IndexNow ping after every production deploy | careful |
+| `scripts/indexnow.py` + `netlify/functions/deploy-succeeded.mjs` | IndexNow: the build lists the pages that really changed, the function sends only those after a production deploy (shared by all four sites, Dec 14, 2026) | careful |
 | `f96a2476a2e3ad8e9d79ae4c5d028d2c.txt` | IndexNow key file (public by design) | ❌ don't change or delete |
 | `widget.js` / `widget.tpl.html` | iPhone widget code / its setup page | ✅ |
 | `README.md`, `docs/` | Portfolio README + screenshots (hidden on the live site) | ✅ |
