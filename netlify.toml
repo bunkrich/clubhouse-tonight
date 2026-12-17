@@ -3,9 +3,8 @@
 # built files are still committed; this step only copies. Why: Netlify finds /Build.py as build.py, but matches the
 # rules below exactly, so capital letters got past them (Dec 9, 2026). A file that isn't published can't be served.
 [build]
-  # Build-minutes guard rail (Dec 15, 2026): pull-request previews and branch deploys don't build on Netlify (free plan,
-  # 300 minutes a month). Every change merged to main still builds and goes live. If CONTEXT is ever missing, it builds.
-  ignore = 'if [ "$CONTEXT" = "deploy-preview" ] || [ "$CONTEXT" = "branch-deploy" ]; then exit 0; else exit 1; fi'
+  # Pull-request previews and branch deploys build again (Dec 17, 2026): Brent moved Netlify to a paid plan, so PR 143's
+  # build-minutes guard rail is gone. A commit with [skip netlify] in its message still builds nothing.
   publish = "_public"
   command = "python3 public_folder.py && python3 scripts/indexnow.py _public clubhousetonight.com"
 
