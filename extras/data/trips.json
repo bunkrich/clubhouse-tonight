@@ -819,7 +819,7 @@
      "lat": 46.9163,
      "lng": -114.0906,
      "precision": "venue",
-     "status": "confirmed"
+     "status": "unconfirmed"
     }
    ],
    "id": "rhony-6-032"
@@ -1017,7 +1017,7 @@
      "lat": 20.8826,
      "lng": -103.8366,
      "precision": "city",
-     "status": "confirmed"
+     "status": "unconfirmed"
     }
    ],
    "id": "rhony-9-041"

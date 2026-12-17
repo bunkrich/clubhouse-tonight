@@ -1,0 +1,94 @@
+/* Clubhouse Tonight service worker (v2): makes moving between pages instant, like an app.
+   build.py fills in BUILD, PAGES and SHARED and writes /sw.js. The rules are in docs/v2/PLAN.md, section 7,
+   and tests/test_sw.py runs every one of them (check N13).
+   Every build gets its own cache, named ct-<build>, so a saved page always matches one published build.
+   The shared CSS and JS are saved with the pages and they are required: if one can't be saved the install
+   fails, the worker that was already there stays in charge, and no page is shown with another build's styles.
+   Extras is saved when visited, never ahead of time (PLAN 7.2.6): its pages (LATER) and the files only they
+   load (LAZY) go into this build's cache the first time a visitor asks for them.
+   Never saved: /extras/data/*.json, version.txt, the feeds and analytics. They stay live from the network. */
+const BUILD="__BUILD__";
+const CACHE="ct-"+BUILD;
+const PAGES=__PAGES__;           /* clean URLs of every page, e.g. "/", "/rhony". Saved best-effort */
+const SHARED=__SHARED__;         /* the shared CSS and JS, with this build's ?v= in the address. Required */
+const LATER=__LATER__;           /* the Extras pages, e.g. "/extras/trips/". Saved when visited, never at install */
+const LAZY=__LAZY__;             /* the CSS and JS only Extras pages load, with this build's ?v=. Saved when first asked for */
+const ASSETS=["/icon.svg","/apple-touch-icon.png","/site.webmanifest"];
+const OFFLINE=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Offline · Clubhouse Tonight</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1ecff;color:#1a1033;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{color:#574c78;margin:0 0 18px}a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(74,40,150,.08);border:1px solid rgba(52,28,110,.22);color:#1a1033;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){body{background:#08051c;color:#f8f5ff}p{color:#d6cfea}a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#f8f5ff}}</style></head>
+<body><main><h1>You're offline</h1><p>This page isn't saved on this device yet. The schedule you last opened is.</p><a href="/">Open the saved schedule</a></main></body></html>`;
+const offline=()=>new Response(OFFLINE,{status:503,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});
+/* only this build's cache is ever read, so a page never gets another build's copy of anything */
+const saved=key=>caches.open(CACHE).then(c=>c.match(key));
+
+self.addEventListener("install",e=>{
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE);
+    try{
+      await Promise.all(SHARED.map(async u=>{
+        const r=await fetch(u,{cache:"reload"});
+        if(!r.ok||r.redirected)throw new Error("shared file not saved: "+u);
+        await c.put(u,r);
+      }));
+    }catch(err){
+      await caches.delete(CACHE);                                 /* leave no half-filled cache behind */
+      throw err;                                                  /* the install fails; the old worker stays */
+    }
+    await Promise.all(PAGES.concat(ASSETS).map(u=>
+      fetch(u,{cache:"reload"}).then(r=>{if(r.ok&&!r.redirected)return c.put(u,r)}).catch(()=>{})
+    ));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate",e=>{
+  e.waitUntil((async()=>{
+    const keys=await caches.keys();
+    const hadOld=keys.some(k=>k.startsWith("ct-")&&k!==CACHE);
+    await Promise.all(keys.filter(k=>k.startsWith("ct-")&&k!==CACHE).map(k=>caches.delete(k)));
+    await self.clients.claim();
+    if(hadOld)(await self.clients.matchAll({type:"window"})).forEach(c=>c.postMessage({type:"ct-build",build:BUILD}));
+  })());
+});
+
+self.addEventListener("fetch",e=>{
+  const req=e.request;
+  if(req.method!=="GET")return;
+  const url=new URL(req.url);
+  if(url.origin!==location.origin)return;                       /* analytics etc. go straight to the network */
+
+  if(req.mode==="navigate"){
+    /* ?v=<build> is the page's own "a newer build is live" reload: always go to the network for it */
+    if(url.searchParams.has("v")){e.respondWith(fetch(req).catch(()=>saved(url.pathname).then(r=>r||offline())));return}
+    e.respondWith((async()=>{
+      const hit=await saved(url.pathname);
+      if(hit)return hit;                                          /* instant: this build's copy */
+      try{
+        const r=await fetch(req);
+        /* only the site's own pages are kept: the schedule pages and, once visited, the Extras pages.
+           /extras/data/*.json, version.txt and the feeds are in neither list */
+        if(r.ok&&!r.redirected&&(PAGES.includes(url.pathname)||LATER.includes(url.pathname)))(await caches.open(CACHE)).put(url.pathname,r.clone());
+        return r;
+      }catch(err){
+        /* offline and this page isn't saved: say so plainly (never show the homepage under another page's address) */
+        return offline();
+      }
+    })());
+    return;
+  }
+
+  /* the shared CSS and JS: this build's saved copy, matched by the whole address (the ?v= is part of it) */
+  const full=url.pathname+url.search;
+  if(SHARED.includes(full)){e.respondWith(saved(full).then(r=>r||fetch(req)));return}
+  /* the Extras CSS and JS: this build's saved copy, or the network's, kept for next time */
+  if(LAZY.includes(full)){
+    e.respondWith(saved(full).then(hit=>hit||fetch(req).then(async r=>{
+      if(r.ok&&!r.redirected)(await caches.open(CACHE)).put(full,r.clone());
+      return r;
+    })));
+    return;
+  }
+  if(ASSETS.includes(url.pathname)){e.respondWith(saved(url.pathname).then(r=>r||fetch(req)))}
+  /* everything else (version.txt, schedule.json, calendar.ics, /extras/data/*.json…) stays live from the network */
+});

@@ -1,0 +1,121 @@
+/* Clubhouse Tonight v2 shared kit: the parts every page uses. DESIGN.md section 4.
+   The top bar and its switch, page tops, buttons and chips, the show tile and dot, status pills, Peacock actions,
+   text links and the footer. Copied from the approved Phase D mockup stylesheet (v2-design/ui.css); the rules a
+   later page needs arrive with that page. Built into /assets/site.css after tokens.css and base.css. */
+/* ---------- top bar ---------- */
+/* The glass is on ::before, not on the bar itself, so the bar stays a plain box for anything placed against it. */
+/* The faint --top on the bar itself is for Safari, not for the eye. Safari paints the strip behind the phone's clock from this bar, and only
+   notices a change of theme if the bar has a colour of its own: without one, a page opened in dark kept its navy strip in light (D-43).
+   It mixes that colour with the page's, so a trace is enough here, where the bar starts in the page's colour; a show's page gives it all of --top. */
+.bar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background-color:color-mix(in srgb,var(--top) 4%,transparent)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--top),transparent) var(--bar);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
+/* the strip behind the status bar: solid, fixed, above the bar, in the colour the bar starts with (--top), so the two are one
+   surface. Safari on iPhone tints the very top from a fixed element there, so without it the strip came out navy in light
+   mode (Brent's iPhone, Dec 13; D-41). 0px tall where there is no notch. */
+body::after{content:"";position:fixed;top:0;left:0;right:0;z-index:51;height:env(safe-area-inset-top);background:var(--top);pointer-events:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar::before{background:var(--solid)}}
+.bar-in{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:54px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.025em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+/* the logo word: pink to violet is the brand, and this is the one place it is used as a name */
+.brand b{margin-left:-4px;background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the mark: the site icon's TV and play button, drawn dark on the pink-to-amber tile */
+.brand i{width:22px;height:22px;border-radius:7px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231a0b2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23.5 10.5L32 18.5l8.5-8'/%3E%3Crect x='10.5' y='20' width='43' height='30' rx='8'/%3E%3C/g%3E%3Cpath d='M28 28.2v13.6c0 .8.9 1.3 1.6.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8c-.7-.4-1.6.1-1.6.9z' fill='%231a0b2e'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(135deg,#ff4fae,#ffd25a);box-shadow:0 0 14px -4px rgba(255,79,174,var(--glow))}
+/* The site's menu (final polish, Dec 15, 2026): one Liquid Glass button at the bar's right end and the menu it drops, the same
+   on every screen. Brent retired the phone's tab bar, the wide screen's row of links and the Extras menu for it. The menu is a
+   native popover: Esc, a tap outside and a second tap on the button close it, with no script. The site's script only hangs it
+   under the button (--mr) and closes it when a link in it is followed. */
+.mb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;width:44px;height:44px;margin-left:auto;padding:0;border:1px solid var(--line2);border-radius:99px;background:var(--card2);color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -12px rgba(40,20,90,.55);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);transition:background .2s,transform .15s var(--ease)}
+.mb:hover{background:var(--track)}.mb:active{transform:scale(.96)}
+.mb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mb span{display:none}
+.seg+.mb{margin-left:8px}
+/* the open menu: glass over the page, hung under the button. One column of groups on a phone, three side by side from 700px */
+.mn:popover-open{position:fixed;inset:calc(var(--barH,54px) + 8px) var(--mr,12px) auto auto;display:grid;align-content:start;width:min(calc(100vw - 24px),660px);max-height:calc(100dvh - var(--barH,54px) - 24px);overflow:auto;overscroll-behavior:contain;margin:0;padding:8px 10px 10px;border:1px solid var(--line2);border-radius:28px;color:var(--ink);background:color-mix(in srgb,var(--solid) var(--tb),transparent);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),var(--shadow);transform-origin:100% 0;transition:opacity .2s var(--ease),scale .25s var(--ease),translate .25s var(--ease)}
+@starting-style{.mn:popover-open{opacity:0;scale:.97;translate:0 -6px}}
+.mn p{padding:10px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.mn a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border-radius:14px;font-size:14.5px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none}
+.mn a:hover{background:var(--track)}
+.mn [aria-current=page]{background:var(--track);font-weight:750}
+.mn [aria-current]::before{background:var(--accent)}
+/* the icons: one drawing of 19, side by side; each link shows its own 20px of it (--i, set in src/build/page.js), in its words' colour */
+.mn a::before{content:"";flex:none;width:20px;height:20px;background:var(--mute);-webkit-mask:var(--mi) calc(var(--i)*-20px) 0/380px 20px;mask:var(--mi) calc(var(--i)*-20px) 0/380px 20px}
+:root{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 456 24' fill='none' stroke='red' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z'/%3E%3Cpath transform='translate(24)' d='M5 6h14v13H5zM5 10h14M9 4v3M15 4v3'/%3E%3Cpath transform='translate(48)' d='M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z'/%3E%3Cpath transform='translate(72)' d='M4.6 13a7.5 7.5 0 1 0 1.9-6.4M5 3.8v3.7h3.7M12 8.5V12l2.8 1.8'/%3E%3Cpath transform='translate(96)' d='M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v3M9 20h6'/%3E%3Cpath transform='translate(120)' d='M12 3l5 7h-2.5l3.5 6H6l3.5-6H7zM12 16v4'/%3E%3Cpath transform='translate(144)' d='M4 7.5h16V19H4zM8.5 3.5L12 7l3.5-3.5'/%3E%3Cpath transform='translate(168)' d='M5 5h14l-7 8zM12 13v6M8.5 19h7M15 3.5l1.5 1.5'/%3E%3Cpath transform='translate(192)' d='M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM10.3 9v6l4.7-3z'/%3E%3Cpath transform='translate(216)' d='M4 8.5h16V12H4zM5.5 12h13v8h-13zM12 8.5V20M12 8.5C10.5 5 7 5 7.5 7.2S11 8.5 12 8.5c1 0 4-.2 4.5-1.3S13.5 5 12 8.5'/%3E%3Cpath transform='translate(240)' d='M12 21s-6-5.4-6-10.4a6 6 0 0 1 12 0C18 15.6 12 21 12 21zM12 8.6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/%3E%3Cpath transform='translate(264)' d='M12 4l2.4 5 5.4.7-4 3.7 1.1 5.4L12 16.1l-4.9 2.7 1.1-5.4-4-3.7 5.4-.7z'/%3E%3Cpath transform='translate(288)' d='M4 5h16v14H4zM8.5 5v14M15.5 5v14M4 9.7h4.5M4 14.3h4.5M15.5 9.7H20M15.5 14.3H20'/%3E%3Cpath transform='translate(312)' d='M5 6h14v13H5zM5 10h14M9 4v3M15 4v3M12 12.5V17M9.8 14.8h4.4'/%3E%3Cpath transform='translate(336)' d='M8.5 3h7A1.5 1.5 0 0 1 17 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5v-15A1.5 1.5 0 0 1 8.5 3zM11 18h2'/%3E%3Cpath transform='translate(360)' d='M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 11v5M12 8h.01'/%3E%3Cpath transform='translate(384)' d='M5 5h14v10h-8l-4 4v-4H5zM9 10h6'/%3E%3Cpath transform='translate(408)' d='M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12'/%3E%3Cpath transform='translate(432)' d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/%3E%3C/svg%3E")}
+@media (max-width:699.98px){.mn:popover-open{left:12px;right:12px;width:auto}}
+@media (min-width:700px){.mn:popover-open{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;grid-auto-flow:column;column-gap:6px}.mn ul{grid-template-columns:1fr;align-content:start}}
+@media (min-width:900px){.mb{width:auto;padding:0 16px 0 13px}.mb span{display:inline}}
+/* a browser with no popover: no button, and the menu's links sit under the bar's first line as plain links */
+@supports not selector(:popover-open){.mb,.mn p{display:none}.mn{flex:1 0 100%;padding-bottom:8px}.mn ul{display:flex;flex-wrap:wrap;gap:0 16px}.mn a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}}
+.pk::after{content:"";position:absolute;inset:-5px 0}
+/* a switch: Bravo / Peacock, in the bar on the homepage. The picked side is cyan to violet; the Peacock side is gold. */
+.seg{display:inline-flex;background:var(--track);border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.bar .seg{margin-left:auto}
+.bar .seg button{min-height:36px;padding:0 14px;font-size:14px}.bar .seg button::after{inset:-4px 0}
+.seg [aria-pressed=true]{background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2),inset 0 1px 0 rgba(255,255,255,.5)}
+/* a phone: the mark's words, the switch and the button come in a little, so the bar keeps to one line down to 360px */
+@media (max-width:459.98px){.bar-in{flex-wrap:nowrap;gap:0 6px}.brand{font-size:15px;gap:7px}.bar .seg button{padding:0 10px;font-size:13px}.seg+.mb{margin-left:0}.mb{width:42px;height:42px}}
+@media (max-width:399.98px){.brand{font-size:14px;gap:6px}.brand i{width:20px;height:20px}.bar .seg button{padding:0 8px;font-size:12.5px}.mb{width:40px;height:40px}}
+@media (max-width:369.98px){.brand{font-size:13px}.bar .seg button{padding:0 7px;font-size:12px}.mb{width:38px;height:38px}}
+/* ---------- page tops ---------- */
+.top{padding-top:22px;padding-bottom:16px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.title{font-size:clamp(30px,4.4vw,44px);line-height:1.06;letter-spacing:-.04em;font-weight:780;text-wrap:balance}
+.top .title{margin-top:8px}
+.lede{font-size:clamp(17px,1.9vw,20px);line-height:1.4;color:var(--mute);font-weight:500;letter-spacing:-.015em;margin-top:10px;max-width:60ch;text-wrap:pretty}
+h2.sec{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.035em;line-height:1.1;font-weight:780;text-wrap:balance}
+/* a section's heading starts at its card's outer left edge (Brent, Dec 15, 2026; D-42 had inset it to the card's words) */
+.sub{color:var(--mute);font-size:16px;margin-top:6px;max-width:60ch;text-wrap:pretty}
+section.band{padding:var(--sep) 0 0}
+h2.sec+:not(.sub),.sub+*{margin-top:14px}
+.note{font-size:13px;color:var(--faint);margin-top:10px;max-width:80ch}
+.note a,.prose a,.foot a{text-underline-offset:3px}
+/* ---------- controls ---------- */
+.btn{position:relative;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s var(--ease),background .2s}
+.btn:hover{background:var(--track)}.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(90deg,var(--fill1),var(--fill2));border-color:transparent;color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2)}
+.btn.sm{min-height:36px;font-size:14px;padding:0 14px}.btn.sm::after{content:"";position:absolute;inset:-5px 0}
+.btn svg,.pk svg{flex:none}
+.ic{display:inline;width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}   /* line icons */
+.seg button{position:relative;border:0;background:transparent;color:var(--mute);border-radius:999px;min-height:40px;padding:0 18px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background .25s,color .25s}
+.seg button::after{content:"";position:absolute;inset:-2px 0}
+.seg .pkopt[aria-pressed=true]{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on-gold);box-shadow:0 0 16px -4px var(--g2),inset 0 1px 0 rgba(255,255,255,.5)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:none;font-weight:600;font-size:14px;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.chip:hover{background:var(--track)}
+.spr{position:absolute;width:0;height:0}                      /* a page's icons, drawn once and used by name */
+/* a show's chip: its icon and its colour on the edge. No glow: that is the Tonight card's alone */
+.chip[style]{border-color:color-mix(in srgb,var(--c1) 45%,var(--line));background:var(--rbase)}
+.chip svg{width:18px;height:18px;margin-left:-2px;fill:none;stroke:color-mix(in srgb,var(--c1) var(--icm),#000);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.inp{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);padding:10px 14px;font-size:16px}
+/* ---------- meaning: status pills and Peacock ---------- */
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1.2;padding:3px 9px;border-radius:999px;white-space:nowrap;--sb:var(--track);background:linear-gradient(var(--sb),var(--sb)) var(--solid);color:var(--mute);vertical-align:1px}
+/* one set of status colours everywhere (D-42): the word says it, the colour repeats it. The tint sits on a solid fill, so no
+   wash, band or glow behind a pill can take its contrast away (N20) */
+.st.ok{--sb:var(--ok-bg);color:var(--ok)}
+.st.rep{--sb:var(--rep-bg);color:var(--rep)}
+.st.chk{--sb:var(--bad-bg);color:var(--bad)}
+/* Not out yet (D-42): no button and no fill, just "Peacock · Tue 6 AM" beside an empty gold ring. Out now: the gold button, or
+   the outline in a list. The ring is the "On Peacock now" dot before it fills in. */
+.pk{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;border-radius:999px;font-weight:600;font-size:14px;line-height:1;text-decoration:none;white-space:nowrap;color:var(--pkc);transition:transform .15s var(--ease),filter .2s}
+.pk:not(.live,.pko)::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold-edge)}
+.pk:not(.live,.pko):hover{text-decoration:underline;text-underline-offset:4px}
+.pk:is(.live,.pko){gap:7px;padding:0 14px;border:1px solid transparent}
+.pk:active{transform:scale(.97)}
+.pk.live{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--on-gold);font-weight:700;box-shadow:0 0 16px -4px var(--g2)}
+.pk.pko{background:var(--gold-tint);border-color:var(--gold-line);color:var(--gold-text);font-weight:700}
+.pk.live:hover,.pk.pko:hover{filter:brightness(1.05)}
+.pk.lpk{min-height:32px;padding:0 11px;font-size:13px}.pk.lpk::after{inset:-7px 0}
+.txt{position:relative;font-weight:600;font-size:14px;color:var(--link);display:inline-flex;align-items:center;gap:4px;min-height:44px}
+/* the back link to the homepage: one look on every page that has one (polish pass) */
+.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;font-size:14px;font-weight:650;color:var(--ink);text-decoration:none}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
+.shl{position:relative;font-weight:600;color:var(--link)}.shl::after{content:"";position:absolute;inset:-12px 0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--mute)}
+/* ---------- footer ---------- */
+.foot{margin-top:calc(var(--sep) + 8px);padding:20px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+.foot p{max-width:86ch;margin-top:6px;line-height:1.55}
+.foot b{font-weight:650;color:var(--mute)}
+/* Peacock facts with no link to go with them: plain words, never a button (DESIGN 4.2) */
+.nolink{font-size:14px;font-weight:600;color:var(--mute)}

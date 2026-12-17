@@ -1,0 +1,4 @@
+/* The 404 page, which Netlify also serves for every blocked path. Inlined into the page by src/build/pages.js. */
+.nf{text-align:center;padding-top:clamp(40px,14vh,140px)}
+.nf .lede{margin-inline:auto}
+.nf .btn{margin-top:22px}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-build="{{build}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{{topl}}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="{{topd}}" media="(prefers-color-scheme: dark)">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://clubhousetonight.com/{{slug}}">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clubhouse Tonight">
+<meta property="og:title" content="{{og}}"><meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="https://clubhousetonight.com/{{slug}}"><meta property="og:image" content="https://clubhousetonight.com/og.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
+{{ld}}
+<link rel="stylesheet" href="/assets/site.css?v={{build}}">
+<link rel="stylesheet" href="/assets/showpage.css?v={{build}}">
+<script src="/assets/site.js?v={{build}}" defer></script>
+<script src="/assets/show.js?v={{build}}" defer></script>
+</head>
+<body class="lit showpg" data-show="{{show}}" style="{{body}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{band}}
+{{header}}
+<main id="main">
+<div class="wrap top">
+<p class="eyebrow"><a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tonight's schedule</a>{{updated}}</p>
+{{top}}
+<p class="answer" id="ans" data-fact="answer">{{answer}}</p>
+{{notes}}
+</div>
+<div class="wrap cols">
+<div class="stack">{{main}}</div>
+<div class="stack">{{side}}</div>
+</div>
+</main>
+{{footer}}
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/me"}},{"not":{"href_matches":"/*\\.*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

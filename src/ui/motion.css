@@ -1,0 +1,25 @@
+/* Clubhouse Tonight v2: motion, and the two "reduce" switches. DESIGN.md sections 6 and 8.
+   A mouse gets hover, a finger gets the press. Only light, the tile and the arrow move.
+   This file is last in /assets/site.css, and the two reduce rules are last in this file, so no component rule outranks them. */
+.card::after{opacity:0;transition:opacity .35s var(--ease);background:radial-gradient(260px at var(--mx,50%) var(--my,0%),var(--c1,var(--fill1)),var(--c2,var(--fill2)) 45%,transparent 75%)}
+.badge,.pk svg{transition:transform .3s var(--ease),filter .3s var(--ease)}
+.chev{transition:transform .25s var(--ease),translate .25s var(--ease),rotate .25s var(--ease)}
+.txt,.shl{text-decoration:underline transparent;text-underline-offset:6px;transition:.25s var(--ease)}
+:active>.badge{transform:scale(.92)}
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  ::details-content{block-size:0;overflow:clip;overflow-clip-margin:6px;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+  [open]::details-content{block-size:auto}
+}
+@media (hover:hover){
+  .card:hover::after{opacity:1;transition:opacity .7s cubic-bezier(.4,0,.2,1)}   /* the edge light comes in softly (Brent, Dec 12); it leaves at the usual .35s */
+  :hover>.badge{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 7px var(--c1))}
+  [aria-expanded=false]:hover .chev,details:not([open])>summary:hover .chev{translate:0 3px}
+  .txt:hover,.shl:hover{text-decoration-color:currentColor;text-underline-offset:3px}
+  .pk:hover svg{transform:translateX(2px)}
+}
+/* ---------- the two switches (kept last) ---------- */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* "reduce transparency": every glass surface turns solid and stops blurring. Last, so no component rule outranks it. */
+@media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.mb,.mn,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}

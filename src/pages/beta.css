@@ -1,0 +1,20 @@
+/* /beta/slc-receipts/: the "how far have you watched" picker and the timeline. The timeline's rules are the approved
+   mockup's (v2-design/ui.css, "beta: the receipts timeline"). Inlined into the page by src/build/pages.js. */
+.cut{padding:16px 18px}
+.cut label{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.band>.eyebrow+h2.sec{margin-top:4px}
+.tl{position:relative;display:grid;gap:14px;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--line2)}
+.tl article{position:relative;padding:16px 18px}
+.tl article::before{content:"";position:absolute;left:-22px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl .rowk{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin-top:6px}
+.tl p{font-size:16px;color:var(--mute);margin-top:6px}
+.tl details{border-top:1px solid var(--line);margin-top:12px}
+.tl summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.tl summary::-webkit-details-marker{display:none}
+.tl details p{margin:0 0 8px;font-size:15px}
+.tl details a{font-size:14px;font-weight:600;color:var(--link);display:inline-flex;min-height:44px;align-items:center}
+#status{font-size:14px;font-weight:600;color:var(--mute)}
+#link{margin-top:10px}
+.ends{display:flex;flex-wrap:wrap;gap:4px 14px}

@@ -1,0 +1,34 @@
+<!-- One franchise's guide (/extras/watch/<key>/): 13 pages from this one template. Filled in by src/build/extras.js
+     from what src/build/extras.py works out with main's own rules (scripts/extras/bundle.py). Plain HTML: it loads
+     no script of its own. The page is lit by the show's two colours (class "lit", set on <body>).
+     The words are main's (extras/src/_franchise.html, retired in Phase 4B). Never mocked: built from the approved
+     Neon Night parts (D-26, D-28). -->
+{{head}}
+<body class="lit" style="{{lit}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="wrap top fhero"><p class="eyebrow"><a href="/extras/watch/">Watch guide</a> · {{abbr}}</p>{{badge}}<h1 class="title">Where to start {{short}}.</h1><p class="lede">{{name}} · {{status}}</p></header>
+<div class="wrap"><div class="tiles">{{tiles}}</div></div>
+<section class="band"><div class="wrap duo">{{start}}{{other}}</div></section>
+<section class="band" aria-labelledby="h-eras"><div class="wrap">
+<h2 class="sec" id="h-eras">The eras</h2>
+<ol class="eras">{{eras}}</ol>
+</div></section>
+<section class="band" aria-labelledby="h-seasons"><div class="wrap">
+<h2 class="sec" id="h-seasons">Every season</h2>
+<p class="sub">{{seasons_line}}</p>
+<div class="card tblc"><table class="data"><thead><tr><th scope="col">Season</th><th scope="col">Year</th><th scope="col" class="n">Episodes</th><th scope="col" class="n">Hours</th></tr></thead><tbody>{{rows}}</tbody></table></div>
+</div></section>
+<section class="band" aria-label="Where to watch and what's next"><div class="wrap duo">
+<div class="card box"><p class="lab">Where to stream</p><h2>{{stream}}</h2><p class="note">Every season streams there in the US, per Bravo's Real Housewives page.</p></div>
+<div class="card box"><p class="lab">Next premiere</p><h2>{{next}}</h2>{{next_note}}</div>
+</div></section>
+{{iconic}}
+{{trips}}
+<section class="band"><div class="wrap"><p class="cred">Episode counts from <a href="https://www.tvmaze.com/">TVmaze</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Start-here picks and eras are our own opinions. Next premiere from the Clubhouse Tonight schedule.</p></div></section>
+</main>
+{{footer}}
+</body>
+</html>

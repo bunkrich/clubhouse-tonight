@@ -5,4 +5,5 @@ __pycache__/
 .lighthouseci-reports/
 .screenshots/
 node_modules/
+.parity/
 _public/

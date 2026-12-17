@@ -1,0 +1,148 @@
+{
+ "_about": "When each upcoming fact was last checked, and against what. Key -> [source, YYYY-MM-DD]. Keys: EP|night|show, WWHL|night (airing), WG|night (guests), REUNION|show, PREMIERE|date|show. build.py stamps grid-matched EP/WWHL rows automatically (dated by the grid's read day); everything else is stamped by whoever checks it. check.js enforces the freshness clock and owner sources. 'decisions' holds reasons for diff items deliberately not applied: key|kind -> reason.",
+ "facts": {
+  "EP|2026-12-08|RHONY": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-09|RHOSLC": [
+   "bravo_schedule",
+   "2026-12-09"
+  ],
+  "EP|2026-12-09|Small Town Trouble: Texas": [
+   "bravo_schedule",
+   "2026-12-09"
+  ],
+  "EP|2026-12-10|Southern Charm": [
+   "bravo_schedule",
+   "2026-12-09"
+  ],
+  "EP|2026-12-13|RHOP": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-14|Below Deck": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-15|RHONY": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-16|RHOSLC": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-16|Small Town Trouble: Texas": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-17|Southern Charm": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-20|RHOP": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-21|Below Deck": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "EP|2026-12-30|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "EP|2027-01-06|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "EP|2027-01-13|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "EP|2027-01-19|RHONJ": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "EP|2027-01-20|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "EP|2027-01-27|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "PREMIERE|2026-12-30|Wife Swap: RH Edition": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "PREMIERE|2027-01-19|RHONJ": [
+   "bravo_daily_dish",
+   "2026-12-06"
+  ],
+  "REUNION|RHONY": [
+   "bravo_daily_dish",
+   "2026-12-07"
+  ],
+  "REUNION|RHOSLC": [
+   "bravo_daily_dish",
+   "2026-12-07"
+  ],
+  "WG|2026-12-08": [
+   "interbridge+latenighter+tvpassport",
+   "2026-12-08"
+  ],
+  "WG|2026-12-09": [
+   "interbridge+latenighter",
+   "2026-12-08"
+  ],
+  "WG|2026-12-10": [
+   "interbridge+latenighter",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-08": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-09": [
+   "bravo_schedule",
+   "2026-12-09"
+  ],
+  "WWHL|2026-12-10": [
+   "bravo_schedule",
+   "2026-12-09"
+  ],
+  "WWHL|2026-12-13": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-14": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-15": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-16": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-17": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-20": [
+   "bravo_schedule",
+   "2026-12-08"
+  ],
+  "WWHL|2026-12-21": [
+   "bravo_schedule",
+   "2026-12-08"
+  ]
+ },
+ "decisions": {
+  "EP|2026-12-19|Extra Mile Club|missing_episode": "Unidentified Saturday 10:00 AM program with no synopsis; no Bravo, Peacock or press page found (searched Dec 7), so it can't be confirmed as an in-scope Bravo original series. Left off until Bravo identifies it."
+ }
+}
