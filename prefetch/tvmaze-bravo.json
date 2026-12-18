@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-17T16:52:15+00:00",
+ "read_at": "2026-12-18T11:15:03+00:00",
  "days": [
-  "2026-12-17",
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
@@ -20,40 +19,11 @@
   "2026-12-29",
   "2026-12-30",
   "2026-12-31",
-  "2027-01-01"
+  "2027-01-01",
+  "2027-01-02"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-17",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "Southern Charm",
-   "season": 12,
-   "episode": 6,
-   "title": "Draggin' a Wagon",
-   "url": "https://www.tvmaze.com/episodes/3837828/southern-charm-12x06-draggin-a-wagon"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of New Jersey",
-   "season": 15,
-   "episode": 1,
-   "title": "Episode 1",
-   "url": "https://www.tvmaze.com/episodes/3801567/the-real-housewives-of-new-jersey-15x01-episode-1"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "21:00",
-   "runtime": 30,
-   "show": "Watch What Happens Live",
-   "season": 23,
-   "episode": 205,
-   "title": "Carla Gugino, Regina King",
-   "url": "https://www.tvmaze.com/episodes/3858346/watch-what-happens-live-23x205-carla-gugino-regina-king"
-  },
   {
    "date": "2026-12-20",
    "time": "20:00",
