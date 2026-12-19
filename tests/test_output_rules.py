@@ -1297,9 +1297,15 @@ class N08Events(Home):
 
 class N17JavaScriptOff(Home):
     def row(self, s):
-        """The first episode row of the built page, whole. A page built while its show is on the air marks that row (.onair)."""
-        a, b = [m.start() for m in re.finditer(r'<div class="row[ "]', s)][:2]
-        return s[a:b]
+        """The first episode row of the built page, whole. A page built while its show is on the air marks that row (.onair).
+        Only a row that states facts counts: on a night with nothing new the Tonight card previews the next show in a
+        row of its own (.nxt, no data-facts). The row's end is the next row on the same night, so the cut never takes
+        a whole night with it."""
+        starts = [m.start() for m in re.finditer(r'<div class="row[ "][^>]*\bdata-facts=', s)]
+        for a, b in zip(starts, starts[1:]):
+            if s.find("</article>", a) > b:
+                return s[a:b]
+        self.fail("the built page has no night with two rows in a row")
 
     def test_a_row_missing_from_the_built_page(self):
         with self.home(lambda s: s.replace(self.row(s), "", 1)):
