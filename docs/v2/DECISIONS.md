@@ -641,3 +641,7 @@ These are Claude's calls on things the documents did not settle. R-01 and R-02 c
 
 ### D-45. The menu moves, and its button becomes an X (Dec 16, 2026)
 Brent asked for motion when the menu opens and for the three lines to turn into an X. The sheet's layout moved from `.mn:popover-open` to `.mn` (inside `@supports selector(:popover-open)`) so it can animate out without jumping; only `display` still turns on with `:popover-open`. The button's drawing is now one `<i>` and its two ends instead of an SVG (78 bytes less on every page). Open and close motion is in DESIGN.md section 6; `tests/test_tabs.py` holds it. Not testable here: how Safari on an iPhone draws the exit (it may close the sheet at once); the preview is the check.
+
+### D-47. Bravo's own social posts confirm premiere and reunion dates (Dec 18, 2026)
+
+The Dec 12 deep dive asked whether a post on Bravo's Instagram or X should count as confirmation for premiere dates (Wife Swap S2 and RHONJ S15 sat on "reported" though Bravo itself had announced them). Brent, Dec 18: "we could take that as confirmed too". A post from @bravotv / @BravoTV, read on the account or quoted word for word with a link in a story read that day, is now an owner source (`bravo_social`) for premieres and reunions, beside NBCUniversal's press site, Peacock and Bravo's grid. Fan accounts and paraphrases still only back "rep". Episodes, WWHL airings and guests keep their owners. Logged in `docs/routines/CHANGES.md`.
