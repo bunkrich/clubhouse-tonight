@@ -218,7 +218,8 @@ class Starting(Site):
         """Main's PR 123 (Dec 14, 2026): a message is stored by Netlify and copied to Discord, so "only to Brent" was not true."""
         about = self.page("about.html")
         self.assertIn("<li>Messages sent through the form are stored by the site's host, Netlify, and copied to a private Discord channel that only "
-                      "Brent can see. They are used only to reply or fix the site.</li>", about)
+                      "Brent can see. They are used only to reply or fix the site. Messages are kept until you ask us to delete them. "
+                      "To delete yours, send a request through the same form.</li>", about)
         self.assertNotIn("go only to Brent", about)
 
     def test_every_page_in_the_sitemap_links_the_png_icon(self):
