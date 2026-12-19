@@ -162,7 +162,7 @@
     /* WWHL: only nights Bravo actually lists (WWHL.airings), at Bravo's real airtime. An after-midnight airing stays under the night before. */
     const wwFor = (d, now) => {
       const a = (W.airings || {})[d], g = (W.guests || {})[d], off = (W.off || []).find(o => d >= o[0] && d <= o[1]);
-      if (!a && off) { const wd = dt(d).getUTCDay(); return wd === 5 || wd === 6 ? null : { off: 1, ds: off[2].split(" · ")[0], st: off[3] }; }
+      if (!a && off) { const wd = dt(d).getUTCDay(); return wd === 5 || wd === 6 ? null : { off: 1, ds: off[2].split(" · ")[0], dw: off[2].split(" · ").slice(1).join(" · "), st: off[3] }; }
       if (!a && !g) return null;
       const at = a ? a[1] : "", ad = at.slice(0, 10), t = at.slice(11), late = !!at && ad > d;
       return {
@@ -177,12 +177,17 @@
     const wwName = esc(fn("WWHL") !== "WWHL" ? fn("WWHL") : "Watch What Happens Live with Andy Cohen");
     const guests = w => w.nm ? esc(w.nm) : "Guests not announced yet";
     const wwDone = (w, now) => !!w.t && now >= etMs(w.ad, w.t) + w.mins * 6e4;
-    /* A show that is off this night: a dimmed row with "Off this week" in the time column and no panel (Afterglow step 7).
-       WWHL's break (WWHL.off) keeps its facts; a skipped night from SKIPS is a v2-only line, so it carries no tag. */
-    const offRow = (show, what, facts, st) => `<div class="row off" style="${vars(show)}"${facts ? ' data-facts="off"' : ""}><div class="rb"><span class="tm w"><small>Off this week</small></span>` +
-      `<span class="what"><b>${esc(show)}</b> <span class="et"${facts ? ' data-fact="text"' : ""}>${esc(what)}</span>${st ? (unsure(st) ? tag(st) : `<span class="sr" data-fact="status">${ST[st]}</span>`) : ""}</span></div></div>`;
+    /* A show that is off this night: a dimmed row with "Off this week" in the time column, on two lines (Afterglow step 7).
+       Since Dec 18 (Brent) it opens like every row (an open row shows the whole reason): the show's full name, the rest of WWHL's note and the Show page pill.
+       WWHL's break (WWHL.off) keeps its facts; a skipped night from SKIPS is a v2-only line, so it carries no tags. */
+    const offRow = (show, what, more, facts, st, link) => {
+      const r = row({ kind: "off", state: "off", show, tm: "<small>Off <span>this week</span></small>", word: 1, title: esc(show),
+        sub: `<span class="et"${facts ? ' data-fact="text"' : ""}>${esc(what)}</span>`, pill: st ? (unsure(st) ? tag(st) : `<span class="sr" data-fact="status">${ST[st]}</span>`) : "",
+        panel: full(show) + (more ? `<p>${esc(more)}</p>` : "") + acts(link) });
+      return facts ? r.replace(/ data-fact="(show|full|page)"/g, "") : r.replace(/ data-facts?="[^"]*"/g, "");
+    };
     const wwRow = (w, d, now, tonight) => w.off
-      ? offRow("WWHL", w.ds, 1, w.st)
+      ? offRow("WWHL", w.ds, w.dw, 1, w.st, guestsLink)
       : row({
         kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live, tonight && wwDone(w, now)) : "", word: w.live || (tonight && wwDone(w, now)), state: state(w.live, tonight && wwDone(w, now)), title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? tag(w.gq[0], w.gq[1]) : "",
         panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + (w.when ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
@@ -317,7 +322,7 @@
         } else {
           const eps = E.filter(e => e[0] === d).sort(byTime), w = wwFor(d, now), off = (D.SKIPS || []).filter(k => k[0] === d);
           body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now, !i) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now, !i) : "") +
-            off.map(k => offRow(k[1], k[2].replace(/^[^:]*: */, ""))).join("");
+            off.map(k => offRow(k[1], k[2].replace(/^[^:]*: */, ""), "", 0, "", showLink(k[1]))).join("");
           if (!eps.length && (!w || w.off)) q = quiet(d);
           if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
