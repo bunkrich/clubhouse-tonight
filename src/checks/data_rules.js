@@ -211,9 +211,10 @@ function check(input) {
     let CH = { facts: {}, decisions: {} };
     try { CH = input.checked(); CH.facts = CH.facts || {}; CH.decisions = CH.decisions || {}; } catch (e) { err("C63", "checked.json is missing or unreadable"); }
     const SCHED = new Set(["bravo_schedule", "bravo_schedule_page", "bravo_wwhl_page", "bravo_daily_dish"]);
-    /* Premieres and reunions (D-04 + R-02, Track P1): "ok" only from NBCUniversal's press site (nbcumv), Peacock (peacock) or Bravo's grid
-       (bravo_schedule). The three Bravo-page names stay ONLY so check dates stamped before P1 can run out (14 days at most);
-       the routines no longer open bravotv.com, so nothing new is stamped with them. P3 removes them. */
+    /* Premieres and reunions (D-04 + R-02, Track P1): "ok" only from NBCUniversal's press site (nbcumv), Peacock (peacock), Bravo's grid
+       (bravo_schedule) or, since D-47 (Brent, Dec 18, 2026), a post from Bravo's own Instagram or X account (bravo_social), which stays
+       for good. bravo_daily_dish and bravotv stay ONLY so check dates stamped before P1 can run out (14 days at most);
+       the routines no longer open bravotv.com, so nothing new is stamped with them. P3 removes those two. */
     const NEWS = new Set(["nbcumv", "peacock", "bravo_schedule", "bravo_daily_dish", "bravotv", "bravo_social"]);
     const GUEST = new Set(["bravo_daily_dish", "bravo_wwhl_page", "bravo_wwhl_x", "bravo_social"]);
     const maxAge = (night, kind) => {

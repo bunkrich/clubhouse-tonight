@@ -100,9 +100,14 @@ class PremieresAndReunions(unittest.TestCase):
         ok, out = check(facts(premiere="deadline", reunion="people"), premiere_st="rep", reunion_st="rep")
         self.assertTrue(ok, out)
 
+    def test_bravos_own_social_post_is_an_owner(self):
+        # D-47 (Brent, Dec 18, 2026): a post from Bravo's own Instagram or X account confirms a premiere or reunion date.
+        ok, out = check(facts(premiere="bravo_social", reunion="bravo_social"))
+        self.assertTrue(ok, out)
+
     def test_old_bravo_page_names_still_pass_until_p3(self):
         # R-02: kept only so check dates stamped before P1 can run out. P3 removes them and flips this test.
-        for src in ("bravo_daily_dish", "bravotv", "bravo_social"):
+        for src in ("bravo_daily_dish", "bravotv"):
             ok, out = check(facts(premiere=src, reunion=src))
             self.assertTrue(ok, f"{src}: {out}")
 
