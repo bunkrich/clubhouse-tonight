@@ -1297,9 +1297,11 @@ class N08Events(Home):
 
 class N17JavaScriptOff(Home):
     def row(self, s):
-        """The first episode row of the built page, whole. A page built while its show is on the air marks that row (.onair)."""
-        a, b = [m.start() for m in re.finditer(r'<div class="row[ "]', s)][:2]
-        return s[a:b]
+        """The first episode row of the built page, whole. A page built while its show is on the air marks that row (.onair).
+        A quiet night's Tonight card opens with its next-up row, which states no facts, so the row must carry data-facts="ep"."""
+        starts = [m.start() for m in re.finditer(r'<div class="row[ "]', s)]
+        a = next(i for i in starts if s.startswith('data-facts="ep"', s.index('data-facts=', i)) and s.index('data-facts=', i) < s.index('>', i))
+        return s[a:next(i for i in starts if i > a)]
 
     def test_a_row_missing_from_the_built_page(self):
         with self.home(lambda s: s.replace(self.row(s), "", 1)):
