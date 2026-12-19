@@ -149,6 +149,9 @@ class OffAndHolidays(unittest.TestCase):
         self.assertEqual(off.one("b").text, "Southern Charm")
         self.assertEqual(off.one(".et").text, "no new episode tonight", "the reason, without its label")
         self.assertIsNone(off.get("data-facts"))
+        self.assertEqual(off.one("small span").text, "this week", "two lines: Off, then this week")
+        self.assertEqual(off.one("button").get("aria-expanded"), "false", "it opens like every row")
+        self.assertIsNotNone(off.one(".panel"), "a panel, for the Show page pill when the show has a page")
 
     def test_wwhl_off_keeps_its_facts(self):
         off = [[NIGHT, NIGHT, "Off for the holiday · back next week", "ok"]]
@@ -158,6 +161,8 @@ class OffAndHolidays(unittest.TestCase):
         self.assertEqual(r.one('[data-fact="text"]').text, "Off for the holiday")
         self.assertEqual(r.one('[data-fact="status"]').text, "Confirmed")
         self.assertIn("sr", classes(r.one('[data-fact="status"]')), "a confirmed row carries no visible tag")
+        self.assertEqual(r.one(".panel a.txt").get("href"), "/wwhl", "it opens to the Show page pill")
+        self.assertEqual(r.all(".panel p")[-1].text, "back next week", "the rest of the note")
 
     def test_a_holiday_names_itself_and_links_the_holiday_page(self):
         c = card(drawn("15:00", "2026-12-24", eps=[], nights=("2026-12-24",), ww={"2026-12-24": None}, listed="2026-12-31"), "2026-12-24")
