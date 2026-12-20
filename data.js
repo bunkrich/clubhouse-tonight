@@ -13,8 +13,8 @@
    and whenitsout for later nights ("li" until Bravo confirms). To get bravotv.com/schedule as a search result, search
    "Bravo TV schedule today what's on Bravo tonight listings bravotv.com/schedule". Peacock links: search "peacocktv.com <show>
    season <N>", fetch that season page and copy each episode link exactly as it appears. Times are written "8:00 PM". */
-const UPDATED = "2026-12-19";
-const TBA_CHECK = {date:"2026-12-19", sources:["Bravo schedule (prefetch grid read 2026-12-19 11:14 UTC)","TVmaze Bravo listing (prefetch)","Rotten Tomatoes WWHL season 23 page","Peacock WWHL season 23 search","WWHL guest searches (LateNighter, Interbridge; no Dec 20-21 lineup found)"], note:"Every episode in the next 7 nights has a Bravo airtime. Dec 20 and Dec 21 WWHL guests not published by any source yet (Rotten Tomatoes lists E207 Dec 20 and E208 Dec 21 with no guests; TVmaze lists no WWHL in its window)."};
+const UPDATED = "2026-12-20";
+const TBA_CHECK = {date:"2026-12-20", sources:["Bravo schedule (prefetch grid read 2026-12-20 11:14 UTC)","TVmaze Bravo listing (prefetch)","Rotten Tomatoes WWHL season 23 page","WWHL guest searches (LateNighter, Interbridge, TV Buzz Daily, Seat42F; no Dec 20-21 pages returned)"], note:"Dec 20 and Dec 21 WWHL guests found (TVmaze and Rotten Tomatoes agree). Bravo's grid lists no new WWHL Dec 22 to Jan 2, and every episode in the next 7 nights has a time."};
 const LISTED_THROUGH = "2027-01-02";
 const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-30","Small Town Trouble: Texas","Wife Swap S2 premieres in the 9:00 PM slot; Bravo's grid lists no new Small Town Trouble that night"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
@@ -87,7 +87,8 @@ const WWHL = { /* Watch What Happens Live. Bravo moves its airtime night to nigh
   },
   guests:{ /* viewing night "YYYY-MM-DD":["Guest & Guest","st"]. Guests are confirmed separately from airtimes. */
     "2026-12-13":["CJ Perry & Sherri Shepherd","ok"],"2026-12-14":["Julianne Moore & Jesse Eisenberg","ok"],
-    "2026-12-15":["Matt Rogers & Carole Radziwill","ok"],"2026-12-16":["Ashe & Heather Gay","ok"],"2026-12-17":["Carla Gugino & Regina King","chk"]
+    "2026-12-15":["Matt Rogers & Carole Radziwill","ok"],"2026-12-16":["Ashe & Heather Gay","ok"],"2026-12-17":["Carla Gugino & Regina King","chk"],
+    "2026-12-20":["Monique Samuels & Courtney Ajin\u00e7a","li"],"2026-12-21":["Kaylee Brown & Alex Wright","li"]
   }
 };
 const HISTORY = [ /* past premieres, newest first: date, show, season, night/time, source */
@@ -109,7 +110,7 @@ const HISTORY = [ /* past premieres, newest first: date, show, season, night/tim
 ];
 const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis (optional), Peacock: early drop date, or "streaming" if already on Peacock before the Bravo airing, or null (= next day 6 AM), Peacock episode URL (optional), runtime in minutes from Bravo's grid (optional; default 60) */
   ["2026-12-13","20:00","RHOP","S11 E10 \u00b7 Proud Mother","ok","Karen finally faces Wendy's mom at Gizelle's Sorori-tea, the group celebrates DC Pride, and Tia tells her mother what's been bothering her about their relationship.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/11/episodes/proud-mother-episode-10/963464a9-2a4b-35c9-a71c-5dd8712a8d9b",90],
-  ["2026-12-14","20:00","Below Deck","S13 E10 \u00b7 Nauti Boys","ok","Captain Kerry weighs what to do after learning secrets were leaked, Rainbeau feels left out on the crew's day off, and Alex upsets Jessenia."],
+  ["2026-12-14","20:00","Below Deck","S13 E10 \u00b7 Nauti Boys","ok","Captain Kerry weighs what to do after learning secrets were leaked, Rainbeau feels left out on the crew's day off, and Alex upsets Jessenia.",null,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/nauti-boys-episode-10/6fb0aa25-73b2-34b6-bb2a-aa903dd1fad8"],
   ["2026-12-15","20:00","RHONY","S16 E14 \u00b7 The Princess And The Private Plane","ok","Hailey's Martha's Vineyard bonding trip starts badly when Daisy flies herself, Erin and Carole there privately; Erika apologizes to Daisy but isn't happy with the apology she gets back, and Carole returns to the island for the first time since losing her husband.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episodes/the-princess-and-the-private-plane-episode-14/b24b330d-3c6e-36d9-b085-995909f6ea6b",90],
   ["2026-12-16","20:00","RHOSLC","S7 E14 \u00b7 Roast Redux","ok","On the last day in Maui the group splits up and rehashes the roast, news about someone's marriage surfaces, and a rebuttal at the luau reopens old wounds.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7/episodes/roast-redux-episode-14/db6b3005-640c-3adb-8266-03dfd9d2ed6b"],
   ["2026-12-16","21:00","Small Town Trouble: Texas","S1 E5 \u00b7 Stand By Your Woman","ok","A heated dinner in Fredericksburg turns Aaryn against Annari until their relationship takes a surprise turn, Hailey and Gabby start doubting their friendship with Aaryn, and Alli's housewarming sets up another clash.",null,"https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episodes/stand-by-your-woman-episode-5/b6ee8af2-c86a-381f-b4d6-2ed7b95074e1",75],
@@ -167,12 +168,12 @@ const CHANGES = [ /* logged, change (may use <b>), status, source URL */
   ["Nov 28","<b>Southern Charm</b> Ep. 5 \u201cReady, Aim, Blame\u201d listed for Thu Dec 10; airtime not confirmed yet","li","https://epguides.com/SouthernCharm/"],
 ];
 const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD). Remove an item the day it premieres and add it to HISTORY. check.js fails the build if any item is unverified for 7+ days. */
-  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-19"],
-  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-19"],
-  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-19"],
-  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-19"],
-  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-19"],
-  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24 (no new Southern Charm) and a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL listed Dec 22\u2013Jan 2; New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-19"]
+  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
+  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
+  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
+  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-20"],
+  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-20"],
+  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24 (no new Southern Charm) and a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL listed Dec 22\u2013Jan 2; New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-20"]
 ];
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],
