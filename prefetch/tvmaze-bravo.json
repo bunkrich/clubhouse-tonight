@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-19T18:39:51+00:00",
+ "read_at": "2026-12-20T11:14:42+00:00",
  "days": [
-  "2026-12-19",
   "2026-12-20",
   "2026-12-21",
   "2026-12-22",
@@ -20,7 +19,8 @@
   "2026-12-31",
   "2027-01-01",
   "2027-01-02",
-  "2027-01-03"
+  "2027-01-03",
+  "2027-01-04"
  ],
  "days_ok": 16,
  "rows": [
@@ -35,6 +35,16 @@
    "url": "https://www.tvmaze.com/episodes/3837829/the-real-housewives-of-potomac-11x11-glitch-please"
   },
   {
+   "date": "2026-12-20",
+   "time": "21:00",
+   "runtime": 30,
+   "show": "Watch What Happens Live",
+   "season": 23,
+   "episode": 206,
+   "title": "Monique Samuels and Courtney Ajinca",
+   "url": "https://www.tvmaze.com/episodes/3868801/watch-what-happens-live-23x206-monique-samuels-and-courtney-ajinca"
+  },
+  {
    "date": "2026-12-21",
    "time": "20:00",
    "runtime": 60,
@@ -43,6 +53,16 @@
    "episode": 11,
    "title": "New Sheriff on Deck",
    "url": "https://www.tvmaze.com/episodes/3848579/below-deck-13x11-new-sheriff-on-deck"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "21:00",
+   "runtime": 30,
+   "show": "Watch What Happens Live",
+   "season": 23,
+   "episode": 207,
+   "title": "Kaylee Brown and Alex Wright *Virtual",
+   "url": "https://www.tvmaze.com/episodes/3868802/watch-what-happens-live-23x207-kaylee-brown-and-alex-wright-virtual"
   },
   {
    "date": "2026-12-22",
@@ -131,8 +151,8 @@
    "show": "Wife Swap: The Real Housewives Edition",
    "season": 2,
    "episode": 1,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3825305/wife-swap-the-real-housewives-edition-2x01-tba"
+   "title": "Nine Kids and a Baby Gorgeous",
+   "url": "https://www.tvmaze.com/episodes/3825305/wife-swap-the-real-housewives-edition-2x01-nine-kids-and-a-baby-gorgeous"
   },
   {
    "date": "2026-12-30",
@@ -141,8 +161,8 @@
    "show": "Wife Swap: The Real Housewives Edition",
    "season": 2,
    "episode": 2,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3825306/wife-swap-the-real-housewives-edition-2x02-tba"
+   "title": "Mommy Cheerest",
+   "url": "https://www.tvmaze.com/episodes/3825306/wife-swap-the-real-housewives-edition-2x02-mommy-cheerest"
   },
   {
    "date": "2026-12-31",
@@ -173,6 +193,16 @@
    "episode": 1,
    "title": "Episode 1",
    "url": "https://www.tvmaze.com/episodes/3801686/married-to-medicine-13x01-episode-1"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "Below Deck",
+   "season": 13,
+   "episode": 13,
+   "title": "Grill or Be Grilled",
+   "url": "https://www.tvmaze.com/episodes/3866208/below-deck-13x13-grill-or-be-grilled"
   }
  ]
 }
