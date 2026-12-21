@@ -1,3 +1,4 @@
 run_at,outcome,franchises_checked,seasons_added,episodes_added,counts_changed,partial_cleared,stale_peacock_links,broken_refs,conflicts_found,conflicts_open,validation_errors,needs_brent,pr
 2026-12-09T10:52-05:00,partial,13,0,2185,3,0,0,0,1,1,0,PR creation refused; data is on branch extras-refresh/2026-12-09-48341540573,
 2026-12-15T07:00-05:00,ok,13,0,1,1,0,0,0,1,1,0,,https://github.com/bunkrich/clubhouse-tonight/pull/138
+2026-12-21T17:36-05:00,ok,13,0,2,2,0,0,0,0,1,0,,https://github.com/bunkrich/clubhouse-tonight/pull/164
