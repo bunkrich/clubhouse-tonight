@@ -552,7 +552,7 @@ class About(Site):
         cls.plain = visit("about.html", """[
           ["load", function(){}, %s],
           ["the TikTok link", function(){tap('#main a[href*="tiktok.com"]')}, null, sent],
-          ["the GitHub link", function(){tap('#how a[href*="github.com"]')}, null, sent],
+          ["the creator's link", function(){tap('#main a[href="https://bunkrich.com"]')}, null, sent],
           ["back to tonight's schedule", function(){tap('.eyebrow a')}, null, sent],
           ["two seconds after the page opened", function(){}, null, function(){return performance.now()>2200}]
         ]""" % cls.STATE)
@@ -565,8 +565,12 @@ class About(Site):
         self.assertEqual(taps(self.plain["the TikTok link"]), [["tiktok_click", None]])
 
     def test_the_other_links_report_as_on_every_v2_page(self):
-        self.assertEqual(taps(self.plain["the GitHub link"]), [["outbound", {"host": "github.com", "area": "how"}]])
+        self.assertEqual(taps(self.plain["the creator's link"]), [["outbound", {"host": "bunkrich.com", "area": "page"}]])
         self.assertEqual(taps(self.plain["back to tonight's schedule"]), [["nav", {"to": "/"}]])
+
+    def test_the_page_does_not_link_to_the_code_repository(self):
+        """The repo is going private (Brent, Dec 20, 2026): a link to it would be a dead end for visitors."""
+        self.assertNotIn("github.com", self.page("about.html"))
 
     def test_a_plain_visit_shows_the_form_and_never_sends_contact_sent(self):
         self.assertEqual(json.loads(self.plain["load"]["note"]), {"sent": False, "form": "grid", "note": "none", "trap": True})
