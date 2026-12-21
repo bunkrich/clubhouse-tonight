@@ -159,7 +159,7 @@ class InABrowser(unittest.TestCase):
     def test_their_rows_have_more_room_than_the_tonight_cards_which_is_unchanged(self):
         s = self.look(393)
         self.assertTrue(s["nowBig"], "the fixture's Tonight card has the tall rows")
-        self.assertEqual(s["nowPad"], "14px 12px 14px 16px")
+        self.assertEqual(s["nowPad"], "16px 12px 16px 56px")   # the day-of card (D-48): the glyph sits in the left padding
         self.assertEqual(s["nextPad"], "17px 14px 17px 18px")
 
     def test_every_heading_lines_up_with_its_cards_outer_edge(self):
