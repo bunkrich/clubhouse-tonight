@@ -202,7 +202,8 @@ class TheStyles(unittest.TestCase):
         r = self.rule(".mb")
         for part in ("width:44px", "height:44px", "margin-left:auto", "border-radius:99px", "background:var(--card2)", "backdrop-filter:"):
             self.assertIn(part, r)
-        self.assertIn("@media (min-width:900px){.mb{width:auto;padding:0 16px 0 13px}.mb span{display:inline}}", self.kit, "the word Menu beside the lines from 900 px")
+        self.assertNotIn(".mb span", self.kit, "the lines alone at every width (D-47)")
+        self.assertNotIn("<span>Menu</span>", read("src", "build", "page.js"))
 
     def test_the_sheet_is_glass_hung_under_the_button(self):
         r = self.rule(".mn")
@@ -278,7 +279,7 @@ MEASURE = """function(){
   function r(e){var x=e.getBoundingClientRect();return [Math.round(x.left),Math.round(x.top),Math.round(x.right),Math.round(x.bottom)]}
   var seen=[].filter.call(m.querySelectorAll("a"),function(a){return a.getBoundingClientRect().height>0});
   return JSON.stringify({w:W.innerWidth,h:W.innerHeight,sideways:D.documentElement.scrollWidth>W.innerWidth,bar:r(D.querySelector(".bar")),btn:r(b),seg:r(D.querySelector(".bar .seg")),
-    word:W.getComputedStyle(b.querySelector("span")).display,open:m.matches(":popover-open"),sheet:r(m),
+    word:b.textContent.trim()||"none",open:m.matches(":popover-open"),sheet:r(m),
     links:seen.map(function(a){var x=a.getBoundingClientRect();return [a.textContent,Math.round(x.width),Math.round(x.height),Math.round(x.right)]}),
     icon:seen.length?W.getComputedStyle(seen[0],"::before").content:null,
     week:Math.round(D.getElementById("week").getBoundingClientRect().top),hash:W.location.hash})}"""
@@ -360,11 +361,11 @@ class InABrowser(unittest.TestCase):
             self.assertGreaterEqual(s["week"], s["bar"][3], width)
             self.assertLess(s["week"] - s["bar"][3], 40, width)
 
-    def test_on_a_wide_screen_the_button_says_menu_and_the_sheet_drops_under_it(self):
+    def test_on_a_wide_screen_the_button_is_still_the_lines_and_the_sheet_drops_under_it(self):
         s = self.look(1180)
         lo, m = s["loaded"], s["open"]
         self.assertEqual((lo["w"], lo["sideways"]), (1180, False))
-        self.assertNotEqual(lo["word"], "none", "the word Menu shows beside the lines")
+        self.assertEqual(lo["word"], "none", "no word beside the lines (D-47)")
         self.assertTrue(m["open"])
         self.assertGreaterEqual(m["sheet"][1], m["bar"][3])
         self.assertLess(m["sheet"][1] - m["bar"][3], 20)

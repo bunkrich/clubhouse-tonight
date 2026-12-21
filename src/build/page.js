@@ -29,7 +29,7 @@ function header(o) {
   const cur = t => o.at === t[1] || t[3] && t[3] === o.page || o.home && t[1] === "/" ? ' aria-current="page"' : t[3] && t[3] === o.area ? ' aria-current="true"' : "";
   const list = MENU.map(g => `<p>${g[0]}</p><ul>${g[1].map(t => `<li><a href="${here(t[1], o.home)}" style="--i:${t[2]}"${cur(t)}>${t[0]}</a></li>`).join("")}</ul>`).join("");
   return `<header class="bar"><div class="wrap${o.wide ? " wide" : ""} bar-in"><a class="brand" href="/" aria-label="Clubhouse Tonight home" data-track="nav"><i aria-hidden="true"></i>Clubhouse <b>Tonight</b></a>` +
-    `${o.end || ""}<button class="mb" popovertarget="nav" aria-label="Menu">${BARS}<span>Menu</span></button><nav class="mn" id="nav" popover aria-label="Site">${list}</nav></div></header>`;
+    `${o.end || ""}<button class="mb" popovertarget="nav" aria-label="Menu">${BARS}</button><nav class="mn" id="nav" popover aria-label="Site">${list}</nav></div></header>`;
 }
 
 /** The footer. data-nosnippet keeps it out of search snippets (check N22). o is accepted for the callers' sake (wide: the

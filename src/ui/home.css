@@ -248,7 +248,6 @@ span.dot{display:none}                                        /* the " · " betw
    full strength. Aired (Tonight card only): wash, icon and bar dim, "Aired" in the time's place. The time stays in the
    page for screen readers. A night a show is off: a dimmed row, "Off this week". The quiet card: the next new episode. */
 .row:is(.onair,.aired) .tm>[data-fact=time]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.row.onair{--ws:40%;border-color:color-mix(in srgb,var(--c1) 75%,transparent)}
 .row.onair .si{animation:ipulse 2.4s ease-in-out infinite}
 @keyframes ipulse{50%{scale:1.12}}
 .glow:has(.row.onair)::before{opacity:1}
@@ -317,10 +316,10 @@ h3:has(.go)::after{content:"›"/"";color:var(--mute);margin:0 -9px 0 -5px}
 .pl small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
 .pl b{padding-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .folds .ep .txt{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}   /* a link on a wash is ink, like a row's Show page pill (step 5): teal measured 3.7 to 1 on RHONY's light wash */
-/* On the radar and Reunions (Brent's pick, Option A, Dec 15, D-45): a plain card, the show's icon white on a 52 px tile in its
-   two colours, the status at the right, the source quieter but still an underlined link */
-:is(#s-radar,#s-reunion) .sc{grid-template-columns:52px minmax(0,1fr);column-gap:14px;background:var(--card2)}
-:is(#s-radar,#s-reunion) .sc>.si{width:52px;height:52px;margin:0;padding:13px;border-radius:16px;stroke:#fff;stroke-width:1.7;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px -6px var(--c1)}
+/* On the radar and Reunions (D-45, glyph only since Dec 20): a plain card led by the show's icon alone, in its colour, with no
+   tile and no glow; the status at the right, the source quieter but still an underlined link */
+:is(#s-radar,#s-reunion) .sc{grid-template-columns:28px minmax(0,1fr);column-gap:14px;background:var(--card2)}
+:is(#s-radar,#s-reunion) .sc>.si{width:28px;height:28px;margin:1px 0 0;filter:none}
 :is(#s-radar,#s-reunion) .sc p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--mute)}
 :is(#s-radar,#s-reunion) .sc .txt{font-size:13px;color:var(--mute)}
 /* The Tonight card's rows: the wash drifts slowly (the rules' motion list). Only light moves; reduced motion stops it. */

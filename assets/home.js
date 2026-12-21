@@ -101,10 +101,11 @@ const aired = (e, now) => !!e[1] && now >= etMs(e[0], e[1]) + runtime(e) * 6e4;
 const state = (live, done) => live ? "onair" : done ? "aired" : "";
 const code = e => e[2] + " " + e[3].split(" · ")[0];
 const syn = e => e[5] ? `<p data-fact="syn">${esc(e[5])}</p>` : "";
-const epRow = (e, now, tonight) => { const live = onNow(e, now), done = tonight && aired(e, now); return row({
+const airedAt = (d, t) => `<span data-fact="at">Aired on Bravo ${dow(d)} ${t12(t)} ET</span>`;
+const epRow = (e, now, tonight) => { const live = onNow(e, now), past = aired(e, now), done = tonight && past; return row({
 kind: "ep", show: e[2], tm: tm(e[1], "", live, done), word: !e[1] || live || done, state: state(live, done), title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: tag(e[4]),
 panel: full(e[2]) + syn(e) + why(e[4]) +
-facts(`<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${okPill(e[4])}`) +
+facts(`${past ? airedAt(e[0], e[1]) : `<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>`}${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${past ? "" : okPill(e[4])}`) +
 acts(pk(e[0], e[2], e[6], e[7], code(e), now) + showLink(e[2])),
 }); };
 const wwFor = (d, now) => {
@@ -124,18 +125,18 @@ const guests = w => w.nm ? esc(w.nm) : "Guests not announced yet";
 const wwDone = (w, now) => !!w.t && now >= etMs(w.ad, w.t) + w.mins * 6e4;
 const offRow = (show, what, facts, st) => `<div class="row off" style="${vars(show)}"${facts ? ' data-facts="off"' : ""}><div class="rb"><span class="tm w"><small>Off this week</small></span>` +
 `<span class="what"><b>${esc(show)}</b> <span class="et"${facts ? ' data-fact="text"' : ""}>${esc(what)}</span>${st ? (unsure(st) ? tag(st) : `<span class="sr" data-fact="status">${ST[st]}</span>`) : ""}</span></div></div>`;
-const wwRow = (w, d, now, tonight) => w.off
+const wwRow = (w, d, now, tonight, past = !w.off && wwDone(w, now)) => w.off
 ? offRow("WWHL", w.ds, 1, w.st)
 : row({
 kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live, tonight && wwDone(w, now)) : "", word: w.live || (tonight && wwDone(w, now)), state: state(w.live, tonight && wwDone(w, now)), title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? tag(w.gq[0], w.gq[1]) : "",
-panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + (w.when ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
-facts((w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
+panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + (w.when && !past ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
+facts(past ? airedAt(w.ad, w.t) : (w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
 acts(pk(d, "WWHL", "", "", "WWHL, " + dmd(d), now) + guestsLink),
 });
 const asFor = (d, eps, now) => D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show)).map(a => ({
 t: a.time, html: row({
 kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: line("Online only · BravoTV.com + YouTube"), pill: tag(a.st),
-panel: facts(okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
+panel: facts(now >= etMs(d, a.time) + 30 * 6e4 ? "" : okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
 }),
 }));
 const pkRow = (e, now) => {
@@ -148,10 +149,12 @@ acts(pkStatus(live, peacockUrl(e[2], e[7]), drop, code(e)) + showLink(e[2])),
 });
 };
 const wwPkRow = (w, d, now) => {
-const live = isLive(d, now);
+const live = isLive(d, now), past = wwDone(w, now);
 return row({
 kind: "ww", show: "WWHL", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? tag(w.gq[0], w.gq[1]) : "",
-panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + facts(w.st && !w.gq ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
+panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") +
+(w.t ? gd(`<span data-fact="aired">${past ? "Aired" : "Airs"} on Bravo ${dow(w.ad)} ${t12(w.t)} ET</span>`) : "") +
+facts(w.st && !w.gq && !past ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
 });
 };
 const asPkRows = (d, now) => D.AFTERSHOWS.filter(a => a.on && a.pk && E.some(e => e[2] === a.show && e[0] === addDays(d, -1))).map(a => {
