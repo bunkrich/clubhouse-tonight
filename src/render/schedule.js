@@ -138,7 +138,7 @@
       const id = "p" + (++rid), long = o.title.replace(/&[^;]+;/g, "x").length > 20;
       return `<div class="row${o.state ? " " + o.state : ""}" style="${vars(o.show)}" data-facts="${o.kind}"><button type="button" aria-expanded="false" aria-controls="${id}" data-track="row_open">` +
         (o.tm == null ? icon(o.show) : `<span class="tm${o.word ? " w" : ""}">${icon(o.show)}${o.tm}</span>`) +
-        `<span class="what"><b${long ? ' class="ln"' : ""} data-fact="show">${o.title}</b> <span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}</span>${CHEV}</button>` +
+        `<span class="what"><b${long ? ' class="ln"' : ""} data-fact="show">${o.title}</b> <span class="s"${o.sub2 ? ` data-fact="${o.sub2}"` : ""}>${o.sub}</span>${o.pill || ""}${o.pv ? `<span class="pv" aria-hidden="true">${o.pv}</span>` : ""}</span>${CHEV}</button>` +
         `<div class="panel" id="${id}">${o.panel}</div></div>`;
     };
 
@@ -153,10 +153,16 @@
     const syn = e => e[5] ? `<p data-fact="syn">${esc(e[5])}</p>` : "";
 
     // ---- Bravo view rows ----
-    const epRow = (e, now, tonight) => { const live = onNow(e, now), done = tonight && aired(e, now); return row({
+    /* Once a row has aired, on any night, its panel says so ("Aired on Bravo Tue 8:00 PM ET") and drops the Confirmed pill:
+       it happened (Brent, Dec 20). A press report or disagreeing sources keep their tag. */
+    const airedAt = (d, t) => `<span data-fact="at">Aired on Bravo ${dow(d)} ${t12(t)} ET</span>`;
+    const epRow = (e, now, tonight) => { const live = onNow(e, now), past = aired(e, now), done = tonight && past; return row({
       kind: "ep", show: e[2], tm: tm(e[1], "", live, done), word: !e[1] || live || done, state: state(live, done), title: esc(e[2]), sub: epLine(e[3]), sub2: "desc", pill: tag(e[4]),
+      /* the day-of card (Brent, Dec 21): on a phone the Tonight card shows each episode's summary under its title, shut. The panel
+         still holds it for screen readers, so this copy is hidden from them */
+      pv: tonight && e[5] ? esc(e[5]) : "",
       panel: full(e[2]) + syn(e) + why(e[4]) +
-        facts(`<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${okPill(e[4])}`) +
+        facts(`${past ? airedAt(e[0], e[1]) : `<span data-fact="at">${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>`}${e[6] === "streaming" ? '<span data-fact="already">Already on Peacock</span>' : ""}${past ? "" : okPill(e[4])}`) +
         acts(pk(e[0], e[2], e[6], e[7], code(e), now) + showLink(e[2])),
     }); };
     /* WWHL: only nights Bravo actually lists (WWHL.airings), at Bravo's real airtime. An after-midnight airing stays under the night before. */
@@ -181,19 +187,19 @@
        WWHL's break (WWHL.off) keeps its facts; a skipped night from SKIPS is a v2-only line, so it carries no tag. */
     const offRow = (show, what, facts, st) => `<div class="row off" style="${vars(show)}"${facts ? ' data-facts="off"' : ""}><div class="rb"><span class="tm w"><small>Off this week</small></span>` +
       `<span class="what"><b>${esc(show)}</b> <span class="et"${facts ? ' data-fact="text"' : ""}>${esc(what)}</span>${st ? (unsure(st) ? tag(st) : `<span class="sr" data-fact="status">${ST[st]}</span>`) : ""}</span></div></div>`;
-    const wwRow = (w, d, now, tonight) => w.off
+    const wwRow = (w, d, now, tonight, past = !w.off && wwDone(w, now)) => w.off
       ? offRow("WWHL", w.ds, 1, w.st)
       : row({
         kind: "ww", show: "WWHL", tm: w.t ? tm(w.t, w.late ? "late night" : "", w.live, tonight && wwDone(w, now)) : "", word: w.live || (tonight && wwDone(w, now)), state: state(w.live, tonight && wwDone(w, now)), title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? tag(w.gq[0], w.gq[1]) : "",
-        panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + (w.when ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
-          facts((w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
+        panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + (w.when && !past ? `<p data-fact="when">${esc(w.when)}</p>` : "") +
+          facts(past ? airedAt(w.ad, w.t) : (w.when ? "" : `<span data-fact="at">${dmd(d)}${w.t ? " · " + t12(w.t) + " ET" : ""}</span>`) + (w.st && !w.gq ? pill(w.st) : "")) +
           acts(pk(d, "WWHL", "", "", "WWHL, " + dmd(d), now) + guestsLink),
       });
     /* After Show rows: the same night as a new episode of that show */
     const asFor = (d, eps, now) => D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show)).map(a => ({
       t: a.time, html: row({
         kind: "as", show: a.show, tm: tm(a.time, "online"), title: esc(a.show) + " After Show", sub: line("Online only · BravoTV.com + YouTube"), pill: tag(a.st),
-        panel: facts(okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
+        panel: facts(now >= etMs(d, a.time) + 30 * 6e4 ? "" : okPill(a.st)) + acts((a.pk && a.pkurl ? pk(d, a.show, null, a.pkurl, a.show + " After Show", now) : "") + `<a class="txt" href="${esc(a.url)}" data-fact="online">Watch online</a>`),
       }),
     }));
 
@@ -207,11 +213,14 @@
           acts(pkStatus(live, peacockUrl(e[2], e[7]), drop, code(e)) + showLink(e[2])),
       });
     };
+    /* like an episode's Peacock row, WWHL says when it aired on Bravo (or airs), and drops the Confirmed pill once it has */
     const wwPkRow = (w, d, now) => {
-      const live = isLive(d, now);
+      const live = isLive(d, now), past = wwDone(w, now);
       return row({
         kind: "ww", show: "WWHL", title: "WWHL", sub: line(guests(w)), sub2: "guests", pill: w.gq ? tag(w.gq[0], w.gq[1]) : "",
-        panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") + facts(w.st && !w.gq ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
+        panel: `<p class="full">${wwName}</p>` + (w.gq ? why(w.gq[0]) : "") +
+          (w.t ? gd(`<span data-fact="aired">${past ? "Aired" : "Airs"} on Bravo ${dow(w.ad)} ${t12(w.t)} ET</span>`) : "") +
+          facts(w.st && !w.gq && !past ? pill(w.st) : "") + acts(pkStatus(live, W.peacock, d, "WWHL, " + dmd(addDays(d, -1))) + guestsLink),
       });
     };
     const asPkRows = (d, now) => D.AFTERSHOWS.filter(a => a.on && a.pk && E.some(e => e[2] === a.show && e[0] === addDays(d, -1))).map(a => {
@@ -325,7 +334,7 @@
         // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
         const big = !i && body && (body.match(/class="row"/g) || []).length < 4;
         const look = i ? "" : tone(showsOn(d, pk7, now));
-        out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
+        out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" + (pk7 ? "" : " do") : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
           (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? `<span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
           `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span>${!i && !pk7 && look ? '<span class="tp" id="tp" hidden></span>' : hol ? `<span class="tp hol">${hol}</span>` : ""}</header>${body}${extra}` +
           (look ? '<span class="tg" aria-hidden="true"></span>' : "") + `</article>` + (i ? "" : strip(t0, pk7, now, look));

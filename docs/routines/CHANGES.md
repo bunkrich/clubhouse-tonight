@@ -223,7 +223,7 @@ only lines that name files or steps v2 removed; every other word of `daily.md` a
 Tested on Dec 13 against a v2 build: the new check command, copied from `daily.md` exactly, prints "ok", and a page with a
 broken data block makes it fail. The scheduled-task prompts don't change.
 
-## Bravo's own social posts confirm premieres and reunions (D-47, Dec 18, 2026)
+## Bravo's own social posts confirm premieres and reunions (D-49, Dec 18, 2026)
 
 Brent, Dec 18, 2026, answering the Dec 12 deep dive's question: "we could take that as confirmed too".
 

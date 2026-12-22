@@ -101,7 +101,7 @@ class PremieresAndReunions(unittest.TestCase):
         self.assertTrue(ok, out)
 
     def test_bravos_own_social_post_is_an_owner(self):
-        # D-47 (Brent, Dec 18, 2026): a post from Bravo's own Instagram or X account confirms a premiere or reunion date.
+        # D-49 (Brent, Dec 18, 2026): a post from Bravo's own Instagram or X account confirms a premiere or reunion date.
         ok, out = check(facts(premiere="bravo_social", reunion="bravo_social"))
         self.assertTrue(ok, out)
 
