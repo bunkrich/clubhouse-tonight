@@ -1,37 +1,33 @@
 {
  "_about": "When each upcoming fact was last checked, and against what. Key -> [source, YYYY-MM-DD]. Keys: EP|night|show, WWHL|night (airing), WG|night (guests), REUNION|show, PREMIERE|date|show. build.py stamps grid-matched EP/WWHL rows automatically (dated by the grid's read day); everything else is stamped by whoever checks it. check.js enforces the freshness clock and owner sources. 'decisions' holds reasons for diff items deliberately not applied: key|kind -> reason.",
  "facts": {
-  "EP|2026-12-21|Below Deck": [
-   "bravo_schedule",
-   "2026-12-21"
-  ],
   "EP|2026-12-22|RHONY": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-23|RHOSLC": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-23|Small Town Trouble: Texas": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-28|Below Deck": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-29|RHONY": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-30|RHOSLC": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
    "entertainmentnow",
@@ -67,15 +63,7 @@
   ],
   "REUNION|RHOSLC": [
    "entertainmentnow",
-   "2026-12-19"
-  ],
-  "WG|2026-12-21": [
-   "tvmaze+interbridge",
-   "2026-12-21"
-  ],
-  "WWHL|2026-12-21": [
-   "bravo_schedule",
-   "2026-12-21"
+   "2026-12-22"
   ]
  },
  "decisions": {}

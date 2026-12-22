@@ -8,4 +8,4 @@
 All times Eastern. New episodes usually hit Peacock at 6 AM ET the morning after.
 † From TV listings or press; not yet confirmed by Bravo.
 
-^(Schedule via) [^(Clubhouse Tonight)](https://clubhousetonight.com/wwhl) ^(· free, fan-made, updated daily · Dec 21)
+^(Schedule via) [^(Clubhouse Tonight)](https://clubhousetonight.com/wwhl) ^(· free, fan-made, updated daily · Dec 22)
