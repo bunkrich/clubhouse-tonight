@@ -145,14 +145,16 @@ class TheRadarAndReunions(unittest.TestCase):
         self.assertIn("color:var(--ink)", rules(css("home.css"), ".folds .ep .txt")[0])
 
 
-    def test_option_a_a_plain_card_led_by_a_52px_icon_tile(self):
-        """Brent's pick of Dec 15 (D-45): no wash; the show's icon white on a tile in its two colours; the source quieter, still a link."""
+    def test_a_plain_card_led_by_the_shows_glyph_alone(self):
+        """D-45's plain card; since Dec 20 (D-47) the icon is the glyph alone in the show's colour: no tile, no glow. The source quieter, still a link."""
         c, sel = css("home.css"), ":is(#s-radar,#s-reunion) .sc"
         self.assertIn("background:var(--card2)", rules(c, sel)[0], "no wash behind the words")
-        self.assertIn("grid-template-columns:52px", rules(c, sel)[0])
-        tile = rules(c, sel + ">.si")[0]
-        for want in ("width:52px", "height:52px", "stroke:#fff", "linear-gradient(140deg,var(--c1),var(--c2))"):
-            self.assertIn(want, tile)
+        self.assertIn("grid-template-columns:28px", rules(c, sel)[0])
+        icon = rules(c, sel + ">.si")[0]
+        for want in ("width:28px", "height:28px", "filter:none"):
+            self.assertIn(want, icon)
+        for gone in ("background", "box-shadow", "stroke:#fff", "padding"):
+            self.assertNotIn(gone, icon, "the glyph alone")
         self.assertIn("color:var(--mute)", rules(c, sel + " .txt")[0])
         self.assertNotIn("text-decoration:none", rules(c, sel + " .txt")[0], "the source stays an underlined link")
 

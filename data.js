@@ -13,8 +13,8 @@
    and whenitsout for later nights ("li" until Bravo confirms). To get bravotv.com/schedule as a search result, search
    "Bravo TV schedule today what's on Bravo tonight listings bravotv.com/schedule". Peacock links: search "peacocktv.com <show>
    season <N>", fetch that season page and copy each episode link exactly as it appears. Times are written "8:00 PM". */
-const UPDATED = "2026-12-20";
-const TBA_CHECK = {date:"2026-12-20", sources:["Bravo schedule (prefetch grid read 2026-12-20 11:14 UTC)","TVmaze Bravo listing (prefetch)","Rotten Tomatoes WWHL season 23 page","WWHL guest searches (LateNighter, Interbridge, TV Buzz Daily, Seat42F; no Dec 20-21 pages returned)"], note:"Dec 20 and Dec 21 WWHL guests found (TVmaze and Rotten Tomatoes agree). Bravo's grid lists no new WWHL Dec 22 to Jan 2, and every episode in the next 7 nights has a time."};
+const UPDATED = "2026-12-21";
+const TBA_CHECK = {date:"2026-12-21", sources:["Bravo schedule (prefetch grid read 2026-12-21 11:14 UTC)","TVmaze Bravo listing (prefetch)","Interbridge late night lineups","Rotten Tomatoes WWHL season 23 page (no Dec dates listed)","WWHL guest searches (LateNighter, TV Buzz Daily; no Dec 21 pages returned)"], note:"Dec 21 WWHL guests re-confirmed (TVmaze and Interbridge agree). Bravo's grid lists no new WWHL Dec 22 to Jan 2, and every episode in the next 7 nights has a time."};
 const LISTED_THROUGH = "2027-01-02";
 const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-30","Small Town Trouble: Texas","Wife Swap S2 premieres in the 9:00 PM slot; Bravo's grid lists no new Small Town Trouble that night"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
@@ -165,15 +165,14 @@ const CHANGES = [ /* logged, change (may use <b>), status, source URL */
   ["Dec 5","<b>Southern Charm</b> Ep. 6 set for Thu Dec 17 at 8:00 PM; <b>Small Town Trouble</b> Ep. 5 runs 75 minutes on Dec 16","ok","https://www.bravotv.com/schedule"],
   ["Dec 5","<b>BravoCon 2027</b> dates set: Oct 22\u201324, 2027 at Caesars Forum, Las Vegas","ok","https://www.bravotv.com/the-daily-dish/bravocon-2027-everything-to-know"],
   ["Nov 30","<b>Southern Charm</b> Ep. 5 \u201cReady, Aim, Blame\u201d confirmed for Thu Dec 10 at 8:00 PM on Bravo's grid","ok","https://www.bravotv.com/schedule"],
-  ["Nov 28","<b>Southern Charm</b> Ep. 5 \u201cReady, Aim, Blame\u201d listed for Thu Dec 10; airtime not confirmed yet","li","https://epguides.com/SouthernCharm/"],
 ];
 const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD). Remove an item the day it premieres and add it to HISTORY. check.js fails the build if any item is unverified for 7+ days. */
-  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
-  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
-  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-20"],
-  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-20"],
-  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-20"],
-  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24 (no new Southern Charm) and a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL listed Dec 22\u2013Jan 2; New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-20"]
+  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-21"],
+  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-21"],
+  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-21"],
+  ["Summer House S11","Filmed this summer; 2027, no date announced (TV Insider expects February)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details","2026-12-21"],
+  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-21"],
+  ["Holiday weeks","Bravo's grid has holiday movies on Thu Dec 24 (no new Southern Charm) and a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL listed Dec 22\u2013Jan 2; New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-21"]
 ];
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],

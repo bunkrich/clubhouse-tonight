@@ -103,12 +103,14 @@ class TheRow(unittest.TestCase):
             self.assertIsNotNone(line, r.text[:40])
             self.assertIsNotNone(line.one('[data-fact="aired"]'), "the line's words are the row's own fact, unchanged")
 
-    def test_a_wwhl_row_has_no_gold_dot_line(self):
-        """Its facts line holds a status pill only, which is not Peacock information."""
+    def test_a_wwhl_row_says_when_it_aired_on_bravo_like_an_episode(self):
+        """Since Dec 20 (D-47) a WWHL row with an airtime has the episode rows' gold-dot line: "Aired on Bravo Wed 3:30 AM ET"."""
         ww = [r for r in self.rows() if r.get("data-facts") == "ww"]
         self.assertGreater(len(ww), 0)
         for r in ww:
-            self.assertIsNone(r.one(".gd"))
+            line = r.one(".panel .gd")
+            self.assertIsNotNone(line, r.text[:40])
+            self.assertRegex(line.text, r"^Air(s|ed) on Bravo (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2}:\d\d (AM|PM) ET$")
 
     def test_the_actions_are_the_peacock_pill_and_show_page_and_nothing_else(self):
         seen_watch = seen_soon = 0
