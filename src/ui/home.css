@@ -137,6 +137,21 @@ span.dot{display:none}                                        /* the " · " betw
 .big .row>button{min-height:92px;padding:14px 12px 14px var(--rp)}
 .big .what b{font-size:16px}.big .what b.ln{font-size:15px}
 .big .et{font-size:13px;margin-top:4px}
+/* the day-of card (Brent, Dec 21, 2026), phones and small tablets only: each show leads. Its glyph sits at the left, the time
+   is a small line over the name, there is no colour bar, and the episode's summary shows under its title until the row opens. Bravo view only (.do); the Peacock
+   view's rows keep their own look */
+.pv{display:none}
+@media (max-width:899.98px){
+  .do .row>button{position:relative;grid-template-columns:minmax(0,1fr) 18px;row-gap:3px;padding:16px 12px 16px calc(var(--rp) + 40px)}
+  .do .row>button::before{display:none}
+  .do .row .tm{display:flex;gap:8px;align-items:baseline;justify-self:start;font-size:14px}
+  .do .row .tm>.si{position:absolute;left:var(--rp);top:16px;width:28px;height:28px;margin:0}
+  .do .row .chev{grid-area:1/2/span 2}
+  .do .what b{font-size:21px;font-weight:780}.do .what b.ln{font-size:19px}
+  .do .et{font-size:15px;font-weight:650;color:var(--ink)}
+  .do .pv{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute)}
+  .do [aria-expanded=true] .pv{display:none}
+}
 /* The other nights (D-41, D-42, from Brent's iPhone). Their rows get more room than the Tonight card's, 12px apart, and the day's name
    and date start and end where the words in the rows do. Every card on the page is as wide as the next (Brent, Dec 14; D-41 had
    let these come out 6px further on a phone). */
