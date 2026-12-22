@@ -2244,6 +2244,17 @@
    "type": "episode",
    "runtimeMin": 60,
    "tvmazeUrl": "https://www.tvmaze.com/episodes/3859758/the-real-housewives-of-potomac-11x12-london-calling"
+  },
+  {
+   "id": "rhop-s11e13",
+   "franchise": "rhop",
+   "season": 11,
+   "number": 13,
+   "title": "Cry Me a River Thames",
+   "aired": "2027-01-03",
+   "type": "episode",
+   "runtimeMin": 60,
+   "tvmazeUrl": "https://www.tvmaze.com/episodes/3867238/the-real-housewives-of-potomac-11x13-cry-me-a-river-thames"
   }
  ]
 }
