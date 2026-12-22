@@ -341,6 +341,10 @@ def _v2_label(k):
     # whose words stay tagged inside the row. tests/test_states.py holds them to those facts.
     if {"ai", "why", "nx", "nxt", "off", "hl"} & set(k.classes):
         return True
+    # The day-of card (D-48): on a phone the Tonight card's closed row shows the episode's summary ("pv"), a copy of the row's own
+    # summary, which stays tagged in its panel (data-fact="syn"). tests/test_dayof.py holds it to that text.
+    if "pv" in k.classes:
+        return True
     return False
 
 
