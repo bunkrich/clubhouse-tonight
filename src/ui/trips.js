@@ -5,7 +5,9 @@
         Enter or Space opens the trip, plus and minus zoom, 0 shows the whole world, Escape closes the trip.
      3. Pins wear each show's schedule colours, which the page hands over in its #shows block (src/pages/extras/shows.json).
    The numbers, the sentences and the saved choices (localStorage "ctmap3") are main's, unchanged.
-   The map is a plain SVG drawn from /extras/data/world.json: no map library, no tiles, nothing from another site. */
+   The map is a plain SVG drawn from /extras/data/world.json: no map library, no tiles, nothing from another site.
+   The address names the open trip (#rhony-3-026), written with History.prototype's own replaceState: Umami wraps
+   history.replaceState to count a page view, and opening a trip is not a new page (AN-02). */
 (function () {
   "use strict";
   var d = document, $ = function (id) { return d.getElementById(id); };
@@ -166,7 +168,7 @@
     if (had) had.focus();                                                // moving a pin drops its focus: give it back
     sizePins();
     [].forEach.call(d.querySelectorAll("button.trip"), function (b) { b.setAttribute("aria-current", String(b.getAttribute("data-id") === id)); });
-    try { history.replaceState(null, "", "#" + id); } catch (e) { }
+    try { History.prototype.replaceState.call(history, null, "", "#" + id); } catch (e) { }
     if (fly !== false && t.stops.length) {
       var ps = t.stops.map(function (s) { return P(s.lat, s.lng); });
       if (HOME[t.franchise]) ps.push(P(HOME[t.franchise][0], HOME[t.franchise][1]));
@@ -179,7 +181,7 @@
     var inSheet = d.activeElement && $("sheet").contains(d.activeElement), was = cur;
     var onPin = d.activeElement && d.activeElement.closest && d.activeElement.closest("#pins circle"), at = onPin && onPin.getAttribute("data-t");
     cur = null; sheet(null); arcs(null); draw();
-    try { history.replaceState(null, "", location.pathname); } catch (e) { }
+    try { History.prototype.replaceState.call(history, null, "", location.pathname + location.search); } catch (e) { }   // a campaign tag stays
     if (inSheet) { var b = d.querySelector('button.trip[data-id="' + was + '"]') || d.querySelector("#pins circle[tabindex='0']"); if (b) b.focus(); }
     if (onPin) {   // the map was drawn again: put the focus back on the pin it was on
       var same = pinsOf(was).filter(function (c) { return c.getAttribute("data-t") === at; })[0] || pinsOf(was)[0] || d.querySelector("#pins circle[tabindex='0']");
@@ -249,7 +251,7 @@
     var ys = v.map(function (t) { return t.year; }).filter(Boolean), cols = $("cols"), xl = $("xl"), tb = $("yrTable");
     if (!ys.length) { cols.innerHTML = ""; xl.innerHTML = ""; tb.innerHTML = ""; $("yrHead").textContent = "No dated trips in view."; }
     else {
-      var y0 = Math.min.apply(null, ys.concat(2008)), y1 = Math.max.apply(null, ys.concat(2026)), rows = [], y;
+      var y0 = Math.min.apply(null, ys.concat(2008)), y1 = Math.max.apply(null, ys.concat(new Date().getFullYear())), rows = [], y;   // the axis runs to this year (ENG-21)
       for (y = y0; y <= y1; y++) rows.push({ y: y, a: v.filter(function (t) { return t.year === y; }) });
       var mx = Math.max.apply(null, rows.map(function (r) { return r.a.length; })), pks = rows.filter(function (r) { return r.a.length === mx; }), top = Math.max(4, Math.ceil(mx / 4) * 4);
       cols.innerHTML = [top / 2, top].map(function (g) { return '<div class="gl" style="bottom:' + g / top * 100 + '%"><span>' + g + "</span></div>"; }).join("") + rows.map(function (r) {
@@ -289,7 +291,8 @@
   }
   function segs() { [].forEach.call(d.querySelectorAll("#filters .seg button"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-s") === "sure") === sure)); }); }
   function fromHash() {
-    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (!h) return null;
+    var h; try { h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) { return null; }   // #%E0%A4%A names no trip (SEC-15)
+    if (!h) return null;
     if (trips.some(function (t) { return t.id === h; })) return { id: h };
     var m = h.match(/^([a-z]+)(?:-s(\d+))?$/), k = m && KEYS.filter(function (c) { return c.toLowerCase() === m[1]; })[0];
     return k ? { k: k, season: m[2] || "" } : null;
@@ -322,5 +325,9 @@
   }
   Promise.all([fetch("/extras/data/world.json").then(function (r) { return r.json(); }), fetch("/extras/data/trips.json").then(function (r) { return r.json(); })])
     .then(function (got) { init(got[0], got[1]); })
-    .catch(function (err) { if (window.console) console.error(err); $("sheet").innerHTML = '<div class="ph"><b>The map couldn\'t load.</b><p>Reload the page to try again.</p></div>'; });
+    .catch(function (err) {
+      if (window.console) console.error(err);
+      $("sheet").innerHTML = navigator.onLine === false ? '<div class="ph"><b>You\'re offline.</b><p>Open this page again when you\'re back online.</p></div>'   // UX-11
+        : '<div class="ph"><b>The map couldn\'t load.</b><p>Reload the page to try again.</p></div>';
+    });
 })();

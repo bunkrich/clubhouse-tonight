@@ -682,6 +682,7 @@ NO_DATA = 'var F0=window.fetch;window.fetch=function(u){return /__done/.test(Str
 NO_NET = NO_DATA + 'Object.defineProperty(Navigator.prototype,"onLine",{configurable:true,get:function(){return false}});'
 VISITS = {}
 TRIP_HELP = r"""
+  var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};   // as Umami does: a page view on every change of address (AN-02)
   function pins(){return [].slice.call(d.querySelectorAll("#pins circle[data-id]"))}
   function key(el,k){el.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}))}
   function act(){var a=d.activeElement;return !a||a===d.body?"body":a.matches("#pins circle")?"pin:"+a.getAttribute("data-id")+":"+a.getAttribute("data-t"):a.matches("button.trip")?"trip:"+a.getAttribute("data-id"):a.id?"#"+a.id:a.closest("#sheet")?"sheet:"+a.tagName.toLowerCase()+":"+a.textContent.trim().slice(0,40):a.tagName.toLowerCase()+"."+a.className}
@@ -693,21 +694,22 @@ TRIP_HELP = r"""
     more:q("#moreP").hidden?null:q("#more").textContent,sheet:q("#sheet").textContent.trim().slice(0,400),current:(d.querySelector('button.trip[aria-current="true"]')||{getAttribute:function(){return null}}).getAttribute("data-id"),
     legend:q("#legend").textContent,hash:location.hash,view:q("#map").getAttribute("viewBox"),sel:d.querySelectorAll("#pins circle.sel").length,
     source:[].map.call(d.querySelectorAll("#sheet a[href^=http]"),function(a){return a.getAttribute("data-track")}),live:q("#sheet").getAttribute("aria-live"),
-    year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable")})}
+    year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable"),
+    rs:rs})}
 """
 
 
-def visit(page, plan, before="", start="/", real=True):
+def visit(page, plan, before="", start="/", real=True, now=NOW):
     """One visit to one built Extras page, with the stand-in for Umami. Returns {step name: step}.
     real=True runs the page on the real clock (the map moves frame by frame, and Chrome draws no frame on its
     fast-forward clock); the page is then read while it is still loading. real=False fast-forwards a page that has
     finished loading, which is what the episode guide's focus needs: Chrome goes to the address's target when the
-    load ends."""
-    key = (page, plan, before, start, real)
+    load ends. now: the frozen clock the page is opened at."""
+    key = (page, plan, before, start, real, now)
     if key not in VISITS:
         how = dict(real=60, taps=draw.steps(plan, before=UMAMI + "\n  " + before, wait=700, real=True)) if real else \
             dict(budget=12000, taps=draw.steps(plan, before=UMAMI + "\n  " + before))
-        got = draw.draw_extras(S["site"], page, NOW, start=start, flags=("--window-size=1280,2000",), **how)
+        got = draw.draw_extras(S["site"], page, now, start=start, flags=("--window-size=1280,2000",), **how)
         VISITS[key] = {s["name"]: s for s in got["steps"]}
     return VISITS[key]
 
@@ -888,6 +890,48 @@ class TripAtlasInABrowser(Site):
 
     def test_the_year_chart_has_a_table(self):
         self.assertTrue(self.st("as it opens")["table"], "the numbers behind the year chart are in a table a screen reader can read")
+
+    def test_opening_a_trip_names_it_in_the_address_and_counts_no_page_view(self):
+        """AN-02 (Dec 23 audit): Umami counts a page view on every change of history.replaceState, so every trip opened
+        was a page view. The stand-in counts calls the way Umami's wrapper does: none, while the address still follows."""
+        hashes = [self.st(n)["hash"] for n in ("Enter on a pin", "Escape", "a trip opened from the list", "Next in the sheet", "Escape from the sheet")]
+        self.assertTrue(hashes[0] and hashes[2] and hashes[3] and hashes[2] != hashes[3], hashes)
+        self.assertEqual((hashes[1], hashes[4]), ("", ""))
+        self.assertEqual({self.st(n)["rs"] for n in self.v}, {0}, "the page wrote its address past the analytics' wrapper every time")
+
+
+TRIP_ODD = r"""[["as it opens", function(){}, function(){var c=d.querySelectorAll("#cols .yr"),x=d.querySelectorAll("#xl span");
+  return JSON.stringify({pins:d.querySelectorAll("#pins circle").length,sheet:q("#sheet").textContent.trim(),hash:location.hash,
+    last:c.length?c[c.length-1].getAttribute("data-t"):null,label:x.length?x[x.length-1].textContent:null,years:c.length})}]]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class TripAtlasOddVisits(Site):
+    """Visits the walk-through above does not make: a broken link, next year, no network."""
+
+    def odd(self, before="", start="/", now=NOW):
+        return json.loads(visit(TRIPS, TRIP_ODD, before, start=start, now=now)["as it opens"]["note"])
+
+    def test_a_link_with_a_broken_hash_still_draws_the_map(self):
+        """SEC-15: decodeURIComponent threw on #%E0%A4%A, so the map said it couldn't load, on every reload too."""
+        s = self.odd(start="/#%E0%A4%A")
+        self.assertGreater(s["pins"], 100)
+        self.assertTrue(s["sheet"].startswith("Pick a pin."), s["sheet"])
+
+    def test_the_year_chart_runs_to_the_year_it_is_read_in(self):
+        """ENG-21: the axis stopped at 2026, so from New Year's Day a 2027 trip had no column."""
+        now = self.odd()
+        self.assertEqual((now["last"].split(":")[0], now["label"]), ("2026", "’26"))
+        s = self.odd(now="2027-01-15T12:00:00-05:00")
+        self.assertEqual((s["last"], s["label"]), ("2027: 0 trips", "’27"))
+        self.assertEqual(s["years"], now["years"] + 1)
+
+    def test_with_no_network_the_card_says_so(self):
+        """UX-11: offline, the page told the visitor to reload, which cannot help."""
+        s = self.odd(NO_NET)
+        self.assertEqual((s["pins"], s["sheet"]), (0, "You're offline.Open this page again when you're back online."))
+        s = self.odd(NO_DATA)
+        self.assertEqual(s["sheet"], "The map couldn't load.Reload the page to try again.", "online, a reload is the right advice")
 
 
 EP_HELP = r"""
