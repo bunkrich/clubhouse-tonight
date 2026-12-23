@@ -510,6 +510,20 @@ class Builder(Site):
         self.assertEqual(page("2026-12-31"), ['Not listed yet <span class="soft">· <span data-fact="span">Fri, Jan 1 – Sun, Jan 3</span></span>'])
         self.assertEqual(page("2027-01-02"), ["Not listed yet"])
 
+    def test_a_list_row_s_heading_comes_before_its_date_and_time(self):
+        """A11Y-23: a row wrote its date and time before its <h3>, so moving by heading landed after them. The title leads
+        now. Each part has its own grid area in showpage.css, so the tile looks the same (a screenshot of /rhony, /rhoslc and
+        /southern-charm at 390 and 1180 px matched the old one pixel for pixel, apart from the glass's own noise)."""
+        page = render([model()])[0]["test-show.html"]
+        row = re.search(r'<div class="ep dr" data-facts="ep"[^>]*>(.*?)</div></div>', page).group(1)
+        self.assertTrue(row.startswith('<h3 data-fact="title">'), row)
+        self.assertLess(row.index('<p class="d" data-fact="date">'), row.index('<p class="when">'))
+        css = read(os.path.join(ROOT, "src", "ui", "showpage.css"))
+        for sel, area in ((".ep .d", "1/1/3/2"), (".ep .when", "1/3/2/4"), (".ep.dr h3", "2/3/3/5"), (".ep.dr .acts", "1/4/2/5")):
+            self.assertRegex(css, r"(?:^|[}\s])" + re.escape(sel) + r"\{grid-area:" + re.escape(area), f"{sel} keeps its own grid area, so the order in the page cannot move it")
+        wwhl = render([model(slug="wwhl")])[0]["wwhl.html"]
+        self.assertRegex(wwhl, r'<div class="ep dr gf" data-facts="ep"[^>]*><p class="d" data-fact="date">.*?</p><div class="bd"><h3 ', "WWHL's tiles are one block beside the date, as before")
+
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
         self.assertIn('data-fact="none">No new episodes on the schedule right now.</p>', page)

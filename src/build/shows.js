@@ -78,10 +78,12 @@ function row(r, gf) {
   const roll = (r.key ? ` data-key="${esc(r.key)}"` : "") + attr("data-end", r.end) + (r.hidden ? " hidden" : "");
   const when = r.when ? `<p class="when"><span data-fact="time">${timed(r.when)}</span>${pill(r.st)}</p>` : r.st ? `<p class="when">${pill(r.st)}</p>` : "";
   const title = `<h3${r.tba ? ' class="tba"' : ""} data-fact="title">${titled(r.title)}</h3>`, pk = (r.already ? '<span class="nolink" data-fact="already">Already on Peacock</span>' : "") + peacock(r.pk);
-  const open = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>${rail(r)}<div class="bd">`;
-  if (gf) return open + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
+  const start = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>`;
+  if (gf) return start + rail(r) + `<div class="bd">` + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
     (r.meta || pk ? `<div class="ft"><span${r.meta ? ' data-fact="meta"' : ""}>${r.meta ? epPill(r.meta) : ""}</span>${acts(pk)}</div>` : "") + "</div></div>";
-  return open + when + title +
+  /* The title leads, so moving by heading lands before the date and the time, not after them (audit A11Y-23). Each part
+     has its own grid area in showpage.css (.d, .when, h3, .acts), so the tile looks exactly as before. */
+  return start + title + rail(r) + `<div class="bd">` + when +
     (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") + (r.meta ? `<p class="meta" data-fact="meta">${esc(r.meta)}</p>` : "") +
     acts(pk) + "</div></div>";
 }
