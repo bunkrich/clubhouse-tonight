@@ -299,6 +299,17 @@ class TheContrast(unittest.TestCase):
                     pairs += [(code + " " + k, O.ratio(P(t[k]), tile)) for k in ("ink", "mute", "time", "pkc")]
             self.check(theme, pairs)
 
+    def test_a_holiday_tag_is_neutral_and_readable(self):
+        """DES-04: the holiday page drew "Christmas Eve" in Peacock gold, which means Peacock and nothing else (DESIGN 5). It
+        is the homepage's holiday pill now: --card2 on the pill's solid ground, a --line2 edge and --ink words."""
+        P = O._rgba
+        decls = re.search(r"(?:^|[}\s])\.st\.hol\{([^}]*)\}", read("src", "ui", "show.css")).group(1)
+        self.assertNotRegex(decls, r"--g1|--g2|--gold|--on-gold|--pk", "gold is Peacock's alone")
+        self.assertIn("--sb:var(--card2)", decls)
+        self.assertIn("color:var(--ink)", decls)
+        for theme, t in (("light", self.light), ("dark", self.dark)):
+            self.check(theme, [("holiday tag", O.ratio(P(t["ink"]), O._over(P(t["card2"]), P(t["solid"]))))], least=7)
+
     def test_the_date_tile(self):
         P = O._rgba
         pairs = []
