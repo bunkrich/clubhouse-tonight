@@ -291,15 +291,54 @@ class Bundle(unittest.TestCase):
             self.expect("V10", "schedule.json lost an episode that data.js lists this week", f"schedule.json {e[0]} is missing {e[2]} {code}")
 
     def test_V11_schedule_json_missing_wwhl(self):
-        night = next(n for n in self.c["WWHL"]["airings"] if n in self.week)
+        """WWHL takes breaks (no new WWHL from Dec 22, 2026 to Jan 2, 2027), so the committed week may hold no WWHL
+        night at all. The test never depends on that: it picks the night itself and makes both sides of the rule true
+        there. data.js lists a WWHL airing that night (one is added when the week has none), and schedule.json has no
+        WWHL row that night (the row is taken out when there is one)."""
+        airings = self.c["WWHL"].get("airings") or {}
+        night = next((n for n in self.week if n in airings), self.week[1])
+        rows = {d["date"]: d["bravo"] for d in self.sj["days"]}
+        def listed(s):
+            # a WWHL airing in the shape data.js uses: night -> [episode no., "YYYY-MM-DD HH:MM" ET, st]. TEST FIXTURE.
+            opening = re.search(r"\n  airings:\{(\s*/\*.*?\*/)?", s, re.S)
+            assert opening, "data.js has no WWHL airings list"
+            return s[:opening.end()] + f'\n    "{night}":[999,"{night} 23:00","ok"],' + s[opening.end():]
         def cut(s):
             sj = json.loads(s)
             for d in sj["days"]:
                 if d["date"] == night:
                     d["bravo"] = [x for x in d["bravo"] if x["show"] != "WWHL"]
             return json.dumps(sj)
-        with self.changed("schedule.json", cut):
-            self.expect("V11", "schedule.json lost WWHL on one of its nights", f"schedule.json {night} is missing WWHL")
+        with contextlib.ExitStack() as stack:
+            if night not in airings:
+                stack.enter_context(self.changed("data.js", listed))
+                self.assertIn(night, loader.data(self.stage)["WWHL"]["airings"], "the added airing must be read as data")
+                what = "data.js lists a WWHL night that schedule.json has no WWHL row for"
+            if any(x["show"] == "WWHL" for x in rows[night]):
+                stack.enter_context(self.changed("schedule.json", cut))
+                what = "schedule.json lost WWHL on one of its nights"
+            now = {d["date"]: d["bravo"] for d in json.loads(read(self.path("schedule.json")))["days"]}
+            self.assertFalse(any(x["show"] == "WWHL" for x in now[night]), "the night must have no WWHL row now")
+            self.expect("V11", what, f"schedule.json {night} is missing WWHL")
+
+    def test_V11_holds_whether_or_not_the_week_has_a_wwhl_night(self):
+        """Every week, on nights the test picks: a WWHL airing that data.js lists on a night with no WWHL row in
+        schedule.json fires V11, once per night, in data.js's order, and v1 says the same."""
+        rows = {d["date"]: d["bravo"] for d in self.sj["days"]}
+        free = [n for n in self.week if not any(x["show"] == "WWHL" for x in rows[n])]
+        self.assertTrue(free, "WWHL never airs 7 nights a week, so the week has a night with no WWHL row")
+        a, b = free[0], free[-1]
+        def two(s):
+            opening = re.search(r"\n  airings:\{(\s*/\*.*?\*/)?", s, re.S)
+            assert opening, "data.js has no WWHL airings list"
+            extra = "".join(f'\n    "{n}":[999,"{n} 23:00","ok"],' for n in sorted({a, b}))   # TEST FIXTURE
+            return s[:opening.end()] + extra + s[opening.end():]
+        with self.changed("data.js", two):
+            found, _ = rules.check(self.stage, self.root)
+            self.assertEqual([r for r, _ in found], ["V11"] * len({a, b}), found)
+            self.assertEqual([m for _, m in found], [f"schedule.json {n} is missing WWHL" for n in sorted({a, b})])
+            self.same_as_v1()
+        self.assertEqual(rules.check(self.stage, self.root), ([], True), "the build is good again once data.js is back")
 
     def test_V12_tonight_txt_without_todays_date(self):
         import datetime as dt
