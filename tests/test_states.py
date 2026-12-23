@@ -150,6 +150,13 @@ class OffAndHolidays(unittest.TestCase):
         self.assertEqual(off.one(".et").text, "no new episode tonight", "the reason, without its label")
         self.assertIsNone(off.get("data-facts"))
 
+    def test_a_reason_with_a_time_in_it_keeps_its_first_words(self):
+        """A reason with no label but a clock time ("the 9:00 PM slot") must not lose everything up to the time's colon
+        (the Dec 30 row once read "00 PM slot; ..."). Only a "Label: " prefix, colon and space, is dropped."""
+        why = "Made Up S2 premieres in the 9:00 PM slot; Bravo's grid lists no new Southern Charm that night"
+        c = card(drawn("15:00", eps=[ep("20:00", "RHOSLC")], ww=NO_WWHL, skips=[[NIGHT, "Southern Charm", why]]))
+        self.assertEqual(c.one(".row.off .et").text, why)
+
     def test_wwhl_off_keeps_its_facts(self):
         off = [[NIGHT, NIGHT, "Off for the holiday · back next week", "ok"]]
         c = card(drawn("15:00", eps=[ep("20:00", "RHOSLC")], ww=NO_WWHL, off=off))
