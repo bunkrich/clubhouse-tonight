@@ -94,9 +94,11 @@ const qa = (list, out) => list.length ? (out ? `<section class="blk" data-facts=
 const band = name => `<div class="band" aria-hidden="true"><svg class="spr"><symbol id="pi" viewBox="0 0 24 24"><path d="${looks.icon(name)}"/></symbol></svg>` +
   '<svg><use href="#pi"/></svg>'.repeat(7) + "</div>";
 /** The other shows' pages, in the homepage's show chips: the icon and the colour on the edge. The icons are drawn once, here,
-    and used by name. data-nosnippet keeps a row of links out of search snippets (check N22). */
+    and used by name. data-nosnippet keeps a row of links out of search snippets (check N22). The chips follow the week's
+    airing order, which reshuffles daily, so data-indexnow="skip" keeps them out of the page's fingerprint: a page's
+    sitemap date and its IndexNow ping move only when what it says changed (scripts/indexnow.py; audit SEO-04). */
 const iconOf = n => icons[n[1]] || "tv";
-const more = (title, nav) => `<section class="more" data-nosnippet data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
+const more = (title, nav) => `<section class="more" data-nosnippet data-indexnow="skip" data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
   nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav" style="${vars(n[2], n[3])}"><svg aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>${esc(n[1])}</a>`).join("") +
   `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a></p></section>`;
 const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m.updated)}</span>`;

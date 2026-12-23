@@ -411,6 +411,20 @@ class Builder(Site):
             self.assertEqual(head.count("<script"), head.count("</script>"), "every script in the head is closed by its own end tag")
             self.assertLess(page.index("</head>"), page.index('<main id="main">'))
 
+    def test_the_chip_row_does_not_count_as_a_change(self):
+        """SEO-04: the other shows' chips follow the week's airing order, which reshuffles daily. A page whose words did not
+        change keeps its fingerprint (scripts/indexnow.py), so its sitemap <lastmod> and its IndexNow ping stay put."""
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import indexnow
+        nav = [["rhony", "RHONY", "#ff2d55", "#a3001f"], ["rhoslc", "RHOSLC", "#ff2d55", "#a3001f"], ["wwhl", "WWHL", "#ff2d55", "#a3001f"]]
+        a, b = (render([model(nav=n)])[0]["test-show.html"] for n in (nav, nav[::-1]))
+        self.assertNotEqual(a, b)
+        self.assertEqual(indexnow.fingerprint(a), indexnow.fingerprint(b))
+        c = render([model(nav=nav, ans=["Next new episode: Tue, Dec 22", " on Bravo."])])[0]["test-show.html"]
+        self.assertNotEqual(indexnow.fingerprint(a), indexnow.fingerprint(c), "a real change still counts")
+        for f, _ in output.show_pages(self.site):
+            self.assertIn('<section class="more" data-nosnippet data-indexnow="skip" ', self.page(f), f)
+
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
         self.assertIn('data-fact="none">No new episodes on the schedule right now.</p>', page)
