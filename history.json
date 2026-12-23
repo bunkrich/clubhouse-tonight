@@ -60,7 +60,8 @@
 ["2026-12-16","21:00","Small Town Trouble: Texas","S1 E5 · Stand By Your Woman","ok","A heated dinner in Fredericksburg turns Aaryn against Annari until their relationship takes a surprise turn, Hailey and Gabby start doubting their friendship with Aaryn, and Alli's housewarming sets up another clash.",null,"https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episodes/stand-by-your-woman-episode-5/b6ee8af2-c86a-381f-b4d6-2ed7b95074e1",75],
 ["2026-12-17","20:00","Southern Charm","S12 E6 · Draggin' a Wagon","ok","Craig and Austen question Shep's intentions on the guys' trip, and Rodrigo's Cinco de Mayo party sparks an unexpected new romance.",null,"https://www.peacocktv.com/watch-online/tv/southern-charm/8058982241606202112/seasons/12/episodes/draggin-a-wagon-episode-6/2e0cf18a-f2bf-311d-a4f5-6103fab42809"],
 ["2026-12-20","20:00","RHOP","S11 E11 · Glitch, Please","ok","Tia invites the group to London and everyone wonders who will actually go, Courtney and Alexis vent after their double date with the Rusches, and Ashley has a hard talk with her boyfriend, Josh."],
-["2026-12-21","20:00","Below Deck","S13 E11 · New Sheriff On Deck","ok","Captain Kerry keeps an eye on Chef Moe as the galley heats up, a heartbroken stew stirs tension on the interior, and a leadership shake-up causes trouble from day one."]
+["2026-12-21","20:00","Below Deck","S13 E11 · New Sheriff On Deck","ok","Captain Kerry keeps an eye on Chef Moe as the galley heats up, a heartbroken stew stirs tension on the interior, and a leadership shake-up causes trouble from day one."],
+["2026-12-22","20:00","RHONY","S16 E15 · Alpaca Your Bags","ok","On day two in Martha's Vineyard the group heads into town without Jessel, Erika tells Erin something about Devyn that shakes her trust, and a phone call to Daisy rattles the whole friend group.",null,"",75]
 ],
 "wwhl":{
 "2026-11-15":{"guests":"Jeff Lewis & Stacey Rusch","st":"ok","ep":187},
@@ -82,9 +83,9 @@
 "2026-12-14":{"ep":203,"at":"2026-12-14 21:00","st":"ok","guests":"Julianne Moore & Jesse Eisenberg","gst":"ok"},
 "2026-12-15":{"ep":204,"at":"2026-12-16 03:30","st":"ok","guests":"Matt Rogers & Carole Radziwill","gst":"ok"},
 "2026-12-16":{"ep":205,"at":"2026-12-16 22:15","st":"ok","guests":"Ashe & Heather Gay","gst":"ok"},
-"2026-12-17":{"ep":206,"at":"2026-12-17 21:00","st":"ok","guests":"Carla Gugino & Regina King","gst":"chk"},
-"2026-12-20":{"ep":207,"at":"2026-12-20 21:00","st":"ok","guests":"Monique Samuels & Courtney Ajinça","gst":"chk"},
-"2026-12-21":{"ep":208,"at":"2026-12-21 21:00","st":"ok","guests":"Kaylee Brown & Alex Wright","gst":"li"}
+"2026-12-17":{"ep":206,"at":"2026-12-17 21:00","st":"ok","guests":"Carla Gugino & Regina King","gst":"ok"},
+"2026-12-20":{"ep":207,"at":"2026-12-20 21:00","st":"ok","guests":"Monique Samuels & Courtney Ajinça","gst":"ok"},
+"2026-12-21":{"ep":208,"at":"2026-12-21 21:00","st":"ok","guests":"Kaylee Brown & Alex Wright","gst":"ok"}
 },
 "sources":{
 "Airtimes backfill (Dec 15)":"RHONY S16 E2-E10, RHOSLC S7 E2-E9, RHOP S11 E2-E6, Below Deck S13 E2-E6 (27 rows) set to 8:00 PM ET. Two sources each: that exact episode's TVmaze listing (20:00 on the same date), and Bravo Daily Dish giving the show's regular 8 p.m. ET slot for the season. Neither source shows a holiday move or schedule change for those weeks.",
