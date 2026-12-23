@@ -159,6 +159,19 @@ class Starting(Site):
                 self.assertEqual(head.count(tag), 1, f"{f}: {tag}")
                 self.assertNotIn("noindex", head, f)
 
+    def test_llms_txt_names_the_usual_nights_the_holiday_page_and_extras(self):
+        """SEO-14: llms.txt listed the show pages with no usual night, and left out /holiday-schedule and every Extras page.
+        Everything it adds is already on the site: the weekly lineup, and pages the sitemap lists."""
+        txt = self.page("llms.txt")
+        self.assertIn("- [The Real Housewives of New York City](https://clubhousetonight.com/rhony): usually Tuesdays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details", txt)
+        self.assertIn("- [Watch What Happens Live with Andy Cohen](https://clubhousetonight.com/wwhl): air times, Peacock drops and episode details", txt, "no usual night where the lineup has none")
+        self.assertIn("](https://clubhousetonight.com/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3", txt)
+        self.assertIn("\n## Clubhouse Extras\n", txt)
+        pages = set(re.findall(r"<loc>https://clubhousetonight\.com(/[^<]*)</loc>", self.page("sitemap.xml")))
+        linked = {p for p in re.findall(r"\]\(https://clubhousetonight\.com(/[^)]*)\)", txt) if not re.search(r"\.[a-z]+$", p)}
+        self.assertEqual(linked - pages, set(), "every page llms.txt links to is a page in the sitemap")
+        self.assertEqual({p for p in pages if p.startswith("/extras/")} - linked, set(), "and every Extras page is there")
+
     def test_the_calendar_link_and_the_feeds_are_untouched(self):
         """Phase 3A changes pages only. main's feeds for this day are byte for byte what parity compares; here, the plain facts."""
         feed = json.loads(self.page("schedule.json"))
