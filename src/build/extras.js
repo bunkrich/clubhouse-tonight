@@ -158,15 +158,31 @@ function episodes(o) {
 }
 
 /* ----------------------------------------------------------------------------------------------------- Trip Atlas */
+/* Trip Atlas names its franchises in its own script (main's words and order, NAME in src/ui/trips.js). The chips and
+   the legend are drawn here from that same list, in the markup the script draws them with, so the page is laid out
+   before the script runs and nothing moves when it draws them again (PERF-07). */
+function tripNames() {
+  const m = /var NAME = (\{[^{}]*\});/.exec(fs.readFileSync(path.join(__dirname, "..", "ui", "trips.js"), "utf8"));
+  if (!m) throw new Error("src/ui/trips.js no longer says var NAME = {...}, so Trip Atlas's chips and legend cannot be drawn");
+  return JSON.parse(m[1].replace(/([A-Z]+):/g, '"$1":'));
+}
 function trips(o) {
-  const t = o.trips;
+  const t = o.trips, NAME = tripNames(), KEYS = Object.keys(NAME);
+  const COL = Object.fromEntries(t.keys.map(k => { const c = col(k[1]); return [k[0], c[2] ? c : c.slice(0, 2)]; }));
+  const cvt = k => { const c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1] + (c[2] ? ";--n1:" + c[2] : ""); };   // trips.js's cv()
+  const tdot = k => `<i class="dot" style="${cvt(k)}" aria-hidden="true"></i>`;
+  /* the view the page opens in: every show, confirmed trips only (trips.js: on = every key, sure = true) */
+  const chips = `<button class="chip" type="button" data-k="*" aria-pressed="true">All shows</button>` +
+    KEYS.map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${tdot(k)}${NAME[k]}</button>`).join("");
+  const legend = "<span>Each pin wears its show's colour:</span>" + KEYS.filter(k => t.seen.includes(k)).map(k => `<span>${tdot(k)}${esc(NAME[k])}</span>`).join("") +
+    '<span><i class="lg" aria-hidden="true"></i>Town or region</span><span><i class="lg v" aria-hidden="true"></i>Named venue</span>';
   return page.fill(tpl("trips.html"), Object.assign(shell(o.build, "trips", {
     slug: "extras/trips/", title: "Real Housewives Trip Map: Every Cast Trip on One Map",
     desc: `Every Real Housewives cast trip we could pin, from Scary Island to Santorini: ${t.total} trips across ${t.shows} shows on one map, with sources, filters and charts.`,
   }), {
     trips: t.trips, shows: t.shows, countries: t.countries, pins: t.pins, venues: `${t.venues} named venues, the rest towns`,
     hidden: t.hidden ? `${t.hidden} unverified ${t.hidden === 1 ? "pin" : "pins"} hidden` : "",
-    showsjson: JSON.stringify(Object.fromEntries(t.keys.map(k => { const c = col(k[1]); return [k[0], c[2] ? c : c.slice(0, 2)]; }))).replace(/</g, "\\u003c"),
+    showsjson: JSON.stringify(COL).replace(/</g, "\\u003c"), chips, legend,
     build: o.build,
   }));
 }

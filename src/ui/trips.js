@@ -277,10 +277,10 @@
     var ss = {}; v.forEach(function (t) { if (t.season) { var k = t.franchise + " S" + t.season; ss[k] = (ss[k] || 0) + 1; } });
     var busy = Object.keys(ss).map(function (k) { return [k, ss[k]]; }).sort(function (a, b) { return b[1] - a[1]; })[0];
     $("facts").innerHTML = [
-      far && { e: "🌏", b: far.t.destination + ", " + fmt(Math.round(far.d / 100) * 100) + " miles", p: "The farthest trip from home: " + NAME[far.t.franchise] + ", " + (far.t.season ? "Season " + far.t.season : "Season TBC") + ".", id: far.t.id },
-      top && { e: "📍", b: top[0] + ", " + top[1] + " visit" + (top[1] > 1 ? "s" : ""), p: "The most-returned-to destination in this view." },
-      busy && { e: "🧳", b: busy[0] + ", " + busy[1] + " trip" + (busy[1] === 1 ? "" : "s"), p: "The season with the most time away from home." }
-    ].filter(Boolean).map(function (f) { var inner = '<div class="e" aria-hidden="true">' + f.e + "</div><b>" + esc(f.b) + "</b><p>" + esc(f.p) + "</p>"; return f.id ? '<button type="button" class="fact card" data-id="' + esc(f.id) + '">' + inner + "</button>" : '<div class="fact card">' + inner + "</div>"; }).join("");
+      far && { b: far.t.destination + ", " + fmt(Math.round(far.d / 100) * 100) + " miles", p: "The farthest trip from home: " + NAME[far.t.franchise] + ", " + (far.t.season ? "Season " + far.t.season : "Season TBC") + ".", id: far.t.id },
+      top && { b: top[0] + ", " + top[1] + " visit" + (top[1] > 1 ? "s" : ""), p: "The most-returned-to destination in this view." },
+      busy && { b: busy[0] + ", " + busy[1] + " trip" + (busy[1] === 1 ? "" : "s"), p: "The season with the most time away from home." }
+    ].filter(Boolean).map(function (f) { var inner = "<b>" + esc(f.b) + "</b><p>" + esc(f.p) + "</p>";   /* words only, like the Watch guide's numbers: Extras draws no emoji (D-44, DES-07) */ return f.id ? '<button type="button" class="fact card" data-id="' + esc(f.id) + '">' + inner + "</button>" : '<div class="fact card">' + inner + "</div>"; }).join("");
   }
   function seasons() {
     var ss = [], c = $("season").value;

@@ -465,6 +465,53 @@ class WatchGuideAsBuilt(Site):
         self.assertEqual(output.v1_addresses_kept(self.site), [])
 
 
+# ------------------------------------------------------------------------- the site audit of Dec 23, 2026, as built
+CHART_CARDS = ["Trips by year", "Home or away", "How sure are we", "Trips by franchise", "Favorite countries abroad"]
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\uFE0F]")   # pictographs and the emoji form of a symbol; a typed ★ or ↗ is a character, allowed
+
+
+def trip_names():
+    """Trip Atlas's own list of franchises, in its order (NAME in src/ui/trips.js, main's words)."""
+    m = re.search(r"var NAME = (\{[^{}]*\});", read(os.path.join(ROOT, "src", "ui", "trips.js")))
+    return json.loads(re.sub(r"([A-Z]+):", r'"\1":', m.group(1)))
+
+
+class AuditFixesAsBuilt(Site):
+    """What the Dec 23 audit found on the Extras pages, held in what the build writes."""
+
+    def test_no_heading_ships_empty_and_each_chart_card_is_named(self):
+        """SEO-18: Trip Atlas shipped five empty <h3>s that its script filled. A chart card's heading is now its name, and
+        the line the script writes about it is a paragraph."""
+        for name in output.EXTRAS:
+            root = dom.parse(self.page(name))
+            empty = [n.get("id") or n.tag for n in root.walk(False) if n.tag in ("h1", "h2", "h3", "h4", "h5", "h6") and not n.text]
+            self.assertEqual(empty, [], f"{name}: a heading with no words")
+        root = dom.parse(self.page(TRIPS))
+        cards = [n for n in root.walk(False) if "bars" in n.classes and "card" in n.classes]
+        self.assertEqual([[h.text for h in c.walk(False) if h.tag == "h3"] for c in cards], [[x] for x in CHART_CARDS])
+        self.assertEqual([[(n.tag, n.get("id")) for n in c.walk(False) if "hl" in n.classes] for c in cards],
+                         [[("p", i)] for i in ("yrHead", "dHead", "mHead", "fHead", "cHead")], "the script's line about each chart")
+
+    def test_trip_atlas_draws_its_chips_and_legend_before_its_script(self):
+        """PERF-07: the chips and the legend arrived with the data and pushed the map down (CLS 0.027 at 1920 px). They
+        are in the built page now, for the view the page opens in: every show, confirmed trips only."""
+        names, root = trip_names(), dom.parse(self.page(TRIPS))
+        chips = [n for n in root.walk(False) if n.tag == "button" and n.inside("#chips") is not None]
+        self.assertEqual([(c.get("data-k"), c.text, c.get("aria-pressed")) for c in chips],
+                         [("*", "All shows", "true")] + [(k, v, "false") for k, v in names.items()])
+        sure = {t["franchise"] for t in json.loads(self.page("extras/data/trips.json"))["trips"] if t["status"] == "confirmed"}
+        legend = next(n for n in root.walk(False) if n.get("id") == "legend")
+        self.assertEqual([sp.text for sp in legend.children("span")],
+                         ["Each pin wears its show's colour:"] + [v for k, v in names.items() if k in sure] + ["Town or region", "Named venue"])
+
+    def test_extras_draws_no_emoji(self):
+        """DES-07 and D-44: Trip Atlas's script drew a globe, a pin and a suitcase emoji on its fact cards."""
+        for name in output.EXTRAS:
+            self.assertEqual(EMOJI.findall(self.page(name).split("<footer")[0]), [], name)
+        for name in ("trips.js", "watch.js", "extras.css"):
+            self.assertEqual(EMOJI.findall(self.page("assets/" + name)), [], name)
+
+
 # ------------------------------------------------------------------------------------------- each rule can fail
 class EachRuleCanFail(Site):
     def build_id(self):
@@ -683,6 +730,8 @@ NO_NET = NO_DATA + 'Object.defineProperty(Navigator.prototype,"onLine",{configur
 VISITS = {}
 TRIP_HELP = r"""
   var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};   // as Umami does: a page view on every change of address (AN-02)
+  function ys(){var y=function(s){return Math.round((q(s).getBoundingClientRect().top+scrollY)*2)/2};return [y("#atlas"),y("#map"),y("#numbers")]}
+  var y0=ys();   // where the map and what follows it stand before the page's script has drawn anything (PERF-07)
   function pins(){return [].slice.call(d.querySelectorAll("#pins circle[data-id]"))}
   function key(el,k){el.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}))}
   function act(){var a=d.activeElement;return !a||a===d.body?"body":a.matches("#pins circle")?"pin:"+a.getAttribute("data-id")+":"+a.getAttribute("data-t"):a.matches("button.trip")?"trip:"+a.getAttribute("data-id"):a.id?"#"+a.id:a.closest("#sheet")?"sheet:"+a.tagName.toLowerCase()+":"+a.textContent.trim().slice(0,40):a.tagName.toLowerCase()+"."+a.className}
@@ -695,7 +744,7 @@ TRIP_HELP = r"""
     legend:q("#legend").textContent,hash:location.hash,view:q("#map").getAttribute("viewBox"),sel:d.querySelectorAll("#pins circle.sel").length,
     source:[].map.call(d.querySelectorAll("#sheet a[href^=http]"),function(a){return a.getAttribute("data-track")}),live:q("#sheet").getAttribute("aria-live"),
     year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable"),
-    rs:rs})}
+    rs:rs,chips:q("#chips").innerHTML,lgd:q("#legend").innerHTML,y0:y0,ys:ys()})}
 """
 
 
@@ -898,6 +947,15 @@ class TripAtlasInABrowser(Site):
         self.assertTrue(hashes[0] and hashes[2] and hashes[3] and hashes[2] != hashes[3], hashes)
         self.assertEqual((hashes[1], hashes[4]), ("", ""))
         self.assertEqual({self.st(n)["rs"] for n in self.v}, {0}, "the page wrote its address past the analytics' wrapper every time")
+
+    def test_the_map_does_not_move_when_the_script_draws_the_chips_and_legend(self):
+        """PERF-07: what the built page holds is what the script draws for the view it opens in, so nothing shifts."""
+        page, a = self.page(TRIPS), self.st("as it opens")
+        built = lambda i, tag: re.search(r'<%s class="[^"]*" id="%s"[^>]*>(.*?)</%s>' % (tag, i, tag), page, re.S).group(1)
+        self.assertEqual(a["chips"], built("chips", "div"))
+        self.assertEqual(a["lgd"], built("legend", "p"))
+        for n in ("as it opens", "ArrowRight"):   # the map, and the section after it, stand where they stood before the data came
+            self.assertEqual(self.st(n)["ys"], a["y0"], f"{n}: the map moved once the data was in (96 px at 1920 px wide, before)")
 
 
 TRIP_ODD = r"""[["as it opens", function(){}, function(){var c=d.querySelectorAll("#cols .yr"),x=d.querySelectorAll("#xl span");

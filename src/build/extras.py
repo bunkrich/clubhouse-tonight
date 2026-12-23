@@ -128,6 +128,7 @@ def trips(data):
         "countries": len({t["country"] for t in sure}), "pins": len(pins), "hidden": len(stops) - len(pins),
         "venues": sum(1 for s in pins if s["precision"] == "venue"),
         "keys": sorted([a, abbr[a]] for a in {t["franchise"] for t in all_trips}),
+        "seen": sorted({t["franchise"] for t in sure}),   # the shows the legend names in the view the page opens in (PERF-07)
     }
 
 
