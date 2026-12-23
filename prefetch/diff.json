@@ -1,20 +1,120 @@
 {
  "today": "2026-12-23",
- "grid_read_at": "2026-12-23T11:14:46.853Z",
+ "grid_read_at": "2026-12-23T15:15:33.059Z",
  "window": [
   "2026-12-23",
-  "2027-01-02"
+  "2027-01-05"
  ],
- "items": [],
- "counts": {},
- "total": 0,
+ "items": [
+  {
+   "kind": "title",
+   "key": "EP|2026-12-29|RHONY",
+   "night": "2026-12-29",
+   "site": null,
+   "grid": "Bridge Over Troubled Friendships",
+   "edit": "RHONY 2026-12-29: add title \"Bridge Over Troubled Friendships\"",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-01|The Traitors",
+   "night": "2027-01-01",
+   "site": null,
+   "grid": {
+    "time": "10:40",
+    "season": 4,
+    "episode": "3–11",
+    "title": "Show Me Your Faces / Cut The Head Off The Snake / If Youre Gonna Come For Me, I'll Finish You / Planning A Coup / The Black Banquet / A Queen Never Comes Off Her Throne / Think Outside The Box / Do You Know The Enemy? / Leap Of Faith",
+    "runtime": -640
+   },
+   "edit": "add EPISODES row [\"2027-01-01\",\"10:40\",\"The Traitors\",\"S4 E3–11 · Show Me Your Faces / Cut The Head Off The Snake / If Youre Gonna Come For Me, I'll Finish You / Planning A Coup / The Black Banquet / A Queen Never Comes Off Her Throne / Think Outside The Box / Do You Know The Enemy? / Leap Of Faith\",\"ok\",\"\",null,\"\",-640]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-03|RHOP",
+   "night": "2027-01-03",
+   "site": null,
+   "grid": {
+    "time": "20:00",
+    "season": 11,
+    "episode": "12",
+    "title": "London Calling",
+    "runtime": 60
+   },
+   "edit": "add EPISODES row [\"2027-01-03\",\"20:00\",\"RHOP\",\"S11 E12 · London Calling\",\"ok\"]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-04|Below Deck",
+   "night": "2027-01-04",
+   "site": null,
+   "grid": {
+    "time": "20:00",
+    "season": 13,
+    "episode": "13",
+    "title": "Grill Or Be Grilled",
+    "runtime": 90
+   },
+   "edit": "add EPISODES row [\"2027-01-04\",\"20:00\",\"Below Deck\",\"S13 E13 · Grill Or Be Grilled\",\"ok\",\"\",null,\"\",90]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-05|RHONY",
+   "night": "2027-01-05",
+   "site": null,
+   "grid": {
+    "time": "20:00",
+    "season": 16,
+    "episode": "17",
+    "title": "Reunion Part 1",
+    "runtime": 60
+   },
+   "edit": "add EPISODES row [\"2027-01-05\",\"20:00\",\"RHONY\",\"S16 E17 · Reunion Part 1\",\"ok\"]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "wwhl_missing",
+   "key": "WWHL|2027-01-04",
+   "night": "2027-01-04",
+   "site": null,
+   "grid": {
+    "episode": 1,
+    "airtime": "2027-01-05 03:30",
+    "runtime": 30
+   },
+   "edit": "add WWHL.airings[\"2027-01-04\"] = [1,\"2027-01-05 03:30\",\"ok\"]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "wwhl_missing",
+   "key": "WWHL|2027-01-05",
+   "night": "2027-01-05",
+   "site": null,
+   "grid": {
+    "episode": 2,
+    "airtime": "2027-01-05 21:00",
+    "runtime": 30
+   },
+   "edit": "add WWHL.airings[\"2027-01-05\"] = [2,\"2027-01-05 21:00\",\"ok\"]",
+   "tonight_or_tomorrow": false
+  }
+ ],
+ "counts": {
+  "title": 1,
+  "missing_episode": 4,
+  "wwhl_missing": 2
+ },
+ "total": 7,
  "tonight_or_tomorrow": 0,
  "skipped_grid_rows": {
-  "movie": 5,
+  "movie": 4,
   "out_of_scope": 12,
-  "unknown_show": 0,
+  "unknown_show": 9,
   "before_today": 1
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-23T11:15:07+00:00"
+ "generated_at": "2026-12-23T15:15:52+00:00"
 }
