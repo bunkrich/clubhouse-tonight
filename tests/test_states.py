@@ -48,7 +48,7 @@ if (q.off) D.WWHL.off = q.off;
 if (q.listed) D.LISTED_THROUGH = q.listed;
 D.SHOWS = looks.shows(D.SHOWS);
 const S = R.schedule(D, []), now = Date.parse(q.at);
-process.stdout.write(JSON.stringify({ days: S.days(now, q.view || "bravo", false), soon: S.soon(now) }));
+process.stdout.write(JSON.stringify({ days: S.days(now, q.view || "bravo", false), soon: S.soon(now), sig: S.sig(now) }));
 """
 _seen = {}
 
@@ -112,6 +112,17 @@ class OnNowAndAired(unittest.TestCase):
         self.assertEqual(drawn("21:00", eps=long, ww=NO_WWHL)["soon"], "On now · until 10:15 PM")
 
 
+class AiredOnAFreshLoad(unittest.TestCase):
+    """Audit DES-08: the page redraws on load only when its signature differs from the built page's. Tonight's aired count is
+    part of it, so a page first opened after a show has ended (nothing on the air) still says "Aired"."""
+
+    def test_the_signature_moves_when_a_show_has_aired(self):
+        morning, after = drawn("06:30", eps=TWO, ww=NO_WWHL)["sig"], drawn("22:30", eps=TWO, ww=NO_WWHL)["sig"]
+        self.assertNotEqual(morning, after, "a page built at 6:30 AM and opened at 10:30 PM must redraw")
+        self.assertNotEqual(drawn("21:10", eps=TWO, ww=NO_WWHL)["sig"], drawn("22:30", eps=TWO, ww=NO_WWHL)["sig"])
+        self.assertEqual(morning, drawn("15:00", eps=TWO, ww=NO_WWHL)["sig"], "nothing aired yet: no redraw")
+
+
 class TheQuietCard(unittest.TestCase):
     def quiet(self, eps=(), **kw):
         later = [ep("20:00", "RHOP", night="2026-12-10")] + list(eps)
@@ -138,6 +149,20 @@ class TheQuietCard(unittest.TestCase):
 
     def test_the_quiet_card_has_no_ring_and_no_glow(self):
         self.assertNotIn("glow", classes(self.quiet()))
+
+    def test_an_off_row_alone_does_not_make_the_next_episode_a_tall_row(self):
+        """Audit DES-09: a quiet night with an "Off this week" row kept the day-of card's tall rows, so "Next new episode"
+        was drawn as if it aired tonight. Only rows of shows that air make the card's rows tall."""
+        c = self.quiet(skips=[[NIGHT, "Southern Charm", "Holiday: no new episode"]])
+        self.assertEqual(len(c.all(".row.off")), 1)
+        self.assertNotIn("big", classes(c))
+        self.assertNotIn("do", classes(c))
+
+    def test_the_heading_says_the_day_and_the_quiet_line_as_two_words(self):
+        """Audit A11Y-09: a screen reader read "TomorrowNothing new" as one word; a space now sits between the two spans."""
+        got = drawn("15:00", eps=[ep("20:00", "RHOP", night="2026-12-10")], nights=(NIGHT, "2026-12-09", "2026-12-10"), ww={NIGHT: None, "2026-12-09": None, "2026-12-10": None})
+        self.assertIn('</span> <span class="quiet"', got["days"])
+        self.assertNotIn('</span><span class="quiet"', got["days"])
 
 
 class OffAndHolidays(unittest.TestCase):

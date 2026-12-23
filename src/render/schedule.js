@@ -331,18 +331,21 @@
           if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
         }
-        // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
-        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;
+        // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones, and one with no show on (an
+        // "Off this week" row only) keeps them too, so its "Next new episode" row is not drawn as tonight's
+        const n = (body.match(/class="row"/g) || []).length, big = !i && n && n < 4;
         const look = i ? "" : tone(showsOn(d, pk7, now));
         out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" + (pk7 ? "" : " do") : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
-          (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? `<span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
+          (q ? ` <span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? ` <span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
           `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span>${!i && !pk7 && look ? '<span class="tp" id="tp" hidden></span>' : hol ? `<span class="tp hol">${hol}</span>` : ""}</header>${body}${extra}` +
           (look ? '<span class="tg" aria-hidden="true"></span>' : "") + `</article>` + (i ? "" : strip(t0, pk7, now, look));
       }
       return out;
     };
-    /** What is on the air right now, as one short text. When it changes, the Bravo view is redrawn. */
-    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join() + (ny(now).d > today(now) ? "|am" : "");
+    /** What is on the air right now, and how many of tonight's shows have aired, as one short text. When it changes
+        (or differs from the built page's), the Bravo view is redrawn, so "Aired" shows on a fresh load too. */
+    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join() + (ny(now).d > today(now) ? "|am" : "") +
+      "|" + E.filter(e => e[0] === today(now) && aired(e, now)).length;
 
     /** The weekly lineup. The Peacock view shifts every slot to the next morning and drops After Shows and seasons already streaming. */
     const lineup = (now, view) => {
