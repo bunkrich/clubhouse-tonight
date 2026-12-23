@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-22T17:40:12+00:00",
+ "read_at": "2026-12-23T11:15:07+00:00",
  "days": [
-  "2026-12-22",
   "2026-12-23",
   "2026-12-24",
   "2026-12-25",
@@ -20,20 +19,11 @@
   "2027-01-03",
   "2027-01-04",
   "2027-01-05",
-  "2027-01-06"
+  "2027-01-06",
+  "2027-01-07"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-22",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of New York City",
-   "season": 16,
-   "episode": 15,
-   "title": "Alpaca Your Bags",
-   "url": "https://www.tvmaze.com/episodes/3842400/the-real-housewives-of-new-york-city-16x15-alpaca-your-bags"
-  },
   {
    "date": "2026-12-23",
    "time": "20:00",
@@ -181,8 +171,8 @@
    "show": "The Real Housewives of Salt Lake City",
    "season": 7,
    "episode": 16,
-   "title": "Finale",
-   "url": "https://www.tvmaze.com/episodes/3868805/the-real-housewives-of-salt-lake-city-7x16-finale"
+   "title": "A Prom to Remember",
+   "url": "https://www.tvmaze.com/episodes/3868805/the-real-housewives-of-salt-lake-city-7x16-a-prom-to-remember"
   },
   {
    "date": "2027-01-06",
@@ -193,6 +183,26 @@
    "episode": 3,
    "title": "There's No Crying in Trapeze!",
    "url": "https://www.tvmaze.com/episodes/3868755/wife-swap-the-real-housewives-edition-2x03-theres-no-crying-in-trapeze"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "Southern Charm",
+   "season": 12,
+   "episode": 9,
+   "title": "TBA",
+   "url": "https://www.tvmaze.com/episodes/3855734/southern-charm-12x09-tba"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "The Real Housewives of Beverly Hills",
+   "season": 16,
+   "episode": 1,
+   "title": "Episode 1",
+   "url": "https://www.tvmaze.com/episodes/3790077/the-real-housewives-of-beverly-hills-16x01-episode-1"
   }
  ]
 }
