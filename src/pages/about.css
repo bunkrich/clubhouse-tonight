@@ -10,7 +10,7 @@ form[name=contact] .row::before{content:none}
 @media (max-width:560px){form[name=contact] .row{grid-template-columns:1fr}}
 form[name=contact] button{justify-self:start;min-height:44px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:15px;cursor:pointer;background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);box-shadow:0 0 16px -4px var(--fill2)}
 form[name=contact] button:active{transform:scale(.97)}
-.hp{position:absolute;left:-9999px}
+.hp{position:absolute;left:-9999px;visibility:hidden}
 #contact .ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-weight:600}
 .sent #contact .ok{display:block}
 .sent form[name=contact]{display:none}

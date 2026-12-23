@@ -149,7 +149,9 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
     if prem:
         out.append("UPCOMING PREMIERES")
         for p in sorted(prem, key=lambda p: p["date"]):
-            out.append(f"  {_when(p, nice, t12)}  {p['title']} · {p['when']}")
+            # the line starts with the date and time, so a time at the start of "when" is not said twice (audit P2-06)
+            when = re.sub(r"^\d{1,2}:\d{2} [AP]M(?: ET)? · ", "", p["when"]) if p.get("time") else p["when"]
+            out.append(f"  {_when(p, nice, t12)}  {p['title']} · {when}")
         out.append("")
     out.append("Show pages: " + " · ".join(f"{SITE}/{p}" for p in pages))
     out.append(f"JSON feed: {SITE}/schedule.json · Docs for developers: {SITE}/developers")

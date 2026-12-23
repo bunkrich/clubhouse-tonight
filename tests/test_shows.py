@@ -17,6 +17,7 @@ The browser tests need headless Chrome; without one they are skipped (the CI wor
 import contextlib
 import datetime as dt
 import gzip
+import html
 import json
 import os
 import random
@@ -171,6 +172,33 @@ class Starting(Site):
         linked = {p for p in re.findall(r"\]\(https://clubhousetonight\.com(/[^)]*)\)", txt) if not re.search(r"\.[a-z]+$", p)}
         self.assertEqual(linked - pages, set(), "every page llms.txt links to is a page in the sitemap")
         self.assertEqual({p for p in pages if p.startswith("/extras/")} - linked, set(), "and every Extras page is there")
+
+    def test_tonight_txt_says_a_premiere_s_time_once(self):
+        """Audit P2-06: "9:00 PM ET  Wife Swap ... S2 · 9:00 PM · two-episode premiere" said the time twice, the second
+        time without ET. The line's own date and time come first, so the "when" words drop a leading time."""
+        txt = self.page("tonight.txt")
+        lines = txt.split("UPCOMING PREMIERES\n", 1)[1].split("\n\n", 1)[0].splitlines()
+        self.assertTrue(lines, "the fixture day has upcoming premieres")
+        for line in lines:
+            m = re.match(r"^  .*?, (\d{1,2}:\d{2} [AP]M) ET  ", line)
+            if m:
+                self.assertNotIn(" · " + m.group(1), line, line)
+        self.assertTrue(any("two-episode premiere" in x for x in lines), "the rest of the words stay")
+
+    def test_the_developers_quick_start_runs_against_the_feed(self):
+        """Audit P2-04: the Quick start looked up the fixed date "2026-11-30" and threw once the feed moved on. It now
+        works out tonight's TV night in New York (6 AM rollover) and finds it in schedule.json."""
+        page = self.page("developers.html")
+        code = html.unescape(re.search(r'id="example">.*?<pre><code>(.*?)</code></pre>', page, re.S).group(1))
+        feed = self.page("schedule.json")
+        for clock in ("15:00", "23:30"):   # the fixture day, Tue Dec 8: afternoon, and late in the same TV night
+            ms = int(subprocess.run(["node", "-e", "process.stdout.write(String(Date.parse(process.argv[1])))", "2026-12-08T%s:00-05:00" % clock],
+                                    capture_output=True, text=True).stdout)
+            run = ("Date.now = () => %d; globalThis.fetch = async () => ({ json: async () => (%s) });\n(async () => {\n%s\n})()"
+                   ".catch(e => { console.error(String(e)); process.exit(1); });") % (ms, feed, code)
+            r = subprocess.run(["node", "-"], input=run, capture_output=True, text=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr[-400:])
+            self.assertIn("RHONY", r.stdout, clock)
 
     def test_a_show_page_links_to_its_franchise_s_watch_guide(self):
         """SEO-08: /rhony and /extras/watch/rhony/ are about one series but did not link to each other. A show's page whose
