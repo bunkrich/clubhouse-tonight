@@ -46,7 +46,8 @@ NEVER_KINDS = {"extra_episode": "never deletes a row: Bravo's grid has no new ep
 MAX_GRID_AGE_H = 36
 LOG_HEADER = ["date", "item", "kind", "from", "to", "result", "reason"]
 TIME_KINDS = ("time", "wwhl_time")
-SAME_SHIFT_ITEMS, SAME_SHIFT_NIGHTS = 3, 2   # this many time changes, on this many nights, moved by the same amount
+SAME_SHIFT_ITEMS, SAME_SHIFT_NIGHTS, SAME_SHIFT_SHOWS = 3, 2, 2   # this many time changes, on this many nights, of this
+                                                                # many shows, moved by the same amount
 MAX_TIME_ITEMS = 4                          # more time changes than this in one grid
 
 
@@ -68,18 +69,20 @@ def moved_together(items):
     """Why every time change in this grid is handed over, or None when they look like real changes.
 
     A grid whose times all moved together (an audit test moved each one 3 h earlier) was applied and published as
-    Confirmed on every page and feed. Bravo moving one show, or one night, still applies."""
+    Confirmed on every page and feed. Bravo moving one night, or one show on every night it airs (up to the
+    MAX_TIME_ITEMS limit), still applies: a grid that moved as a whole moves several shows."""
     times = [it for it in items if it["kind"] in TIME_KINDS]
     if len(times) > MAX_TIME_ITEMS:
         return (f"grid times moved together: {len(times)} time changes in one grid (more than {MAX_TIME_ITEMS}); "
                 "check the grid before applying")
-    nights = {}
+    nights, shows = {}, {}
     for it in times:
         m = _shift_minutes(it)
         if m:
             nights.setdefault(m, []).append(it["night"])
+            shows.setdefault(m, set()).add(it["key"].split("|")[2] if it["key"].startswith("EP|") else "WWHL")
     for m, ns in sorted(nights.items()):
-        if len(ns) >= SAME_SHIFT_ITEMS and len(set(ns)) >= SAME_SHIFT_NIGHTS:
+        if len(ns) >= SAME_SHIFT_ITEMS and len(set(ns)) >= SAME_SHIFT_NIGHTS and len(shows[m]) >= SAME_SHIFT_SHOWS:
             return (f"grid times moved together: {len(ns)} time changes on {len(set(ns))} nights all moved "
                     f"{'+' if m > 0 else '-'}{abs(m) // 60}:{abs(m) % 60:02d}; check the grid before applying")
     return None

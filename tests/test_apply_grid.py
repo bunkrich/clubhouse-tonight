@@ -353,6 +353,18 @@ class Plausibility(Base):
         self.assertEqual({r["result"] for r in t}, {"applied"})
         self.assertEqual(self.ep("2026-12-09", "RHOSLC")[1], "20:30")
 
+    def test_one_show_moved_on_three_nights_still_applies(self):
+        """Bravo moving one show's slot for a week moves it by the same amount every night it airs. That is a schedule
+        change; a grid whose times moved together moves several shows (review of the audit branch)."""
+        g = self.shifted({"2026-12-07": 30, "2026-12-08": 30, "2026-12-09": 30}, shows=("Watch What Happens",))
+        results, _ = self.run_it(grid=g)
+        t = self.times(results)
+        self.assertEqual(len(t), 3)
+        self.assertEqual({r["result"] for r in t}, {"applied"}, [r.get("reason") for r in t])
+        self.assertIsNotNone(apply_grid.moved_together(
+            [{"kind": "time", "key": "EP|2026-12-0%d|%s" % (n, s), "night": "2026-12-0%d" % n, "site": "20:00", "grid": "20:30"}
+             for n, s in ((7, "A"), (8, "B"), (9, "A"))]), "two shows moved alike on three nights still count as together")
+
     def test_a_decided_item_does_not_count(self):
         g = self.shifted({"2026-12-07": -180, "2026-12-08": -180, "2026-12-09": -180}, shows=("Below Deck", "New York", "Salt Lake"))
         results, _ = self.run_it(grid=g, checked={"decisions": {"EP|2026-12-09|RHOSLC|time": "TEST FIXTURE: checked by hand"}})
