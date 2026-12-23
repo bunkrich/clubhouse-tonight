@@ -539,6 +539,26 @@ class AuditFixesAsBuilt(Site):
         self.assertEqual([a.get("href") for a in crumb.walk(False) if a.tag == "a"], ["/extras/", "/extras/watch/rhobh/"])
         self.assertIn('href="/extras/watch/?f=rhobh"', self.page(EPISODES), "Plan an RHOBH binge keeps its planner link")
 
+    def test_a_christmas_pick_says_which_episode_a_peacock_tap_was_for(self):
+        """AN-06: the site's script reads data-facts and data-fact="show" as the homepage's rows carry them."""
+        root = dom.parse(self.page(XMAS))
+        for art in [n for n in root.walk(False) if n.tag == "article" and "pick" in n.classes]:
+            self.assertEqual(art.get("data-facts"), "pick")
+            said = [n.text for n in art.walk(False) if n.get("data-fact") == "show"]
+            self.assertEqual(len(said), 1)
+            self.assertRegex(said[0], r"^[A-Z][\w .']+ · Season \d+, Episode \d+$")
+            self.assertLessEqual(len(said[0]), 60, "the site's script keeps 60 characters")
+
+    def test_an_episode_fold_names_its_episode_for_a_peacock_tap(self):
+        """AN-06, the RHOBH Season 1 guide: each fold is a record whose title the site's script reads."""
+        folds = [n for n in dom.parse(self.page(EPISODES)).walk(False) if n.tag == "details" and "epc" in n.classes]
+        self.assertEqual(len(folds), 17)
+        for f in folds:
+            self.assertEqual(f.get("data-facts"), "episode", f.get("id"))
+            said = [n.text for n in f.walk(False) if n.get("data-fact") in ("show", "title")]
+            self.assertEqual(len(said), 1, f.get("id"))
+            self.assertTrue(said[0] and len(said[0]) <= 60, said)
+
     def test_extras_draws_no_emoji(self):
         """DES-07 and D-44: Trip Atlas's script drew a globe, a pin and a suitcase emoji on its fact cards."""
         for name in output.EXTRAS:
@@ -1152,7 +1172,8 @@ EP_HELP = r"""
 EP_PLAN = r"""[
   ["opened at #e9", function(){}, ep],
   ["the address changes to #e3", function(){location.hash="e3"}, ep],
-  ["a fold opened by hand", function(){got.length=0;q("#e5 summary").click()}, ep]
+  ["a fold opened by hand", function(){got.length=0;q("#e5 summary").click()}, ep],
+  ["its Peacock pill", function(){q("#e5 .pk").click()}, ep]
 ]"""
 
 
@@ -1174,6 +1195,12 @@ class EpisodeGuideInABrowser(Site):
     def test_a_jump_to_an_episode_lands_just_under_the_bar(self):
         """PERF-12: the folds added the bar's height to a scroll padding that already counts it: 79 px of gap, not 12."""
         self.assertAlmostEqual(json.loads(self.v["the address changes to #e3"]["note"])["gap"], 12, delta=1)
+
+    def test_a_peacock_tap_says_which_episode_it_was_for(self):
+        """AN-06: the tap was reported as "Watch on Peacock" in every fold; only the fold's id told them apart."""
+        title = html_lib.unescape(re.search(r'id="e5"[^>]*data-facts="episode"><summary><b class="n">5</b><span class="w"><b data-fact="title">(.*?)</b>', self.page(EPISODES)).group(1))
+        got = [e for e in self.v["its Peacock pill"]["events"] if e[0] != "seen"]
+        self.assertEqual(got, [["peacock", {"show": title, "area": "e5", "night": ""}]])
 
     def test_opening_a_fold_reports_section_open_with_its_id(self):
         step = self.v["a fold opened by hand"]
@@ -1413,6 +1440,35 @@ class ChristmasPicksOnAPhone(Site):
             for line, gap in picks:
                 self.assertGreaterEqual(gap, 8, f"{w} px: {line} is {gap} px from its number")
 
+
+XMAS_TAP = r"""[
+  ["as it opens", function(){}, function(){return JSON.stringify([].map.call(d.querySelectorAll(".pick .pk.pko"),function(a){a.scrollIntoView({block:"center"});
+    var r=a.getBoundingClientRect(),x=Math.round(r.left+r.width/2),t=null,b=null;
+    for(var y=Math.floor(r.top)-12;y<=r.bottom+12;y++){var e=d.elementFromPoint(x,y),hit=e&&e.closest("a")===a;if(hit&&t===null)t=y;if(hit)b=y}
+    return [a.closest("[data-facts]").querySelector('[data-fact="show"]').textContent,b-t+1]}))}],
+  ["the first pick's Peacock pill", function(){q(".pick .pk.pko").click()}, null]
+]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class ChristmasPeacockInABrowser(Site):
+    @classmethod
+    def setUpClass(cls):
+        cls.v = visit(XMAS, XMAS_TAP)
+        cls.picks = json.loads(cls.v["as it opens"]["note"])
+
+    def test_a_peacock_tap_says_which_episode_it_was_for(self):
+        """AN-06: the tap was reported as the pill's own words, "Watch on Peacock", for all eight picks."""
+        got = [e for e in self.v["the first pick's Peacock pill"]["events"] if e[0] != "seen"]
+        self.assertEqual(got, [["peacock", {"show": self.picks[0][0], "area": "page", "night": ""}]])
+        self.assertRegex(self.picks[0][0], r"^[A-Z][\w .]+ · Season \d+, Episode \d+$")
+
+    def test_each_watch_pill_is_a_44_px_target(self):
+        """DES-14: the source links under a pill took its bottom 5 px, so the pill took taps over 41 px only."""
+        self.assertEqual(len(self.picks), self.page(XMAS).count('class="pk pko"'))   # a pick has a pill once its Peacock link is checked
+        self.assertGreater(len(self.picks), 0)
+        for line, hit in self.picks:
+            self.assertGreaterEqual(hit, 44, line)
 
 def _holiday_rows():
     with open(os.path.join(ROOT, "data", "extras", "editorial", "holiday.json"), encoding="utf-8") as f:

@@ -99,7 +99,9 @@ function christmas(o) {
   const score = r => r.xs == null ? "" : `<p class="sc"><span>Christmas ${out10(r.xs)}</span> · <span>Drama ${out10(r.ds)}</span></p>`;
   const pick = r => {
     const act = r.watch ? `<div class="acts"><a class="pk pko" href="${esc(r.watch)}" aria-label="${esc(r.label)}" data-track="peacock">${PLAY}Watch on Peacock</a></div>` : "";
-    return `<article class="pick card" id="pick-${r.rank}" style="${cv(r.key)}"><span class="no" aria-hidden="true">${String(r.rank).padStart(2, "0")}</span><div class="ph">${badge(r.key)}<p class="k"><span>${esc(r.short)} · Season ${r.season}, Episode ${r.number}</span><span>First aired ${esc(r.aired_long)}</span></p></div>` +
+    /* data-facts and data-fact="show", as the homepage's rows: the site's script names the episode in a Peacock tap's
+       event ("New Jersey · Season 3, Episode 11"), not the button's own words (AN-06) */
+    return `<article class="pick card" id="pick-${r.rank}" data-facts="pick" style="${cv(r.key)}"><span class="no" aria-hidden="true">${String(r.rank).padStart(2, "0")}</span><div class="ph">${badge(r.key)}<p class="k"><span data-fact="show">${esc(r.short)} · Season ${r.season}, Episode ${r.number}</span><span>First aired ${esc(r.aired_long)}</span></p></div>` +
       `<h3>${esc(r.title)}</h3>${score(r)}<p class="blurb">${esc(r.blurb)}</p>${act}<p class="srcs">Sources: ${r.sources.map(s => `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}</a>`).join(" · ")}</p></article>`;
   };
   const row = r => `<li data-r="${r.rank}" data-x="${r.xs == null ? "" : r.xs}" data-d="${r.ds == null ? "" : r.ds}"><b>${r.rank}</b><div><h3>${esc(r.title)}</h3><p class="k">${dot(r.key)}${esc(r.short)} · S${r.season} E${r.number} · ${esc(r.holiday)} · ${r.year}</p><p>${esc(r.hook)}</p>${score(r)}</div></li>`;
@@ -136,7 +138,9 @@ function episodes(o) {
     const places = e.locations.length
       ? `<ul class="places">${e.locations.map(l => `<li><b>${t(l.name)}${st(l.status)}</b><small>${t(l.note)}</small><p class="srcs">${src(l.src)}</p></li>`).join("")}</ul>`
       : '<p class="k">No filming locations for this one: it is clips and unseen footage.</p>';
-    return `<details class="fold card epc" id="e${e.e}" data-track="section_open"><summary><b class="n">${e.e}</b><span class="w"><b>${t(e.title)}</b>${tags}<span>${esc(e.aired_fmt)} · ${esc(city(e))}</span><span class="log">${t(e.logline)}</span></span></summary><div class="in">` +
+    /* data-facts and data-fact="title": the site's script names the episode in a Peacock tap's event, as on the
+       homepage and the Christmas page, not the button's own words (AN-06) */
+    return `<details class="fold card epc" id="e${e.e}" data-track="section_open" data-facts="episode"><summary><b class="n">${e.e}</b><span class="w"><b data-fact="title">${t(e.title)}</b>${tags}<span>${esc(e.aired_fmt)} · ${esc(city(e))}</span><span class="log">${t(e.logline)}</span></span></summary><div class="in">` +
       `<div class="full"><p class="k">S${e.s} E${e.e}${KIND[e.type] ? " · " + KIND[e.type] : ""} · aired ${esc(e.aired_fmt)} · ${e.viewersM}M viewers</p>${D.iconic[e.e] ? `<p class="k">${t(D.iconic[e.e])}</p>` : ""}` +
       `<p class="acts"><a class="pk pko" href="${esc(e.peacock)}" data-track="peacock" aria-label="${e.peacockEpisode ? "Watch on Peacock: episode" : "Season on Peacock: the season of episode"} ${e.e}">${e.peacockEpisode ? PLAY + "Watch on Peacock ↗" : "Season on Peacock ↗"}</a><a class="txt" href="${esc(e.tvmaze)}">TVmaze listing ↗</a></p></div>` +
       `<div><h3>The drama</h3><p class="drama">${t(e.drama)}</p><p class="srcs">Sources: ${src(e.dramaSrc)}</p><h3>Fun facts</h3><ol class="fl">${e.facts.map(x => `<li>${t(x.text)}${st(x.status)}<p class="srcs">${src(x.src)}</p></li>`).join("")}</ol></div>` +
