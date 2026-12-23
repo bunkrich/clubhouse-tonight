@@ -660,7 +660,7 @@ def run():
                "timezone": "America/New_York", "note": "Times are Eastern. TV days roll over at 6:00 AM ET. New Bravo episodes usually land on Peacock at 6:00 AM ET the next morning.",
                "text": f"{SITE}/tonight.txt", "days": days}, open("schedule.json", "w"), separators=(",", ":"))
     import holiday, sys as _sys
-    MODELS.append(holiday.build(c, _sys.modules[__name__], onair, chip))
+    MODELS.append(holiday.build(c, _sys.modules[__name__], onair, chip, arch))
     import aifiles
     aifiles.write(c, days, pages, page_names, today, fn, nice, t12)
     import weekly
