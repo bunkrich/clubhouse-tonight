@@ -1446,6 +1446,19 @@ class NetlifyRules(unittest.TestCase):
         with self.assertRaises(ValueError):
             nr.mini_toml('[[redirects]]\n  from = ["/a", "/b"]\n')
 
+    def test_headers_and_icons_browsers_read_cleanly(self):
+        """Audit, Dec 23, 2026: Chrome warned "Unrecognized feature: 'interest-cohort'" on every page (FLoC is gone), the
+        Home Screen manifest went out as application/octet-stream, and /favicon.ico answered with the HTML 404 page."""
+        cfg = nr.load(ROOT)
+        pp = nr.headers_for(cfg, "/")["permissions-policy"]
+        self.assertNotIn("interest-cohort", pp)
+        self.assertEqual(pp, "camera=(), microphone=(), geolocation=(), payment=()")
+        self.assertEqual(nr.headers_for(cfg, "/site.webmanifest")["content-type"], "application/manifest+json")
+        for asked, icon in (("/favicon.ico", "/icon-192.png"), ("/apple-touch-icon-precomposed.png", "/apple-touch-icon.png")):
+            self.assertEqual(nr.moved(cfg, asked), icon)
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, icon.lstrip("/"))), icon)
+            self.assertFalse(os.path.exists(os.path.join(ROOT, asked.lstrip("/"))), "a file there would win over the 301")
+
     def test_addresses_and_rules(self):
         cfg = nr.load(ROOT)
         self.assertEqual(nr.addresses("index.html"), ["/", "/index.html"])
