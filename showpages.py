@@ -143,6 +143,29 @@ def wwhl_title(nights, today):
     return "WWHL Guests & Schedule: Watch What Happens Live"
 
 
+def ld_episodes(rows):
+    """The TVEpisode items of a show page's TVSeries JSON-LD, one per episode, for EPISODES rows in airing order."""
+    out = []
+    for x in rows:
+        m = re.match(r"S(\d+) E(\d+)(?:[–-](\d+))?(?: · ([^·]+))?", x[3])
+        if not m:
+            continue
+        first, last = sorted((int(m.group(2)), int(m.group(3) or m.group(2))))   # "S2 E2–1": Bravo aired them out of order (DATA-10)
+        for num in range(first, last + 1):
+            item = {"@type": "TVEpisode", "partOfSeason": {"@type": "TVSeason", "seasonNumber": int(m.group(1))}, "episodeNumber": num}
+            t = (m.group(4) or "").strip()
+            if t and not t[0].islower() and first == last:
+                item["name"] = t  # a two-episode row has one combined title, so neither episode gets it
+            if len(x) > 5 and x[5] and first == last:
+                item["description"] = x[5]
+            if num == first:  # date and time when confirmed, otherwise just the air date
+                item["releasedEvent"] = {"@type": "PublicationEvent", "startDate": at_ny(x[0], x[1]) if x[1] else x[0], "publishedOn": {"@type": "BroadcastService", "name": "Bravo"}}
+            if len(x) > 7 and x[7] and first == last:
+                item["url"] = x[7]
+            out.append(item)
+    return out
+
+
 SHORT = {}   # page slug -> data.js show name ("RHOP", "Below Deck"); filled by run(), used by weekly.py and build.py
 MODELS = []  # what each page says, one per page (the show pages, /wwhl, /holiday-schedule); filled by run(), drawn by src/build/shows.js
 
@@ -552,10 +575,11 @@ def run():
             if cast:
                 qa.append((f"Who's in the {label} Season {season} cast?", f"{cast[0]}, per Bravo's official cast announcement."))
 
-        ld = {"@context": "https://schema.org", "@type": "TVSeries", "name": name, "url": f"{SITE}/{sl}",
-              "productionCompany": {"@type": "Organization", "name": "Bravo"}}
+        # No productionCompany: Bravo airs these shows, it does not make them, and every episode below already says it was
+        # published on Bravo (audit SEO-09). One @id per series, so another page can say it describes the same one.
+        ld = {"@context": "https://schema.org", "@type": "TVSeries", "@id": f"{SITE}/{sl}#series", "name": name, "url": f"{SITE}/{sl}"}
         if season:
-            ld["numberOfSeasons"] = int(season)
+            ld["numberOfSeasons"] = int(season)   # the season the page is about, as check N05 holds it to the "Season N Cast" heading
         if s != "WWHL" and cast_of(s, season):
             ld["actor"] = [{"@type": "Person", "name": n} for n in cast_of(s, season)[1]]
         # The episodes shown on this page, so search engines can match "next episode of ..." to a dated airing
@@ -586,23 +610,7 @@ def run():
             for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season} E", r[3])] + [x for x in c["EPISODES"] if x[2] == s and x[0] >= since8]:
                 k = history.key(x)
                 ld_rows[k] = history.merge_row(ld_rows[k], x) if k in ld_rows else list(x)
-            for x in sorted(ld_rows.values(), key=lambda x: (x[0], x[1] or "")):
-                m = re.match(r"S(\d+) E(\d+)(?:[–-](\d+))?(?: · ([^·]+))?", x[3])
-                if not m:
-                    continue
-                first, last = int(m.group(2)), int(m.group(3) or m.group(2))
-                for num in range(first, last + 1):
-                    item = {"@type": "TVEpisode", "partOfSeason": {"@type": "TVSeason", "seasonNumber": int(m.group(1))}, "episodeNumber": num}
-                    t = (m.group(4) or "").strip()
-                    if t and not t[0].islower() and first == last:
-                        item["name"] = t  # a two-episode row has one combined title, so neither episode gets it
-                    if len(x) > 5 and x[5] and first == last:
-                        item["description"] = x[5]
-                    if num == first:  # date and time when confirmed, otherwise just the air date
-                        item["releasedEvent"] = {"@type": "PublicationEvent", "startDate": at_ny(x[0], x[1]) if x[1] else x[0], "publishedOn": {"@type": "BroadcastService", "name": "Bravo"}}
-                    if len(x) > 7 and x[7] and first == last:
-                        item["url"] = x[7]
-                    ld_eps.append(item)
+            ld_eps = ld_episodes(sorted(ld_rows.values(), key=lambda x: (x[0], x[1] or "")))
         if ld_eps:
             ld["episode"] = ld_eps
         blocks = [json.dumps(ld), json.dumps({"@context": "https://schema.org", "@type": "WebPage", "url": f"{SITE}/{sl}", "name": title, "dateModified": c["UPDATED"],

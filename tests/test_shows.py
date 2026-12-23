@@ -228,6 +228,28 @@ class N05JsonLd(Site):
             self.says("N05", "(the same change, seen from the page's side)", said, r"^N05 rhony\.html: Quick Answers asks .* and the FAQPage JSON-LD does not carry that question with that answer$")
             self.assertEqual(len(said), 2)
 
+    def test_the_tvseries_block_claims_only_what_the_data_says(self):
+        """SEO-09: every show page called Bravo the production company. Bravo airs these shows; it does not make them, and
+        each episode already says it was published on Bravo. One @id per series lets another page name the same one."""
+        seen = 0
+        for f, kind in output.show_pages(self.site):
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(f), re.S):
+                d = json.loads(b)
+                if d.get("@type") == "TVSeries":
+                    self.assertNotIn("productionCompany", d, f)
+                    self.assertEqual(d["@id"], d["url"] + "#series", f)
+                    seen += 1
+        self.assertEqual(seen, 9)
+
+    def test_episodes_aired_out_of_order_are_both_in_the_json_ld(self):
+        """DATA-10: Bravo aired Wife Swap S2's premiere as "S2 E2–1"; range(2, 2) dropped both episodes from the JSON-LD."""
+        got = showpages.ld_episodes([["2026-12-30", "21:00", "Wife Swap: RH Edition", "S2 E2–1 · Mommy Cheerest / Nine Kids", "ok", "TEST FIXTURE"]])
+        self.assertEqual([(e["partOfSeason"]["seasonNumber"], e["episodeNumber"]) for e in got], [(2, 1), (2, 2)])
+        self.assertEqual(got[0]["releasedEvent"]["startDate"], "2026-12-30T21:00:00-05:00")
+        self.assertNotIn("name", got[0], "a two-episode row has one combined title, so neither episode gets it")
+        one = showpages.ld_episodes([["2026-12-16", "20:00", "RHONY", "S16 E14 · A Title", "ok", "Words."]])
+        self.assertEqual((one[0]["episodeNumber"], one[0]["name"], one[0]["description"]), (14, "A Title", "Words."))
+
     def test_no_json_ld_block_holds_a_raw_lt(self):
         """SEC-04: every JSON-LD block the build writes is safe inside <script> and still valid JSON."""
         seen = 0
