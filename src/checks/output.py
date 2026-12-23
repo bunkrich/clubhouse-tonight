@@ -5,7 +5,8 @@ need both sides. Each rule has a test with the same ID that breaks one thing and
 Phase 2 switched on N05 to N08, N13, N17 and N22 for the homepage; Phase 3A extends them to the show pages, /wwhl and
 /holiday-schedule (migrated() lists the pages v2 builds). Phase 3B adds /about, /widget and /developers to them, holds
 /me, the 404 page and the beta page as v2's too (UNLISTED: no share tags and no analytics, on purpose), and switches on
-N15 (the contact form) and N23 (the code on /widget is widget.js).
+N15 (the contact form) and N23 (the code on /widget is widget.js). N24 (no link or source runs script) came with the
+audit of Dec 23, 2026.
 N10 (calendar IDs match v1's) needs v1 at hand: the parity script compares the two builds, and tests/test_output_rules.py
 compares v2's calendar with the ID lists recorded from v1 for each fixture day. Inside a build this file checks only that
 no ID is listed twice.
@@ -1635,6 +1636,47 @@ def nosnippet(base):
     return p
 
 
+# ---------------------------------------------------------------------------------------- N24 no script in a link
+# Dec 23, 2026 (audit SEC-02): a "javascript:" link in data.js shipped as a clickable link on the homepage, and every
+# check passed. C70 holds data.js; this holds every published page, whatever wrote the link. A browser drops tabs and
+# line breaks inside an address and spaces around it, and reads &#106; as "j", so the value is read the same way.
+SCRIPT_SCHEME = re.compile(r"(javascript|vbscript|data):", re.I)
+URL_ATTRS = {"href", "src", "action", "formaction", "xlink:href", "poster", "background", "cite", "ping"}
+
+
+def _addresses(page_html):
+    """(tag, attribute, address) for every address a page's tags hold, with entities decoded."""
+    from html.parser import HTMLParser
+    found = []
+
+    class Read(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            for k, v in attrs:
+                if v is None:
+                    continue
+                if k in URL_ATTRS or (k == "data" and tag in ("object", "embed")):
+                    found.append((tag, k, v))
+                elif k in ("srcset", "imagesrcset"):
+                    found.extend((tag, k, part.split()[0]) for part in v.split(",") if part.split())
+        handle_startendtag = handle_starttag
+
+    Read(convert_charrefs=True).feed(page_html)
+    return found
+
+
+def safe_links(base):
+    """N24: no link or source in any published page starts with javascript:, vbscript: or data:."""
+    p = []
+    for f in pages(base):
+        for tag, attr, v in _addresses(_read(base, f)):
+            clean = re.sub(r"[\t\n\r]", "", v).strip("\x00\x01\x02\x03\x04\x05\x06\x07\x08\x0b\x0c\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f ")
+            m = SCRIPT_SCHEME.match(clean)
+            if m:
+                p.append(f'N24 {f}: <{tag} {attr}> starts with "{m.group(1).lower()}:", so it would run code on this site '
+                         f"when it is tapped or loaded; every link and source must be a web address")
+    return sorted(set(p))
+
+
 def run(build, root=None):
     """Every output rule on one build. Empty list = safe to publish."""
     try:
@@ -1644,6 +1686,7 @@ def run(build, root=None):
     p = apply_day_one(sizes(build) + titles(build), live)
     for rule in (lambda: private_files_blocked(build, root), js_syntax, feed_formats, calendar_ids, sitemap, v1_addresses_kept,
                  stage_guard, noindex, own_hosts_only, no_cookies, contrast,
-                 json_ld, share_tags, analytics, events, contact_form, widget_code, sw_handover, lambda: sw_headers(_read(build, "netlify.toml")), js_off, nosnippet):
+                 json_ld, share_tags, analytics, events, contact_form, widget_code, sw_handover, lambda: sw_headers(_read(build, "netlify.toml")), js_off, nosnippet,
+                 safe_links):
         p += rule() if rule.__name__ == "<lambda>" else rule(build)
     return p
