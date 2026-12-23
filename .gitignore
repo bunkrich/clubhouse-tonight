@@ -7,3 +7,13 @@ __pycache__/
 node_modules/
 .parity/
 _public/
+# Local tools, secrets and OS junk: never committed (audit ENG-18). `netlify link` and `netlify dev` write .netlify/,
+# and a local .env could hold a webhook URL, which lives only in Netlify and GitHub secrets.
+.netlify/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
