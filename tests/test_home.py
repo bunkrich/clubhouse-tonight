@@ -159,6 +159,19 @@ class TheBuiltPage(unittest.TestCase):
         for _, label, words in soon:
             self.assertTrue(label.startswith(words + ": "), (label, words))
 
+    def test_leaving_past_7_days_does_not_count_a_page_view(self):
+        """Audit AN-02: Umami wraps history.replaceState and counts each call as a page view. Taking #past off the address
+        uses the prototype's own replaceState, as the Watch guide and Trip Atlas do."""
+        js = read(os.path.join(ROOT, "src", "ui", "home.js"))
+        self.assertIn("History.prototype.replaceState.call(history,", js)
+        self.assertNotRegex(js, r"(?<![.\w])history\.replaceState\(")
+
+    def test_the_trailer_link_s_name_keeps_the_host_but_not_the_arrow(self):
+        """Audit A11Y-19: the trailer link's name ended "bravotv.com ↗". The arrow is drawn; the name says the host."""
+        css = read(os.path.join(ROOT, "src", "ui", "home.css"))
+        self.assertIn('.trl::after{content:attr(data-on) " ↗";content:attr(data-on) " ↗"/attr(data-on);', css,
+                      "the plain rule first, for a browser that can't read the alternative text")
+
     def test_a_source_link_names_whose_page_it_is(self):
         """D-23: "Source: Bravo", from the Sources list (the name before the colon), else the site's own address."""
         from urllib.parse import urlparse
@@ -293,6 +306,17 @@ class Views(unittest.TestCase):
             self.assertGreater(int(rows), 3, start)
             self.assertEqual(was_open, "0", start)
             self.assertTrue(got["after a tap"].endswith(", 1 open"), (start, got["after a tap"]))
+
+    def test_a_premiere_s_countdown_goes_once_it_has_started(self):
+        """Audit UX-06: from 9:00 PM until the card left at 6 AM, the Wife Swap premiere's countdown read "0 hrs 0 min"."""
+        look = 'function(){return JSON.stringify([].map.call(d.querySelectorAll("#prem .count"),function(c){return [c.getAttribute("data-date"),c.getAttribute("data-time"),c.hidden]}))}'
+        plan = """[["look", function(){}, %s]]""" % look
+        before = json.loads(draw.notes(draw.draw(FOLDER, "2026-12-30T20:30:00-05:00", start="/", taps=draw.steps(plan), budget=5000))["look"])
+        after = json.loads(draw.notes(draw.draw(FOLDER, "2026-12-30T21:30:00-05:00", start="/", taps=draw.steps(plan), budget=5000))["look"])
+        ws = lambda got: [c for c in got if c[0] == "2026-12-30" and c[1]]
+        self.assertEqual([c[2] for c in ws(before)], [False], before)
+        self.assertEqual([c[2] for c in ws(after)], [True], after)
+        self.assertTrue([c for c in after if c[0] > "2026-12-30" and not c[2]], "a later premiere still counts down")
 
     def test_the_last_view_picked_is_remembered(self):
         seen = self.look("/", before='localStorage.setItem("ctView","peacock");')

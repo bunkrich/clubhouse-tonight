@@ -185,11 +185,20 @@ class Starting(Site):
                 self.assertNotIn(" · " + m.group(1), line, line)
         self.assertTrue(any("two-episode premiere" in x for x in lines), "the rest of the words stay")
 
+    def test_the_holiday_page_s_usual_times_say_et_and_the_developers_chips_do_not_move_its_date(self):
+        """Times are written "8:00 PM ET" (CLAUDE.md); the holiday page's waiting nights said "Usual: RHONY 8:00 PM". And the
+        weekly chips on /developers reshuffle like a show page's (SEO-04), so they are skipped for the sitemap date and IndexNow."""
+        usual = re.findall(r"Usual: (.*?)</p>", self.page("holiday-schedule.html"))
+        for line in usual:
+            for t12 in re.findall(r"\d{1,2}:\d{2} [AP]M(?: ET)?", line):
+                self.assertTrue(t12.endswith(" ET"), line)
+        self.assertIn('<div class="chips" data-indexnow="skip">', self.page("developers.html"))
+
     def test_the_developers_quick_start_runs_against_the_feed(self):
         """Audit P2-04: the Quick start looked up the fixed date "2026-11-30" and threw once the feed moved on. It now
         works out tonight's TV night in New York (6 AM rollover) and finds it in schedule.json."""
         page = self.page("developers.html")
-        code = html.unescape(re.search(r'id="example">.*?<pre><code>(.*?)</code></pre>', page, re.S).group(1))
+        code = html.unescape(re.search(r'id="example">.*?<pre[^>]*><code>(.*?)</code></pre>', page, re.S).group(1))
         feed = self.page("schedule.json")
         for clock in ("15:00", "23:30"):   # the fixture day, Tue Dec 8: afternoon, and late in the same TV night
             ms = int(subprocess.run(["node", "-e", "process.stdout.write(String(Date.parse(process.argv[1])))", "2026-12-08T%s:00-05:00" % clock],

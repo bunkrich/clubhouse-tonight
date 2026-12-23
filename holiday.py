@@ -172,7 +172,7 @@ def build(c, sp, active, chip, arch=None):
 
     def wait_li(d, rs):
         return {"id": d.isoformat(), "date": nice(d.isoformat()), "hol": NAMES.get((d.month, d.day), ""),
-                "slots": [[chip(r[1], r[1]), t12(r[5])] for r in rs]}
+                "slots": [[chip(r[1], r[1]), t12(r[5]) + " ET"] for r in rs]}
 
     # Chronological. Nights with something confirmed get a full card; runs of nights still waiting on listings
     # share one compact card, so the page isn't a long stack of empty boxes.

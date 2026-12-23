@@ -320,6 +320,12 @@ class OldBrowsersAndContrastThemes(unittest.TestCase):
         self.assertIn(".bar{position:relative}", block)
         self.assertIn(".bar .bar-in{flex-wrap:wrap}", block)
 
+    def test_the_menu_button_is_a_44_px_target_at_every_width(self):
+        """Audit DES-06: the button shrinks to 42, 40 and 38 px on narrow phones; its tap area reaches 3 px past its edge."""
+        self.assertIn('.mb::after{content:"";position:absolute;inset:-3px;border-radius:inherit}', self.css)
+        sizes = [int(n) for n in re.findall(r"\.mb\{width:(\d+)px;height:\1px\}", self.css)] + [44]
+        self.assertGreaterEqual(min(sizes) + 6, 44, sizes)
+
     def test_a_windows_contrast_theme_keeps_the_menu_icon_the_picked_side_and_the_page_you_are_on(self):
         """Audit A11Y-08, DES-05: the theme removes backgrounds, so the menu's lines and icons vanished, the switch showed no
         picked side and the sheet was see-through."""

@@ -255,7 +255,7 @@ span.dot{display:none}                                        /* the " · " betw
 /* the trailer link (trailer() in src/build/page.js): one quiet tile, full width, that says what it opens and where */
 .trl{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 var(--pad2);border:1px solid var(--line);border-radius:var(--r2);background:var(--track);font-size:15px;font-weight:650;text-decoration:none;transition:border-color .25s}
 .trl:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent)}
-.trl::after{content:attr(data-on) " ↗";margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
+.trl::after{content:attr(data-on) " ↗";content:attr(data-on) " ↗"/attr(data-on);margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
 .trl .si{display:block;margin:0}
 .cal .inp{margin-top:8px}
 /* ---------- Afterglow step 7: the states (DESIGN 4.5) ----------
