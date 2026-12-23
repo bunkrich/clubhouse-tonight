@@ -675,6 +675,11 @@ class Builder(unittest.TestCase):
 
 # ----------------------------------------------------------------------------------------------------- the browser
 UMAMI = 'window.umami={track:function(n,p){got.push([n,p===undefined?null:p])}};'
+# Umami wraps history.replaceState and counts a page view on every call (AN-02): this counts the calls the same way
+RS = 'var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};'
+# No network (UX-11): the data never arrives. NO_NET also says the device is offline. /__done is the harness's own.
+NO_DATA = 'var F0=window.fetch;window.fetch=function(u){return /__done/.test(String(u))?F0.apply(this,arguments):Promise.reject(new TypeError("Failed to fetch"))};'
+NO_NET = NO_DATA + 'Object.defineProperty(Navigator.prototype,"onLine",{configurable:true,get:function(){return false}});'
 VISITS = {}
 TRIP_HELP = r"""
   function pins(){return [].slice.call(d.querySelectorAll("#pins circle[data-id]"))}
@@ -1051,6 +1056,80 @@ class WatchGuideInABrowser(Site):
         self.assertEqual((s["name"], s["pace"], s["nights"]), ("The whole Housewives universe", "2", "5"))
         self.assertEqual(s["url"], "?f=all&start=rec&pace=2&nights=5&time=stream")
 
+
+WATCH_LOOK = RS + WATCH_HELP + r"""
+  function look(){var s=JSON.parse(state()),c=d.querySelector(".ctl"),off=c.querySelector(".off");s.rs=rs;
+    s.lab=Math.min.apply(null,[].map.call(d.querySelectorAll("#tl .tl-lab"),function(b){return b.getBoundingClientRect().height}));
+    s.off=off?[off.textContent,off.getAttribute("role")]:null;s.dead=c.querySelectorAll("button:disabled,input:disabled").length;s.controls=c.querySelectorAll("button,input").length;
+    s.when=q("#ticket [data-d0], #itin [data-d0]").textContent;return JSON.stringify(s)}
+"""
+WATCH_ADDR = r"""[
+  ["as it opens", function(){}, look],
+  ["a franchise chip", function(){q('#chips [data-k="rhoslc"]').click()}, look],
+  ["From Season 1", function(){q("#p-one").click()}, look],
+  ["TV slot", function(){q("#m-tv").click()}, look],
+  ["4 a night", function(){var p=q("#pace");p.value="4";p.dispatchEvent(new Event("input",{bubbles:true}))}, look]
+]"""
+WATCH_LOOK_ONE = r"""[["as it opens", function(){}, look]]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class WatchGuideAddressInABrowser(Site):
+    """The address the planner writes (AN-02, AN-03), the links it is given (UX-10) and a visit with no network (UX-11)."""
+    TAGS = "utm_source=reddit&utm_campaign=xmas&ref=ai"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.st = {k: json.loads(v["note"]) for k, v in visit(WATCH, WATCH_ADDR, WATCH_LOOK, start="/?" + cls.TAGS, real=False).items()}
+
+    def one(self, start="/", before=""):
+        return json.loads(visit(WATCH, WATCH_LOOK_ONE, before + WATCH_LOOK, start=start, real=False)["as it opens"]["note"])
+
+    def test_each_choice_is_written_into_the_address_without_counting_a_page_view(self):
+        """AN-02: Umami counts every history.replaceState as a page view, so each tap in the planner was one."""
+        want = {"as it opens": "?f=all&start=rec&pace=2&nights=5&time=stream",
+                "a franchise chip": "?f=rhoslc&start=rec&pace=2&nights=5&time=stream",
+                "From Season 1": "?f=rhoslc&start=s1&pace=2&nights=5&time=stream",
+                "TV slot": "?f=rhoslc&start=s1&pace=2&nights=5&time=tv",
+                "4 a night": "?f=rhoslc&start=s1&pace=4&nights=5&time=tv"}
+        for name, url in want.items():
+            self.assertEqual(self.st[name]["url"], url + "&" + self.TAGS, name)
+            self.assertEqual(self.st[name]["rs"], 0, f"{name}: the address was written past the analytics' wrapper")
+
+    def test_a_campaign_tag_stays_in_the_address_and_out_of_the_saved_plan(self):
+        """AN-03: the rewritten address dropped utm_* and ref, so a visit's campaign was lost."""
+        self.assertTrue(self.st["as it opens"]["url"].endswith("&" + self.TAGS))
+        self.assertEqual(json.loads(self.st["4 a night"]["saved"]), {"f": "rhoslc", "rec": False, "pace": 4, "nights": 5, "st": False})
+
+    def test_a_franchise_s_name_on_the_timeline_is_a_44_px_target(self):
+        """DES-14: the names were 34 px tall and stacked with no gap."""
+        self.assertGreaterEqual(self.st["as it opens"]["lab"], 44)
+
+    def test_odd_links_open_a_real_plan(self):
+        """UX-10: ?f=constructor (any name every object has) broke the first drawing, 2.5 episodes a night was taken
+        as it came, and ?f=RHONY fell back to every franchise."""
+        default = "?f=all&start=rec&pace=2&nights=5&time=stream"
+        for start in ("/?f=constructor", "/?f=__proto__", "/?f=toString&pace=2.5&nights=3.7", "/?f=hasOwnProperty&pace=1e0x&nights=-3"):
+            s = self.one(start)
+            self.assertEqual((s["url"], s["name"], s["pace"], s["nights"]), (default, "The whole Housewives universe", "2", "5"), start)
+        s = self.one("/?f=RHONY&pace=3&nights=4")
+        self.assertEqual((s["url"], s["name"], s["sel"]), ("?f=rhony&start=rec&pace=3&nights=4&time=stream", "New York City", ["rhony"]))
+        seed = 'try{localStorage.setItem("hwg",JSON.stringify({f:"constructor",rec:true,pace:2.5,nights:"7",st:true}))}catch(e){}\n  '
+        s = self.one(before=seed)
+        self.assertEqual((s["url"], s["pace"], s["nights"]), ("?f=all&start=rec&pace=2&nights=7&time=stream", "2", "7"), "a saved plan is held to the same rules")
+
+    def test_with_no_network_the_planner_says_so_and_its_controls_rest(self):
+        """UX-11: offline, the controls did nothing and said nothing."""
+        s = self.one(before=NO_NET)
+        self.assertEqual(s["off"], ["You're offline. Open this page again when you're back online to change the plan.", "status"])
+        self.assertEqual(s["dead"], s["controls"])
+        self.assertGreater(s["controls"], 10)
+        self.assertEqual(s["name"], "The whole Housewives universe", "the plan in the page stays")
+        self.assertNotRegex(s["when"], r"^Nights? ", "its nights are still turned into dates")
+        s = self.one(before=NO_DATA)
+        self.assertEqual(s["off"], ["The planner couldn't load. Reload the page to try again.", "status"])
+        self.assertIsNone(self.st["as it opens"]["off"], "online, nothing is said and nothing is turned off")
+        self.assertEqual(self.st["as it opens"]["dead"], 0)
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class ChristmasPicksOnAPhone(Site):

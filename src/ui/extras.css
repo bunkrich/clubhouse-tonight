@@ -239,6 +239,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .rg{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .rg b{font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums}
 .ctl input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--fill2);cursor:pointer}
+.ctl .off{margin:0 0 14px;font-size:14px;color:var(--mute)}.ctl :disabled{opacity:.5;cursor:default}
 .tix{display:grid;gap:var(--gap)}
 /* the plan: a card lit by the picked show's colour, or by the brand's when the plan is every show */
 .tkt{--c1:var(--accent);padding:var(--pad);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card)}
@@ -266,17 +267,17 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .planner+.sr+.banner{margin-top:14px}
 /* ---------- the Watch guide: twenty years on one line ---------- */
 .tl{--lab:4.6em;--x:calc(var(--pad) - 6px);position:relative;padding:8px 12px 30px var(--x)}   /* --x: where the rows, the years and today's line all start, so a name lines up with the heading above */
-.tr{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:34px;border-radius:10px}
+.tr{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:44px;border-radius:10px}
 .tr.sel{background:var(--track)}
-.tl-lab{border:0;background:none;font-size:13px;font-weight:600;min-height:34px;text-align:left;padding:0 0 0 6px;cursor:pointer;border-radius:8px}
+.tl-lab{border:0;background:none;font-size:13px;font-weight:600;min-height:44px;text-align:left;padding:0 0 0 6px;cursor:pointer;border-radius:8px}
 .tr.sel .tl-lab{font-weight:800}
-.tt{position:relative;height:34px}
-.tt .b{position:absolute;top:10px;height:14px;border-radius:3px;background:var(--c1)}
+.tt{position:relative;height:44px}
+.tt .b{position:absolute;top:15px;height:14px;border-radius:3px;background:var(--c1)}
 .tt .b[role]{cursor:pointer}
 .tt .b.pa{opacity:.5}
 .tt .b.st{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
 .tt .b:focus-visible{outline:3px solid var(--focus);outline-offset:2px;z-index:2;opacity:1}
-.tt .ts{position:absolute;top:-3px;transform:translateX(-50%);font-size:11px;color:var(--accent);line-height:1;pointer-events:none}
+.tt .ts{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;color:var(--accent);line-height:1;pointer-events:none}
 .tax{position:absolute;left:calc(var(--x) + var(--lab));right:12px;bottom:6px;height:16px;font-size:12px;color:var(--mute)}
 .tax span{position:absolute;transform:translateX(-50%)}
 .tax span:last-child{transform:translateX(-100%)}
