@@ -22,6 +22,7 @@ That v2's pages say what main's say is parity's job (tests/parity/run.py: facts.
 The browser tests need headless Chrome; without one they are skipped (the CI workflow has one).
 """
 import contextlib
+import datetime
 import gzip
 import html as html_lib
 import json
@@ -337,6 +338,12 @@ def extras_shows():
     return output.EXTRAS_SHOWS
 
 
+def said_date(iso):
+    """A season's premiere as the timeline names it to a reader (A11Y-20, Dec 23 audit): "Mar 4, 2008", never "2008-03-04"."""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
 # ------------------------------------------------------------------------- the Watch guide as built (Phase 4B)
 def watch_data():
     """The planner's data, in the order the guide lists the franchises: the order to watch them in (plan.py's, which main owns)."""
@@ -400,7 +407,7 @@ class WatchGuideAsBuilt(Site):
             bars = [n for n in r.walk(False) if n.tag == "i" and "b" in n.classes]
             self.assertEqual(len(bars), len(f["s"]), f["k"])
             for b, s in zip(bars, f["s"]):
-                self.assertEqual(b.get("title"), f"{f['a']} S{s[0]}: {s[1]} episodes, premiered {s[2]}")
+                self.assertEqual(b.get("title"), f"{f['a']} S{s[0]}: {s[1]} episodes, premiered {said_date(s[2])}")
             self.assertEqual(len([b for b in bars if "st" in b.classes]), 1, f"{f['k']}: one season is the place to start")
             self.assertIn(f".k-{f['k']}{{--c1:", self.page(WATCH), "the row's colour")
         self.assertTrue(next(n for n in tl.walk(False) if "now" in n.classes).hidden, "today's line waits for the script: the build does not know today")
@@ -510,6 +517,35 @@ class AuditFixesAsBuilt(Site):
             self.assertEqual(EMOJI.findall(self.page(name).split("<footer")[0]), [], name)
         for name in ("trips.js", "watch.js", "extras.css"):
             self.assertEqual(EMOJI.findall(self.page("assets/" + name)), [], name)
+
+    def test_the_iconic_chip_and_the_search_hint_pass_contrast_in_both_themes(self):
+        """A11Y-06: the ★ Iconic words were 4.2 to 4.3 to 1 on their tint where the itinerary's row (--track) lies under
+        it, in light mode (measured), and 4.1 to 1 in dark mode over the strongest glow (worked out). A11Y-05: the
+        search field's hint was the browser's own grey, 3.2 to 1 on the dark field. Worked out as DESIGN.md asks and
+        the build's table (N20) does: over the plain page and every glow at full strength."""
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        shows, neon = output.dressed(self.site)
+        css = re.sub(r"/\*.*?\*/", "", self.page("assets/extras.css"), flags=re.S)
+        own = lambda body: dict(re.findall(r"--([\w-]+):([^;}]+)", body))
+        mine = {"light": own(re.search(r":root\{([^}]*)\}", css).group(1)), "dark": own(re.search(r"@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}", css).group(1))}
+        O, R = output._over, output._rgba
+        for theme, t, sh in (("light", light, shows), ("dark", dark, neon)):
+            T = output._Theme(t, sh, {**t, **hol_l, **(hol_d if theme == "dark" else {})})
+            star = mine[theme]["star"].strip()
+            star = t["accent"] if star == "var(--accent)" else star
+            tint = R(t["accent"])[:3] + [.08]
+            row = lambda b: O(tint, O(R(t["track"]), T.on_card(b)))           # the itinerary: chip, on a row, on a card
+            self.assertGreaterEqual(T.low(star, row), output.AA_TEXT, f"★ Iconic on an itinerary row, {theme}")
+            self.assertGreaterEqual(T.low(star, T.tint(t["accent"], .08)), output.AA_TEXT, f"★ Iconic on a card, {theme}")
+            self.assertGreaterEqual(T.low(star, T.page), output.AA_TEXT, f"the timeline key's star on the page, {theme}")
+            field = lambda b: O(R(t["card2"]), T.on_card(b))                 # the search field: --card2 on the filters card
+            self.assertGreaterEqual(T.low(t["mute"], field), output.AA_TEXT, f"the search field's hint, {theme}")
+            self.assertLess(T.low(t["accent"], row), output.AA_TEXT, f"the brand pink itself fails there: this is what --star fixes, {theme}")
+            if theme == "dark":
+                self.assertLess(T.low("#757575", field), output.AA_TEXT, "the browser's own grey fails on the dark field")
+        self.assertIn(".filters .inp::placeholder{color:var(--mute);opacity:1}", css)
+        self.assertRegex(css, r"\.star\{[^}]*color:var\(--star\)")
+        self.assertIn(".holiday{--star:var(--accent)}", css, "the Christmas page's chip stays its own red")
 
 
 # ------------------------------------------------------------------------------------------- each rule can fail
@@ -1116,7 +1152,7 @@ WATCH_HELP = r"""
   function state(){var tl=q("#tl .tl"),bs=[].slice.call(tl.querySelectorAll(".b"));return JSON.stringify({focus:act(),say:q("#tl-say").textContent,
     tab0:[].map.call(tl.querySelectorAll('[tabindex="0"]'),function(e){return e.closest(".tr").getAttribute("data-k")+(e.classList.contains("b")?":season":":name")}),
     stray:[].filter.call(tl.querySelectorAll(".tl-lab,.b"),function(e){return e.tabIndex!==0&&e.tabIndex!==-1}).length,
-    named:bs.filter(function(b){return b.getAttribute("role")==="button"&&/ Season \d+: \d+ episodes, premiered /.test(b.getAttribute("aria-label")||"")}).length,bars:bs.length,
+    named:bs.filter(function(b){return b.getAttribute("role")==="button"&&/ Season \d+: \d+ episodes, premiered [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(b.getAttribute("aria-label")||"")}).length,bars:bs.length,
     role:tl.getAttribute("role"),label:tl.getAttribute("aria-label"),sel:[].map.call(tl.querySelectorAll(".tr.sel"),function(r){return r.getAttribute("data-k")}),
     name:q("#ticket .tk-name").textContent,ticket:q("#ticket").textContent,lit:q("#ticket").className,open:d.querySelectorAll("#itin details[open]").length,
     url:location.search+location.hash,saved:localStorage.getItem("hwg"),live:q("#say").textContent,now:!q("#tl .now").hidden,
@@ -1180,7 +1216,7 @@ class WatchGuideInABrowser(Site):
 
     def test_left_and_right_walk_the_seasons_and_say_each_one(self):
         f = self.data[1]
-        say = lambda i: f"{f['a']} Season {f['s'][i][0]}: {f['s'][i][1]} episodes, premiered {f['s'][i][2]}"
+        say = lambda i: f"{f['a']} Season {f['s'][i][0]}: {f['s'][i][1]} episodes, premiered {said_date(f['s'][i][2])}"
         self.assertEqual((self.st["ArrowRight"]["focus"], self.st["ArrowRight"]["say"]), (f["k"] + ":season 1", say(0)))
         self.assertEqual((self.st["ArrowRight again"]["focus"], self.st["ArrowRight again"]["say"]), (f["k"] + ":season 2", say(1)))
         last = len(f["s"])
@@ -1210,7 +1246,7 @@ class WatchGuideInABrowser(Site):
     def test_a_tap_on_a_season_says_which_one_it_is_and_plans_nothing(self):
         before, s = self.st["Enter on a franchise's name"], self.st["a season tapped"]
         bh = self.by["rhobh"]
-        self.assertEqual(s["say"], f"RHOBH Season {bh['s'][0][0]}: {bh['s'][0][1]} episodes, premiered {bh['s'][0][2]}")
+        self.assertEqual(s["say"], f"RHOBH Season {bh['s'][0][0]}: {bh['s'][0][1]} episodes, premiered {said_date(bh['s'][0][2])}")
         self.assertEqual((s["name"], s["focus"]), (before["name"], "rhobh:season 1"))
 
     def test_the_planner_sends_no_event_and_the_fold_reports_its_own(self):

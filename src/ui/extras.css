@@ -5,8 +5,12 @@
    Built into /assets/extras.css by src/build/assets.js and loaded by the Extras pages only, so the stylesheet every
    schedule page loads stays inside its budget (check N01). The service worker saves it the first time a page asks.
    No light-dark() and no theme switch (D-11): colours are tokens, with the dark values in the media query. */
-:root{--sea:#dfeaf3;--land:#f6f5f1;--coast:#c9c7bf}
-@media (prefers-color-scheme:dark){:root{--sea:#0b0f15;--land:#25272c;--coast:#3d4047}}
+/* --star: the ★ Iconic words, the brand pink a step darker in light mode and a step lighter in dark mode, so they pass
+   on their 8% tint over an itinerary row on a card, over every glow at full strength (A11Y-06; the tint is unchanged).
+   The Christmas page keeps its red: --star is worked out on its own <body>. */
+:root{--sea:#dfeaf3;--land:#f6f5f1;--coast:#c9c7bf;--star:#a8146a}
+@media (prefers-color-scheme:dark){:root{--sea:#0b0f15;--land:#25272c;--coast:#3d4047;--star:#ff7ac4}}
+.holiday{--star:var(--accent)}
 /* ---------- identity: the show tile (DESIGN 4.6), and a chip that is picked ---------- */
 /* A glossy tile in the show's bright colour, with a dark code. Same in both themes. */
 .badge{display:grid;place-items:center;width:40px;height:40px;border-radius:32%;flex:none;color:var(--badge-ink);font-weight:800;font-size:12px;line-height:1;letter-spacing:-.02em;
@@ -57,7 +61,7 @@
 .mini p{font-size:15px;color:var(--mute)}
 .mini .go{font-size:14px;margin-top:2px}
 .mini .go a{position:relative;color:var(--link);font-weight:600;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-.star{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:auto;font-size:12px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}
+.star{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:auto;font-size:12px;font-weight:700;color:var(--star);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}
 .star::before{content:"★"}
 .fr{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
 .cred{font-size:13px;color:var(--faint);max-width:86ch}
@@ -145,6 +149,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .filters .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filters .row label{flex:1 1 150px}
 .filters select.inp{width:auto;flex:0 1 auto}
+.filters .inp::placeholder{color:var(--mute);opacity:1}
 .filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad2)*-1);padding:3px var(--pad2);overscroll-behavior-x:contain}
 .filters .chips::-webkit-scrollbar{display:none}
 @media (min-width:1100px){.filters .chips{flex-wrap:wrap}}
@@ -280,7 +285,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .tt .b.pa{opacity:.5}
 .tt .b.st{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
 .tt .b:focus-visible{outline:3px solid var(--focus);outline-offset:2px;z-index:2;opacity:1}
-.tt .ts{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;color:var(--accent);line-height:1;pointer-events:none}
+.tt .ts{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;color:var(--star);line-height:1;pointer-events:none}
 .tax{position:absolute;left:calc(var(--x) + var(--lab));right:12px;bottom:6px;height:16px;font-size:12px;color:var(--mute)}
 .tax span{position:absolute;transform:translateX(-50%)}
 .tax span:last-child{transform:translateX(-100%)}
@@ -290,7 +295,7 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 .tlk i{background:var(--mute);width:14px;height:10px;border-radius:2px}
 .tlk .k-st{outline:2px solid var(--ink);outline-offset:1px}
 .tlk .k-pa{opacity:.5}
-.tlk b{color:var(--accent)}
+.tlk b{color:var(--star)}
 /* ---------- the Watch guide: the city bars, the numbers, the season table ---------- */
 .wcard{padding:var(--pad)}
 .wcard .sub{font-size:15px;margin-top:4px}

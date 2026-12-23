@@ -49,6 +49,11 @@ def long_date(iso):
     return f"{MONTHS[m - 1]} {d}, {y}"            # December 5, 2012
 
 
+def med_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{MONTHS[m - 1][:3]} {d}, {y}"         # Mar 4, 2008: how a season is named to a reader (A11Y-20)
+
+
 def short_date(iso):
     d = datetime.date.fromisoformat(iso)
     return d.strftime("%a, %b ") + f"{d.day}, {d.year}"   # Thu, Dec 16, 2010
@@ -161,7 +166,7 @@ def timeline(D):
         for s in f["s"]:
             a, b = yr(s[2]), yr(end(s))
             bars.append([f"{x(a):.2f}", f"{max(0.35, x(b) - x(a)):.2f}", s[0] == f["start"], bool(s[5]),
-                         f'{f["a"]} S{s[0]}: {s[1]} episodes, premiered {s[2]}', f"{x((a + b) / 2):.2f}" if s[0] in f["ic"] else None])
+                         f'{f["a"]} S{s[0]}: {s[1]} episodes, premiered {med_date(s[2])}', f"{x((a + b) / 2):.2f}" if s[0] in f["ic"] else None])
         rows.append({"k": k, "a": f["a"], "n": f["n"], "bars": bars})
     return {"y0": y0, "y1": y1, "ticks": [[f"{x(y):.2f}", y] for y in range(y0, y1 + 1, 2)], "rows": rows}
 
