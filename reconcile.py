@@ -26,12 +26,19 @@ WWHL = "Watch What Happens Live"
 OUT_OF_SCOPE = {"Married at First Sight"}
 
 
-def today_et():
+def _eastern():
+    """America/New_York from Python's time-zone database. Without it there is no honest answer: the old fixed UTC-5
+    fallback gave the wrong date for an hour every summer night (audit DATA-17), so it stops instead."""
     try:
         from zoneinfo import ZoneInfo
-        return dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-    except Exception:
-        return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date().isoformat()
+        return ZoneInfo("America/New_York")
+    except Exception as e:  # no zoneinfo module, or no time-zone data on this machine
+        raise RuntimeError("reconcile.py needs the time-zone database for Eastern time (Python's zoneinfo with the "
+                           f"system's tzdata or the tzdata package): {type(e).__name__}: {e}") from e
+
+
+def today_et():
+    return dt.datetime.now(_eastern()).date().isoformat()
 
 
 def load_data(path):
@@ -193,11 +200,7 @@ def reconcile(grid, data, today):
 def read_date_et(read_at):
     """The ET calendar date a grid was read on (its read_at is UTC)."""
     t = dt.datetime.fromisoformat(read_at.replace("Z", "+00:00"))
-    try:
-        from zoneinfo import ZoneInfo
-        return t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-    except Exception:
-        return (t - dt.timedelta(hours=5)).date().isoformat()
+    return t.astimezone(_eastern()).date().isoformat()
 
 
 def stamp(grid, data, today, checked_path):

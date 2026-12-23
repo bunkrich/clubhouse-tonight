@@ -236,5 +236,35 @@ class Stamp(unittest.TestCase):
         self.assertGreater(stamped, 5)
 
 
+
+class EasternTime(unittest.TestCase):
+    """Without the time-zone database reconcile.py stops: the old UTC-5 guess gave the wrong date for an hour every summer
+    night (audit DATA-17), which would stamp checked.json with the wrong day and judge "read today" wrongly."""
+
+    def run_without(self, setup, call):
+        import subprocess
+        code = "import sys\n" + setup + "\nsys.path.insert(0, sys.argv[1])\nimport reconcile\n" + call
+        return subprocess.run([sys.executable, "-c", code, os.path.dirname(HERE)], capture_output=True, text=True, timeout=60)
+
+    def test_no_zoneinfo_module_stops_loudly(self):
+        for call in ("reconcile.today_et()", "reconcile.read_date_et('2026-07-01T04:30:00Z')"):
+            r = self.run_without("sys.modules['zoneinfo'] = None", call)
+            self.assertNotEqual(r.returncode, 0, call)
+            self.assertIn("RuntimeError: reconcile.py needs the time-zone database for Eastern time", r.stderr)
+
+    def test_no_time_zone_data_stops_loudly(self):
+        setup = ("import zoneinfo\n"
+                 "def missing(key): raise zoneinfo.ZoneInfoNotFoundError(f'No time zone found with key {key}')\n"
+                 "zoneinfo.ZoneInfo = missing")
+        r = self.run_without(setup, "reconcile.read_date_et('2026-07-01T04:30:00Z')")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ZoneInfoNotFoundError", r.stderr)
+
+    def test_summer_and_winter_dates_are_eastern(self):
+        self.assertEqual(reconcile.read_date_et("2026-07-01T04:30:00Z"), "2026-07-01")   # 00:30 EDT: UTC-5 said Jun 30
+        self.assertEqual(reconcile.read_date_et("2026-12-24T04:30:00Z"), "2026-12-23")   # 23:30 EST
+        self.assertEqual(reconcile.read_date_et("2026-12-24T05:00:00Z"), "2026-12-24")
+
+
 if __name__ == "__main__":
     unittest.main()
