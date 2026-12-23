@@ -102,7 +102,7 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 **Type.**
 - `--font`: the system font (San Francisco on Apple devices). No web font is downloaded.
 - `--num`: the device's rounded number face, for air times, countdowns and big numbers, always with tabular numerals so a column lines up.
-- Body is 17 px on a phone. Reading text on show pages is 16 px, titles 18 px. Nothing is smaller than 11 px.
+- Body is 17 px on a phone. Reading text on show pages is 16 px, titles 18 px. Nothing is smaller than 11 px, except the 10.5 px small pills approved in D-36 (Watch on an aired tile, and the season pill on show pages).
 - Headings are heavy (780 to 800) and tight. Section headings have no trailing full stop.
 - Times are written `9:00 PM ET` (never "p.m.", never "TBA" for something that already aired).
 
@@ -328,7 +328,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 2. Is anything gold that isn't Peacock, or coloured like a show that isn't that show? Fix it (section 5).
 3. Rebuild (never hand-edit generated files) and check 430 / 1180 / 1920 in light and dark.
 4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 42,000 bytes after gzip (D-16). Make the page leaner before asking for more; only Brent can change a budget.
-5. Open a PR; Brent checks the Netlify preview before merging.
+5. Open a PR; Brent checks it before merging (there are no Netlify deploy previews since PR 154, so name the pages to look at).
 
 ## 10. Not settled yet
 

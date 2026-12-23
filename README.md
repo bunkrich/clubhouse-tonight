@@ -20,7 +20,7 @@ A free, fan-made TV guide for Bravo fans, live at **[clubhousetonight.com](https
 
 - **Each show has its own colours and icon** (`src/render/looks.json`), from its row on the homepage to the band at the top of its page.
 - **Gold means Peacock.** Peacock drops, buttons and the Peacock view are the only gold on the site.
-- **Phone first.** Tuned for the newest iPhone: a tab bar on phones (links in the top bar from 900 px), a strip behind the status bar that follows the page, safe-area padding and 44 px tap targets. The theme follows the device; there is no switch.
+- **Phone first.** Tuned for the newest iPhone: one menu button at the top right on every screen (D-44), a strip behind the status bar that follows the page, safe-area padding and 44 px tap targets. The theme follows the device; there is no switch.
 - **Works everywhere.** System fonts, nothing to download, and every newer CSS feature behind `@supports` or simply skipped by older browsers. `prefers-reduced-motion` and `prefers-reduced-transparency` are respected.
 
 ## How it works
