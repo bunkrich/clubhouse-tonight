@@ -133,6 +133,18 @@ class TheBuiltPage(unittest.TestCase):
         self.assertGreater(PAGE.count('data-track="row_open"'), 5)
         self.assertNotIn('aria-expanded="true"', PAGE)
         self.assertIn("<noscript><style>.panel{display:block}", PAGE)
+        # audit DES-02: with no script the chevron is hidden, so a phone's day-of row would put its words in the 18 px
+        # chevron column (and the page would scroll sideways); the words keep the first column, and the menu button its place
+        self.assertIn(".do .row .what{grid-column:1}", PAGE)
+        self.assertIn(".bar .mb{margin-left:auto}", PAGE)
+
+    def test_the_menu_s_calendar_link_lands_on_the_subscribe_card(self):
+        """Audit UX-05: the menu's "Calendar feed" downloaded the raw .ics (a one-time copy). It now jumps to the card with the
+        subscribe buttons, which still carries the feed's own address."""
+        m = re.search(r'<section class="band" id="calendar"[^>]*>(.*?)</section>', PAGE, re.S)
+        self.assertIsNotNone(m, "the calendar card has its own id")
+        self.assertIn("webcal://", m.group(1))
+        self.assertIn('href="#calendar"', PAGE, "on the homepage the menu jumps down the page")
 
     def test_a_source_link_names_whose_page_it_is(self):
         """D-23: "Source: Bravo", from the Sources list (the name before the colon), else the site's own address."""

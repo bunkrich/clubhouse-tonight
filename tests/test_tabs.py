@@ -40,10 +40,12 @@ MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("
         ("Holidays", "/holiday-schedule"), ("Shows", "/#lineup"),
         ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Christmas episodes", "/extras/watch/christmas/"), ("Trip Atlas", "/extras/trips/"),
         ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
-        ("Calendar feed", "/calendar.ics"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
+        ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
-# every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44
-BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "/#lineup", "/#past", "/calendar.ics", "/widget", "/about",
+# every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44. The calendar is
+# reached through the homepage's "Put it in your calendar" card since the audit (UX-05): the raw /calendar.ics was a
+# one-time download, and the card has the subscribe buttons and the feed's address (/developers keeps the raw link)
+BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "/#lineup", "/#past", "/#calendar", "/widget", "/about",
           "/about#contact", "/developers", "/extras/watch/christmas/", "/about#privacy", "/extras/watch/", "/extras/trips/", "/extras/iconic/",
           "/extras/episodes/rhobh/season-1/"}
 _seen = {}
@@ -291,6 +293,8 @@ IS_SHUT = """function(){return !d.getElementById("fr").contentDocument.getElemen
 # the test page stops every link's own jump (tests/parity/draw.py), so the Week link's address is set by hand: where it lands is what is measured
 GO = """function(){if(top!==window)return;var W=d.getElementById("fr").contentWindow;W.location.hash=W.document.querySelector('#nav [href="#week"]').getAttribute("href")}"""
 AT_WEEK = """function(){var W=d.getElementById("fr").contentWindow;return W.location.hash==="#week"&&W.scrollY>50}"""
+# Tab out of the open sheet: focus its last link, then a control outside it (the brand link), as a Tab past the end does
+LEAVE = """function(){if(top!==window)return;var D=d.getElementById("fr").contentDocument,a=D.querySelectorAll("#nav a");a[a.length-1].focus();D.querySelector(".brand").focus()}"""
 FOLDER = None
 
 
@@ -312,9 +316,9 @@ class InABrowser(unittest.TestCase):
 
     def look(self, width):
         if width not in self.seen:
-            plan = '[["loaded", %s, %s, %s], ["open", %s, %s, %s], ["again", %s, %s, %s], ["link", %s, %s, %s], ["followed", %s, %s, %s], ["week", %s, %s, %s]]' % (
+            plan = '[["loaded", %s, %s, %s], ["open", %s, %s, %s], ["again", %s, %s, %s], ["link", %s, %s, %s], ["followed", %s, %s, %s], ["week", %s, %s, %s], ["reopen", %s, %s, %s], ["left", %s, %s, %s]]' % (
                 FRAME_AT % width, MEASURE, READY, TAP, MEASURE, IS_OPEN, TAP, MEASURE, IS_SHUT, TAP, MEASURE, IS_OPEN,
-                LINK % "#lineup", MEASURE, IS_SHUT, GO, MEASURE, AT_WEEK)
+                LINK % "#lineup", MEASURE, IS_SHUT, GO, MEASURE, AT_WEEK, TAP, MEASURE, IS_OPEN, LEAVE, MEASURE, IS_SHUT)
             got = draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=12000)
             self.assertFalse(got.get("error"), got.get("error"))
             self.seen[width] = {k: json.loads(v) for k, v in draw.notes(got).items()}
@@ -353,6 +357,13 @@ class InABrowser(unittest.TestCase):
         s = self.look(430)
         self.assertTrue(s["link"]["open"])
         self.assertFalse(s["followed"]["open"])
+
+    def test_focus_leaving_the_sheet_closes_it(self):
+        """WCAG 2.2 2.4.11: Tab past the sheet's last link must not leave the open sheet covering the control in focus."""
+        for width in (430, 1180):
+            s = self.look(width)
+            self.assertTrue(s["reopen"]["open"], width)
+            self.assertFalse(s["left"]["open"], width)
 
     def test_the_week_link_lands_the_week_just_under_the_top_bar(self):
         for width in (430, 1180):

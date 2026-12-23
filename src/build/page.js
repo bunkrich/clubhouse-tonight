@@ -13,7 +13,7 @@ const MENU = [
     ["WWHL", "/wwhl", 4, "wwhl"], ["Holidays", "/holiday-schedule", 5, "holiday"], ["Shows", "/#lineup", 6]]],
   ["Extras", [["All Extras", "/extras/", 7, "extras"], ["Watch guide", "/extras/watch/", 8], ["Christmas episodes", "/extras/watch/christmas/", 9],
     ["Trip Atlas", "/extras/trips/", 10], ["Iconic episodes", "/extras/iconic/", 11], ["Season 1 episodes", "/extras/episodes/rhobh/season-1/", 12]]],
-  ["Site", [["Calendar feed", "/calendar.ics", 13], ["iPhone widget", "/widget", 14], ["About", "/about", 15], ["Send a schedule fix", "/about#contact", 16],
+  ["Site", [["Calendar feed", "/#calendar", 13], ["iPhone widget", "/widget", 14], ["About", "/about", 15], ["Send a schedule fix", "/about#contact", 16],
     ["For developers", "/developers", 17], ["Privacy", "/about#privacy", 18]]],
 ];
 const here = (href, home) => home && href.startsWith("/#") ? href.slice(1) : href;
