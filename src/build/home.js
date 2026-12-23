@@ -59,7 +59,8 @@ function render(o) {
   const from = R.addDays(R.today(now), -9), recent = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => k >= from));
   D.FIRST = all.EPISODES.map(e => e[0]).sort()[0];   // the night tracking began, so an earlier night still reads "Not tracked yet"
   D.EPISODES = all.EPISODES.filter(e => e[0] >= from);
-  if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests) });
+  if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests),
+    off: (all.WWHL.off || []).filter(o => o[1] >= from) });   // a break that ended before the window can never be drawn either
   /* the browser gets only the shows the week can draw, not every show the site has ever listed */
   const used = new Set(["WWHL", ...D.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
   const only = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => used.has(k)));
@@ -144,6 +145,9 @@ function render(o) {
   const extras = fold("s-extras", "extras", "Clubhouse Extras", "Christmas episodes, watch guide, trip map",
     `<ul class="links">${EXTRAS.map(x => `<li><a href="${x[0]}">${x[1]}</a></li>`).join("")}</ul>`);
 
+  /* The page writes this right after the day cards, not after the footer: the rows' Peacock links, names and summaries
+     are then within gzip's 32 KB reach of their second copy here, which saves about 450 bytes on the wire (audit P2-02).
+     The script reads it after the whole page is parsed, so where it sits changes nothing else. */
   const data = JSON.stringify({ day, sig: S.sig(now), pages: o.pages, D }).replace(/</g, "\\u003c");
   /* The show icons, once a page: a row draws its icon with <use href="#i-name">, so a redraw in the browser needs no
      drawing of its own. Only the icons this page's shows use, plus "tv" for a show the data does not list. */

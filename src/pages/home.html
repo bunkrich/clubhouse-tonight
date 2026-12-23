@@ -47,6 +47,7 @@
 </div>
 <div class="wrap wide split">
 <section id="week" aria-label="{{weekLabel}}" data-facts="week"><div class="days" id="days">{{days}}</div></section>
+<script type="application/json" id="ct-data">{{data}}</script>
 <aside>
 <section id="coming" aria-labelledby="comh" data-facts="coming"><h2 class="sec" id="comh">Coming Up</h2><div class="premgrid" id="prem">{{premieres}}</div><div class="folds" id="cf">{{comingFolds}}</div></section>
 <section id="notes" aria-labelledby="noth" data-facts="notes"><h2 class="sec" id="noth">Schedule Notes</h2><div class="folds" id="stack">{{noteFolds}}</div></section>
@@ -57,7 +58,6 @@
 <section class="band" id="calendar" aria-labelledby="calh"><div class="wrap wide lbl"><h2 class="sec" id="calh">Put it in your calendar</h2><div class="cal card"><p>Every new episode and WWHL night, at Bravo's time, with the Peacock drop in the notes. It updates itself every morning.</p><div class="btns"><a class="btn" href="webcal://clubhousetonight.com/calendar.ics" data-track="calendar_add" data-app="apple">Apple Calendar</a><a class="btn" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fclubhousetonight.com%2Fcalendar.ics" target="_blank" rel="noopener" data-track="calendar_add" data-app="google">Google Calendar</a><button class="btn" type="button" id="calCopy" data-track="calendar_add" data-app="copy">Copy link</button></div><p class="note" id="calSt" role="status"></p><p class="note">Outlook and others: paste the link as a subscribed calendar. Times are Eastern. To stop, delete the calendar.</p></div></div></section>
 </main>
 {{footer}}
-<script type="application/json" id="ct-data">{{data}}</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/me"}},{"not":{"href_matches":"/*\\.*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
