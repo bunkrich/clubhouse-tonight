@@ -144,7 +144,9 @@ function show(m, o, srcA) {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
     top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
     notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
-      (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : ""),
+      (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : "") +
+      /* the franchise's Watch guide, when it has one (audit SEO-08): a plain note link, like the holiday one */
+      (m.guide ? `<p class="note">New to ${esc(m.guide[0])}? <a href="${esc(m.guide[1])}" data-fact="guide" data-track="nav">Where to start</a></p>` : ""),
     main: main || `<section class="blk"><div class="pad card prose"><p data-fact="none">No new episodes on the schedule right now.</p></div></section>`,
     side: m.sections.filter(s => s.side).map(section).join("") + qa(m.qa, true) + more("More Bravo Schedules", m.nav),
   }));

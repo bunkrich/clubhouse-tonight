@@ -172,6 +172,25 @@ class Starting(Site):
         self.assertEqual(linked - pages, set(), "every page llms.txt links to is a page in the sitemap")
         self.assertEqual({p for p in pages if p.startswith("/extras/")} - linked, set(), "and every Extras page is there")
 
+    def test_a_show_page_links_to_its_franchise_s_watch_guide(self):
+        """SEO-08: /rhony and /extras/watch/rhony/ are about one series but did not link to each other. A show's page whose
+        address is a franchise in data/extras/franchises.json links to that franchise's guide, once, as a plain note link
+        in the top notes; WWHL and the shows with no guide link to none."""
+        with open(os.path.join(self.site, "data", "extras", "franchises.json"), encoding="utf-8") as f:
+            abbr = {x["key"]: x["abbr"] for x in json.load(f)["franchises"]}
+        linked = []
+        for f, kind in output.show_pages(self.site):
+            raw, sl = self.page(f), f[:-len(".html")]
+            guides = re.findall(r'href="(/extras/watch/[^"]*)"', raw.split('<div class="wrap cols">')[0].split('<main id="main">')[1])
+            if kind == "show" and sl in abbr:
+                linked.append(sl)
+                self.assertEqual(guides, [f"/extras/watch/{sl}/"], f)
+                self.assertIn(f'<p class="note">New to {abbr[sl]}? <a href="/extras/watch/{sl}/" data-fact="guide" data-track="nav">Where to start</a></p>', raw)
+                self.assertTrue(os.path.isfile(os.path.join(self.site, "extras", "watch", sl, "index.html")), f"{f}: the guide it links to is built")
+            else:
+                self.assertEqual(guides, [], f)
+        self.assertEqual(sorted(linked), ["rhonj", "rhony", "rhop", "rhoslc"])
+
     def test_the_calendar_link_and_the_feeds_are_untouched(self):
         """Phase 3A changes pages only. main's feeds for this day are byte for byte what parity compares; here, the plain facts."""
         feed = json.loads(self.page("schedule.json"))

@@ -22,6 +22,17 @@ def D(s):
     return dt.date.fromisoformat(s)
 
 
+def guides():
+    """The franchises with a Watch guide of their own, as {key: abbr}: every franchise in data/extras/franchises.json (which
+    main owns; this only reads it) has one at /extras/watch/<key>/. A show's page whose address is one of those keys links
+    to its guide, so the two pages about one series point at each other (audit SEO-08; the guide links back)."""
+    try:
+        with open("data/extras/franchises.json", encoding="utf-8") as f:
+            return {x["key"]: x["abbr"] for x in json.load(f)["franchises"]}
+    except FileNotFoundError:   # a build without Extras data links to no guide
+        return {}
+
+
 def nice(s, year=False):
     d = D(s)
     out = d.strftime("%a, %b ") + str(d.day)
@@ -180,6 +191,7 @@ def run():
     shows_meta = c.get("SHOWS", {})
     fn = lambda s: full.get(s, s)
     del MODELS[:]
+    GUIDES = guides()
 
     active = []
     for s in [x[2] for x in c["EPISODES"]] + [s[1] for g in c["GRID"] for s in g[1]] + [p.get("show") for p in c["PREMIERES"] if p.get("show")]:
@@ -622,7 +634,8 @@ def run():
         MODELS.append({"kind": "wwhl" if s == "WWHL" else "show", "slug": sl, "show": s, "name": name, "code": code, "c1": c1, "c2": c2,
                        "title": title, "desc": desc, "og": f"{name} schedule · Clubhouse Tonight", "ld": blocks,
                        "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "cards": cards, "sections": sections, "qa": qa,
-                       "nav": [chip(x) for x in onair if x != s], "updated": c["UPDATED"]})
+                       "nav": [chip(x) for x in onair if x != s], "updated": c["UPDATED"],
+                       "guide": [GUIDES[sl], f"/extras/watch/{sl}/"] if sl in GUIDES and s != "WWHL" else None})
         pages.append(sl)
         page_names[sl] = name
         SHORT[sl] = s
