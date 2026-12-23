@@ -146,6 +146,19 @@ class Starting(Site):
             self.assertNotIn("<style", raw, f"{f}: its look comes from the shared stylesheet")
             self.assertEqual(re.findall(r"<script(?![^>]*(?:src=|ld\+json|speculationrules))[^>]*>", raw), [], f"{f}: no inline script")
 
+    def test_the_heads_give_the_share_image_and_the_home_screen_name_as_the_homepage_does(self):
+        """SEO-12, AN-13, AN-09: the share image's size and alt, large image previews, and "Clubhouse" as the Home Screen
+        name (a show page used to offer its whole <title>). The same tags, word for word, as the homepage's head."""
+        home = self.page("index.html")
+        alt = re.search(r'<meta property="og:image:alt" content="[^"]+">', home).group(0)
+        for tag in ('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', alt,
+                    '<meta name="robots" content="max-image-preview:large">', '<meta name="apple-mobile-web-app-title" content="Clubhouse">'):
+            self.assertIn(tag, home)
+            for f, _ in output.show_pages(self.site):
+                head = self.page(f).split("</head>")[0]
+                self.assertEqual(head.count(tag), 1, f"{f}: {tag}")
+                self.assertNotIn("noindex", head, f)
+
     def test_the_calendar_link_and_the_feeds_are_untouched(self):
         """Phase 3A changes pages only. main's feeds for this day are byte for byte what parity compares; here, the plain facts."""
         feed = json.loads(self.page("schedule.json"))
