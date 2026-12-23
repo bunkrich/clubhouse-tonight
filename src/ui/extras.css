@@ -154,10 +154,14 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .atlas svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .atlas svg.drag{cursor:grabbing}
 .atlas .land path{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
-.atlas .pin{cursor:pointer;stroke-width:1.5;vector-effect:non-scaling-stroke;outline:none}
+/* A pin's colours come from trips.js as --pf and --ps in its style (these values are for a show with none), so the
+   picked and focused looks below win over them; #halo is the focus ring, drawn over every pin (A11Y-07). */
+.atlas .pin{--pf:#beb4da;--ps:#574c78;fill:var(--pf);stroke:var(--ps);cursor:pointer;stroke-width:1.5;vector-effect:non-scaling-stroke;outline:none}
 .atlas .pin.un{fill-opacity:.4;stroke-dasharray:2 3}
 .atlas .pin.sel,.atlas .pin:focus-visible{stroke:var(--ink);stroke-width:3}
 .atlas .pin:focus-visible{stroke-width:4}
+.atlas .halo{display:none;fill:none;stroke:var(--focus);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.atlas .halo.on{display:inline}
 .atlas .arc{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
 .atlas .home{fill:var(--ink)}
 .atlas .zoom{position:absolute;right:10px;top:10px;display:grid;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -193,7 +197,7 @@ button.fact{cursor:pointer}
 .bars .k{font-size:13px;font-weight:600;color:var(--mute)}
 .bars .hl{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 12px;text-wrap:balance}
 .bars li{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-radius:8px}
-.bars li span{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars li span{display:flex;align-items:center;gap:8px;line-height:1.2}
 .bars li i.bar{height:8px;border-radius:99px;background:var(--track);display:block;overflow:hidden}
 .bars li i.bar::before{content:"";display:block;height:100%;width:var(--w);border-radius:99px;background:var(--ink)}
 .bars li b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute)}

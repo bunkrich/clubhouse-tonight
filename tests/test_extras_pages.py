@@ -730,6 +730,9 @@ NO_NET = NO_DATA + 'Object.defineProperty(Navigator.prototype,"onLine",{configur
 VISITS = {}
 TRIP_HELP = r"""
   var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};   // as Umami does: a page view on every change of address (AN-02)
+  function ring(){var h=q("#halo"),a=d.activeElement;return !h.classList.contains("on")?"off":a&&a.matches("#pins circle")&&h.getAttribute("cx")===a.getAttribute("cx")&&h.getAttribute("cy")===a.getAttribute("cy")?"on the focused pin":"on, elsewhere"}
+  function stop(){var p=d.querySelector('#pins circle[tabindex="0"]');if(!p)return null;var v=q("#map").getAttribute("viewBox").split(" ").map(Number),x=+p.getAttribute("cx"),y=+p.getAttribute("cy"),r=p.getBoundingClientRect();
+    return {inView:x>=v[0]&&x<=v[0]+v[2]&&y>=v[1]&&y<=v[1]+v[3],onTop:d.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===p}}
   function ys(){var y=function(s){return Math.round((q(s).getBoundingClientRect().top+scrollY)*2)/2};return [y("#atlas"),y("#map"),y("#numbers")]}
   var y0=ys();   // where the map and what follows it stand before the page's script has drawn anything (PERF-07)
   function pins(){return [].slice.call(d.querySelectorAll("#pins circle[data-id]"))}
@@ -744,7 +747,8 @@ TRIP_HELP = r"""
     legend:q("#legend").textContent,hash:location.hash,view:q("#map").getAttribute("viewBox"),sel:d.querySelectorAll("#pins circle.sel").length,
     source:[].map.call(d.querySelectorAll("#sheet a[href^=http]"),function(a){return a.getAttribute("data-track")}),live:q("#sheet").getAttribute("aria-live"),
     year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable"),
-    rs:rs,chips:q("#chips").innerHTML,lgd:q("#legend").innerHTML,y0:y0,ys:ys()})}
+    rs:rs,ring:ring(),stop:stop(),chips:q("#chips").innerHTML,lgd:q("#legend").innerHTML,y0:y0,ys:ys(),
+    picked:(function(){var p=d.querySelector("#pins circle.sel");return p?getComputedStyle(p).stroke:null})()})}
 """
 
 
@@ -957,6 +961,16 @@ class TripAtlasInABrowser(Site):
         for n in ("as it opens", "ArrowRight"):   # the map, and the section after it, stand where they stood before the data came
             self.assertEqual(self.st(n)["ys"], a["y0"], f"{n}: the map moved once the data was in (96 px at 1920 px wide, before)")
 
+    def test_a_focused_pin_has_a_ring_on_top_and_the_first_stop_is_in_view(self):
+        """A11Y-07: the pin's inline colours beat the focus look, a pin drawn later could cover the focused one, and the
+        first Tab stop could be off the map or under another pin."""
+        for n in ("as it opens", "Confirmed again"):   # the map drawn afresh, with no pin in focus to keep
+            self.assertEqual(self.st(n)["stop"], {"inView": True, "onTop": True}, n)
+        for n in ("focus on the map's pin", "ArrowRight", "End", "Home", "Enter on a pin"):
+            self.assertEqual(self.st(n)["ring"], "on the focused pin", n)
+        self.assertEqual(self.st("a trip opened from the list")["ring"], "off", "the focus is on the trip card, not a pin")
+        self.assertEqual(self.st("Enter on a pin")["picked"], "rgb(26, 16, 51)", "the picked pin wears the ink edge extras.css gives it")
+
 
 TRIP_ODD = r"""[["as it opens", function(){}, function(){var c=d.querySelectorAll("#cols .yr"),x=d.querySelectorAll("#xl span");
   return JSON.stringify({pins:d.querySelectorAll("#pins circle").length,sheet:q("#sheet").textContent.trim(),hash:location.hash,
@@ -991,6 +1005,74 @@ class TripAtlasOddVisits(Site):
         s = self.odd(NO_DATA)
         self.assertEqual(s["sheet"], "The map couldn't load.Reload the page to try again.", "online, a reload is the right advice")
 
+
+# Trip Atlas at 390 px (DES-03, A11Y-15, A11Y-07). Headless Chrome's window is at least 500 px wide, so the page is
+# opened in a 390 x 844 frame on top of itself; the steps run in the top page and read the frame.
+PHONE_HELP = r"""
+  var siv=window.siv=[],sivO=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){siv.push(o&&typeof o==="object"?{block:o.block||"",behavior:o.behavior||""}:{block:String(o)});return sivO.apply(this,arguments)};
+  function F(){return d.getElementById("fr").contentWindow}
+  function card(){var W=F(),D=W.document,r=D.getElementById("sheet").getBoundingClientRect(),b=D.querySelector(".bar").getBoundingClientRect();
+    return {top:Math.round(r.top),bottom:Math.round(r.bottom),bar:Math.round(b.bottom),screen:W.innerHeight,hash:W.location.hash,sheet:D.getElementById("sheet").textContent.trim().slice(0,60),siv:W.siv.slice()}}
+"""
+PHONE_PLAN = r"""[
+  ["a phone", function(){if(top!==window)return;var f=d.createElement("iframe");f.id="fr";f.style.cssText="position:fixed;top:0;left:0;width:390px;height:844px;border:0;z-index:2147483647";f.src="/";d.body.appendChild(f)}, null,
+    function(){if(top!==window)return true;var f=d.getElementById("fr"),D=f&&f.contentDocument;return !!(D&&D.readyState==="complete"&&D.querySelectorAll("#pins circle").length&&D.querySelector("#list button.trip")&&f.contentWindow.innerWidth===390)}],
+  ["as it opens", function(){if(top!==window)return;F().document.getElementById("map").scrollIntoView({block:"center"})}, function(){if(top!==window)return "";var W=F(),D=W.document;
+    var cut=[].filter.call(D.querySelectorAll(".bars li span"),function(s){return s.scrollWidth>s.clientWidth+1}).map(function(s){return s.textContent});
+    var p=D.querySelector('#pins circle[tabindex="0"]'),v=D.getElementById("map").getAttribute("viewBox").split(" ").map(Number),x=+p.getAttribute("cx"),y=+p.getAttribute("cy"),r=p.getBoundingClientRect();
+    return JSON.stringify({cut:cut,labels:D.querySelectorAll(".bars li span").length,inView:x>=v[0]&&x<=v[0]+v[2]&&y>=v[1]&&y<=v[1]+v[3],onTop:D.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===p})}],
+  ["a trip opened from the list", function(){if(top!==window)return;var D=F().document;F().siv.length=0;var b=D.querySelector("#list button.trip");b.scrollIntoView();F().siv.length=0;b.click()}, function(){return top!==window?"":JSON.stringify(card())}],
+  ["Escape", function(){if(top!==window)return;var D=F().document;D.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))}, function(){return top!==window?"":JSON.stringify(card())}],
+  ["a pin tapped", function(){if(top!==window)return;var W=F(),D=W.document;D.getElementById("map").scrollIntoView({block:"start"});W.siv.length=0;
+    var p=[].filter.call(D.querySelectorAll("#pins circle"),function(c){var r=c.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return y>0&&y<W.innerHeight&&D.elementFromPoint(x,y)===c})[0],r=p.getBoundingClientRect();
+    W.tapped=p.getAttribute("data-id");p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}))},
+    function(){if(top!==window)return "";var c=card();c.tapped=F().tapped;return JSON.stringify(c)}]
+]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class TripAtlasOnAPhone(Site):
+    @classmethod
+    def setUpClass(cls):
+        def go(*flags):
+            got = draw.draw_extras(S["site"], TRIPS, NOW, budget=20000, flags=("--window-size=1280,2000",) + flags,
+                                   taps=draw.steps(PHONE_PLAN, before=UMAMI + PHONE_HELP))
+            return {k: json.loads(v) for k, v in draw.notes(got).items() if v}
+        cls.calm = go("--force-prefers-reduced-motion")
+        cls.moving = go()
+
+    def in_view(self, c, name):
+        self.assertGreaterEqual(c["top"], c["bar"] - 1, f"{name}: the card's top is not under the bar: {c}")
+        if c["bottom"] - c["top"] <= c["screen"] - c["bar"]:
+            self.assertLessEqual(c["bottom"], c["screen"] + 1, f"{name}: the whole card is on the screen: {c}")
+        else:
+            self.assertLessEqual(c["top"], c["bar"] + 13, f"{name}: a card taller than the screen starts under the bar: {c}")
+
+    def test_the_trip_card_comes_into_view_when_a_trip_is_picked(self):
+        """DES-03: on a phone the card sits under the map and the legend, below the screen, so a tap seemed to do nothing."""
+        lst, pin = self.calm["a trip opened from the list"], self.calm["a pin tapped"]
+        self.assertTrue(lst["hash"] and not lst["sheet"].startswith("Pick a pin"), lst)
+        self.in_view(lst, "from the list")
+        self.assertEqual(pin["hash"], "#" + pin["tapped"])
+        self.in_view(pin, "from a pin")
+        self.assertEqual(self.calm["Escape"]["hash"], "")
+
+    def test_it_moves_without_motion_when_reduced_motion_is_asked_for(self):
+        for name in ("a trip opened from the list", "a pin tapped"):
+            self.assertEqual({x["behavior"] for x in self.calm[name]["siv"]}, {"auto"}, name)
+            self.assertEqual({x["behavior"] for x in self.moving[name]["siv"]}, {"smooth"}, name)
+
+    def test_no_chart_label_is_cut(self):
+        """A11Y-15: "Orange County" and "Ultimate Girls Trip" were cut off at 390 px, with no ellipsis."""
+        s = self.calm["as it opens"]
+        self.assertGreater(s["labels"], 10)
+        self.assertEqual(s["cut"], [])
+
+    def test_the_first_tab_stop_on_the_map_is_a_pin_you_can_see(self):
+        """A11Y-07, on a phone, where most of the world is off the map at first."""
+        s = self.calm["as it opens"]
+        self.assertEqual((s["inView"], s["onTop"]), (True, True))
 
 EP_HELP = r"""
   function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement;
