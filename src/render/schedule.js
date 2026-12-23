@@ -333,8 +333,9 @@
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
         }
         // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones, and one with no show on (an
-        // "Off this week" row only) keeps them too, so its "Next new episode" row is not drawn as tonight's
-        const n = (body.match(/class="row"/g) || []).length, big = !i && n && n < 4;
+        // "Off this week" row only) keeps them too, so its "Next new episode" row is not drawn as tonight's. A show on the
+        // air or aired still counts, so the rows keep their size all evening
+        const n = (body.match(/class="row(?: onair| aired)?"/g) || []).length, big = !i && n && n < 4;
         const look = i ? "" : tone(showsOn(d, pk7, now));
         out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" + (pk7 ? "" : " do") : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
           (q ? ` <span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? ` <span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
@@ -345,8 +346,11 @@
     };
     /** What is on the air right now, and how many of tonight's shows have aired, as one short text. When it changes
         (or differs from the built page's), the Bravo view is redrawn, so "Aired" shows on a fresh load too. */
-    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join() + (ny(now).d > today(now) ? "|am" : "") +
-      "|" + E.filter(e => e[0] === today(now) && aired(e, now)).length;
+    const sig = now => {
+      const t = today(now), w = wwFor(t, now);
+      return E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const x = wwFor(k, now); return x && x.live; }).join() +
+        (ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "");
+    };
 
     /** The weekly lineup. The Peacock view shifts every slot to the next morning and drops After Shows and seasons already streaming. */
     const lineup = (now, view) => {

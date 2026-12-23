@@ -106,6 +106,19 @@ class OnNowAndAired(unittest.TestCase):
         past = drawn("12:00", NEXT, eps=TWO, ww=NO_WWHL)
         self.assertEqual(past["dom"].all(".row.aired"), [])
 
+    def test_the_tonight_card_keeps_its_tall_rows_while_its_shows_air(self):
+        """A row on the air or aired is still one of tonight's shows: the card kept its tall rows until the first show
+        started, then dropped to the short ones (and moved the page) at airtime."""
+        for clock in ("15:00", "21:10", "23:00"):
+            c = classes(card(drawn(clock, eps=TWO, ww=NO_WWHL)))
+            self.assertIn("big", c, clock)
+            self.assertIn("do", c, clock)
+
+    def test_a_night_of_four_keeps_its_short_rows_once_two_have_aired(self):
+        four = TWO + [ep("22:00", "RHOP", minutes=60), ep("23:00", "Below Deck", minutes=60)]
+        for clock in ("15:00", "22:30"):
+            self.assertNotIn("big", classes(card(drawn(clock, eps=four, ww=NO_WWHL))), clock)
+
     def test_the_pill_says_when_it_ends(self):
         self.assertEqual(drawn("20:30", eps=TWO, ww=NO_WWHL)["soon"], "On now · until 9:00 PM")
         long = [ep("20:00", "RHOSLC", minutes=135)]
@@ -121,6 +134,12 @@ class AiredOnAFreshLoad(unittest.TestCase):
         self.assertNotEqual(morning, after, "a page built at 6:30 AM and opened at 10:30 PM must redraw")
         self.assertNotEqual(drawn("21:10", eps=TWO, ww=NO_WWHL)["sig"], drawn("22:30", eps=TWO, ww=NO_WWHL)["sig"])
         self.assertEqual(morning, drawn("15:00", eps=TWO, ww=NO_WWHL)["sig"], "nothing aired yet: no redraw")
+
+    def test_a_night_with_only_wwhl_moves_the_signature_once_it_has_aired(self):
+        only = {NIGHT: [1, NIGHT + " 23:00", "ok"]}
+        morning, after = drawn("06:30", eps=[], ww=only), drawn("23:45", eps=[], ww=only)
+        self.assertEqual([classes(r) for r in card(after).all(".row")], [["row", "aired"]], "the card itself says Aired")
+        self.assertNotEqual(morning["sig"], after["sig"], "a page built in the morning and opened after WWHL must redraw")
 
 
 class TheQuietCard(unittest.TestCase):
