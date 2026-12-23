@@ -252,5 +252,35 @@ class TheTonightWash(unittest.TestCase):
                       css("motion.css"))
 
 
+class AfterShowNext(unittest.TestCase):
+    """Audit DATA-09: on Dec 23 the After Show card said "Next: Dec 15, after RHONY E14" beside a Confirmed pill. A "next"
+    whose date has passed is left out until the routine moves it on; today's, a later one and plain words stay."""
+
+    def drawn(self, nxt):
+        import shutil, tempfile
+        folder = tempfile.mkdtemp(prefix="ct-after-")
+        try:
+            with open(fixture_home.data_file("day-dec08"), encoding="utf-8") as f:
+                js = f.read()
+            js2, n = re.subn(r'(title:"RHONY After Show[^}]*?next:")[^"]*(")', lambda m: m.group(1) + nxt + m.group(2), js, count=1)
+            self.assertEqual(n, 1, "the fixture's RHONY After Show has a next to change")
+            with open(os.path.join(folder, "data.js"), "w", encoding="utf-8") as f:
+                f.write(js2)
+            page, said = fixture_home.render(folder, fixture_home.NOW)
+            self.assertIn("</html>", page, said[-300:])
+            m = re.search(r'<details class="fold card" id="s-after".*?</details>', page, re.S)
+            return re.findall(r'data-fact="next">([^<]*)<', m.group(0))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def test_a_date_already_gone_is_left_out(self):          # the fixture's day is Tue, Dec 8, 2026
+        self.assertNotIn("Dec 1, after RHONY E12", self.drawn("Dec 1, after RHONY E12"))
+        self.assertNotIn("Nov 30, after RHONY E12", self.drawn("Nov 30, after RHONY E12"))
+
+    def test_tonight_a_later_date_and_plain_words_stay(self):
+        for nxt in ("Dec 8, after RHONY E13", "Dec 15, after RHONY E14", "Jan 5, after RHONY E16", "Watch for a mid-season launch"):
+            self.assertIn(nxt, self.drawn(nxt), nxt)
+
+
 if __name__ == "__main__":
     unittest.main()
