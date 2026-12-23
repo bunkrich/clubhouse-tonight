@@ -146,6 +146,19 @@ class TheBuiltPage(unittest.TestCase):
         self.assertIn("webcal://", m.group(1))
         self.assertIn('href="#calendar"', PAGE, "on the homepage the menu jumps down the page")
 
+    def test_show_page_and_peacock_links_say_whose_they_are(self):
+        """Audit A11Y-02 (DESIGN.md: an aria-label on any link whose words don't name the show): a links list read "Show page,
+        Show page, Show page". Each name now says whose it is, its visible words first (WCAG 2.5.3)."""
+        pages = re.findall(r'<a class="txt" href="/[^"]+" data-fact="page" data-track="show_page"( aria-label="[^"]*")?>Show page</a>', PAGE)
+        self.assertGreater(len(pages), 3)
+        self.assertNotIn("", pages, "every Show page link has a name")
+        for label in pages:
+            self.assertRegex(label, r'^ aria-label="Show page: [^"]+"$')
+        soon = re.findall(r'<a class="pk" href="[^"]+" data-fact="pk" data-track="peacock"( aria-label="([^"]*)")?>(Peacock · [^<]+)</a>', PAGE)
+        self.assertGreater(len(soon), 1)
+        for _, label, words in soon:
+            self.assertTrue(label.startswith(words + ": "), (label, words))
+
     def test_a_source_link_names_whose_page_it_is(self):
         """D-23: "Source: Bravo", from the Sources list (the name before the colon), else the site's own address."""
         from urllib.parse import urlparse

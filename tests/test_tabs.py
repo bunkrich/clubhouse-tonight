@@ -309,6 +309,26 @@ def tearDownModule():
         shutil.rmtree(FOLDER, ignore_errors=True)
 
 
+class OldBrowsersAndContrastThemes(unittest.TestCase):
+    """The shared stylesheet's two safety nets, read from the built file every page loads."""
+    css = read("assets", "site.css")
+
+    def test_with_no_popover_the_bar_wraps_and_stops_sticking(self):
+        """Audit ENG-02: on iOS Safari 16 and older the 18 links squeezed the brand to 0 px and the switch to 8 px, and the
+        sticky bar grew to 405 px. In the no-popover block the bar wraps and scrolls away with the page."""
+        block = re.search(r"@supports not selector\(:popover-open\)\{(.*?)\}\}", self.css, re.S).group(1)
+        self.assertIn(".bar{position:relative}", block)
+        self.assertIn(".bar .bar-in{flex-wrap:wrap}", block)
+
+    def test_a_windows_contrast_theme_keeps_the_menu_icon_the_picked_side_and_the_page_you_are_on(self):
+        """Audit A11Y-08, DES-05: the theme removes backgrounds, so the menu's lines and icons vanished, the switch showed no
+        picked side and the sheet was see-through."""
+        block = re.search(r"@media \(forced-colors:active\)\{(.*?)\}\}", self.css, re.S).group(1)
+        for part in (".mb i,.mb i::before,.mb i::after,.mn a::before{forced-color-adjust:none;background:ButtonText",
+                     "[aria-pressed=true]{outline:2px solid Highlight", ".mn{background:Canvas}", ".mn [aria-current]{outline:2px solid CanvasText"):
+            self.assertIn(part, block)
+
+
 @unittest.skipUnless(HAVE_CHROME, "the browser tests need headless Chrome")
 class InABrowser(unittest.TestCase):
     """The homepage as a browser draws it, at a phone's width and at a laptop's."""

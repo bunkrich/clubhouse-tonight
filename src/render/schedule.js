@@ -95,8 +95,9 @@
     /* a show's colours for a component: its everyday pair, and its neon colour for dark mode when the build gave it one (the sixth field; src/build/looks.js) */
     const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}` + (s[5] ? `;--n1:${s[5]}` : ""); };
     const full = n => fn(n) !== n ? `<p class="full" data-fact="full">${esc(fn(n))}</p>` : "";
-    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">Show page</a>` : "";
-    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">Show page</a>`;
+    /* a link's name says whose it is, the visible words first (DESIGN.md: aria-label on a link whose words don't name the show; audit A11Y-02) */
+    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page" aria-label="Show page: ${esc(n)}">Show page</a>` : "";
+    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page" aria-label="Show page: WWHL">Show page</a>`;
     const acts = h => h ? `<div class="acts">${h}</div>` : "";
     const facts = h => h ? `<p class="facts">${h}</p>` : "";
     // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
@@ -106,16 +107,16 @@
     const peacockUrl = (show, ep) => ep || sh(show)[4] || "";
     const dropOf = e => e[6] && e[6] !== "streaming" ? e[6] : addDays(e[0], 1);
     const pkLive = (u, name, plain) => u ? `<a class="pk live" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch on Peacock: ${esc(name)}">${PLAY}Watch on Peacock</a>` : plain ? `<span class="nolink" data-fact="pk">On Peacock now</span>` : "";
-    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
+    const pkSoon = (u, when, plain, name) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Peacock · ${esc(when)}: ${esc(name)}">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
     /* Bravo view: when does this land on Peacock? early is the row's own Peacock field: "", a date, or "streaming". */
     const pk = (d, show, early, ep, name, now) => {
       const u = peacockUrl(show, ep);
       if (early === "streaming") return pkLive(u, name, 1);
       const drop = early || addDays(d, 1);
-      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1);
+      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1, name);
     };
     /* Peacock view: watch it now, or the morning it drops. */
-    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM");
+    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM", 0, name);
 
     // ---- one row builder for every kind of row: a real button plus a panel (DESIGN 4.5). Every row starts closed (D-23) ----
     let rid = 0;
