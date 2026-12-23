@@ -140,6 +140,51 @@ class GridGaps(unittest.TestCase):
         self.assertEqual(before - after, {("EP|2026-12-15|RHONY", "runtime")})  # everything else is still compared
         self.assertEqual(after - before, set())
 
+    def put(self, night, show, field, value):
+        hits = [r for r in self.grid["rows"] if r["night"] == night and show in r["show"] and r.get("premiere")]
+        self.assertTrue(hits)
+        for r in hits:
+            r[field] = value
+
+    def test_a_runtime_that_cant_be_right_is_unknown(self):
+        """DATA-01 (Dec 23, 2026): Bravo's page dated the end of a slot that crossed midnight 24 hours early, so the
+        saved grid held negative runtimes (-1410 for a 23:45 WWHL), and applying one stopped the morning build.
+        A grid runtime outside 10-300 minutes is treated like a missing one: not compared, carried as None."""
+        before = {(i["key"], i["kind"]) for i in self.items()}
+        self.put("2026-12-15", "New York", "runtime", -1365)       # RHONY: the site says 60, the grid said 90
+        self.put("2026-12-07", reconcile.WWHL, "runtime", -1410)   # an airing the site has
+        self.put("2026-12-15", reconcile.WWHL, "runtime", -1410)   # an airing the site lacks
+        self.put("2026-12-17", "Southern Charm", "runtime", 1440)  # an episode the site lacks
+        items = self.items()
+        after = {(i["key"], i["kind"]) for i in items}
+        self.assertEqual(before - after, {("EP|2026-12-15|RHONY", "runtime")})
+        self.assertEqual(after - before, set())
+        self.assertNotIn(("WWHL|2026-12-07", "wwhl_runtime"), after)
+        new = {i["key"]: i for i in items if i["kind"] in ("wwhl_missing", "missing_episode")}
+        self.assertIsNone(new["WWHL|2026-12-15"]["grid"]["runtime"])
+        self.assertIsNone(new["EP|2026-12-17|Southern Charm"]["grid"]["runtime"])
+        for key in ("WWHL|2026-12-15", "EP|2026-12-17|Southern Charm"):
+            self.assertNotIn("-1410", new[key]["edit"])
+            self.assertNotIn("1440", new[key]["edit"])
+
+    def test_believable_runtimes_are_kept(self):
+        for value, want in ((9, None), (10, 10), (75, 75), (300, 300), (301, None), (-1365, None), (0, None),
+                            (None, None), (True, None), ("60", None), (60.0, None)):
+            self.assertEqual(reconcile.grid_runtime({"runtime": value}), want, value)
+        self.assertIsNone(reconcile.grid_runtime({}))
+
+    def test_an_unbelievable_runtime_is_not_stamped_as_checked(self):
+        import tempfile
+        self.put("2026-12-10", "Southern Charm", "runtime", -1380)
+        self.put("2026-12-07", reconcile.WWHL, "runtime", -1410)
+        path = os.path.join(tempfile.mkdtemp(), "checked.json")
+        reconcile.stamp(self.grid, self.data, "2026-12-05", path)
+        with open(path) as f:
+            facts = json.load(f)["facts"]
+        self.assertNotIn("EP|2026-12-10|Southern Charm", facts)
+        self.assertNotIn("WWHL|2026-12-07", facts)
+        self.assertIn("EP|2026-12-07|Below Deck", facts)
+
     def test_missing_wwhl_number_is_not_a_difference(self):
         self.blank("2026-12-07", reconcile.WWHL, "episode")
         self.assertFalse(any(i["key"] == "WWHL|2026-12-07" for i in self.items()))

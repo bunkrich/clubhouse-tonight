@@ -1,13 +1,15 @@
 <!doctype html>
 <!-- A tiny stand-in for bravotv.com/schedule, for tests/test_bravo_grid.py. Same class names and data
      attributes; clicking a date tab fills that day after a short delay, like Bravo's ajax. Which days are
-     empty comes from ?empty=2026-12-26,... in the address. -->
+     empty comes from ?empty=2026-12-26,... in the address. ?late=2026-12-12 adds a 23:30 slot to that day that
+     ends at 00:45, with its end dated the same day (24 hours early), the way Bravo's page writes it. -->
 <html><body>
 <nav id="nav"></nav><div id="days"></div>
 <script>
 const dates = ['2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
 const empty = (new URLSearchParams(location.search).get('empty') || '').split(',');
-const ts = (d, h) => Date.parse(d + 'T' + String(h).padStart(2, '0') + ':00:00-05:00') / 1000;
+const late = (new URLSearchParams(location.search).get('late') || '').split(',');
+const ts = (d, h, m = 0) => Date.parse(d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':00-05:00') / 1000;
 const nav = document.getElementById('nav'), days = document.getElementById('days');
 for (const d of dates) {
   const a = document.createElement('a'); a.className = 'schedule-nav__item'; a.dataset.date = d; a.href = '#'; a.textContent = d;
@@ -21,6 +23,13 @@ for (const d of dates) {
     li.innerHTML = '<span class="schedule-item__title">Show ' + d + '</span><span class="schedule__episode-info">S1 - E2</span>' +
       '<span class="schedule__episode-title">Pilot</span><span class="schedule__premiere">NEW</span>';
     ul.appendChild(li);
+    if (late.includes(d)) {
+      const lt = document.createElement('li'); lt.className = 'schedule__item';
+      lt.dataset.timestamp = ts(d, 23, 30); lt.dataset.endTimestamp = ts(d, 0, 45);
+      lt.innerHTML = '<span class="schedule-item__title">Late Show ' + d + '</span><span class="schedule__episode-info">S2 - E7</span>' +
+        '<span class="schedule__episode-title">After Midnight</span><span class="schedule__premiere">NEW</span>';
+      ul.appendChild(lt);
+    }
   }, 50); };
   nav.appendChild(a);
 }

@@ -201,6 +201,63 @@ class GridGaps(Base):
         self.assertEqual(len(self.site()["WWHL"]["airings"]["2026-12-15"]), 3)
 
 
+    def test_a_runtime_that_cant_be_right_is_never_written(self):
+        """DATA-01 (Dec 23, 2026): a WWHL that ran 23:45 to 00:15 came through as -1410 minutes, apply_grid wrote it
+        into data.js, and the build stopped on C30. Now such a row goes in without the runtime field."""
+        g = copy.deepcopy(self.grid)
+        for r in g["rows"]:
+            if r["night"] == "2026-12-15" and r["show"] == reconcile.WWHL and r.get("premiere"):
+                r["runtime"] = -1410
+            if r["night"] == "2026-12-17" and "Southern Charm" in r["show"] and r.get("premiere"):
+                r["runtime"] = -1345
+            if r["night"] == "2026-12-15" and "New York" in r["show"] and r.get("premiere"):
+                r["runtime"] = -1290   # the site's RHONY row keeps its runtime: nothing to apply
+        r = self.by(self.run_it(grid=g)[0])
+        self.assertEqual(r[("WWHL|2026-12-15", "wwhl_missing")]["result"], "applied")
+        self.assertEqual(r[("EP|2026-12-17|Southern Charm", "missing_episode")]["result"], "applied")
+        self.assertNotIn(("EP|2026-12-15|RHONY", "runtime"), r)
+        self.assertEqual(self.site()["WWHL"]["airings"]["2026-12-15"], [204, "2026-12-16 03:30", "ok"])
+        self.assertEqual(len(self.ep("2026-12-17", "Southern Charm")), 6)
+        self.assertEqual(len(self.ep("2026-12-15", "RHONY")), 6)
+        with open(self.data) as f:
+            self.assertNotRegex(f.read(), r",-\d+\]")   # no negative number closes any row or airing
+
+    def test_a_runtime_check_js_would_stop_on_is_handed_over(self):
+        """Believable on the grid (10-300) but outside what check.js accepts: C31 allows 15-240 for an episode,
+        C30 10-180 for WWHL. Writing it would stop the build, so the item goes to the AI instead."""
+        with open(self.data) as f:
+            lines = f.read().split("\n")
+        ep = {"key": "EP|2026-12-15|RHONY", "night": "2026-12-15", "kind": "runtime", "site": 60, "grid": 250}
+        with self.assertRaisesRegex(apply_grid.Skip, r"runtime 250 is outside the 15-240 minutes check\.js accepts \(C31\)"):
+            apply_grid.edit_episode(lines, ep, self.site())
+        ww = {"key": "WWHL|2026-12-07", "night": "2026-12-07", "kind": "wwhl_runtime", "site": 30, "grid": 200}
+        with self.assertRaisesRegex(apply_grid.Skip, r"runtime 200 is outside the 10-180 minutes check\.js accepts \(C30\)"):
+            apply_grid.edit_airing(lines, ww, self.site())
+        for g in (-1410, 0, 9, None):
+            ww["grid"] = g
+            with self.assertRaises(apply_grid.Skip):
+                apply_grid.edit_airing(lines, ww, self.site())
+        self.assertIsNone(apply_grid._runtime_field(250, reconcile.DEFAULT_RUNTIME, "EP"))
+        self.assertIsNone(apply_grid._runtime_field(-1410, reconcile.WWHL_DEFAULT_RUNTIME, "WWHL"))
+        self.assertEqual(apply_grid._runtime_field(75, reconcile.DEFAULT_RUNTIME, "EP"), 75)
+        g = copy.deepcopy(self.grid)
+        for row in g["rows"]:
+            if row["night"] == "2026-12-15" and "New York" in row["show"] and row.get("premiere"):
+                row["runtime"] = 250
+        r = self.by(self.run_it(grid=g)[0])
+        self.assertEqual(r[("EP|2026-12-15|RHONY", "runtime")]["result"], "handed_over")
+        self.assertEqual(len(self.ep("2026-12-15", "RHONY")), 6)
+
+    def test_the_runtime_limits_are_check_js_limits(self):
+        with open(os.path.join(os.path.dirname(HERE), "src", "checks", "data_rules.js"), encoding="utf-8") as f:
+            rules = f.read()
+        import re
+        ww = re.search(r"a\[3\] >= (\d+) && a\[3\] <= (\d+)\)\)\s*err\(\"C30\"", rules)
+        ep = re.search(r"e\[8\] >= (\d+) && e\[8\] <= (\d+)\)\)\s*err\(\"C31\"", rules)
+        self.assertTrue(ww and ep, "C30/C31 changed shape: update apply_grid.RUNTIME_RULE and this test together")
+        self.assertEqual(apply_grid.RUNTIME_RULE, {"EP": (int(ep[1]), int(ep[2])), "WWHL": (int(ww[1]), int(ww[2]))})
+
+
 class Never(Base):
     def test_never_deletes_an_episode(self):
         self.mutate_text('["2026-12-07","20:00","Below Deck"', '["2026-12-11","20:00","Southern Charm","S12 E9","li",""],\n  ["2026-12-07","20:00","Below Deck"')

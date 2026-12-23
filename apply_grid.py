@@ -105,9 +105,27 @@ class Skip(Exception):
 NO_NUMBER = "Bravo's grid has no WWHL episode number: never writes an empty one (the build would stop)"
 
 
-def _runtime_field(runtime, default):
-    """The runtime to write in a new row, or None to leave the field out (it's the default, or the grid doesn't say)."""
-    return None if runtime in (None, default) else runtime
+# The runtimes check.js accepts in data.js (src/checks/data_rules.js: C31 for EPISODES, C30 for WWHL airings). A runtime
+# outside them would stop the build, so it is never written (DATA-01: a slot that crossed midnight came through as
+# -1410 minutes, was applied, and the build stopped). reconcile.py already treats a grid runtime outside 10-300 as unknown.
+RUNTIME_RULE = {"EP": (15, 240), "WWHL": (10, 180)}
+
+
+def _allowed(runtime, kind):
+    lo, hi = RUNTIME_RULE[kind]
+    return isinstance(runtime, int) and not isinstance(runtime, bool) and lo <= runtime <= hi
+
+
+def _runtime_field(runtime, default, kind):
+    """The runtime to write in a new row, or None to leave the field out: it's the default, the grid doesn't say, or
+    it is a number check.js would stop on (then the runtime counts as unknown and the row keeps the default)."""
+    return None if runtime in (None, default) or not _allowed(runtime, kind) else runtime
+
+
+def _check_runtime(g, kind, rule):
+    if not _allowed(g, kind):
+        lo, hi = RUNTIME_RULE[kind]
+        raise Skip(f"runtime {g} is outside the {lo}-{hi} minutes check.js accepts ({rule}): never written; check the grid")
 
 
 def _label_parts(label):
@@ -132,6 +150,7 @@ def edit_episode(lines, item, data):
     if kind == "time":
         new[1] = g
     elif kind == "runtime":
+        _check_runtime(g, "EP", "C31")
         if g == reconcile.DEFAULT_RUNTIME:
             if len(new) > 8:
                 new = new[:8]
@@ -177,7 +196,7 @@ def add_episode(lines, item, data):
         raise Skip("the grid row has no time")
     label = f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else "")
     row = [night, g["time"], show, label, "ok", ""]
-    if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
+    if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME, "EP"):
         row += [None, "", g["runtime"]]
     a, b = _block(lines, "const EPISODES = [")
     # keep the list in (date, time) order: insert after the last row that sorts before or with the new one
@@ -216,6 +235,7 @@ def edit_airing(lines, item, data):
     elif kind == "wwhl_time":
         new[1] = g
     elif kind == "wwhl_runtime":
+        _check_runtime(g, "WWHL", "C30")
         if g == reconcile.WWHL_DEFAULT_RUNTIME:
             new = new[:3]
         elif len(new) > 3:
@@ -236,7 +256,7 @@ def add_airing(lines, item, data):
     g = item["grid"]
     if g["episode"] is None:
         raise Skip(NO_NUMBER)
-    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
+    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME, "WWHL") else [])
     entry = f'"{night}":' + _air_text(val)
     a, b = _airings_range(lines)
     key_re = re.compile(r'"(\d{4}-\d{2}-\d{2})":\[[^\]]*\]')
@@ -295,11 +315,11 @@ def expected_change(before, item):
     elif kind == "missing_episode":
         show = item["key"].split("|", 2)[2]
         row = [night, g["time"], show, f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else ""), "ok", ""]
-        if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
+        if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME, "EP"):
             row += [None, "", g["runtime"]]
         d["EPISODES"].append(row)
     elif kind == "wwhl_missing":
-        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
+        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME, "WWHL") else [])
     else:
         a = d["WWHL"]["airings"][night]
         if kind == "wwhl_number":
