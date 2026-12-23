@@ -66,6 +66,14 @@ def ep_window(ep):
     return at_ny(ep[0], ep[1]), at_ny(ep[0], ep[1], runtime(ep))
 
 
+def tv_day_end(start):
+    """When the TV night of an airing that starts at start (ISO, ET) is over: the next 6:00 AM ET, the hour the homepage's
+    Tonight card rolls over and a new episode lands on Peacock. A 3:00 AM WWHL belongs to the night before, so its night ends
+    at 6:00 AM the same morning. Until then a show page keeps an episode that has just aired on its card (src/ui/show.js)."""
+    s = dt.datetime.fromisoformat(start).astimezone(NY)
+    return at_ny((s.date() + dt.timedelta(days=0 if s.hour < 6 else 1)).isoformat(), "06:00")
+
+
 def ww_window(a):
     mins = int(a[3]) if len(a) > 3 and a[3] else 30
     return at_ny(a[1][:10], a[1][11:]), at_ny(a[1][:10], a[1][11:], mins)
@@ -314,7 +322,7 @@ def run():
                 a = wwhl_airing(w, d)
                 g = w.get("guests", {}).get(d)
                 start, end = ww_window(a)
-                m = {"key": d, "start": start, "end": end, "ans": ww_ans(d), "label": label,
+                m = {"key": d, "start": start, "end": end, "day": tv_day_end(start), "ans": ww_ans(d), "label": label,
                      "when": nice(d) + " · " + wwhl_when(d, a[1]).replace("Late " + D(d).strftime("%a") + " · ", "late night, "),
                      "title": g[0] if g else "Guests not announced yet",
                      "meta": f"Episode {a[0]} · on Peacock {nice((D(d) + dt.timedelta(days=1)).isoformat())} at 6:00 AM ET."}
@@ -419,7 +427,7 @@ def run():
                 ans = [f"{what}: {when_}", " on Bravo · "
                        + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM.")]
                 answers.append(ans)
-                m = {"key": n[0] + n[1], "start": st, "end": en, "ans": ans, "label": label,
+                m = {"key": n[0] + n[1], "start": st, "end": en, "day": tv_day_end(st), "ans": ans, "label": label,
                      "when": ("Tonight" if n[0] == tstr else nice(n[0])) + (f" · {t12(n[1])} ET" if n[1] else " · time TBA"), "title": n[3]}
                 if n[4] in UNSURE:
                     m["st"] = n[4]
@@ -432,6 +440,7 @@ def run():
                 elif url:
                     # the answer line above and the button already say when it hits Peacock; spell it out only when there's no button
                     m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+                    m["drop"] = at_ny(drop, "06:00")   # when the pill turns into Watch on Peacock (src/ui/show.js)
                 else:
                     m["note"] = f"On Peacock {nice(drop)} at 6:00 AM ET."
                 if hidden:

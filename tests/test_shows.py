@@ -512,7 +512,7 @@ class Taps(Site):
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class Rollover(Site):
     """/rhony and /wwhl opened at four moments. RHONY airs Tue Dec 8, 8:00 to 9:30 PM ET; its next episode is Dec 15."""
-    AT = {"3:00 PM": 0, "9:15 PM": 375, "the next evening": 30 * 60, "60 days on": 60 * 24 * 60}
+    AT = {"3:00 PM": 0, "9:15 PM": 375, "10:00 PM": 420, "4:30 AM": 810, "the next evening": 30 * 60, "60 days on": 60 * 24 * 60}
 
     @classmethod
     def setUpClass(cls):
@@ -538,6 +538,25 @@ class Rollover(Site):
         self.assertEqual(self.get("9:15 PM", r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"])
         self.assertEqual(self.get("9:15 PM", "answer"), ["On now: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."])
 
+    def test_once_it_has_aired_it_keeps_the_card_until_its_night_is_over(self):
+        """Audit UX-01 and EXP-06 (Dec 23, 2026): the episode that had just aired vanished at the end of the airing (it is on
+        no list until the next morning's build), so from 9:30 PM to 6:15 AM the page never named it or its Peacock time.
+        It now keeps the card until 6:00 AM ET. "Tonight's new episode" stays true; the answer says it aired, in words as
+        long as before, so the page does not move (PERF-02); Coming Up still shows the next one."""
+        for when in ("10:00 PM", "4:30 AM"):
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"], when)
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/label"), ["Tonight's new episode"], when)
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/pk"), ["Wed 6 AM"], when)
+            self.assertEqual(self.get(when, "answer"), ["New episode aired tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."], when)
+            self.assertEqual(self.get(when, r"coming\[1\]/ep\[[^\]]+\]/title"), ["S16 E14"], when)
+
+    def test_wwhl_keeps_the_night_that_just_aired_until_6_am(self):
+        """The Tue Dec 8 WWHL airs Wed 3:30 to 4:00 AM: at 4:30 AM it is still the card, and the list does not repeat it."""
+        self.assertEqual(self.get("4:30 AM", r"next\[[^\]]+\]/title", "wwhl"), ["Jessel Taank & Devyn Simone"])
+        self.assertEqual(self.get("4:30 AM", r"next\[[^\]]+\]/label", "wwhl"), ["Tonight's episode"])
+        self.assertTrue(self.get("4:30 AM", "answer", "wwhl")[0].startswith("WWHL aired late Tue night, Wed 3:30 AM · guests Jessel Taank & Devyn Simone"))
+        self.assertNotIn("Jessel Taank & Devyn Simone", self.get("4:30 AM", r"nights\[1\]/ep\[[^\]]+\]/title", "wwhl"))
+
     def test_once_it_has_aired_the_next_episode_is_the_card_and_the_list_does_not_repeat_it(self):
         self.assertEqual(self.get("the next evening", r"next\[[^\]]+\]/label"), ["Next new episode"])
         self.assertEqual(self.get("the next evening", r"next\[[^\]]+\]/title"), ["S16 E14"])
@@ -548,6 +567,7 @@ class Rollover(Site):
         self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/label"), ["Latest episode · aired"])
         self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/title"), ["S16 E14"])
         self.assertEqual(self.get("60 days on", "answer"), ["No new episode listed yet. This page updates every morning."])
+        self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/pk"), ["Watch on Peacock"], "on Peacock since Wed, Dec 16 (UX-07)")
 
     def test_wwhl_rolls_night_by_night(self):
         self.assertEqual(self.get("3:00 PM", r"next\[[^\]]+\]/title", "wwhl"), ["Jessel Taank & Devyn Simone"])
@@ -562,6 +582,77 @@ class Rollover(Site):
         for when in self.AT:
             for page in ("rhony", "wwhl"):
                 self.assertEqual(len(self.get(when, r"next\[[^\]]+\]/label", page)), 1, f"{page} at {when}")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class AiredCard(Site):
+    """Audit UX-07: a card built as "Tonight · 8:00 PM ET" with "Peacock · Wed 6 AM" kept both the next morning, after the
+    night and the drop had passed. A page with one card, drawn from a model, opened that night and the next morning."""
+    NIGHT, MORNING = "2026-12-15T22:00:00-05:00", "2026-12-16T07:00:00-05:00"
+
+    @classmethod
+    def setUpClass(cls):
+        card = {"key": "2026-12-1520:00", "start": "2026-12-15T20:00:00-05:00", "end": "2026-12-15T21:00:00-05:00",
+                "day": "2026-12-16T06:00:00-05:00", "drop": "2026-12-16T06:00:00-05:00",
+                "ans": ["Next new episode: tonight at 8:00 PM ET", " on Bravo · streaming on Peacock tomorrow at 6 AM."],
+                "label": "Tonight's new episode", "when": "Tonight · 8:00 PM ET", "title": "S1 E2 · Test",
+                "pk": {"k": "soon", "u": "https://www.peacocktv.com/test", "when": "Wed 6 AM"}}
+        pages, err = render([model(cards=[card], sections=[])])
+        if not pages:
+            raise RuntimeError(err)
+        folder = tempfile.mkdtemp(prefix="ct-aired-")
+        try:
+            shutil.copytree(os.path.join(S["site"], "assets"), os.path.join(folder, "assets"))
+            write(os.path.join(folder, "test-show.html"), pages["test-show.html"])
+            cls.seen = {at: draw.draw_pages(folder, at, ["test-show"])["test-show"] for at in (cls.NIGHT, cls.MORNING)}
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def card(self, at):
+        return re.search(r'<article class="next card[^>]*>.*?</article>', self.seen[at], re.S).group(0)
+
+    def answer(self, at):
+        return re.search(r'<p class="answer" id="ans"[^>]*>(.*?)</p>', self.seen[at], re.S).group(1)
+
+    def test_that_night_it_is_tonights_and_not_on_peacock_yet(self):
+        c = self.card(self.NIGHT)
+        self.assertIn('data-fact="label">Tonight\'s new episode<', c)
+        self.assertIn('data-fact="when">Tonight · <span class="tm">8:00 PM ET</span>', c)
+        self.assertRegex(c, r'<a class="pk" [^>]*>Peacock · Wed 6 AM</a>')
+        self.assertEqual(self.answer(self.NIGHT), "<b>New episode aired tonight at 8:00 PM ET</b> on Bravo · streaming on Peacock tomorrow at 6 AM.")
+
+    def test_the_next_morning_it_names_its_day_and_is_on_peacock(self):
+        c = self.card(self.MORNING)
+        self.assertIn('data-fact="label">Latest episode · aired<', c)
+        self.assertIn('data-fact="when"><span class="sr">Tue, Dec 15 · </span><span class="tm">8:00 PM ET</span>', c)
+        self.assertNotIn("Tonight", re.sub(r"<[^>]+>", "", c))
+        self.assertRegex(c, r'<a class="pk live" [^>]*><svg [^>]*><path [^>]*></path></svg>Watch on Peacock</a>')
+        self.assertEqual(self.answer(self.MORNING), "No new episode listed yet. This page updates every morning.")
+
+
+HAVE_PLAYWRIGHT = subprocess.run(["node", "-e", "require.resolve('playwright')"], capture_output=True).returncode == 0
+
+
+@unittest.skipUnless(HAVE_PLAYWRIGHT, "Playwright for Node is not on this machine")
+class Shift(Site):
+    """Audit PERF-02: a show page opened after its episode had aired jumped (CLS 0.111 on /rhoslc at 1 AM) when its script
+    swapped the card a quarter second after the first paint. tests/js/shift.js measures it, with the script late on purpose."""
+
+    def shift(self, page, at):
+        r = subprocess.run(["node", os.path.join(ROOT, "tests", "js", "shift.js"), self.site, page, at], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        return json.loads(r.stdout)
+
+    def test_nothing_moves_while_the_episode_that_just_aired_keeps_the_card(self):
+        for page, at in (("rhony", "2026-12-08T23:00:00-05:00"), ("rhony", "2026-12-09T01:00:00-05:00"), ("wwhl", "2026-12-09T04:30:00-05:00")):
+            got = self.shift(page, at)
+            self.assertIn(" aired ", got["ans"], f"{page} at {at}: {got}")
+            self.assertEqual(got["cls"], 0, f"{page} at {at}: {got}")
+
+    def test_the_probe_sees_a_shift(self):
+        """At 6:00 AM the card still rolls on to the next episode, minutes before the morning build replaces the page, and
+        that moves the page: the probe must see it, or the test above proves nothing."""
+        self.assertGreater(self.shift("rhony", "2026-12-09T06:05:00-05:00")["cls"], 0.05)
 
 
 if __name__ == "__main__":

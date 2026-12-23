@@ -61,7 +61,9 @@ const acts = h => h ? `<div class="acts">${h}</div>` : "";
 /** A next-up card, lit in the show's two colours. Only the first is shown; src/ui/show.js rolls on to the next.
     On /wwhl the guests come before the time (gf, guest first): who is on is what people open that page for (D-42). */
 function card(c, m) {
-  const roll = c.key ? ` data-key="${esc(c.key)}" data-start="${esc(c.start)}" data-end="${esc(c.end)}" data-ans="${esc(answer(c.ans))}"` : "";
+  /* data-day: when the card's TV night is over (6:00 AM ET), so an episode that has just aired stays on the card until then;
+     data-drop: when its "Peacock · Thu 6 AM" turns into Watch on Peacock. src/ui/show.js reads both. */
+  const roll = c.key ? ` data-key="${esc(c.key)}" data-start="${esc(c.start)}" data-end="${esc(c.end)}"${attr("data-day", c.day)}${attr("data-drop", c.drop)} data-ans="${esc(answer(c.ans))}"` : "";
   const t = c.when ? tile(c.key || c.start) : "", gf = m.slug === "wwhl";
   const when = c.when ? `<p class="big" data-fact="when">${whenOn(c.when, t)}</p>` : "", title = `<h2${c.tba ? ' class="tba"' : ""} data-fact="title">${titled(c.title)}</h2>`;
   return `<article class="next card${gf ? " gf" : ""}" style="${vars(m.c1, m.c2)}" data-facts="next"${roll}${c.hidden ? " hidden" : ""}>` +
