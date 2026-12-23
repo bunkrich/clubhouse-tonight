@@ -19,17 +19,27 @@ Last updated: Wed, Dec 23, 2026.
 - [Weekly Markdown](https://clubhousetonight.com/weekly.md): this week (Sun–Sat) as a Markdown table, one file per show too (e.g. https://clubhousetonight.com/weekly-wwhl.md)
 - [Developer docs](https://clubhousetonight.com/developers): field meanings, status codes and terms for the free feeds (CORS enabled, no key)
 - [Homepage](https://clubhousetonight.com/): tonight, the next 7 nights, premieres, WWHL guests and Peacock drops
+- [Holiday schedule](https://clubhousetonight.com/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3: every new episode, skipped night and WWHL break
 
 ## Show pages
-- [The Real Housewives of New York City](https://clubhousetonight.com/rhony): air times, Peacock drops and episode details
-- [The Real Housewives of Salt Lake City](https://clubhousetonight.com/rhoslc): air times, Peacock drops and episode details
-- [Small Town Trouble: Texas](https://clubhousetonight.com/small-town-trouble-texas): air times, Peacock drops and episode details
-- [Southern Charm](https://clubhousetonight.com/southern-charm): air times, Peacock drops and episode details
-- [The Real Housewives of Potomac](https://clubhousetonight.com/rhop): air times, Peacock drops and episode details
-- [Below Deck](https://clubhousetonight.com/below-deck): air times, Peacock drops and episode details
+- [The Real Housewives of New York City](https://clubhousetonight.com/rhony): usually Tuesdays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details
+- [The Real Housewives of Salt Lake City](https://clubhousetonight.com/rhoslc): usually Wednesdays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details
+- [Small Town Trouble: Texas](https://clubhousetonight.com/small-town-trouble-texas): usually Wednesdays at 9:00 PM ET on Bravo; air times, Peacock drops and episode details
+- [Southern Charm](https://clubhousetonight.com/southern-charm): usually Thursdays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details
+- [The Real Housewives of Potomac](https://clubhousetonight.com/rhop): usually Sundays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details
+- [Below Deck](https://clubhousetonight.com/below-deck): usually Mondays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details
 - [Wife Swap: The Real Housewives Edition](https://clubhousetonight.com/wife-swap-rh-edition): air times, Peacock drops and episode details
 - [The Real Housewives of New Jersey](https://clubhousetonight.com/rhonj): air times, Peacock drops and episode details
 - [Watch What Happens Live with Andy Cohen](https://clubhousetonight.com/wwhl): air times, Peacock drops and episode details
+
+## Clubhouse Extras
+- [All Extras](https://clubhousetonight.com/extras/): everything between episodes
+- [Watch guide](https://clubhousetonight.com/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
+- [Christmas episodes](https://clubhousetonight.com/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
+- [Trip Atlas](https://clubhousetonight.com/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
+- [Iconic episodes](https://clubhousetonight.com/extras/iconic/): the episodes fans still quote, by franchise
+- [RHOBH Season 1 episodes](https://clubhousetonight.com/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
+- Where to start, one guide per franchise: [RHOC](https://clubhousetonight.com/extras/watch/rhoc/), [RHONY](https://clubhousetonight.com/extras/watch/rhony/), [RHOA](https://clubhousetonight.com/extras/watch/rhoa/), [RHONJ](https://clubhousetonight.com/extras/watch/rhonj/), [RHOBH](https://clubhousetonight.com/extras/watch/rhobh/), [RHOM](https://clubhousetonight.com/extras/watch/rhom/), [RHOP](https://clubhousetonight.com/extras/watch/rhop/), [RHOSLC](https://clubhousetonight.com/extras/watch/rhoslc/), [RHODubai](https://clubhousetonight.com/extras/watch/rhodubai/), [RHORI](https://clubhousetonight.com/extras/watch/rhori/), [RHUGT](https://clubhousetonight.com/extras/watch/rhugt/), [RHOD](https://clubhousetonight.com/extras/watch/rhod/), [RHODC](https://clubhousetonight.com/extras/watch/rhodc/)
 
 ## Optional
 - [About and contact](https://clubhousetonight.com/about)
