@@ -248,6 +248,8 @@ function franchise(o, f) {
     rows: f.rows.map(row).join(""), stream: esc(f.stream),
     next: f.next ? esc(f.next) : "Not announced",
     next_note: f.next ? `<p class="note">${esc(f.next_when)} · from the <a href="/">Clubhouse Tonight schedule</a></p>` : '<p class="note">Nothing dated on the <a href="/">Clubhouse Tonight schedule</a> yet</p>',
+    /* the show's own schedule page, when the site has one: the two pages about one show link to each other (SEO-08) */
+    schedule: f.show_page ? `<p><a class="txt" href="${esc(f.show_page)}">${esc(f.abbr)} schedule: next episode and Peacock</a></p>` : "",
     iconic: f.iconic.length ? `<section class="band" aria-labelledby="h-ic"><div class="wrap"><h2 class="sec" id="h-ic">Iconic episodes</h2><ul class="icgrid">${f.iconic.map(icItem).join("")}</ul><p class="note"><a href="/extras/iconic/">Every iconic episode →</a></p></div></section>` : "",
     trips,
   }));

@@ -519,6 +519,26 @@ class AuditFixesAsBuilt(Site):
         self.assertEqual([sp.text for sp in legend.children("span")],
                          ["Each pin wears its show's colour:"] + [v for k, v in names.items() if k in sure] + ["Town or region", "Named venue"])
 
+    def test_a_franchise_guide_links_to_its_show_s_schedule_and_the_crumb_to_a_guide(self):
+        """SEO-08: a guide and the show's own schedule page were two pages about one show that never linked. A guide links
+        to its show's page when the site has one (showpages.json), and the episode guide's crumb names the RHOBH guide,
+        not a planner address with a query."""
+        pages = json.loads(self.page("showpages.json"))
+        linked = []
+        for key in extras.franchise_keys():
+            root = dom.parse(self.page(extras.FRANCHISE(key)))
+            hrefs = [a.get("href") for a in root.walk(False) if a.tag == "a"]
+            self.assertEqual(f"/{key}" in hrefs, key in pages, key)
+            if key in pages:
+                a = next(a for a in root.walk(False) if a.tag == "a" and a.get("href") == f"/{key}")
+                self.assertEqual(("txt" in a.classes, a.text.endswith(" schedule: next episode and Peacock")), (True, True), key)
+                linked.append(key)
+        self.assertTrue(linked, "the fixture day has show pages for some franchises, so a link is proved")
+        root = dom.parse(self.page(EPISODES))
+        crumb = next(n for n in root.walk(False) if "crumb" in n.classes)
+        self.assertEqual([a.get("href") for a in crumb.walk(False) if a.tag == "a"], ["/extras/", "/extras/watch/rhobh/"])
+        self.assertIn('href="/extras/watch/?f=rhobh"', self.page(EPISODES), "Plan an RHOBH binge keeps its planner link")
+
     def test_extras_draws_no_emoji(self):
         """DES-07 and D-44: Trip Atlas's script drew a globe, a pin and a suitcase emoji on its fact cards."""
         for name in output.EXTRAS:
