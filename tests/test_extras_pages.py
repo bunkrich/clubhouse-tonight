@@ -499,6 +499,14 @@ class AuditFixesAsBuilt(Site):
         self.assertEqual([[(n.tag, n.get("id")) for n in c.walk(False) if "hl" in n.classes] for c in cards],
                          [[("p", i)] for i in ("yrHead", "dHead", "mHead", "fHead", "cHead")], "the script's line about each chart")
 
+    def test_section_headings_end_without_a_full_stop(self):
+        """DES-11 and DESIGN.md 2 and 7. The franchise guides' and the Watch guide's h1s keep theirs: a headline's voice
+        is Brent's call, and an Extras h1 is not changed before Dec 27 (a search test runs until then)."""
+        for name in output.EXTRAS:
+            root = dom.parse(self.page(name))
+            stops = [n.text for n in root.walk(False) if n.tag in ("h2", "h3", "h4") and n.text.endswith(".")]
+            self.assertEqual(stops, [], name)
+
     def test_trip_atlas_draws_its_chips_and_legend_before_its_script(self):
         """PERF-07: the chips and the legend arrived with the data and pushed the map down (CLS 0.027 at 1920 px). They
         are in the built page now, for the view the page opens in: every show, confirmed trips only."""
@@ -517,6 +525,12 @@ class AuditFixesAsBuilt(Site):
             self.assertEqual(EMOJI.findall(self.page(name).split("<footer")[0]), [], name)
         for name in ("trips.js", "watch.js", "extras.css"):
             self.assertEqual(EMOJI.findall(self.page("assets/" + name)), [], name)
+
+    def test_a_jump_counts_the_bar_once(self):
+        """PERF-12: html's scroll-padding-top keeps a jump clear of the bar; the episode cards and the season rows added a
+        scroll-margin of the same size, so a link to #e6 landed 79 px under the bar, not 12."""
+        self.assertIn("scroll-padding-top:calc(var(--barH,96px) + 12px)", self.page("assets/site.css"))
+        self.assertNotIn("scroll-margin", self.page("assets/extras.css"))
 
     def test_the_iconic_chip_and_the_search_hint_pass_contrast_in_both_themes(self):
         """A11Y-06: the ★ Iconic words were 4.2 to 4.3 to 1 on their tint where the itinerary's row (--track) lies under
@@ -1111,8 +1125,9 @@ class TripAtlasOnAPhone(Site):
         self.assertEqual((s["inView"], s["onTop"]), (True, True))
 
 EP_HELP = r"""
-  function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement;
-    return JSON.stringify({open:open,focus:a&&a.tagName==="SUMMARY"?a.parentNode.id:(a&&a!==d.body?a.tagName:"body")})}
+  function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement,t=location.hash&&d.querySelector(location.hash);
+    return JSON.stringify({open:open,focus:a&&a.tagName==="SUMMARY"?a.parentNode.id:(a&&a!==d.body?a.tagName:"body"),
+      gap:t?Math.round(t.getBoundingClientRect().top-q(".bar").getBoundingClientRect().bottom):null})}
 """
 EP_PLAN = r"""[
   ["opened at #e9", function(){}, ep],
@@ -1135,6 +1150,10 @@ class EpisodeGuideInABrowser(Site):
         s = json.loads(self.v["the address changes to #e3"]["note"])
         self.assertIn("e3", s["open"])
         self.assertEqual(s["focus"], "e3")
+
+    def test_a_jump_to_an_episode_lands_just_under_the_bar(self):
+        """PERF-12: the folds added the bar's height to a scroll padding that already counts it: 79 px of gap, not 12."""
+        self.assertAlmostEqual(json.loads(self.v["the address changes to #e3"]["note"])["gap"], 12, delta=1)
 
     def test_opening_a_fold_reports_section_open_with_its_id(self):
         step = self.v["a fold opened by hand"]

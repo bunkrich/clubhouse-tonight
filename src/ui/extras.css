@@ -109,7 +109,6 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .key i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--c1)}
 .key .re{background:var(--accent2)}.key .sp{background:var(--faint)}
 .epl{display:grid;gap:var(--gap2)}
-.epc{scroll-margin-top:calc(var(--barH,96px) + 12px)}
 .epc>summary{grid-template-columns:36px minmax(0,1fr) 20px;align-items:start;padding:14px 0}
 .epc>summary .n{font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
 .epc>summary::after{content:"";width:9px;height:9px;margin:8px 4px 0 auto;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s var(--ease)}
@@ -340,7 +339,6 @@ nav.chips+.tbl{margin-top:14px}
 .data th[scope=row]{font-weight:600}
 .data th .tag,.data th .star{margin:0;vertical-align:1px}
 .data tr:target{background:color-mix(in srgb,var(--c1) 18%,transparent)}
-.data tr{scroll-margin-top:calc(var(--barH,96px) + 12px)}
 /* a franchise's cast trips: one card, three columns (season, place, episodes), every line a link to its pin */
 .ftrips{padding:6px var(--pad)}
 .ftrips li,.fth{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}

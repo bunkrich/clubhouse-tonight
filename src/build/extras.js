@@ -150,7 +150,7 @@ function episodes(o) {
     build: o.build, lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
     tiles: tile("Episodes", S.episodes, `${S.regular} + reunion + specials`) + tile("Aired", esc(S.years.replace("-", "–")), `Premiered ${esc(S.premiere_fmt)}`) +
       tile("Places", S.locations.length, "Sacramento to New York") + tile("Peak audience", `${top.viewersM}M`, `Episode ${top.e}, the finale`),
-    chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale.`, chart: svg,
+    chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale`, chart: svg,   // a heading has no full stop (DES-11)
     episodes: E.map(ep).join("\n"),
     badges: Object.keys(D.statusKey).filter(k => k !== "confirmed").map(k => `<span>${st(k, true).trim()} ${esc(D.statusKey[k])}</span>`).join(""),
     cast: esc(S.cast.join(", ")), friends: esc(S.friends.join(", ")), filmed: esc(S.filmed), peacock: esc(S.peacock),
