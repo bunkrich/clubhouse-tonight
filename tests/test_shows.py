@@ -492,6 +492,24 @@ class Builder(Site):
         for f, _ in output.show_pages(self.site):
             self.assertIn('<section class="more" data-nosnippet data-indexnow="skip" ', self.page(f), f)
 
+    def test_a_holiday_night_waiting_alone_is_not_dated_twice(self):
+        """DES-19: the holiday page's card for one night still waiting on listings read "Not listed yet · Sun, Jan 3" over a
+        line that said "Sun, Jan 3" again. A run of nights keeps its span in the heading; one night alone has none."""
+        import holiday, showpages
+        from unittest import mock
+        grid = [["Wed", [["20:00", "Early", "S1", ""]]]]
+        chip = lambda show, *words: [show.lower(), show, "#ff2d55", "#a3001f"]
+        def page(listed):
+            c = {"EPISODES": [["2026-12-23", "20:00", "Early", "S1 E2", "ok", ""]], "GRID": grid, "SKIPS": [], "LISTED_THROUGH": listed,
+                 "FULL": {}, "UPDATED": "2026-12-13", "WWHL": {"airings": {}, "off": [], "guests": {}}}
+            with mock.patch.object(showpages, "today_ny", lambda: dt.date(2026, 12, 13)):
+                m = holiday.build(c, showpages, [], chip)
+            pages, err = render([m])
+            self.assertIsNotNone(pages, err)
+            return re.findall(r'<section class="pad card" data-facts="wait"><h2>(.*?)</h2>', pages["holiday-schedule.html"])
+        self.assertEqual(page("2026-12-31"), ['Not listed yet <span class="soft">· <span data-fact="span">Fri, Jan 1 – Sun, Jan 3</span></span>'])
+        self.assertEqual(page("2027-01-02"), ["Not listed yet"])
+
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
         self.assertIn('data-fact="none">No new episodes on the schedule right now.</p>', page)

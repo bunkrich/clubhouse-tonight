@@ -8,7 +8,7 @@ EPISODES (new episodes), SKIPS (nights Bravo really skips), WWHL.airings / WWHL.
 Nothing is guessed: a regular slot past LISTED_THROUGH with no row says "not announced yet", and fills in by itself as the
 daily refresh adds listings. No new data fields; to mark a skipped night, add it to SKIPS in data.js as usual.
 """
-import datetime as dt, json
+import datetime as dt, json, re
 
 SLUG = "holiday-schedule"
 NAMES = {(12, 24): "Christmas Eve", (12, 25): "Christmas Day", (12, 31): "New Year's Eve", (1, 1): "New Year's Day"}
@@ -155,7 +155,8 @@ def build(c, sp, active, chip, arch=None):
             return {"show": link, "state": "tba", "what": ["", f"Usual {t12(tm)} slot · not announced yet"]}
         if state == "off":
             return {"show": link, "state": "skip", "what": ["", f"Off · {text}"], "st": tag(st)}
-        return {"show": link, "state": "skip", "what": ["", f"No new episode · {text}"]}
+        # a reason that says so already ("..., no new episode", "No new episode listed") stands alone: never twice (DES-19)
+        return {"show": link, "state": "skip", "what": ["", text if re.search(r"\bno new\b", text, re.I) else f"No new episode · {text}"]}
 
     def empty(d):
         """A night with nothing on it: definite only once listings cover it."""
@@ -178,7 +179,8 @@ def build(c, sp, active, chip, arch=None):
     cards, run_ = [], []
     def flush():
         if run_:
-            span = nice(run_[0][0].isoformat()) + (f" – {nice(run_[-1][0].isoformat())}" if len(run_) > 1 else "")
+            # one night alone has no span: its own line under the heading already gives the date (DES-19)
+            span = f"{nice(run_[0][0].isoformat())} – {nice(run_[-1][0].isoformat())}" if len(run_) > 1 else ""
             cards.append({"t": "wait", "span": span, "rows": [wait_li(d, rs) for d, rs in run_]})
             run_.clear()
     for d, rs in plan:

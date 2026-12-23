@@ -35,7 +35,7 @@ def build(episodes, listed="2026-12-25", skips=()):
 
 
 NEW_EARLY = ("Early", "New · 8:00 PM ET · S1 E2")
-NONE_LATE = ("Late", "No new episode · No new episode listed")
+NONE_LATE = ("Late", "No new episode listed")   # said once (DES-19): it read "No new episode · No new episode listed"
 
 
 class OneLinePerShow(unittest.TestCase):
@@ -71,7 +71,26 @@ class RulesThatStay(unittest.TestCase):
         self.assertEqual(nights[THU], [("Eve", "No new episode · Holiday movies all evening")])
 
     def test_after_shows_never_get_a_line(self):
-        self.assertEqual(build([])[WED], [("Early", "No new episode · No new episode listed"), NONE_LATE])
+        self.assertEqual(build([])[WED], [("Early", "No new episode listed"), NONE_LATE])
+
+    def test_a_reason_that_already_says_no_new_episode_is_not_said_twice(self):
+        """DES-19: "No new episode · Christmas Eve: Bravo's grid has holiday movies all evening, no new episode" said it twice."""
+        reason = "Christmas Eve: TEST FIXTURE grid has holiday movies all evening, no new episode"
+        nights = build([ep(WED, "20:00", "Early")], skips=[(THU, "Eve", reason)])
+        self.assertEqual(nights[THU], [("Eve", reason)])
+        other = "Another show premieres in the slot; TEST FIXTURE grid lists no new Eve that night"
+        self.assertEqual(build([], skips=[(THU, "Eve", other)])[THU], [("Eve", other)])
+
+    def test_a_night_waiting_alone_does_not_repeat_its_date(self):
+        """DES-19: a card for one night still waiting on listings read "Not listed yet · Sun, Jan 3", then "Sun, Jan 3" again."""
+        def waits(listed):
+            c = {"EPISODES": [ep(WED, "20:00", "Early")], "GRID": GRID, "SKIPS": [], "LISTED_THROUGH": listed, "FULL": {},
+                 "UPDATED": "2026-12-13", "WWHL": {"airings": {}, "off": [], "guests": {}}}
+            with mock.patch.object(showpages, "today_ny", lambda: dt.date(2026, 12, 13)):
+                page = holiday.build(c, showpages, [], lambda show, *words: show)
+            return [(d["span"], [r["id"] for r in d["rows"]]) for d in page["days"] if d["t"] == "wait"]
+        self.assertEqual(waits("2026-12-31"), [("Fri, Jan 1 – Sun, Jan 3", ["2027-01-01", "2027-01-02", "2027-01-03"])], "a run keeps its span")
+        self.assertEqual(waits("2027-01-02"), [("", ["2027-01-03"])], "one night alone has none")
 
     def test_another_show_in_the_slot_replaces_the_usual_one(self):
         nights = build([ep(WED, "20:00", "Early"), ep(WED, "21:00", "Newcomer")])

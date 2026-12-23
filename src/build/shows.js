@@ -158,7 +158,7 @@ function holiday(m, o, srcA) {
   const chip = (n, track) => `<a class="shl" href="/${esc(n[0])}" style="${vars(n[2], n[3])}" data-fact="show" data-track="${track}"><i class="dot" aria-hidden="true"></i>${esc(n[1])}</a>`;
   const hol = h => h ? ` <span class="st hol" data-fact="hol">${esc(h)}</span>` : "";
   const day = c => c.t === "wait"
-    ? `<section class="pad card" data-facts="wait"><h2>Not listed yet <span class="soft">· <span data-fact="span">${esc(c.span)}</span></span></h2>` +
+    ? `<section class="pad card" data-facts="wait"><h2>Not listed yet${c.span ? ` <span class="soft">· <span data-fact="span">${esc(c.span)}</span></span>` : ""}</h2>` +
       c.rows.map(w => `<div class="ep hrow" id="${w.id}" data-facts="night" data-date="${w.id}"><p class="hs"><b data-fact="date">${esc(w.date)}</b>${hol(w.hol)}</p><p class="hw" data-fact="what">` +
         (w.slots.length ? "Usual: " + w.slots.map(s => `<a class="shl" href="/${esc(s[0][0])}" style="${vars(s[0][2], s[0][3])}" data-track="show_link">${esc(s[0][1])}</a> ${esc(s[1])}`).join(" · ") : "No regular shows") + "</p></div>").join("") + "</section>"
     : `<article class="pad card" id="${c.id}" data-facts="day" data-date="${c.id}"><h2><span data-fact="date">${esc(c.date)}</span>${hol(c.hol)}</h2>` +
