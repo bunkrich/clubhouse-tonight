@@ -105,9 +105,13 @@ const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (c, [bg, p]) => "#" + hex(c).map((v, i) => Math.round(v * p + hex(bg)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
 /* own: a show's own [light, dark] percents ("band" in looks.json); the page gets them as --bl and --bk */
 const tops = (c, own) => ({ topl: mix(c[0], [TOP.light[0], own ? own[0] / 100 : TOP.light[1]]), topd: mix(c[2] || c[0], [TOP.dark[0], own ? own[1] / 100 : TOP.dark[1]]) });
+/** A JSON-LD block, safe inside <script>: every "<" becomes \u003c (as home.js and extras.js do), so a synopsis or a guest
+    name holding "</script>" or "<!--" can never end the block early or swallow the page. In JSON a "<", a U+2028 and a
+    U+2029 can only sit inside a string, where the escape reads back as the same character. */
+const ldScript = b => `<script type="application/ld+json">${String(b).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}</script>`;
 const head = (m, build) => ({
   build, slug: m.slug, title: esc(m.title), desc: esc(m.desc), og: esc(m.og),
-  ld: m.ld.map(b => `<script type="application/ld+json">${b}</script>`).join("\n"),
+  ld: m.ld.map(ldScript).join("\n"),
   header: page.header({ area: "tonight", page: m.slug === "holiday-schedule" ? "holiday" : m.slug }), footer: page.footer({ at: "/" + m.slug }), updated: updated(m), answer: answer(m.ans),
 });
 

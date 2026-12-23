@@ -228,6 +228,16 @@ class N05JsonLd(Site):
             self.says("N05", "(the same change, seen from the page's side)", said, r"^N05 rhony\.html: Quick Answers asks .* and the FAQPage JSON-LD does not carry that question with that answer$")
             self.assertEqual(len(said), 2)
 
+    def test_no_json_ld_block_holds_a_raw_lt(self):
+        """SEC-04: every JSON-LD block the build writes is safe inside <script> and still valid JSON."""
+        seen = 0
+        for f, _ in output.show_pages(self.site):
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(f), re.S):
+                self.assertNotIn("<", b, f)
+                json.loads(b)
+                seen += 1
+        self.assertGreater(seen, 20)
+
     def test_json_ld_that_is_not_json(self):
         with self.changed("rhoslc.html", self.swap('<script type="application/ld+json">{', '<script type="application/ld+json">{,')):
             self.says("N05", "One JSON-LD block on /rhoslc is not valid JSON", output.json_ld(self.site), r"^N05 rhoslc\.html: .*not valid JSON")
@@ -382,6 +392,24 @@ class Builder(Site):
         self.assertEqual([c.endswith(" hidden>") for c in cards], [False, True])
         self.assertRegex(page, r'<div class="ep dr" data-facts="ep" data-key="2026-12-15" data-end="2026-12-15T21:00:00-05:00" hidden>')
         self.assertIn('<section class="blk roll" data-facts="coming"><h2 class="sh" data-fact="h2">', page)   # a plain heading over the tiles (Afterglow step 6)
+
+    def test_json_ld_cannot_end_its_script_block_early(self):
+        """SEC-04: a synopsis holding "</script>" ended the block early, and "<!--<script>" swallowed the rest of the page
+        (no main, no heading, no footer) while the build passed. Every "<" in a JSON-LD block is now written as \\u003c,
+        and the block still reads back as exactly the same JSON."""
+        hostile = {"@context": "https://schema.org", "@type": "TVSeries", "name": "Test", "episode": [
+            {"@type": "TVEpisode", "description": "</script><!--<script> & \u2028 \u2029 <img src=x onerror=alert(1)>"}]}
+        for block in (json.dumps(hostile), json.dumps(hostile, ensure_ascii=False)):   # as showpages.py and holiday.py write it, and the worst case
+            page = render([model(ld=[block])])[0]["test-show.html"]
+            found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertEqual(len(found), 1)
+            self.assertNotIn("<", found[0])
+            self.assertNotIn("\u2028", found[0])
+            self.assertEqual(json.loads(found[0]), hostile)
+            head = page[:page.index("</head>")]
+            self.assertNotIn("<!--", head)
+            self.assertEqual(head.count("<script"), head.count("</script>"), "every script in the head is closed by its own end tag")
+            self.assertLess(page.index("</head>"), page.index('<main id="main">'))
 
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
