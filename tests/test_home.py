@@ -141,8 +141,8 @@ class TheBuiltPage(unittest.TestCase):
     def test_the_menu_s_calendar_link_lands_on_the_subscribe_card(self):
         """Audit UX-05: the menu's "Calendar feed" downloaded the raw .ics (a one-time copy). It now jumps to the card with the
         subscribe buttons, which still carries the feed's own address."""
-        m = re.search(r'<section class="band" id="calendar"[^>]*>(.*?)</section>', PAGE, re.S)
-        self.assertIsNotNone(m, "the calendar card has its own id")
+        m = re.search(r'<section class="band" aria-labelledby="calh"><div class="wrap wide lbl" id="calendar">(.*?)</section>', PAGE, re.S)
+        self.assertIsNotNone(m, "the calendar card has its own id, on its inside: a section with an id reports \"seen\" (test_events)")
         self.assertIn("webcal://", m.group(1))
         self.assertIn('href="#calendar"', PAGE, "on the homepage the menu jumps down the page")
 

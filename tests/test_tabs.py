@@ -42,12 +42,15 @@ MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("
         ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
         ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
-# every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44. The calendar is
-# reached through the homepage's "Put it in your calendar" card since the audit (UX-05): the raw /calendar.ics was a
-# one-time download, and the card has the subscribe buttons and the feed's address (/developers keeps the raw link)
-BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "/#lineup", "/#past", "/#calendar", "/widget", "/about",
+# every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44
+BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "/#lineup", "/#past", "/calendar.ics", "/widget", "/about",
           "/about#contact", "/developers", "/extras/watch/christmas/", "/about#privacy", "/extras/watch/", "/extras/trips/", "/extras/iconic/",
           "/extras/episodes/rhobh/season-1/"}
+# an old address the menu no longer links itself: the menu link that leads to it now, and the pages that still link it.
+# The menu's "Calendar feed" downloaded the raw feed, a one-time copy; since the audit (UX-05, Dec 23, 2026) it jumps to the
+# homepage's "Put it in your calendar" card, whose buttons subscribe to that same feed. /developers keeps the raw link.
+MOVED = {"/calendar.ics": ("/#calendar", {"index.html": 'href="webcal://clubhousetonight.com/calendar.ics"',
+                                          "developers.html": '<a href="/calendar.ics">'})}
 _seen = {}
 
 
@@ -93,7 +96,13 @@ class OnEveryPage(unittest.TestCase):
             self.assertEqual([p.text for p in menu(f).walk(False) if p.tag == "p"], GROUPS, f)
 
     def test_no_address_the_old_links_had_was_lost(self):
-        self.assertEqual(BEFORE - {h for _, h in MENU}, set())
+        now = {h for _, h in MENU}
+        self.assertEqual(BEFORE - now - set(MOVED), set())
+        for old, (via, pages) in MOVED.items():
+            self.assertIn(old, BEFORE)
+            self.assertIn(via, now, old)
+            for f, link in pages.items():
+                self.assertIn(link, read(f), "%s is still linked from %s" % (old, f))
 
     def test_the_button_opens_the_menu_as_the_browsers_own_popover(self):
         for f in PAGES:
@@ -240,7 +249,8 @@ class TheStyles(unittest.TestCase):
         self.assertEqual(380, 20 * len(MENU), "the 20 px icons: one drawing, as wide as every icon side by side")
 
     def test_a_browser_with_no_popover_shows_the_links_under_the_bar(self):
-        self.assertIn("@supports not selector(:popover-open){.mb,.mn p{display:none}.mn{flex:1 0 100%;", self.kit)
+        self.assertIn("@supports not selector(:popover-open){.mb,.mn p{display:none}.bar{position:relative}.bar .bar-in{flex-wrap:wrap}"
+                      ".mn{flex:1 0 100%;", self.kit)
 
     def test_the_script_hangs_it_under_the_button_and_closes_it_on_a_link(self):
         self.assertIn("if (nav && mb && nav.showPopover) {", self.js)
