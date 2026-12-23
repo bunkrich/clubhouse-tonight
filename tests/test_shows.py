@@ -614,6 +614,27 @@ def as_home(site, page):
 
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class LeftOpen(Site):
+    """/rhony opened at 9:15 PM, while RHONY is on, and left open until 10:00 PM. It reads as the page opened at 10:00 PM
+    does (Rollover): a page left open said "Aired tonight" and a fresh one "Tonight's new episode" (review of the audit)."""
+
+    def test_after_on_now_the_card_goes_back_to_its_own_label(self):
+        at = (dt.datetime.fromisoformat(NOW) + dt.timedelta(minutes=375)).isoformat()
+        label = "function label(){return d.querySelector('.next:not([hidden]) [data-fact=\"label\"]').textContent}"
+        plan = """[
+  ["on", function(){}, function(){return label()}],
+  ["later", function(){var t=Date.now()+45*6e4;Date.now=function(){return t};d.dispatchEvent(new Event("visibilitychange"))}, function(){return label()+" | "+d.getElementById("ans").textContent}]
+]"""
+        folder = as_home(S["site"], "rhony.html")
+        try:
+            got = draw.notes(draw.draw(folder, at, start="/", taps=draw.steps(plan, before=label, real=True), real=30))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+        self.assertEqual(got["on"], "On now")
+        self.assertEqual(got["later"], "Tonight's new episode | New episode aired tonight at 8:00 PM ET on Bravo · streaming on Peacock tomorrow at 6 AM.")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class Taps(Site):
     """One visit to /rhony, one tap of each kind."""
 
