@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-23T17:31:16+00:00",
+ "read_at": "2026-12-24T08:57:33+00:00",
  "days": [
-  "2026-12-23",
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
@@ -20,50 +19,11 @@
   "2027-01-04",
   "2027-01-05",
   "2027-01-06",
-  "2027-01-07"
+  "2027-01-07",
+  "2027-01-08"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-23",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of Salt Lake City",
-   "season": 7,
-   "episode": 15,
-   "title": "Your Energy Is Tragic, Tragic",
-   "url": "https://www.tvmaze.com/episodes/3838302/the-real-housewives-of-salt-lake-city-7x15-your-energy-is-tragic-tragic"
-  },
-  {
-   "date": "2026-12-23",
-   "time": "21:15",
-   "runtime": 60,
-   "show": "Small Town Trouble: Texas",
-   "season": 1,
-   "episode": 6,
-   "title": "Cowgirls Don't Cry",
-   "url": "https://www.tvmaze.com/episodes/3838303/small-town-trouble-texas-1x06-cowgirls-dont-cry"
-  },
-  {
-   "date": "2026-12-23",
-   "time": "22:15",
-   "runtime": 60,
-   "show": "Small Town Trouble: Texas",
-   "season": 1,
-   "episode": 7,
-   "title": "Witchful Thinking",
-   "url": "https://www.tvmaze.com/episodes/3838304/small-town-trouble-texas-1x07-witchful-thinking"
-  },
-  {
-   "date": "2026-12-24",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "Southern Charm",
-   "season": 12,
-   "episode": 7,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3855732/southern-charm-12x07-tba"
-  },
   {
    "date": "2026-12-27",
    "time": "20:00",
@@ -113,16 +73,6 @@
    "episode": 2,
    "title": "Mommy Cheerest",
    "url": "https://www.tvmaze.com/episodes/3825306/wife-swap-the-real-housewives-edition-2x02-mommy-cheerest"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "Southern Charm",
-   "season": 12,
-   "episode": 8,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3855733/southern-charm-12x08-tba"
   },
   {
    "date": "2027-01-03",
@@ -190,9 +140,9 @@
    "runtime": 60,
    "show": "Southern Charm",
    "season": 12,
-   "episode": 9,
-   "title": "TBA",
-   "url": "https://www.tvmaze.com/episodes/3855734/southern-charm-12x09-tba"
+   "episode": 7,
+   "title": "Something Old, Something New",
+   "url": "https://www.tvmaze.com/episodes/3855732/southern-charm-12x07-something-old-something-new"
   },
   {
    "date": "2027-01-07",
