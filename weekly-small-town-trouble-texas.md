@@ -6,4 +6,4 @@
 
 All times Eastern. New episodes usually hit Peacock at 6 AM ET the morning after.
 
-^(Schedule via) [^(Clubhouse Tonight)](https://clubhousetonight.com/small-town-trouble-texas) ^(· free, fan-made, updated daily · Dec 23)
+^(Schedule via) [^(Clubhouse Tonight)](https://clubhousetonight.com/small-town-trouble-texas) ^(· free, fan-made, updated daily · Dec 24)

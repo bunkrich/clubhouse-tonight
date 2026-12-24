@@ -144,3 +144,16 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-23,wwhl_guests,WWHL,2026-12-20,"Monique Samuels & Courtney Ajinça",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23",ok
 2026-12-23,wwhl_guests,WWHL,2026-12-21,"Kaylee Brown & Alex Wright",peacock,"https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112/seasons/23",ok
 2026-12-23,radar_item,Summer House,,"Trailer out Dec 21; reported premiere Mon Feb 15, 2027 at 9:00 PM",pinknews,"https://www.thepinknews.com/2026/12/21/summer-house-trailer-2026/",rep
+2026-12-24,peacock_link,Below Deck,2026-12-21,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10",peacock,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10",ok
+2026-12-24,episode_title,RHONY,2026-12-29,"S16 E16 · Bridge Over Troubled Friendships",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_added,RHOP,2027-01-03,"S11 E12 · London Calling 20:00",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_added,Below Deck,2027-01-04,"S13 E13 · Grill Or Be Grilled 20:00 90 min",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_added,RHONY,2027-01-05,"S16 E17 · Reunion Part 1 20:00",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_added,RHOSLC,2027-01-06,"S7 E16 · A Prom To Remember 20:00 75 min",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_time,Wife Swap: RH Edition,2027-01-06,"21:15 (was 21:00; now on Bravo's grid, rep -> ok)",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,episode_title,Wife Swap: RH Edition,2027-01-06,"S2 E3 · There's No Crying In Trapeze!",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,wwhl_airtime,WWHL,2027-01-04,"2027-01-05 03:30",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,wwhl_airtime,WWHL,2027-01-05,"2027-01-05 21:00",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,wwhl_airtime,WWHL,2027-01-06,"2027-01-06 22:15",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,reunion,RHONY,,"Part 1 airs Tue Jan 5 at 8:00 PM; Bravo's grid doesn't list later parts yet",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-24,radar_item,,,"Holiday weeks: no new WWHL Dec 22–Jan 3 (back Mon Jan 4 with Season 24)",bravo_schedule,"https://www.bravotv.com/schedule",ok
