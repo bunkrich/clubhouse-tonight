@@ -99,7 +99,7 @@ class TheHomepageStyles(unittest.TestCase):
     def test_the_other_nights_rows_get_more_room_than_the_tonight_cards(self):
         self.assertNotIn("margin-inline:-", re.sub(r"\.strip\{[^}]*\}", "", self.home), "no card comes out past the page's edge")
         rows = re.search(r"@media \(max-width:1839\.98px\)\{(.*?)\n\}", self.home, re.S).group(1)   # under the 7-day strip (1840 px since D-44)
-        self.assertIn(".day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}", rows)
+        self.assertIn(".day:not(.now) .row>button{min-height:74px;padding:17px 14px 17px var(--rp)}", rows)
         self.assertIn(".day:not(.now) .row{margin-top:var(--gap2)}", rows)
         self.assertNotIn(".now", rows.replace(":not(.now)", ""), "the Tonight card is left as it is")
 

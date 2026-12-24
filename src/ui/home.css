@@ -24,6 +24,7 @@
    everyday colour, --b1 and --b2 the same two as dark draws them (the neon colour), --ring every show's.
    A night with nothing new carries none, has no "glow" class, and stays a plain card. */
 .day.now{border-radius:30px;padding-top:10px}
+.day.now:has(.row){padding-bottom:18px}                        /* the last line (the Peacock line, or a row) gets the room the date line has above it (Brent, Dec 18) */
 .day.now>header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px;padding-bottom:6px}
 .day.now .date{grid-area:1/1/2/-1;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
 .day.now h2{font-size:31px;font-weight:800;line-height:1.1}
@@ -48,7 +49,7 @@
 .pkview .glow h2 .dn{background:none;-webkit-text-fill-color:currentColor;color:var(--gold-text)}
 /* the pill ("Starts in 20 min"), and the Peacock line: both start 17px in, like the heading and the words in a row */
 .tp{min-height:28px;padding:7px 11px;border:1px solid var(--line2);border-radius:99px;background:var(--card2);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
-.pkl{display:flex;align-items:center;gap:8px;margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
+.pkl{margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
 /* ---------- the day strip: phones and tablets (from 1840 px the 7 cards are the strip) ---------- */
 /* it runs edge to edge, so the dates slide off both sides of the screen; at rest the first and last line up with the cards.
    overflow hidden up and down: a finger can only move it sideways. The 4px above and below leave room for the focus ring */
@@ -64,7 +65,7 @@
 .dt[aria-current] span{color:inherit}
 .dt[aria-current] b{font-weight:800}
 .live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:6px;letter-spacing:-.011em;white-space:nowrap}
-.live-tag::before,.pkl::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
+.live-tag::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
 /* ---------- the show row (Afterglow step 2, D-30) ----------
    time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
    The row wears a wash of the show's colour that fades from left to right, and its panel opens inside it.
@@ -161,7 +162,7 @@ span.dot{display:none}                                        /* the " · " betw
   .day:not(.now)>header{padding:14px calc(var(--rp) + 3px) 2px}
   .day:not(.now),.day:not(.now) .row{--rp:18px}
   .day:not(.now) .row{margin-top:var(--gap2)}
-  .day:not(.now) .row>:is(button,.rb){min-height:74px;padding:17px 14px 17px var(--rp)}
+  .day:not(.now) .row>button{min-height:74px;padding:17px 14px 17px var(--rp)}
 }
 @media (prefers-color-scheme:dark){
   .row>button::before{box-shadow:0 0 10px var(--c1)}
@@ -273,10 +274,10 @@ span.dot{display:none}                                        /* the " · " betw
 .tp.live{display:inline-flex;align-items:center;gap:6px}
 .tp.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t1);animation:pulse 2s infinite}
 .row.off{--ws:10%}
-.row>.rb{display:grid;grid-template-columns:62px 3px minmax(0,1fr);column-gap:12px;align-items:center;min-height:58px;padding:9px 12px 9px 16px}
-.row>.rb::before{content:"";align-self:stretch;border-radius:3px;background:var(--c1);opacity:.4}
+.row.off>button::before{opacity:.4}
 .row.off .tm{justify-self:center;text-align:center}
 .row.off .tm small{margin:0;font-weight:650;line-height:1.2;color:var(--mute)}
+.row.off .tm small span{display:block}
 .what .src{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--mute)}
 .why a{color:inherit;text-underline-offset:3px}
 .day.now .quiet{display:block;margin:4px 0 0;font-size:15px}
@@ -288,9 +289,8 @@ body:has(.day.now.none):not(.pkview){--mesh2:var(--mesh3)}   /* a quiet night: t
 body.tn:not(.pkview){--mesh1:var(--lt1);--mesh2:var(--lt2)}   /* a night with shows: lit by the first and last show's colours (home.js) */
 @media (prefers-color-scheme:dark){body.tn:not(.pkview){--mesh1:var(--dk1);--mesh2:var(--dk2)}}
 @media (min-width:1840px){
-  .row>.rb{grid-template-columns:3px minmax(0,1fr);gap:3px 9px;min-height:0;padding:9px 9px 9px 11px}
-  .row>.rb::before{grid-area:1/1/span 2}
   .row.off .tm,.row .tm.w{grid-column:2/-1;justify-self:start;justify-items:start}
+  .row.off .tm{text-align:left}.row.off .tm small span{display:inline}
 }
 @media (prefers-reduced-transparency:reduce){:root{--rbase:var(--solid);--card2:var(--solid);--pill:var(--solid)}}
 /* Afterglow step 8: Coming up (Brent, Dec 11). A premiere card has the show page's 66 px date tile (the same rules as
