@@ -1,7 +1,8 @@
 "use strict";
-/* The data rules, C01 to C69 (PLAN 5.1). v1 kept these in one long script (check.js). They are the same rules here,
+/* The data rules, C01 to C70 (PLAN 5.1). v1 kept these in one long script (check.js). They are the same rules here,
    in the same order, with the same messages, as a function that takes its data and the date as inputs so each rule
    can be tested by itself (tests/js/data_rules.test.js breaks one thing per rule and proves the rule fires).
+   C70 is new in v2 (Dec 23, 2026, audit SEC-02); v1 had no rule for it, so it comes after every v1 message.
 
    check.js is still the entry point the build runs. It gathers the inputs and prints what this returns.
 
@@ -19,7 +20,7 @@
 
    No rule may be dropped, loosened or skipped to get a build through (PLAN 2.1.8). A change to a rule is listed in the PR. */
 
-const IDS = Array.from({ length: 69 }, (_, i) => "C" + String(i + 1).padStart(2, "0"));
+const IDS = Array.from({ length: 70 }, (_, i) => "C" + String(i + 1).padStart(2, "0"));
 
 function check(input) {
   const ctx = input.data, today = input.today;
@@ -211,9 +212,10 @@ function check(input) {
     let CH = { facts: {}, decisions: {} };
     try { CH = input.checked(); CH.facts = CH.facts || {}; CH.decisions = CH.decisions || {}; } catch (e) { err("C63", "checked.json is missing or unreadable"); }
     const SCHED = new Set(["bravo_schedule", "bravo_schedule_page", "bravo_wwhl_page", "bravo_daily_dish"]);
-    /* Premieres and reunions (D-04 + R-02, Track P1): "ok" only from NBCUniversal's press site (nbcumv), Peacock (peacock) or Bravo's grid
-       (bravo_schedule). The three Bravo-page names stay ONLY so check dates stamped before P1 can run out (14 days at most);
-       the routines no longer open bravotv.com, so nothing new is stamped with them. P3 removes them. */
+    /* Premieres and reunions (D-04 + R-02, Track P1): "ok" only from NBCUniversal's press site (nbcumv), Peacock (peacock), Bravo's grid
+       (bravo_schedule) or, since D-49 (Brent, Dec 18, 2026), a post from Bravo's own Instagram or X account (bravo_social), which stays
+       for good. bravo_daily_dish and bravotv stay ONLY so check dates stamped before P1 can run out (14 days at most);
+       the routines no longer open bravotv.com, so nothing new is stamped with them. P3 removes those two. */
     const NEWS = new Set(["nbcumv", "peacock", "bravo_schedule", "bravo_daily_dish", "bravotv", "bravo_social"]);
     const GUEST = new Set(["bravo_daily_dish", "bravo_wwhl_page", "bravo_wwhl_x", "bravo_social"]);
     const maxAge = (night, kind) => {
@@ -247,6 +249,21 @@ function check(input) {
           err("C68", `Bravo's grid (read ${g.read_at}) differs for ${it.key}: ${it.edit}. Apply it, or add "${it.key}|${it.kind}": "reason" to checked.json decisions`));
       }
     } catch (e) { if (e.code !== "ENOENT") err("C69", `grid comparison (reconcile.py) failed: ${String(e.message).split("\n")[0]}`); }
+  }
+
+  /* Links: every link the pages draw from data.js is a plain web address (Dec 23, 2026, audit SEC-02). A "javascript:" or
+     "data:" link would ship as a clickable link on the homepage and run on a tap. The Peacock links and the cast source
+     already have stricter rules (C42, C44 to C47); these are the others. Empty means no link. */
+  {
+    const WEB = /^https?:\/\/[^\s"'<>]+$/;
+    const link = (u, id) => { if (u != null && u !== "" && !(typeof u === "string" && WEB.test(u))) err("C70", `${id}: link "${String(u).slice(0, 80)}" must be a web address starting with https:// or http://`); };
+    Object.entries(ctx.TRAILERS || {}).forEach(([s, u]) => link(u, `TRAILERS["${s}"]`));
+    (ctx.REUNIONS || []).forEach((r, i) => link(r[4], `REUNIONS[${i}] ${r[0]}`));
+    (ctx.EVENTS || []).forEach((e, i) => link(e[4], `EVENTS[${i}] "${e[1]}"`));
+    (ctx.RADAR || []).forEach((r, i) => link(r[3], `RADAR[${i}] "${r[0]}"`));
+    (ctx.CHANGES || []).forEach((c, i) => link(c[3], `CHANGES[${i}] (${c[0]})`));
+    (ctx.SOURCES || []).forEach((x, i) => link(x[1], `SOURCES[${i}] "${x[0]}"`));
+    (ctx.AFTERSHOWS || []).forEach(a => link(a.url, `AFTERSHOWS "${a.title}": url`));
   }
   return out;
 }

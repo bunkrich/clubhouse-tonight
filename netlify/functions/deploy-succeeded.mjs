@@ -16,6 +16,9 @@ const MEANS = {
   422: "addresses don't match the site or the key", 429: "too many requests",
 };
 const MAX_WAIT = 5000; // a function has 10 seconds in all
+// Each request gives up after this long, so a host that never answers can't use up the 10 seconds: the list read, two
+// tries and the pause between them stay under 10 s (2.5 + 2.5 + 2 + 2.5). Dec 23, 2026 (audit SEC-16).
+const TIMEOUT_MS = 2500;
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -29,13 +32,13 @@ export function plan(deploy, found) {
   return urls.length ? { urls } : { skip: "no page changed" };
 }
 
-/** Send the list. Waits and tries once more when IndexNow is busy or down; any other refusal is final. */
-export async function send(host, key, urls, fetcher = fetch, wait = sleep) {
+/** Send the list. Waits and tries once more when IndexNow is busy, down or silent; any other refusal is final. */
+export async function send(host, key, urls, fetcher = fetch, wait = sleep, timeout = TIMEOUT_MS) {
   const body = JSON.stringify({ host, key, keyLocation: `https://${host}/${key}.txt`, urlList: urls });
   for (let attempt = 1; ; attempt++) {
     let status = 0, after = 0;
     try {
-      const res = await fetcher(API, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+      const res = await fetcher(API, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body, signal: AbortSignal.timeout(timeout) });
       status = res.status;
       after = Number(res.headers?.get("retry-after")) * 1000 || 2000;
     } catch { after = 2000; }
@@ -50,7 +53,7 @@ export const handler = async (event) => {
   try {
     const deploy = JSON.parse(event.body || "{}").payload || {};
     const site = (process.env.URL || deploy.ssl_url || "").replace(/\/$/, "");
-    const res = await fetch(`${site}/indexnow.json?d=${encodeURIComponent(deploy.id || Date.now())}`);
+    const res = await fetch(`${site}/indexnow.json?d=${encodeURIComponent(deploy.id || Date.now())}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`/indexnow.json answered ${res.status}`);
     const found = await res.json();
     const { skip, urls } = plan(deploy, found);

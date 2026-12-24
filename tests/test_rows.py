@@ -320,12 +320,15 @@ class InABrowser(unittest.TestCase):
         card = self.night(seen)
         self.assertTrue(card["big"])
         for r in card["rows"]:
-            self.assertEqual(r["cols"][:2] + r["cols"][3:], [62, 3, 18], r["name"])
-            self.assertEqual(r["pad"], [14, 12, 14, 16], r["name"])
+            # the day-of card (D-48): on a phone the show leads. No time column and no bar: the glyph sits at the left, in the
+            # padding, and the time is a small line over the name, which is 21 px (tests/test_dayof.py has the rest)
+            self.assertEqual(len(r["cols"]), 2, r["name"])
+            self.assertEqual(r["cols"][1], 18, r["name"])
+            self.assertEqual(r["pad"], [16, 12, 16, 56], r["name"])
             self.assertGreaterEqual(r["h"], 92, r["name"])
-            self.assertEqual((r["radius"], r["barw"], r["size"]), (22, 3, 16), r["name"])
-            self.assertTrue(r["icon"], r["name"] + ": the Tonight card shows the icon above the time")
-            self.assertEqual(r["tmx"], 16, r["name"])
+            self.assertEqual((r["radius"], r["size"]), (22, 21), r["name"])
+            self.assertTrue(r["icon"], r["name"] + ": the Tonight card shows the show's glyph")
+            self.assertEqual(r["tmx"], 56, r["name"])
 
     def test_a_phone_the_rest_of_the_week_the_everyday_row(self):
         seen = self.look("real", 430)["closed"]
@@ -364,7 +367,7 @@ class InABrowser(unittest.TestCase):
                 self.assertLessEqual(r["lines"], 2, r["name"])
                 self.assertFalse(r["wide"], r["name"])
         sizes = {r["name"]: r["size"] for c in seen["days"] for r in c["rows"]}
-        self.assertEqual(sizes["Small Town Trouble: Texas"], 15)
+        self.assertEqual(sizes["Small Town Trouble: Texas"], 19)   # on the Tonight card, whose names are bigger on a phone (D-48)
         self.assertEqual((sizes["Test Show Twenty Chr"], sizes["Test Show Twenty1 Chr"]), (15.5, 15))
 
     def test_an_open_row_shows_its_icon_and_its_whole_title(self):

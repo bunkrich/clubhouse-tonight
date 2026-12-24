@@ -16,18 +16,29 @@ import argparse, datetime as dt, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_RUNTIME = 60       # an EPISODES row with no runtime is a 60-minute slot on the page
 WWHL_DEFAULT_RUNTIME = 30  # WWHL airings default to 30 minutes
+# A grid runtime outside these minutes is a misread, not a fact, so it counts as unknown: it is never compared, stamped
+# or applied. Bravo's page dated the end of a slot that crossed midnight 24 hours early, so 23:30 to 00:45 came through
+# as -1365 minutes, and a negative runtime written into data.js stopped the morning build (Dec 23, 2026; DATA-01).
+RUNTIME_MIN, RUNTIME_MAX = 10, 300
 WWHL = "Watch What Happens Live"
 # Shows the site deliberately leaves out even when Bravo marks them NETWORK PREMIERE
 # (Peacock-first series getting a later Bravo run; see aifiles.py). Use data.js names.
 OUT_OF_SCOPE = {"Married at First Sight"}
 
 
-def today_et():
+def _eastern():
+    """America/New_York from Python's time-zone database. Without it there is no honest answer: the old fixed UTC-5
+    fallback gave the wrong date for an hour every summer night (audit DATA-17), so it stops instead."""
     try:
         from zoneinfo import ZoneInfo
-        return dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-    except Exception:
-        return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date().isoformat()
+        return ZoneInfo("America/New_York")
+    except Exception as e:  # no zoneinfo module, or no time-zone data on this machine
+        raise RuntimeError("reconcile.py needs the time-zone database for Eastern time (Python's zoneinfo with the "
+                           f"system's tzdata or the tzdata package): {type(e).__name__}: {e}") from e
+
+
+def today_et():
+    return dt.datetime.now(_eastern()).date().isoformat()
 
 
 def load_data(path):
@@ -40,6 +51,14 @@ process.stdout.write(JSON.stringify({EPISODES:c.EPISODES,WWHL:c.WWHL,SHOWS:c.SHO
     if r.returncode:
         raise SystemExit(f"could not read {path}: {r.stderr.strip()[:300]}")
     return json.loads(r.stdout)
+
+
+def grid_runtime(row):
+    """A grid row's runtime in minutes, or None when the grid gives none or one that can't be right."""
+    v = row.get("runtime")
+    if isinstance(v, bool) or not isinstance(v, int):
+        return None
+    return v if RUNTIME_MIN <= v <= RUNTIME_MAX else None
 
 
 def norm(s):
@@ -101,8 +120,10 @@ def reconcile(grid, data, today):
         night, show = key
         g = sorted(grid_eps[key], key=lambda r: (r["date"], r["time"]))
         gtime, gseason, gep = g[0]["time"], g[0]["season"], str(g[0]["episode"]) if len(g) == 1 else f"{g[0]['episode']}–{g[-1]['episode']}"
-        # Bravo sometimes lists a row without an end time. Then the total isn't known: say nothing about the runtime.
-        gruntime = sum(r["runtime"] for r in g) if all(r.get("runtime") for r in g) else None
+        # Bravo sometimes lists a row without an end time, or one that can't be right. Then the total isn't known: say
+        # nothing about the runtime.
+        rts = [grid_runtime(r) for r in g]
+        gruntime = sum(rts) if all(v is not None for v in rts) else None
         gtitle = " / ".join(r["title"] for r in g if r["title"] and r["title"].strip() != ".")
         k = f"EP|{night}|{show}"
         site = site_eps.get(key)
@@ -143,7 +164,7 @@ def reconcile(grid, data, today):
         r = gw[night]
         k = f"WWHL|{night}"
         gtime = f'{r["date"]} {r["time"]}'
-        gep, gruntime = r.get("episode"), r.get("runtime") or None  # either can be missing on the grid: then it isn't compared
+        gep, gruntime = r.get("episode"), grid_runtime(r)  # either can be missing on the grid: then it isn't compared
         site = air.get(night)
         if not site:
             add("wwhl_missing", k, None, {"episode": gep, "airtime": gtime, "runtime": gruntime},
@@ -179,11 +200,7 @@ def reconcile(grid, data, today):
 def read_date_et(read_at):
     """The ET calendar date a grid was read on (its read_at is UTC)."""
     t = dt.datetime.fromisoformat(read_at.replace("Z", "+00:00"))
-    try:
-        from zoneinfo import ZoneInfo
-        return t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-    except Exception:
-        return (t - dt.timedelta(hours=5)).date().isoformat()
+    return t.astimezone(_eastern()).date().isoformat()
 
 
 def stamp(grid, data, today, checked_path):
@@ -211,13 +228,13 @@ def stamp(grid, data, today, checked_path):
         if norm(r["show"]) == norm(WWHL):
             if r["night"] in data["WWHL"].get("airings", {}):
                 keys.add(f"WWHL|{r['night']}")
-                if r.get("episode") is None or not r.get("runtime"):
+                if r.get("episode") is None or grid_runtime(r) is None:
                     bad.add(f"WWHL|{r['night']}")
         elif r.get("season") is not None:
             show = full.get(norm(r["show"]))
             if show and any(e[0] == r["night"] and e[2] == show for e in data["EPISODES"]):
                 keys.add(f"EP|{r['night']}|{show}")
-                if not r.get("runtime"):
+                if grid_runtime(r) is None:
                     bad.add(f"EP|{r['night']}|{show}")
     stamped = 0
     for k in sorted(keys - bad):

@@ -6,3 +6,6 @@
 .sc b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .sort{display:flex;margin-bottom:var(--gap)}
 .sort button{flex:1 1 0;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:0 8px;min-height:44px;line-height:1.2}
+/* A pick's source links sit far enough under its Watch pill that their tap areas (.srcs a::after) stop where the pill's
+   44 px one starts: they overlapped it by 5 px (DES-14). */
+.pick .acts+.srcs{margin-top:14px}

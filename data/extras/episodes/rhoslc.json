@@ -1408,6 +1408,17 @@
    "type": "episode",
    "runtimeMin": 60,
    "tvmazeUrl": "https://www.tvmaze.com/episodes/3838302/the-real-housewives-of-salt-lake-city-7x15-your-energy-is-tragic-tragic"
+  },
+  {
+   "id": "rhoslc-s07e16",
+   "franchise": "rhoslc",
+   "season": 7,
+   "number": 16,
+   "title": "Finale",
+   "aired": "2027-01-06",
+   "type": "episode",
+   "runtimeMin": 60,
+   "tvmazeUrl": "https://www.tvmaze.com/episodes/3868805/the-real-housewives-of-salt-lake-city-7x16-finale"
   }
  ]
 }

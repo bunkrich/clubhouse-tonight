@@ -2,17 +2,25 @@
 # them from the repo instead of fetching blocked pages. Read-only for the site: it never edits data.js or rebuilds.
 # Commits use [skip netlify] so they don't trigger a deploy.
 # It was called "Morning prefetch" until Dec 14, 2026. The morning read is the one the daily refresh asks for (a push to
-# prefetch/request.txt); the timed backups below have started 8 to 17 hours late so far, mostly in the evening.
+# prefetch/request.txt); the timed runs below are backups, and GitHub starts them hours late (see the times below).
 name: Schedule prefetch
 
 on:
-  # GitHub's scheduler is best effort: on Dec 5, 2026 the 9:20 UTC run didn't start until 18:05 UTC. So there are
-  # several backup times, and the daily refresh also starts this workflow itself (workflow_dispatch) when it begins.
+  # GitHub's scheduler is best effort, and cron times are UTC. On Dec 5, 2026 the 9:20 UTC run didn't start until 18:05 UTC;
+  # from Dec 17 to 23 every timed run started 5 to 9.5 hours late, so the old 7:47-10:37 UTC backups all ran in the afternoon,
+  # after the 6:13 AM ET refresh. A grid counts for tonight and tomorrow only if it was read today, Eastern time
+  # (apply_grid.py), so a backup helps the morning only if it starts between midnight and 6:13 AM ET (5:00-11:13 UTC in
+  # winter). The times below cover both cases (audit DATA-13 and ENG-09, Dec 23, 2026):
+  # - 0:37 and 2:17 UTC are aimed at that window while runs start 5 to 9.5 hours late (about 0:30 to 6:45 AM ET).
+  # - 7:47 and 10:37 UTC are for days GitHub starts on time; while runs are late they are the afternoon re-reads that keep
+  #   a grid inside the 36-hour rule if a morning read fails.
+  # The read the refresh relies on is still the one it starts itself by a push to prefetch/request.txt (below). A night run
+  # that can't read the grid alarms like the morning read would (level "stale" in .github/prefetch_alert.py).
   # Each run takes about a minute and only commits when something changed.
   schedule:
+    - cron: "37 0 * * *"   # 7:37 PM EST / 8:37 PM EDT the evening before; at 5-9.5 h late, it starts about 0:30-5:05 AM EST
+    - cron: "17 2 * * *"   # 9:17 PM EST / 10:17 PM EDT the evening before; at 5-9.5 h late, about 2:15-6:45 AM EST
     - cron: "47 7 * * *"   # 2:47 AM EST / 3:47 AM EDT
-    - cron: "47 8 * * *"   # 3:47 AM EST / 4:47 AM EDT
-    - cron: "47 9 * * *"   # 4:47 AM EST / 5:47 AM EDT
     - cron: "37 10 * * *"  # 5:37 AM EST / 6:37 AM EDT
   workflow_dispatch: {}
   # Fresh-read request by push (added Dec 8, 2026; Brent approved "fix B"). The daily and weekly routines start a read by
@@ -45,10 +53,22 @@ jobs:
         with:
           node-version: "20"
 
+      # Pinned, and installed outside the repo (audit ENG-09, Dec 23, 2026). The Dec 16 outage (incident PR #148: npm
+      # ETARGET on @opentelemetry/api-logs@0.223.3) did not come from Playwright: npm also installs package.json's
+      # dependencies, and @netlify/blobs (only for the Netlify functions) pulls in @netlify/otel and OpenTelemetry, which
+      # published 0.223.3 that day. Playwright 1.66.1 depends only on playwright-core, which has no dependencies. It is the
+      # version every run since Dec 18 installed (npm's newest 1.x since Dec 17, 23:43 UTC), and prefetch/run-log.csv shows
+      # those runs read Bravo's grid. The browser comes from the same package, so it always matches the library.
+      # bravo_grid.js finds the library through NODE_PATH. To update, change the number and watch the next run.
       - name: Install Playwright + Chromium (for bravo_grid.js)
+        env:
+          PLAYWRIGHT_VERSION: "1.66.1"
         run: |
-          npm install --no-save --no-package-lock playwright@1
-          npx playwright install --with-deps chromium
+          pw="$RUNNER_TEMP/playwright"
+          mkdir -p "$pw"
+          npm install --prefix "$pw" --no-save --no-package-lock --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$pw/node_modules" >> "$GITHUB_ENV"
 
       - name: Fetch schedules
         shell: bash  # pipefail: a failed fetch still fails the step; the output is kept for the incident routine

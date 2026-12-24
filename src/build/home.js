@@ -59,7 +59,8 @@ function render(o) {
   const from = R.addDays(R.today(now), -9), recent = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => k >= from));
   D.FIRST = all.EPISODES.map(e => e[0]).sort()[0];   // the night tracking began, so an earlier night still reads "Not tracked yet"
   D.EPISODES = all.EPISODES.filter(e => e[0] >= from);
-  if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests) });
+  if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests),
+    off: (all.WWHL.off || []).filter(o => o[1] >= from) });   // a break that ended before the window can never be drawn either
   /* the browser gets only the shows the week can draw, not every show the site has ever listed */
   const used = new Set(["WWHL", ...D.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
   const only = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => used.has(k)));
@@ -112,12 +113,23 @@ function render(o) {
   const C = all.CHANGES;
   const changed = fold("s-changes", "changed", "What changed", C[0] ? C[0][0] + " · " + strip(C[0][1]) : "No recent changes",
     `<ul class="log">${C.map(c => `<li data-facts="change"><b data-fact="when">${esc(c[0])}</b><span><span data-fact="text">${safeB(c[1])}</span> ${pill(c[2])}${c[3] ? " " + srcA(c[3]) : ""}</span></li>`).join("")}</ul>`);
+  /* An After Show's "next" that starts with a date already gone ("Dec 15, after RHONY E14" on Dec 23) is not drawn at all:
+     the morning routine has not moved it on yet, and a past date beside a Confirmed pill reads as wrong (audit DATA-09).
+     The year is the one that puts the date nearest the build's day, so "Jan 5" read on Dec 30 is next week. */
+  const gone = t => {
+    const m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b/.exec(t || ""), y = +day.slice(0, 4);
+    if (!m) return false;
+    const mmdd = "-" + String("JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1]) / 3 + 1).padStart(2, "0") + "-" + m[2].padStart(2, "0");
+    const away = v => Math.abs(Date.parse(v) - Date.parse(day));
+    return [y - 1, y, y + 1].map(v => v + mmdd).sort((a, b) => away(a) - away(b))[0] < day;
+  };
   const on = all.AFTERSHOWS.filter(a => a.on);
   const after = fold("s-after", "after", "After shows", on.length ? on.map(a => `${a.title.replace(" After Show", "")} · ${a.when}`).join(" · ") : "None running right now",
     /* one card per After Show: whose it is and whether it is running, then when, where and what is next, then the note.
-       One that is not running steps back (.idle); a "next" with nothing in it ("—") is kept for readers and not drawn. */
+       One that is not running steps back (.idle); a "next" with nothing in it ("—") is kept for readers and not drawn,
+       and one whose date has passed is left out (gone, above). */
     all.AFTERSHOWS.map(a => [a, who(a.show)]).map(([a, w]) => item("aftershow", a.title, a.st,
-      `<p class="meta${a.on ? " run" : ""}" data-fact="state">${a.on ? "Running now" : "Not running"}</p><ul class="kv"><li><b>When</b><span data-fact="when">${esc(a.when)}</span></li><li><b>Where</b><span data-fact="where">${esc(a.where)}</span></li><li${a.next === "—" ? ' class="sr"' : ""}><b>Next</b><span data-fact="next">${esc(a.next)}</span></li></ul><p data-fact="note">${esc(a.note)}</p>`,
+      `<p class="meta${a.on ? " run" : ""}" data-fact="state">${a.on ? "Running now" : "Not running"}</p><ul class="kv"><li><b>When</b><span data-fact="when">${esc(a.when)}</span></li><li><b>Where</b><span data-fact="where">${esc(a.where)}</span></li>${gone(a.next) ? "" : `<li${a.next === "—" ? ' class="sr"' : ""}><b>Next</b><span data-fact="next">${esc(a.next)}</span></li>`}</ul><p data-fact="note">${esc(a.note)}</p>`,
       "", "", w && Object.assign(w, { cls: a.on ? "" : " idle" }))).join(""));
   const history = fold("s-history", "history", "Recent premieres", `${all.HISTORY.length} premieres, newest first`,
     /* a show with a look of its own wears its icon; any other gets the plain TV, so every name starts in one line */
@@ -133,6 +145,9 @@ function render(o) {
   const extras = fold("s-extras", "extras", "Clubhouse Extras", "Christmas episodes, watch guide, trip map",
     `<ul class="links">${EXTRAS.map(x => `<li><a href="${x[0]}">${x[1]}</a></li>`).join("")}</ul>`);
 
+  /* The page writes this right after the day cards, not after the footer: the rows' Peacock links, names and summaries
+     are then within gzip's 32 KB reach of their second copy here, which saves about 450 bytes on the wire (audit P2-02).
+     The script reads it after the whole page is parsed, so where it sits changes nothing else. */
   const data = JSON.stringify({ day, sig: S.sig(now), pages: o.pages, D }).replace(/</g, "\\u003c");
   /* The show icons, once a page: a row draws its icon with <use href="#i-name">, so a redraw in the browser needs no
      drawing of its own. Only the icons this page's shows use, plus "tv" for a show the data does not list. */

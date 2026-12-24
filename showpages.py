@@ -22,6 +22,17 @@ def D(s):
     return dt.date.fromisoformat(s)
 
 
+def guides():
+    """The franchises with a Watch guide of their own, as {key: abbr}: every franchise in data/extras/franchises.json (which
+    main owns; this only reads it) has one at /extras/watch/<key>/. A show's page whose address is one of those keys links
+    to its guide, so the two pages about one series point at each other (audit SEO-08; the guide links back)."""
+    try:
+        with open("data/extras/franchises.json", encoding="utf-8") as f:
+            return {x["key"]: x["abbr"] for x in json.load(f)["franchises"]}
+    except FileNotFoundError:   # a build without Extras data links to no guide
+        return {}
+
+
 def nice(s, year=False):
     d = D(s)
     out = d.strftime("%a, %b ") + str(d.day)
@@ -64,6 +75,14 @@ def ep_window(ep):
     if not ep[1]:
         return at_ny(ep[0], "00:00"), at_ny(ep[0], "23:59")
     return at_ny(ep[0], ep[1]), at_ny(ep[0], ep[1], runtime(ep))
+
+
+def tv_day_end(start):
+    """When the TV night of an airing that starts at start (ISO, ET) is over: the next 6:00 AM ET, the hour the homepage's
+    Tonight card rolls over and a new episode lands on Peacock. A 3:00 AM WWHL belongs to the night before, so its night ends
+    at 6:00 AM the same morning. Until then a show page keeps an episode that has just aired on its card (src/ui/show.js)."""
+    s = dt.datetime.fromisoformat(start).astimezone(NY)
+    return at_ny((s.date() + dt.timedelta(days=0 if s.hour < 6 else 1)).isoformat(), "06:00")
 
 
 def ww_window(a):
@@ -135,6 +154,29 @@ def wwhl_title(nights, today):
     return "WWHL Guests & Schedule: Watch What Happens Live"
 
 
+def ld_episodes(rows):
+    """The TVEpisode items of a show page's TVSeries JSON-LD, one per episode, for EPISODES rows in airing order."""
+    out = []
+    for x in rows:
+        m = re.match(r"S(\d+) E(\d+)(?:[–-](\d+))?(?: · ([^·]+))?", x[3])
+        if not m:
+            continue
+        first, last = sorted((int(m.group(2)), int(m.group(3) or m.group(2))))   # "S2 E2–1": Bravo aired them out of order (DATA-10)
+        for num in range(first, last + 1):
+            item = {"@type": "TVEpisode", "partOfSeason": {"@type": "TVSeason", "seasonNumber": int(m.group(1))}, "episodeNumber": num}
+            t = (m.group(4) or "").strip()
+            if t and not t[0].islower() and first == last:
+                item["name"] = t  # a two-episode row has one combined title, so neither episode gets it
+            if len(x) > 5 and x[5] and first == last:
+                item["description"] = x[5]
+            if num == first:  # date and time when confirmed, otherwise just the air date
+                item["releasedEvent"] = {"@type": "PublicationEvent", "startDate": at_ny(x[0], x[1]) if x[1] else x[0], "publishedOn": {"@type": "BroadcastService", "name": "Bravo"}}
+            if len(x) > 7 and x[7] and first == last:
+                item["url"] = x[7]
+            out.append(item)
+    return out
+
+
 SHORT = {}   # page slug -> data.js show name ("RHOP", "Below Deck"); filled by run(), used by weekly.py and build.py
 MODELS = []  # what each page says, one per page (the show pages, /wwhl, /holiday-schedule); filled by run(), drawn by src/build/shows.js
 
@@ -149,6 +191,7 @@ def run():
     shows_meta = c.get("SHOWS", {})
     fn = lambda s: full.get(s, s)
     del MODELS[:]
+    GUIDES = guides()
 
     active = []
     for s in [x[2] for x in c["EPISODES"]] + [s[1] for g in c["GRID"] for s in g[1]] + [p.get("show") for p in c["PREMIERES"] if p.get("show")]:
@@ -314,7 +357,7 @@ def run():
                 a = wwhl_airing(w, d)
                 g = w.get("guests", {}).get(d)
                 start, end = ww_window(a)
-                m = {"key": d, "start": start, "end": end, "ans": ww_ans(d), "label": label,
+                m = {"key": d, "start": start, "end": end, "day": tv_day_end(start), "ans": ww_ans(d), "label": label,
                      "when": nice(d) + " · " + wwhl_when(d, a[1]).replace("Late " + D(d).strftime("%a") + " · ", "late night, "),
                      "title": g[0] if g else "Guests not announced yet",
                      "meta": f"Episode {a[0]} · on Peacock {nice((D(d) + dt.timedelta(days=1)).isoformat())} at 6:00 AM ET."}
@@ -419,7 +462,7 @@ def run():
                 ans = [f"{what}: {when_}", " on Bravo · "
                        + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM.")]
                 answers.append(ans)
-                m = {"key": n[0] + n[1], "start": st, "end": en, "ans": ans, "label": label,
+                m = {"key": n[0] + n[1], "start": st, "end": en, "day": tv_day_end(st), "ans": ans, "label": label,
                      "when": ("Tonight" if n[0] == tstr else nice(n[0])) + (f" · {t12(n[1])} ET" if n[1] else " · time TBA"), "title": n[3]}
                 if n[4] in UNSURE:
                     m["st"] = n[4]
@@ -432,6 +475,7 @@ def run():
                 elif url:
                     # the answer line above and the button already say when it hits Peacock; spell it out only when there's no button
                     m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+                    m["drop"] = at_ny(drop, "06:00")   # when the pill turns into Watch on Peacock (src/ui/show.js)
                 else:
                     m["note"] = f"On Peacock {nice(drop)} at 6:00 AM ET."
                 if hidden:
@@ -543,10 +587,11 @@ def run():
             if cast:
                 qa.append((f"Who's in the {label} Season {season} cast?", f"{cast[0]}, per Bravo's official cast announcement."))
 
-        ld = {"@context": "https://schema.org", "@type": "TVSeries", "name": name, "url": f"{SITE}/{sl}",
-              "productionCompany": {"@type": "Organization", "name": "Bravo"}}
+        # No productionCompany: Bravo airs these shows, it does not make them, and every episode below already says it was
+        # published on Bravo (audit SEO-09). One @id per series, so another page can say it describes the same one.
+        ld = {"@context": "https://schema.org", "@type": "TVSeries", "@id": f"{SITE}/{sl}#series", "name": name, "url": f"{SITE}/{sl}"}
         if season:
-            ld["numberOfSeasons"] = int(season)
+            ld["numberOfSeasons"] = int(season)   # the season the page is about, as check N05 holds it to the "Season N Cast" heading
         if s != "WWHL" and cast_of(s, season):
             ld["actor"] = [{"@type": "Person", "name": n} for n in cast_of(s, season)[1]]
         # The episodes shown on this page, so search engines can match "next episode of ..." to a dated airing
@@ -577,23 +622,7 @@ def run():
             for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season} E", r[3])] + [x for x in c["EPISODES"] if x[2] == s and x[0] >= since8]:
                 k = history.key(x)
                 ld_rows[k] = history.merge_row(ld_rows[k], x) if k in ld_rows else list(x)
-            for x in sorted(ld_rows.values(), key=lambda x: (x[0], x[1] or "")):
-                m = re.match(r"S(\d+) E(\d+)(?:[–-](\d+))?(?: · ([^·]+))?", x[3])
-                if not m:
-                    continue
-                first, last = int(m.group(2)), int(m.group(3) or m.group(2))
-                for num in range(first, last + 1):
-                    item = {"@type": "TVEpisode", "partOfSeason": {"@type": "TVSeason", "seasonNumber": int(m.group(1))}, "episodeNumber": num}
-                    t = (m.group(4) or "").strip()
-                    if t and not t[0].islower() and first == last:
-                        item["name"] = t  # a two-episode row has one combined title, so neither episode gets it
-                    if len(x) > 5 and x[5] and first == last:
-                        item["description"] = x[5]
-                    if num == first:  # date and time when confirmed, otherwise just the air date
-                        item["releasedEvent"] = {"@type": "PublicationEvent", "startDate": at_ny(x[0], x[1]) if x[1] else x[0], "publishedOn": {"@type": "BroadcastService", "name": "Bravo"}}
-                    if len(x) > 7 and x[7] and first == last:
-                        item["url"] = x[7]
-                    ld_eps.append(item)
+            ld_eps = ld_episodes(sorted(ld_rows.values(), key=lambda x: (x[0], x[1] or "")))
         if ld_eps:
             ld["episode"] = ld_eps
         blocks = [json.dumps(ld), json.dumps({"@context": "https://schema.org", "@type": "WebPage", "url": f"{SITE}/{sl}", "name": title, "dateModified": c["UPDATED"],
@@ -605,7 +634,8 @@ def run():
         MODELS.append({"kind": "wwhl" if s == "WWHL" else "show", "slug": sl, "show": s, "name": name, "code": code, "c1": c1, "c2": c2,
                        "title": title, "desc": desc, "og": f"{name} schedule · Clubhouse Tonight", "ld": blocks,
                        "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "cards": cards, "sections": sections, "qa": qa,
-                       "nav": [chip(x) for x in onair if x != s], "updated": c["UPDATED"]})
+                       "nav": [chip(x) for x in onair if x != s], "updated": c["UPDATED"],
+                       "guide": [GUIDES[sl], f"/extras/watch/{sl}/"] if sl in GUIDES and s != "WWHL" else None})
         pages.append(sl)
         page_names[sl] = name
         SHORT[sl] = s
@@ -651,7 +681,7 @@ def run():
                "timezone": "America/New_York", "note": "Times are Eastern. TV days roll over at 6:00 AM ET. New Bravo episodes usually land on Peacock at 6:00 AM ET the next morning.",
                "text": f"{SITE}/tonight.txt", "days": days}, open("schedule.json", "w"), separators=(",", ":"))
     import holiday, sys as _sys
-    MODELS.append(holiday.build(c, _sys.modules[__name__], onair, chip))
+    MODELS.append(holiday.build(c, _sys.modules[__name__], onair, chip, arch))
     import aifiles
     aifiles.write(c, days, pages, page_names, today, fn, nice, t12)
     import weekly

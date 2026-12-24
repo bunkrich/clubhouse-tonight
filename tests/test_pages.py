@@ -218,7 +218,8 @@ class Starting(Site):
         """Main's PR 123 (Dec 14, 2026): a message is stored by Netlify and copied to Discord, so "only to Brent" was not true."""
         about = self.page("about.html")
         self.assertIn("<li>Messages sent through the form are stored by the site's host, Netlify, and copied to a private Discord channel that only "
-                      "Brent can see. They are used only to reply or fix the site.</li>", about)
+                      "Brent can see. They are used only to reply or fix the site. Messages are kept until you ask us to delete them. "
+                      "To delete yours, send a request through the same form.</li>", about)
         self.assertNotIn("go only to Brent", about)
 
     def test_every_page_in_the_sitemap_links_the_png_icon(self):
@@ -280,7 +281,7 @@ class N15ContactForm(Site):
         self.n15("The honeypot field was renamed", self.swap('<input name="company"', '<input name="website"'), r"^N15 about\.html: the form must hold one <input name=\"company\">, found none$")
         self.n15("The honeypot field can be reached with Tab", self.swap(' tabindex="-1"', ""), r"^N15 about\.html: the honeypot field must keep tabindex=\"-1\"")
         self.n15("The honeypot's wrapper lost its class", self.swap('<p class="hp">', "<p>"), r"^N15 about\.html: the honeypot field left its hidden wrapper")
-        self.n15("No style hides the honeypot", self.swap(".hp{position:absolute;left:-9999px}", ""), r"^N15 about\.html: no style hides the honeypot's wrapper \(\.hp\)")
+        self.n15("No style hides the honeypot", self.swap(".hp{position:absolute;left:-9999px;visibility:hidden}", ""), r"^N15 about\.html: no style hides the honeypot's wrapper \(\.hp\)")
 
     def test_the_hidden_form_name(self):
         self.n15("The hidden form-name field is gone", self.swap('<input type="hidden" name="form-name" value="contact">', ""), r"^N15 about\.html: the form must hold one <input name=\"form-name\">, found none$")
@@ -551,7 +552,7 @@ class About(Site):
         cls.plain = visit("about.html", """[
           ["load", function(){}, %s],
           ["the TikTok link", function(){tap('#main a[href*="tiktok.com"]')}, null, sent],
-          ["the GitHub link", function(){tap('#how a[href*="github.com"]')}, null, sent],
+          ["the creator's link", function(){tap('#main a[href="https://bunkrich.com"]')}, null, sent],
           ["back to tonight's schedule", function(){tap('.eyebrow a')}, null, sent],
           ["two seconds after the page opened", function(){}, null, function(){return performance.now()>2200}]
         ]""" % cls.STATE)
@@ -564,8 +565,12 @@ class About(Site):
         self.assertEqual(taps(self.plain["the TikTok link"]), [["tiktok_click", None]])
 
     def test_the_other_links_report_as_on_every_v2_page(self):
-        self.assertEqual(taps(self.plain["the GitHub link"]), [["outbound", {"host": "github.com", "area": "how"}]])
+        self.assertEqual(taps(self.plain["the creator's link"]), [["outbound", {"host": "bunkrich.com", "area": "page"}]])
         self.assertEqual(taps(self.plain["back to tonight's schedule"]), [["nav", {"to": "/"}]])
+
+    def test_the_page_does_not_link_to_the_code_repository(self):
+        """The repo is going private (Brent, Dec 20, 2026): a link to it would be a dead end for visitors."""
+        self.assertNotIn("github.com", self.page("about.html"))
 
     def test_a_plain_visit_shows_the_form_and_never_sends_contact_sent(self):
         self.assertEqual(json.loads(self.plain["load"]["note"]), {"sent": False, "form": "grid", "note": "none", "trap": True})
@@ -591,7 +596,9 @@ class Widget(Site):
     def setUpClass(cls):
         cls.ok = visit("widget.html", """[
           ["load", function(){}],
-          ["Copy widget code", function(){tap("#copy")}, function(){return JSON.stringify({status:q("#copyStatus").textContent,copied:__clip})}, sent]
+          ["Copy widget code", function(){tap("#copy")}, function(){return JSON.stringify({status:q("#copyStatus").textContent,copied:__clip})}, sent],
+          ["Copy again", function(){window.__said=[];new MutationObserver(function(){window.__said.push(q("#copyStatus").textContent)}).observe(q("#copyStatus"),{childList:true,characterData:true,subtree:true});tap("#copy")},
+           function(){return JSON.stringify(window.__said)}, function(){return (window.__said||[]).indexOf("Copied ✓")>=0}]
         ]""", before=CLIP_OK)
         cls.no = visit("widget.html", """[
           ["load", function(){}],
@@ -606,6 +613,13 @@ class Widget(Site):
         self.assertEqual(note["copied"], [read(os.path.join(ROOT, "widget.js"))], "what is copied is widget.js, every character")
         self.assertEqual(taps(self.ok["Copy widget code"]), [["widget_copy", None]])
         self.assertEqual(taps(self.ok["load"]), [])
+
+    def test_a_second_copy_is_announced_again(self):
+        """Audit A11Y-22: the status said "Copied ✓" again, the same text, so a screen reader stayed quiet on a second copy.
+        It is emptied first and filled a moment later, which a live region announces."""
+        said = json.loads(self.ok["Copy again"]["note"])
+        self.assertEqual(said[0], "", said)
+        self.assertEqual(said[-1], "Copied ✓", said)
 
     def test_when_the_browser_will_not_copy_the_code_is_selected_and_nothing_is_sent(self):
         step = self.no["Copy widget code, in a browser that will not copy"]

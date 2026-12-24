@@ -1,5 +1,5 @@
 // Freshness guard: run by build.py. Exits 1 (build fails) if anything on the page is out of date.
-// v2: still the entry point (PLAN 2.7.3), but the 69 rules now live in src/checks/data_rules.js, where each one has a test
+// v2: still the entry point (PLAN 2.7.3), but the 70 rules now live in src/checks/data_rules.js, where each one has a test
 // (tests/js/data_rules.test.js). This file gathers the inputs through the one loader and the one clock, and prints the result
 // exactly as v1 did. Never drop, loosen or skip a rule to get a build through; a change to a rule is listed in the PR.
 const fs=require("fs");

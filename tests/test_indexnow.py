@@ -107,7 +107,7 @@ class Build(unittest.TestCase):
 class Send(unittest.TestCase):
     def node(self, code):
         out = subprocess.run(["node", "--input-type=module", "-e", f'import * as f from {json.dumps(FUNCTION.as_uri())};\n{code}'],
-                             capture_output=True, text=True, check=True)
+                             capture_output=True, text=True, check=True, timeout=60)
         return json.loads(out.stdout.strip().splitlines()[-1])
 
     def test_when_to_send(self):
@@ -128,10 +128,33 @@ class Send(unittest.TestCase):
           console.log(JSON.stringify([await go(200), await go(429, 200), await go(429, 429), await go(403), await go(0, 202), await go(503)]));''')
         self.assertEqual(got, [[200, 1, []], [200, 2, [3000]], [429, 2, [3000]], [403, 1, []], [202, 2, [2000]], [503, 1, []]])
 
+    def test_a_host_that_never_answers_is_given_up_on(self):
+        """Audit SEC-16 (Dec 23, 2026): both requests carry a timeout, so a silent host can't use up the function's 10 s."""
+        got = self.node('''
+          const alive = setInterval(() => {}, 1000);   // Node's timeout timers don't keep a process alive; Netlify's runtime does
+          const hang = (seen) => (url, o = {}) => new Promise((_, fail) => { seen.push(!!o.signal); if (o.signal) o.signal.addEventListener("abort", () => fail(o.signal.reason)); });
+          const sendSeen = [], waits = [];
+          let t = Date.now();
+          const status = await f.send("x.com", "k", ["u"], hang(sendSeen), async (ms) => waits.push(ms), 50);
+          const sendMs = Date.now() - t;
+          const log = console.log; console.log = () => {}; process.env.URL = "https://x.com";
+          const listSeen = []; globalThis.fetch = hang(listSeen);
+          t = Date.now();
+          const res = await f.handler({body: JSON.stringify({payload: {id: "d2", context: "production"}})});
+          const handlerMs = Date.now() - t;
+          clearInterval(alive);
+          log(JSON.stringify({status, sendSeen, waits, sendMs, listSeen, res, handlerMs}));''')
+        self.assertEqual((got["status"], got["sendSeen"], got["waits"]), (0, [True, True], [2000]), "two tries, then gives up")
+        self.assertLess(got["sendMs"], 2000)
+        self.assertEqual(got["listSeen"], [True])
+        self.assertEqual(got["res"]["statusCode"], 200)
+        self.assertRegex(got["res"]["body"], r"^failed, ignored: .*(timed out|aborted|TimeoutError)", got["res"])
+        self.assertLess(got["handlerMs"], 9000)
+
     def test_the_whole_thing_and_a_failure_never_throws(self):
         got = self.node('''
           const log = console.log; console.log = () => {}; process.env.URL = "https://x.com"; const sent = [];
-          globalThis.fetch = async (url, o) => { if (o) { sent.push(JSON.parse(o.body)); return {status: 202, headers: new Map()}; }
+          globalThis.fetch = async (url, o) => { if (o && o.body) { sent.push(JSON.parse(o.body)); return {status: 202, headers: new Map()}; }
             return {ok: true, json: async () => ({host: "x.com", key: "k", deploy: "d2", changed: ["https://x.com/a/"]})}; };
           const ev = {body: JSON.stringify({payload: {id: "d2", context: "production"}})};
           const ok = await f.handler(ev);

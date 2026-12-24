@@ -22,6 +22,7 @@ That v2's pages say what main's say is parity's job (tests/parity/run.py: facts.
 The browser tests need headless Chrome; without one they are skipped (the CI workflow has one).
 """
 import contextlib
+import datetime
 import gzip
 import html as html_lib
 import json
@@ -337,6 +338,12 @@ def extras_shows():
     return output.EXTRAS_SHOWS
 
 
+def said_date(iso):
+    """A season's premiere as the timeline names it to a reader (A11Y-20, Dec 23 audit): "Mar 4, 2008", never "2008-03-04"."""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
 # ------------------------------------------------------------------------- the Watch guide as built (Phase 4B)
 def watch_data():
     """The planner's data, in the order the guide lists the franchises: the order to watch them in (plan.py's, which main owns)."""
@@ -400,7 +407,7 @@ class WatchGuideAsBuilt(Site):
             bars = [n for n in r.walk(False) if n.tag == "i" and "b" in n.classes]
             self.assertEqual(len(bars), len(f["s"]), f["k"])
             for b, s in zip(bars, f["s"]):
-                self.assertEqual(b.get("title"), f"{f['a']} S{s[0]}: {s[1]} episodes, premiered {s[2]}")
+                self.assertEqual(b.get("title"), f"{f['a']} S{s[0]}: {s[1]} episodes, premiered {said_date(s[2])}")
             self.assertEqual(len([b for b in bars if "st" in b.classes]), 1, f"{f['k']}: one season is the place to start")
             self.assertIn(f".k-{f['k']}{{--c1:", self.page(WATCH), "the row's colour")
         self.assertTrue(next(n for n in tl.walk(False) if "now" in n.classes).hidden, "today's line waits for the script: the build does not know today")
@@ -463,6 +470,136 @@ class WatchGuideAsBuilt(Site):
             self.assertTrue(os.path.isfile(os.path.join(self.site, new.lstrip("/"))), new)
         self.assertTrue(nr.blocked(cfg, "/extras/src/watch.html"), "the folder stays private if a merge ever brings it back")
         self.assertEqual(output.v1_addresses_kept(self.site), [])
+
+
+# ------------------------------------------------------------------------- the site audit of Dec 23, 2026, as built
+CHART_CARDS = ["Trips by year", "Home or away", "How sure are we", "Trips by franchise", "Favorite countries abroad"]
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\uFE0F]")   # pictographs and the emoji form of a symbol; a typed ★ or ↗ is a character, allowed
+
+
+def trip_names():
+    """Trip Atlas's own list of franchises, in its order (NAME in src/ui/trips.js, main's words)."""
+    m = re.search(r"var NAME = (\{[^{}]*\});", read(os.path.join(ROOT, "src", "ui", "trips.js")))
+    return json.loads(re.sub(r"([A-Z]+):", r'"\1":', m.group(1)))
+
+
+class AuditFixesAsBuilt(Site):
+    """What the Dec 23 audit found on the Extras pages, held in what the build writes."""
+
+    def test_no_heading_ships_empty_and_each_chart_card_is_named(self):
+        """SEO-18: Trip Atlas shipped five empty <h3>s that its script filled. A chart card's heading is now its name, and
+        the line the script writes about it is a paragraph."""
+        for name in output.EXTRAS:
+            root = dom.parse(self.page(name))
+            empty = [n.get("id") or n.tag for n in root.walk(False) if n.tag in ("h1", "h2", "h3", "h4", "h5", "h6") and not n.text]
+            self.assertEqual(empty, [], f"{name}: a heading with no words")
+        root = dom.parse(self.page(TRIPS))
+        cards = [n for n in root.walk(False) if "bars" in n.classes and "card" in n.classes]
+        self.assertEqual([[h.text for h in c.walk(False) if h.tag == "h3"] for c in cards], [[x] for x in CHART_CARDS])
+        self.assertEqual([[(n.tag, n.get("id")) for n in c.walk(False) if "hl" in n.classes] for c in cards],
+                         [[("p", i)] for i in ("yrHead", "dHead", "mHead", "fHead", "cHead")], "the script's line about each chart")
+
+    def test_section_headings_end_without_a_full_stop(self):
+        """DES-11 and DESIGN.md 2 and 7. The franchise guides' and the Watch guide's h1s keep theirs: a headline's voice
+        is Brent's call, and an Extras h1 is not changed before Dec 27 (a search test runs until then)."""
+        for name in output.EXTRAS:
+            root = dom.parse(self.page(name))
+            stops = [n.text for n in root.walk(False) if n.tag in ("h2", "h3", "h4") and n.text.endswith(".")]
+            self.assertEqual(stops, [], name)
+
+    def test_trip_atlas_draws_its_chips_and_legend_before_its_script(self):
+        """PERF-07: the chips and the legend arrived with the data and pushed the map down (CLS 0.027 at 1920 px). They
+        are in the built page now, for the view the page opens in: every show, confirmed trips only."""
+        names, root = trip_names(), dom.parse(self.page(TRIPS))
+        chips = [n for n in root.walk(False) if n.tag == "button" and n.inside("#chips") is not None]
+        self.assertEqual([(c.get("data-k"), c.text, c.get("aria-pressed")) for c in chips],
+                         [("*", "All shows", "true")] + [(k, v, "false") for k, v in names.items()])
+        sure = {t["franchise"] for t in json.loads(self.page("extras/data/trips.json"))["trips"] if t["status"] == "confirmed"}
+        legend = next(n for n in root.walk(False) if n.get("id") == "legend")
+        self.assertEqual([sp.text for sp in legend.children("span")],
+                         ["Each pin wears its show's colour:"] + [v for k, v in names.items() if k in sure] + ["Town or region", "Named venue"])
+
+    def test_a_franchise_guide_links_to_its_show_s_schedule_and_the_crumb_to_a_guide(self):
+        """SEO-08: a guide and the show's own schedule page were two pages about one show that never linked. A guide links
+        to its show's page when the site has one (showpages.json), and the episode guide's crumb names the RHOBH guide,
+        not a planner address with a query."""
+        pages = json.loads(self.page("showpages.json"))
+        linked = []
+        for key in extras.franchise_keys():
+            root = dom.parse(self.page(extras.FRANCHISE(key)))
+            hrefs = [a.get("href") for a in root.walk(False) if a.tag == "a"]
+            self.assertEqual(f"/{key}" in hrefs, key in pages, key)
+            if key in pages:
+                a = next(a for a in root.walk(False) if a.tag == "a" and a.get("href") == f"/{key}")
+                self.assertEqual(("txt" in a.classes, a.text.endswith(" schedule: next episode and Peacock")), (True, True), key)
+                linked.append(key)
+        self.assertTrue(linked, "the fixture day has show pages for some franchises, so a link is proved")
+        root = dom.parse(self.page(EPISODES))
+        crumb = next(n for n in root.walk(False) if "crumb" in n.classes)
+        self.assertEqual([a.get("href") for a in crumb.walk(False) if a.tag == "a"], ["/extras/", "/extras/watch/rhobh/"])
+        self.assertIn('href="/extras/watch/?f=rhobh"', self.page(EPISODES), "Plan an RHOBH binge keeps its planner link")
+
+    def test_a_christmas_pick_says_which_episode_a_peacock_tap_was_for(self):
+        """AN-06: the site's script reads data-facts and data-fact="show" as the homepage's rows carry them."""
+        root = dom.parse(self.page(XMAS))
+        for art in [n for n in root.walk(False) if n.tag == "article" and "pick" in n.classes]:
+            self.assertEqual(art.get("data-facts"), "pick")
+            said = [n.text for n in art.walk(False) if n.get("data-fact") == "show"]
+            self.assertEqual(len(said), 1)
+            self.assertRegex(said[0], r"^[A-Z][\w .']+ · Season \d+, Episode \d+$")
+            self.assertLessEqual(len(said[0]), 60, "the site's script keeps 60 characters")
+
+    def test_an_episode_fold_names_its_episode_for_a_peacock_tap(self):
+        """AN-06, the RHOBH Season 1 guide: each fold is a record whose title the site's script reads."""
+        folds = [n for n in dom.parse(self.page(EPISODES)).walk(False) if n.tag == "details" and "epc" in n.classes]
+        self.assertEqual(len(folds), 17)
+        for f in folds:
+            self.assertEqual(f.get("data-facts"), "episode", f.get("id"))
+            said = [n.text for n in f.walk(False) if n.get("data-fact") in ("show", "title")]
+            self.assertEqual(len(said), 1, f.get("id"))
+            self.assertTrue(said[0] and len(said[0]) <= 60, said)
+
+    def test_extras_draws_no_emoji(self):
+        """DES-07 and D-44: Trip Atlas's script drew a globe, a pin and a suitcase emoji on its fact cards."""
+        for name in output.EXTRAS:
+            self.assertEqual(EMOJI.findall(self.page(name).split("<footer")[0]), [], name)
+        for name in ("trips.js", "watch.js", "extras.css"):
+            self.assertEqual(EMOJI.findall(self.page("assets/" + name)), [], name)
+
+    def test_a_jump_counts_the_bar_once(self):
+        """PERF-12: html's scroll-padding-top keeps a jump clear of the bar; the episode cards and the season rows added a
+        scroll-margin of the same size, so a link to #e6 landed 79 px under the bar, not 12."""
+        self.assertIn("scroll-padding-top:calc(var(--barH,96px) + 12px)", self.page("assets/site.css"))
+        self.assertNotIn("scroll-margin", self.page("assets/extras.css"))
+
+    def test_the_iconic_chip_and_the_search_hint_pass_contrast_in_both_themes(self):
+        """A11Y-06: the ★ Iconic words were 4.2 to 4.3 to 1 on their tint where the itinerary's row (--track) lies under
+        it, in light mode (measured), and 4.1 to 1 in dark mode over the strongest glow (worked out). A11Y-05: the
+        search field's hint was the browser's own grey, 3.2 to 1 on the dark field. Worked out as DESIGN.md asks and
+        the build's table (N20) does: over the plain page and every glow at full strength."""
+        light, dark, hol_l, hol_d = output.tokens(self.site)
+        shows, neon = output.dressed(self.site)
+        css = re.sub(r"/\*.*?\*/", "", self.page("assets/extras.css"), flags=re.S)
+        own = lambda body: dict(re.findall(r"--([\w-]+):([^;}]+)", body))
+        mine = {"light": own(re.search(r":root\{([^}]*)\}", css).group(1)), "dark": own(re.search(r"@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}", css).group(1))}
+        O, R = output._over, output._rgba
+        for theme, t, sh in (("light", light, shows), ("dark", dark, neon)):
+            T = output._Theme(t, sh, {**t, **hol_l, **(hol_d if theme == "dark" else {})})
+            star = mine[theme]["star"].strip()
+            star = t["accent"] if star == "var(--accent)" else star
+            tint = R(t["accent"])[:3] + [.08]
+            row = lambda b: O(tint, O(R(t["track"]), T.on_card(b)))           # the itinerary: chip, on a row, on a card
+            self.assertGreaterEqual(T.low(star, row), output.AA_TEXT, f"★ Iconic on an itinerary row, {theme}")
+            self.assertGreaterEqual(T.low(star, T.tint(t["accent"], .08)), output.AA_TEXT, f"★ Iconic on a card, {theme}")
+            self.assertGreaterEqual(T.low(star, T.page), output.AA_TEXT, f"the timeline key's star on the page, {theme}")
+            field = lambda b: O(R(t["card2"]), T.on_card(b))                 # the search field: --card2 on the filters card
+            self.assertGreaterEqual(T.low(t["mute"], field), output.AA_TEXT, f"the search field's hint, {theme}")
+            self.assertLess(T.low(t["accent"], row), output.AA_TEXT, f"the brand pink itself fails there: this is what --star fixes, {theme}")
+            if theme == "dark":
+                self.assertLess(T.low("#757575", field), output.AA_TEXT, "the browser's own grey fails on the dark field")
+        self.assertIn(".filters .inp::placeholder{color:var(--mute);opacity:1}", css)
+        self.assertRegex(css, r"\.star\{[^}]*color:var\(--star\)")
+        self.assertIn(".holiday{--star:var(--accent)}", css, "the Christmas page's chip stays its own red")
 
 
 # ------------------------------------------------------------------------------------------- each rule can fail
@@ -675,8 +812,19 @@ class Builder(unittest.TestCase):
 
 # ----------------------------------------------------------------------------------------------------- the browser
 UMAMI = 'window.umami={track:function(n,p){got.push([n,p===undefined?null:p])}};'
+# Umami wraps history.replaceState and counts a page view on every call (AN-02): this counts the calls the same way
+RS = 'var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};'
+# No network (UX-11): the data never arrives. NO_NET also says the device is offline. /__done is the harness's own.
+NO_DATA = 'var F0=window.fetch;window.fetch=function(u){return /__done/.test(String(u))?F0.apply(this,arguments):Promise.reject(new TypeError("Failed to fetch"))};'
+NO_NET = NO_DATA + 'Object.defineProperty(Navigator.prototype,"onLine",{configurable:true,get:function(){return false}});'
 VISITS = {}
 TRIP_HELP = r"""
+  var rs=0,rsO=history.replaceState;history.replaceState=function(){rs++;return rsO.apply(history,arguments)};   // as Umami does: a page view on every change of address (AN-02)
+  function ring(){var h=q("#halo"),a=d.activeElement;return !h.classList.contains("on")?"off":a&&a.matches("#pins circle")&&h.getAttribute("cx")===a.getAttribute("cx")&&h.getAttribute("cy")===a.getAttribute("cy")?"on the focused pin":"on, elsewhere"}
+  function stop(){var p=d.querySelector('#pins circle[tabindex="0"]');if(!p)return null;var v=q("#map").getAttribute("viewBox").split(" ").map(Number),x=+p.getAttribute("cx"),y=+p.getAttribute("cy"),r=p.getBoundingClientRect();
+    return {inView:x>=v[0]&&x<=v[0]+v[2]&&y>=v[1]&&y<=v[1]+v[3],onTop:d.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===p}}
+  function ys(){var y=function(s){return Math.round((q(s).getBoundingClientRect().top+scrollY)*2)/2};return [y("#atlas"),y("#map"),y("#numbers")]}
+  var y0=ys();   // where the map and what follows it stand before the page's script has drawn anything (PERF-07)
   function pins(){return [].slice.call(d.querySelectorAll("#pins circle[data-id]"))}
   function key(el,k){el.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}))}
   function act(){var a=d.activeElement;return !a||a===d.body?"body":a.matches("#pins circle")?"pin:"+a.getAttribute("data-id")+":"+a.getAttribute("data-t"):a.matches("button.trip")?"trip:"+a.getAttribute("data-id"):a.id?"#"+a.id:a.closest("#sheet")?"sheet:"+a.tagName.toLowerCase()+":"+a.textContent.trim().slice(0,40):a.tagName.toLowerCase()+"."+a.className}
@@ -688,21 +836,23 @@ TRIP_HELP = r"""
     more:q("#moreP").hidden?null:q("#more").textContent,sheet:q("#sheet").textContent.trim().slice(0,400),current:(d.querySelector('button.trip[aria-current="true"]')||{getAttribute:function(){return null}}).getAttribute("data-id"),
     legend:q("#legend").textContent,hash:location.hash,view:q("#map").getAttribute("viewBox"),sel:d.querySelectorAll("#pins circle.sel").length,
     source:[].map.call(d.querySelectorAll("#sheet a[href^=http]"),function(a){return a.getAttribute("data-track")}),live:q("#sheet").getAttribute("aria-live"),
-    year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable")})}
+    year:d.querySelectorAll("#cols [tabindex], #cols a, #cols button").length,table:!!d.querySelector("#yrTable"),
+    rs:rs,ring:ring(),stop:stop(),chips:q("#chips").innerHTML,lgd:q("#legend").innerHTML,y0:y0,ys:ys(),
+    picked:(function(){var p=d.querySelector("#pins circle.sel");return p?getComputedStyle(p).stroke:null})()})}
 """
 
 
-def visit(page, plan, before="", start="/", real=True):
+def visit(page, plan, before="", start="/", real=True, now=NOW):
     """One visit to one built Extras page, with the stand-in for Umami. Returns {step name: step}.
     real=True runs the page on the real clock (the map moves frame by frame, and Chrome draws no frame on its
     fast-forward clock); the page is then read while it is still loading. real=False fast-forwards a page that has
     finished loading, which is what the episode guide's focus needs: Chrome goes to the address's target when the
-    load ends."""
-    key = (page, plan, before, start, real)
+    load ends. now: the frozen clock the page is opened at."""
+    key = (page, plan, before, start, real, now)
     if key not in VISITS:
         how = dict(real=60, taps=draw.steps(plan, before=UMAMI + "\n  " + before, wait=700, real=True)) if real else \
             dict(budget=12000, taps=draw.steps(plan, before=UMAMI + "\n  " + before))
-        got = draw.draw_extras(S["site"], page, NOW, start=start, flags=("--window-size=1280,2000",), **how)
+        got = draw.draw_extras(S["site"], page, now, start=start, flags=("--window-size=1280,2000",), **how)
         VISITS[key] = {s["name"]: s for s in got["steps"]}
     return VISITS[key]
 
@@ -884,15 +1034,146 @@ class TripAtlasInABrowser(Site):
     def test_the_year_chart_has_a_table(self):
         self.assertTrue(self.st("as it opens")["table"], "the numbers behind the year chart are in a table a screen reader can read")
 
+    def test_opening_a_trip_names_it_in_the_address_and_counts_no_page_view(self):
+        """AN-02 (Dec 23 audit): Umami counts a page view on every change of history.replaceState, so every trip opened
+        was a page view. The stand-in counts calls the way Umami's wrapper does: none, while the address still follows."""
+        hashes = [self.st(n)["hash"] for n in ("Enter on a pin", "Escape", "a trip opened from the list", "Next in the sheet", "Escape from the sheet")]
+        self.assertTrue(hashes[0] and hashes[2] and hashes[3] and hashes[2] != hashes[3], hashes)
+        self.assertEqual((hashes[1], hashes[4]), ("", ""))
+        self.assertEqual({self.st(n)["rs"] for n in self.v}, {0}, "the page wrote its address past the analytics' wrapper every time")
+
+    def test_the_map_does_not_move_when_the_script_draws_the_chips_and_legend(self):
+        """PERF-07: what the built page holds is what the script draws for the view it opens in, so nothing shifts."""
+        page, a = self.page(TRIPS), self.st("as it opens")
+        built = lambda i, tag: re.search(r'<%s class="[^"]*" id="%s"[^>]*>(.*?)</%s>' % (tag, i, tag), page, re.S).group(1)
+        self.assertEqual(a["chips"], built("chips", "div"))
+        self.assertEqual(a["lgd"], built("legend", "p"))
+        for n in ("as it opens", "ArrowRight"):   # the map, and the section after it, stand where they stood before the data came
+            self.assertEqual(self.st(n)["ys"], a["y0"], f"{n}: the map moved once the data was in (96 px at 1920 px wide, before)")
+
+    def test_a_focused_pin_has_a_ring_on_top_and_the_first_stop_is_in_view(self):
+        """A11Y-07: the pin's inline colours beat the focus look, a pin drawn later could cover the focused one, and the
+        first Tab stop could be off the map or under another pin."""
+        for n in ("as it opens", "Confirmed again"):   # the map drawn afresh, with no pin in focus to keep
+            self.assertEqual(self.st(n)["stop"], {"inView": True, "onTop": True}, n)
+        for n in ("focus on the map's pin", "ArrowRight", "End", "Home", "Enter on a pin"):
+            self.assertEqual(self.st(n)["ring"], "on the focused pin", n)
+        self.assertEqual(self.st("a trip opened from the list")["ring"], "off", "the focus is on the trip card, not a pin")
+        self.assertEqual(self.st("Enter on a pin")["picked"], "rgb(26, 16, 51)", "the picked pin wears the ink edge extras.css gives it")
+
+
+TRIP_ODD = r"""[["as it opens", function(){}, function(){var c=d.querySelectorAll("#cols .yr"),x=d.querySelectorAll("#xl span");
+  return JSON.stringify({pins:d.querySelectorAll("#pins circle").length,sheet:q("#sheet").textContent.trim(),hash:location.hash,
+    last:c.length?c[c.length-1].getAttribute("data-t"):null,label:x.length?x[x.length-1].textContent:null,years:c.length})}]]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class TripAtlasOddVisits(Site):
+    """Visits the walk-through above does not make: a broken link, next year, no network."""
+
+    def odd(self, before="", start="/", now=NOW):
+        return json.loads(visit(TRIPS, TRIP_ODD, before, start=start, now=now)["as it opens"]["note"])
+
+    def test_a_link_with_a_broken_hash_still_draws_the_map(self):
+        """SEC-15: decodeURIComponent threw on #%E0%A4%A, so the map said it couldn't load, on every reload too."""
+        s = self.odd(start="/#%E0%A4%A")
+        self.assertGreater(s["pins"], 100)
+        self.assertTrue(s["sheet"].startswith("Pick a pin."), s["sheet"])
+
+    def test_the_year_chart_runs_to_the_year_it_is_read_in(self):
+        """ENG-21: the axis stopped at 2026, so from New Year's Day a 2027 trip had no column."""
+        now = self.odd()
+        self.assertEqual((now["last"].split(":")[0], now["label"]), ("2026", "’26"))
+        s = self.odd(now="2027-01-15T12:00:00-05:00")
+        self.assertEqual((s["last"], s["label"]), ("2027: 0 trips", "’27"))
+        self.assertEqual(s["years"], now["years"] + 1)
+
+    def test_with_no_network_the_card_says_so(self):
+        """UX-11: offline, the page told the visitor to reload, which cannot help."""
+        s = self.odd(NO_NET)
+        self.assertEqual((s["pins"], s["sheet"]), (0, "You're offline.Open this page again when you're back online."))
+        s = self.odd(NO_DATA)
+        self.assertEqual(s["sheet"], "The map couldn't load.Reload the page to try again.", "online, a reload is the right advice")
+
+
+# Trip Atlas at 390 px (DES-03, A11Y-15, A11Y-07). Headless Chrome's window is at least 500 px wide, so the page is
+# opened in a 390 x 844 frame on top of itself; the steps run in the top page and read the frame.
+PHONE_HELP = r"""
+  var siv=window.siv=[],sivO=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){siv.push(o&&typeof o==="object"?{block:o.block||"",behavior:o.behavior||""}:{block:String(o)});return sivO.apply(this,arguments)};
+  function F(){return d.getElementById("fr").contentWindow}
+  function card(){var W=F(),D=W.document,r=D.getElementById("sheet").getBoundingClientRect(),b=D.querySelector(".bar").getBoundingClientRect();
+    return {top:Math.round(r.top),bottom:Math.round(r.bottom),bar:Math.round(b.bottom),screen:W.innerHeight,hash:W.location.hash,sheet:D.getElementById("sheet").textContent.trim().slice(0,60),siv:W.siv.slice()}}
+"""
+PHONE_PLAN = r"""[
+  ["a phone", function(){if(top!==window)return;var f=d.createElement("iframe");f.id="fr";f.style.cssText="position:fixed;top:0;left:0;width:390px;height:844px;border:0;z-index:2147483647";f.src="/";d.body.appendChild(f)}, null,
+    function(){if(top!==window)return true;var f=d.getElementById("fr"),D=f&&f.contentDocument;return !!(D&&D.readyState==="complete"&&D.querySelectorAll("#pins circle").length&&D.querySelector("#list button.trip")&&f.contentWindow.innerWidth===390)}],
+  ["as it opens", function(){if(top!==window)return;F().document.getElementById("map").scrollIntoView({block:"center"})}, function(){if(top!==window)return "";var W=F(),D=W.document;
+    var cut=[].filter.call(D.querySelectorAll(".bars li span"),function(s){return s.scrollWidth>s.clientWidth+1}).map(function(s){return s.textContent});
+    var p=D.querySelector('#pins circle[tabindex="0"]'),v=D.getElementById("map").getAttribute("viewBox").split(" ").map(Number),x=+p.getAttribute("cx"),y=+p.getAttribute("cy"),r=p.getBoundingClientRect();
+    return JSON.stringify({cut:cut,labels:D.querySelectorAll(".bars li span").length,inView:x>=v[0]&&x<=v[0]+v[2]&&y>=v[1]&&y<=v[1]+v[3],onTop:D.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===p})}],
+  ["a trip opened from the list", function(){if(top!==window)return;var D=F().document;F().siv.length=0;var b=D.querySelector("#list button.trip");b.scrollIntoView();F().siv.length=0;b.click()}, function(){return top!==window?"":JSON.stringify(card())}],
+  ["Escape", function(){if(top!==window)return;var D=F().document;D.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))}, function(){return top!==window?"":JSON.stringify(card())}],
+  ["a pin tapped", function(){if(top!==window)return;var W=F(),D=W.document;D.getElementById("map").scrollIntoView({block:"start"});W.siv.length=0;
+    var p=[].filter.call(D.querySelectorAll("#pins circle"),function(c){var r=c.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return y>0&&y<W.innerHeight&&D.elementFromPoint(x,y)===c})[0],r=p.getBoundingClientRect();
+    W.tapped=p.getAttribute("data-id");p.dispatchEvent(new W.MouseEvent("click",{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}))},
+    function(){if(top!==window)return "";var c=card();c.tapped=F().tapped;return JSON.stringify(c)}]
+]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class TripAtlasOnAPhone(Site):
+    @classmethod
+    def setUpClass(cls):
+        def go(*flags):
+            got = draw.draw_extras(S["site"], TRIPS, NOW, budget=20000, flags=("--window-size=1280,2000",) + flags,
+                                   taps=draw.steps(PHONE_PLAN, before=UMAMI + PHONE_HELP))
+            return {k: json.loads(v) for k, v in draw.notes(got).items() if v}
+        cls.calm = go("--force-prefers-reduced-motion")
+        cls.moving = go()
+
+    def in_view(self, c, name):
+        self.assertGreaterEqual(c["top"], c["bar"] - 1, f"{name}: the card's top is not under the bar: {c}")
+        if c["bottom"] - c["top"] <= c["screen"] - c["bar"]:
+            self.assertLessEqual(c["bottom"], c["screen"] + 1, f"{name}: the whole card is on the screen: {c}")
+        else:
+            self.assertLessEqual(c["top"], c["bar"] + 13, f"{name}: a card taller than the screen starts under the bar: {c}")
+
+    def test_the_trip_card_comes_into_view_when_a_trip_is_picked(self):
+        """DES-03: on a phone the card sits under the map and the legend, below the screen, so a tap seemed to do nothing."""
+        lst, pin = self.calm["a trip opened from the list"], self.calm["a pin tapped"]
+        self.assertTrue(lst["hash"] and not lst["sheet"].startswith("Pick a pin"), lst)
+        self.in_view(lst, "from the list")
+        self.assertEqual(pin["hash"], "#" + pin["tapped"])
+        self.in_view(pin, "from a pin")
+        self.assertEqual(self.calm["Escape"]["hash"], "")
+
+    def test_it_moves_without_motion_when_reduced_motion_is_asked_for(self):
+        for name in ("a trip opened from the list", "a pin tapped"):
+            self.assertEqual({x["behavior"] for x in self.calm[name]["siv"]}, {"auto"}, name)
+            self.assertEqual({x["behavior"] for x in self.moving[name]["siv"]}, {"smooth"}, name)
+
+    def test_no_chart_label_is_cut(self):
+        """A11Y-15: "Orange County" and "Ultimate Girls Trip" were cut off at 390 px, with no ellipsis."""
+        s = self.calm["as it opens"]
+        self.assertGreater(s["labels"], 10)
+        self.assertEqual(s["cut"], [])
+
+    def test_the_first_tab_stop_on_the_map_is_a_pin_you_can_see(self):
+        """A11Y-07, on a phone, where most of the world is off the map at first."""
+        s = self.calm["as it opens"]
+        self.assertEqual((s["inView"], s["onTop"]), (True, True))
 
 EP_HELP = r"""
-  function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement;
-    return JSON.stringify({open:open,focus:a&&a.tagName==="SUMMARY"?a.parentNode.id:(a&&a!==d.body?a.tagName:"body")})}
+  function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement,t=location.hash&&d.querySelector(location.hash);
+    return JSON.stringify({open:open,focus:a&&a.tagName==="SUMMARY"?a.parentNode.id:(a&&a!==d.body?a.tagName:"body"),
+      gap:t?Math.round(t.getBoundingClientRect().top-q(".bar").getBoundingClientRect().bottom):null})}
 """
 EP_PLAN = r"""[
   ["opened at #e9", function(){}, ep],
   ["the address changes to #e3", function(){location.hash="e3"}, ep],
-  ["a fold opened by hand", function(){got.length=0;q("#e5 summary").click()}, ep]
+  ["a fold opened by hand", function(){got.length=0;q("#e5 summary").click()}, ep],
+  ["its Peacock pill", function(){q("#e5 .pk").click()}, ep]
 ]"""
 
 
@@ -911,6 +1192,16 @@ class EpisodeGuideInABrowser(Site):
         self.assertIn("e3", s["open"])
         self.assertEqual(s["focus"], "e3")
 
+    def test_a_jump_to_an_episode_lands_just_under_the_bar(self):
+        """PERF-12: the folds added the bar's height to a scroll padding that already counts it: 79 px of gap, not 12."""
+        self.assertAlmostEqual(json.loads(self.v["the address changes to #e3"]["note"])["gap"], 12, delta=1)
+
+    def test_a_peacock_tap_says_which_episode_it_was_for(self):
+        """AN-06: the tap was reported as "Watch on Peacock" in every fold; only the fold's id told them apart."""
+        title = html_lib.unescape(re.search(r'id="e5"[^>]*data-facts="episode"><summary><b class="n">5</b><span class="w"><b data-fact="title">(.*?)</b>', self.page(EPISODES)).group(1))
+        got = [e for e in self.v["its Peacock pill"]["events"] if e[0] != "seen"]
+        self.assertEqual(got, [["peacock", {"show": title, "area": "e5", "night": ""}]])
+
     def test_opening_a_fold_reports_section_open_with_its_id(self):
         step = self.v["a fold opened by hand"]
         self.assertIn("e5", json.loads(step["note"])["open"])
@@ -927,7 +1218,7 @@ WATCH_HELP = r"""
   function state(){var tl=q("#tl .tl"),bs=[].slice.call(tl.querySelectorAll(".b"));return JSON.stringify({focus:act(),say:q("#tl-say").textContent,
     tab0:[].map.call(tl.querySelectorAll('[tabindex="0"]'),function(e){return e.closest(".tr").getAttribute("data-k")+(e.classList.contains("b")?":season":":name")}),
     stray:[].filter.call(tl.querySelectorAll(".tl-lab,.b"),function(e){return e.tabIndex!==0&&e.tabIndex!==-1}).length,
-    named:bs.filter(function(b){return b.getAttribute("role")==="button"&&/ Season \d+: \d+ episodes, premiered /.test(b.getAttribute("aria-label")||"")}).length,bars:bs.length,
+    named:bs.filter(function(b){return b.getAttribute("role")==="button"&&/ Season \d+: \d+ episodes, premiered [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(b.getAttribute("aria-label")||"")}).length,bars:bs.length,
     role:tl.getAttribute("role"),label:tl.getAttribute("aria-label"),sel:[].map.call(tl.querySelectorAll(".tr.sel"),function(r){return r.getAttribute("data-k")}),
     name:q("#ticket .tk-name").textContent,ticket:q("#ticket").textContent,lit:q("#ticket").className,open:d.querySelectorAll("#itin details[open]").length,
     url:location.search+location.hash,saved:localStorage.getItem("hwg"),live:q("#say").textContent,now:!q("#tl .now").hidden,
@@ -991,7 +1282,7 @@ class WatchGuideInABrowser(Site):
 
     def test_left_and_right_walk_the_seasons_and_say_each_one(self):
         f = self.data[1]
-        say = lambda i: f"{f['a']} Season {f['s'][i][0]}: {f['s'][i][1]} episodes, premiered {f['s'][i][2]}"
+        say = lambda i: f"{f['a']} Season {f['s'][i][0]}: {f['s'][i][1]} episodes, premiered {said_date(f['s'][i][2])}"
         self.assertEqual((self.st["ArrowRight"]["focus"], self.st["ArrowRight"]["say"]), (f["k"] + ":season 1", say(0)))
         self.assertEqual((self.st["ArrowRight again"]["focus"], self.st["ArrowRight again"]["say"]), (f["k"] + ":season 2", say(1)))
         last = len(f["s"])
@@ -1021,7 +1312,7 @@ class WatchGuideInABrowser(Site):
     def test_a_tap_on_a_season_says_which_one_it_is_and_plans_nothing(self):
         before, s = self.st["Enter on a franchise's name"], self.st["a season tapped"]
         bh = self.by["rhobh"]
-        self.assertEqual(s["say"], f"RHOBH Season {bh['s'][0][0]}: {bh['s'][0][1]} episodes, premiered {bh['s'][0][2]}")
+        self.assertEqual(s["say"], f"RHOBH Season {bh['s'][0][0]}: {bh['s'][0][1]} episodes, premiered {said_date(bh['s'][0][2])}")
         self.assertEqual((s["name"], s["focus"]), (before["name"], "rhobh:season 1"))
 
     def test_the_planner_sends_no_event_and_the_fold_reports_its_own(self):
@@ -1052,6 +1343,80 @@ class WatchGuideInABrowser(Site):
         self.assertEqual(s["url"], "?f=all&start=rec&pace=2&nights=5&time=stream")
 
 
+WATCH_LOOK = RS + WATCH_HELP + r"""
+  function look(){var s=JSON.parse(state()),c=d.querySelector(".ctl"),off=c.querySelector(".off");s.rs=rs;
+    s.lab=Math.min.apply(null,[].map.call(d.querySelectorAll("#tl .tl-lab"),function(b){return b.getBoundingClientRect().height}));
+    s.off=off?[off.textContent,off.getAttribute("role")]:null;s.dead=c.querySelectorAll("button:disabled,input:disabled").length;s.controls=c.querySelectorAll("button,input").length;
+    s.when=q("#ticket [data-d0], #itin [data-d0]").textContent;return JSON.stringify(s)}
+"""
+WATCH_ADDR = r"""[
+  ["as it opens", function(){}, look],
+  ["a franchise chip", function(){q('#chips [data-k="rhoslc"]').click()}, look],
+  ["From Season 1", function(){q("#p-one").click()}, look],
+  ["TV slot", function(){q("#m-tv").click()}, look],
+  ["4 a night", function(){var p=q("#pace");p.value="4";p.dispatchEvent(new Event("input",{bubbles:true}))}, look]
+]"""
+WATCH_LOOK_ONE = r"""[["as it opens", function(){}, look]]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class WatchGuideAddressInABrowser(Site):
+    """The address the planner writes (AN-02, AN-03), the links it is given (UX-10) and a visit with no network (UX-11)."""
+    TAGS = "utm_source=reddit&utm_campaign=xmas&ref=ai"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.st = {k: json.loads(v["note"]) for k, v in visit(WATCH, WATCH_ADDR, WATCH_LOOK, start="/?" + cls.TAGS, real=False).items()}
+
+    def one(self, start="/", before=""):
+        return json.loads(visit(WATCH, WATCH_LOOK_ONE, before + WATCH_LOOK, start=start, real=False)["as it opens"]["note"])
+
+    def test_each_choice_is_written_into_the_address_without_counting_a_page_view(self):
+        """AN-02: Umami counts every history.replaceState as a page view, so each tap in the planner was one."""
+        want = {"as it opens": "?f=all&start=rec&pace=2&nights=5&time=stream",
+                "a franchise chip": "?f=rhoslc&start=rec&pace=2&nights=5&time=stream",
+                "From Season 1": "?f=rhoslc&start=s1&pace=2&nights=5&time=stream",
+                "TV slot": "?f=rhoslc&start=s1&pace=2&nights=5&time=tv",
+                "4 a night": "?f=rhoslc&start=s1&pace=4&nights=5&time=tv"}
+        for name, url in want.items():
+            self.assertEqual(self.st[name]["url"], url + "&" + self.TAGS, name)
+            self.assertEqual(self.st[name]["rs"], 0, f"{name}: the address was written past the analytics' wrapper")
+
+    def test_a_campaign_tag_stays_in_the_address_and_out_of_the_saved_plan(self):
+        """AN-03: the rewritten address dropped utm_* and ref, so a visit's campaign was lost."""
+        self.assertTrue(self.st["as it opens"]["url"].endswith("&" + self.TAGS))
+        self.assertEqual(json.loads(self.st["4 a night"]["saved"]), {"f": "rhoslc", "rec": False, "pace": 4, "nights": 5, "st": False})
+
+    def test_a_franchise_s_name_on_the_timeline_is_a_44_px_target(self):
+        """DES-14: the names were 34 px tall and stacked with no gap."""
+        self.assertGreaterEqual(self.st["as it opens"]["lab"], 44)
+
+    def test_odd_links_open_a_real_plan(self):
+        """UX-10: ?f=constructor (any name every object has) broke the first drawing, 2.5 episodes a night was taken
+        as it came, and ?f=RHONY fell back to every franchise."""
+        default = "?f=all&start=rec&pace=2&nights=5&time=stream"
+        for start in ("/?f=constructor", "/?f=__proto__", "/?f=toString&pace=2.5&nights=3.7", "/?f=hasOwnProperty&pace=1e0x&nights=-3"):
+            s = self.one(start)
+            self.assertEqual((s["url"], s["name"], s["pace"], s["nights"]), (default, "The whole Housewives universe", "2", "5"), start)
+        s = self.one("/?f=RHONY&pace=3&nights=4")
+        self.assertEqual((s["url"], s["name"], s["sel"]), ("?f=rhony&start=rec&pace=3&nights=4&time=stream", "New York City", ["rhony"]))
+        seed = 'try{localStorage.setItem("hwg",JSON.stringify({f:"constructor",rec:true,pace:2.5,nights:"7",st:true}))}catch(e){}\n  '
+        s = self.one(before=seed)
+        self.assertEqual((s["url"], s["pace"], s["nights"]), ("?f=all&start=rec&pace=2&nights=7&time=stream", "2", "7"), "a saved plan is held to the same rules")
+
+    def test_with_no_network_the_planner_says_so_and_its_controls_rest(self):
+        """UX-11: offline, the controls did nothing and said nothing."""
+        s = self.one(before=NO_NET)
+        self.assertEqual(s["off"], ["You're offline. Open this page again when you're back online to change the plan.", "status"])
+        self.assertEqual(s["dead"], s["controls"])
+        self.assertGreater(s["controls"], 10)
+        self.assertEqual(s["name"], "The whole Housewives universe", "the plan in the page stays")
+        self.assertNotRegex(s["when"], r"^Nights? ", "its nights are still turned into dates")
+        s = self.one(before=NO_DATA)
+        self.assertEqual(s["off"], ["The planner couldn't load. Reload the page to try again.", "status"])
+        self.assertIsNone(self.st["as it opens"]["off"], "online, nothing is said and nothing is turned off")
+        self.assertEqual(self.st["as it opens"]["dead"], 0)
+
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class ChristmasPicksOnAPhone(Site):
     """A pick's number stands in its card's top right corner. Until Dec 14, 2026 a long line ("New York City · Season 10,
@@ -1075,6 +1440,35 @@ class ChristmasPicksOnAPhone(Site):
             for line, gap in picks:
                 self.assertGreaterEqual(gap, 8, f"{w} px: {line} is {gap} px from its number")
 
+
+XMAS_TAP = r"""[
+  ["as it opens", function(){}, function(){return JSON.stringify([].map.call(d.querySelectorAll(".pick .pk.pko"),function(a){a.scrollIntoView({block:"center"});
+    var r=a.getBoundingClientRect(),x=Math.round(r.left+r.width/2),t=null,b=null;
+    for(var y=Math.floor(r.top)-12;y<=r.bottom+12;y++){var e=d.elementFromPoint(x,y),hit=e&&e.closest("a")===a;if(hit&&t===null)t=y;if(hit)b=y}
+    return [a.closest("[data-facts]").querySelector('[data-fact="show"]').textContent,b-t+1]}))}],
+  ["the first pick's Peacock pill", function(){q(".pick .pk.pko").click()}, null]
+]"""
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class ChristmasPeacockInABrowser(Site):
+    @classmethod
+    def setUpClass(cls):
+        cls.v = visit(XMAS, XMAS_TAP)
+        cls.picks = json.loads(cls.v["as it opens"]["note"])
+
+    def test_a_peacock_tap_says_which_episode_it_was_for(self):
+        """AN-06: the tap was reported as the pill's own words, "Watch on Peacock", for all eight picks."""
+        got = [e for e in self.v["the first pick's Peacock pill"]["events"] if e[0] != "seen"]
+        self.assertEqual(got, [["peacock", {"show": self.picks[0][0], "area": "page", "night": ""}]])
+        self.assertRegex(self.picks[0][0], r"^[A-Z][\w .]+ · Season \d+, Episode \d+$")
+
+    def test_each_watch_pill_is_a_44_px_target(self):
+        """DES-14: the source links under a pill took its bottom 5 px, so the pill took taps over 41 px only."""
+        self.assertEqual(len(self.picks), self.page(XMAS).count('class="pk pko"'))   # a pick has a pill once its Peacock link is checked
+        self.assertGreater(len(self.picks), 0)
+        for line, hit in self.picks:
+            self.assertGreaterEqual(hit, 44, line)
 
 def _holiday_rows():
     with open(os.path.join(ROOT, "data", "extras", "editorial", "holiday.json"), encoding="utf-8") as f:

@@ -222,3 +222,26 @@ only lines that name files or steps v2 removed; every other word of `daily.md` a
 
 Tested on Dec 13 against a v2 build: the new check command, copied from `daily.md` exactly, prints "ok", and a page with a
 broken data block makes it fail. The scheduled-task prompts don't change.
+
+## Bravo's own social posts confirm premieres and reunions (D-49, Dec 18, 2026)
+
+Brent, Dec 18, 2026, answering the Dec 12 deep dive's question: "we could take that as confirmed too".
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 2c and 6b, weekly Part C and checked.json | Bravo's social posts were `rep` only, and `bravo_social` could not be written in a new stamp | A post from Bravo's own Instagram or X account (@bravotv / @BravoTV) is an owner source for premiere and reunion dates (`bravo_social`), read on the account or quoted word for word with a link in a story read today. Fan accounts and unlinked paraphrases still only back `rep` | Bravo announces dates there first (RHONJ S15 on X, Nov 16); the grid only lists them about two weeks out |
+| check.js (C67) | `bravo_social` passed only until P3 | `bravo_social` stays an owner for premieres and reunions for good (test `test_bravos_own_social_post_is_an_owner`) | Same |
+
+Nothing else changes: episodes and WWHL airings still need Bravo's grid, and guests keep their own owner list.
+
+## The weekly deep dive skips the Netlify build during the freeze (Dec 23, 2026; audit ENG-08)
+
+CLAUDE.md's build freeze (Brent, Dec 18, 2026) says only the daily refresh may build until Jan 1, 2027, and every other commit
+to `main` carries `[skip netlify]`. `weekly.md` never said so: the Dec 19 run's commit (78ecf6e) started a production build during the freeze, and
+the Saturday Dec 26 run would spend another.
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Weekly BUILD AND SHIP (commit) | "Weekly deep dive YYYY-MM-DD: <what changed>" | Until Jan 1, 2027, the first line of every commit the run pushes to main (a log-only commit too) ends with ` [skip netlify]`; from Jan 1 the tag is left off | The freeze rule in CLAUDE.md. The run's changes go live with the next morning's daily refresh build, as CLAUDE.md says for every non-refresh commit. costlog.py still finds the run by the first line's start (`^Weekly deep dive`) |
+
+Nothing else changes: the daily refresh still builds, and the prefetch request commits already carry the tag.

@@ -223,24 +223,25 @@ class PageSide(unittest.TestCase):
 
     # the shared script, run in Node with a stand-in for the browser. SCRIPT, CONTROLLED and MESSAGES are filled in
     RUN = r"""
-const out = { replaced: [], reloaded: 0, updates: 0, registered: [] }, store = {}, on = {};
+const out = { replaced: [], reloaded: 0, updates: 0, registered: [], fetched: [] }, store = {}, on = {};
 const nothing = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => "" : k === "length" ? 0 : k === "forEach" ? () => {} : nothing(), apply: () => nothing(), set: () => true });
 const root = { getAttribute: k => k === "data-build" ? "aaaaaaaaaaaa" : null, style: { setProperty() {} }, classList: { add() {}, remove() {}, toggle() {} }, dataset: {} };
 globalThis.document = { documentElement: root, readyState: "complete", visibilityState: "visible", body: nothing(), head: nothing(), addEventListener() {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], createElement: () => nothing() };
 globalThis.location = { href: "http://localhost/wwhl?view=peacock#tue", search: "?view=peacock", pathname: "/wwhl", hash: "#tue", hostname: "localhost", protocol: "http:", host: "localhost", origin: "http://localhost", replace: a => out.replaced.push(a), reload: () => out.reloaded++ };
 globalThis.window = globalThis; globalThis.history = { replaceState() {} }; globalThis.addEventListener = () => {}; globalThis.setInterval = () => 0;
-globalThis.matchMedia = () => ({ matches: false, addEventListener() {} }); globalThis.fetch = () => Promise.resolve({ ok: false, text: () => "" });
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} }); globalThis.fetch = u => { out.fetched.push(String(u)); return Promise.resolve({ ok: false, text: () => "" }); };
 globalThis.localStorage = globalThis.sessionStorage = { getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = String(v); } };
 const worker = { controller: CONTROLLED ? {} : null, addEventListener: (k, f) => { on[k] = f; }, register: a => { out.registered.push(a); return Promise.resolve({ update: () => { out.updates++; return Promise.resolve(); } }); } };
 Object.defineProperty(globalThis, "navigator", { value: { serviceWorker: worker, userAgent: "" }, configurable: true });
 new Function(SCRIPT)();
 for (const m of MESSAGES) on.message({ data: m });
+AFTER;
 setTimeout(() => console.log(JSON.stringify(out)), 20);
 """
 
-    def run_page(self, messages=(), controlled=True, js=None):
+    def run_page(self, messages=(), controlled=True, js=None, after=""):
         code = self.RUN.replace("SCRIPT", json.dumps(js or read(os.path.join(ROOT, "assets", "site.js")))) \
-            .replace("CONTROLLED", json.dumps(controlled)).replace("MESSAGES", json.dumps(list(messages)))
+            .replace("CONTROLLED", json.dumps(controlled)).replace("MESSAGES", json.dumps(list(messages))).replace("AFTER;", after + ";")
         r = subprocess.run(["node", "-"], input=code, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-600:])
         return json.loads(r.stdout)
@@ -259,6 +260,17 @@ setTimeout(() => console.log(JSON.stringify(out)), 20);
         self.assertEqual(got["reloaded"], 0)
         self.assertEqual(self.run_page([{"type": "something-else"}])["replaced"], [])
         self.assertEqual(self.run_page([new], controlled=False)["replaced"], [], "a first visit has no old page to leave")
+
+    def test_a_page_already_on_the_new_build_does_not_load_again(self):
+        """The version check moves an open tab to ?v=<new build>; the new worker then says "ct-build" for that same build.
+        The page is already on it, so it stays put: one reload per build, not two (audit ENG-04)."""
+        own = {"type": "ct-build", "build": "aaaaaaaaaaaa"}   # the page's own data-build in RUN
+        self.assertEqual(self.run_page([own])["replaced"], [])
+
+    def test_a_hidden_tab_does_not_poll_for_a_new_build(self):
+        """A tab in the background (or a Home Screen app) waits; it looks again the moment it is shown (audit PERF-13)."""
+        self.assertEqual(self.run_page(after="document.hidden = true; ctCheckBuild()")["fetched"], [])
+        self.assertEqual(self.run_page(after="document.hidden = false; ctCheckBuild()")["fetched"], ["/version.txt"])
 
     def test_a_returning_page_asks_for_a_newer_worker(self):
         got = self.run_page()

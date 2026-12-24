@@ -57,10 +57,22 @@ class BravoGridEmptyTabs(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def read(self, empty=""):
+    def read(self, empty="", late=""):
         env = {**os.environ, "NODE_PATH": _node_path(), "BRAVO_TAB_WAIT_MS": "1500"}
-        return subprocess.run(["node", "bravo_grid.js", "--all", "--url", f"{self.base}?empty={empty}"],
+        return subprocess.run(["node", "bravo_grid.js", "--all", "--url", f"{self.base}?empty={empty}&late={late}"],
                               cwd=ROOT, capture_output=True, text=True, env=env, timeout=120)
+
+    def test_a_slot_that_crosses_midnight_gets_its_real_runtime(self):
+        # DATA-01 (Dec 23, 2026): Bravo dates the end of a slot that ends after midnight on the slot's own start date,
+        # so 23:30 to 00:45 read as -1365 minutes, and a negative runtime stops the morning build (C30/C31).
+        r = self.read(late="2026-12-12")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rows = json.loads(r.stdout)["rows"]
+        self.assertEqual(len(rows), 5)
+        late = next(x for x in rows if x["show"] == "Late Show 2026-12-12")
+        self.assertEqual((late["night"], late["date"], late["time"], late["end"], late["runtime"]),
+                         ("2026-12-12", "2026-12-12", "23:30", "00:45", 75))
+        self.assertTrue(all(x["runtime"] == 60 for x in rows if x is not late), rows)   # the plain slots are untouched
 
     def test_every_tab_listed(self):
         r = self.read()

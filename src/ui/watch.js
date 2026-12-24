@@ -8,21 +8,25 @@
         every change, turning night numbers into dates from today;
      3. makes the timeline work from the keyboard: one Tab stop; Up and Down move between franchises, Left and
         Right walk a franchise's seasons, Home and End jump to its first and last, Enter or Space plans it.
-   It sends nothing anywhere and reports no event: none of the site's 19 names fits a planner control. */
+   It sends nothing anywhere and reports no event: none of the site's 19 names fits a planner control. It writes the
+   address with History.prototype's own replaceState: the analytics script wraps history.replaceState to count a
+   page view on every change, and a choice in the planner is not a new page (AN-02). A campaign tag in the address
+   (utm_*, ref) is kept (AN-03). */
 (function () {
   "use strict";
-  var d = document, $ = function (id) { return d.getElementById(id); }, W = CTWatch, N = W.N, D, by = {};
+  var d = document, $ = function (id) { return d.getElementById(id); }, W = CTWatch, N = W.N, D, by = Object.create(null);   // no inherited names: ?f=constructor is not a franchise
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var S = { f: "all", rec: true, pace: 2, nights: 5, st: true };
   try { var saved = JSON.parse(localStorage.getItem("hwg") || "{}"); ["f", "rec", "pace", "nights", "st"].forEach(function (k) { if (k in saved) S[k] = saved[k]; }); } catch (e) { }
   var Q = new URLSearchParams(location.search);
+  var int = function (v, hi) { v = +v; return Number.isInteger(v) && v >= 1 && v <= hi ? v : 0; };   // the sliders' whole numbers only: 2.5 is no pace
   if (Q.has("start")) S.rec = Q.get("start") !== "s1";
-  if (+Q.get("pace") >= 1 && +Q.get("pace") <= 6) S.pace = +Q.get("pace");
-  if (+Q.get("nights") >= 1 && +Q.get("nights") <= 7) S.nights = +Q.get("nights");
+  if (int(Q.get("pace"), 6)) S.pace = int(Q.get("pace"), 6);
+  if (int(Q.get("nights"), 7)) S.nights = int(Q.get("nights"), 7);
   if (Q.has("time")) S.st = Q.get("time") !== "tv";
   S.rec = !!S.rec; S.st = !!S.st;
-  if (!(S.pace >= 1 && S.pace <= 6)) S.pace = 2;
-  if (!(S.nights >= 1 && S.nights <= 7)) S.nights = 5;
+  S.pace = int(S.pace, 6) || 2;
+  S.nights = int(S.nights, 7) || 5;
 
   // ---- dates: night numbers become days counted from today, on this device's own calendar ----
   var T0 = new Date(); T0.setHours(0, 0, 0, 0);
@@ -39,7 +43,8 @@
   function save() {
     try { localStorage.setItem("hwg", JSON.stringify(S)); } catch (e) { }
     var q = new URLSearchParams({ f: S.f, start: S.rec ? "rec" : "s1", pace: S.pace, nights: S.nights, time: S.st ? "stream" : "tv" });
-    try { history.replaceState(null, "", "?" + q + location.hash); } catch (e) { }
+    new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|ref$)/.test(k)) q.append(k, v); });   // a campaign tag stays (AN-03)
+    try { History.prototype.replaceState.call(history, null, "", "?" + q + location.hash); } catch (e) { }
   }
   var sayT;
   function render(announce) {
@@ -116,7 +121,8 @@
       f.s.forEach(function (s) { if (s[5] && s[3]) { var p = s[3].split("-"); if (new Date(+p[0], p[1] - 1, +p[2]) < T0) s[5] = 0; } });   // a season whose finale has passed is no longer airing
       if (/^Airing now/.test(f.st) && !f.s.some(function (s) { return s[5]; })) f.st = "Between seasons";
     });
-    if (Q.has("f") && (Q.get("f") === "all" || by[Q.get("f")])) S.f = Q.get("f");
+    var f = (Q.get("f") || "").toLowerCase();   // ?f=RHONY is RHONY
+    if (f === "all" || by[f]) S.f = f;
     if (S.f !== "all" && !by[S.f]) S.f = "all";
     $("chips").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k, "#chips"); });
     $("bars").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k, "#bars"); });
@@ -125,9 +131,23 @@
     $("pace").oninput = function (e) { S.pace = +e.target.value; render(true); }; $("nights").oninput = function (e) { S.nights = +e.target.value; render(true); };
     render(false);
   }
+  /* The planner's numbers did not arrive (UX-11): the plan in the page stays, its dates are filled in, and the controls,
+     which would do nothing now, say why and are turned off. */
+  function failed() {
+    var c = d.querySelector(".ctl"), p = d.createElement("p");
+    if (!c) return;
+    p.className = "note off"; p.setAttribute("role", "status");
+    p.textContent = navigator.onLine === false ? "You're offline. Open this page again when you're back online to change the plan." : "The planner couldn't load. Reload the page to try again.";
+    c.insertBefore(p, c.firstChild);
+    c.querySelectorAll("button,input").forEach(function (b) { b.disabled = true; });
+  }
   function go() {
     keys(); now();
-    fetch("/extras/data/watch.json").then(function (r) { return r.json(); }).then(start).catch(function () { dates(d); });
+    fetch("/extras/data/watch.json").then(function (r) { return r.json(); }).then(start).catch(function (e) {
+      if (window.console) console.error(e);   // a page error is said, never swallowed (UX-10)
+      dates(d);
+      if (!D) failed();
+    });
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", go); else go();
 })();

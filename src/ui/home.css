@@ -16,7 +16,7 @@
 .day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 7px 0}
 .day h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-.day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
+.day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:4px;letter-spacing:-.011em}
 .day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
 .day.now.none>header{padding-bottom:16px}                     /* a quiet Tonight card: as much room under the big word as above the date (Brent, Dec 12) */
 /* ---------- the Tonight card (Afterglow step 3, D-31; DESIGN 4.5) ----------
@@ -64,7 +64,7 @@
 .dt[aria-current]{border-color:var(--line2);background:linear-gradient(135deg,color-mix(in srgb,var(--t1) var(--tt),transparent),color-mix(in srgb,var(--t2) var(--tt),transparent)),var(--card)}
 .dt[aria-current] span{color:inherit}
 .dt[aria-current] b{font-weight:800}
-.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:6px;letter-spacing:-.011em;white-space:nowrap}
 .live-tag::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
 /* ---------- the show row (Afterglow step 2, D-30) ----------
    time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
@@ -138,6 +138,21 @@ span.dot{display:none}                                        /* the " · " betw
 .big .row>button{min-height:92px;padding:14px 12px 14px var(--rp)}
 .big .what b{font-size:16px}.big .what b.ln{font-size:15px}
 .big .et{font-size:13px;margin-top:4px}
+/* the day-of card (Brent, Dec 21, 2026), phones and small tablets only: each show leads. Its glyph sits at the left, the time
+   is a small line over the name, there is no colour bar, and the episode's summary shows under its title until the row opens. Bravo view only (.do); the Peacock
+   view's rows keep their own look */
+.pv{display:none}
+@media (max-width:899.98px){
+  .do .row>button{position:relative;grid-template-columns:minmax(0,1fr) 18px;row-gap:3px;padding:16px 12px 16px calc(var(--rp) + 40px)}
+  .do .row>button::before{display:none}
+  .do .row .tm{display:flex;gap:8px;align-items:baseline;justify-self:start;font-size:14px}
+  .do .row .tm>.si{position:absolute;left:var(--rp);top:16px;width:28px;height:28px;margin:0}
+  .do .row .chev{grid-area:1/2/span 2}
+  .do .what b{font-size:21px;font-weight:780}.do .what b.ln{font-size:19px}
+  .do .et{font-size:15px;font-weight:650;color:var(--ink)}
+  .do .pv{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute)}
+  .do [aria-expanded=true] .pv{display:none}
+}
 /* The other nights (D-41, D-42, from Brent's iPhone). Their rows get more room than the Tonight card's, 12px apart, and the day's name
    and date start and end where the words in the rows do. Every card on the page is as wide as the next (Brent, Dec 14; D-41 had
    let these come out 6px further on a phone). */
@@ -241,7 +256,7 @@ span.dot{display:none}                                        /* the " · " betw
 /* the trailer link (trailer() in src/build/page.js): one quiet tile, full width, that says what it opens and where */
 .trl{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 var(--pad2);border:1px solid var(--line);border-radius:var(--r2);background:var(--track);font-size:15px;font-weight:650;text-decoration:none;transition:border-color .25s}
 .trl:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent)}
-.trl::after{content:attr(data-on) " ↗";margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
+.trl::after{content:attr(data-on) " ↗";content:attr(data-on) " ↗"/attr(data-on);margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
 .trl .si{display:block;margin:0}
 .cal .inp{margin-top:8px}
 /* ---------- Afterglow step 7: the states (DESIGN 4.5) ----------
@@ -249,7 +264,6 @@ span.dot{display:none}                                        /* the " · " betw
    full strength. Aired (Tonight card only): wash, icon and bar dim, "Aired" in the time's place. The time stays in the
    page for screen readers. A night a show is off: a dimmed row, "Off this week". The quiet card: the next new episode. */
 .row:is(.onair,.aired) .tm>[data-fact=time]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.row.onair{--ws:40%;border-color:color-mix(in srgb,var(--c1) 75%,transparent)}
 .row.onair .si{animation:ipulse 2.4s ease-in-out infinite}
 @keyframes ipulse{50%{scale:1.12}}
 .glow:has(.row.onair)::before{opacity:1}
@@ -317,10 +331,10 @@ h3:has(.go)::after{content:"›"/"";color:var(--mute);margin:0 -9px 0 -5px}
 .pl small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
 .pl b{padding-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .folds .ep .txt{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent)}   /* a link on a wash is ink, like a row's Show page pill (step 5): teal measured 3.7 to 1 on RHONY's light wash */
-/* On the radar and Reunions (Brent's pick, Option A, Dec 15, D-45): a plain card, the show's icon white on a 52 px tile in its
-   two colours, the status at the right, the source quieter but still an underlined link */
-:is(#s-radar,#s-reunion) .sc{grid-template-columns:52px minmax(0,1fr);column-gap:14px;background:var(--card2)}
-:is(#s-radar,#s-reunion) .sc>.si{width:52px;height:52px;margin:0;padding:13px;border-radius:16px;stroke:#fff;stroke-width:1.7;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px -6px var(--c1)}
+/* On the radar and Reunions (D-45, glyph only since Dec 20): a plain card led by the show's icon alone, in its colour, with no
+   tile and no glow; the status at the right, the source quieter but still an underlined link */
+:is(#s-radar,#s-reunion) .sc{grid-template-columns:28px minmax(0,1fr);column-gap:14px;background:var(--card2)}
+:is(#s-radar,#s-reunion) .sc>.si{width:28px;height:28px;margin:1px 0 0;filter:none}
 :is(#s-radar,#s-reunion) .sc p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--mute)}
 :is(#s-radar,#s-reunion) .sc .txt{font-size:13px;color:var(--mute)}
 /* The Tonight card's rows: the wash drifts slowly (the rules' motion list). Only light moves; reduced motion stops it. */

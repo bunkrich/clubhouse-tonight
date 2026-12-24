@@ -3,7 +3,7 @@ Run by showpages.run() on every build, so they refresh with the daily update:
   /tonight.txt  the next 7 TV nights in plain text (new Bravo episodes, WWHL guests, Peacock drops, premieres)
   /llms.txt     a short guide to the site for AI tools (llmstxt.org format)
 Everything comes from data.js; nothing here is typed by hand."""
-import datetime as dt
+import datetime as dt, json, re
 
 SITE = "https://clubhousetonight.com"
 ABOUT = ("Free, fan-made schedule of new Bravo TV episodes: the next 7 nights with Eastern air times, "
@@ -32,6 +32,14 @@ def _lineup(d):
         else:
             out.append(f"{x['show']} {t}")
     return out
+
+
+DAYS = {"Sun": "Sundays", "Mon": "Mondays", "Tue": "Tuesdays", "Wed": "Wednesdays", "Thu": "Thursdays", "Fri": "Fridays", "Sat": "Saturdays"}
+
+
+def _slug(s):
+    """A show's page address, as showpages.slug() makes it."""
+    return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", s.lower()))
 
 
 DESC_TAIL = "New episodes, WWHL guests & Peacock drops, updated every morning."
@@ -141,7 +149,9 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
     if prem:
         out.append("UPCOMING PREMIERES")
         for p in sorted(prem, key=lambda p: p["date"]):
-            out.append(f"  {_when(p, nice, t12)}  {p['title']} · {p['when']}")
+            # the line starts with the date and time, so a time at the start of "when" is not said twice (audit P2-06)
+            when = re.sub(r"^\d{1,2}:\d{2} [AP]M(?: ET)? · ", "", p["when"]) if p.get("time") else p["when"]
+            out.append(f"  {_when(p, nice, t12)}  {p['title']} · {when}")
         out.append("")
     out.append("Show pages: " + " · ".join(f"{SITE}/{p}" for p in pages))
     out.append(f"JSON feed: {SITE}/schedule.json · Docs for developers: {SITE}/developers")
@@ -149,7 +159,28 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
     open("tonight.txt", "w").write("\n".join(out) + "\n")
 
     # ---- llms.txt ----
-    shows = "\n".join(f"- [{page_names[p]}]({SITE}/{p}): air times, Peacock drops and episode details" for p in pages)
+    # each show's usual night, from the weekly lineup (GRID), as its page's "What night and time is ... on?" says it (SEO-14)
+    usual = {}
+    for day, slots in c.get("GRID", []):
+        for t, show, what, *_ in slots:
+            if "After Show" not in what:
+                usual.setdefault(_slug(show), []).append(f"{DAYS[day]} at {t12(t)} ET")
+    shows = "\n".join(f"- [{page_names[p]}]({SITE}/{p}): " + (f"usually {' and '.join(usual[p])} on Bravo; " if p in usual else "")
+                      + "air times, Peacock drops and episode details" for p in pages)
+    try:
+        with open("data/extras/franchises.json", encoding="utf-8") as f:
+            guides = [(x["abbr"], x["key"]) for x in json.load(f)["franchises"]]
+    except (OSError, ValueError, KeyError):
+        guides = []
+    extras = f"""
+## Clubhouse Extras
+- [All Extras]({SITE}/extras/): everything between episodes
+- [Watch guide]({SITE}/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
+- [Christmas episodes]({SITE}/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
+- [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
+- [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
+- [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
+""" + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}
@@ -171,10 +202,11 @@ Last updated: {upd}.
 - [Weekly Markdown]({SITE}/weekly.md): this week (Sun–Sat) as a Markdown table, one file per show too (e.g. {SITE}/weekly-wwhl.md)
 - [Developer docs]({SITE}/developers): field meanings, status codes and terms for the free feeds (CORS enabled, no key)
 - [Homepage]({SITE}/): tonight, the next 7 nights, premieres, WWHL guests and Peacock drops
+- [Holiday schedule]({SITE}/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3: every new episode, skipped night and WWHL break
 
 ## Show pages
 {shows}
-
+{extras}
 ## Optional
 - [About and contact]({SITE}/about)
 - [iPhone widget]({SITE}/widget)

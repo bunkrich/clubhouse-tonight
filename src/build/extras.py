@@ -49,6 +49,21 @@ def long_date(iso):
     return f"{MONTHS[m - 1]} {d}, {y}"            # December 5, 2012
 
 
+def med_date(iso):
+    y, m, d = map(int, iso.split("-"))
+    return f"{MONTHS[m - 1][:3]} {d}, {y}"         # Mar 4, 2008: how a season is named to a reader (A11Y-20)
+
+
+def show_pages():
+    """The show pages this build has (showpages.json, which showpages.py writes earlier in the same build): a franchise
+    guide links to its show's page when there is one (SEO-08). Read here, never written."""
+    try:
+        with open(os.path.join(ROOT, "showpages.json"), encoding="utf-8") as f:
+            return [p for p in json.load(f) if isinstance(p, str)]
+    except (OSError, ValueError):
+        return []
+
+
 def short_date(iso):
     d = datetime.date.fromisoformat(iso)
     return d.strftime("%a, %b ") + f"{d.day}, {d.year}"   # Thu, Dec 16, 2010
@@ -128,6 +143,7 @@ def trips(data):
         "countries": len({t["country"] for t in sure}), "pins": len(pins), "hidden": len(stops) - len(pins),
         "venues": sum(1 for s in pins if s["precision"] == "venue"),
         "keys": sorted([a, abbr[a]] for a in {t["franchise"] for t in all_trips}),
+        "seen": sorted({t["franchise"] for t in sure}),   # the shows the legend names in the view the page opens in (PERF-07)
     }
 
 
@@ -160,7 +176,7 @@ def timeline(D):
         for s in f["s"]:
             a, b = yr(s[2]), yr(end(s))
             bars.append([f"{x(a):.2f}", f"{max(0.35, x(b) - x(a)):.2f}", s[0] == f["start"], bool(s[5]),
-                         f'{f["a"]} S{s[0]}: {s[1]} episodes, premiered {s[2]}', f"{x((a + b) / 2):.2f}" if s[0] in f["ic"] else None])
+                         f'{f["a"]} S{s[0]}: {s[1]} episodes, premiered {med_date(s[2])}', f"{x((a + b) / 2):.2f}" if s[0] in f["ic"] else None])
         rows.append({"k": k, "a": f["a"], "n": f["n"], "bars": bars})
     return {"y0": y0, "y1": y1, "ticks": [[f"{x(y):.2f}", y] for y in range(y0, y1 + 1, 2)], "rows": rows}
 
@@ -183,8 +199,8 @@ def watch(data, today):
     }
 
 
-def franchise(data, key, premieres):
-    """One franchise's guide: what bundle.franchise says, in the words main's page used."""
+def franchise(data, key, premieres, shows=()):
+    """One franchise's guide: what bundle.franchise says, in the words main's page used. shows: the show pages there are."""
     x = bundle.franchise(data, key, premieres)
     f = x["fr"]
     n_s = len(x["seasons"])
@@ -207,6 +223,7 @@ def franchise(data, key, premieres):
         "rows": [{"season": s["season"], "year": s["year"], "episodes": s["episodeCount"], "hours": f'{s["episodeCount"] * s["streamMinEst"] / 60:.1f}',
                   "start": s["season"] == start, "star": s["season"] in x["stars"], "partial": bool(s["partial"])} for s in x["seasons"]],
         "next": nxt if nx else None, "next_when": nx["when"] if nx else None,
+        "show_page": f"/{key}" if key in shows else None,   # the show's schedule page, when it has one (SEO-08)
         "iconic": [{"code": f'S{i["ep"]["season"]} E{i["ep"]["number"]}', "year": i["ep"]["aired"][:4], "title": i["ep"]["title"],
                     "why": i["why"], "links": _iconic_links(data, i)} for i in x["iconic"]],
         "trips": [{"id": t.get("legacyId", t["id"]), "season": t["season"], "destination": t["destination"], "label": t["episodesLabel"]} for t in x["trips"]],
@@ -216,7 +233,7 @@ def franchise(data, key, premieres):
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
     return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data),
-            "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres) for f in data["franchises"]]}
+            "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 
 def pages(build, today, data=None):

@@ -145,14 +145,16 @@ class TheRadarAndReunions(unittest.TestCase):
         self.assertIn("color:var(--ink)", rules(css("home.css"), ".folds .ep .txt")[0])
 
 
-    def test_option_a_a_plain_card_led_by_a_52px_icon_tile(self):
-        """Brent's pick of Dec 15 (D-45): no wash; the show's icon white on a tile in its two colours; the source quieter, still a link."""
+    def test_a_plain_card_led_by_the_shows_glyph_alone(self):
+        """D-45's plain card; since Dec 20 (D-47) the icon is the glyph alone in the show's colour: no tile, no glow. The source quieter, still a link."""
         c, sel = css("home.css"), ":is(#s-radar,#s-reunion) .sc"
         self.assertIn("background:var(--card2)", rules(c, sel)[0], "no wash behind the words")
-        self.assertIn("grid-template-columns:52px", rules(c, sel)[0])
-        tile = rules(c, sel + ">.si")[0]
-        for want in ("width:52px", "height:52px", "stroke:#fff", "linear-gradient(140deg,var(--c1),var(--c2))"):
-            self.assertIn(want, tile)
+        self.assertIn("grid-template-columns:28px", rules(c, sel)[0])
+        icon = rules(c, sel + ">.si")[0]
+        for want in ("width:28px", "height:28px", "filter:none"):
+            self.assertIn(want, icon)
+        for gone in ("background", "box-shadow", "stroke:#fff", "padding"):
+            self.assertNotIn(gone, icon, "the glyph alone")
         self.assertIn("color:var(--mute)", rules(c, sel + " .txt")[0])
         self.assertNotIn("text-decoration:none", rules(c, sel + " .txt")[0], "the source stays an underlined link")
 
@@ -248,6 +250,36 @@ class TheTonightWash(unittest.TestCase):
         self.assertIn("@keyframes drift{to{background-position:100% 0}}", c)
         self.assertIn("@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important",
                       css("motion.css"))
+
+
+class AfterShowNext(unittest.TestCase):
+    """Audit DATA-09: on Dec 23 the After Show card said "Next: Dec 15, after RHONY E14" beside a Confirmed pill. A "next"
+    whose date has passed is left out until the routine moves it on; today's, a later one and plain words stay."""
+
+    def drawn(self, nxt):
+        import shutil, tempfile
+        folder = tempfile.mkdtemp(prefix="ct-after-")
+        try:
+            with open(fixture_home.data_file("day-dec08"), encoding="utf-8") as f:
+                js = f.read()
+            js2, n = re.subn(r'(title:"RHONY After Show[^}]*?next:")[^"]*(")', lambda m: m.group(1) + nxt + m.group(2), js, count=1)
+            self.assertEqual(n, 1, "the fixture's RHONY After Show has a next to change")
+            with open(os.path.join(folder, "data.js"), "w", encoding="utf-8") as f:
+                f.write(js2)
+            page, said = fixture_home.render(folder, fixture_home.NOW)
+            self.assertIn("</html>", page, said[-300:])
+            m = re.search(r'<details class="fold card" id="s-after".*?</details>', page, re.S)
+            return re.findall(r'data-fact="next">([^<]*)<', m.group(0))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def test_a_date_already_gone_is_left_out(self):          # the fixture's day is Tue, Dec 8, 2026
+        self.assertNotIn("Dec 1, after RHONY E12", self.drawn("Dec 1, after RHONY E12"))
+        self.assertNotIn("Nov 30, after RHONY E12", self.drawn("Nov 30, after RHONY E12"))
+
+    def test_tonight_a_later_date_and_plain_words_stay(self):
+        for nxt in ("Dec 8, after RHONY E13", "Dec 15, after RHONY E14", "Jan 5, after RHONY E16", "Watch for a mid-season launch"):
+            self.assertIn(nxt, self.drawn(nxt), nxt)
 
 
 if __name__ == "__main__":

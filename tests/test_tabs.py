@@ -40,12 +40,17 @@ MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("
         ("Holidays", "/holiday-schedule"), ("Shows", "/#lineup"),
         ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Christmas episodes", "/extras/watch/christmas/"), ("Trip Atlas", "/extras/trips/"),
         ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
-        ("Calendar feed", "/calendar.ics"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
+        ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
 # every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44
 BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "/#lineup", "/#past", "/calendar.ics", "/widget", "/about",
           "/about#contact", "/developers", "/extras/watch/christmas/", "/about#privacy", "/extras/watch/", "/extras/trips/", "/extras/iconic/",
           "/extras/episodes/rhobh/season-1/"}
+# an old address the menu no longer links itself: the menu link that leads to it now, and the pages that still link it.
+# The menu's "Calendar feed" downloaded the raw feed, a one-time copy; since the audit (UX-05, Dec 23, 2026) it jumps to the
+# homepage's "Put it in your calendar" card, whose buttons subscribe to that same feed. /developers keeps the raw link.
+MOVED = {"/calendar.ics": ("/#calendar", {"index.html": 'href="webcal://clubhousetonight.com/calendar.ics"',
+                                          "developers.html": '<a href="/calendar.ics">'})}
 _seen = {}
 
 
@@ -91,7 +96,13 @@ class OnEveryPage(unittest.TestCase):
             self.assertEqual([p.text for p in menu(f).walk(False) if p.tag == "p"], GROUPS, f)
 
     def test_no_address_the_old_links_had_was_lost(self):
-        self.assertEqual(BEFORE - {h for _, h in MENU}, set())
+        now = {h for _, h in MENU}
+        self.assertEqual(BEFORE - now - set(MOVED), set())
+        for old, (via, pages) in MOVED.items():
+            self.assertIn(old, BEFORE)
+            self.assertIn(via, now, old)
+            for f, link in pages.items():
+                self.assertIn(link, read(f), "%s is still linked from %s" % (old, f))
 
     def test_the_button_opens_the_menu_as_the_browsers_own_popover(self):
         for f in PAGES:
@@ -202,7 +213,8 @@ class TheStyles(unittest.TestCase):
         r = self.rule(".mb")
         for part in ("width:44px", "height:44px", "margin-left:auto", "border-radius:99px", "background:var(--card2)", "backdrop-filter:"):
             self.assertIn(part, r)
-        self.assertIn("@media (min-width:900px){.mb{width:auto;padding:0 16px 0 13px}.mb span{display:inline}}", self.kit, "the word Menu beside the lines from 900 px")
+        self.assertNotIn(".mb span", self.kit, "the lines alone at every width (D-47)")
+        self.assertNotIn("<span>Menu</span>", read("src", "build", "page.js"))
 
     def test_the_sheet_is_glass_hung_under_the_button(self):
         r = self.rule(".mn")
@@ -237,7 +249,8 @@ class TheStyles(unittest.TestCase):
         self.assertEqual(380, 20 * len(MENU), "the 20 px icons: one drawing, as wide as every icon side by side")
 
     def test_a_browser_with_no_popover_shows_the_links_under_the_bar(self):
-        self.assertIn("@supports not selector(:popover-open){.mb,.mn p{display:none}.mn{flex:1 0 100%;", self.kit)
+        self.assertIn("@supports not selector(:popover-open){.mb,.mn p{display:none}.bar{position:relative}.bar .bar-in{flex-wrap:wrap}"
+                      ".mn{flex:1 0 100%;", self.kit)
 
     def test_the_script_hangs_it_under_the_button_and_closes_it_on_a_link(self):
         self.assertIn("if (nav && mb && nav.showPopover) {", self.js)
@@ -278,7 +291,7 @@ MEASURE = """function(){
   function r(e){var x=e.getBoundingClientRect();return [Math.round(x.left),Math.round(x.top),Math.round(x.right),Math.round(x.bottom)]}
   var seen=[].filter.call(m.querySelectorAll("a"),function(a){return a.getBoundingClientRect().height>0});
   return JSON.stringify({w:W.innerWidth,h:W.innerHeight,sideways:D.documentElement.scrollWidth>W.innerWidth,bar:r(D.querySelector(".bar")),btn:r(b),seg:r(D.querySelector(".bar .seg")),
-    word:W.getComputedStyle(b.querySelector("span")).display,open:m.matches(":popover-open"),sheet:r(m),
+    word:b.textContent.trim()||"none",open:m.matches(":popover-open"),sheet:r(m),
     links:seen.map(function(a){var x=a.getBoundingClientRect();return [a.textContent,Math.round(x.width),Math.round(x.height),Math.round(x.right)]}),
     icon:seen.length?W.getComputedStyle(seen[0],"::before").content:null,
     week:Math.round(D.getElementById("week").getBoundingClientRect().top),hash:W.location.hash})}"""
@@ -290,6 +303,8 @@ IS_SHUT = """function(){return !d.getElementById("fr").contentDocument.getElemen
 # the test page stops every link's own jump (tests/parity/draw.py), so the Week link's address is set by hand: where it lands is what is measured
 GO = """function(){if(top!==window)return;var W=d.getElementById("fr").contentWindow;W.location.hash=W.document.querySelector('#nav [href="#week"]').getAttribute("href")}"""
 AT_WEEK = """function(){var W=d.getElementById("fr").contentWindow;return W.location.hash==="#week"&&W.scrollY>50}"""
+# Tab out of the open sheet: focus its last link, then a control outside it (the brand link), as a Tab past the end does
+LEAVE = """function(){if(top!==window)return;var D=d.getElementById("fr").contentDocument,a=D.querySelectorAll("#nav a");a[a.length-1].focus();D.querySelector(".brand").focus()}"""
 FOLDER = None
 
 
@@ -304,6 +319,32 @@ def tearDownModule():
         shutil.rmtree(FOLDER, ignore_errors=True)
 
 
+class OldBrowsersAndContrastThemes(unittest.TestCase):
+    """The shared stylesheet's two safety nets, read from the built file every page loads."""
+    css = read("assets", "site.css")
+
+    def test_with_no_popover_the_bar_wraps_and_stops_sticking(self):
+        """Audit ENG-02: on iOS Safari 16 and older the 18 links squeezed the brand to 0 px and the switch to 8 px, and the
+        sticky bar grew to 405 px. In the no-popover block the bar wraps and scrolls away with the page."""
+        block = re.search(r"@supports not selector\(:popover-open\)\{(.*?)\}\}", self.css, re.S).group(1)
+        self.assertIn(".bar{position:relative}", block)
+        self.assertIn(".bar .bar-in{flex-wrap:wrap}", block)
+
+    def test_the_menu_button_is_a_44_px_target_at_every_width(self):
+        """Audit DES-06: the button shrinks to 42, 40 and 38 px on narrow phones; its tap area reaches 3 px past its edge."""
+        self.assertIn('.mb::after{content:"";position:absolute;inset:-3px;border-radius:inherit}', self.css)
+        sizes = [int(n) for n in re.findall(r"\.mb\{width:(\d+)px;height:\1px\}", self.css)] + [44]
+        self.assertGreaterEqual(min(sizes) + 6, 44, sizes)
+
+    def test_a_windows_contrast_theme_keeps_the_menu_icon_the_picked_side_and_the_page_you_are_on(self):
+        """Audit A11Y-08, DES-05: the theme removes backgrounds, so the menu's lines and icons vanished, the switch showed no
+        picked side and the sheet was see-through."""
+        block = re.search(r"@media \(forced-colors:active\)\{(.*?)\}\}", self.css, re.S).group(1)
+        for part in (".mb i,.mb i::before,.mb i::after,.mn a::before{forced-color-adjust:none;background:ButtonText",
+                     "[aria-pressed=true]{outline:2px solid Highlight", ".mn{background:Canvas}", ".mn [aria-current]{outline:2px solid CanvasText"):
+            self.assertIn(part, block)
+
+
 @unittest.skipUnless(HAVE_CHROME, "the browser tests need headless Chrome")
 class InABrowser(unittest.TestCase):
     """The homepage as a browser draws it, at a phone's width and at a laptop's."""
@@ -311,9 +352,9 @@ class InABrowser(unittest.TestCase):
 
     def look(self, width):
         if width not in self.seen:
-            plan = '[["loaded", %s, %s, %s], ["open", %s, %s, %s], ["again", %s, %s, %s], ["link", %s, %s, %s], ["followed", %s, %s, %s], ["week", %s, %s, %s]]' % (
+            plan = '[["loaded", %s, %s, %s], ["open", %s, %s, %s], ["again", %s, %s, %s], ["link", %s, %s, %s], ["followed", %s, %s, %s], ["week", %s, %s, %s], ["reopen", %s, %s, %s], ["left", %s, %s, %s]]' % (
                 FRAME_AT % width, MEASURE, READY, TAP, MEASURE, IS_OPEN, TAP, MEASURE, IS_SHUT, TAP, MEASURE, IS_OPEN,
-                LINK % "#lineup", MEASURE, IS_SHUT, GO, MEASURE, AT_WEEK)
+                LINK % "#lineup", MEASURE, IS_SHUT, GO, MEASURE, AT_WEEK, TAP, MEASURE, IS_OPEN, LEAVE, MEASURE, IS_SHUT)
             got = draw.draw(FOLDER, NOW, start="/", taps=draw.steps(plan), budget=12000)
             self.assertFalse(got.get("error"), got.get("error"))
             self.seen[width] = {k: json.loads(v) for k, v in draw.notes(got).items()}
@@ -353,6 +394,13 @@ class InABrowser(unittest.TestCase):
         self.assertTrue(s["link"]["open"])
         self.assertFalse(s["followed"]["open"])
 
+    def test_focus_leaving_the_sheet_closes_it(self):
+        """WCAG 2.2 2.4.11: Tab past the sheet's last link must not leave the open sheet covering the control in focus."""
+        for width in (430, 1180):
+            s = self.look(width)
+            self.assertTrue(s["reopen"]["open"], width)
+            self.assertFalse(s["left"]["open"], width)
+
     def test_the_week_link_lands_the_week_just_under_the_top_bar(self):
         for width in (430, 1180):
             s = self.look(width)["week"]
@@ -360,11 +408,11 @@ class InABrowser(unittest.TestCase):
             self.assertGreaterEqual(s["week"], s["bar"][3], width)
             self.assertLess(s["week"] - s["bar"][3], 40, width)
 
-    def test_on_a_wide_screen_the_button_says_menu_and_the_sheet_drops_under_it(self):
+    def test_on_a_wide_screen_the_button_is_still_the_lines_and_the_sheet_drops_under_it(self):
         s = self.look(1180)
         lo, m = s["loaded"], s["open"]
         self.assertEqual((lo["w"], lo["sideways"]), (1180, False))
-        self.assertNotEqual(lo["word"], "none", "the word Menu shows beside the lines")
+        self.assertEqual(lo["word"], "none", "no word beside the lines (D-47)")
         self.assertTrue(m["open"])
         self.assertGreaterEqual(m["sheet"][1], m["bar"][3])
         self.assertLess(m["sheet"][1] - m["bar"][3], 20)
