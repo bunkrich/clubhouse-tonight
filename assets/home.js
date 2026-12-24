@@ -236,7 +236,7 @@ if (!rows.length) q = quiet(addDays(d, -1));
 } else {
 const eps = E.filter(e => e[0] === d).sort(byTime), w = wwFor(d, now), off = (D.SKIPS || []).filter(k => k[0] === d);
 body = (eps.length ? eps.map(e => ({ t: e[1], html: epRow(e, now, !i) })).concat(asFor(d, eps, now)).sort((x, y) => x.t.localeCompare(y.t)).map(x => x.html).join("") : "") + (w ? wwRow(w, d, now, !i) : "") +
-off.map(k => offRow(k[1], k[2].replace(/^[^:]*: */, ""))).join("");
+off.map(k => offRow(k[1], k[2].replace(/^[^:]*: +/, ""))).join("");
 if (!eps.length && (!w || w.off)) q = quiet(d);
 if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
 if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
