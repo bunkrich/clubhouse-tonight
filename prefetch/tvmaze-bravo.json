@@ -3,7 +3,7 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-24T08:57:33+00:00",
+ "read_at": "2026-12-24T12:29:29+00:00",
  "days": [
   "2026-12-24",
   "2026-12-25",
@@ -24,16 +24,6 @@
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-27",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of Potomac",
-   "season": 11,
-   "episode": 12,
-   "title": "London Calling",
-   "url": "https://www.tvmaze.com/episodes/3859758/the-real-housewives-of-potomac-11x12-london-calling"
-  },
   {
    "date": "2026-12-28",
    "time": "20:00",
@@ -80,9 +70,9 @@
    "runtime": 60,
    "show": "The Real Housewives of Potomac",
    "season": 11,
-   "episode": 13,
-   "title": "Cry Me a River Thames",
-   "url": "https://www.tvmaze.com/episodes/3867238/the-real-housewives-of-potomac-11x13-cry-me-a-river-thames"
+   "episode": 12,
+   "title": "London Calling",
+   "url": "https://www.tvmaze.com/episodes/3859758/the-real-housewives-of-potomac-11x12-london-calling"
   },
   {
    "date": "2027-01-03",
