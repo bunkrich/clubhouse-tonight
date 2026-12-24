@@ -23,11 +23,45 @@ KEEP_DOT = {".well-known"}                               # the one dot-folder a 
 MUST_HAVE = ("index.html", "404.html")                   # a folder without these is broken: stop, so nothing is deployed
 
 
+CLEAN_LINE = re.compile(r'^(\w+)\s*=\s*(?:"([^"\\\n]*)"|([A-Za-z0-9_.+-]+))$')   # key = "text" | key = 404 | key = true
+
+
 def redirects(toml):
-    """Every [[redirects]] rule in a netlify.toml, as a dict of its keys (values as written, without quotes)."""
-    tables = re.split(r"^\s*(?=\[)", toml, flags=re.M)
-    return [dict(re.findall(r'^\s*(\w+)\s*=\s*"?([^"\n]*?)"?\s*$', t, re.M))
-            for t in tables if t.startswith("[[redirects]]")]
+    """Every [[redirects]] rule in a netlify.toml, as a dict of its keys (values as text: 404 -> "404", true -> "true").
+
+    Python 3.11 and later read the file as real TOML (tomllib). An older Python uses the small reader below, which stops
+    the deploy on a 404 rule it can't read cleanly instead of guessing: "status = 404 # note" once read as the value
+    "404 # note", so the rule didn't count and the file it protects was published (audit SEC-10)."""
+    try:
+        import tomllib
+    except ImportError:
+        return simple_redirects(toml)
+    try:
+        rules = tomllib.loads(toml).get("redirects", [])
+    except tomllib.TOMLDecodeError as e:
+        sys.exit("public folder: netlify.toml isn't valid TOML (%s), so its 404 rules can't be trusted. Stopping." % e)
+    return [{k: (str(v).lower() if isinstance(v, bool) else str(v)) for k, v in r.items()} for r in rules]
+
+
+def simple_redirects(toml):
+    """The reader for a Python without tomllib: one `key = value` per line, nothing else in a table that mentions 404."""
+    rules = []
+    for t in re.split(r"^\s*(?=\[)", toml, flags=re.M):
+        if not t.startswith("[[redirects]]"):
+            continue
+        rule = {}
+        for line in t.splitlines()[1:]:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            m = CLEAN_LINE.match(line)
+            if m:
+                rule[m.group(1)] = m.group(2) if m.group(2) is not None else m.group(3)
+            elif "404" in t:
+                sys.exit("public folder: can't read this line of a 404 rule in netlify.toml without Python 3.11 (tomllib): "
+                         "%r. Write it as key = \"value\" with nothing after it. Stopping." % line)
+        rules.append(rule)
+    return rules
 
 
 def blocks(toml):

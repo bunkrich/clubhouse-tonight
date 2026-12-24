@@ -95,8 +95,9 @@
     /* a show's colours for a component: its everyday pair, and its neon colour for dark mode when the build gave it one (the sixth field; src/build/looks.js) */
     const vars = n => { const s = sh(n); return `--c1:${s[1]};--c2:${s[2]}` + (s[5] ? `;--n1:${s[5]}` : ""); };
     const full = n => fn(n) !== n ? `<p class="full" data-fact="full">${esc(fn(n))}</p>` : "";
-    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page">Show page</a>` : "";
-    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page">Show page</a>`;
+    /* a link's name says whose it is, the visible words first (DESIGN.md: aria-label on a link whose words don't name the show; audit A11Y-02) */
+    const showLink = n => hasPage(n) ? `<a class="txt" href="/${slug(n)}" data-fact="page" data-track="show_page" aria-label="Show page: ${esc(n)}">Show page</a>` : "";
+    const guestsLink = `<a class="txt" href="/wwhl" data-fact="page" data-track="show_page" aria-label="Show page: WWHL">Show page</a>`;
     const acts = h => h ? `<div class="acts">${h}</div>` : "";
     const facts = h => h ? `<p class="facts">${h}</p>` : "";
     // a Peacock row's line, marked with the small gold dot (Afterglow step 5)
@@ -106,16 +107,16 @@
     const peacockUrl = (show, ep) => ep || sh(show)[4] || "";
     const dropOf = e => e[6] && e[6] !== "streaming" ? e[6] : addDays(e[0], 1);
     const pkLive = (u, name, plain) => u ? `<a class="pk live" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch on Peacock: ${esc(name)}">${PLAY}Watch on Peacock</a>` : plain ? `<span class="nolink" data-fact="pk">On Peacock now</span>` : "";
-    const pkSoon = (u, when, plain) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
+    const pkSoon = (u, when, plain, name) => u ? `<a class="pk" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Peacock · ${esc(when)}: ${esc(name)}">Peacock · ${esc(when)}</a>` : plain ? `<span class="nolink" data-fact="pk">Peacock · ${esc(when)}</span>` : "";
     /* Bravo view: when does this land on Peacock? early is the row's own Peacock field: "", a date, or "streaming". */
     const pk = (d, show, early, ep, name, now) => {
       const u = peacockUrl(show, ep);
       if (early === "streaming") return pkLive(u, name, 1);
       const drop = early || addDays(d, 1);
-      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1);
+      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1, name);
     };
     /* Peacock view: watch it now, or the morning it drops. */
-    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM");
+    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM", 0, name);
 
     // ---- one row builder for every kind of row: a real button plus a panel (DESIGN 4.5). Every row starts closed (D-23) ----
     let rid = 0;
@@ -331,18 +332,25 @@
           if (!i) extra = q === "Nothing new tonight" ? (q = "Nothing new on Bravo tonight", next(d, now)) : lands(d, eps, w, now);
           if (!i && HOL[d.slice(5)]) { hol = HOL[d.slice(5)]; extra += `<div class="acts hl"><a class="txt" href="/holiday-schedule">Holiday schedule</a></div>`; }
         }
-        // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones
-        const big = !i && body && (body.match(/class="row"/g) || []).length < 4;
+        // the Tonight card's tall rows; a night with 4 or more shows keeps the short ones, and one with no show on (an
+        // "Off this week" row only) keeps them too, so its "Next new episode" row is not drawn as tonight's. A show on the
+        // air or aired still counts, so the rows keep their size all evening
+        const n = (body.match(/class="row(?: onair| aired)?"/g) || []).length, big = !i && n && n < 4;
         const look = i ? "" : tone(showsOn(d, pk7, now));
         out += `<article class="day card${i ? "" : " now"}${look ? " glow" : ""}${big ? " big" + (pk7 ? "" : " do") : ""}${i < 0 ? " past" : ""}${body ? "" : " none"}" data-date="${d}" id="n-${d}"${look ? ` style="${look}"` : ""} data-facts="day"><header><h2><span class="dn" data-fact="label">${lbl}</span>` +
-          (q ? `<span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? `<span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
+          (q ? ` <span class="quiet" data-fact="quiet">${q}</span>` : "") + (ltag ? ` <span class="live-tag" data-fact="quiet">${ltag}</span>` : "") +
           `</h2><span class="date" data-fact="date">${i ? md(d) : dmd(d)}${pk7 ? (body ? " · 6:00 AM ET" : "") : i ? "" : " · times ET"}</span>${!i && !pk7 && look ? '<span class="tp" id="tp" hidden></span>' : hol ? `<span class="tp hol">${hol}</span>` : ""}</header>${body}${extra}` +
           (look ? '<span class="tg" aria-hidden="true"></span>' : "") + `</article>` + (i ? "" : strip(t0, pk7, now, look));
       }
       return out;
     };
-    /** What is on the air right now, as one short text. When it changes, the Bravo view is redrawn. */
-    const sig = now => E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const w = wwFor(k, now); return w && w.live; }).join() + (ny(now).d > today(now) ? "|am" : "");
+    /** What is on the air right now, and how many of tonight's shows have aired, as one short text. When it changes
+        (or differs from the built page's), the Bravo view is redrawn, so "Aired" shows on a fresh load too. */
+    const sig = now => {
+      const t = today(now), w = wwFor(t, now);
+      return E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const x = wwFor(k, now); return x && x.live; }).join() +
+        (ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "");
+    };
 
     /** The weekly lineup. The Peacock view shifts every slot to the next morning and drops After Shows and seasons already streaming. */
     const lineup = (now, view) => {

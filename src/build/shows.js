@@ -61,7 +61,9 @@ const acts = h => h ? `<div class="acts">${h}</div>` : "";
 /** A next-up card, lit in the show's two colours. Only the first is shown; src/ui/show.js rolls on to the next.
     On /wwhl the guests come before the time (gf, guest first): who is on is what people open that page for (D-42). */
 function card(c, m) {
-  const roll = c.key ? ` data-key="${esc(c.key)}" data-start="${esc(c.start)}" data-end="${esc(c.end)}" data-ans="${esc(answer(c.ans))}"` : "";
+  /* data-day: when the card's TV night is over (6:00 AM ET), so an episode that has just aired stays on the card until then;
+     data-drop: when its "Peacock · Thu 6 AM" turns into Watch on Peacock. src/ui/show.js reads both. */
+  const roll = c.key ? ` data-key="${esc(c.key)}" data-start="${esc(c.start)}" data-end="${esc(c.end)}"${attr("data-day", c.day)}${attr("data-drop", c.drop)} data-ans="${esc(answer(c.ans))}"` : "";
   const t = c.when ? tile(c.key || c.start) : "", gf = m.slug === "wwhl";
   const when = c.when ? `<p class="big" data-fact="when">${whenOn(c.when, t)}</p>` : "", title = `<h2${c.tba ? ' class="tba"' : ""} data-fact="title">${titled(c.title)}</h2>`;
   return `<article class="next card${gf ? " gf" : ""}" style="${vars(m.c1, m.c2)}" data-facts="next"${roll}${c.hidden ? " hidden" : ""}>` +
@@ -76,10 +78,12 @@ function row(r, gf) {
   const roll = (r.key ? ` data-key="${esc(r.key)}"` : "") + attr("data-end", r.end) + (r.hidden ? " hidden" : "");
   const when = r.when ? `<p class="when"><span data-fact="time">${timed(r.when)}</span>${pill(r.st)}</p>` : r.st ? `<p class="when">${pill(r.st)}</p>` : "";
   const title = `<h3${r.tba ? ' class="tba"' : ""} data-fact="title">${titled(r.title)}</h3>`, pk = (r.already ? '<span class="nolink" data-fact="already">Already on Peacock</span>' : "") + peacock(r.pk);
-  const open = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>${rail(r)}<div class="bd">`;
-  if (gf) return open + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
+  const start = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>`;
+  if (gf) return start + rail(r) + `<div class="bd">` + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
     (r.meta || pk ? `<div class="ft"><span${r.meta ? ' data-fact="meta"' : ""}>${r.meta ? epPill(r.meta) : ""}</span>${acts(pk)}</div>` : "") + "</div></div>";
-  return open + when + title +
+  /* The title leads, so moving by heading lands before the date and the time, not after them (audit A11Y-23). Each part
+     has its own grid area in showpage.css (.d, .when, h3, .acts), so the tile looks exactly as before. */
+  return start + title + rail(r) + `<div class="bd">` + when +
     (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") + (r.meta ? `<p class="meta" data-fact="meta">${esc(r.meta)}</p>` : "") +
     acts(pk) + "</div></div>";
 }
@@ -92,9 +96,11 @@ const qa = (list, out) => list.length ? (out ? `<section class="blk" data-facts=
 const band = name => `<div class="band" aria-hidden="true"><svg class="spr"><symbol id="pi" viewBox="0 0 24 24"><path d="${looks.icon(name)}"/></symbol></svg>` +
   '<svg><use href="#pi"/></svg>'.repeat(7) + "</div>";
 /** The other shows' pages, in the homepage's show chips: the icon and the colour on the edge. The icons are drawn once, here,
-    and used by name. data-nosnippet keeps a row of links out of search snippets (check N22). */
+    and used by name. data-nosnippet keeps a row of links out of search snippets (check N22). The chips follow the week's
+    airing order, which reshuffles daily, so data-indexnow="skip" keeps them out of the page's fingerprint: a page's
+    sitemap date and its IndexNow ping move only when what it says changed (scripts/indexnow.py; audit SEO-04). */
 const iconOf = n => icons[n[1]] || "tv";
-const more = (title, nav) => `<section class="more" data-nosnippet data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
+const more = (title, nav) => `<section class="more" data-nosnippet data-indexnow="skip" data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
   nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav" style="${vars(n[2], n[3])}"><svg aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>${esc(n[1])}</a>`).join("") +
   `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a></p></section>`;
 const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m.updated)}</span>`;
@@ -105,9 +111,13 @@ const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (c, [bg, p]) => "#" + hex(c).map((v, i) => Math.round(v * p + hex(bg)[i] * (1 - p)).toString(16).padStart(2, "0")).join("");
 /* own: a show's own [light, dark] percents ("band" in looks.json); the page gets them as --bl and --bk */
 const tops = (c, own) => ({ topl: mix(c[0], [TOP.light[0], own ? own[0] / 100 : TOP.light[1]]), topd: mix(c[2] || c[0], [TOP.dark[0], own ? own[1] / 100 : TOP.dark[1]]) });
+/** A JSON-LD block, safe inside <script>: every "<" becomes \u003c (as home.js and extras.js do), so a synopsis or a guest
+    name holding "</script>" or "<!--" can never end the block early or swallow the page. In JSON a "<", a U+2028 and a
+    U+2029 can only sit inside a string, where the escape reads back as the same character. */
+const ldScript = b => `<script type="application/ld+json">${String(b).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}</script>`;
 const head = (m, build) => ({
   build, slug: m.slug, title: esc(m.title), desc: esc(m.desc), og: esc(m.og),
-  ld: m.ld.map(b => `<script type="application/ld+json">${b}</script>`).join("\n"),
+  ld: m.ld.map(ldScript).join("\n"),
   header: page.header({ area: "tonight", page: m.slug === "holiday-schedule" ? "holiday" : m.slug }), footer: page.footer({ at: "/" + m.slug }), updated: updated(m), answer: answer(m.ans),
 });
 
@@ -136,7 +146,9 @@ function show(m, o, srcA) {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
     top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
     notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
-      (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : ""),
+      (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : "") +
+      /* the franchise's Watch guide, when it has one (audit SEO-08): a plain note link, like the holiday one */
+      (m.guide ? `<p class="note">New to ${esc(m.guide[0])}? <a href="${esc(m.guide[1])}" data-fact="guide" data-track="nav">Where to start</a></p>` : ""),
     main: main || `<section class="blk"><div class="pad card prose"><p data-fact="none">No new episodes on the schedule right now.</p></div></section>`,
     side: m.sections.filter(s => s.side).map(section).join("") + qa(m.qa, true) + more("More Bravo Schedules", m.nav),
   }));
@@ -148,7 +160,7 @@ function holiday(m, o, srcA) {
   const chip = (n, track) => `<a class="shl" href="/${esc(n[0])}" style="${vars(n[2], n[3])}" data-fact="show" data-track="${track}"><i class="dot" aria-hidden="true"></i>${esc(n[1])}</a>`;
   const hol = h => h ? ` <span class="st hol" data-fact="hol">${esc(h)}</span>` : "";
   const day = c => c.t === "wait"
-    ? `<section class="pad card" data-facts="wait"><h2>Not listed yet <span class="soft">· <span data-fact="span">${esc(c.span)}</span></span></h2>` +
+    ? `<section class="pad card" data-facts="wait"><h2>Not listed yet${c.span ? ` <span class="soft">· <span data-fact="span">${esc(c.span)}</span></span>` : ""}</h2>` +
       c.rows.map(w => `<div class="ep hrow" id="${w.id}" data-facts="night" data-date="${w.id}"><p class="hs"><b data-fact="date">${esc(w.date)}</b>${hol(w.hol)}</p><p class="hw" data-fact="what">` +
         (w.slots.length ? "Usual: " + w.slots.map(s => `<a class="shl" href="/${esc(s[0][0])}" style="${vars(s[0][2], s[0][3])}" data-track="show_link">${esc(s[0][1])}</a> ${esc(s[1])}`).join(" · ") : "No regular shows") + "</p></div>").join("") + "</section>"
     : `<article class="pad card" id="${c.id}" data-facts="day" data-date="${c.id}"><h2><span data-fact="date">${esc(c.date)}</span>${hol(c.hol)}</h2>` +

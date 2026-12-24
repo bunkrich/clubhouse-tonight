@@ -24,17 +24,24 @@ function etDate(d) {
   return `${p.year}-${p.month}-${p.day}`;
 }
 
+// Every field that leaves this function keeps only letters, digits and . _ / - (at most 80), the same rule the counter
+// writes by since Dec 23, 2026 (audit SEC-01). Keys and summaries saved before then could hold any address anyone
+// typed; cleaned here, they can't put a quote, a comma, markup or a formula into what the Sunday stats routine reads.
+export const safe = (x) => String(x ?? "").replace(/[^A-Za-z0-9._\/-]/g, "").slice(0, 80) || "-";
+const clean = (r) => ({ event: safe(r.event), name: safe(r.name), kind: safe(r.kind), path: safe(r.path), count: Number(r.count) || 0 });
+
 export function tally(keys) {
   const counts = new Map();
   for (const k of keys) {
     const combo = k.split("/")[2];
     if (!combo) continue;
-    counts.set(combo, (counts.get(combo) || 0) + 1);
+    const [event, name, kind, path] = combo.split("|").map((x) => { try { return safe(decodeURIComponent(x)); } catch (_) { return safe(x); } });
+    const id = [event, name, kind, path].join("|");
+    const row = counts.get(id);
+    if (row) row.count++;
+    else counts.set(id, { event, name, kind, path, count: 1 });
   }
-  return [...counts].map(([combo, count]) => {
-    const [event, name, kind, path] = combo.split("|").map((x) => { try { return decodeURIComponent(x); } catch (_) { return x; } });
-    return { event, name, kind, path, count };
-  }).sort((a, b) => b.count - a.count);
+  return [...counts.values()].sort((a, b) => b.count - a.count);
 }
 
 const allKeys = async (store, prefix) => (await store.list({ prefix })).blobs.map((b) => b.key);
@@ -79,7 +86,7 @@ export default async (req) => {
     const date = k.slice(6, 16);
     if (date < from || date >= today) continue;
     const s = await store.get(k, { type: "json" });
-    if (s) out.set(date, { date, partial: false, rows: s.rows });
+    if (s) out.set(date, { date, partial: false, rows: (s.rows || []).map(clean) });
   }
   out.set(today, { date: today, partial: true, rows: tally(await allKeys(store, `hits/${today}/`)) });
 

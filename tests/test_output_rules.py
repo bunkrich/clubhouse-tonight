@@ -28,7 +28,8 @@ SKIP = {".git", "node_modules", "__pycache__", ".netlify", "prefetch", ".github"
 PROOF = {}
 IN_PHASE_1 = ["N01", "N02", "N03", "N04", "N09", "N10", "N11", "N12", "N14", "N16", "N18", "N19", "N20"]
 IN_PHASE_2 = ["N05", "N06", "N07", "N08", "N17", "N22"]   # N13's proofs are in tests/test_sw.py, N08's browser proof in tests/test_events.py
-PROVEN = sorted(IN_PHASE_1 + IN_PHASE_2)
+AFTER_CUTOVER = ["N24"]   # the audit of Dec 23, 2026 (SEC-02)
+PROVEN = sorted(IN_PHASE_1 + IN_PHASE_2 + AFTER_CUTOVER)
 
 
 def read(path):
@@ -733,6 +734,59 @@ class N18OwnHostsOnly(Base):
             self.assertEqual(re.findall(r"\.src\s*=(?!\s*[\"'`])[^;]+", js), [], f"{name} sets a .src the rule cannot read")
 
 
+class N24SafeLinks(Base):
+    """No link or source in a published page runs script (audit SEC-02, Dec 23, 2026): a javascript: link from data.js
+    shipped on the homepage and every check passed."""
+
+    def add(self, name, text):
+        return self.changed(name, lambda s: s.replace("</body>", text + "</body>", 1))
+
+    def test_a_javascript_link_on_the_homepage(self):
+        with self.add("index.html", '<a href="javascript:alert(document.domain)" data-fact="src">Source: TEST FIXTURE</a>'):
+            self.says("N24", "a Source link on the homepage was given a javascript: address", output.safe_links(self.site),
+                      'N24 index.html: <a href> starts with "javascript:", so it would run code on this site when it is tapped or loaded; every link and source must be a web address')
+
+    def test_every_disguise_a_browser_still_runs(self):
+        cases = [
+            ('<a href="  JaVaScRiPt:alert(1)">x</a>', "a", "href", "javascript"),
+            ('<a href="&#106;avascript:alert(1)">x</a>', "a", "href", "javascript"),
+            ('<a href="java&#x09;script:alert(1)">x</a>', "a", "href", "javascript"),
+            ('<a href="java\nscript:alert(1)">x</a>', "a", "href", "javascript"),
+            ("<a href='\x01javascript:alert(1)'>x</a>", "a", "href", "javascript"),
+            ("<a href=javascript:alert(1)>x</a>", "a", "href", "javascript"),
+            ('<a href="vbscript:msgbox(1)">x</a>', "a", "href", "vbscript"),
+            ('<iframe src="data:text/html,TEST FIXTURE"></iframe>', "iframe", "src", "data"),
+            ('<script src="data:text/javascript,void 0"></script>', "script", "src", "data"),
+            ('<img alt="" srcset="/a.png 1x, javascript:alert(1) 2x">', "img", "srcset", "javascript"),
+            ('<form action="javascript:alert(1)"></form>', "form", "action", "javascript"),
+            ('<button formaction="javascript:alert(1)">x</button>', "button", "formaction", "javascript"),
+            ('<svg><a xlink:href="javascript:alert(1)"><text>x</text></a></svg>', "a", "xlink:href", "javascript"),
+            ('<object data="data:text/html,TEST FIXTURE"></object>', "object", "data", "data"),
+        ]
+        for text, tag, attr, scheme in cases:
+            with self.subTest(text=text), self.add("about.html", text):
+                self.assertEqual(output.safe_links(self.site),
+                                 [f'N24 about.html: <{tag} {attr}> starts with "{scheme}:", so it would run code on this site when it is tapped or loaded; every link and source must be a web address'])
+
+    def test_pages_in_folders_too(self):
+        with self.add("extras/trips/index.html", '<a href="javascript:void(0)">TEST FIXTURE</a>'):
+            self.assertEqual(len(output.safe_links(self.site)), 1)
+
+    def test_ordinary_links_are_fine(self):
+        text = ('<a href="https://www.bravotv.com/schedule">a</a><a href="http://example.com/">b</a><a href="/rhony">c</a>'
+                '<a href="#days">d</a><a href="mailto:test@example.com">e</a><a href="tel:+15555550100">f</a>'
+                '<a href="webcal://clubhousetonight.com/calendar.ics">g</a><a href="javascript-guide.html">h</a>'
+                '<a href="/data:x">i</a><img alt="" src="/icon-192.png"><a data-fact="javascript:">j</a>')
+        with self.add("about.html", text):
+            self.assertEqual(output.safe_links(self.site), [])
+
+    def test_it_is_in_the_run(self):
+        src = read(os.path.join(ROOT, "src", "checks", "output.py"))
+        self.assertRegex(src.split("def run(build, root=None):")[1], r"\bsafe_links\b")
+        with self.add("index.html", '<a href="javascript:alert(1)">TEST FIXTURE</a>'):
+            self.assertTrue(any(m.startswith("N24 index.html: <a href>") for m in output.run(self.site, ROOT)))
+
+
 class N19Cookies(Base):
     def test_a_script_that_sets_a_cookie(self):
         with self.changed("sw.js", lambda s: s + '\ndocument.cookie = "TEST_FIXTURE=1";\n'):
@@ -1391,6 +1445,19 @@ class NetlifyRules(unittest.TestCase):
     def test_a_line_the_small_reader_cannot_read_is_an_error_not_a_guess(self):
         with self.assertRaises(ValueError):
             nr.mini_toml('[[redirects]]\n  from = ["/a", "/b"]\n')
+
+    def test_headers_and_icons_browsers_read_cleanly(self):
+        """Audit, Dec 23, 2026: Chrome warned "Unrecognized feature: 'interest-cohort'" on every page (FLoC is gone), the
+        Home Screen manifest went out as application/octet-stream, and /favicon.ico answered with the HTML 404 page."""
+        cfg = nr.load(ROOT)
+        pp = nr.headers_for(cfg, "/")["permissions-policy"]
+        self.assertNotIn("interest-cohort", pp)
+        self.assertEqual(pp, "camera=(), microphone=(), geolocation=(), payment=()")
+        self.assertEqual(nr.headers_for(cfg, "/site.webmanifest")["content-type"], "application/manifest+json")
+        for asked, icon in (("/favicon.ico", "/icon-192.png"), ("/apple-touch-icon-precomposed.png", "/apple-touch-icon.png")):
+            self.assertEqual(nr.moved(cfg, asked), icon)
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, icon.lstrip("/"))), icon)
+            self.assertFalse(os.path.exists(os.path.join(ROOT, asked.lstrip("/"))), "a file there would win over the 301")
 
     def test_addresses_and_rules(self):
         cfg = nr.load(ROOT)

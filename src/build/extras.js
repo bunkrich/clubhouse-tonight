@@ -99,7 +99,9 @@ function christmas(o) {
   const score = r => r.xs == null ? "" : `<p class="sc"><span>Christmas ${out10(r.xs)}</span> · <span>Drama ${out10(r.ds)}</span></p>`;
   const pick = r => {
     const act = r.watch ? `<div class="acts"><a class="pk pko" href="${esc(r.watch)}" aria-label="${esc(r.label)}" data-track="peacock">${PLAY}Watch on Peacock</a></div>` : "";
-    return `<article class="pick card" id="pick-${r.rank}" style="${cv(r.key)}"><span class="no" aria-hidden="true">${String(r.rank).padStart(2, "0")}</span><div class="ph">${badge(r.key)}<p class="k"><span>${esc(r.short)} · Season ${r.season}, Episode ${r.number}</span><span>First aired ${esc(r.aired_long)}</span></p></div>` +
+    /* data-facts and data-fact="show", as the homepage's rows: the site's script names the episode in a Peacock tap's
+       event ("New Jersey · Season 3, Episode 11"), not the button's own words (AN-06) */
+    return `<article class="pick card" id="pick-${r.rank}" data-facts="pick" style="${cv(r.key)}"><span class="no" aria-hidden="true">${String(r.rank).padStart(2, "0")}</span><div class="ph">${badge(r.key)}<p class="k"><span data-fact="show">${esc(r.short)} · Season ${r.season}, Episode ${r.number}</span><span>First aired ${esc(r.aired_long)}</span></p></div>` +
       `<h3>${esc(r.title)}</h3>${score(r)}<p class="blurb">${esc(r.blurb)}</p>${act}<p class="srcs">Sources: ${r.sources.map(s => `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}</a>`).join(" · ")}</p></article>`;
   };
   const row = r => `<li data-r="${r.rank}" data-x="${r.xs == null ? "" : r.xs}" data-d="${r.ds == null ? "" : r.ds}"><b>${r.rank}</b><div><h3>${esc(r.title)}</h3><p class="k">${dot(r.key)}${esc(r.short)} · S${r.season} E${r.number} · ${esc(r.holiday)} · ${r.year}</p><p>${esc(r.hook)}</p>${score(r)}</div></li>`;
@@ -136,7 +138,9 @@ function episodes(o) {
     const places = e.locations.length
       ? `<ul class="places">${e.locations.map(l => `<li><b>${t(l.name)}${st(l.status)}</b><small>${t(l.note)}</small><p class="srcs">${src(l.src)}</p></li>`).join("")}</ul>`
       : '<p class="k">No filming locations for this one: it is clips and unseen footage.</p>';
-    return `<details class="fold card epc" id="e${e.e}" data-track="section_open"><summary><b class="n">${e.e}</b><span class="w"><b>${t(e.title)}</b>${tags}<span>${esc(e.aired_fmt)} · ${esc(city(e))}</span><span class="log">${t(e.logline)}</span></span></summary><div class="in">` +
+    /* data-facts and data-fact="title": the site's script names the episode in a Peacock tap's event, as on the
+       homepage and the Christmas page, not the button's own words (AN-06) */
+    return `<details class="fold card epc" id="e${e.e}" data-track="section_open" data-facts="episode"><summary><b class="n">${e.e}</b><span class="w"><b data-fact="title">${t(e.title)}</b>${tags}<span>${esc(e.aired_fmt)} · ${esc(city(e))}</span><span class="log">${t(e.logline)}</span></span></summary><div class="in">` +
       `<div class="full"><p class="k">S${e.s} E${e.e}${KIND[e.type] ? " · " + KIND[e.type] : ""} · aired ${esc(e.aired_fmt)} · ${e.viewersM}M viewers</p>${D.iconic[e.e] ? `<p class="k">${t(D.iconic[e.e])}</p>` : ""}` +
       `<p class="acts"><a class="pk pko" href="${esc(e.peacock)}" data-track="peacock" aria-label="${e.peacockEpisode ? "Watch on Peacock: episode" : "Season on Peacock: the season of episode"} ${e.e}">${e.peacockEpisode ? PLAY + "Watch on Peacock ↗" : "Season on Peacock ↗"}</a><a class="txt" href="${esc(e.tvmaze)}">TVmaze listing ↗</a></p></div>` +
       `<div><h3>The drama</h3><p class="drama">${t(e.drama)}</p><p class="srcs">Sources: ${src(e.dramaSrc)}</p><h3>Fun facts</h3><ol class="fl">${e.facts.map(x => `<li>${t(x.text)}${st(x.status)}<p class="srcs">${src(x.src)}</p></li>`).join("")}</ol></div>` +
@@ -150,7 +154,7 @@ function episodes(o) {
     build: o.build, lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
     tiles: tile("Episodes", S.episodes, `${S.regular} + reunion + specials`) + tile("Aired", esc(S.years.replace("-", "–")), `Premiered ${esc(S.premiere_fmt)}`) +
       tile("Places", S.locations.length, "Sacramento to New York") + tile("Peak audience", `${top.viewersM}M`, `Episode ${top.e}, the finale`),
-    chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale.`, chart: svg,
+    chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale`, chart: svg,   // a heading has no full stop (DES-11)
     episodes: E.map(ep).join("\n"),
     badges: Object.keys(D.statusKey).filter(k => k !== "confirmed").map(k => `<span>${st(k, true).trim()} ${esc(D.statusKey[k])}</span>`).join(""),
     cast: esc(S.cast.join(", ")), friends: esc(S.friends.join(", ")), filmed: esc(S.filmed), peacock: esc(S.peacock),
@@ -158,15 +162,31 @@ function episodes(o) {
 }
 
 /* ----------------------------------------------------------------------------------------------------- Trip Atlas */
+/* Trip Atlas names its franchises in its own script (main's words and order, NAME in src/ui/trips.js). The chips and
+   the legend are drawn here from that same list, in the markup the script draws them with, so the page is laid out
+   before the script runs and nothing moves when it draws them again (PERF-07). */
+function tripNames() {
+  const m = /var NAME = (\{[^{}]*\});/.exec(fs.readFileSync(path.join(__dirname, "..", "ui", "trips.js"), "utf8"));
+  if (!m) throw new Error("src/ui/trips.js no longer says var NAME = {...}, so Trip Atlas's chips and legend cannot be drawn");
+  return JSON.parse(m[1].replace(/([A-Z]+):/g, '"$1":'));
+}
 function trips(o) {
-  const t = o.trips;
+  const t = o.trips, NAME = tripNames(), KEYS = Object.keys(NAME);
+  const COL = Object.fromEntries(t.keys.map(k => { const c = col(k[1]); return [k[0], c[2] ? c : c.slice(0, 2)]; }));
+  const cvt = k => { const c = COL[k] || ["#beb4da", "#574c78"]; return "--c1:" + c[0] + ";--c2:" + c[1] + (c[2] ? ";--n1:" + c[2] : ""); };   // trips.js's cv()
+  const tdot = k => `<i class="dot" style="${cvt(k)}" aria-hidden="true"></i>`;
+  /* the view the page opens in: every show, confirmed trips only (trips.js: on = every key, sure = true) */
+  const chips = `<button class="chip" type="button" data-k="*" aria-pressed="true">All shows</button>` +
+    KEYS.map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${tdot(k)}${NAME[k]}</button>`).join("");
+  const legend = "<span>Each pin wears its show's colour:</span>" + KEYS.filter(k => t.seen.includes(k)).map(k => `<span>${tdot(k)}${esc(NAME[k])}</span>`).join("") +
+    '<span><i class="lg" aria-hidden="true"></i>Town or region</span><span><i class="lg v" aria-hidden="true"></i>Named venue</span>';
   return page.fill(tpl("trips.html"), Object.assign(shell(o.build, "trips", {
     slug: "extras/trips/", title: "Real Housewives Trip Map: Every Cast Trip on One Map",
     desc: `Every Real Housewives cast trip we could pin, from Scary Island to Santorini: ${t.total} trips across ${t.shows} shows on one map, with sources, filters and charts.`,
   }), {
     trips: t.trips, shows: t.shows, countries: t.countries, pins: t.pins, venues: `${t.venues} named venues, the rest towns`,
     hidden: t.hidden ? `${t.hidden} unverified ${t.hidden === 1 ? "pin" : "pins"} hidden` : "",
-    showsjson: JSON.stringify(Object.fromEntries(t.keys.map(k => { const c = col(k[1]); return [k[0], c[2] ? c : c.slice(0, 2)]; }))).replace(/</g, "\\u003c"),
+    showsjson: JSON.stringify(COL).replace(/</g, "\\u003c"), chips, legend,
     build: o.build,
   }));
 }
@@ -232,6 +252,8 @@ function franchise(o, f) {
     rows: f.rows.map(row).join(""), stream: esc(f.stream),
     next: f.next ? esc(f.next) : "Not announced",
     next_note: f.next ? `<p class="note">${esc(f.next_when)} · from the <a href="/">Clubhouse Tonight schedule</a></p>` : '<p class="note">Nothing dated on the <a href="/">Clubhouse Tonight schedule</a> yet</p>',
+    /* the show's own schedule page, when the site has one: the two pages about one show link to each other (SEO-08) */
+    schedule: f.show_page ? `<p><a class="txt" href="${esc(f.show_page)}">${esc(f.abbr)} schedule: next episode and Peacock</a></p>` : "",
     iconic: f.iconic.length ? `<section class="band" aria-labelledby="h-ic"><div class="wrap"><h2 class="sec" id="h-ic">Iconic episodes</h2><ul class="icgrid">${f.iconic.map(icItem).join("")}</ul><p class="note"><a href="/extras/iconic/">Every iconic episode →</a></p></div></section>` : "",
     trips,
   }));

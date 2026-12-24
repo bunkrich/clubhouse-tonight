@@ -16,7 +16,7 @@
 .day>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 7px 0}
 .day h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .day .date{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-.day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px;letter-spacing:-.011em}
+.day .quiet{font-size:14px;color:var(--mute);font-weight:500;margin-left:4px;letter-spacing:-.011em}
 .day.none{padding-bottom:4px}.day.none>header{padding-bottom:12px}
 .day.now.none>header{padding-bottom:16px}                     /* a quiet Tonight card: as much room under the big word as above the date (Brent, Dec 12) */
 /* ---------- the Tonight card (Afterglow step 3, D-31; DESIGN 4.5) ----------
@@ -63,7 +63,7 @@
 .dt[aria-current]{border-color:var(--line2);background:linear-gradient(135deg,color-mix(in srgb,var(--t1) var(--tt),transparent),color-mix(in srgb,var(--t2) var(--tt),transparent)),var(--card)}
 .dt[aria-current] span{color:inherit}
 .dt[aria-current] b{font-weight:800}
-.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:10px;letter-spacing:-.011em;white-space:nowrap}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-text);margin-left:6px;letter-spacing:-.011em;white-space:nowrap}
 .live-tag::before,.pkl::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-edge)}
 /* ---------- the show row (Afterglow step 2, D-30) ----------
    time · a 3px bar in the show's colour · the name with its season pill and the episode title under it · an arrow.
@@ -255,7 +255,7 @@ span.dot{display:none}                                        /* the " · " betw
 /* the trailer link (trailer() in src/build/page.js): one quiet tile, full width, that says what it opens and where */
 .trl{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 var(--pad2);border:1px solid var(--line);border-radius:var(--r2);background:var(--track);font-size:15px;font-weight:650;text-decoration:none;transition:border-color .25s}
 .trl:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent)}
-.trl::after{content:attr(data-on) " ↗";margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
+.trl::after{content:attr(data-on) " ↗";content:attr(data-on) " ↗"/attr(data-on);margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}
 .trl .si{display:block;margin:0}
 .cal .inp{margin-top:8px}
 /* ---------- Afterglow step 7: the states (DESIGN 4.5) ----------

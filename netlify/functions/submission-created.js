@@ -13,30 +13,51 @@ const TOPICS = {
   "Something else": "✉️ Something else"
 };
 
+// Discord refuses a whole post when one part is too long: a field value over 1,024 characters, a description over 4,096,
+// or more than 6,000 in one message's embeds. The alert is then lost (the message stays in Netlify Forms). Each answer is
+// clipped to a sensible length first, and the description gets only what is left of the 6,000 (Dec 23, 2026, audit SEC-08).
+const DISCORD = { field: 1024, description: 4096, total: 6000 };
+const KEEP = { name: 100, email: 254, referrer: 300, message: 3000 };
+const TIMEOUT_MS = 5000; // a function has 10 seconds in all; a Discord that never answers must not use them up
+const FOOTER = "clubhousetonight.com contact form · full copy in Netlify Forms";
+
 const clip = (v, n) => {
   const s = String(v ?? "").trim();
   return s.length > n ? s.slice(0, n - 1) + "…" : s;
 };
+// Discord reads Markdown in a card, so "[clubhousetonight.com](https://elsewhere)" in a message would show as a link whose
+// real address is hidden. Every Markdown character a visitor typed is escaped, so the card shows exactly what was typed.
+const md = (s) => s.replace(/[\\*_~`|>#[\]()<@]/g, "\\$&");
+// Cut escaped text to n characters without leaving half an escape (a lone backslash) at the end.
+const fit = (s, n) => {
+  if (s.length <= n) return s;
+  let t = s.slice(0, Math.max(n - 1, 0));
+  if ((t.match(/\\+$/) || [""])[0].length % 2) t = t.slice(0, -1);
+  return t + "…";
+};
+const said = (v, keep, max) => fit(md(clip(v, keep)), max);
 
 function buildMessage(payload) {
   const d = payload?.data ?? {};
   const fields = [
-    ["Name", d.name],
-    ["Reply to", d.email],
-    ["Sent from", d.referrer]
+    ["Name", d.name, KEEP.name],
+    ["Reply to", d.email, KEEP.email],
+    ["Sent from", d.referrer, KEEP.referrer]
   ]
     .filter(([, v]) => String(v ?? "").trim())
-    .map(([name, v]) => ({ name, value: clip(v, 1000), inline: false }));
+    .map(([name, v, keep]) => ({ name, value: said(v, keep, DISCORD.field), inline: false }));
+  const title = clip(TOPICS[d.topic] || "✉️ New message", 256);
+  const used = title.length + FOOTER.length + fields.reduce((n, f) => n + f.name.length + f.value.length, 0);
   return {
     username: "Clubhouse Tonight",
     avatar_url: "https://clubhousetonight.com/icon-512.png",
     allowed_mentions: { parse: [] }, // a message containing @everyone must not ping anyone
     embeds: [{
-      title: clip(TOPICS[d.topic] || "✉️ New message", 250),
-      description: clip(d.message, 3500) || "(no message)",
+      title,
+      description: said(d.message, KEEP.message, Math.min(DISCORD.description, DISCORD.total - used)) || "(no message)",
       color: 0x9b59b6,
       fields,
-      footer: { text: "clubhousetonight.com contact form · full copy in Netlify Forms" },
+      footer: { text: FOOTER },
       timestamp: payload?.created_at || new Date().toISOString(),
     }],
   };
@@ -58,10 +79,11 @@ exports.handler = async (event) => {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(buildMessage(payload)),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) console.error("Discord said", res.status, await res.text());
   } catch (err) {
-    console.error("Discord post failed", err);
+    console.error("Discord post failed:", err && err.name); // never the webhook address
   }
   return { statusCode: 200, body: "ok" };
 };

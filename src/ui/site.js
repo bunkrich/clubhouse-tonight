@@ -5,7 +5,7 @@
         this file fills in the details and hands them to Umami. /?me turns the owner's own visits off.
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
      4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
-     5. the menu: hung under its button, and closed when a link in it is followed
+     5. the menu: hung under its button, and closed when a link in it is followed or the focus leaves it
    The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
@@ -107,7 +107,8 @@
   var fresh = function (v) { var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash); };
   var last = 0;
   var checkBuild = function () {
-    if (!BUILD || Date.now() - last < 60000 || loc.protocol === "file:") return;
+    // a hidden tab (or a Home Screen app in the background) waits: it looks again the moment it is shown
+    if (!BUILD || d.hidden || Date.now() - last < 60000 || loc.protocol === "file:") return;
     last = Date.now();
     fetch("/version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
       v = v.trim();
@@ -126,7 +127,8 @@
   if ("serviceWorker" in navigator && (loc.protocol === "https:" || loc.hostname === "localhost" || loc.hostname === "127.0.0.1")) {
     var had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "ct-build" && had) {
+      // a page already on that build (the version check above just moved it there) stays put: no second reload
+      if (e.data && e.data.type === "ct-build" && had && e.data.build !== BUILD) {
         try { if (sessionStorage.getItem("ctSwFor") === e.data.build) return; sessionStorage.setItem("ctSwFor", e.data.build); } catch (x) { return; }
         fresh(e.data.build);
       }
@@ -143,5 +145,7 @@
   if (nav && mb && nav.showPopover) {
     nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") nav.style.setProperty("--mr", Math.max(12, root.clientWidth - mb.getBoundingClientRect().right) + "px"); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
+    // Tab past the last link (or Shift+Tab before the first) closes it, so the open sheet never covers the control in focus (WCAG 2.4.11)
+    nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
   }
 })();

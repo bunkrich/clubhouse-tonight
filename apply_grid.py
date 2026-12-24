@@ -16,6 +16,11 @@ The undo rule: after each fix it reloads data.js, confirms that only the intende
 again. If anything else changed, or the difference is still there, it puts the file back and hands the item over.
 
 Items already rejected in checked.json "decisions" ("<key>|<kind>": reason) are left alone.
+Two plausibility guards hand items over instead of writing them (audit, Dec 23, 2026):
+  - an episode number that would leave a gap in the season, which check.js stops on (C49). Bravo lists a slot it hasn't
+    filled with a made-up number (RHOSLC S7 E50, title ".", which stopped the Dec 17 build);
+  - every time change, when 3 or more on 2 or more nights moved by the same amount, or a grid has more than 4: a reader or
+    time-zone fault is likelier than a real schedule change (DATA-03).
 A grid older than 36 hours applies nothing. A grid not read today (ET) applies nothing for tonight or tomorrow:
 those rows follow the no-fresh-grid ladder in docs/routines/daily.md.
 
@@ -40,6 +45,85 @@ NEVER_KINDS = {"extra_episode": "never deletes a row: Bravo's grid has no new ep
                "wwhl_extra": "never deletes a row: Bravo's grid has no new WWHL that night"}
 MAX_GRID_AGE_H = 36
 LOG_HEADER = ["date", "item", "kind", "from", "to", "result", "reason"]
+TIME_KINDS = ("time", "wwhl_time")
+SAME_SHIFT_ITEMS, SAME_SHIFT_NIGHTS, SAME_SHIFT_SHOWS = 3, 2, 2   # this many time changes, on this many nights, of this
+                                                                # many shows, moved by the same amount
+MAX_TIME_ITEMS = 4                          # more time changes than this in one grid
+
+
+# ---------------------------------------------------------------- plausibility guards
+
+def _shift_minutes(item):
+    """How far a time item moves the airing, in minutes (None when a side isn't a time)."""
+    try:
+        if item["kind"] == "time":
+            a, b = (dt.datetime.strptime(v, "%H:%M") for v in (item["site"], item["grid"]))
+            return (int((b - a).total_seconds() // 60) + 720) % 1440 - 720
+        a, b = (dt.datetime.strptime(v, "%Y-%m-%d %H:%M") for v in (item["site"], item["grid"]))
+        return int((b - a).total_seconds() // 60)
+    except (TypeError, ValueError):
+        return None
+
+
+def moved_together(items):
+    """Why every time change in this grid is handed over, or None when they look like real changes.
+
+    A grid whose times all moved together (an audit test moved each one 3 h earlier) was applied and published as
+    Confirmed on every page and feed. Bravo moving one night, or one show on every night it airs (up to the
+    MAX_TIME_ITEMS limit), still applies: a grid that moved as a whole moves several shows."""
+    times = [it for it in items if it["kind"] in TIME_KINDS]
+    if len(times) > MAX_TIME_ITEMS:
+        return (f"grid times moved together: {len(times)} time changes in one grid (more than {MAX_TIME_ITEMS}); "
+                "check the grid before applying")
+    nights, shows = {}, {}
+    for it in times:
+        m = _shift_minutes(it)
+        if m:
+            nights.setdefault(m, []).append(it["night"])
+            shows.setdefault(m, set()).add(it["key"].split("|")[2] if it["key"].startswith("EP|") else "WWHL")
+    for m, ns in sorted(nights.items()):
+        if len(ns) >= SAME_SHIFT_ITEMS and len(set(ns)) >= SAME_SHIFT_NIGHTS and len(shows[m]) >= SAME_SHIFT_SHOWS:
+            return (f"grid times moved together: {len(ns)} time changes on {len(set(ns))} nights all moved "
+                    f"{'+' if m > 0 else '-'}{abs(m) // 60}:{abs(m) % 60:02d}; check the grid before applying")
+    return None
+
+
+def _numbers(rows, show):
+    """{season: set of episode numbers} for one show, read the way check.js's C49 reads a label."""
+    out = {}
+    for e in rows:
+        if len(e) < 4 or e[2] != show or not isinstance(e[3], str):
+            continue
+        m = re.match(r"S(\d+) E(\d+)(?:[–-](\d+))?", e[3])
+        if m:
+            out.setdefault(int(m.group(1)), set()).update(range(int(m.group(2)), int(m.group(3) or m.group(2)) + 1))
+    return out
+
+
+def _gaps(nums):
+    a = sorted(nums)
+    return [n for n in range(a[0], a[-1]) if n not in nums] if a else []
+
+
+def new_gaps(archive, before, after, show):
+    """Season gaps (C49) the edit would open for this show: [(season, first missing, last missing)]."""
+    old, new = _numbers(archive + before, show), _numbers(archive + after, show)
+    out = []
+    for season, nums in sorted(new.items()):
+        added = sorted(set(_gaps(nums)) - set(_gaps(old.get(season, set()))))
+        if added:
+            out.append((season, added[0], added[-1]))
+    return out
+
+
+def load_archive(data_path):
+    """history.json's episodes (next to data.js), which C49 counts too. Missing or unreadable: none."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(data_path)), "history.json"), encoding="utf-8") as f:
+            eps = json.load(f).get("episodes", [])
+        return [e for e in eps if isinstance(e, list)]
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 # ---------------------------------------------------------------- reading the file as text
@@ -105,9 +189,27 @@ class Skip(Exception):
 NO_NUMBER = "Bravo's grid has no WWHL episode number: never writes an empty one (the build would stop)"
 
 
-def _runtime_field(runtime, default):
-    """The runtime to write in a new row, or None to leave the field out (it's the default, or the grid doesn't say)."""
-    return None if runtime in (None, default) else runtime
+# The runtimes check.js accepts in data.js (src/checks/data_rules.js: C31 for EPISODES, C30 for WWHL airings). A runtime
+# outside them would stop the build, so it is never written (DATA-01: a slot that crossed midnight came through as
+# -1410 minutes, was applied, and the build stopped). reconcile.py already treats a grid runtime outside 10-300 as unknown.
+RUNTIME_RULE = {"EP": (15, 240), "WWHL": (10, 180)}
+
+
+def _allowed(runtime, kind):
+    lo, hi = RUNTIME_RULE[kind]
+    return isinstance(runtime, int) and not isinstance(runtime, bool) and lo <= runtime <= hi
+
+
+def _runtime_field(runtime, default, kind):
+    """The runtime to write in a new row, or None to leave the field out: it's the default, the grid doesn't say, or
+    it is a number check.js would stop on (then the runtime counts as unknown and the row keeps the default)."""
+    return None if runtime in (None, default) or not _allowed(runtime, kind) else runtime
+
+
+def _check_runtime(g, kind, rule):
+    if not _allowed(g, kind):
+        lo, hi = RUNTIME_RULE[kind]
+        raise Skip(f"runtime {g} is outside the {lo}-{hi} minutes check.js accepts ({rule}): never written; check the grid")
 
 
 def _label_parts(label):
@@ -132,6 +234,7 @@ def edit_episode(lines, item, data):
     if kind == "time":
         new[1] = g
     elif kind == "runtime":
+        _check_runtime(g, "EP", "C31")
         if g == reconcile.DEFAULT_RUNTIME:
             if len(new) > 8:
                 new = new[:8]
@@ -177,7 +280,7 @@ def add_episode(lines, item, data):
         raise Skip("the grid row has no time")
     label = f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else "")
     row = [night, g["time"], show, label, "ok", ""]
-    if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
+    if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME, "EP"):
         row += [None, "", g["runtime"]]
     a, b = _block(lines, "const EPISODES = [")
     # keep the list in (date, time) order: insert after the last row that sorts before or with the new one
@@ -216,6 +319,7 @@ def edit_airing(lines, item, data):
     elif kind == "wwhl_time":
         new[1] = g
     elif kind == "wwhl_runtime":
+        _check_runtime(g, "WWHL", "C30")
         if g == reconcile.WWHL_DEFAULT_RUNTIME:
             new = new[:3]
         elif len(new) > 3:
@@ -236,7 +340,7 @@ def add_airing(lines, item, data):
     g = item["grid"]
     if g["episode"] is None:
         raise Skip(NO_NUMBER)
-    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
+    val = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME, "WWHL") else [])
     entry = f'"{night}":' + _air_text(val)
     a, b = _airings_range(lines)
     key_re = re.compile(r'"(\d{4}-\d{2}-\d{2})":\[[^\]]*\]')
@@ -295,11 +399,11 @@ def expected_change(before, item):
     elif kind == "missing_episode":
         show = item["key"].split("|", 2)[2]
         row = [night, g["time"], show, f"S{g['season']} E{g['episode']}" + (f" · {g['title']}" if g.get("title") else ""), "ok", ""]
-        if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME):
+        if _runtime_field(g["runtime"], reconcile.DEFAULT_RUNTIME, "EP"):
             row += [None, "", g["runtime"]]
         d["EPISODES"].append(row)
     elif kind == "wwhl_missing":
-        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME) else [])
+        d["WWHL"]["airings"][night] = [g["episode"], g["airtime"], "ok"] + ([g["runtime"]] if _runtime_field(g["runtime"], reconcile.WWHL_DEFAULT_RUNTIME, "WWHL") else [])
     else:
         a = d["WWHL"]["airings"][night]
         if kind == "wwhl_number":
@@ -374,6 +478,8 @@ def run(grid, data_path, checked, today, now, dry_run=False):
 
     full_before, data = load_text(text)
     diff = reconcile.reconcile(grid, data, today)
+    archive = load_archive(data_path)
+    together = moved_together([it for it in diff["items"] if not decisions.get(f"{it['key']}|{it['kind']}")])
     for item in diff["items"]:
         kind = item["kind"]
         frm, to = item["site"], item["grid"]
@@ -386,6 +492,9 @@ def run(grid, data_path, checked, today, now, dry_run=False):
             continue
         if kind not in APPLY_KINDS:
             log(item, "handed_over", f"unknown kind {kind}", frm, to)
+            continue
+        if together and kind in TIME_KINDS:
+            log(item, "handed_over", together, frm, to)
             continue
         if item["tonight_or_tomorrow"] and not read_today:
             log(item, "handed_over", "tonight/tomorrow and the grid wasn't read today: follow the no-fresh-grid ladder", frm, to)
@@ -409,6 +518,16 @@ def run(grid, data_path, checked, today, now, dry_run=False):
             log(item, "undone", "more than the intended field changed; put back", frm, to)
             full_before, data = load_text(text)
             continue
+        if kind in ("episode_number", "missing_episode"):
+            show = item["key"].split("|", 2)[2]
+            gaps = new_gaps(archive, data["EPISODES"], data_after["EPISODES"], show)
+            if gaps:
+                where = ", ".join(f"S{s} E{a}" + (f"–E{b}" if b != a else "") for s, a, b in gaps)
+                log(item, "handed_over", f"the grid's number would leave {where} missing, which check.js stops on (C49). "
+                    "Bravo lists a slot it hasn't filled with a made-up number (RHOSLC S7 E50 on Dec 17): never written; "
+                    "keep the site's row and check the next grid", frm, to)
+                full_before, data = load_text(text)
+                continue
         again = reconcile.reconcile(grid, data_after, today)
         if any(it["key"] == item["key"] and it["kind"] == kind for it in again["items"]):
             log(item, "undone", "the difference was still there after the fix; put back", frm, to)

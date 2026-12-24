@@ -1,5 +1,5 @@
 "use strict";
-/* The data rules, C01 to C69: each one shown failing on purpose (PLAN 5.1, Phase 1).
+/* The data rules, C01 to C70: each one shown failing on purpose (PLAN 5.1, Phase 1).
 
    Every case below starts from a real day (tests/fixtures/day-dec08, the site's data on Dec 8, 2026, which passes),
    breaks ONE thing, and then requires three things:
@@ -9,6 +9,8 @@
         the same bytes and exit the same way on that broken data, as two real processes under the same frozen clock.
 
    Rows a case invents are named "TEST FIXTURE" and never reach the site.
+   C70 is new in v2 (audit SEC-02, Dec 23, 2026): v1 had no such rule, so for its cases v1 must pass the same data and
+   the new check.js must print C70's message after everything v1 would print (NEW_IN_V2 below).
 
    Run:  node --test tests/js/        (tests/test_data_rules.py runs the same thing inside the Python test run)
    It also writes .parity/proof-data-rules.md, the table that goes in the pull request. */
@@ -200,7 +202,21 @@ const CASES = [
     null],
   ["C69", "Bravo's grid file is not JSON", s => { s.grid = "{ not json"; },
     null],
+  ["C70", "a RADAR source link is a javascript: address (it would run on a tap)", s => { s.data.RADAR[0][3] = "javascript:alert(document.domain)"; },
+    [`RADAR[0] "RHOBH S16": link "javascript:alert(document.domain)" must be a web address starting with https:// or http://`]],
+  ["C70", "a trailer link is a data: address", s => { s.data.TRAILERS.RHONY = "data:text/html,<script>alert(1)</script>"; },
+    [`TRAILERS["RHONY"]: link "data:text/html,<script>alert(1)</script>" must be a web address starting with https:// or http://`]],
+  ["C70", "a reunion source link hides javascript: behind a space and capitals", s => { s.data.REUNIONS[0][4] = " JaVaScRiPt:alert(1)"; },
+    [`REUNIONS[0] RHONY: link " JaVaScRiPt:alert(1)" must be a web address starting with https:// or http://`]],
+  ["C70", "an event, a change and a source each carry a bad link", s => { s.data.EVENTS[0][4] = "vbscript:msgbox(1)"; s.data.CHANGES[0][3] = "//evil.example/x"; s.data.SOURCES[0][1] = 'https://www.bravotv.com/" onclick="alert(1)'; },
+    [`EVENTS[0] "Watch Party by Bravo, NYC": link "vbscript:msgbox(1)" must be a web address starting with https:// or http://`,
+     `CHANGES[0] (Dec 7): link "//evil.example/x" must be a web address starting with https:// or http://`,
+     `SOURCES[0] "Bravo: Winter 2026 schedule": link "https://www.bravotv.com/" onclick="alert(1)" must be a web address starting with https:// or http://`]],
+  ["C70", "an After Show's watch link is a javascript: address", s => { s.data.AFTERSHOWS[0].url = "javascript:void(0)"; },
+    [`AFTERSHOWS "RHONY After Show S16": url: link "javascript:void(0)" must be a web address starting with https:// or http://`]],
 ];
+/* Rules v1 never had: v1 passes their cases, and the new check.js adds their messages last. */
+const NEW_IN_V2 = new Set(["C70"]);
 
 /* Cases that must PASS: the other side of a rule, so a port that became stricter than v1 is caught too. */
 const QUIET = [
@@ -215,6 +231,7 @@ const QUIET = [
   ["C07", "UPDATED is yesterday (allowed until the morning run)", s => { s.data.UPDATED = "2026-12-07"; }],
   ["C09", "LISTED_THROUGH covers exactly 7 nights", s => { s.data.LISTED_THROUGH = "2026-12-14"; drop(s, "RHONY", "2026-12-15"); s.data.EPISODES = s.data.EPISODES.filter(e => e[0] <= "2026-12-14" || e[0] > "2026-12-21"); }],
   ["C19", "a WWHL airing at 3:30 AM the next morning belongs to its night", s => { s.data.WWHL.airings["2026-12-07"][1] = "2026-12-08 05:59"; }],
+  ["C70", "plain http links and empty links are fine", s => { s.data.SOURCES[0][1] = "http://www.bravotv.com/schedule"; s.data.REUNIONS[0][4] = ""; s.data.AFTERSHOWS[0].url = null; }],
 ];
 
 /* ---------- running a case inside this process ---------- */
@@ -282,11 +299,11 @@ test("the starting day passes every rule, in v1 and in v2", async () => {
   assert.deepEqual(v1, v2);
 });
 
-test("every rule C01 to C69 has a failing-on-purpose case, and no case names an unknown rule", () => {
+test("every rule C01 to C70 has a failing-on-purpose case, and no case names an unknown rule", () => {
   const have = new Set(CASES.map(c => c[0]));
   assert.deepEqual(rules.IDS.filter(id => !have.has(id)), [], "rules with no test");
   assert.deepEqual([...have].filter(id => !rules.IDS.includes(id)), [], "tests for rules that don't exist");
-  assert.equal(rules.IDS.length, 69);
+  assert.equal(rules.IDS.length, 70);
 });
 
 test("each rule fails on purpose with v1's exact message", { concurrency: 8 }, async (t) => {
@@ -309,7 +326,10 @@ test("each rule fails on purpose with v1's exact message", { concurrency: 8 }, a
     assert.ok(v2.err.includes("FRESHNESS CHECK FAILED:\n- "), v2.err.slice(0, 80));   // a crashing reconcile.py writes its own line first
     if (want) for (const m of want) assert.ok(v2.err.split("\n").includes("- " + m), `check.js did not print: ${m}`);
     else assert.match(v2.err, /^- grid comparison \(reconcile\.py\) failed: \S/m);
-    assert.deepEqual(v2, v1, "v1's check.js and the new check.js must print the same thing");
+    if (NEW_IN_V2.has(id)) {
+      assert.deepEqual(v1, { code: 0, out: "freshness check ok\n", err: "" }, "v1 had no such rule, so it let this through");
+      assert.deepEqual(v2.err.trim().split("\n").slice(1), want.map(m => "- " + m), "only the new rule's messages");
+    } else assert.deepEqual(v2, v1, "v1's check.js and the new check.js must print the same thing");
     proof[i] = [id, what, mine[0], also];
   })));
 });
@@ -348,7 +368,7 @@ test.after(() => {
   if (proof.filter(Boolean).length !== CASES.length) return;   // only write the table from a full, passing run
   const cell = x => String(x).replace(/\|/g, "\\|");
   const rows = proof.map(([id, what, msg, also]) => `| ${id} | ${cell(what)} | \`${cell(msg.replace(/\/[^\s:]*ct-rules-[^\s/]*\//g, "<folder>/"))}\`${also.length ? ` (also trips ${also.join(", ")})` : ""} |`);
-  const text = `# Data rules C01 to C69, each failing on purpose\n\nStarting day: the site's data on Dec 8, 2026 (it passes). Each row breaks one thing. v1's check.js and the new check.js printed the same bytes for every row.\n\n| Rule | What was broken on purpose | What the check said |\n|---|---|---|\n${rows.join("\n")}\n\n${QUIET.length} more cases check the other side (the rule stays quiet when it should), also identical to v1.\n`;
+  const text = `# Data rules C01 to C70, each failing on purpose\n\nStarting day: the site's data on Dec 8, 2026 (it passes). Each row breaks one thing. v1's check.js and the new check.js printed the same bytes for every row, except the rules new in v2 (${[...NEW_IN_V2].join(", ")}), which v1 let through.\n\n| Rule | What was broken on purpose | What the check said |\n|---|---|---|\n${rows.join("\n")}\n\n${QUIET.length} more cases check the other side (the rule stays quiet when it should), also identical to v1.\n`;
   fs.mkdirSync(path.join(ROOT, ".parity"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, ".parity", "proof-data-rules.md"), text);
 });

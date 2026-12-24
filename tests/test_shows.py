@@ -17,6 +17,7 @@ The browser tests need headless Chrome; without one they are skipped (the CI wor
 import contextlib
 import datetime as dt
 import gzip
+import html
 import json
 import os
 import random
@@ -146,6 +147,87 @@ class Starting(Site):
             self.assertNotIn("<style", raw, f"{f}: its look comes from the shared stylesheet")
             self.assertEqual(re.findall(r"<script(?![^>]*(?:src=|ld\+json|speculationrules))[^>]*>", raw), [], f"{f}: no inline script")
 
+    def test_the_heads_give_the_share_image_and_the_home_screen_name_as_the_homepage_does(self):
+        """SEO-12, AN-13, AN-09: the share image's size and alt, large image previews, and "Clubhouse" as the Home Screen
+        name (a show page used to offer its whole <title>). The same tags, word for word, as the homepage's head."""
+        home = self.page("index.html")
+        alt = re.search(r'<meta property="og:image:alt" content="[^"]+">', home).group(0)
+        for tag in ('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', alt,
+                    '<meta name="robots" content="max-image-preview:large">', '<meta name="apple-mobile-web-app-title" content="Clubhouse">'):
+            self.assertIn(tag, home)
+            for f, _ in output.show_pages(self.site):
+                head = self.page(f).split("</head>")[0]
+                self.assertEqual(head.count(tag), 1, f"{f}: {tag}")
+                self.assertNotIn("noindex", head, f)
+
+    def test_llms_txt_names_the_usual_nights_the_holiday_page_and_extras(self):
+        """SEO-14: llms.txt listed the show pages with no usual night, and left out /holiday-schedule and every Extras page.
+        Everything it adds is already on the site: the weekly lineup, and pages the sitemap lists."""
+        txt = self.page("llms.txt")
+        self.assertIn("- [The Real Housewives of New York City](https://clubhousetonight.com/rhony): usually Tuesdays at 8:00 PM ET on Bravo; air times, Peacock drops and episode details", txt)
+        self.assertIn("- [Watch What Happens Live with Andy Cohen](https://clubhousetonight.com/wwhl): air times, Peacock drops and episode details", txt, "no usual night where the lineup has none")
+        self.assertIn("](https://clubhousetonight.com/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3", txt)
+        self.assertIn("\n## Clubhouse Extras\n", txt)
+        pages = set(re.findall(r"<loc>https://clubhousetonight\.com(/[^<]*)</loc>", self.page("sitemap.xml")))
+        linked = {p for p in re.findall(r"\]\(https://clubhousetonight\.com(/[^)]*)\)", txt) if not re.search(r"\.[a-z]+$", p)}
+        self.assertEqual(linked - pages, set(), "every page llms.txt links to is a page in the sitemap")
+        self.assertEqual({p for p in pages if p.startswith("/extras/")} - linked, set(), "and every Extras page is there")
+
+    def test_tonight_txt_says_a_premiere_s_time_once(self):
+        """Audit P2-06: "9:00 PM ET  Wife Swap ... S2 · 9:00 PM · two-episode premiere" said the time twice, the second
+        time without ET. The line's own date and time come first, so the "when" words drop a leading time."""
+        txt = self.page("tonight.txt")
+        lines = txt.split("UPCOMING PREMIERES\n", 1)[1].split("\n\n", 1)[0].splitlines()
+        self.assertTrue(lines, "the fixture day has upcoming premieres")
+        for line in lines:
+            m = re.match(r"^  .*?, (\d{1,2}:\d{2} [AP]M) ET  ", line)
+            if m:
+                self.assertNotIn(" · " + m.group(1), line, line)
+        self.assertTrue(any("two-episode premiere" in x for x in lines), "the rest of the words stay")
+
+    def test_the_holiday_page_s_usual_times_say_et_and_the_developers_chips_do_not_move_its_date(self):
+        """Times are written "8:00 PM ET" (CLAUDE.md); the holiday page's waiting nights said "Usual: RHONY 8:00 PM". And the
+        weekly chips on /developers reshuffle like a show page's (SEO-04), so they are skipped for the sitemap date and IndexNow."""
+        usual = re.findall(r"Usual: (.*?)</p>", self.page("holiday-schedule.html"))
+        for line in usual:
+            for t12 in re.findall(r"\d{1,2}:\d{2} [AP]M(?: ET)?", line):
+                self.assertTrue(t12.endswith(" ET"), line)
+        self.assertIn('<div class="chips" data-indexnow="skip">', self.page("developers.html"))
+
+    def test_the_developers_quick_start_runs_against_the_feed(self):
+        """Audit P2-04: the Quick start looked up the fixed date "2026-11-30" and threw once the feed moved on. It now
+        works out tonight's TV night in New York (6 AM rollover) and finds it in schedule.json."""
+        page = self.page("developers.html")
+        code = html.unescape(re.search(r'id="example">.*?<pre[^>]*><code>(.*?)</code></pre>', page, re.S).group(1))
+        feed = self.page("schedule.json")
+        for clock in ("15:00", "23:30"):   # the fixture day, Tue Dec 8: afternoon, and late in the same TV night
+            ms = int(subprocess.run(["node", "-e", "process.stdout.write(String(Date.parse(process.argv[1])))", "2026-12-08T%s:00-05:00" % clock],
+                                    capture_output=True, text=True).stdout)
+            run = ("Date.now = () => %d; globalThis.fetch = async () => ({ json: async () => (%s) });\n(async () => {\n%s\n})()"
+                   ".catch(e => { console.error(String(e)); process.exit(1); });") % (ms, feed, code)
+            r = subprocess.run(["node", "-"], input=run, capture_output=True, text=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr[-400:])
+            self.assertIn("RHONY", r.stdout, clock)
+
+    def test_a_show_page_links_to_its_franchise_s_watch_guide(self):
+        """SEO-08: /rhony and /extras/watch/rhony/ are about one series but did not link to each other. A show's page whose
+        address is a franchise in data/extras/franchises.json links to that franchise's guide, once, as a plain note link
+        in the top notes; WWHL and the shows with no guide link to none."""
+        with open(os.path.join(self.site, "data", "extras", "franchises.json"), encoding="utf-8") as f:
+            abbr = {x["key"]: x["abbr"] for x in json.load(f)["franchises"]}
+        linked = []
+        for f, kind in output.show_pages(self.site):
+            raw, sl = self.page(f), f[:-len(".html")]
+            guides = re.findall(r'href="(/extras/watch/[^"]*)"', raw.split('<div class="wrap cols">')[0].split('<main id="main">')[1])
+            if kind == "show" and sl in abbr:
+                linked.append(sl)
+                self.assertEqual(guides, [f"/extras/watch/{sl}/"], f)
+                self.assertIn(f'<p class="note">New to {abbr[sl]}? <a href="/extras/watch/{sl}/" data-fact="guide" data-track="nav">Where to start</a></p>', raw)
+                self.assertTrue(os.path.isfile(os.path.join(self.site, "extras", "watch", sl, "index.html")), f"{f}: the guide it links to is built")
+            else:
+                self.assertEqual(guides, [], f)
+        self.assertEqual(sorted(linked), ["rhonj", "rhony", "rhop", "rhoslc"])
+
     def test_the_calendar_link_and_the_feeds_are_untouched(self):
         """Phase 3A changes pages only. main's feeds for this day are byte for byte what parity compares; here, the plain facts."""
         feed = json.loads(self.page("schedule.json"))
@@ -227,6 +309,38 @@ class N05JsonLd(Site):
                       r"^N05 rhony\.html: the FAQPage JSON-LD answers .*, and the page's Quick Answers do not say that$")
             self.says("N05", "(the same change, seen from the page's side)", said, r"^N05 rhony\.html: Quick Answers asks .* and the FAQPage JSON-LD does not carry that question with that answer$")
             self.assertEqual(len(said), 2)
+
+    def test_the_tvseries_block_claims_only_what_the_data_says(self):
+        """SEO-09: every show page called Bravo the production company. Bravo airs these shows; it does not make them, and
+        each episode already says it was published on Bravo. One @id per series lets another page name the same one."""
+        seen = 0
+        for f, kind in output.show_pages(self.site):
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(f), re.S):
+                d = json.loads(b)
+                if d.get("@type") == "TVSeries":
+                    self.assertNotIn("productionCompany", d, f)
+                    self.assertEqual(d["@id"], d["url"] + "#series", f)
+                    seen += 1
+        self.assertEqual(seen, 9)
+
+    def test_episodes_aired_out_of_order_are_both_in_the_json_ld(self):
+        """DATA-10: Bravo aired Wife Swap S2's premiere as "S2 E2–1"; range(2, 2) dropped both episodes from the JSON-LD."""
+        got = showpages.ld_episodes([["2026-12-30", "21:00", "Wife Swap: RH Edition", "S2 E2–1 · Mommy Cheerest / Nine Kids", "ok", "TEST FIXTURE"]])
+        self.assertEqual([(e["partOfSeason"]["seasonNumber"], e["episodeNumber"]) for e in got], [(2, 1), (2, 2)])
+        self.assertEqual(got[0]["releasedEvent"]["startDate"], "2026-12-30T21:00:00-05:00")
+        self.assertNotIn("name", got[0], "a two-episode row has one combined title, so neither episode gets it")
+        one = showpages.ld_episodes([["2026-12-16", "20:00", "RHONY", "S16 E14 · A Title", "ok", "Words."]])
+        self.assertEqual((one[0]["episodeNumber"], one[0]["name"], one[0]["description"]), (14, "A Title", "Words."))
+
+    def test_no_json_ld_block_holds_a_raw_lt(self):
+        """SEC-04: every JSON-LD block the build writes is safe inside <script> and still valid JSON."""
+        seen = 0
+        for f, _ in output.show_pages(self.site):
+            for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page(f), re.S):
+                self.assertNotIn("<", b, f)
+                json.loads(b)
+                seen += 1
+        self.assertGreater(seen, 20)
 
     def test_json_ld_that_is_not_json(self):
         with self.changed("rhoslc.html", self.swap('<script type="application/ld+json">{', '<script type="application/ld+json">{,')):
@@ -383,6 +497,70 @@ class Builder(Site):
         self.assertRegex(page, r'<div class="ep dr" data-facts="ep" data-key="2026-12-15" data-end="2026-12-15T21:00:00-05:00" hidden>')
         self.assertIn('<section class="blk roll" data-facts="coming"><h2 class="sh" data-fact="h2">', page)   # a plain heading over the tiles (Afterglow step 6)
 
+    def test_json_ld_cannot_end_its_script_block_early(self):
+        """SEC-04: a synopsis holding "</script>" ended the block early, and "<!--<script>" swallowed the rest of the page
+        (no main, no heading, no footer) while the build passed. Every "<" in a JSON-LD block is now written as \\u003c,
+        and the block still reads back as exactly the same JSON."""
+        hostile = {"@context": "https://schema.org", "@type": "TVSeries", "name": "Test", "episode": [
+            {"@type": "TVEpisode", "description": "</script><!--<script> & \u2028 \u2029 <img src=x onerror=alert(1)>"}]}
+        for block in (json.dumps(hostile), json.dumps(hostile, ensure_ascii=False)):   # as showpages.py and holiday.py write it, and the worst case
+            page = render([model(ld=[block])])[0]["test-show.html"]
+            found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertEqual(len(found), 1)
+            self.assertNotIn("<", found[0])
+            self.assertNotIn("\u2028", found[0])
+            self.assertEqual(json.loads(found[0]), hostile)
+            head = page[:page.index("</head>")]
+            self.assertNotIn("<!--", head)
+            self.assertEqual(head.count("<script"), head.count("</script>"), "every script in the head is closed by its own end tag")
+            self.assertLess(page.index("</head>"), page.index('<main id="main">'))
+
+    def test_the_chip_row_does_not_count_as_a_change(self):
+        """SEO-04: the other shows' chips follow the week's airing order, which reshuffles daily. A page whose words did not
+        change keeps its fingerprint (scripts/indexnow.py), so its sitemap <lastmod> and its IndexNow ping stay put."""
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import indexnow
+        nav = [["rhony", "RHONY", "#ff2d55", "#a3001f"], ["rhoslc", "RHOSLC", "#ff2d55", "#a3001f"], ["wwhl", "WWHL", "#ff2d55", "#a3001f"]]
+        a, b = (render([model(nav=n)])[0]["test-show.html"] for n in (nav, nav[::-1]))
+        self.assertNotEqual(a, b)
+        self.assertEqual(indexnow.fingerprint(a), indexnow.fingerprint(b))
+        c = render([model(nav=nav, ans=["Next new episode: Tue, Dec 22", " on Bravo."])])[0]["test-show.html"]
+        self.assertNotEqual(indexnow.fingerprint(a), indexnow.fingerprint(c), "a real change still counts")
+        for f, _ in output.show_pages(self.site):
+            self.assertIn('<section class="more" data-nosnippet data-indexnow="skip" ', self.page(f), f)
+
+    def test_a_holiday_night_waiting_alone_is_not_dated_twice(self):
+        """DES-19: the holiday page's card for one night still waiting on listings read "Not listed yet · Sun, Jan 3" over a
+        line that said "Sun, Jan 3" again. A run of nights keeps its span in the heading; one night alone has none."""
+        import holiday, showpages
+        from unittest import mock
+        grid = [["Wed", [["20:00", "Early", "S1", ""]]]]
+        chip = lambda show, *words: [show.lower(), show, "#ff2d55", "#a3001f"]
+        def page(listed):
+            c = {"EPISODES": [["2026-12-23", "20:00", "Early", "S1 E2", "ok", ""]], "GRID": grid, "SKIPS": [], "LISTED_THROUGH": listed,
+                 "FULL": {}, "UPDATED": "2026-12-13", "WWHL": {"airings": {}, "off": [], "guests": {}}}
+            with mock.patch.object(showpages, "today_ny", lambda: dt.date(2026, 12, 13)):
+                m = holiday.build(c, showpages, [], chip)
+            pages, err = render([m])
+            self.assertIsNotNone(pages, err)
+            return re.findall(r'<section class="pad card" data-facts="wait"><h2>(.*?)</h2>', pages["holiday-schedule.html"])
+        self.assertEqual(page("2026-12-31"), ['Not listed yet <span class="soft">· <span data-fact="span">Fri, Jan 1 – Sun, Jan 3</span></span>'])
+        self.assertEqual(page("2027-01-02"), ["Not listed yet"])
+
+    def test_a_list_row_s_heading_comes_before_its_date_and_time(self):
+        """A11Y-23: a row wrote its date and time before its <h3>, so moving by heading landed after them. The title leads
+        now. Each part has its own grid area in showpage.css, so the tile looks the same (a screenshot of /rhony, /rhoslc and
+        /southern-charm at 390 and 1180 px matched the old one pixel for pixel, apart from the glass's own noise)."""
+        page = render([model()])[0]["test-show.html"]
+        row = re.search(r'<div class="ep dr" data-facts="ep"[^>]*>(.*?)</div></div>', page).group(1)
+        self.assertTrue(row.startswith('<h3 data-fact="title">'), row)
+        self.assertLess(row.index('<p class="d" data-fact="date">'), row.index('<p class="when">'))
+        css = read(os.path.join(ROOT, "src", "ui", "showpage.css"))
+        for sel, area in ((".ep .d", "1/1/3/2"), (".ep .when", "1/3/2/4"), (".ep.dr h3", "2/3/3/5"), (".ep.dr .acts", "1/4/2/5")):
+            self.assertRegex(css, r"(?:^|[}\s])" + re.escape(sel) + r"\{grid-area:" + re.escape(area), f"{sel} keeps its own grid area, so the order in the page cannot move it")
+        wwhl = render([model(slug="wwhl")])[0]["wwhl.html"]
+        self.assertRegex(wwhl, r'<div class="ep dr gf" data-facts="ep"[^>]*><p class="d" data-fact="date">.*?</p><div class="bd"><h3 ', "WWHL's tiles are one block beside the date, as before")
+
     def test_a_page_with_no_cards_says_so_and_needs_no_rollover(self):
         page = render([model(cards=[], sections=[])])[0]["test-show.html"]
         self.assertIn('data-fact="none">No new episodes on the schedule right now.</p>', page)
@@ -436,6 +614,27 @@ def as_home(site, page):
 
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class LeftOpen(Site):
+    """/rhony opened at 9:15 PM, while RHONY is on, and left open until 10:00 PM. It reads as the page opened at 10:00 PM
+    does (Rollover): a page left open said "Aired tonight" and a fresh one "Tonight's new episode" (review of the audit)."""
+
+    def test_after_on_now_the_card_goes_back_to_its_own_label(self):
+        at = (dt.datetime.fromisoformat(NOW) + dt.timedelta(minutes=375)).isoformat()
+        label = "function label(){return d.querySelector('.next:not([hidden]) [data-fact=\"label\"]').textContent}"
+        plan = """[
+  ["on", function(){}, function(){return label()}],
+  ["later", function(){var t=Date.now()+45*6e4;Date.now=function(){return t};d.dispatchEvent(new Event("visibilitychange"))}, function(){return label()+" | "+d.getElementById("ans").textContent}]
+]"""
+        folder = as_home(S["site"], "rhony.html")
+        try:
+            got = draw.notes(draw.draw(folder, at, start="/", taps=draw.steps(plan, before=label, real=True), real=30))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+        self.assertEqual(got["on"], "On now")
+        self.assertEqual(got["later"], "Tonight's new episode | New episode aired tonight at 8:00 PM ET on Bravo · streaming on Peacock tomorrow at 6 AM.")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class Taps(Site):
     """One visit to /rhony, one tap of each kind."""
 
@@ -484,7 +683,7 @@ class Taps(Site):
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class Rollover(Site):
     """/rhony and /wwhl opened at four moments. RHONY airs Tue Dec 8, 8:00 to 9:30 PM ET; its next episode is Dec 15."""
-    AT = {"3:00 PM": 0, "9:15 PM": 375, "the next evening": 30 * 60, "60 days on": 60 * 24 * 60}
+    AT = {"3:00 PM": 0, "9:15 PM": 375, "10:00 PM": 420, "4:30 AM": 810, "the next evening": 30 * 60, "60 days on": 60 * 24 * 60}
 
     @classmethod
     def setUpClass(cls):
@@ -510,6 +709,25 @@ class Rollover(Site):
         self.assertEqual(self.get("9:15 PM", r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"])
         self.assertEqual(self.get("9:15 PM", "answer"), ["On now: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."])
 
+    def test_once_it_has_aired_it_keeps_the_card_until_its_night_is_over(self):
+        """Audit UX-01 and EXP-06 (Dec 23, 2026): the episode that had just aired vanished at the end of the airing (it is on
+        no list until the next morning's build), so from 9:30 PM to 6:15 AM the page never named it or its Peacock time.
+        It now keeps the card until 6:00 AM ET. "Tonight's new episode" stays true; the answer says it aired, in words as
+        long as before, so the page does not move (PERF-02); Coming Up still shows the next one."""
+        for when in ("10:00 PM", "4:30 AM"):
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"], when)
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/label"), ["Tonight's new episode"], when)
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/pk"), ["Wed 6 AM"], when)
+            self.assertEqual(self.get(when, "answer"), ["New episode aired tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."], when)
+            self.assertEqual(self.get(when, r"coming\[1\]/ep\[[^\]]+\]/title"), ["S16 E14"], when)
+
+    def test_wwhl_keeps_the_night_that_just_aired_until_6_am(self):
+        """The Tue Dec 8 WWHL airs Wed 3:30 to 4:00 AM: at 4:30 AM it is still the card, and the list does not repeat it."""
+        self.assertEqual(self.get("4:30 AM", r"next\[[^\]]+\]/title", "wwhl"), ["Jessel Taank & Devyn Simone"])
+        self.assertEqual(self.get("4:30 AM", r"next\[[^\]]+\]/label", "wwhl"), ["Tonight's episode"])
+        self.assertTrue(self.get("4:30 AM", "answer", "wwhl")[0].startswith("WWHL aired late Tue night, Wed 3:30 AM · guests Jessel Taank & Devyn Simone"))
+        self.assertNotIn("Jessel Taank & Devyn Simone", self.get("4:30 AM", r"nights\[1\]/ep\[[^\]]+\]/title", "wwhl"))
+
     def test_once_it_has_aired_the_next_episode_is_the_card_and_the_list_does_not_repeat_it(self):
         self.assertEqual(self.get("the next evening", r"next\[[^\]]+\]/label"), ["Next new episode"])
         self.assertEqual(self.get("the next evening", r"next\[[^\]]+\]/title"), ["S16 E14"])
@@ -520,6 +738,7 @@ class Rollover(Site):
         self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/label"), ["Latest episode · aired"])
         self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/title"), ["S16 E14"])
         self.assertEqual(self.get("60 days on", "answer"), ["No new episode listed yet. This page updates every morning."])
+        self.assertEqual(self.get("60 days on", r"next\[[^\]]+\]/pk"), ["Watch on Peacock"], "on Peacock since Wed, Dec 16 (UX-07)")
 
     def test_wwhl_rolls_night_by_night(self):
         self.assertEqual(self.get("3:00 PM", r"next\[[^\]]+\]/title", "wwhl"), ["Jessel Taank & Devyn Simone"])
@@ -534,6 +753,77 @@ class Rollover(Site):
         for when in self.AT:
             for page in ("rhony", "wwhl"):
                 self.assertEqual(len(self.get(when, r"next\[[^\]]+\]/label", page)), 1, f"{page} at {when}")
+
+
+@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
+class AiredCard(Site):
+    """Audit UX-07: a card built as "Tonight · 8:00 PM ET" with "Peacock · Wed 6 AM" kept both the next morning, after the
+    night and the drop had passed. A page with one card, drawn from a model, opened that night and the next morning."""
+    NIGHT, MORNING = "2026-12-15T22:00:00-05:00", "2026-12-16T07:00:00-05:00"
+
+    @classmethod
+    def setUpClass(cls):
+        card = {"key": "2026-12-1520:00", "start": "2026-12-15T20:00:00-05:00", "end": "2026-12-15T21:00:00-05:00",
+                "day": "2026-12-16T06:00:00-05:00", "drop": "2026-12-16T06:00:00-05:00",
+                "ans": ["Next new episode: tonight at 8:00 PM ET", " on Bravo · streaming on Peacock tomorrow at 6 AM."],
+                "label": "Tonight's new episode", "when": "Tonight · 8:00 PM ET", "title": "S1 E2 · Test",
+                "pk": {"k": "soon", "u": "https://www.peacocktv.com/test", "when": "Wed 6 AM"}}
+        pages, err = render([model(cards=[card], sections=[])])
+        if not pages:
+            raise RuntimeError(err)
+        folder = tempfile.mkdtemp(prefix="ct-aired-")
+        try:
+            shutil.copytree(os.path.join(S["site"], "assets"), os.path.join(folder, "assets"))
+            write(os.path.join(folder, "test-show.html"), pages["test-show.html"])
+            cls.seen = {at: draw.draw_pages(folder, at, ["test-show"])["test-show"] for at in (cls.NIGHT, cls.MORNING)}
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def card(self, at):
+        return re.search(r'<article class="next card[^>]*>.*?</article>', self.seen[at], re.S).group(0)
+
+    def answer(self, at):
+        return re.search(r'<p class="answer" id="ans"[^>]*>(.*?)</p>', self.seen[at], re.S).group(1)
+
+    def test_that_night_it_is_tonights_and_not_on_peacock_yet(self):
+        c = self.card(self.NIGHT)
+        self.assertIn('data-fact="label">Tonight\'s new episode<', c)
+        self.assertIn('data-fact="when">Tonight · <span class="tm">8:00 PM ET</span>', c)
+        self.assertRegex(c, r'<a class="pk" [^>]*>Peacock · Wed 6 AM</a>')
+        self.assertEqual(self.answer(self.NIGHT), "<b>New episode aired tonight at 8:00 PM ET</b> on Bravo · streaming on Peacock tomorrow at 6 AM.")
+
+    def test_the_next_morning_it_names_its_day_and_is_on_peacock(self):
+        c = self.card(self.MORNING)
+        self.assertIn('data-fact="label">Latest episode · aired<', c)
+        self.assertIn('data-fact="when"><span class="sr">Tue, Dec 15 · </span><span class="tm">8:00 PM ET</span>', c)
+        self.assertNotIn("Tonight", re.sub(r"<[^>]+>", "", c))
+        self.assertRegex(c, r'<a class="pk live" [^>]*><svg [^>]*><path [^>]*></path></svg>Watch on Peacock</a>')
+        self.assertEqual(self.answer(self.MORNING), "No new episode listed yet. This page updates every morning.")
+
+
+HAVE_PLAYWRIGHT = subprocess.run(["node", "-e", "require.resolve('playwright')"], capture_output=True).returncode == 0
+
+
+@unittest.skipUnless(HAVE_PLAYWRIGHT, "Playwright for Node is not on this machine")
+class Shift(Site):
+    """Audit PERF-02: a show page opened after its episode had aired jumped (CLS 0.111 on /rhoslc at 1 AM) when its script
+    swapped the card a quarter second after the first paint. tests/js/shift.js measures it, with the script late on purpose."""
+
+    def shift(self, page, at):
+        r = subprocess.run(["node", os.path.join(ROOT, "tests", "js", "shift.js"), self.site, page, at], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        return json.loads(r.stdout)
+
+    def test_nothing_moves_while_the_episode_that_just_aired_keeps_the_card(self):
+        for page, at in (("rhony", "2026-12-08T23:00:00-05:00"), ("rhony", "2026-12-09T01:00:00-05:00"), ("wwhl", "2026-12-09T04:30:00-05:00")):
+            got = self.shift(page, at)
+            self.assertIn(" aired ", got["ans"], f"{page} at {at}: {got}")
+            self.assertEqual(got["cls"], 0, f"{page} at {at}: {got}")
+
+    def test_the_probe_sees_a_shift(self):
+        """At 6:00 AM the card still rolls on to the next episode, minutes before the morning build replaces the page, and
+        that moves the page: the probe must see it, or the test above proves nothing."""
+        self.assertGreater(self.shift("rhony", "2026-12-09T06:05:00-05:00")["cls"], 0.05)
 
 
 if __name__ == "__main__":

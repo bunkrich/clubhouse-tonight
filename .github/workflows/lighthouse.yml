@@ -1,6 +1,6 @@
 # Speed + weight check on every PR (added Dec 7, 2026; Brent approved).
-# Runs Lighthouse (mobile) 3 times on the homepage, a show page, WWHL and the widget page, served from the PR's own files.
-# Fails the PR if performance < 90, accessibility or SEO < 95, layout shift > 0.1, a page passes 250 KB, or ANY
+# Runs Lighthouse (mobile) 3 times on each of the 12 pages in lighthouserc.json, served from the PR's own files.
+# Fails the PR if performance < 95 (median), accessibility or SEO < 100, best practices < 90, layout shift > 0.1, a page passes 250 KB, or ANY
 # third-party request appears (analytics only load on the live hostname, so locally that count must stay 0: no new trackers).
 # Budgets live in lighthouserc.json. Reports are attached to the run as an artifact (nothing is uploaded publicly).
 name: Lighthouse

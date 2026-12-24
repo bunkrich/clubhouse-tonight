@@ -46,8 +46,10 @@
     var now = Date.now();
     pill();
     d.querySelectorAll(".count").forEach(function (el) {
-      var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now);
+      var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now), tm = el.getAttribute("data-time");
       el.innerHTML = R.countHtml(t); el.classList.toggle("c2", t.length === 2);
+      // once it has started, the tiles go (they read "0 hrs 0 min" until 6 AM otherwise; audit UX-06)
+      el.hidden = !!tm && now >= R.etMs(el.getAttribute("data-date"), tm);
     });
   }
   /* stale or offline: say so, with the date of the copy on screen */
@@ -139,7 +141,8 @@
   var toPast = function () {
     if (location.hash === "#past") {
       var o = d.querySelector(".strip .dt"); if (o) goNight(o.getAttribute("href").slice(1));
-      try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { }
+      // the prototype's own replaceState: Umami wraps history.replaceState and would count this as a page view (audit AN-02)
+      try { History.prototype.replaceState.call(history, history.state, "", location.pathname + location.search); } catch (e) { }
     }
   };
   addEventListener("hashchange", toPast); toPast();

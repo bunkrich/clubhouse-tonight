@@ -78,11 +78,15 @@ const prevDay = d => {
         if (seen.has(it.start)) continue; // a tab can repeat a slot that spans midnight
         seen.add(it.start);
         if (!ALL && !it.premiere) continue;
-        const s = et(it.start), e = it.end ? et(it.end) : null;
+        // Bravo dates a slot's end on the slot's own start date, so a slot that ends after midnight carries an end
+        // 24 hours early: 23:30 to 00:45 read as -1365 minutes (Dec 23, 2026), and a negative runtime stops the
+        // morning build (check C30/C31). An end at or before the start belongs to the next day.
+        const end = it.end && it.end <= it.start ? it.end + 86400 : it.end;
+        const s = et(it.start), e = end ? et(end) : null;
         const m = it.info.match(/S(\d+)\s*-\s*E(\d+)/i);
         rows.push({
           night: s.time < '06:00' ? prevDay(s.date) : s.date, date: s.date, time: s.time,
-          end: e ? e.time : null, runtime: it.end ? Math.round((it.end - it.start) / 60) : null,
+          end: e ? e.time : null, runtime: end ? Math.round((end - it.start) / 60) : null,
           show: it.show, season: m ? +m[1] : null, episode: m ? +m[2] : null, title: it.title,
           premiere: it.premiere, synopsis: it.synopsis
         });

@@ -102,7 +102,7 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 **Type.**
 - `--font`: the system font (San Francisco on Apple devices). No web font is downloaded.
 - `--num`: the device's rounded number face, for air times, countdowns and big numbers, always with tabular numerals so a column lines up.
-- Body is 17 px on a phone. Reading text on show pages is 16 px, titles 18 px. Nothing is smaller than 11 px.
+- Body is 17 px on a phone. Reading text on show pages is 16 px, titles 18 px. Nothing is smaller than 11 px, except the 10.5 px Watch pill on an aired tile (D-36).
 - Headings are heavy (780 to 800) and tight. Section headings have no trailing full stop.
 - Times are written `9:00 PM ET` (never "p.m.", never "TBA" for something that already aired).
 
@@ -328,7 +328,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 2. Is anything gold that isn't Peacock, or coloured like a show that isn't that show? Fix it (section 5).
 3. Rebuild (never hand-edit generated files) and check 430 / 1180 / 1920 in light and dark.
 4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 42,000 bytes after gzip (D-16). Make the page leaner before asking for more; only Brent can change a budget.
-5. Open a PR; Brent checks the Netlify preview before merging.
+5. Open a PR; Brent checks it before merging (there are no Netlify deploy previews since PR 154, so name the pages to look at).
 
 ## 10. Not settled yet
 
@@ -342,6 +342,7 @@ These are honest gaps, not rules. Each is decided in the phase named.
 - **Extras pages with no mockup** (Iconic, RHOBH season 1) were built in Phase 4A from the approved parts (D-26), and the Watch guide and its 13 franchise guides in Phase 4B (D-28). Brent judges them on the preview and they can be polished later. Extras has one look on `v2` now.
 - **Two more proposed show colours** (Phase 4B): Dubai `#c8e66a` / `#55741a` (tile code `DXB`) and D.C. `#b4c7e0` / `#3d5578`. Claude's picks, not checked against Bravo's key art; they pass the contrast rule (N20).
 - **The planner reports nothing** to the stats. None of the 19 event names fits a planner control; a new one is Brent's call.
+- **Three labels are 10.5 px, under the 11 px floor** (found by the Dec 23 audit): the season pill on show pages (`.spl`, Afterglow step 6) and the day and month letters of the date tiles (`.dt` on show pages, step 6; `.pt` on the homepage, step 8). No decision covers them; step 2 kept the homepage row's season pill at 11 px for this rule. Brent decides whether they go to 11 px or join the Watch pill's exception.
 - **The homepage weight** is measured on every build (N01). After the consistency pass (D-42) it is within about 300 bytes of its 42,000-byte budget, with the styles no homepage part uses already moved off it, so the next homepage feature needs a trim first or Brent's call on the budget.
 
 *Last updated Dec 13, 2026 — the consistency pass from Brent's iPhone feedback (D-42): shared spacing, one set of status colours, one top surface. Rewritten to Afterglow in its step 8 (D-30). Before that: rewritten for v2 at the end of Phase D (Dec 8, D-20). The v1 rulebook this replaces is `DESIGN.md` on `main`.*

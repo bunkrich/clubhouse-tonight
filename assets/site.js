@@ -78,7 +78,7 @@ try { var u = new URL(loc.href); if (u.searchParams.has("v")) { u.searchParams.d
 var fresh = function (v) { var n = new URL(loc.href); n.searchParams.set("v", v); loc.replace(n.pathname + n.search + n.hash); };
 var last = 0;
 var checkBuild = function () {
-if (!BUILD || Date.now() - last < 60000 || loc.protocol === "file:") return;
+if (!BUILD || d.hidden || Date.now() - last < 60000 || loc.protocol === "file:") return;
 last = Date.now();
 fetch("/version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
 v = v.trim();
@@ -94,7 +94,7 @@ addEventListener("pageshow", function (e) { if (e.persisted) checkBuild(); });
 if ("serviceWorker" in navigator && (loc.protocol === "https:" || loc.hostname === "localhost" || loc.hostname === "127.0.0.1")) {
 var had = !!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener("message", function (e) {
-if (e.data && e.data.type === "ct-build" && had) {
+if (e.data && e.data.type === "ct-build" && had && e.data.build !== BUILD) {
 try { if (sessionStorage.getItem("ctSwFor") === e.data.build) return; sessionStorage.setItem("ctSwFor", e.data.build); } catch (x) { return; }
 fresh(e.data.build);
 }
@@ -106,5 +106,6 @@ var nav = d.getElementById("nav"), mb = d.querySelector(".mb");
 if (nav && mb && nav.showPopover) {
 nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") nav.style.setProperty("--mr", Math.max(12, root.clientWidth - mb.getBoundingClientRect().right) + "px"); });
 nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
+nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
 }
 })();

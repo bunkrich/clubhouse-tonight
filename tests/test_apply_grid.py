@@ -201,6 +201,178 @@ class GridGaps(Base):
         self.assertEqual(len(self.site()["WWHL"]["airings"]["2026-12-15"]), 3)
 
 
+    def test_a_runtime_that_cant_be_right_is_never_written(self):
+        """DATA-01 (Dec 23, 2026): a WWHL that ran 23:45 to 00:15 came through as -1410 minutes, apply_grid wrote it
+        into data.js, and the build stopped on C30. Now such a row goes in without the runtime field."""
+        g = copy.deepcopy(self.grid)
+        for r in g["rows"]:
+            if r["night"] == "2026-12-15" and r["show"] == reconcile.WWHL and r.get("premiere"):
+                r["runtime"] = -1410
+            if r["night"] == "2026-12-17" and "Southern Charm" in r["show"] and r.get("premiere"):
+                r["runtime"] = -1345
+            if r["night"] == "2026-12-15" and "New York" in r["show"] and r.get("premiere"):
+                r["runtime"] = -1290   # the site's RHONY row keeps its runtime: nothing to apply
+        r = self.by(self.run_it(grid=g)[0])
+        self.assertEqual(r[("WWHL|2026-12-15", "wwhl_missing")]["result"], "applied")
+        self.assertEqual(r[("EP|2026-12-17|Southern Charm", "missing_episode")]["result"], "applied")
+        self.assertNotIn(("EP|2026-12-15|RHONY", "runtime"), r)
+        self.assertEqual(self.site()["WWHL"]["airings"]["2026-12-15"], [204, "2026-12-16 03:30", "ok"])
+        self.assertEqual(len(self.ep("2026-12-17", "Southern Charm")), 6)
+        self.assertEqual(len(self.ep("2026-12-15", "RHONY")), 6)
+        with open(self.data) as f:
+            self.assertNotRegex(f.read(), r",-\d+\]")   # no negative number closes any row or airing
+
+    def test_a_runtime_check_js_would_stop_on_is_handed_over(self):
+        """Believable on the grid (10-300) but outside what check.js accepts: C31 allows 15-240 for an episode,
+        C30 10-180 for WWHL. Writing it would stop the build, so the item goes to the AI instead."""
+        with open(self.data) as f:
+            lines = f.read().split("\n")
+        ep = {"key": "EP|2026-12-15|RHONY", "night": "2026-12-15", "kind": "runtime", "site": 60, "grid": 250}
+        with self.assertRaisesRegex(apply_grid.Skip, r"runtime 250 is outside the 15-240 minutes check\.js accepts \(C31\)"):
+            apply_grid.edit_episode(lines, ep, self.site())
+        ww = {"key": "WWHL|2026-12-07", "night": "2026-12-07", "kind": "wwhl_runtime", "site": 30, "grid": 200}
+        with self.assertRaisesRegex(apply_grid.Skip, r"runtime 200 is outside the 10-180 minutes check\.js accepts \(C30\)"):
+            apply_grid.edit_airing(lines, ww, self.site())
+        for g in (-1410, 0, 9, None):
+            ww["grid"] = g
+            with self.assertRaises(apply_grid.Skip):
+                apply_grid.edit_airing(lines, ww, self.site())
+        self.assertIsNone(apply_grid._runtime_field(250, reconcile.DEFAULT_RUNTIME, "EP"))
+        self.assertIsNone(apply_grid._runtime_field(-1410, reconcile.WWHL_DEFAULT_RUNTIME, "WWHL"))
+        self.assertEqual(apply_grid._runtime_field(75, reconcile.DEFAULT_RUNTIME, "EP"), 75)
+        g = copy.deepcopy(self.grid)
+        for row in g["rows"]:
+            if row["night"] == "2026-12-15" and "New York" in row["show"] and row.get("premiere"):
+                row["runtime"] = 250
+        r = self.by(self.run_it(grid=g)[0])
+        self.assertEqual(r[("EP|2026-12-15|RHONY", "runtime")]["result"], "handed_over")
+        self.assertEqual(len(self.ep("2026-12-15", "RHONY")), 6)
+
+    def test_the_runtime_limits_are_check_js_limits(self):
+        with open(os.path.join(os.path.dirname(HERE), "src", "checks", "data_rules.js"), encoding="utf-8") as f:
+            rules = f.read()
+        import re
+        ww = re.search(r"a\[3\] >= (\d+) && a\[3\] <= (\d+)\)\)\s*err\(\"C30\"", rules)
+        ep = re.search(r"e\[8\] >= (\d+) && e\[8\] <= (\d+)\)\)\s*err\(\"C31\"", rules)
+        self.assertTrue(ww and ep, "C30/C31 changed shape: update apply_grid.RUNTIME_RULE and this test together")
+        self.assertEqual(apply_grid.RUNTIME_RULE, {"EP": (int(ep[1]), int(ep[2])), "WWHL": (int(ww[1]), int(ww[2]))})
+
+
+class Plausibility(Base):
+    """Two guards (audit, Dec 23, 2026): a made-up episode number that check.js's C49 would stop on is handed over, and so
+    is every time change when the grid's times all moved together (DATA-03: a 3-hour shift was applied and published)."""
+
+    def grid_with(self, change):
+        g = copy.deepcopy(self.grid)
+        for row in g["rows"]:
+            if row.get("premiere"):
+                change(row)
+        return g
+
+    def shifted(self, minutes_by_night, shows=None):
+        """The grid with these nights' new episodes (all, or only `shows`) moved by so many minutes; WWHL too if listed."""
+        def change(row):
+            m = minutes_by_night.get(row["night"])
+            if m is None or (shows and not any(s in row["show"] for s in shows)):
+                return
+            t = dt.datetime.fromisoformat(f'{row["date"]}T{row["time"]}') + dt.timedelta(minutes=m)
+            row["date"], row["time"] = t.date().isoformat(), t.strftime("%H:%M")
+        return self.grid_with(change)
+
+    def times(self, results):
+        return [r for r in results if r["kind"] in ("time", "wwhl_time")]
+
+    def test_a_made_up_number_is_never_added(self):
+        g = self.grid_with(lambda r: r.update(episode=50) if r["night"] == "2026-12-17" and r["show"] == "Southern Charm" else None)
+        r = self.by(self.run_it(grid=g)[0])[("EP|2026-12-17|Southern Charm", "missing_episode")]
+        self.assertEqual(r["result"], "handed_over")
+        self.assertIn("S12 E6–E49 missing", r["reason"])
+        self.assertIn("C49", r["reason"])
+        self.assertFalse(any(e[0] == "2026-12-17" and e[2] == "Southern Charm" for e in self.site()["EPISODES"]))
+
+    def test_a_made_up_number_never_replaces_a_real_one(self):
+        before = self.ep("2026-12-07", "Below Deck")[3]
+        g = self.grid_with(lambda r: r.update(episode=50) if r["night"] == "2026-12-07" and r["show"] == "Below Deck" else None)
+        r = self.by(self.run_it(grid=g)[0])[("EP|2026-12-07|Below Deck", "episode_number")]
+        self.assertEqual(r["result"], "handed_over")
+        self.assertIn("C49", r["reason"])
+        self.assertEqual(self.ep("2026-12-07", "Below Deck")[3], before)
+
+    def test_the_next_number_and_a_gap_it_fills_still_apply(self):
+        results, _ = self.run_it()   # SC S12 E6 after E5: the real Dec 5 morning
+        self.assertEqual(self.by(results)[("EP|2026-12-17|Southern Charm", "missing_episode")]["result"], "applied")
+        self.assertEqual(apply_grid.new_gaps([], [["d", "t", "X", "S1 E1"], ["d", "t", "X", "S1 E3"]],
+                                             [["d", "t", "X", "S1 E1"], ["d", "t", "X", "S1 E3"], ["d", "t", "X", "S1 E2"]], "X"), [])
+        self.assertEqual(apply_grid.new_gaps([], [["d", "t", "X", "S1 E1"]], [["d", "t", "X", "S1 E1"], ["d", "t", "X", "S1 E3–4"]], "X"),
+                         [(1, 2, 2)])
+        # a gap that was already there is check.js's to report, not a reason to refuse the next episode
+        self.assertEqual(apply_grid.new_gaps([], [["d", "t", "X", "S1 E1"], ["d", "t", "X", "S1 E3"]],
+                                             [["d", "t", "X", "S1 E1"], ["d", "t", "X", "S1 E3"], ["d", "t", "X", "S1 E4"]], "X"), [])
+
+    def test_history_json_counts_like_c49(self):
+        """history.json's episodes count, as they do in C49: with E1-E4 there and E5 in data.js, E7 leaves E6 missing."""
+        with open(os.path.join(self.tmp, "history.json"), "w", encoding="utf-8") as f:
+            json.dump({"episodes": [["2026-11-26", "20:00", "Southern Charm", f"S12 E{n}", "ok", ""] for n in (1, 2, 3, 4)]}, f)
+        g = self.grid_with(lambda r: r.update(episode=7) if r["night"] == "2026-12-17" and r["show"] == "Southern Charm" else None)
+        r = self.by(self.run_it(grid=g)[0])[("EP|2026-12-17|Southern Charm", "missing_episode")]
+        self.assertEqual(r["result"], "handed_over")   # E1-E5 known, E7 leaves E6 missing
+        self.assertIn("S12 E6 missing", r["reason"])
+        self.assertEqual([x[3] for x in apply_grid.load_archive(self.data)], [f"S12 E{n}" for n in (1, 2, 3, 4)])
+
+    def test_times_that_all_moved_together_are_handed_over(self):
+        g = self.shifted({"2026-12-07": -180, "2026-12-08": -180, "2026-12-09": -180}, shows=("Below Deck", "New York", "Salt Lake"))
+        results, _ = self.run_it(grid=g)
+        t = self.times(results)
+        self.assertEqual(len(t), 3)
+        self.assertEqual({r["result"] for r in t}, {"handed_over"})
+        self.assertIn("all moved -3:00", t[0]["reason"])
+        self.assertEqual(self.ep("2026-12-07", "Below Deck")[1], "20:00")
+        self.assertEqual(self.by(results)[("EP|2026-12-17|Southern Charm", "missing_episode")]["result"], "applied")   # the rest still applies
+
+    def test_a_whole_grid_moved_three_hours_writes_no_time(self):
+        nights = sorted({r["night"] for r in self.grid["rows"] if r["night"] >= TODAY})
+        results, _ = self.run_it(grid=self.shifted({n: -180 for n in nights}))
+        t = self.times(results)
+        self.assertGreater(len(t), 4)
+        self.assertEqual({r["result"] for r in t}, {"handed_over"})
+        self.assertEqual(self.ep("2026-12-08", "RHONY")[1], "20:00")
+
+    def test_more_than_four_time_changes_are_handed_over(self):
+        moves = {"2026-12-06": 15, "2026-12-07": 30, "2026-12-08": 45, "2026-12-09": 60, "2026-12-10": 75}
+        results, _ = self.run_it(grid=self.shifted(moves, shows=("Potomac", "Below Deck", "New York", "Salt Lake", "Southern Charm")))
+        t = self.times(results)
+        self.assertEqual(len(t), 5)
+        self.assertEqual({r["result"] for r in t}, {"handed_over"})
+        self.assertIn("5 time changes in one grid", t[0]["reason"])
+
+    def test_one_night_moved_still_applies(self):
+        """Bravo moving one night's lineup (two shows by the same amount) is a real change, and so is one show."""
+        results, _ = self.run_it(grid=self.shifted({"2026-12-09": 30}, shows=("Salt Lake", "Small Town")))
+        t = self.times(results)
+        self.assertEqual(len(t), 2)
+        self.assertEqual({r["result"] for r in t}, {"applied"})
+        self.assertEqual(self.ep("2026-12-09", "RHOSLC")[1], "20:30")
+
+    def test_one_show_moved_on_three_nights_still_applies(self):
+        """Bravo moving one show's slot for a week moves it by the same amount every night it airs. That is a schedule
+        change; a grid whose times moved together moves several shows (review of the audit branch)."""
+        g = self.shifted({"2026-12-07": 30, "2026-12-08": 30, "2026-12-09": 30}, shows=("Watch What Happens",))
+        results, _ = self.run_it(grid=g)
+        t = self.times(results)
+        self.assertEqual(len(t), 3)
+        self.assertEqual({r["result"] for r in t}, {"applied"}, [r.get("reason") for r in t])
+        self.assertIsNotNone(apply_grid.moved_together(
+            [{"kind": "time", "key": "EP|2026-12-0%d|%s" % (n, s), "night": "2026-12-0%d" % n, "site": "20:00", "grid": "20:30"}
+             for n, s in ((7, "A"), (8, "B"), (9, "A"))]), "two shows moved alike on three nights still count as together")
+
+    def test_a_decided_item_does_not_count(self):
+        g = self.shifted({"2026-12-07": -180, "2026-12-08": -180, "2026-12-09": -180}, shows=("Below Deck", "New York", "Salt Lake"))
+        results, _ = self.run_it(grid=g, checked={"decisions": {"EP|2026-12-09|RHOSLC|time": "TEST FIXTURE: checked by hand"}})
+        r = self.by(results)
+        self.assertEqual(r[("EP|2026-12-09|RHOSLC", "time")]["result"], "left")
+        self.assertEqual(r[("EP|2026-12-07|Below Deck", "time")]["result"], "applied")   # two left, on two nights: not "together"
+
+
 class Never(Base):
     def test_never_deletes_an_episode(self):
         self.mutate_text('["2026-12-07","20:00","Below Deck"', '["2026-12-11","20:00","Southern Charm","S12 E9","li",""],\n  ["2026-12-07","20:00","Below Deck"')

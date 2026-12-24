@@ -5,7 +5,9 @@
         Enter or Space opens the trip, plus and minus zoom, 0 shows the whole world, Escape closes the trip.
      3. Pins wear each show's schedule colours, which the page hands over in its #shows block (src/pages/extras/shows.json).
    The numbers, the sentences and the saved choices (localStorage "ctmap3") are main's, unchanged.
-   The map is a plain SVG drawn from /extras/data/world.json: no map library, no tiles, nothing from another site. */
+   The map is a plain SVG drawn from /extras/data/world.json: no map library, no tiles, nothing from another site.
+   The address names the open trip (#rhony-3-026), written with History.prototype's own replaceState: Umami wraps
+   history.replaceState to count a page view, and opening a trip is not a new page (AN-02). */
 (function () {
   "use strict";
   var d = document, $ = function (id) { return d.getElementById(id); };
@@ -36,6 +38,7 @@
     var s = svg.clientWidth ? V.w / svg.clientWidth : 1;
     pinsOf().forEach(function (c) { c.setAttribute("r", (+c.getAttribute("data-r0") + (c.getAttribute("data-id") === cur ? 4 : 0)) * s); });
     [].forEach.call(d.querySelectorAll("#arcs .home"), function (c) { c.setAttribute("r", 4 * s); });
+    var f = d.activeElement; if (halo && halo.classList.contains("on") && f && f.matches && f.matches("#pins circle")) haloOn(f);   // the ring follows a zoom
   }
   function animateTo(t) {
     if (RM) { setV(t); return; }
@@ -76,7 +79,7 @@
   });
   var up = function (e) { pts.delete(e.pointerId); svg.classList.remove("drag"); if (pts.size) { var a = vals(); startV = { x: V.x, y: V.y, w: V.w, h: V.h }; startMid = a[0]; startDist = 0; } };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-  svg.addEventListener("click", function (e) { if (moved > 6) return; var c = e.target.closest("circle[data-id]"); if (c) { rove(c); pick(c.getAttribute("data-id"), false); } });
+  svg.addEventListener("click", function (e) { if (moved > 6) return; var c = e.target.closest("circle[data-id]"); if (c) { rove(c); pick(c.getAttribute("data-id"), false); bring(); } });
   svg.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * .0018), e.clientX, e.clientY); }, { passive: false });
   svg.addEventListener("dblclick", function (e) { zoomAt(2, e.clientX, e.clientY); });
   var mid = function () { var r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -88,6 +91,26 @@
   /* One pin is in the Tab order at a time (the others are reached with the arrow keys), so Tab does not have to
      walk through every pin to get past the map. */
   function rove(c) { pinsOf().forEach(function (x) { x.setAttribute("tabindex", x === c ? "0" : "-1"); }); }
+  /* The first Tab stop on the map (A11Y-07): the pin furthest west of those in view that no pin drawn after it covers,
+     so it is neither off the map nor hidden under another pin. */
+  function inView() {
+    var all = pinsOf(), m = .04, s = svg.clientWidth ? V.w / svg.clientWidth : 1, at = function (c, k) { return +c.getAttribute(k); };
+    var under = function (c, i) { return all.slice(i + 1).some(function (o) { return Math.hypot(at(o, "cx") - at(c, "cx"), at(o, "cy") - at(c, "cy")) + at(c, "data-r0") * s <= at(o, "data-r0") * s + .01; }); };
+    var seen = all.filter(function (c, i) { var x = at(c, "cx"), y = at(c, "cy"); return x >= V.x + V.w * m && x <= V.x + V.w * (1 - m) && y >= V.y + V.h * m && y <= V.y + V.h * (1 - m) && !under(c, i); });
+    return seen.sort(function (a, b) { return at(a, "cx") - at(b, "cx") || at(a, "cy") - at(b, "cy"); })[0] || all[0];
+  }
+  /* The focus ring (A11Y-07): one circle drawn after every pin (#halo), so a pin under another still shows it, in the
+     focus colour. A pin's own colours are custom properties, so the picked look in extras.css wins over them too. */
+  var halo = $("halo");
+  function haloOn(c) {
+    var vis = true; try { vis = c.matches(":focus-visible"); } catch (e) { }
+    if (!halo) return;
+    if (!vis) { halo.classList.remove("on"); return; }
+    halo.setAttribute("cx", c.getAttribute("cx")); halo.setAttribute("cy", c.getAttribute("cy"));
+    halo.setAttribute("r", +c.getAttribute("r") + 4 * (svg.clientWidth ? V.w / svg.clientWidth : 1)); halo.classList.add("on");
+  }
+  svg.addEventListener("focusin", function (e) { var c = e.target.closest && e.target.closest("circle[data-id]"); if (c) haloOn(c); });
+  svg.addEventListener("focusout", function () { halo.classList.remove("on"); });
   function near(c, key) {
     var x = +c.getAttribute("cx"), y = +c.getAttribute("cy"), best = null, score = Infinity;
     pinsOf().forEach(function (o) {
@@ -166,7 +189,7 @@
     if (had) had.focus();                                                // moving a pin drops its focus: give it back
     sizePins();
     [].forEach.call(d.querySelectorAll("button.trip"), function (b) { b.setAttribute("aria-current", String(b.getAttribute("data-id") === id)); });
-    try { history.replaceState(null, "", "#" + id); } catch (e) { }
+    try { History.prototype.replaceState.call(history, null, "", "#" + id); } catch (e) { }
     if (fly !== false && t.stops.length) {
       var ps = t.stops.map(function (s) { return P(s.lat, s.lng); });
       if (HOME[t.franchise]) ps.push(P(HOME[t.franchise][0], HOME[t.franchise][1]));
@@ -175,11 +198,21 @@
       animateTo({ x: (x0 + x1) / 2 - w * (.5 + pad), y: (y0 + y1) / 2 - h * (.5 + pad), w: w * (1 + 2 * pad), h: h * (1 + 2 * pad) });
     }
   }
+  /* One column (a phone): the trip card sits under the map and the legend, below the screen. Bring it up, its foot at
+     the screen's foot so the lower part of the map stays in view, or its top under the bar if it is taller than the
+     screen (DES-03). Two columns: the card is beside the map and nothing moves. Says whether it moved the page. */
+  function bring() {
+    var s = $("sheet"), r = s.getBoundingClientRect(), m = d.querySelector(".atlas").getBoundingClientRect();
+    if (r.top < m.bottom) return false;
+    var top = parseFloat(getComputedStyle(d.documentElement).scrollPaddingTop) || 0;
+    s.scrollIntoView({ block: r.height <= innerHeight - top ? "end" : "start", behavior: RM ? "auto" : "smooth" });
+    return true;
+  }
   function clear() {
     var inSheet = d.activeElement && $("sheet").contains(d.activeElement), was = cur;
     var onPin = d.activeElement && d.activeElement.closest && d.activeElement.closest("#pins circle"), at = onPin && onPin.getAttribute("data-t");
     cur = null; sheet(null); arcs(null); draw();
-    try { history.replaceState(null, "", location.pathname); } catch (e) { }
+    try { History.prototype.replaceState.call(history, null, "", location.pathname + location.search); } catch (e) { }   // a campaign tag stays
     if (inSheet) { var b = d.querySelector('button.trip[data-id="' + was + '"]') || d.querySelector("#pins circle[tabindex='0']"); if (b) b.focus(); }
     if (onPin) {   // the map was drawn again: put the focus back on the pin it was on
       var same = pinsOf(was).filter(function (c) { return c.getAttribute("data-t") === at; })[0] || pinsOf(was)[0] || d.querySelector("#pins circle[tabindex='0']");
@@ -201,11 +234,11 @@
         if (n > 1) { var a = 2 * Math.PI * j / n, r = .18 * Math.sqrt(n); lat += r * Math.sin(a); lng += r * Math.cos(a) / Math.cos(lat * Math.PI / 180); }
         var p = P(lat, lng), r0 = s.precision === "venue" ? 5 : 7, ok = s.status === "confirmed" && t.status === "confirmed";
         var why = ok ? "" : t.status === "confirmed" ? " · this stop unverified" : " · unverified";
-        html += '<circle class="pin' + (ok ? "" : " un") + (t.id === cur ? " sel" : "") + '" role="button" tabindex="-1" data-id="' + esc(t.id) + '" data-r0="' + r0 + '" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + r0 + '" style="fill:' + (COL[t.franchise] || ["#beb4da"])[0] + ";stroke:" + (COL[t.franchise] || ["", "#574c78"])[1] + '" aria-label="' + esc(s.name + ": " + NAME[t.franchise] + ", " + (t.season ? "Season " + t.season : "Season TBC") + why.replace(" · ", ", ")) + '" data-t="' + esc(s.name) + '" data-u="' + esc(NAME[t.franchise] + " · " + (t.season ? "Season " + t.season : "Season TBC") + why) + '"/>';
+        html += '<circle class="pin' + (ok ? "" : " un") + (t.id === cur ? " sel" : "") + '" role="button" tabindex="-1" data-id="' + esc(t.id) + '" data-r0="' + r0 + '" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + r0 + '" style="--pf:' + (COL[t.franchise] || ["#beb4da"])[0] + ";--ps:" + (COL[t.franchise] || ["", "#574c78"])[1] + '" aria-label="' + esc(s.name + ": " + NAME[t.franchise] + ", " + (t.season ? "Season " + t.season : "Season TBC") + why.replace(" · ", ", ")) + '" data-t="' + esc(s.name) + '" data-u="' + esc(NAME[t.franchise] + " · " + (t.season ? "Season " + t.season : "Season TBC") + why) + '"/>';
       });
     });
     $("pins").innerHTML = html;
-    var first = pinsOf(cur || undefined)[0] || pinsOf()[0]; if (first) first.setAttribute("tabindex", "0");
+    var first = (cur && pinsOf(cur)[0]) || inView(); if (first) first.setAttribute("tabindex", "0");
     sizePins();
     order = v.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0) || a.franchise.localeCompare(b.franchise); }).map(function (t) { return t.id; });
     var cs = new Set(v.map(function (t) { return t.country; })), conf = v.filter(function (t) { return t.status === "confirmed"; }).length;
@@ -249,7 +282,7 @@
     var ys = v.map(function (t) { return t.year; }).filter(Boolean), cols = $("cols"), xl = $("xl"), tb = $("yrTable");
     if (!ys.length) { cols.innerHTML = ""; xl.innerHTML = ""; tb.innerHTML = ""; $("yrHead").textContent = "No dated trips in view."; }
     else {
-      var y0 = Math.min.apply(null, ys.concat(2008)), y1 = Math.max.apply(null, ys.concat(2026)), rows = [], y;
+      var y0 = Math.min.apply(null, ys.concat(2008)), y1 = Math.max.apply(null, ys.concat(new Date().getFullYear())), rows = [], y;   // the axis runs to this year (ENG-21)
       for (y = y0; y <= y1; y++) rows.push({ y: y, a: v.filter(function (t) { return t.year === y; }) });
       var mx = Math.max.apply(null, rows.map(function (r) { return r.a.length; })), pks = rows.filter(function (r) { return r.a.length === mx; }), top = Math.max(4, Math.ceil(mx / 4) * 4);
       cols.innerHTML = [top / 2, top].map(function (g) { return '<div class="gl" style="bottom:' + g / top * 100 + '%"><span>' + g + "</span></div>"; }).join("") + rows.map(function (r) {
@@ -275,10 +308,10 @@
     var ss = {}; v.forEach(function (t) { if (t.season) { var k = t.franchise + " S" + t.season; ss[k] = (ss[k] || 0) + 1; } });
     var busy = Object.keys(ss).map(function (k) { return [k, ss[k]]; }).sort(function (a, b) { return b[1] - a[1]; })[0];
     $("facts").innerHTML = [
-      far && { e: "🌏", b: far.t.destination + ", " + fmt(Math.round(far.d / 100) * 100) + " miles", p: "The farthest trip from home: " + NAME[far.t.franchise] + ", " + (far.t.season ? "Season " + far.t.season : "Season TBC") + ".", id: far.t.id },
-      top && { e: "📍", b: top[0] + ", " + top[1] + " visit" + (top[1] > 1 ? "s" : ""), p: "The most-returned-to destination in this view." },
-      busy && { e: "🧳", b: busy[0] + ", " + busy[1] + " trip" + (busy[1] === 1 ? "" : "s"), p: "The season with the most time away from home." }
-    ].filter(Boolean).map(function (f) { var inner = '<div class="e" aria-hidden="true">' + f.e + "</div><b>" + esc(f.b) + "</b><p>" + esc(f.p) + "</p>"; return f.id ? '<button type="button" class="fact card" data-id="' + esc(f.id) + '">' + inner + "</button>" : '<div class="fact card">' + inner + "</div>"; }).join("");
+      far && { b: far.t.destination + ", " + fmt(Math.round(far.d / 100) * 100) + " miles", p: "The farthest trip from home: " + NAME[far.t.franchise] + ", " + (far.t.season ? "Season " + far.t.season : "Season TBC") + ".", id: far.t.id },
+      top && { b: top[0] + ", " + top[1] + " visit" + (top[1] > 1 ? "s" : ""), p: "The most-returned-to destination in this view." },
+      busy && { b: busy[0] + ", " + busy[1] + " trip" + (busy[1] === 1 ? "" : "s"), p: "The season with the most time away from home." }
+    ].filter(Boolean).map(function (f) { var inner = "<b>" + esc(f.b) + "</b><p>" + esc(f.p) + "</p>";   /* words only, like the Watch guide's numbers: Extras draws no emoji (D-44, DES-07) */ return f.id ? '<button type="button" class="fact card" data-id="' + esc(f.id) + '">' + inner + "</button>" : '<div class="fact card">' + inner + "</div>"; }).join("");
   }
   function seasons() {
     var ss = [], c = $("season").value;
@@ -289,7 +322,8 @@
   }
   function segs() { [].forEach.call(d.querySelectorAll("#filters .seg button"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-s") === "sure") === sure)); }); }
   function fromHash() {
-    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (!h) return null;
+    var h; try { h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) { return null; }   // #%E0%A4%A names no trip (SEC-15)
+    if (!h) return null;
     if (trips.some(function (t) { return t.id === h; })) return { id: h };
     var m = h.match(/^([a-z]+)(?:-s(\d+))?$/), k = m && KEYS.filter(function (c) { return c.toLowerCase() === m[1]; })[0];
     return k ? { k: k, season: m[2] || "" } : null;
@@ -310,7 +344,7 @@
     d.querySelector("#filters .seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; sure = b.getAttribute("data-s") === "sure"; showAll = false; segs(); draw(); });
     $("season").addEventListener("change", function () { showAll = false; draw(); });
     var qt; $("q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { showAll = false; draw(); }, 160); });
-    var open = function (id) { pick(id); $("atlas").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); var h = $("sheet").querySelector("h3"); if (h) h.focus({ preventScroll: true }); };
+    var open = function (id) { pick(id); if (!bring()) $("atlas").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); var h = $("sheet").querySelector("h3"); if (h) h.focus({ preventScroll: true }); };
     $("list").addEventListener("click", function (e) { var b = e.target.closest("button.trip"); if (b) open(b.getAttribute("data-id")); });
     $("facts").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id")); });
     $("more").addEventListener("click", function () { showAll = true; draw(); var b = d.querySelectorAll("button.trip")[FIRST]; if (b) b.focus(); });
@@ -322,5 +356,9 @@
   }
   Promise.all([fetch("/extras/data/world.json").then(function (r) { return r.json(); }), fetch("/extras/data/trips.json").then(function (r) { return r.json(); })])
     .then(function (got) { init(got[0], got[1]); })
-    .catch(function (err) { if (window.console) console.error(err); $("sheet").innerHTML = '<div class="ph"><b>The map couldn\'t load.</b><p>Reload the page to try again.</p></div>'; });
+    .catch(function (err) {
+      if (window.console) console.error(err);
+      $("sheet").innerHTML = navigator.onLine === false ? '<div class="ph"><b>You\'re offline.</b><p>Open this page again when you\'re back online.</p></div>'   // UX-11
+        : '<div class="ph"><b>The map couldn\'t load.</b><p>Reload the page to try again.</p></div>';
+    });
 })();

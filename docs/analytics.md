@@ -20,7 +20,7 @@ Lighthouse budget (zero third-party requests in the test). Honest numbers only: 
 ### Tap events already sent to Umami (main site)
 `nav`, `trailer`, `source`, `show_page`, `peacock` (show, area, night), `show_link`, `outbound`, `row_open`, `section_open`,
 `seen` (section scrolled into view), `engaged` (time on page bucket), `calendar_add`, `past_toggle`, `view_switch`,
-`widget_copy`, plus the show pages' own events. Brent's own visits are skipped after he opens `/me` once per browser.
+`widget_copy`, plus the show pages' own events. Brent's own visits are skipped once he opens `/me` and presses "Don't count this device" (or opens `/?me`), once in each browser and once inside any Home Screen copy (it keeps its own storage).
 
 ### The bot + feed counter (`netlify/edge-functions/hits.js` + `netlify/functions/hit-stats.mjs`)
 - Runs on Netlify's edge for pages and feed files (not images, scripts or `version.txt`). Production only: previews never write.

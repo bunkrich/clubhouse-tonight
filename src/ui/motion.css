@@ -21,5 +21,7 @@
 /* ---------- the two switches (kept last) ---------- */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* folds too: their own rule, because a browser that doesn't know ::details-content would drop a whole list that named it */
+@media (prefers-reduced-motion:reduce){::details-content{transition:none!important}}
 /* "reduce transparency": every glass surface turns solid and stops blurring. Last, so no component rule outranks it. */
 @media (prefers-reduced-transparency:reduce){:root{--card:var(--solid);--bar:var(--solid);--tb:100%}.bar::before,.mb,.mn,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}
