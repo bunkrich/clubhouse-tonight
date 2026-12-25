@@ -36,3 +36,4 @@ date,item,kind,from,to,result,reason
 2026-12-24,WWHL|2027-01-04,wwhl_missing,,2027-01-05 03:30 · E1 · 30 min,applied,grid read today
 2026-12-24,WWHL|2027-01-05,wwhl_missing,,2027-01-05 21:00 · E2 · 30 min,applied,grid read today
 2026-12-24,WWHL|2027-01-06,wwhl_missing,,2027-01-06 22:15 · E3 · 30 min,applied,grid read today
+2026-12-25,EP|2027-01-01|The Traitors,missing_episode,,"10:40 · S4 E3–11 · Show Me Your Faces / Cut The Head Off The Snake / If Youre Gonna Come For Me, I'll Finish You / Planning A Coup / The Black Banquet / A Queen Never Comes Off Her Throne / Think Outside The Box / Do You Know The Enemy? / Leap Of Faith · 800 min",left,"already decided in checked.json: Out of scope: a New Year's Day marathon (S4 E3-11 from 10:40 AM) of The Traitors, a Peacock series whose whole Season 4 has streamed on Peacock since its Feb 2026 finale (routine step 4 scope: acquired seasons already streaming in full on Peacock)"
