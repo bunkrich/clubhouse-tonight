@@ -58,7 +58,12 @@ const prevDay = d => {
     for (const [i, d] of dates.entries()) {
       await page.click(`a.schedule-nav__item[data-date="${d}"]`);
       try {
-        await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { timeout: TAB_WAIT_MS });
+        // Wait for the day's rows to be in the page, not for them to be on screen. Since Dec 24, 2026 (9:31 PM ET)
+        // Bravo's page opens with the first tab's rows already loaded but hidden under an "is-loading" box that only
+        // clears after a later tab loads, and clicking the tab that's already open loads nothing. Waiting for
+        // "visible" timed out on tab 1 on every run from Dec 25 at 1:52 AM ET. The rows are read from the page,
+        // so whether they're on screen doesn't matter, and the selector names the day, so they're that day's rows.
+        await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { state: 'attached', timeout: TAB_WAIT_MS });
       } catch (err) {
         // Around 7 PM ET (midnight UTC) Bravo adds a new last day to its tabs, and that day can stay empty for a
         // while. An empty tab at the far end is "not listed yet", not a broken page (Dec 9 and Dec 11 evening
