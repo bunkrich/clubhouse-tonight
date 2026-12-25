@@ -58,7 +58,11 @@ const prevDay = d => {
     for (const [i, d] of dates.entries()) {
       await page.click(`a.schedule-nav__item[data-date="${d}"]`);
       try {
-        await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { timeout: TAB_WAIT_MS });
+        // "attached", not Playwright's default "visible": the page can hold a day's shows and keep them hidden. On Dec 25, 2026
+        // Bravo served a page saved the evening before, whose Dec 24 tab was already loaded but stayed visibility:hidden when
+        // clicked, so every read timed out on tab 1. The rows are read as text, so hidden ones read the same. A day with no
+        // shows on the page still counts as empty.
+        await page.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { state: 'attached', timeout: TAB_WAIT_MS });
       } catch (err) {
         // Around 7 PM ET (midnight UTC) Bravo adds a new last day to its tabs, and that day can stay empty for a
         // while. An empty tab at the far end is "not listed yet", not a broken page (Dec 9 and Dec 11 evening

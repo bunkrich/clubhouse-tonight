@@ -2,13 +2,15 @@
 <!-- A tiny stand-in for bravotv.com/schedule, for tests/test_bravo_grid.py. Same class names and data
      attributes; clicking a date tab fills that day after a short delay, like Bravo's ajax. Which days are
      empty comes from ?empty=2026-12-26,... in the address. ?late=2026-12-12 adds a 23:30 slot to that day that
-     ends at 00:45, with its end dated the same day (24 hours early), the way Bravo's page writes it. -->
+     ends at 00:45, with its end dated the same day (24 hours early), the way Bravo's page writes it.
+     ?hidden=2026-12-11 keeps that day's shows on the page but visibility:hidden, as Bravo's page did on Dec 25, 2026. -->
 <html><body>
 <nav id="nav"></nav><div id="days"></div>
 <script>
 const dates = ['2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
 const empty = (new URLSearchParams(location.search).get('empty') || '').split(',');
 const late = (new URLSearchParams(location.search).get('late') || '').split(',');
+const hidden = (new URLSearchParams(location.search).get('hidden') || '').split(',');
 const ts = (d, h, m = 0) => Date.parse(d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':00-05:00') / 1000;
 const nav = document.getElementById('nav'), days = document.getElementById('days');
 for (const d of dates) {
@@ -16,6 +18,7 @@ for (const d of dates) {
   a.onclick = e => { e.preventDefault(); setTimeout(() => {
     if (days.querySelector(`[data-date="${d}"]`)) return;
     const box = document.createElement('div'); box.className = 'schedule__date'; box.dataset.date = d;
+    if (hidden.includes(d)) box.style.visibility = 'hidden';
     const ul = document.createElement('ul'); box.appendChild(ul); days.appendChild(box);
     if (empty.includes(d)) return;
     const li = document.createElement('li'); li.className = 'schedule__item';
