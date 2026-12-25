@@ -38,12 +38,13 @@
 .checked{font-size:13px;color:var(--faint);margin-top:12px}
 .checked.old{color:var(--bad)}
 .tools{display:grid;gap:var(--gap)}
-@media (min-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool:last-child:nth-child(odd){grid-column:1/-1}}
+/* five tools (Bravo Spots, Dec 25, 2026): two wide on the first line, three on the second */
+@media (min-width:1100px){.tools{grid-template-columns:repeat(6,minmax(0,1fr))}.tool,.tool:last-child:nth-child(odd){grid-column:span 2}.tool:nth-child(-n+2){grid-column:span 3}}
 .tool{padding:var(--pad);text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .tool .em{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--fill1),var(--fill2));color:var(--on-fill);display:grid;place-items:center;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 /* a line icon from the menu's sheet (--mi in kit.css), by its place there (--i): Extras draws no emoji (Dec 15 review) */
-.ic{--s:26px;display:block;flex:none;width:var(--s);height:var(--s);background:currentColor;-webkit-mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(19*var(--s)) var(--s);mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(19*var(--s)) var(--s)}
+.ic{--s:26px;display:block;flex:none;width:var(--s);height:var(--s);background:currentColor;-webkit-mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(20*var(--s)) var(--s);mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(20*var(--s)) var(--s)}
 .tool .k{font-size:13px;font-weight:600;color:var(--mute)}
 .tool h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .tool p{font-size:15px;color:var(--mute)}
@@ -235,6 +236,38 @@ button.trip[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px v
 #tip.shown{opacity:1}
 #tip b{display:block;font-size:14px}
 @media (max-width:759.98px){.atlas{height:56vh}}
+/* ---------- Bravo Spots (Dec 25, 2026): Trip Atlas's map, filters and card, plus the index by place ---------- */
+/* The US is drawn finer (us.json) than the rest of the world, so its state lines show once you zoom in. */
+.atlas .land .us{stroke-width:.5}
+.atlas .labs text{letter-spacing:0;fill:var(--mute);stroke:var(--land);paint-order:stroke;stroke-linejoin:round;font-weight:600;text-anchor:middle;pointer-events:none}
+.chip .n{font-style:normal;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.75}
+.filters .seg{flex:1 1 260px}
+/* the places stack in columns, so a short one (Dallas) leaves no hole beside a long one (Los Angeles) */
+.pgrid{column-gap:12px}
+@media (min-width:760px){.pgrid{columns:2}}
+@media (min-width:1180px){.pgrid{columns:3}}
+.pl{padding:var(--pad2) var(--pad);break-inside:avoid;margin-bottom:12px}
+.pl h3{font-size:19px;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+.pl .cnt{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:4px}
+.sl li+li{border-top:1px solid var(--line)}
+.sl button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sl button:hover b{text-decoration:underline;text-underline-offset:3px}
+.sl button[aria-current=true] b{color:var(--link)}
+.sl button::before{content:"";grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 1px rgba(255,255,255,.14),var(--tile)}
+.sl b{font-size:15px;font-weight:650;line-height:1.25}
+.sl small{grid-column:2;font-size:13px;color:var(--mute);line-height:1.3}
+.sl em{grid-column:3;grid-row:1/span 2;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sl em.cl{color:var(--faint)}
+.sheet .frs{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sheet .open{font-size:14px;font-weight:600;margin-top:8px}
+.sheet .open.closed,.sheet .open.unknown{color:var(--mute)}
+.sheet .scene{font-size:15px;margin-top:8px;color:var(--ink)}
+.sheet .scene b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.sheet .acts{margin-top:14px}
+.sheet .srcs{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--mute);margin-top:12px}
+#none{padding:var(--pad);text-align:center}
+#none p+p{margin-top:10px}
 /* ---------- the Watch guide: the planner ---------- */
 .planner{display:grid;gap:var(--gap);align-items:start}
 @media (min-width:900px){.planner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
