@@ -19,6 +19,7 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+import calfeed  # noqa: E402
 from src.checks import day_one, netlify_rules as nr, output  # noqa: E402
 
 sys.path.insert(0, os.path.join(ROOT, "tests", "fixtures"))
@@ -509,8 +510,8 @@ class N10CalendarIds(Base):
         v1, _ = uids.recorded("day-dec08")
         said = output.calendar_ids_match(v1, self.calendar_for("day-dec08", break_rule=True), "day-dec08")
         self.says("N10", "the ID rule in calfeed.py was changed by one character (a hyphen became an underscore)", said,
-                  re.compile(r"^N10 calendar\.ics \(day-dec08\): 26 event ID\(s\) v1 makes are gone: below-deck-s13e10@"))
-        self.assertRegex(said[1], r"^N10 calendar\.ics \(day-dec08\): 26 event ID\(s\) v1 never made: below-deck_s13e10@")
+                  re.compile(r"^N10 calendar\.ics \(day-dec08\): 26 event ID\(s\) v1 makes are gone: below-deck-20261130@"))
+        self.assertRegex(said[1], r"^N10 calendar\.ics \(day-dec08\): 26 event ID\(s\) v1 never made: below-deck_20261130@")
         self.assertEqual(len(said), 2)   # the other 17 IDs (WWHL nights, premieres) come from rules this change did not touch
 
     def test_the_event_ids_equal_v1s_on_every_fixture_day(self):
@@ -527,9 +528,31 @@ class N10CalendarIds(Base):
 
     def test_the_recorded_days_cover_a_double_episode_and_an_untimed_premiere(self):
         v1, _ = uids.recorded("day-dec08")
-        self.assertIn("wife-swap-rh-edition-s2e1@clubhousetonight.com", v1)   # "S2 E1–2": one event, named for its first episode
-        self.assertNotIn("wife-swap-rh-edition-s2e2@clubhousetonight.com", v1)
+        self.assertEqual([x for x in v1 if x.startswith("wife-swap-rh-edition-20261230")],
+                         ["wife-swap-rh-edition-20261230@clubhousetonight.com"])   # "S2 E1–2": one row, one event
         self.assertIn("rhonj-20270119@clubhousetonight.com", v1)              # a premiere with a date and no time yet
+
+    def ids_of(self, episodes, airings=None):
+        """The IDs calfeed.py gives these rows."""
+        out = os.path.join(tempfile.mkdtemp(prefix="ct-ids-", dir=self.tmp), "calendar.ics")
+        calfeed.write({"UPDATED": "2026-12-24", "EPISODES": episodes, "WWHL": {"airings": airings or {}}}, {}, out)
+        return re.findall(r"^UID:(.+?)@clubhousetonight\.com\s*$", read(out), re.M)
+
+    def test_an_id_stays_when_the_number_or_the_time_is_filled_in(self):
+        """D-50: the old IDs held the episode number and the time, so filling one in replaced the event."""
+        for row in (["2026-12-30", None, "RHOSLC", "S7 \u00b7 new episode"], ["2026-12-30", "20:00", "RHOSLC", "S7 \u00b7 new episode"],
+                    ["2026-12-30", "20:00", "RHOSLC", "S7 E16 \u00b7 A Title"]):
+            with self.subTest(row=row):
+                self.assertEqual(self.ids_of([row]), ["rhoslc-20261230"])
+
+    def test_wwhl_ids_never_restart_with_the_season(self):
+        """D-50: WWHL counts from 1 again on Jan 4, so IDs made from its episode number came round again every season."""
+        ids = self.ids_of([], {"2026-01-05": [1, "2026-01-05 21:00", "ok"], "2027-01-04": [1, "2027-01-05 03:30", "ok"]})
+        self.assertEqual(ids, ["wwhl-20260105", "wwhl-20270104"])   # the viewing night, not the clock's date
+
+    def test_two_episodes_of_one_show_on_one_date_get_two_ids(self):
+        two = [["2026-12-23", "21:00", "RHOP", "S1 E6 \u00b7 A"], ["2026-12-23", "22:00", "RHOP", "S1 E7 \u00b7 B"]]
+        self.assertEqual(self.ids_of(two), ["rhop-20261223", "rhop-20261223-2"])
 
     def test_one_id_more_or_less_is_named(self):
         v1 = ["a@x", "b@x", "c@x"]

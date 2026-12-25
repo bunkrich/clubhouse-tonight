@@ -7,7 +7,9 @@ Rules (same as the site):
 - Overnight WWHL sits at its real airtime (e.g. 3:30 AM Wed) and is titled with its viewing night ("Tue night").
 - Anything not confirmed by Bravo (status li / rep / chk) says so in the event notes.
 - Peacock drop times go in the notes, not as separate events. Peacock episode links appear only once stored in data.js.
-- UIDs are stable (show + season/episode, or WWHL episode number), so calendar apps update events in place.
+- UIDs are the show and its air date (WWHL: its viewing night), so an event keeps its ID when an episode number, a time or
+  a guest is filled in, and WWHL's episode numbers can restart each season (D-50). A second new episode of one show on one
+  date gets "-2".
 """
 import datetime as dt, re
 
@@ -85,6 +87,7 @@ def write(c, short, out="calendar.ics"):
     stamp = c["UPDATED"].replace("-", "") + "T110000Z"  # deterministic: same data, same file
     page_of = {v: k for k, v in short.items()}
     ev = []
+    seen = {}  # (show, date) -> how many of its new episodes are written so far
 
     def page_url(show):
         p = page_of.get(show)
@@ -107,9 +110,10 @@ def write(c, short, out="calendar.ics"):
         pk = x[6] if len(x) > 6 else None
         pkurl = x[7] if len(x) > 7 and x[7] else ""
         mins = int(x[8]) if len(x) > 8 and x[8] else 60
-        head = what.split(" · ")[0].strip()
-        m = re.match(r"S(\d+) E(\d+)", head)
-        key = f"s{m.group(1)}e{m.group(2)}" if m else date.replace("-", "") + (time or "").replace(":", "")
+        key = date.replace("-", "")
+        seen[show, date] = nth = seen.get((show, date), 0) + 1
+        if nth > 1:
+            key += f"-{nth}"
         uid = f"{slug(show)}-{key}@clubhousetonight.com"
         name = full.get(show, show)
         if pk == "streaming":
@@ -154,7 +158,7 @@ def write(c, short, out="calendar.ics"):
             desc.append(NOTE[a[2]])
         desc += ["", f"On Peacock {nice(drop)} at 6:00 AM ET." + (f"\nWatch: {w['peacock']}" if w.get("peacock") else ""),
                  "", f"Full schedule: {SITE}/wwhl", "Clubhouse Tonight · fan-made, not affiliated with Bravo or Peacock."]
-        event(f"wwhl-{num}@clubhousetonight.com", summary, "\n".join(desc), f"{SITE}/wwhl", local(ad, t), plus(ad, t, mins))
+        event(f"wwhl-{night.replace('-', '')}@clubhousetonight.com", summary, "\n".join(desc), f"{SITE}/wwhl", local(ad, t), plus(ad, t, mins))
 
     head = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Clubhouse Tonight//Bravo schedule//EN", "CALSCALE:GREGORIAN",
             "METHOD:PUBLISH", f"X-WR-CALNAME:{esc(CAL_NAME)}",
