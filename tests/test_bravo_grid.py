@@ -3,6 +3,8 @@
 Dec 9 and Dec 11, 2026: the evening prefetch failed with "waitForSelector: Timeout 20000ms exceeded". Around
 7 PM ET Bravo adds a new last day to its date tabs, and that day can have no listings for a while. An empty tab
 at the far end now counts as "not listed yet"; an empty tab anywhere else still fails the read, naming the date.
+Dec 25, 2026: Bravo's page now opens with the first tab's rows hidden, so the reader waits for rows in the page,
+not on screen.
 
 Needs node and Playwright with Chromium (the prefetch workflow installs them); skipped when they're missing.
 """
@@ -57,9 +59,10 @@ class BravoGridEmptyTabs(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def read(self, empty="", late=""):
+    def read(self, empty="", late="", hidden=""):
         env = {**os.environ, "NODE_PATH": _node_path(), "BRAVO_TAB_WAIT_MS": "1500"}
-        return subprocess.run(["node", "bravo_grid.js", "--all", "--url", f"{self.base}?empty={empty}&late={late}"],
+        return subprocess.run(["node", "bravo_grid.js", "--all", "--url",
+                               f"{self.base}?empty={empty}&late={late}&hidden={hidden}"],
                               cwd=ROOT, capture_output=True, text=True, env=env, timeout=120)
 
     def test_a_slot_that_crosses_midnight_gets_its_real_runtime(self):
@@ -81,6 +84,16 @@ class BravoGridEmptyTabs(unittest.TestCase):
         self.assertEqual(len(out["rows"]), 4)
         self.assertEqual(out["not_listed_yet"], [])
         self.assertEqual(sorted(out["page_copy"]), ["age", "cache", "last_modified"])  # how old Bravo's copy of the page is
+
+    def test_the_first_tab_is_read_while_bravo_hides_it(self):
+        # Dec 25, 2026: since 9:31 PM ET on Dec 24, Bravo's page opens with tab 1's rows loaded but hidden under an
+        # "is-loading" box, and clicking the open tab loads nothing. Waiting for the rows to be visible failed every
+        # prefetch from 1:52 AM ET with "no shows on the 2026-12-24 tab (tab 1 of 16)".
+        r = self.read(hidden="1")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual([x["date"] for x in out["rows"]], ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"])
+        self.assertEqual(out["not_listed_yet"], [])
 
     def test_an_empty_newest_tab_is_not_listed_yet(self):
         r = self.read("2026-12-14")

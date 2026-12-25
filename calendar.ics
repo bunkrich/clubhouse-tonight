@@ -31,41 +31,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:rhoslc-20261216@clubhousetonight.com
-DTSTAMP:20261224T110000Z
-DTSTART;TZID=America/New_York:20261216T200000
-DTEND;TZID=America/New_York:20261216T210000
-SUMMARY:RHOSLC · S7 E14 · Roast Redux
-DESCRIPTION:The Real Housewives of Salt Lake City · S7 E14 · Roast Redux\
- n\nOn the last day in Maui the group splits up and rehashes the roast\, ne
- ws about someone's marriage surfaces\, and a rebuttal at the luau reopens 
- old wounds.\n\nOn Peacock Thu\, Dec 17 at 6:00 AM ET.\nWatch: https://www.
- peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/806231
- 4053813296112/seasons/7/episodes/roast-redux-episode-14/db6b3005-640c-3adb
- -8266-03dfd9d2ed6b\n\nFull schedule: https://clubhousetonight.com/rhoslc\n
- Clubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
-URL:https://clubhousetonight.com/rhoslc
-END:VEVENT
-BEGIN:VEVENT
-UID:small-town-trouble-texas-20261216@clubhousetonight.com
-DTSTAMP:20261224T110000Z
-DTSTART;TZID=America/New_York:20261216T210000
-DTEND;TZID=America/New_York:20261216T221500
-SUMMARY:Small Town Trouble: Texas · S1 E5 · Stand By Your Woman
-DESCRIPTION:Small Town Trouble: Texas · S1 E5 · Stand By Your Woman\n\nA 
- heated dinner in Fredericksburg turns Aaryn against Annari until their rel
- ationship takes a surprise turn\, Hailey and Gabby start doubting their fr
- iendship with Aaryn\, and Alli's housewarming sets up another clash.\n\nOn
-  Peacock Thu\, Dec 17 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/wat
- ch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episod
- es/stand-by-your-woman-episode-5/b6ee8af2-c86a-381f-b4d6-2ed7b95074e1\n\nF
- ull schedule: https://clubhousetonight.com/small-town-trouble-texas\nClubh
- ouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
-URL:https://clubhousetonight.com/small-town-trouble-texas
-END:VEVENT
-BEGIN:VEVENT
 UID:southern-charm-20261217@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261217T200000
 DTEND;TZID=America/New_York:20261217T210000
 SUMMARY:Southern Charm · S12 E6 · Draggin' a Wagon
@@ -81,7 +48,7 @@ URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20261220@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261220T200000
 DTEND;TZID=America/New_York:20261220T210000
 SUMMARY:RHOP · S11 E11 · Glitch\, Please
@@ -89,15 +56,16 @@ DESCRIPTION:The Real Housewives of Potomac · S11 E11 · Glitch\, Please\n\
  nTia invites the group to London and everyone wonders who will actually go
  \, Courtney and Alexis vent after their double date with the Rusches\, and
   Ashley has a hard talk with her boyfriend\, Josh.\n\nOn Peacock Mon\, Dec
-  21 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/watch-online/tv/the
- -real-housewives-of-potomac/8038056425113847112/seasons/11\n\nFull schedul
- e: https://clubhousetonight.com/rhop\nClubhouse Tonight · fan-made\, not 
- affiliated with Bravo or Peacock.
+  21 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-online/tv/the-r
+ eal-housewives-of-potomac/8038056425113847112/seasons/11/episodes/glitch-p
+ lease-episode-11/00288177-9228-3202-a056-ab2f985f2cd1\n\nFull schedule: ht
+ tps://clubhousetonight.com/rhop\nClubhouse Tonight · fan-made\, not affil
+ iated with Bravo or Peacock.
 URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20261221@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261221T200000
 DTEND;TZID=America/New_York:20261221T210000
 SUMMARY:Below Deck · S13 E11 · New Sheriff On Deck
@@ -113,7 +81,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20261222@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261222T200000
 DTEND;TZID=America/New_York:20261222T211500
 SUMMARY:RHONY · S16 E15 · Alpaca Your Bags
@@ -121,15 +89,16 @@ DESCRIPTION:The Real Housewives of New York City · S16 E15 · Alpaca Your
  Bags\n\nOn day two in Martha's Vineyard the group heads into town without 
  Jessel\, Erika tells Erin something about Devyn that shakes her trust\, an
  d a phone call to Daisy rattles the whole friend group.\n\nOn Peacock Wed\
- , Dec 23 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/watch-online/t
- v/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16\n\nF
- ull schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan
- -made\, not affiliated with Bravo or Peacock.
+ , Dec 23 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-online/tv/
+ the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episod
+ es/alpaca-your-bags-episode-15/2d997908-24d4-3d74-9577-fb15594501b6\n\nFul
+ l schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan-m
+ ade\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20261223@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261223T200000
 DTEND;TZID=America/New_York:20261223T211500
 SUMMARY:RHOSLC · S7 E15 · Your Energy Is Tragic\, Tragic
@@ -137,15 +106,17 @@ DESCRIPTION:The Real Housewives of Salt Lake City · S7 E15 · Your Energy
  Is Tragic\, Tragic\n\nLisa debuts her new song at Premiere with a selectiv
  e guest list\, Whitney and Justin talk about their future\, Bronwyn opens 
  up about her relationship\, and Meredith and Seth try to end a year-long f
- eud.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nPeacock: https://www.peaco
- cktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/80623140538
- 13296112/seasons/7\n\nFull schedule: https://clubhousetonight.com/rhoslc\n
- Clubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+ eud.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nWatch: https://www.peacock
+ tv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813
+ 296112/seasons/7/episodes/your-energy-is-tragic-tragic-episode-15/e925443c
+ -f224-3aa0-af43-7f7eca2ab57a\n\nFull schedule: https://clubhousetonight.co
+ m/rhoslc\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Pea
+ cock.
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:small-town-trouble-texas-20261223@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261223T211500
 DTEND;TZID=America/New_York:20261223T233000
 SUMMARY:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry / Wi
@@ -154,16 +125,17 @@ DESCRIPTION:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry
  / Witchful Thinking\n\nIn two back-to-back episodes\, Aaryn takes Annari t
  o the family ranch she has long avoided\, Alli makes a big career move\, a
   ghost hunt stirs up tension\, and an unexpected guest at the Watermelon T
- hump rattles Gabby.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nPeacock: ht
- tps://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/484164344
- 1022334112/seasons/1\n\nFull schedule: https://clubhousetonight.com/small-
- town-trouble-texas\nClubhouse Tonight · fan-made\, not affiliated with Br
- avo or Peacock.
+ hump rattles Gabby.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nWatch: http
+ s://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/48416434410
+ 22334112/seasons/1/episodes/cowgirls-dont-cry-episode-6/00e2b30c-9fa2-332e
+ -8f60-04366935b4e2\n\nFull schedule: https://clubhousetonight.com/small-to
+ wn-trouble-texas\nClubhouse Tonight · fan-made\, not affiliated with Brav
+ o or Peacock.
 URL:https://clubhousetonight.com/small-town-trouble-texas
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20261228@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261228T200000
 DTEND;TZID=America/New_York:20261228T210000
 SUMMARY:Below Deck · S13 E12 · Baddies On Deck
@@ -178,7 +150,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20261229@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261229T200000
 DTEND;TZID=America/New_York:20261229T211500
 SUMMARY:RHONY · S16 E16 · Bridge Over Troubled Friendships
@@ -194,7 +166,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20261230@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261230T200000
 DTEND;TZID=America/New_York:20261230T210000
 SUMMARY:RHOSLC · S7
@@ -208,7 +180,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20261230@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261230T210000
 DTEND;TZID=America/New_York:20261230T230000
 SUMMARY:Wife Swap: RH Edition · S2 E2–1 · Mommy Cheerest / Nine Kids An
@@ -225,7 +197,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270103@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270103T200000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:RHOP · S11 E12 · London Calling
@@ -241,7 +213,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270104@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270104T200000
 DTEND;TZID=America/New_York:20270104T213000
 SUMMARY:Below Deck · S13 E13 · Grill Or Be Grilled
@@ -256,7 +228,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270105@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270105T200000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:RHONY · S16 E17 · Reunion Part 1
@@ -271,7 +243,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20270106@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270106T200000
 DTEND;TZID=America/New_York:20270106T211500
 SUMMARY:RHOSLC · S7 E16 · A Prom To Remember
@@ -288,7 +260,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270106@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270106T211500
 DTEND;TZID=America/New_York:20270106T221500
 SUMMARY:Wife Swap: RH Edition · S2 E3 · There's No Crying In Trapeze!
@@ -304,8 +276,22 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E3 · There's No C
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
+UID:rhony-20270112@clubhousetonight.com
+DTSTAMP:20261225T110000Z
+DTSTART;TZID=America/New_York:20270112T200000
+DTEND;TZID=America/New_York:20270112T210000
+SUMMARY:RHONY · S16 · Reunion Part 2
+DESCRIPTION:The Real Housewives of New York City · S16 · Reunion Part 2\n
+ \nOn Peacock Wed\, Jan 13 at 6:00 AM ET.\nPeacock: https://www.peacocktv.c
+ om/watch-online/tv/the-real-housewives-of-new-york-city/802358310193040011
+ 2/seasons/16\nFrom press reports\; Bravo hasn't confirmed it yet.\n\nFull 
+ schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan-mad
+ e\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270113@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270113T210000
 DTEND;TZID=America/New_York:20270113T220000
 SUMMARY:Wife Swap: RH Edition · S2 E4 · Everything's Running Smoothie
@@ -320,22 +306,21 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhonj-20270119@clubhousetonight.com
-DTSTAMP:20261224T110000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-TRANSP:TRANSPARENT
-SUMMARY:RHONJ · S15 premiere (time TBA)
-DESCRIPTION:The Real Housewives of New Jersey · S15 premiere · time not a
- nnounced\n\nOn Peacock Wed\, Jan 20 at 6:00 AM ET.\nPeacock: https://www.p
- eacocktv.com/watch-online/tv/the-real-housewives-of-new-jersey/68255253890
- 42832112\nFrom press reports\; Bravo hasn't confirmed it yet.\n\nFull sche
- dule: https://clubhousetonight.com/rhonj\nClubhouse Tonight · fan-made\, 
- not affiliated with Bravo or Peacock.
+DTSTAMP:20261225T110000Z
+DTSTART;TZID=America/New_York:20270119T200000
+DTEND;TZID=America/New_York:20270119T210000
+SUMMARY:RHONJ · S15 premiere
+DESCRIPTION:The Real Housewives of New Jersey · S15 premiere\n\nOn Peacock
+  Wed\, Jan 20 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/watch-onl
+ ine/tv/the-real-housewives-of-new-jersey/6825525389042832112\nFrom press r
+ eports\; Bravo hasn't confirmed it yet.\n\nFull schedule: https://clubhous
+ etonight.com/rhonj\nClubhouse Tonight · fan-made\, not affiliated with Br
+ avo or Peacock.
 URL:https://clubhousetonight.com/rhonj
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270120@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270120T210000
 DTEND;TZID=America/New_York:20270120T220000
 SUMMARY:Wife Swap: RH Edition · S2 E5 · Ranch Realness
@@ -350,7 +335,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270127@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270127T210000
 DTEND;TZID=America/New_York:20270127T220000
 SUMMARY:Wife Swap: RH Edition · S2 E6 · 9021-Oh No
@@ -364,21 +349,8 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E6 · 9021-Oh No
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-20261216@clubhousetonight.com
-DTSTAMP:20261224T110000Z
-DTSTART;TZID=America/New_York:20261216T221500
-DTEND;TZID=America/New_York:20261216T224500
-SUMMARY:WWHL #205 · Ashe & Heather Gay
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 205\nGuests:
-  Ashe & Heather Gay\n\nOn Peacock Thu\, Dec 17 at 6:00 AM ET.\nWatch: http
- s://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-co
- hen/8809822949267363112\n\nFull schedule: https://clubhousetonight.com/wwh
- l\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
-URL:https://clubhousetonight.com/wwhl
-END:VEVENT
-BEGIN:VEVENT
 UID:wwhl-20261217@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261217T210000
 DTEND;TZID=America/New_York:20261217T213000
 SUMMARY:WWHL #206 · Carla Gugino & Regina King
@@ -392,7 +364,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20261220@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261220T210000
 DTEND;TZID=America/New_York:20261220T213000
 SUMMARY:WWHL #207 · Monique Samuels & Courtney Ajinça
@@ -406,7 +378,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20261221@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20261221T210000
 DTEND;TZID=America/New_York:20261221T213000
 SUMMARY:WWHL #208 · Kaylee Brown & Alex Wright
@@ -420,7 +392,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270104@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270105T033000
 DTEND;TZID=America/New_York:20270105T040000
 SUMMARY:WWHL #1 · Guests TBA · Mon night
@@ -435,7 +407,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270105@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270105T210000
 DTEND;TZID=America/New_York:20270105T213000
 SUMMARY:WWHL #2 · Guests TBA
@@ -449,7 +421,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270106@clubhousetonight.com
-DTSTAMP:20261224T110000Z
+DTSTAMP:20261225T110000Z
 DTSTART;TZID=America/New_York:20270106T221500
 DTEND;TZID=America/New_York:20270106T224500
 SUMMARY:WWHL #3 · Guests TBA
