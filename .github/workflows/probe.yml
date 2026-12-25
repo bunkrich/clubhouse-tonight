@@ -16,4 +16,5 @@ jobs:
           pw="$RUNNER_TEMP/playwright"; mkdir -p "$pw"
           npm install --prefix "$pw" --no-save --no-package-lock --no-audit --no-fund playwright@1.66.1
           "$pw/node_modules/.bin/playwright" install --with-deps chromium
-          NODE_PATH="$pw/node_modules" node probe.js
+          export NODE_PATH="$pw/node_modules"
+          node bravo_grid.js --all > /tmp/g.json && node -e 'const g=require("/tmp/g.json");console.log("PROBE read_at",g.read_at,"rows",g.rows.length,"empty",g.not_listed_yet.join()||"none");const n={};g.rows.forEach(r=>n[r.date]=(n[r.date]||0)+1);console.log("PROBE per day",JSON.stringify(n));console.log("PROBE bad runtimes",g.rows.filter(r=>!(r.runtime>0)).length);g.rows.filter(r=>r.premiere&&r.season).forEach(r=>console.log("PROBE new",r.night,r.time,r.runtime,r.show,"S"+r.season+"E"+r.episode,r.title))' 
