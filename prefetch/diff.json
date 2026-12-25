@@ -1,9 +1,9 @@
 {
  "today": "2026-12-25",
- "grid_read_at": "2026-12-24T17:25:59.559Z",
+ "grid_read_at": "2026-12-25T15:16:05.967Z",
  "window": [
   "2026-12-25",
-  "2027-01-06"
+  "2027-01-07"
  ],
  "items": [
   {
@@ -20,19 +20,48 @@
    },
    "edit": "add EPISODES row [\"2027-01-01\",\"10:40\",\"The Traitors\",\"S4 E3–11 · Show Me Your Faces / Cut The Head Off The Snake / If Youre Gonna Come For Me, I'll Finish You / Planning A Coup / The Black Banquet / A Queen Never Comes Off Her Throne / Think Outside The Box / Do You Know The Enemy? / Leap Of Faith\",\"ok\",\"\",null,\"\",800]",
    "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-07|Southern Charm",
+   "night": "2027-01-07",
+   "site": null,
+   "grid": {
+    "time": "20:00",
+    "season": 12,
+    "episode": "7",
+    "title": "Something Old, Something New",
+    "runtime": 90
+   },
+   "edit": "add EPISODES row [\"2027-01-07\",\"20:00\",\"Southern Charm\",\"S12 E7 · Something Old, Something New\",\"ok\",\"\",null,\"\",90]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "wwhl_missing",
+   "key": "WWHL|2027-01-07",
+   "night": "2027-01-07",
+   "site": null,
+   "grid": {
+    "episode": 4,
+    "airtime": "2027-01-08 03:30",
+    "runtime": 30
+   },
+   "edit": "add WWHL.airings[\"2027-01-07\"] = [4,\"2027-01-08 03:30\",\"ok\"]",
+   "tonight_or_tomorrow": false
   }
  ],
  "counts": {
-  "missing_episode": 1
+  "missing_episode": 2,
+  "wwhl_missing": 1
  },
- "total": 1,
+ "total": 3,
  "tonight_or_tomorrow": 0,
  "skipped_grid_rows": {
   "movie": 4,
   "out_of_scope": 12,
   "unknown_show": 9,
-  "before_today": 3
+  "before_today": 0
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-25T11:27:34+00:00"
+ "generated_at": "2026-12-25T15:16:30+00:00"
 }

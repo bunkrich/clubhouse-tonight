@@ -1,16 +1,37 @@
 {
  "date_et": "2026-12-25",
- "finished_et": "2026-12-25T06:27:34-05:00",
- "outcome": "partial",
+ "finished_et": "2026-12-25T10:16:30-05:00",
+ "outcome": "ok",
  "bravo_grid": {
-  "ok": false,
-  "rows": 0,
-  "premieres": 0,
-  "tabs": [],
-  "page_copy": null,
+  "ok": true,
+  "rows": 321,
+  "premieres": 40,
+  "tabs": [
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05",
+   "2027-01-06",
+   "2027-01-07",
+   "2027-01-08"
+  ],
+  "page_copy": {
+   "age": null,
+   "cache": null,
+   "last_modified": null
+  },
   "not_listed_yet": [],
-  "file": null,
-  "note": "not read by this run; bravo-grid.json (if any) is from an earlier run, check its read_at"
+  "file": "prefetch/bravo-grid.json",
+  "note": null
  },
  "tvmaze": {
   "state": "ok",
@@ -19,16 +40,13 @@
   "wwhl_rows": 0,
   "file": "prefetch/tvmaze-bravo.json"
  },
- "errors": [
-  "bravo_grid: could not read Bravo schedule: no shows on the 2026-12-24 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded.",
-  "bravo_grid: could not read Bravo schedule: no shows on the 2026-12-24 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded. (try 2)"
- ],
+ "errors": [],
  "how_to_use": "Freshness goes by bravo-grid.json's read_at, not date_et. Read within the last 36 hours: it is Bravo's own schedule (cite https://www.bravotv.com/schedule); rows with premiere=true are new episodes. Tonight's rows come from this read too: never open bravotv.com to re-check them. Older than 36 hours: cross-check only. The daily refresh starts a fresh run itself (workflow_dispatch) before reading this. tvmaze-bravo.json is a TV listing for cross-checks and WWHL guest hints only, under the same 36-hour rule; Bravo wins when they disagree. diff.json (reconcile.py) lists every place data.js differs from this grid: apply each item or record why not.",
  "diff": {
   "ok": true,
   "file": "prefetch/diff.json",
-  "items": 1,
+  "items": 3,
   "tonight_or_tomorrow": 0,
-  "grid_read_at": "2026-12-24T17:25:59.559Z"
+  "grid_read_at": "2026-12-25T15:16:05.967Z"
  }
 }
