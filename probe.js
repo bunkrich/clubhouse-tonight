@@ -8,15 +8,13 @@ const { chromium } = require('playwright');
   await p.waitForSelector('a.schedule-nav__item[data-date]', { timeout: 30000 });
   const dates = await p.$$eval('a.schedule-nav__item[data-date]', e => e.map(x => x.dataset.date));
   console.log('PROBE tabs', dates.join(' '));
-  for (const d of dates) {
-    await p.click(`a.schedule-nav__item[data-date="${d}"]`);
-    let ok = true;
-    try { await p.waitForSelector(`.schedule__date[data-date="${d}"] li.schedule__item`, { timeout: 12000 }); } catch (e) { ok = false; }
-    const s = await p.evaluate(d => { const box = document.querySelector(`.schedule__date[data-date="${d}"]`);
-      return { box: !!box, attached: box ? box.querySelectorAll('li.schedule__item').length : 0,
-        visible: box ? [...box.querySelectorAll('li.schedule__item')].filter(e => e.offsetParent).length : 0,
-        cls: box ? box.className : '', text: box && !box.querySelector('li.schedule__item') ? box.innerText.replace(/\s+/g, ' ').slice(0, 120) : '' }; }, d);
-    console.log('PROBE', d, ok ? 'listed' : 'EMPTY', JSON.stringify(s));
+  const dump = d => p.evaluate(d => { const box = document.querySelector(`.schedule__date[data-date="${d}"]`); if (!box) return 'no box';
+    const f = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), disp: c.display, vis: c.visibility, op: c.opacity, cls: e.className, style: e.getAttribute('style') }; };
+    return { boxes: document.querySelectorAll(`.schedule__date[data-date="${d}"]`).length, box: f(box), items: [...box.querySelectorAll('li.schedule__item')].map(e => ({ ...f(e), t: new Date(e.dataset.timestamp * 1000).toISOString(), end: new Date(e.dataset.endTimestamp * 1000).toISOString(), show: (e.querySelector('.schedule-item__title')?.textContent || '').trim().slice(0, 30), np: !!e.querySelector('.schedule__premiere') })) }; }, d);
+  const show = async (k, d) => { const x = await dump(d); if (typeof x === 'string') return console.log('PROBE', k, d, x); console.log('PROBE', k, d, x.boxes, JSON.stringify(x.box)); x.items.forEach((i, n) => console.log('PROBE   ', n, JSON.stringify(i))); };
+  await show('before any click', dates[0]); await show('before any click', dates[1]);
+  for (const d of [dates[0], dates[1], dates[0]]) {
+    await p.click(`a.schedule-nav__item[data-date="${d}"]`); await p.waitForTimeout(5000); await show('5 s after click', d);
   }
   await b.close();
 })().catch(e => { console.log('PROBE error', e.message); process.exit(1); });
