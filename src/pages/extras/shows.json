@@ -26,10 +26,10 @@
   "vanderpumpvilla": ["VV", "#c4b5fd", "#6d28d9"],
   "thevalley": ["VAL", "#f87171", "#991b1b"],
   "summerhouse": ["SUM", "#7be38f", "#1c7a34"],
-  "winterhouse": ["WH", "#a5f3fc", "#0e7490"],
+  "winterhouse": ["WH", "#47acd1", "#0c4a6e"],
   "southerncharm": ["SC", "#b4e06c", "#3d6b1d"],
   "southernhospitality": ["SH", "#34d399", "#047857"],
   "marriedtomedicine": ["M2M", "#ff8fb1", "#a3214f"],
   "belowdeck": ["BD", "#ffc53d", "#1e3a8a"],
-  "topchef": ["TC", "#e2e8f0", "#475569"]
+  "topchef": ["TC", "#e5c698", "#7c5a1e"]
 }

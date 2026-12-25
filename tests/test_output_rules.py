@@ -1046,7 +1046,7 @@ class N20Contrast(Base):
         light, dark = output.dressed(self.site)
         self.assertEqual(len(light), len(dark))
         neon = {a[0]: b[1] for a, b in zip(light, dark) if a[1] != b[1]}
-        self.assertEqual(neon, {"SC": "#b6ff3a", "POT": "#ff4bd2", "SLC": "#3da5ff", "NJ": "#ff9f43", "BH": "#3dffc0", "Summer House": "#5dff7a", "STT": "#ff5f1f"})
+        self.assertEqual(neon, {"SC": "#b6ff3a", "POT": "#ff4bd2", "SLC": "#3da5ff", "NJ": "#ff9f43", "BH": "#3dffc0", "SUM": "#5dff7a", "STT": "#ff5f1f"})
         self.assertTrue(all(a[2] == b[2] for a, b in zip(light, dark)), "a show's deep colour is the same in both themes")
         self.assertIn(("RI", "#8fa8ff", "#2f3f9e"), light, "RHORI wears Afterglow's periwinkle, on the schedule and in Extras")
         self.assertNotIn("#5fe3d3", [x[1] for x in light])
