@@ -50,7 +50,7 @@ NOW = "2026-12-08T15:00:00-05:00"
 HAVE_CHROME = draw.browser() is not None
 HUB, ICONIC, XMAS, EPISODES, TRIPS = extras.PAGES[:5]
 WATCH = extras.WATCH                                   # Phase 4B
-GUIDES = extras.PAGES[6:]                              # one per franchise in data/extras/franchises.json
+GUIDES = [p for p in extras.PAGES[6:] if p != extras.SPOTS]   # one per franchise in data/extras/franchises.json
 NY = extras.FRANCHISE("rhony")
 DOUBTFUL = ["rhoa-6-061", "rhony-9-041", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins
 TITLES = {HUB: "Clubhouse Extras: Real Housewives Watch Guide, Trip Map & More",
@@ -135,7 +135,7 @@ class Site(unittest.TestCase):
 class AsBuilt(Site):
     def test_the_five_pages_are_v2s(self):
         self.assertEqual(output.EXTRAS, extras.PAGES, "the checks and the builder name the same pages")
-        self.assertEqual((len(extras.PAGES), len(GUIDES)), (19, 13))
+        self.assertEqual((len(extras.PAGES), len(GUIDES)), (20, 13))   # 19, and Bravo Spots since Dec 25, 2026
         self.assertEqual(sorted(f for f in output.pages(self.site) if f.startswith("extras/")), sorted(extras.PAGES), "an Extras page that v2's builder does not make")
         self.assertEqual(output.EXTRAS_ONLY, ["assets/" + f for f in extras.ASSETS])
         mine = output.migrated(self.site)
@@ -195,7 +195,7 @@ class AsBuilt(Site):
             # Afterglow step 4, in the one menu since D-44 (tests/test_tabs.py holds the rest): the menu marks Extras, and the page itself
             menu = [n for n in root.walk(False) if n.get("id") == "nav"][0]
             areas = [(a.text, a.get("aria-current")) for a in menu.walk(False) if a.tag == "a"]
-            self.assertEqual(len(areas), 19, f)
+            self.assertEqual(len(areas), 20, f)   # 19, and Bravo Spots since Dec 25, 2026
             self.assertIn(dict(areas).get("All Extras"), ("true", "page"), f"{f}: the menu does not mark Extras")
             self.assertEqual([x for x in areas if x[1] and not x[0] == "All Extras" and not x[1] == "page"], [], f"{f}: the menu marks something else")
             marked = [a.get("href") for a in menu.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]

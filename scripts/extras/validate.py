@@ -106,7 +106,8 @@ def validate(data_dir=None):
 
     files = {"franchises.json": "franchises", "seasons.json": "seasons", "sources.json": "sources",
              "editorial/start-here.json": "start-here", "editorial/holiday.json": "holiday",
-             "editorial/iconic.json": "iconic", "editorial/trips.json": "trips"}
+             "editorial/iconic.json": "iconic", "editorial/trips.json": "trips",
+             "editorial/spots.json": "spots"}
     for rel in sorted(os.listdir(os.path.join(d, "episodes"))):
         files[f"episodes/{rel}"] = "episodes"
     for rel in sorted(os.listdir(os.path.join(d, "editorial", "cards"))):
@@ -258,6 +259,24 @@ def validate(data_dir=None):
             if s["precision"] == "venue" and RESIDENCE.search(s["name"]):
                 errs.append(f"{rel}: {at}: venue stop {s['name']!r} looks like a private home")
 
+    # Bravo Spots: public places only. A spot whose name reads like a home must be a business or landmark, and a
+    # season's rented house is a town-level pin with no street address.
+    srel = "editorial/spots.json"
+    sids = set()
+    for s in docs.get(srel, {}).get("spots", []):
+        at = s["id"]
+        if at in sids:
+            errs.append(f"{srel}: duplicate spot id {at}")
+        sids.add(at)
+        if s["precision"] == "town" and s.get("address"):
+            errs.append(f"{srel}: {at}: a town-level spot has no street address")
+        if RESIDENCE.search(s["name"]) and s["kind"] in ("town", "other") and s["precision"] != "town":
+            errs.append(f"{srel}: {at}: {s['name']!r} looks like a private home, so it can only be a town-level pin")
+        if s["status"] != "closed" and s.get("closed"):
+            errs.append(f"{srel}: {at}: has a closing year but is not marked closed")
+        if s.get("opened") and s.get("closed") and s["closed"] < s["opened"]:
+            errs.append(f"{srel}: {at}: closed before it opened")
+
     for sid in sorted(sources - used):
         warns.append(f"sources.json: {sid} is not used anywhere")
 
@@ -266,6 +285,7 @@ def validate(data_dir=None):
         "holiday": len(rows),
         "iconic_shown": sum(1 for x in docs["editorial/iconic.json"]["iconic"] if x["confidence"] in common.PUBLIC),
         "trips": len(docs[rel]["trips"]),
+        "spots": len(docs.get(srel, {}).get("spots", [])),
         "facts": sum(len(c["facts"]) for r, doc in docs.items() if r.startswith("editorial/cards/") for c in doc["episodes"]),
         "sources": len(sources),
     }

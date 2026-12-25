@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", trips: "/extras/trips/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -68,7 +68,8 @@ function hub(o) {
     tools: tool("/extras/watch/", '<i class="ic" style="--i:8"></i>', `${h.franchises} franchises · ${h.episodes_fmt} episodes`, "Watch guide", "Where to start each city, how long it all takes, and the night you'd finish at your pace.", "Plan a binge →") +
       tool("/extras/watch/christmas/", '<i class="ic" style="--i:9"></i>', `${h.holiday} episodes · ${h.picks} to start with`, "Christmas episodes", `The ${h.picks_word} best holiday episodes, each with a Peacock link, plus all ${h.holiday} ranked.`, "See the picks →") +
       tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
-      tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:12"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
+      tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
+      tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:13"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
   }));
@@ -191,6 +192,36 @@ function trips(o) {
   }));
 }
 
+/* ---------------------------------------------------------------------------------------------------- Bravo Spots */
+/* The show names Bravo Spots uses in its filters, its cards and its index (fan names, as DESIGN 7 asks). */
+const SPOT_SHOW = { rhoc: "RHOC", rhony: "RHONY", rhoa: "RHOA", rhonj: "RHONJ", rhobh: "RHOBH", rhom: "RHOM", rhop: "RHOP", rhoslc: "RHOSLC",
+  rhodubai: "RHODubai", rhori: "RHORI", rhod: "RHOD", rhodc: "RHODC", rhugt: "Ultimate Girls Trip", vpr: "Vanderpump Rules", vv: "Vanderpump Villa",
+  valley: "The Valley", sh: "Summer House", wh: "Winter House", sc: "Southern Charm", shosp: "Southern Hospitality", m2m: "Married to Medicine",
+  bd: "Below Deck", tc: "Top Chef" };
+/* A show that is not a Real Housewives franchise has its colours in shows.json under its name in lower case, so
+   looks.json dresses it the way the schedule does (Summer House's Afterglow pair, Southern Charm's neon). */
+const spotCol = k => col(SPOT_SHOW[k] && !/^(rh|RH)/.test(k) ? SPOT_SHOW[k].toLowerCase().replace(/[^a-z0-9]/g, "") : k);
+function spots(o) {
+  const s = o.spots, keys = s.shows.map(x => x[0]);
+  for (const k of keys) if (!SPOT_SHOW[k]) throw new Error(`Bravo Spots has no name for the show "${k}" (SPOT_SHOW in src/build/extras.js)`);
+  const COL = Object.fromEntries(keys.map(k => { const c = spotCol(k); return [k, c[2] ? c : c.slice(0, 2)]; }));
+  const st = x => x === "closed" ? '<em class="cl">Closed</em>' : x === "unknown" ? '<em>Check first</em>' : "";
+  const row = x => `<li data-id="${esc(x.id)}" class="k-${x.show}"><button type="button"><b>${esc(x.name)}</b><small>${esc(x.kind)}${x.city === x.place ? "" : " · " + esc(x.city)}</small>${st(x.status)}</button></li>`;   // the city is left out where it is the place's own name
+  const places = s.places.map(p => `<div class="pl card"><h3>${esc(p.name)} <span class="cnt">${p.n}</span></h3><ul class="sl">${p.spots.map(x => row(Object.assign({ place: p.name }, x))).join("")}</ul></div>`).join("");
+  return page.fill(tpl("spots.html"), Object.assign(shell(o.build, "spots", {
+    slug: "extras/spots/", title: "Bravo Spots: Cast-Owned Bars, Restaurants & Filming Spots",
+    desc: `${s.total} real places from Bravo shows on one map: cast-owned restaurants, bars and shops, and where the big scenes were filmed, from SUR to Charleston. Each one sourced.`,
+    more: `<style>${keys.map(k => `.k-${k}{${looks.style(COL[k].slice(0, 2))}}`).join("")}@media (prefers-color-scheme:dark){${keys.filter(k => COL[k][2]).map(k => `.k-${k}{--c1:${COL[k][2]}}`).join("")}}</style>\n`,
+  }), {
+    total: s.total, nshows: keys.length, owned: s.owned, filmed: s.filmed, open: s.open, closed: s.closed, cities: s.cities, countries: s.countries,
+    showopts: s.shows.map(x => `<option value="${x[0]}">${esc(SPOT_SHOW[x[0]])} (${x[1]})</option>`).join(""),
+    placechips: s.places.map(p => `<button class="chip" type="button" data-m="${p.key}" aria-pressed="false">${esc(p.name)} <i class="n">${p.n}</i></button>`).join(""),
+    places, checked: esc(s.checked_long),
+    showsjson: JSON.stringify({ col: COL, name: Object.fromEntries(keys.map(k => [k, SPOT_SHOW[k]])), box: s.box, kinds: s.kinds, groups: s.groups }).replace(/</g, "\\u003c"),
+    build: o.build,
+  }));
+}
+
 /* ------------------------------------------------------------------------------------------------ the Watch guide */
 /* The plan the page opens with is drawn here by src/render/watch.js from plans scripts/extras/plan.py worked out;
    /assets/watch.js runs the same code when a choice changes. The timeline and the season table are plain HTML. */
@@ -262,6 +293,7 @@ function franchise(o, f) {
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
+  "extras/spots/index.html": spots,
 };
 
 /** Every page, by file. A page that cannot be drawn throws, and the build stops. */

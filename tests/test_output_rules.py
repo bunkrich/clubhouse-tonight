@@ -148,7 +148,8 @@ class Starting(Base):
         keys = [f["key"] for f in json.loads(read(os.path.join(ROOT, "data", "extras", "franchises.json")))["franchises"]]
         self.assertEqual(len(keys), 13)
         # Phase 4B: the Watch guide and one guide per franchise in the Extras data, which is every Extras page
-        self.assertEqual(output.EXTRAS, five + ["extras/watch/index.html"] + [f"extras/watch/{k}/index.html" for k in keys])
+        self.assertEqual(output.EXTRAS, five + ["extras/watch/index.html"] + [f"extras/watch/{k}/index.html" for k in keys]
+                         + ["extras/spots/index.html"])   # Bravo Spots (Dec 25, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])

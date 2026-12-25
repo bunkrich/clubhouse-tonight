@@ -128,10 +128,14 @@ class Looks(unittest.TestCase):
             return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
         dist = lambda a, b: sum((p - q) ** 2 for p, q in zip(lab(a), lab(b))) ** .5
         light, dark = output.dressed(ROOT)
-        housewives = {row[0] for row in self.extras.values()}
+        # the Real Housewives franchises (every row of shows.json until Bravo Spots, Dec 25, 2026, added the other shows;
+        # those are held by test_the_shows_only_bravo_spots_draws_sit_apart below)
+        keys = {f["key"] for f in json.loads(read(os.path.join(ROOT, "data", "extras", "franchises.json")))["franchises"]}
+        housewives = {row[0] for k, row in self.extras.items() if k in keys}
+        self.assertEqual(len(housewives), 13)
         for theme in (light, dark):
             rows = [r for r in theme if r[0] in housewives]
-            self.assertEqual(len(rows), len(self.extras))
+            self.assertEqual(len(rows), len(housewives))
             for i, a in enumerate(rows):
                 for b in rows[i + 1:]:
                     self.assertGreater(dist(a[1], b[1]), 15, f"{a[0]} {a[1]} and {b[0]} {b[1]} are too close to tell apart on one page")
