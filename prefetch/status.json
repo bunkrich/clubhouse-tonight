@@ -1,37 +1,16 @@
 {
- "date_et": "2026-12-24",
- "finished_et": "2026-12-24T12:26:24-05:00",
- "outcome": "ok",
+ "date_et": "2026-12-25",
+ "finished_et": "2026-12-25T01:54:15-05:00",
+ "outcome": "partial",
  "bravo_grid": {
-  "ok": true,
-  "rows": 320,
-  "premieres": 41,
-  "tabs": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26",
-   "2026-12-27",
-   "2026-12-28",
-   "2026-12-29",
-   "2026-12-30",
-   "2026-12-31",
-   "2027-01-01",
-   "2027-01-02",
-   "2027-01-03",
-   "2027-01-04",
-   "2027-01-05",
-   "2027-01-06",
-   "2027-01-07"
-  ],
-  "page_copy": {
-   "age": null,
-   "cache": null,
-   "last_modified": null
-  },
+  "ok": false,
+  "rows": 0,
+  "premieres": 0,
+  "tabs": [],
+  "page_copy": null,
   "not_listed_yet": [],
-  "file": "prefetch/bravo-grid.json",
-  "note": null
+  "file": null,
+  "note": "not read by this run; bravo-grid.json (if any) is from an earlier run, check its read_at"
  },
  "tvmaze": {
   "state": "ok",
@@ -40,7 +19,10 @@
   "wwhl_rows": 0,
   "file": "prefetch/tvmaze-bravo.json"
  },
- "errors": [],
+ "errors": [
+  "bravo_grid: could not read Bravo schedule: no shows on the 2026-12-24 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded.",
+  "bravo_grid: could not read Bravo schedule: no shows on the 2026-12-24 tab (tab 1 of 16): page.waitForSelector: Timeout 20000ms exceeded. (try 2)"
+ ],
  "how_to_use": "Freshness goes by bravo-grid.json's read_at, not date_et. Read within the last 36 hours: it is Bravo's own schedule (cite https://www.bravotv.com/schedule); rows with premiere=true are new episodes. Tonight's rows come from this read too: never open bravotv.com to re-check them. Older than 36 hours: cross-check only. The daily refresh starts a fresh run itself (workflow_dispatch) before reading this. tvmaze-bravo.json is a TV listing for cross-checks and WWHL guest hints only, under the same 36-hour rule; Bravo wins when they disagree. diff.json (reconcile.py) lists every place data.js differs from this grid: apply each item or record why not.",
  "diff": {
   "ok": true,
