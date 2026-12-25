@@ -31,7 +31,7 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:rhoslc-s7e14@clubhousetonight.com
+UID:rhoslc-20261216@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261216T200000
 DTEND;TZID=America/New_York:20261216T210000
@@ -47,7 +47,7 @@ DESCRIPTION:The Real Housewives of Salt Lake City · S7 E14 · Roast Redux\
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
-UID:small-town-trouble-texas-s1e5@clubhousetonight.com
+UID:small-town-trouble-texas-20261216@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261216T210000
 DTEND;TZID=America/New_York:20261216T221500
@@ -64,7 +64,7 @@ DESCRIPTION:Small Town Trouble: Texas · S1 E5 · Stand By Your Woman\n\nA
 URL:https://clubhousetonight.com/small-town-trouble-texas
 END:VEVENT
 BEGIN:VEVENT
-UID:southern-charm-s12e6@clubhousetonight.com
+UID:southern-charm-20261217@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261217T200000
 DTEND;TZID=America/New_York:20261217T210000
@@ -80,7 +80,7 @@ DESCRIPTION:Southern Charm · S12 E6 · Draggin' a Wagon\n\nCraig and Auste
 URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
-UID:rhop-s11e11@clubhousetonight.com
+UID:rhop-20261220@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261220T200000
 DTEND;TZID=America/New_York:20261220T210000
@@ -96,7 +96,7 @@ DESCRIPTION:The Real Housewives of Potomac · S11 E11 · Glitch\, Please\n\
 URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
-UID:below-deck-s13e11@clubhousetonight.com
+UID:below-deck-20261221@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261221T200000
 DTEND;TZID=America/New_York:20261221T210000
@@ -112,7 +112,7 @@ DESCRIPTION:Below Deck · S13 E11 · New Sheriff On Deck\n\nCaptain Kerry k
 URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
-UID:rhony-s16e15@clubhousetonight.com
+UID:rhony-20261222@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261222T200000
 DTEND;TZID=America/New_York:20261222T211500
@@ -128,7 +128,7 @@ DESCRIPTION:The Real Housewives of New York City · S16 E15 · Alpaca Your
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
-UID:rhoslc-s7e15@clubhousetonight.com
+UID:rhoslc-20261223@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261223T200000
 DTEND;TZID=America/New_York:20261223T211500
@@ -144,7 +144,7 @@ DESCRIPTION:The Real Housewives of Salt Lake City · S7 E15 · Your Energy
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
-UID:small-town-trouble-texas-s1e6@clubhousetonight.com
+UID:small-town-trouble-texas-20261223@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261223T211500
 DTEND;TZID=America/New_York:20261223T233000
@@ -162,7 +162,7 @@ DESCRIPTION:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry
 URL:https://clubhousetonight.com/small-town-trouble-texas
 END:VEVENT
 BEGIN:VEVENT
-UID:below-deck-s13e12@clubhousetonight.com
+UID:below-deck-20261228@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261228T200000
 DTEND;TZID=America/New_York:20261228T210000
@@ -177,7 +177,7 @@ DESCRIPTION:Below Deck · S13 E12 · Baddies On Deck\n\nRosa and Kaylee's f
 URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
-UID:rhony-s16e16@clubhousetonight.com
+UID:rhony-20261229@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261229T200000
 DTEND;TZID=America/New_York:20261229T211500
@@ -193,7 +193,7 @@ DESCRIPTION:The Real Housewives of New York City · S16 E16 · Bridge Over
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
-UID:rhoslc-202612302000@clubhousetonight.com
+UID:rhoslc-20261230@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261230T200000
 DTEND;TZID=America/New_York:20261230T210000
@@ -207,7 +207,7 @@ DESCRIPTION:The Real Housewives of Salt Lake City · S7 · new episode\, nu
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
-UID:wife-swap-rh-edition-s2e2@clubhousetonight.com
+UID:wife-swap-rh-edition-20261230@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261230T210000
 DTEND;TZID=America/New_York:20261230T230000
@@ -224,7 +224,7 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E2–1 · Mommy Ch
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:rhop-s11e12@clubhousetonight.com
+UID:rhop-20270103@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270103T200000
 DTEND;TZID=America/New_York:20270103T210000
@@ -240,7 +240,7 @@ DESCRIPTION:The Real Housewives of Potomac · S11 E12 · London Calling\n\n
 URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
-UID:below-deck-s13e13@clubhousetonight.com
+UID:below-deck-20270104@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270104T200000
 DTEND;TZID=America/New_York:20270104T213000
@@ -255,7 +255,7 @@ DESCRIPTION:Below Deck · S13 E13 · Grill Or Be Grilled\n\nChef Moe makes
 URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
-UID:rhony-s16e17@clubhousetonight.com
+UID:rhony-20270105@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270105T200000
 DTEND;TZID=America/New_York:20270105T210000
@@ -270,7 +270,7 @@ DESCRIPTION:The Real Housewives of New York City · S16 E17 · Reunion Part
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
-UID:rhoslc-s7e16@clubhousetonight.com
+UID:rhoslc-20270106@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270106T200000
 DTEND;TZID=America/New_York:20270106T211500
@@ -287,7 +287,7 @@ DESCRIPTION:The Real Housewives of Salt Lake City · S7 E16 · A Prom To Re
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
-UID:wife-swap-rh-edition-s2e3@clubhousetonight.com
+UID:wife-swap-rh-edition-20270106@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270106T211500
 DTEND;TZID=America/New_York:20270106T221500
@@ -304,7 +304,7 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E3 · There's No C
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:wife-swap-rh-edition-s2e4@clubhousetonight.com
+UID:wife-swap-rh-edition-20270113@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270113T210000
 DTEND;TZID=America/New_York:20270113T220000
@@ -334,7 +334,7 @@ DESCRIPTION:The Real Housewives of New Jersey · S15 premiere · time not a
 URL:https://clubhousetonight.com/rhonj
 END:VEVENT
 BEGIN:VEVENT
-UID:wife-swap-rh-edition-s2e5@clubhousetonight.com
+UID:wife-swap-rh-edition-20270120@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270120T210000
 DTEND;TZID=America/New_York:20270120T220000
@@ -349,7 +349,7 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E5 · Ranch Realne
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:wife-swap-rh-edition-s2e6@clubhousetonight.com
+UID:wife-swap-rh-edition-20270127@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270127T210000
 DTEND;TZID=America/New_York:20270127T220000
@@ -364,7 +364,7 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E6 · 9021-Oh No
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-205@clubhousetonight.com
+UID:wwhl-20261216@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261216T221500
 DTEND;TZID=America/New_York:20261216T224500
@@ -377,7 +377,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 205\nGuests:
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-206@clubhousetonight.com
+UID:wwhl-20261217@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261217T210000
 DTEND;TZID=America/New_York:20261217T213000
@@ -391,7 +391,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 206\nGuests:
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-207@clubhousetonight.com
+UID:wwhl-20261220@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261220T210000
 DTEND;TZID=America/New_York:20261220T213000
@@ -405,7 +405,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 207\nGuests:
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-208@clubhousetonight.com
+UID:wwhl-20261221@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20261221T210000
 DTEND;TZID=America/New_York:20261221T213000
@@ -419,7 +419,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 208\nGuests:
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-1@clubhousetonight.com
+UID:wwhl-20270104@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270105T033000
 DTEND;TZID=America/New_York:20270105T040000
@@ -434,7 +434,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 1\nGuests no
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-2@clubhousetonight.com
+UID:wwhl-20270105@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270105T210000
 DTEND;TZID=America/New_York:20270105T213000
@@ -448,7 +448,7 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 2\nGuests no
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-3@clubhousetonight.com
+UID:wwhl-20270106@clubhousetonight.com
 DTSTAMP:20261224T110000Z
 DTSTART;TZID=America/New_York:20270106T221500
 DTEND;TZID=America/New_York:20270106T224500

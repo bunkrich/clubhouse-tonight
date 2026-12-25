@@ -21,4 +21,5 @@ A fixture never holds a log. The logs are append-only, so a parity copy always k
 Each `day-*` folder also has a `calendar-uids.txt`: the calendar event IDs v1 makes from that day's data, recorded from
 `main` by `record_uids.py`. A calendar app follows an event by its ID, so v2 must make exactly these (rule N10).
 `tests/test_output_rules.py` holds v2 to the list, and the parity script fails if a list stops matching what `main` makes.
+Re-recorded once, on Dec 24, 2026, for the show-and-date IDs Brent said yes to (D-50).
 Never edit one by hand. If `main` changes how IDs are made, that is Brent's call before anything is re-recorded.
