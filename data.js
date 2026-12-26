@@ -16,7 +16,7 @@
 const UPDATED = "2026-12-26";
 const TBA_CHECK = {date:"2026-12-26", sources:["Bravo schedule (prefetch grid read 2026-12-26 11:14 UTC)","TVmaze Bravo listing (prefetch, read today)","TV Insider holiday schedule"], note:"Every episode in the next 7 nights has a time, and no new WWHL is listed until Mon Jan 4. RHOSLC on Dec 30 still has no title on Bravo's grid (it carries a placeholder episode number, 50)."};
 const LISTED_THROUGH = "2027-01-08";
-const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-30","Small Town Trouble: Texas","Wife Swap S2 premieres in the 9:00 PM slot; Bravo's grid lists no new Small Town Trouble that night"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"],["2027-01-06","Small Town Trouble: Texas","Bravo's grid lists Wife Swap S2 at 9:15 PM and no new Small Town Trouble that night"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
+const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
   "WWHL":["WWHL","#22d3f0","#c40e26","mic","https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112"],
   "Still Flipping Out":["SFO","#a78bfa","#6d28d9","tv","https://www.peacocktv.com/watch-online/tv/still-flipping-out/7620720323445966112"],
@@ -36,6 +36,7 @@ const SHOWS = { /* code, colour pair [bright, deep] taken from each show's curre
   "Vanderpump Rules: Lisa Las Vegas":["LV","#fbbf24","#b45309","star",""],
   "Small Town Trouble: Texas":["STT","#ff7a3d","#8c2a12","star","https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1"],
   "Married at First Sight":["MAF","#ff6b8b","#a10f40","star","https://www.peacocktv.com/watch-online/tv/married-at-first-sight/6006834051739908112/seasons/20"],
+  "Summer House":["SUM","#7be38f","#1c7a34","house","https://www.peacocktv.com/watch-online/tv/summer-house/7133794868863897112"],
   "Wife Swap: RH Edition":["WS","#ffe14a","#ff8a00","house","https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112"]
 };
 const FULL = { /* official full show names, used on the page for search. Every show used anywhere needs one (check.js enforces it). */
@@ -50,6 +51,7 @@ const FULL = { /* official full show names, used on the page for search. Every s
   "Wife Swap: RH Edition":"Wife Swap: The Real Housewives Edition",
   "WWHL":"Watch What Happens Live with Andy Cohen",
   "Married at First Sight":"Married at First Sight",
+  "Summer House":"Summer House",
   "Below Deck":"Below Deck",
   "Below Deck Down Under":"Below Deck Down Under",
   "Southern Charm":"Southern Charm",
@@ -109,7 +111,7 @@ const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis
   ["2026-12-21","20:00","Below Deck","S13 E11 \u00b7 New Sheriff On Deck","ok","Captain Kerry keeps an eye on Chef Moe as the galley heats up, a heartbroken stew stirs tension on the interior, and a leadership shake-up causes trouble from day one.",null,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10"],
   ["2026-12-22","20:00","RHONY","S16 E15 \u00b7 Alpaca Your Bags","ok","On day two in Martha's Vineyard the group heads into town without Jessel, Erika tells Erin something about Devyn that shakes her trust, and a phone call to Daisy rattles the whole friend group.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episodes/alpaca-your-bags-episode-15/2d997908-24d4-3d74-9577-fb15594501b6",75],
   ["2026-12-23","20:00","RHOSLC","S7 E15 \u00b7 Your Energy Is Tragic, Tragic","ok","Lisa debuts her new song at Premiere with a selective guest list, Whitney and Justin talk about their future, Bronwyn opens up about her relationship, and Meredith and Seth try to end a year-long feud.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7/episodes/your-energy-is-tragic-tragic-episode-15/e925443c-f224-3aa0-af43-7f7eca2ab57a",75],
-  ["2026-12-23","21:15","Small Town Trouble: Texas","S1 E6\u20137 \u00b7 Cowgirls Don\u2019t Cry / Witchful Thinking","ok","In two back-to-back episodes, Aaryn takes Annari to the family ranch she has long avoided, Alli makes a big career move, a ghost hunt stirs up tension, and an unexpected guest at the Watermelon Thump rattles Gabby.",null,"https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episodes/cowgirls-dont-cry-episode-6/00e2b30c-9fa2-332e-8f60-04366935b4e2",135],
+  ["2026-12-23","21:15","Small Town Trouble: Texas","S1 E6\u20137 \u00b7 Cowgirls Don\u2019t Cry / Witchful Thinking \u00b7 finale","ok","In two back-to-back episodes, Aaryn takes Annari to the family ranch she has long avoided, Alli makes a big career move, a ghost hunt stirs up tension, and an unexpected guest at the Watermelon Thump rattles Gabby.",null,"https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1/episodes/cowgirls-dont-cry-episode-6/00e2b30c-9fa2-332e-8f60-04366935b4e2",135],
   ["2026-12-28","20:00","Below Deck","S13 E12 \u00b7 Baddies On Deck","ok","Rosa and Kaylee's feud keeps building, Chef Moe's anxiety spirals as the guests' demands pile up, and things heat up between Jessenia and Alex."],
   ["2026-12-29","20:00","RHONY","S16 E16 \u00b7 Bridge Over Troubled Friendships","ok","On the last day in Martha's Vineyard, Hailey leads a bike ride to a famous bridge, Jessel reveals potentially damaging information about Daisy, and Carole takes time to remember her late husband.",null,"",75],
   ["2026-12-30","20:00","RHOSLC","S7 \u00b7 new episode, number not posted yet","ok",""],
@@ -130,7 +132,9 @@ const PREMIERES = [
   {date:"2026-12-30",time:"21:00",show:"Wife Swap: RH Edition",title:"Wife Swap: The Real Housewives Edition S2",when:"9:00 PM · two-episode premiere, then Wednesdays",st:"ok",
    eps:[["Dec 30","Lisa Barlow and Angela Oakley"],["Jan 6","Gina Kirschenheiter"],["Jan 13","Stephanie Hollman"],["Jan 20","Phaedra Parks"],["Jan 27","Crystal Kung-Minkoff · finale"]]},
   {date:"2027-01-19",time:"20:00",show:"RHONJ",title:"The Real Housewives of New Jersey S15",when:"8:00 PM (press report)",st:"rep",
-   eps:[["Cast","Teresa, Melissa and Dolores, plus five new Housewives"]]}
+   eps:[["Cast","Teresa, Melissa and Dolores, plus five new Housewives"]]},
+  {date:"2027-02-15",time:"21:00",show:"Summer House",title:"Summer House S11",when:"9:00 PM (press report)",st:"rep",
+   eps:[["Cast","Eight returning, plus Davia Esther, Jane Motion and Relly Phelps"]]}
 ];
 const EVENTS = [ /* ISO date or text, name, detail, st, source URL */
   ["2027-10-22","BravoCon 2027","Fri Oct 22 \u2013 Sun Oct 24, 2027 \u00b7 Caesars Forum, Las Vegas \u00b7 tickets not on sale yet; hotel booking open","ok","https://www.bravotv.com/the-daily-dish/bravocon-2027-everything-to-know"]
@@ -145,12 +149,14 @@ const GRID = [
   ["Sun",[["20:00","RHOP","S11",""]]],
   ["Mon",[["20:00","Below Deck","S13",""]]],
   ["Tue",[["20:00","RHONY","S16","RHONJ premieres Jan 19"],["21:00","RHONY","After Show","Online only"]]],
-  ["Wed",[["20:00","RHOSLC","S7",""],["21:00","Small Town Trouble: Texas","S1","Wife Swap S2 from Dec 30"]]],
+  ["Wed",[["20:00","RHOSLC","S7",""],["21:00","Wife Swap: RH Edition","S2","Premieres Dec 30"]]],
   ["Thu",[["20:00","Southern Charm","S12",""]]],
   ["Fri",[]],
   ["Sat",[]]
 ];
 const CHANGES = [ /* logged, change (may use <b>), status, source URL */
+  ["Dec 26","<b>Summer House</b> S11 has a premiere date: Mon Feb 15, 2027 at 9:00 PM (press report, not on Bravo\u2019s grid yet)","rep","https://www.tvinsider.com/1254555/summer-house-season-11-premiere-date-cast-trailer-details"],
+  ["Dec 26","<b>Small Town Trouble: Texas</b> S1 is done: the two episodes on Wed Dec 23 were the finale. <b>Wife Swap</b> S2 takes over Wednesdays from Dec 30","rep","https://www.tvinsider.com/1344996/bravo-christmas-2026-schedule-holidays-new-episodes/"],
   ["Dec 26","<b>Southern Charm</b> is back Thu Jan 7 at 8:00 PM with a 90-minute Ep. 7, \u201cSomething Old, Something New\u201d, and that night\u2019s <b>WWHL</b> airs late, at 3:30 AM (Bravo\u2019s grid)","ok","https://www.bravotv.com/schedule"],
   ["Dec 25","TVLine\u2019s January calendar lists <b>RHONY</b> Reunion Part 2 of 2 for Tue Jan 12 at 8:00 PM, <b>RHONJ</b> S15 at 8:00 PM on Tue Jan 19, the <b>RHOSLC</b> S7 finale on Wed Jan 6 and the <b>Below Deck</b> S13 finale on Mon Jan 25 at 8:00 PM (press report, not on Bravo\u2019s grid yet)","rep","https://www.tvline.com/2350915/january-2027-tv-schedule-what-to-watch-printable-calendar-premieres-finales-streaming-list/"],
   ["Dec 24","<b>WWHL</b> returns Mon Jan 4 with Season 24 (Mon night 3:30 AM, Tue 9:00 PM, Wed 10:15 PM). <b>RHONY</b> Reunion Part 1 airs Tue Jan 5 at 8:00 PM, <b>RHOP</b> is back Sun Jan 3 with Ep. 12, and <b>Wife Swap</b> Ep. 3 moves to 9:15 PM on Wed Jan 6 after a 75-minute <b>RHOSLC</b> (Bravo\u2019s grid)","ok","https://www.bravotv.com/schedule"],
@@ -168,8 +174,10 @@ const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD).
   ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
   ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
   ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
-  ["Summer House S11","Trailer out Dec 21; reported premiere Mon Feb 15, 2027 at 9:00 PM (press report, not yet on Bravo's grid or NBCU press)","rep","https://entertainmentnow.com/bravo/summer-house-season-11-trailer-premiere-date/","2026-12-26"],
   ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
+  ["Below Deck Down Under S5","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
+  ["The Valley: Persian Style S2","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
+  ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
   ["Holiday weeks","Bravo's grid has a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-26"]
 ];
 const SOURCES = [
