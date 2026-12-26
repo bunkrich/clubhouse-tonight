@@ -13,6 +13,7 @@
      assets/extras.css what only Extras pages need (src/ui/extras.css), on top of site.css. Its own file so the
                        schedule pages never download it (Phase 4A)
      assets/trips.js   Trip Atlas (src/ui/trips.js): the map, the charts and the trip list
+     assets/spots.js   Bravo Spots (src/ui/spots.js): the map, the spot card and the filters
      assets/episodes.js the episode guide's one script (src/ui/episodes.js): opens the episode an address names. Moved
                        out of the page on Dec 16, 2026 so the RHOBH S1 guide stays under its 12,000-byte budget
      assets/watch.js   the Watch guide's planner: its math (src/render/plan.js) and its words (src/render/watch.js),
@@ -29,7 +30,7 @@ const fs = require("fs"), path = require("path");
 const SRC = path.join(__dirname, "..");
 const CSS = ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/motion.css"];
 const MORE_CSS = { "home.css": ["ui/home.css"], "extras.css": ["ui/show.css", "ui/extras.css"], "showpage.css": ["ui/show.css", "ui/showpage.css"] };   // stylesheets one part of the site loads on top of site.css
-const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "trips.js": ["ui/trips.js"], "episodes.js": ["ui/episodes.js"],
+const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "episodes.js": ["ui/episodes.js"],
   "watch.js": ["render/plan.js", "render/watch.js", "ui/watch.js"] };
 
 /** A stylesheet without its comments and the white space no rule needs. */

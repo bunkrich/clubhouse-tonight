@@ -36,9 +36,10 @@ def franchise_keys():
 
 
 FRANCHISE = lambda key: f"extras/watch/{key}/index.html"
+SPOTS = "extras/spots/index.html"
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()]
-ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS]
+ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
@@ -78,6 +79,7 @@ def hub(data):
         "holiday": h["holiday"], "holiday_franchises": h["holiday_franchises"], "picks": h["picks"],
         "picks_word": WORDS.get(h["picks"], h["picks"]), "card_label": h["card_label"],
         "checked": checked, "checked_long": long_date(checked) if checked else "", "stale_after": bundle.STALE_AFTER_DAYS,
+        "spots": len(spots_doc()["spots"]), "spots_places": len({metro(s) for s in spots_doc()["spots"]}),
         "iconic": [{"key": i["fr"]["key"], "short": i["fr"]["short"], "season": i["ep"]["season"], "number": i["ep"]["number"],
                     "year": i["ep"]["aired"][:4], "title": i["ep"]["title"], "why": i["why"], "href": i["href"]} for i in h["iconic"]],
     }
@@ -144,6 +146,95 @@ def trips(data):
         "venues": sum(1 for s in pins if s["precision"] == "venue"),
         "keys": sorted([a, abbr[a]] for a in {t["franchise"] for t in all_trips}),
         "seen": sorted({t["franchise"] for t in sure}),   # the shows the legend names in the view the page opens in (PERF-07)
+    }
+
+
+# ------------------------------------------------------------------------------------------------------- Bravo Spots
+# Every spot sits in one place on the page: a metro when it is near one (or in its state), else the rest of the US or the
+# world. A metro's box is what the map zooms to when its chip is picked. The order here is the order of the chips.
+METROS = [   # key, name, [lat, lng] centre, radius in km, states that count wholly
+    ("la", "Los Angeles", (34.06, -118.33), 40, ()), ("oc", "Orange County", (33.65, -117.8), 32, ()),
+    ("nyc", "New York City", (40.74, -73.99), 12, ()), ("nj", "New Jersey", (40.88, -74.2), 60, ("NJ",)),
+    ("atl", "Atlanta", (33.8, -84.35), 60, ()), ("slc", "Salt Lake & Park City", (40.7, -111.7), 60, ("UT",)),
+    ("chs", "Charleston", (32.79, -79.93), 25, ()), ("lv", "Las Vegas", (36.12, -115.17), 30, ()),
+    ("dmv", "D.C. & Maryland", (38.98, -77.05), 75, ("DC", "MD")), ("hamptons", "The Hamptons", (40.97, -72.2), 40, ()),
+    ("ri", "Rhode Island", (41.7, -71.5), 50, ("RI",)), ("mia", "Miami", (25.78, -80.2), 30, ()),
+    ("dal", "Dallas", (32.85, -96.85), 50, ()), ("chi", "Chicago", (41.89, -87.65), 25, ()),
+]
+REST_US, WORLD = ("us", "Around the US"), ("world", "Around the world")
+KIND = {"restaurant": "Restaurant", "bar": "Bar", "lounge": "Lounge", "cafe": "Cafe", "bakery": "Bakery", "club": "Club", "winery": "Winery",
+        "boutique": "Boutique", "shop": "Shop", "salon": "Salon", "spa": "Spa", "fitness": "Gym", "hotel": "Hotel", "venue": "Event hall",
+        "landmark": "Landmark", "park": "Park", "town": "Season base", "other": "Spot"}
+GROUP = {"restaurant": "eat", "bar": "eat", "lounge": "eat", "cafe": "eat", "bakery": "eat", "club": "eat", "winery": "eat",
+         "boutique": "shop", "shop": "shop", "salon": "shop", "spa": "shop", "fitness": "shop",
+         "hotel": "see", "venue": "see", "landmark": "see", "park": "see", "town": "see", "other": "see"}
+
+
+def _km(a, b):
+    r = math.pi / 180
+    x = math.sin((b[0] - a[0]) * r / 2) ** 2 + math.cos(a[0] * r) * math.cos(b[0] * r) * math.sin((b[1] - a[1]) * r / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(x))
+
+
+def metro(s):
+    """The place on the page a spot belongs to: a metro by its state, else the nearest metro it is inside of."""
+    if s["country"] != "USA":
+        return WORLD[0]
+    for k, _n, _c, _r, states in METROS:
+        if s.get("region") in states:
+            return k
+    near = sorted((_km((s["lat"], s["lng"]), c), k) for k, _n, c, r, states in METROS if not states and _km((s["lat"], s["lng"]), c) <= r)
+    return near[0][1] if near else REST_US[0]
+
+
+def spots_doc():
+    with open(os.path.join(ROOT, "data", "extras", "editorial", "spots.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def spots_data(doc=None):
+    """extras/data/spots.json, which /assets/spots.js loads: every spot with the place it belongs to, short keys kept."""
+    doc = doc or spots_doc()
+    out = []
+    for s in doc["spots"]:
+        o = {k: s[k] for k in ("id", "name", "kind", "link", "people", "shows", "scene", "hook", "city", "region", "country",
+                               "neighborhood", "address", "lat", "lng", "precision", "status", "opened", "closed", "confidence", "sources") if k in s}
+        o["m"] = metro(s)
+        out.append(o)
+    return {"checked": doc["checked"], "spots": out}
+
+
+def spots(doc=None):
+    """What Bravo Spots says before its script runs: the tiles, the place chips and the index of every spot by place."""
+    data = spots_data(doc)
+    S = data["spots"]
+    names = dict([(k, n) for k, n, *_ in METROS] + [REST_US, WORLD])
+    order = [k for k, *_ in METROS] + [REST_US[0], WORLD[0]]
+    by = {k: [s for s in S if s["m"] == k] for k in order}
+    rank = {"open": 0, "unknown": 1, "closed": 2}
+    places = [{"key": k, "name": names[k], "n": len(by[k]),
+               "spots": [{"id": s["id"], "name": s["name"], "show": s["shows"][0], "kind": KIND[s["kind"]], "status": s["status"],
+                          "city": s["city"], "owned": s["link"] != "filmed"}
+                         for s in sorted(by[k], key=lambda s: (rank[s["status"]], s["name"].lower()))]}
+              for k in order if by[k]]
+    box = {}
+    for k in order:
+        if by[k] and k not in ("us", "world"):
+            la, ln = [s["lat"] for s in by[k]], [s["lng"] for s in by[k]]
+            box[k] = [min(la), min(ln), max(la), max(ln)]
+    shows = []
+    for s in S:
+        for k in s["shows"]:
+            if k not in shows:
+                shows.append(k)
+    count = {k: sum(1 for s in S if k in s["shows"]) for k in shows}
+    shows.sort(key=lambda k: -count[k])
+    return {
+        "total": len(S), "open": sum(1 for s in S if s["status"] == "open"), "closed": sum(1 for s in S if s["status"] == "closed"),
+        "owned": sum(1 for s in S if s["link"] != "filmed"), "filmed": sum(1 for s in S if s["link"] == "filmed"),
+        "cities": len({(s["city"], s.get("region", ""), s["country"]) for s in S}), "countries": len({s["country"] for s in S}),
+        "shows": [[k, count[k]] for k in shows], "places": places, "box": box, "checked": data["checked"],
+        "checked_long": long_date(data["checked"]), "kinds": KIND, "groups": GROUP,
     }
 
 
@@ -232,7 +323,7 @@ def franchise(data, key, premieres, shows=()):
 
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
-    return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data),
+    return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data), "spots": spots(),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 

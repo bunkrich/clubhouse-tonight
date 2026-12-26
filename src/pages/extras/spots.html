@@ -1,0 +1,47 @@
+<!-- Bravo Spots (/extras/spots/). Real places from the shows that a fan can go to: cast-owned restaurants, bars and
+     shops, and the public spots where scenes were filmed. The facts are in data/extras/editorial/spots.json (hand-owned);
+     src/build/extras.py works out the tiles, the places and the index, and extras/make.py writes extras/data/spots.json,
+     which /assets/spots.js loads after first paint to draw the map, the spot card and the filters (as Trip Atlas does).
+     The index of every spot, by place, is plain HTML, so the page reads with JavaScript off and search engines see it.
+     Public places only: never a home. A season's rented house is a town-level pin with no street (validate.py holds it).
+     The US is drawn from extras/data/us.json (US Census shapes via us-atlas), the rest of the world from world.json. -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="eyebrow">Clubhouse Extras · Bravo Spots</p><h1 class="title">Go where the <span class="g">drama</span> happened</h1><p class="lede">{{total}} real places from the shows: the restaurants, bars and shops the cast own, and the spots where the big scenes were filmed. Each one sourced.</p></div>
+<div class="wrap"><div class="tiles">
+<div class="tile card"><div class="k">Spots</div><div class="v" id="nT">{{total}}</div><div class="s">from {{nshows}} shows</div></div>
+<div class="tile card"><div class="k">Cast-owned</div><div class="v" id="nO">{{owned}}</div><div class="s" id="nF">{{filmed}} filmed-here spots</div></div>
+<div class="tile card"><div class="k">Still open</div><div class="v" id="nP">{{open}}</div><div class="s" id="nX">{{closed}} closed, kept for history</div></div>
+<div class="tile card"><div class="k">Cities</div><div class="v" id="nC">{{cities}}</div><div class="s">in {{countries}} countries</div></div>
+</div></div>
+<section class="band" aria-label="Filters"><div class="wrap"><div class="filters card" id="filters">
+<div class="row"><div class="seg" role="group" aria-label="Which spots"><button type="button" data-l="" aria-pressed="true">All</button><button type="button" data-l="own" aria-pressed="false">Cast-owned</button><button type="button" data-l="filmed" aria-pressed="false">Filmed here</button></div>
+<div class="seg" role="group" aria-label="Open or closed"><button type="button" data-c="1" aria-pressed="true">With closed</button><button type="button" data-c="0" aria-pressed="false">Still open</button></div></div>
+<div class="row"><select class="inp" id="show" aria-label="Show"><option value="">All shows</option>{{showopts}}</select>
+<select class="inp" id="kind" aria-label="Kind of place"><option value="">Every kind</option><option value="eat">Eat and drink</option><option value="shop">Shop and glam</option><option value="see">Stay and see</option></select>
+<label><span class="sr">Search spots, cast and cities</span><input class="inp" type="search" id="q" placeholder="Search spots, cast, cities"></label></div>
+<div class="chips" id="places" role="group" aria-label="Places"><button class="chip" type="button" data-m="" aria-pressed="true">Everywhere <i class="n">{{total}}</i></button>{{placechips}}</div>
+</div></div></section>
+<section class="band" id="map-band"><div class="wrap"><h2 class="sec">The map</h2><p class="sub">Tap a pin to open the spot; drag to move, pinch or scroll to zoom. Pick a place above to fly there.</p>
+<div class="stage"><div>
+<div class="atlas card"><svg id="map" role="group" aria-label="Map of Bravo spots. Arrow keys move from pin to pin, Enter opens a spot, plus and minus zoom. Every spot is also in the list below."><g class="land" id="land" aria-hidden="true"></g><g class="labs" id="labs" aria-hidden="true"></g><g id="pins"></g><circle class="halo" id="halo" r="0" aria-hidden="true"/></svg>
+<div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Show every spot">⤢</button></div>
+<p class="credit">Shapes: US Census, Natural Earth</p></div>
+<p class="legend" id="legend"><span>Each pin wears its show's colour.</span><span><i class="lg v" aria-hidden="true"></i>A place</span><span><i class="lg" aria-hidden="true"></i>A town (no street)</span><span><i class="lg d" aria-hidden="true"></i>Closed</span></p></div>
+<aside class="sheet trip card" id="sheet" aria-live="polite" aria-label="The spot you picked"><div class="ph"><b>Pick a pin.</b><p>Or tap a spot in the list below. Who owns it, what happened there and how to get there show up here.</p></div></aside>
+</div></div></section>
+<section class="band" id="guide"><div class="wrap"><h2 class="sec">Every spot, by place</h2><p class="sub" id="listHead">{{total}} spots, open ones first in each place. Tap one to see it on the map.</p>
+<div class="pgrid" id="list">{{places}}</div>
+<div class="empty card" id="none" hidden><p>No spots match these filters.</p><p><button class="btn" type="button" id="clear">Clear filters</button></p></div></div></section>
+<section class="band"><div class="wrap"><p class="cred">Spots checked {{checked}} from web sources, linked on each spot; places open and close, so check before you go. Reported means only a tabloid or fan source makes the Bravo link. Pins sit near the spot, and Directions searches its name and address. Public places only, never a home: a season's rented house is pinned at its town. US shapes: <a href="https://www.census.gov/geographies/mapping-files.html">US Census Bureau</a> (public domain); country shapes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</p></div></section>
+</main>
+<div id="tip" aria-hidden="true"></div>
+{{footer}}
+<script type="application/json" id="shows">{{showsjson}}</script>
+<script src="/assets/spots.js?v={{build}}" defer></script>
+</body>
+</html>

@@ -6,7 +6,8 @@
     "rhobh and rhoa wear Afterglow's hues since its step 1 (mint, peach; Brent, Dec 11, 2026). rhoc and rhod moved the same day, because they sat on top of rhoa's peach and rhori's periwinkle: Claude's picks, for Brent to judge.",
     "rhom still wears the colour proposed with the Phase D mockups (DESIGN.md, section 10).",
     "Two more that only the Watch guide draws (rhodc, rhodubai) wear colours proposed in Phase 4B, picked to sit apart from the other eleven.",
-    "Check N20 holds every pair to the same contrast rule as the schedule's."
+    "Check N20 holds every pair to the same contrast rule as the schedule's.",
+    "Bravo Spots (Dec 25, 2026) draws shows beyond the Real Housewives too, keyed by the show's name in lower case so looks.json dresses them (Summer House, Married to Medicine and Southern Charm have Afterglow looks there). Those the schedule carries wear the schedule's colours; Vanderpump Rules, Vanderpump Villa, The Valley, Winter House and Top Chef wear colours Claude picked to sit apart, for Brent to judge."
   ],
   "rhoslc": ["SLC", "#5ab0ff", "#1f31a8"],
   "rhony": ["NY", "#ff2d55", "#a3001f"],
@@ -20,5 +21,15 @@
   "rhom": ["MIA", "#4fd8d0", "#0f6e73"],
   "rhod": ["DAL", "#c084fc", "#5b21b6"],
   "rhodc": ["DC", "#b4c7e0", "#3d5578"],
-  "rhodubai": ["DXB", "#c8e66a", "#55741a"]
+  "rhodubai": ["DXB", "#c8e66a", "#55741a"],
+  "vanderpumprules": ["VPR", "#e879f9", "#86198f"],
+  "vanderpumpvilla": ["VV", "#c4b5fd", "#6d28d9"],
+  "thevalley": ["VAL", "#f87171", "#991b1b"],
+  "summerhouse": ["SUM", "#7be38f", "#1c7a34"],
+  "winterhouse": ["WH", "#47acd1", "#0c4a6e"],
+  "southerncharm": ["SC", "#b4e06c", "#3d6b1d"],
+  "southernhospitality": ["SH", "#34d399", "#047857"],
+  "marriedtomedicine": ["M2M", "#ff8fb1", "#a3214f"],
+  "belowdeck": ["BD", "#ffc53d", "#1e3a8a"],
+  "topchef": ["TC", "#e5c698", "#7c5a1e"]
 }

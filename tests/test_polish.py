@@ -79,7 +79,7 @@ class TheExtrasMenu(unittest.TestCase):
             self.assertNotIn(".jumps", read(*f.split("/")), f)
 
     def test_every_extras_page_reaches_every_other_from_the_one_menu(self):
-        want = ["/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/iconic/", "/extras/episodes/rhobh/season-1/"]
+        want = ["/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/spots/", "/extras/iconic/", "/extras/episodes/rhobh/season-1/"]
         for f in ("extras/index.html", "extras/trips/index.html", "extras/watch/rhobh/index.html"):
             nav = re.search(r'<nav class="mn" id="nav" popover aria-label="Site">(.*?)</nav>', read(*f.split("/")), re.S).group(1)
             self.assertEqual([h for h in re.findall(r'href="([^"]+)"', nav) if h.startswith("/extras/")], want, f)

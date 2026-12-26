@@ -237,7 +237,9 @@ def _noindex(page_html):
 HOME_BUDGET = 42_000    # the homepage: its HTML plus the shared CSS and JS it links, counted together (D-13, D-16)
 PAGE_BUDGET = 12_000    # every other page, HTML only
 DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_000,   # D-13 item 6
-               "extras/data/watch.json": 4_000}   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
+               "extras/data/watch.json": 4_000,   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
+               # Bravo Spots (Dec 25, 2026): its 213 spots, 36,624 bytes, and the US state shapes, 41,372 bytes, when Claude set these
+               "extras/data/spots.json": 40_000, "extras/data/us.json": 44_000}
 SHARED = re.compile(r"""<link\b(?=[^>]*\brel\s*=\s*["']?stylesheet)[^>]*\bhref\s*=\s*["']?(/[^"'\s>?#]+)|<script\b[^>]*\bsrc\s*=\s*["']?(/[^"'\s>?#]+)""", re.I)
 
 
@@ -1018,8 +1020,9 @@ def _franchise_pages():
 
 
 EXTRAS_FRANCHISES = _franchise_pages()
-EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_SPOTS = "extras/spots/index.html"   # Bravo Spots (Dec 25, 2026)
+EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS]
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]

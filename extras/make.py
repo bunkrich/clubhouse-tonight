@@ -9,7 +9,8 @@ what they say and src/build/extras.js draws them from the templates in src/pages
 and stylesheet. This file only asks for them. v1's own page code, its sources in extras/src/ and its stylesheet and
 scripts in extras/ui/ are gone.
 
-It also writes extras/data/trips.json (from data/extras/editorial/trips.json) and extras/data/watch.json, the bundle
+It also writes extras/data/trips.json (from data/extras/editorial/trips.json), extras/data/spots.json (from
+editorial/spots.json) and extras/data/watch.json, the bundle
 the Watch guide's planner loads. Edit the data, never the built pages.
 
 python3 build.py runs this on every build, with its build ID. Run on its own (main's two Extras workflows do:
@@ -52,7 +53,9 @@ def build(today=None, build_id=None):
     data = bundle.load_all()
     out = {"extras/data/trips.json": json.dumps(bundle.trips_legacy(data), ensure_ascii=False, indent=1),
            # the Watch guide's planner loads this; written exactly as main writes it, so the two files are the same bytes
-           "extras/data/watch.json": json.dumps(bundle.watch(data), ensure_ascii=False, separators=(",", ":"))}
+           "extras/data/watch.json": json.dumps(bundle.watch(data), ensure_ascii=False, separators=(",", ":")),
+           # Bravo Spots' map and cards load this (from data/extras/editorial/spots.json, with each spot's place worked out)
+           "extras/data/spots.json": json.dumps(v2.spots_data(), ensure_ascii=False, separators=(",", ":"))}
     back = sorted(os.path.join("extras", d, f) for d in ("src", "ui") if os.path.isdir(os.path.join(HERE, d)) for f in os.listdir(os.path.join(HERE, d)))
     if back:   # a merge from main brought one of its Extras sources back
         raise SystemExit(f"extras/make.py: {', '.join(back)} is back. v2 builds every Extras page from src/pages/extras/ and src/ui/ "

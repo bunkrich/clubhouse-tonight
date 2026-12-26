@@ -1,0 +1,6154 @@
+{
+ "about": "Hand-owned. Bravo Spots (/extras/spots/): real places tied to Bravo shows that fans can visit. extras/make.py writes extras/data/spots.json from it. Public businesses and landmarks only: never a home or private address (a rented season house is a town-level pin with no street). status: open, closed (with the year when a source gives it) or unknown (we could not confirm it is still open). confidence: confirmed = a source states the Bravo link; reported = only a tabloid or fan source does. lat/lng are approximate; the page's Directions link searches the name and address. Hooks are original text. First researched Dec 25, 2026 from web search results.",
+ "checked": "2026-12-25",
+ "spots": [
+  {
+   "id": "sur-restaurant-and-lounge",
+   "name": "SUR Restaurant & Lounge",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump",
+    "Ken Todd"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "scene": "Home base of Vanderpump Rules from season 1: the cast worked here as servers, bartenders and DJs, and RHOBH filmed here too.",
+   "hook": "The rose-draped patio where every Pump Rules feud got its start. Order the goat cheese balls.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "606 N Robertson Blvd",
+   "lat": 34.0832,
+   "lng": -118.3848,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.opentable.com/r/sur-restaurant-west-hollywood",
+    "https://www.aol.com/articles/two-lisa-vanderpump-restaurants-listed-174350810.html",
+    "https://www.visitwesthollywood.com/stories/reality-tv-filming-locations"
+   ],
+   "checked": "OpenTable listing taking Wine Wednesday bookings for Mar-Apr 2026; Reality Tea/AOL: Lisa committed to keeping SUR open (not on the 2026 sale list)."
+  },
+  {
+   "id": "tomtom",
+   "name": "TomTom",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Lisa Vanderpump",
+    "Ken Todd",
+    "Tom Sandoval",
+    "Tom Schwartz"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "scene": "The Toms' bar with Lisa; its build-out ran through VPR seasons 6-7 and it opened in 2018. PUMP's staff and menu moved into its garden in 2023.",
+   "hook": "The Toms' cocktail palace with Lisa, now on the market, so go while the gold bar cart is still rolling.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "9038 Melrose Ave",
+   "lat": 34.0811,
+   "lng": -118.3888,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.tmz.com/2026/08/04/lisa-vanderpump-removes-pump-branding-from-tomtom-bar/",
+    "https://commercialobserver.com/2018/08/vanderpump-rules-bar-tom-tom-opens/",
+    "https://www.cheatsheet.com/news/lisa-vanderpump-celebrates-vanderpump-hotel-las-vegas-tomtom-pump-sale.html"
+   ],
+   "checked": "TMZ, Aug 4 2026: PUMP signs removed from the TomTom building; business still open while listed for sale."
+  },
+  {
+   "id": "pump-restaurant",
+   "name": "PUMP Restaurant",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump",
+    "Ken Todd"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "scene": "Lisa's garden restaurant around the corner from SUR, a frequent VPR and RHOBH backdrop.",
+   "hook": "The candlelit garden of a million Pump Rules confrontations, closed after its lease ran out in 2023.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "8948 Santa Monica Blvd",
+   "lat": 34.0838,
+   "lng": -118.3864,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2014,
+   "closed": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.today.com/today/amp/rcna82929",
+    "https://www.tmz.com/2023/07/06/lisa-vanderpump-pump-restaurant-brand-close/"
+   ],
+   "checked": "Today/TMZ, July 2023: PUMP closed July 2023 after its lease expired."
+  },
+  {
+   "id": "villa-blanca",
+   "name": "Villa Blanca",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump",
+    "Ken Todd"
+   ],
+   "shows": [
+    "rhobh",
+    "vpr"
+   ],
+   "scene": "Lisa's all-white Beverly Hills restaurant and a regular early RHOBH filming spot.",
+   "hook": "Lisa's dazzling white dining room off Rodeo, where early RHOBH lunches got frosty. Gone since 2020.",
+   "city": "Beverly Hills",
+   "region": "CA",
+   "country": "USA",
+   "address": "9601 Brighton Way",
+   "lat": 34.0688,
+   "lng": -118.4026,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2008,
+   "closed": 2020,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Villa_Blanca",
+    "https://www.today.com/today/amp/tdna186583",
+    "https://www.bravotv.com/the-daily-dish/lisa-vanderpump-confirms-villa-blanca-restaurant-closure"
+   ],
+   "checked": "Lisa confirmed permanent closure July 10, 2020 (Today, Bravo)."
+  },
+  {
+   "id": "vanderpump-dog-foundation-rescue-center",
+   "name": "Vanderpump Dog Foundation rescue center (Vanderpump Dogs)",
+   "kind": "other",
+   "link": "founded",
+   "people": [
+    "Lisa Vanderpump",
+    "Ken Todd"
+   ],
+   "shows": [
+    "rhobh",
+    "vpr"
+   ],
+   "scene": "Lisa's dog rescue center; it featured in RHOBH's 'Puppygate' season 9 storyline.",
+   "hook": "Lisa's pink-trimmed rescue HQ, where you might meet your new best friend instead of a Housewife.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Beverly Grove",
+   "address": "8134 W 3rd St",
+   "lat": 34.0723,
+   "lng": -118.3652,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.nbclosangeles.com/news/local/real-housewives-star-lisa-vanderpump-opens-dog-rescue-center-in-west-hollywood/31866/?amp=1",
+    "https://dogtrekker.com/directories/vanderpump-dog-foundation/",
+    "https://www.petfinder.com/member/us/ca/los-angeles/vanderpump-dogs-ca2597"
+   ],
+   "checked": "Listings (Petfinder, DogTrekker, MapQuest) still show the 3rd St address; no dated 2025-26 status found."
+  },
+  {
+   "id": "something-about-her",
+   "name": "Something About Her",
+   "kind": "cafe",
+   "link": "co-owned",
+   "people": [
+    "Ariana Madix",
+    "Katie Maloney"
+   ],
+   "shows": [
+    "vpr"
+   ],
+   "scene": "Ariana and Katie's sandwich shop, years in the making on VPR seasons 10-11.",
+   "hook": "Rom-com sandwiches named after leading ladies, from the two women who survived Scandoval.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "640 N Robertson Blvd",
+   "lat": 34.0838,
+   "lng": -118.385,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://abc7.com/post/reality-tv-stars-ariana-madix-katie-maloney-savor/14854863/",
+    "https://www.theinfatuation.com/los-angeles/reviews/something-about-her",
+    "https://www.bravotv.com/index%2ephp/the-daily-dish/ariana-madix-katie-maloney-something-about-her-expansion"
+   ],
+   "checked": "Opened May 22, 2024 (ABC7). Bravo coverage describes it as thriving and weighing a new location; no closure report found as of Dec 2026."
+  },
+  {
+   "id": "schwartz-and-sandys",
+   "name": "Schwartz & Sandy's",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Tom Schwartz",
+    "Tom Sandoval"
+   ],
+   "shows": [
+    "vpr"
+   ],
+   "scene": "The Toms' second bar, opened during VPR season 10.",
+   "hook": "The Toms' moody Franklin Village lounge, a casualty of Scandoval that poured its last drink in Dec 2024.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Franklin Village",
+   "address": "1917 N Bronson Ave",
+   "lat": 34.1053,
+   "lng": -118.3195,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2022,
+   "closed": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Schwartz_%26_Sandy%27s",
+    "https://au.lifestyle.yahoo.com/tom-schwartz-tom-sandoval-bar-180000371.html"
+   ],
+   "checked": "Owners announced Nov 25, 2024 it would close at end of Dec 2024 (Wikipedia, Us Weekly via Yahoo)."
+  },
+  {
+   "id": "jaxs-studio-city",
+   "name": "Jax's Studio City",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Jax Taylor",
+    "Brittany Cartwright"
+   ],
+   "shows": [
+    "vpr",
+    "valley"
+   ],
+   "scene": "The Valley: Jax and Brittany's sports bar, opened Oct 2023 and seen on The Valley; Jax ended his partnership in July 2025.",
+   "hook": "The Valley's watch-party sports bar that Jax walked away from in 2025. Check if the sign is up before you go.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Studio City",
+   "address": "12514 Ventura Blvd",
+   "lat": 34.1432,
+   "lng": -118.4006,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.etonline.com/tour-jax-taylor-brittany-cartwrights-new-bar-inside-the-vanderpump-rules-alums-next-chapter-214029",
+    "https://www.tmz.com/2025/07/26/jax-taylor-stepping-away-from-los-angeles-bar/",
+    "https://ca.news.yahoo.com/visited-jax-taylor-brittany-cartwrights-220108227.html"
+   ],
+   "checked": "TMZ July 26, 2025: Jax exited and signage came down; reports conflict on whether the sign returned. Current operation unconfirmed."
+  },
+  {
+   "id": "kentucky-castle",
+   "name": "Kentucky Castle",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Jax Taylor",
+    "Brittany Cartwright"
+   ],
+   "shows": [
+    "vpr"
+   ],
+   "scene": "Jax and Brittany's June 29, 2019 wedding, filmed for VPR season 8, with the whole cast in the bridal party.",
+   "hook": "A real stone castle in bluegrass country where Jax finally said I do. You can book a room.",
+   "city": "Versailles",
+   "region": "KY",
+   "country": "USA",
+   "address": "230 Pisgah Pike",
+   "lat": 38.063,
+   "lng": -84.661,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.etonline.com/vanderpump-rules-stars-brittany-cartwright-and-jax-taylor-are-married-127842",
+    "https://www.theknot.com/content/jax-taylor-brittany-cartwright-wedding"
+   ],
+   "checked": "Wedding coverage 2019 (ET, The Knot); venue operates as boutique hotel. 2025-26 status not separately verified."
+  },
+  {
+   "id": "vanderpump-cocktail-garden",
+   "name": "Vanderpump Cocktail Garden",
+   "kind": "bar",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "hook": "Lisa's first Strip venture: a flower-swathed bar where the drinks come with a side of pink everything.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "neighborhood": "Caesars Palace",
+   "address": "3570 Las Vegas Blvd S",
+   "lat": 36.1162,
+   "lng": -115.1745,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2019,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.travelpulse.com/news/hotels-and-resorts/vanderpump-cocktail-garden-officially-debuts-at-caesars-palace",
+    "https://opentable.ca/r/vanderpump-cocktail-garden-caesars-palace-las-vegas"
+   ],
+   "checked": "OpenTable reviews and owner replies dated March 2026."
+  },
+  {
+   "id": "vanderpump-paris",
+   "name": "Vanderpump à Paris",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "hook": "French-flirty dining room inside Paris Las Vegas, with Eiffel Tower views and very Lisa chandeliers.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "neighborhood": "Paris Las Vegas",
+   "address": "3655 Las Vegas Blvd S",
+   "lat": 36.1125,
+   "lng": -115.1707,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.fodors.com/world/north-america/usa/nevada/las-vegas/restaurants/reviews/vanderpump-a-paris-s919405",
+    "https://www.opentable.com/r/vanderpump-a-paris-las-vegas?lang=de",
+    "https://neon.reviewjournal.com/dining-out/lisa-vanderpump-to-open-second-strip-destination-2409063/amp"
+   ],
+   "checked": "Listed as active on OpenTable (5,000+ reviews) and in a 2025 Review-Journal list of current Caesars-Vanderpump venues; no 2026-dated review found."
+  },
+  {
+   "id": "pinkys-by-vanderpump",
+   "name": "Pinky's by Vanderpump",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "hook": "Retro pink lounge named after Lisa's own nickname, right at home at the Flamingo.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "neighborhood": "Flamingo",
+   "address": "3555 Las Vegas Blvd S",
+   "lat": 36.1162,
+   "lng": -115.1706,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.casino.org/vitalvegas/pinkys-by-vanderpump-opens-at-flamingo-las-vegas-and-its-fancy/",
+    "https://timeout.com/las-vegas/news/lisa-vanderpumps-retro-style-pinkys-opens-at-flamingo-121224"
+   ],
+   "checked": "Opened Dec 2024 (Time Out); Dec 2025 Yelp/OpenTable activity."
+  },
+  {
+   "id": "the-vanderpump-hotel",
+   "name": "The Vanderpump Hotel",
+   "kind": "hotel",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh",
+    "vv"
+   ],
+   "hook": "Lisa took over the old Cromwell and made a whole 188-room hotel in her image. Peak Vanderpump.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "address": "3595 Las Vegas Blvd S",
+   "lat": 36.115,
+   "lng": -115.172,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2026,
+   "confidence": "confirmed",
+   "sources": [
+    "https://caesars.gcs-web.com/node/36186",
+    "https://www.travelweekly.com/Travel-News/Hotel-News/Caesars-opens-The-Vanderpump-Hotel-on-the-Las-Vegas-Strip",
+    "https://news3lv.com/news/local/story/celebrity-red-carpet-lisa-vanderpump-hotel-las-vegas-strip-grand-opening-caesars-entertainment-business-nevada"
+   ],
+   "checked": "Caesars press release: grand opening June 11, 2026."
+  },
+  {
+   "id": "wolf-by-vanderpump",
+   "name": "Wolf by Vanderpump (Lake Tahoe)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "hook": "Lisa goes mountain glam: the longest bar in Lake Tahoe, under a wolf's watchful eye.",
+   "city": "Stateline",
+   "region": "NV",
+   "country": "USA",
+   "neighborhood": "Caesars Republic Lake Tahoe (former Harveys)",
+   "address": "18 US-50",
+   "lat": 38.9608,
+   "lng": -119.942,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://mynews4.com/news/local/lisa-vanderpump-opens-wolf-by-vanderpump-in-south-lake-tahoe",
+    "https://lasvegassun.com/news/2024/apr/22/reality-tv-star-unveils-swanky-restaurant-with-lon/"
+   ],
+   "checked": "Opened April 18, 2024; no 2026-dated status found (still described as operating in late-2025 Scottsdale coverage)."
+  },
+  {
+   "id": "wolf-by-vanderpump-scottsdale",
+   "name": "Wolf by Vanderpump (Scottsdale)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vpr",
+    "rhobh"
+   ],
+   "hook": "Wolf's second den, perched seven floors up over Old Town Scottsdale.",
+   "city": "Scottsdale",
+   "region": "AZ",
+   "country": "USA",
+   "neighborhood": "Caesars Republic Scottsdale, 7th floor",
+   "address": "4747 N Goldwater Blvd",
+   "lat": 33.501,
+   "lng": -111.929,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://azbigmedia.com/blogs/lisa-vanderpump-opens-wolf-by-vanderpump-scottsdale/",
+    "https://www.phoenixnewtimes.com/restaurants/lisa-vanderpump-opening-first-arizona-restaurant-in-scottsdale-22035137"
+   ],
+   "checked": "Opened Dec 17, 2025 (AZ Big Media, KTAR)."
+  },
+  {
+   "id": "ch-teau-saint-joseph",
+   "name": "Château Saint-Joseph (\"Château Rosabelle\")",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "vv"
+   ],
+   "scene": "Vanderpump Villa season 1: the château Lisa turned into the pop-up luxury hotel Château Rosabelle.",
+   "hook": "Season 1's French château near Carcassonne. Unlike most Bravo sets, you can actually book a room here.",
+   "city": "Mazerolles-du-Razès",
+   "region": "Occitanie",
+   "country": "France",
+   "lat": 43.129,
+   "lng": 2.17,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://ca.news.yahoo.com/stay-luxurious-vanderpump-villa-chateau-161735000.html",
+    "https://www.dexerto.com/reality-tv/where-was-vanderpump-villa-season-1-filmed-2622949/"
+   ],
+   "checked": "2024 Business Insider (via Yahoo): bookable on Vrbo and its own site in summer. Coordinates are approximate (town level)."
+  },
+  {
+   "id": "la-badia-di-orvieto",
+   "name": "La Badia di Orvieto (\"Castello Rosato\")",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Lisa Vanderpump",
+    "Stassi Schroeder"
+   ],
+   "shows": [
+    "vv"
+   ],
+   "scene": "Vanderpump Villa season 2: the 12th-century abbey hotel in Umbria the show called Castello Rosato.",
+   "hook": "A 12th-century abbey turned hotel, aka Castello Rosato, where Stassi joined the Villa.",
+   "city": "Orvieto",
+   "region": "Umbria",
+   "country": "Italy",
+   "lat": 42.7085,
+   "lng": 12.104,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.elitedaily.com/lifestyle/where-is-new-vanderpump-villa-season-2-italy-castle",
+    "https://abc7.com/16234650"
+   ],
+   "checked": "Elite Daily 2025: operating four-star hotel bookable via Expedia."
+  },
+  {
+   "id": "vanderpump-villa-newport-pagnell",
+   "name": "Newport Pagnell, Vanderpump Villa season 3",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Lisa Vanderpump",
+    "Stassi Schroeder"
+   ],
+   "shows": [
+    "vv"
+   ],
+   "scene": "Vanderpump Villa season 3 moved to an English country estate the show calls Rosecroft Park, near Newport Pagnell, Buckinghamshire.",
+   "hook": "Season 3 trades castles for an English country manor. Keep calm and carry on serving.",
+   "city": "Newport Pagnell",
+   "region": "Buckinghamshire",
+   "country": "UK",
+   "lat": 52.087,
+   "lng": -0.722,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.disneyplus.com/explore/articles/vanderpump-villa-season-3",
+    "https://www.aol.com/articles/vanderpump-villa-season-3-bringing-212134679.html"
+   ],
+   "checked": "Disney+ explainer names Rosecroft Park, Buckinghamshire; real estate name not public, so listed at town level only."
+  },
+  {
+   "id": "craigs",
+   "name": "Craig's",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kyle Richards",
+    "Lisa Rinna",
+    "Dorit Kemsley",
+    "Erika Jayne",
+    "Teddi Mellencamp"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "RHOBH's go-to booth: Bravo says Rinna, Dorit, Teddi, Erika and Kyle have dined here many times, on and off screen.",
+   "hook": "The Melrose booth where Beverly Hills wives go to be seen. Expect paparazzi out front.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "8826 Melrose Ave",
+   "lat": 34.0806,
+   "lng": -118.383,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-real-housewives-of-beverly-hills/the-feast/dorit-kemsley-lisa-rinna-erika-girardi-teddi-mellencamp-arroyave-craigs-restaurant",
+    "https://www.bravotv.com/the-real-housewives-of-beverly-hills/the-feast/where-teddi-mellencamp-arroyave-eats-in-los-angeles-craigs"
+   ],
+   "checked": "Still operating per listings; no dated 2026 source checked."
+  },
+  {
+   "id": "gracias-madre",
+   "name": "Gracias Madre",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kyle Richards",
+    "Lisa Vanderpump",
+    "Lisa Rinna",
+    "Dorit Kemsley",
+    "Teddi Mellencamp",
+    "Denise Richards"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "Hosted Bravo's RHOBH season 9 premiere party (Feb 2019), where Lisa Vanderpump reportedly slipped out before her castmates arrived.",
+   "hook": "Vegan Mexican hot spot that hosted the RHOBH season 9 premiere party, as Puppygate boiled over.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "8905 Melrose Ave",
+   "lat": 34.081,
+   "lng": -118.3852,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.etonline.com/watch-the-rhobh-cast-answer-lisa-vanderpumps-no-1-question-about-season-9-exclusive-119591",
+    "https://www.realitytea.com/2019/02/14/lisa-vanderpump-leaves-real-housewives-of-beverly-hills-premiere-party-before-co-stars-arrive/"
+   ],
+   "checked": "Restaurant operating per listings; 2025-26 status not separately verified."
+  },
+  {
+   "id": "il-pastaio",
+   "name": "Il Pastaio",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "Beverly Hills guides name this Canon Drive trattoria as a place the Housewives are seen eating; no specific episode confirmed.",
+   "hook": "Canon Drive pasta patio with prime Housewife-spotting odds. Get the truffle pasta.",
+   "city": "Beverly Hills",
+   "region": "CA",
+   "country": "USA",
+   "address": "400 N Canon Dr",
+   "lat": 34.0698,
+   "lng": -118.401,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1994,
+   "confidence": "reported",
+   "sources": [
+    "https://inkl.com/news/how-to-explore-beverly-hills-like-a-real-housewife",
+    "https://www.opentable.com/rest_profile.aspx?rid=6050"
+   ],
+   "checked": "OpenTable active listing; Housewives link only from a travel guide, no episode named."
+  },
+  {
+   "id": "kyle-by-alene-too",
+   "name": "Kyle by Alene Too (Beverly Hills)",
+   "kind": "boutique",
+   "link": "co-owned",
+   "people": [
+    "Kyle Richards"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "Kyle's boutique, opened on RHOBH season 3.",
+   "hook": "Kyle's Brighton Way boutique, the shopping storyline of RHOBH season 3.",
+   "city": "Beverly Hills",
+   "region": "CA",
+   "country": "USA",
+   "address": "9647 Brighton Way",
+   "lat": 34.0677,
+   "lng": -118.404,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2012,
+   "closed": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/kyle-by-alene-too",
+    "https://hauteliving.com/2012/05/kyle-richards-to-opens-beverly-hills-boutique/278952/",
+    "https://www.nickiswift.com/489210/whatever-happened-to-kyle-richards-clothing-store/"
+   ],
+   "checked": "Closed 2018 (Nicki Swift, Distractify, Time Out marked CLOSED)."
+  },
+  {
+   "id": "kyle-x-shahida",
+   "name": "Kyle X Shahida",
+   "kind": "boutique",
+   "link": "co-owned",
+   "people": [
+    "Kyle Richards"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "Kyle's resort-wear store; RHOBH castmates attended the opening.",
+   "hook": "Kyle's desert outpost for loungewear, steps from her La Quinta weekend haunts.",
+   "city": "Palm Desert",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "The Gardens on El Paseo",
+   "address": "73-545 El Paseo, Suite 1724",
+   "lat": 33.7205,
+   "lng": -116.378,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.palmspringslife.com/kyle-richard-palm-desert/",
+    "https://www.bravotv.com/the-real-housewives-of-beverly-hills/style-living/kyle-richards-opens-new-store-in-palm-desert"
+   ],
+   "checked": "Opened late 2021 (Palm Springs Life); no 2025-26 status found."
+  },
+  {
+   "id": "sutton",
+   "name": "SUTTON (concept store)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Sutton Stracke"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "Sutton's boutique, shown on RHOBH and shopped by her co-stars.",
+   "hook": "Sutton's Southern-charm boutique, now by appointment, so call ahead like a true Beverly Hills lady.",
+   "city": "West Hollywood",
+   "region": "CA",
+   "country": "USA",
+   "address": "636 N Almont Dr",
+   "lat": 34.0827,
+   "lng": -118.3895,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://abc7.com/10898089",
+    "https://www.bravotv.com/index%2Ephp/the-daily-dish/sutton-stracke-store-update-sutton-boutique-march-2025",
+    "https://www.realitytea.com/2024/09/06/why-sutton-strackes-store-had-for-lease-sign-rhobh/"
+   ],
+   "checked": "March 2025 (Bravo): open in store by appointment only after a 2024 'For Lease' scare; address from 2021 ABC7 may have changed."
+  },
+  {
+   "id": "belle-gray",
+   "name": "Belle Gray (Sherman Oaks)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Lisa Rinna"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "hook": "Lisa Rinna and Harry Hamlin's Valley boutique, shuttered just before she joined RHOBH.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Sherman Oaks",
+   "address": "13814 Ventura Blvd",
+   "lat": 34.1475,
+   "lng": -118.4325,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2012,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.apparelnews.net/news/2012/jan/11/belle-gray-closes-its-doors/",
+    "https://www.apparelnews.net/news/2010/apr/09/belle-gray-to-stay-in-business-owner-says"
+   ],
+   "checked": "Apparel News: closed Jan 14, 2012."
+  },
+  {
+   "id": "flecha-cantina",
+   "name": "Flecha Cantina",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Paul Nassif"
+   ],
+   "shows": [
+    "rhobh",
+    "rhoc"
+   ],
+   "scene": "RHOBH alum Dr. Paul Nassif's cantina with Mark Wahlberg; RHOC cast members came to the opening.",
+   "hook": "Dr. Paul Nassif swapped scalpels for tacos with Mark Wahlberg. RHOC wives showed up for opening night.",
+   "city": "Huntington Beach",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Bella Terra",
+   "address": "7821 Edinger Ave, Suite 110",
+   "lat": 33.7307,
+   "lng": -117.9955,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/paul-nassif-flecha-cantina-restaurant-with-mark-wahlberg"
+   ],
+   "checked": "Bravo opening coverage; listings show hours but no dated 2025-26 status."
+  },
+  {
+   "id": "cut-fitness",
+   "name": "CUT Fitness",
+   "kind": "fitness",
+   "link": "founded",
+   "people": [
+    "Tamra Judge",
+    "Eddie Judge"
+   ],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "Tamra and Eddie's gym, a running RHOC storyline from season 8 on.",
+   "hook": "Tamra and Eddie's 6,200 sq ft spin-and-sweat studio, closed in 2022 just before Tamra's RHOC comeback.",
+   "city": "Rancho Santa Margarita",
+   "region": "CA",
+   "country": "USA",
+   "lat": 33.6409,
+   "lng": -117.6031,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2013,
+   "closed": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://news.yahoo.com/tamra-judge-closes-cut-fitness-122936887.html",
+    "https://www.distractify.com/p/why-did-tamra-close-cut-fitness",
+    "https://en.wikipedia.org/wiki/Tamra_Judge"
+   ],
+   "checked": "Tamra announced the closure on her podcast, Aug 2022. Street address not found, so town level only."
+  },
+  {
+   "id": "the-quiet-woman",
+   "name": "The Quiet Woman",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Shannon Beador",
+    "Kelly Dodd",
+    "Lydia McLaughlin",
+    "Tamra Judge"
+   ],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "RHOC season 12: Shannon and Kelly's bathroom-to-dining-room blowup, ending with Shannon smashing a plate. Shannon also met David Beador here.",
+   "hook": "Ask for THE booth: the scene of Shannon's legendary plate smash.",
+   "city": "Newport Beach",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Corona del Mar",
+   "address": "3224 E Coast Hwy",
+   "lat": 33.5952,
+   "lng": -117.8738,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/the-real-housewives-of-orange-county-the-quiet-woman-argument-shannon-beador-reacts",
+    "https://www.bravotv.com/the-daily-dish/shannon-beador-shares-a-surprising-new-revelation-about-the-quiet-woman"
+   ],
+   "checked": "Featured again in RHOC season 19 (2025) per the Daily News/OC Register restaurant map."
+  },
+  {
+   "id": "tutto-fresco",
+   "name": "Tutto Fresco",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Jeana Keough",
+    "Jo De La Rosa",
+    "Vicki Gunvalson"
+   ],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "Early-seasons RHOC regular: Jeana says the show shot here several times a season, and she and Jo reunited here for lunch.",
+   "hook": "The OG Coto-era Italian haunt where Jeana and Vicki held court in RHOC's earliest seasons.",
+   "city": "Rancho Santa Margarita",
+   "region": "CA",
+   "country": "USA",
+   "address": "22332 El Paseo",
+   "lat": 33.6413,
+   "lng": -117.5985,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1991,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/index%2Ephp/the-real-housewives-of-orange-county/style-living/jeana-keough-jo-de-la-rosa-reunited-lunch",
+    "https://patch.com/california/ranchosantamargarita/whiz-biz-tutto-fresco",
+    "https://www.opentable.com/r/tutto-fresco-rancho-santa-margarita"
+   ],
+   "checked": "Active OpenTable listing; no dated 2026 source."
+  },
+  {
+   "id": "hannas",
+   "name": "Hanna's",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "Patch (around season 6) named this El Paseo steakhouse as a favorite cast lunch and dinner spot.",
+   "hook": "Early-RHOC steakhouse hangout in the heart of Housewife country.",
+   "city": "Rancho Santa Margarita",
+   "region": "CA",
+   "country": "USA",
+   "address": "22195 El Paseo",
+   "lat": 33.642,
+   "lng": -117.599,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://patch.com/california/ranchosantamargarita/patch-picks-top-places-to-spot-the-real-housewives-of927923b89b"
+   ],
+   "checked": "Only an old (season 6 era) Patch article; current status unknown."
+  },
+  {
+   "id": "olivers-trattoria",
+   "name": "Oliver's Trattoria",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "RHOC season 19's opener was filmed here, per the Daily News/OC Register restaurant map.",
+   "hook": "Pasta and wood-fired pizza in Irvine, where RHOC season 19 kicked off.",
+   "city": "Irvine",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Quail Hill",
+   "address": "6511 Quail Hill Pkwy",
+   "lat": 33.6545,
+   "lng": -117.772,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://briefly-stg.herokuapp.com/anchor/Food_and_drink/story/map-every-oc-restaurant-featured-in-real-housewives-of-orange-county-season-19"
+   ],
+   "checked": "Season 19 (2025) restaurant map; republished copy only."
+  },
+  {
+   "id": "mozambique",
+   "name": "Mozambique",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "A long-running RHOC haunt that turned up again in season 19, per the Daily News/OC Register restaurant map.",
+   "hook": "Laguna's rooftop peri-peri spot, a longtime RHOC favorite.",
+   "city": "Laguna Beach",
+   "region": "CA",
+   "country": "USA",
+   "address": "1740 S Coast Hwy",
+   "lat": 33.5328,
+   "lng": -117.768,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://briefly-stg.herokuapp.com/anchor/Food_and_drink/story/map-every-oc-restaurant-featured-in-real-housewives-of-orange-county-season-19"
+   ],
+   "checked": "Named in the season 19 (2025) map; address from memory of public listings, not re-verified."
+  },
+  {
+   "id": "ospi-costa-mesa",
+   "name": "Ospi Costa Mesa",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "One of the newer Costa Mesa openings the cast visited in RHOC season 19.",
+   "hook": "Southern Italian newcomer that won a RHOC season 19 cameo.",
+   "city": "Costa Mesa",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Paseo 17",
+   "address": "234 E 17th St, Suite 100",
+   "lat": 33.639,
+   "lng": -117.9178,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://briefly-stg.herokuapp.com/anchor/Food_and_drink/story/map-every-oc-restaurant-featured-in-real-housewives-of-orange-county-season-19"
+   ],
+   "checked": "Season 19 (2025) map plus listings; no dated 2026 source."
+  },
+  {
+   "id": "mastros-ocean-club",
+   "name": "Mastro's Ocean Club (Newport Beach)",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoc"
+   ],
+   "scene": "RHOC season 19's much-debated dinner happened here, even though little of it aired.",
+   "hook": "The ocean-view steakhouse behind season 19's most argued-about dinner that we barely saw.",
+   "city": "Newport Beach",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Crystal Cove",
+   "address": "8112 E Coast Hwy",
+   "lat": 33.5745,
+   "lng": -117.8355,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://briefly-stg.herokuapp.com/anchor/Food_and_drink/story/map-every-oc-restaurant-featured-in-real-housewives-of-orange-county-season-19"
+   ],
+   "checked": "Season 19 (2025) map; address from public listings, not re-verified."
+  },
+  {
+   "id": "envy-by-melissa-gorga",
+   "name": "Envy by Melissa Gorga (Ridgewood flagship)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Melissa Gorga"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Melissa's boutique storyline runs through several RHONJ seasons; the flagship moved here from Montclair in 2022.",
+   "hook": "Shop Melissa's racks in person, double the size of the original store and full of On Display energy.",
+   "city": "Ridgewood",
+   "region": "NJ",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "lat": 40.9797,
+   "lng": -74.1166,
+   "precision": "town",
+   "status": "open",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Envy_by_Melissa_Gorga",
+    "https://www.bravotv.com/the-real-housewives-of-new-jersey/style-living/melissa-gorga-shares-look-inside-new-envy-boutique",
+    "https://news.yahoo.com/rhonj-melissa-gorga-opening-her-090408091.html"
+   ],
+   "checked": "2026-12-25 check: Wikipedia infobox lists 2 stores (2026): Ridgewood and Huntington. Street number not confirmed, so pinned at town level."
+  },
+  {
+   "id": "envy-by-melissa-gorga-huntington",
+   "name": "Envy by Melissa Gorga (Huntington)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Melissa Gorga"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "RHONJ castmates turned up for the March 2024 grand opening.",
+   "hook": "Melissa crossed the Hudson: her Long Island Envy brings Jersey glam to Huntington Village.",
+   "city": "Huntington",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Huntington Village",
+   "address": "389A New York Ave",
+   "lat": 40.8712,
+   "lng": -73.4262,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/melissa-gorga-new-long-island-boutique-opening-details",
+    "https://www.bravotv.com/the-daily-dish/melissa-gorgas-new-envy-store-in-huntington-ny-opening-details"
+   ],
+   "checked": "2026-12-25 check: Bravo 2024 gives the address; Wikipedia (2026) still lists Huntington as one of 2 stores."
+  },
+  {
+   "id": "envy-by-melissa-gorga-montclair",
+   "name": "Envy by Melissa Gorga (original Montclair store)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Melissa Gorga"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "The first Envy, opened on camera-era RHONJ in January 2016; the 2017 inventory drama with her former partner happened here.",
+   "hook": "Where the Envy empire started, before Melissa outgrew Bloomfield Ave and moved to Ridgewood.",
+   "city": "Montclair",
+   "region": "NJ",
+   "country": "USA",
+   "address": "609 Bloomfield Ave",
+   "lat": 40.8155,
+   "lng": -74.219,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2016,
+   "closed": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Envy_by_Melissa_Gorga",
+    "https://www.realitytea.com/?p=442363"
+   ],
+   "checked": "2026-12-25 check: Wikipedia: flagship relocated to Ridgewood in March 2022."
+  },
+  {
+   "id": "gorgas-homemade-pasta-and-pizza",
+   "name": "Gorga's Homemade Pasta & Pizza",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Joe Gorga",
+    "Melissa Gorga",
+    "Teresa Giudice"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Joe and Teresa opened it in May 2017 as a tribute to their late mother; the opening was filmed with the cast.",
+   "hook": "The Gorga-Giudice family restaurant that briefly united the siblings over pasta, before closing within a year.",
+   "city": "East Hanover",
+   "region": "NJ",
+   "country": "USA",
+   "address": "360 Route 10",
+   "lat": 40.8205,
+   "lng": -74.365,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2017,
+   "closed": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://patch.com/new-jersey/morristown/real-housewife-cast-member-opens-new-morris-county-restaurant",
+    "https://nbcnewyork.com/news/local/real-housewives-of-new-jersey-stars-open-italian-restaurant-gorgas-pizza-pasta-giudice/146039",
+    "https://bravotv.com/the-daily-dish/the-real-housewives-of-new-jersey-star-melissa-gorga-restaurant-closing-explained"
+   ],
+   "checked": "2026-12-25 check: Wikipedia (Melissa Gorga) via search: closed January 2018. A RealityTea report claimed ex-partners kept running it under the name; unverified."
+  },
+  {
+   "id": "il-vero",
+   "name": "Il Vero",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Gia Giudice",
+    "Teresa Giudice"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Gia leads the restaurant with Teresa as consultant; the pre-opening party with RHONJ family made Bravo news in September 2026.",
+   "hook": "Gia's Italian spot with a rooftop deck and turquoise velvet booths: Teresa's family is back in the restaurant game.",
+   "city": "Westwood",
+   "region": "NJ",
+   "country": "USA",
+   "address": "170 Center Ave",
+   "lat": 40.9913,
+   "lng": -74.0326,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/gia-giudice-teresa-giudice-announce-new-restaurant-il-vero-for-spring-2026-details",
+    "https://www.bravotv.com/the-daily-dish/gia-giudice-teresa-giudice-il-vero-restaurant-opening-party-guests-photos-september-2026",
+    "https://jerseydigs.com/gia-guidice-restaurant/"
+   ],
+   "checked": "2026-12-25 check: Latest source (Bravo, Sept 2026): pre-opening party held, official opening date not yet announced. A Patch headline says it got an opening date but the date was not visible. Re-check before marking open."
+  },
+  {
+   "id": "the-brownstone",
+   "name": "The Brownstone",
+   "kind": "venue",
+   "link": "co-owned",
+   "people": [
+    "Albert Manzo",
+    "Caroline Manzo"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "The Manzo family banquet hall, backdrop for many early RHONJ parties and family events.",
+   "hook": "The Manzo family's grand ballroom, where early RHONJ parties got the full Jersey wedding-hall treatment.",
+   "city": "Paterson",
+   "region": "NJ",
+   "country": "USA",
+   "address": "351 W Broadway",
+   "lat": 40.9243,
+   "lng": -74.1883,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Caroline_Manzo",
+    "https://www.theknot.com/marketplace/brownstone-paterson-nj-604649"
+   ],
+   "checked": "2026-12-25 check: MapQuest listing has event reviews dated Oct 2025; no closure report found. Owned by Albert and Tommy Manzo (inherited from their father)."
+  },
+  {
+   "id": "pizza-love",
+   "name": "Pizza Love",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Kathy Wakile"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "hook": "Kathy Wakile's family pizza place, and yes, the cannoli are the move.",
+   "city": "Wyckoff",
+   "region": "NJ",
+   "country": "USA",
+   "address": "637 Wyckoff Ave",
+   "lat": 41.005,
+   "lng": -74.171,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/kathy-wakile-restaurant-pizza-love-cannoli-business",
+    "https://jerseydigs.com/pizza-love-kathy-wakile-wyckoff-opening/",
+    "https://www.ubereats.com/store/pizza-love/D1z0iGECSZKoIuNz1KQDCQ"
+   ],
+   "checked": "2026-12-25 check: Uber Eats listing with daily hours and a review dated 11/05/2025; Bravo says it is still thriving."
+  },
+  {
+   "id": "powerhouse-fitness-center",
+   "name": "Powerhouse Fitness Center (Whippany)",
+   "kind": "fitness",
+   "link": "co-owned",
+   "people": [
+    "Dolores Catania"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Dolores's gym business, opened with ex-husband Frank Catania, was a RHONJ storyline; the cast came to the 2017 grand opening.",
+   "hook": "Work out where Dolores and Frank proved exes can run a business together.",
+   "city": "Whippany",
+   "region": "NJ",
+   "country": "USA",
+   "lat": 40.8245,
+   "lng": -74.4175,
+   "precision": "town",
+   "status": "open",
+   "opened": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://patch.com/new-jersey/parsippany/dolores-catania-hosts-grand-opening-new-powerhouse-gym",
+    "https://www.bravotv.com/the-daily-dish/dolores-catania-opening-second-gym-photo"
+   ],
+   "checked": "2026-12-25 check: The gym's site still lists Whippany hours; whether Dolores still co-owns it in 2025-26 is unconfirmed. Street number not found, so pinned at town level."
+  },
+  {
+   "id": "burger-boss",
+   "name": "Burger Boss",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Rachel Fuda"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "hook": "A mob-movie-themed burger joint from Rachel and John Fuda. Fuhgeddaboudit.",
+   "city": "Wood-Ridge",
+   "region": "NJ",
+   "country": "USA",
+   "address": "525 Moonachie Ave",
+   "lat": 40.8455,
+   "lng": -74.087,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://dailyvoice.com/new-jersey/ridgefieldpark/business/burger-boss-a-mob-themed-eatery-to-take-shot-at-wood-ridge-spot/674470/",
+    "https://bravotv.com/the-daily-dish/rachel-fuda-husband-business"
+   ],
+   "checked": "2026-12-25 check: Daily Voice (undated) names co-owners Rachel Del Vescovo and John Fuda and says the opening was pending; no proof it opened or is open now."
+  },
+  {
+   "id": "posche",
+   "name": "Posche",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Kim DePaola"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Kim D's boutique fashion shows are a recurring RHONJ set piece, from the Season 2 brawl era to Siggy's daughter on the runway.",
+   "hook": "Kim D's boutique, home base for the most dramatic fashion shows in Bravo history.",
+   "city": "Allendale",
+   "region": "NJ",
+   "country": "USA",
+   "address": "99 W Allendale Ave",
+   "lat": 41.0318,
+   "lng": -74.1325,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2007,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/siggy-flickers-daughter-in-posche-fashion-show-photos",
+    "https://www.hobokengirl.com/rhonj-star-kim-depaola-shares-details-about-her-posche-by-kim-d-fashion-show-in-bayonne/"
+   ],
+   "checked": "2026-12-25 check: MapQuest shows it open but undated; no 2025-26 source found."
+  },
+  {
+   "id": "lu-nello",
+   "name": "Lu Nello",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Teresa Giudice",
+    "Danielle Staub"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Reported site of the Season 1 finale dinner where Teresa flipped the table (2009). Some fan sources name other restaurants.",
+   "hook": "Ground zero for the most famous table flip in reality TV. Maybe keep your hands flat on this one.",
+   "city": "Cedar Grove",
+   "region": "NJ",
+   "country": "USA",
+   "address": "182 Stevens Ave",
+   "lat": 40.854,
+   "lng": -74.229,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1990,
+   "confidence": "reported",
+   "sources": [
+    "https://www.themontclairgirl.com/?p=247927",
+    "https://www.wmagazine.com/story/on-reality-shows-scenes-are"
+   ],
+   "checked": "2026-12-25 check: MapQuest reviews through Jan 2026. Location of the flip is reported by local press; Bravo never names it, and The Tab wrongly credits Rails (opened 2015)."
+  },
+  {
+   "id": "rails-steakhouse",
+   "name": "Rails Steakhouse",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Teresa Giudice",
+    "Melissa Gorga",
+    "Dolores Catania",
+    "Jacqueline Laurita",
+    "Siggy Flicker"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "RHONJ's go-to fight venue: the Season 7 barefoot parking-lot chase, the Season 14 glass-smashing finale and the 'Off the Rails' reaction special.",
+   "hook": "The steakhouse that keeps letting RHONJ back in, broken glass and all.",
+   "city": "Towaco",
+   "region": "NJ",
+   "country": "USA",
+   "neighborhood": "Towaco Crossing",
+   "address": "10 Whitehall Rd",
+   "lat": 40.9225,
+   "lng": -74.3425,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2015,
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/what-is-rails-real-housewives-of-new-jersey-why-important-explained",
+    "https://www.etonline.com/rhonj-season-14-teases-another-explosive-table-fight-watch-224592",
+    "https://thetab.com/realityshrine/2024/05/07/new-jersey-restaurant-rails-steakhouse-lets-rhonj-film-despite-all-the-fights/"
+   ],
+   "checked": "2026-12-25 check: Restaurant site lists hours and events; listing reviews into late 2025."
+  },
+  {
+   "id": "axia-taverna",
+   "name": "Axia Taverna",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Teresa Giudice",
+    "Caroline Manzo",
+    "Dina Manzo",
+    "Jacqueline Laurita",
+    "Danielle Staub"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Season 1 premiere scenes were shot in its tented outdoor area (and its bathroom).",
+   "hook": "Where RHONJ began: the Greek spot that hosted the very first episode.",
+   "city": "Tenafly",
+   "region": "NJ",
+   "country": "USA",
+   "address": "18 Piermont Rd",
+   "lat": 40.9235,
+   "lng": -73.9545,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2006,
+   "confidence": "reported",
+   "sources": [
+    "https://heavy.com/?p=3063046",
+    "https://www.opentable.com/axia-taverna"
+   ],
+   "checked": "2026-12-25 check: Active OpenTable and Toast ordering listings; cast link from Heavy.com."
+  },
+  {
+   "id": "the-manor",
+   "name": "The Manor",
+   "kind": "venue",
+   "link": "filmed",
+   "people": [
+    "Melissa Gorga",
+    "Joe Gorga",
+    "Teresa Giudice"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Season 3 premiere: the christening party for Melissa and Joe's son that ended in the infamous family brawl.",
+   "hook": "The grand wedding hall where the Season 3 christening turned into a family brawl.",
+   "city": "West Orange",
+   "region": "NJ",
+   "country": "USA",
+   "address": "111 Prospect Ave",
+   "lat": 40.7905,
+   "lng": -74.258,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://patch.com/new-jersey/wyckoff/location-location-location-rhonj-31",
+    "https://newjersey.news12.com/the-manor-in-west-orange-is-closing-leaving-vendors-and-couples-in-limbo",
+    "https://dailyvoice.com/nj/newark/iconic-nj-wedding-venue-the-manor-closes/"
+   ],
+   "checked": "2026-12-25 check: News12/Daily Voice: closed July 2023 after 66 years."
+  },
+  {
+   "id": "little-town-nj",
+   "name": "Little Town NJ",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Albie Manzo",
+    "Chris Manzo",
+    "Caroline Manzo"
+   ],
+   "shows": [
+    "rhonj"
+   ],
+   "scene": "Caroline's sons' Hoboken restaurant (also on spin-off Manzo'd with Children).",
+   "hook": "The Manzo boys' Hoboken hangout, Jersey pride on the menu.",
+   "city": "Hoboken",
+   "region": "NJ",
+   "country": "USA",
+   "neighborhood": "Waterfront",
+   "lat": 40.744,
+   "lng": -74.027,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2013,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.nj.com/hudson/2013/03/post_275.html",
+    "https://www.realitytea.com/2015/01/15/albie-manzo-chris-manzo-open-another-restaurant/",
+    "https://en.wikipedia.org/wiki/Manzo%27d_with_Children"
+   ],
+   "checked": "2026-12-25 check: Wikipedia says it is now closed; no closing year found (it left its first waterfront site in 2015)."
+  },
+  {
+   "id": "beautique",
+   "name": "Beautique",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Bethenny Frankel",
+    "Kelly Bensimon",
+    "Sonja Morgan",
+    "Ramona Singer",
+    "Luann de Lesseps"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "RHONY's unofficial clubhouse: Bethenny's run-in with Kelly, Sonja's jab at John Mahdessian and a Season 8 premiere party.",
+   "hook": "The basement lounge that hosted more RHONY showdowns than any reunion stage.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Midtown",
+   "address": "8 W 58th St",
+   "lat": 40.7641,
+   "lng": -73.9752,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bustle.com/articles/101942-beautique-real-housewives-of-new-york-citys-favorite-spot-is-the-place-to-be-if-you",
+    "https://www.nyctourism.com/places/beautique"
+   ],
+   "checked": "2026-12-25 check: NYC Tourism listing marks it 'Out of Business'; closing year not found."
+  },
+  {
+   "id": "le-cirque",
+   "name": "Le Cirque",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Aviva Drescher",
+    "Sonja Morgan"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "Season 6 (2014): Aviva threw her prosthetic leg across the room at Sonja's dinner.",
+   "hook": "Home of #LegGate, the night Aviva literally put her foot down.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Midtown East",
+   "address": "151 E 58th St (One Beacon Court)",
+   "lat": 40.7616,
+   "lng": -73.9672,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2006,
+   "closed": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/aviva-drescher-throws-her-leg-on-real-housewives-of-new-york",
+    "https://en.wikipedia.org/wiki/Le_Cirque"
+   ],
+   "checked": "2026-12-25 check: Wikipedia: this location closed Jan 1, 2018."
+  },
+  {
+   "id": "brass-monkey",
+   "name": "Brass Monkey",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [
+    "Kelly Bensimon",
+    "Bethenny Frankel"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "Season 2: Kelly confronted Bethenny here, a fight Kelly later admitted she regretted.",
+   "hook": "The Meatpacking bar where Kelly vs. Bethenny went from icy to explosive.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Meatpacking District",
+   "address": "55 Little W 12th St",
+   "lat": 40.7398,
+   "lng": -74.0082,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2004,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-real-housewives-of-new-york-city/season-2/blogs/kelly-killoren-bensimon/pure-drama",
+    "https://www.bustle.com/articles/190214-a-real-housewives-of-new-york-city-location-guide-only-the-most-passionate-fans-will-appreciate"
+   ],
+   "checked": "2026-12-25 check: Listings conflict (one MapQuest copy says closed); a review dated Jan 2026 exists. No closure news found."
+  },
+  {
+   "id": "the-regency",
+   "name": "The Regency (Loews Regency New York)",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Luann de Lesseps",
+    "Bethenny Frankel"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "Season 8: the hotel where Tom D'Agostino was photographed kissing another woman days after proposing to Luann.",
+   "hook": "The Park Avenue hotel bar behind the most scandalous engagement plot in RHONY history.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Upper East Side",
+   "address": "540 Park Ave",
+   "lat": 40.7643,
+   "lng": -73.9697,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/luann-dagostino-tom-dagostino-regency-kiss-jill-zarin-reacts",
+    "https://www.bustle.com/articles/190214-a-real-housewives-of-new-york-city-location-guide-only-the-most-passionate-fans-will-appreciate"
+   ],
+   "checked": "2026-12-25 check: Operating hotel. Sources say 'the Regency'; the Loews name/address is our identification."
+  },
+  {
+   "id": "54-below",
+   "name": "54 Below",
+   "kind": "club",
+   "link": "filmed",
+   "people": [
+    "Luann de Lesseps",
+    "Sonja Morgan"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "Where Luann's cabaret act #CountessAndFriends played its runs (Sonja guested); her cabaret career became a RHONY storyline.",
+   "hook": "Money can't buy you class, but a ticket here buys you a Countess cabaret night.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Theater District",
+   "address": "254 W 54th St",
+   "lat": 40.7647,
+   "lng": -73.9834,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.broadwayworld.com/cabaret/article/Countess-Luann-De-Lesseps-Returns-To-Feinsteins54-Below-20190107",
+    "https://www.theatermania.com/news/life-is-a-cabaret-for-luann-de-lesseps-the-countess-of-bravo_88067/"
+   ],
+   "checked": "2026-12-25 check: Venue operating (54below.org). Shows confirm Luann performed here 2018-19; that the club itself appeared on camera is our reading, not stated by these sources."
+  },
+  {
+   "id": "joanne-trattoria",
+   "name": "Joanne Trattoria",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Sonja Morgan"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "A season finale dinner where Sonja made a big confession (per a 2016 fan dining guide).",
+   "hook": "Lady Gaga's family trattoria, which also got a front-row seat to Sonja spilling the tea.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Upper West Side",
+   "address": "70 W 68th St",
+   "lat": 40.7744,
+   "lng": -73.9802,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2012,
+   "confidence": "reported",
+   "sources": [
+    "https://broadwayworld.com/bwwtv/article/Dine-Out-Like-REAL-HOUSEWIVES-OF-NEW-YORK-CITY-20160809",
+    "https://www.opentable.com/r/joanne-trattoria-new-york"
+   ],
+   "checked": "2026-12-25 check: Yelp reviews via MapQuest dated Nov 2025; OpenTable bookings active."
+  },
+  {
+   "id": "aoa-bar-and-grill",
+   "name": "AOA Bar & Grill",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Ramona Singer"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "hook": "Ramona's 'upscale sports bar' with pizza classes. Pinot Grigio presumably on tap.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Tribeca",
+   "address": "35 Avenue of the Americas",
+   "lat": 40.7203,
+   "lng": -74.0053,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/index%2Ephp/the-daily-dish/ramona-singer-opens-up-about-her-single-life",
+    "https://www.timeout.com/newyork/restaurants/aoa-bar-and-grill"
+   ],
+   "checked": "2026-12-25 check: OpenTable still lists it but newest review seen is June 2022; no closure report found. Treat as likely closed until checked."
+  },
+  {
+   "id": "zarin-fabrics",
+   "name": "Zarin Fabrics",
+   "kind": "shop",
+   "link": "owned",
+   "people": [
+    "Jill Zarin"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "scene": "Jill's husband Bobby's family fabric house, featured on early RHONY seasons.",
+   "hook": "The Zarin family's Lower East Side fabric empire, as seen on season-one RHONY.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Lower East Side",
+   "address": "69 Orchard St",
+   "lat": 40.7176,
+   "lng": -73.9909,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 1936,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.thelodownny.com/leslog/2016/11/zarin-fabrics-looking-back-at-80-years-on-the-lower-east-side.html",
+    "https://therealdeal.com/new-york/2011/01/04/real-housewives-of-new-york-city-jill-zarin-looks-to-lease-out-part-of-grand-street-store-space-for-zarin-fabrics/",
+    "https://www.timeout.com/newyork/shopping/zarin-fabrics-home-furnishings"
+   ],
+   "checked": "2026-12-25 check: No 2025-26 source found; a later fire closed some departments temporarily. Run by David Zarin since 2007; Jill's own role was brief."
+  },
+  {
+   "id": "rebecca-minkoff-soho-flagship",
+   "name": "Rebecca Minkoff SoHo flagship",
+   "kind": "boutique",
+   "link": "founded",
+   "people": [
+    "Rebecca Minkoff"
+   ],
+   "shows": [
+    "rhony"
+   ],
+   "hook": "The designer's high-tech SoHo flagship, from the RHONY Season 15 friend of the wives.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "SoHo",
+   "address": "96 Greene St",
+   "lat": 40.7247,
+   "lng": -73.9996,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://businesswire.com/news/home/20141119006724/en/Rebecca-Minkoff-Unveils-First-Flagship-Store-and-Introduces-Immersive-Retail-Experience-for-Next-Generation-Shoppers",
+    "https://en.wikipedia.org/wiki/Rebecca_Minkoff_(company)"
+   ],
+   "checked": "2026-12-25 check: No current source on whether the store is still open. Minkoff was a friend (not full Housewife) in Season 15 and left in 2025."
+  },
+  {
+   "id": "soft-bar-caf",
+   "name": "Soft Bar + Café",
+   "kind": "bar",
+   "link": "owned",
+   "people": [
+    "Carl Radke",
+    "Kyle Cooke"
+   ],
+   "shows": [
+    "sh"
+   ],
+   "scene": "Carl's alcohol-free bar was a Summer House Season 10 storyline (including his confrontation with Kyle about investing); Kyle is an adviser.",
+   "hook": "Carl's sober-curious hangout: soft cocktails, zero hangovers, plenty of Summer House cameos.",
+   "city": "Brooklyn",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Greenpoint",
+   "address": "200 Banker St",
+   "lat": 40.7247,
+   "lng": -73.9585,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/carl-radke-soft-bar-cafe-official-opening-date",
+    "https://thelooker.thedailybeast.com/my-night-out-at-the-new-sober-bar-owned-by-bravo-star-carl-radke/",
+    "https://www.bravotv.com/index%2Ephp/the-daily-dish/kyle-cooke-carl-radke-reunite-soft-bar-friendship-update-april-2026"
+   ],
+   "checked": "2026-12-25 check: Opened to the public Sept 2025; Bravo April 2026 covers an event at the venue."
+  },
+  {
+   "id": "the-surf-lodge",
+   "name": "The Surf Lodge",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Carl Radke",
+    "Lindsay Hubbard"
+   ],
+   "shows": [
+    "sh"
+   ],
+   "scene": "Season 2 episodes 6 and 7 used footage shot here; the lodge sent a cease-and-desist and the footage was pulled. Season 1 cast named it their top Montauk hangout.",
+   "hook": "The Montauk hotspot so famous it sent Bravo a cease-and-desist.",
+   "city": "Montauk",
+   "region": "NY",
+   "country": "USA",
+   "address": "183 Edgemere St",
+   "lat": 41.0367,
+   "lng": -71.9528,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.27east.com/east-hampton-press/montauk-surf-lodge-tells-bravos-summer-house-to-cease-and-desist-1632833",
+    "https://www.aol.com/article/entertainment/2017/01/30/summer-house-bravo-cast-favorite-montauk-spots/21703180",
+    "https://blog.resy.com/2024/05/the-ultimate-resy-guide-to-the-hamptons/"
+   ],
+   "checked": "2026-12-25 check: Resy 2024 Hamptons guide lists it as an active venue."
+  },
+  {
+   "id": "75-main",
+   "name": "75 Main",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Carl Radke",
+    "Lindsay Hubbard"
+   ],
+   "shows": [
+    "sh"
+   ],
+   "scene": "Early-season Summer House cast and cameras hit the Southampton party circuit here.",
+   "hook": "Southampton's see-and-be-seen Main Street lounge, an early Summer House night-out stop.",
+   "city": "Southampton",
+   "region": "NY",
+   "country": "USA",
+   "address": "75 Main St",
+   "lat": 40.8848,
+   "lng": -72.3896,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2010,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.easthamptonstar.com/archive/keeping-it-unreal-montauk",
+    "https://en.wikipedia.org/wiki/Zach_Erdem"
+   ],
+   "checked": "2026-12-25 check: Newest status info found is 2023 (owner Zach Erdem expanding); no closure news."
+  },
+  {
+   "id": "summer-house-water-mill",
+   "name": "Water Mill, the Summer House years",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Carl Radke",
+    "Lindsay Hubbard",
+    "Paige DeSorbo",
+    "Ciara Miller",
+    "Danielle Olivera",
+    "West Wilson"
+   ],
+   "shows": [
+    "sh"
+   ],
+   "scene": "Seasons 2 to 10 filmed in rental houses in Water Mill (Town of Southampton). Private rental: town level only, no address.",
+   "hook": "The Hamptons hamlet the Summer House crew has called home every summer since 2018.",
+   "city": "Water Mill",
+   "region": "NY",
+   "country": "USA",
+   "lat": 40.9176,
+   "lng": -72.3615,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/index%2Ephp/the-daily-dish/where-is-summer-house-filmed",
+    "https://www.easthamptonstar.com/archive/summer-house-moves-west"
+   ],
+   "checked": "2026-12-25 check: Town-level only; houses are private rentals."
+  },
+  {
+   "id": "summer-house-amagansett",
+   "name": "Amagansett, Summer House season 1",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Carl Radke",
+    "Lindsay Hubbard"
+   ],
+   "shows": [
+    "sh"
+   ],
+   "scene": "Season 1 was billed as Montauk but filmed in a bay-front rental on Napeague in Amagansett. Private rental: town level only.",
+   "hook": "The 'Montauk' house that was actually in Amagansett. Summer House lore starts here.",
+   "city": "Amagansett",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Napeague",
+   "lat": 40.995,
+   "lng": -72.095,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.easthamptonstar.com/archive/keeping-it-unreal-montauk",
+    "https://www.danspapers.com/2016/06/bravo-begins-filming-summer-house-reality-tv-show-in-montauk"
+   ],
+   "checked": "2026-12-25 check: Town-level only."
+  },
+  {
+   "id": "winter-house-stowe",
+   "name": "Stowe, Winter House seasons 1 and 2",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Lindsay Hubbard",
+    "Paige DeSorbo",
+    "Ciara Miller",
+    "Craig Conover",
+    "Austen Kroll"
+   ],
+   "shows": [
+    "wh",
+    "sh",
+    "sc"
+   ],
+   "scene": "Seasons 1 and 2 filmed in a rental chalet in Stowe; Kyle's family has vacationed here for years. Private rental: town level only.",
+   "hook": "Kyle's family ski town, where Summer House met Southern Charm on the slopes.",
+   "city": "Stowe",
+   "region": "VT",
+   "country": "USA",
+   "lat": 44.4654,
+   "lng": -72.6874,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.mynbc5.com/article/new-reality-show-set-to-boost-tourism-in-stowe/37995501",
+    "https://en.wikipedia.org/wiki/Winter_House_(TV_series)"
+   ],
+   "checked": "2026-12-25 check: Town-level only. Show paused Feb 2024 with no Season 4."
+  },
+  {
+   "id": "winter-house-steamboat-springs",
+   "name": "Steamboat Springs, Winter House season 3",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Danielle Olivera",
+    "Tom Schwartz"
+   ],
+   "shows": [
+    "wh",
+    "sh",
+    "vpr",
+    "bd"
+   ],
+   "scene": "Season 3 (filmed March 2023) moved to a mansion near the Steamboat slopes. Private rental: town level only.",
+   "hook": "Winter House went west: Season 3's Colorado ski-town base camp.",
+   "city": "Steamboat Springs",
+   "region": "CO",
+   "country": "USA",
+   "lat": 40.485,
+   "lng": -106.8317,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Winter_House_(TV_series)",
+    "https://www.distractify.com/p/where-is-winter-house-filmed"
+   ],
+   "checked": "2026-12-25 check: Town-level only."
+  },
+  {
+   "id": "smugglers-notch-resort",
+   "name": "Smugglers' Notch Resort",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Lindsay Hubbard",
+    "Paige DeSorbo",
+    "Craig Conover",
+    "Austen Kroll"
+   ],
+   "shows": [
+    "wh"
+   ],
+   "scene": "Season 1 cast made several trips here for skiing, snowboarding and tubing.",
+   "hook": "The Winter House crew's snow day spot: ski, board, tube, repeat.",
+   "city": "Jeffersonville",
+   "region": "VT",
+   "country": "USA",
+   "address": "4323 VT-108 South",
+   "lat": 44.5876,
+   "lng": -72.788,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.mynbc5.com/article/new-reality-show-set-to-boost-tourism-in-stowe/37995501"
+   ],
+   "checked": "2026-12-25 check: Operating ski resort."
+  },
+  {
+   "id": "ranch-camp",
+   "name": "Ranch Camp",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Lindsay Hubbard",
+    "Paige DeSorbo"
+   ],
+   "shows": [
+    "wh"
+   ],
+   "scene": "Season 1 cast came here to eat and go fat biking on the Cady Hill trails.",
+   "hook": "Bike shop meets trailside kitchen, where the Winter House gang tried fat biking.",
+   "city": "Stowe",
+   "region": "VT",
+   "country": "USA",
+   "address": "311 Mountain Rd",
+   "lat": 44.4731,
+   "lng": -72.6996,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.mynbc5.com/article/new-reality-show-set-to-boost-tourism-in-stowe/37995501",
+    "https://gostowe.com/directory/businesses/ranch-camp-2"
+   ],
+   "checked": "2026-12-25 check: Listed in the GoStowe 2025 travel planner."
+  },
+  {
+   "id": "oneils-tavern-and-grill",
+   "name": "O'Neil's Tavern & Grill",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [
+    "Danielle Olivera",
+    "Amanda Batula",
+    "Kyle Cooke"
+   ],
+   "shows": [
+    "wh"
+   ],
+   "scene": "Locals saw Danielle, Amanda and Kyle filming at a table here during Season 3.",
+   "hook": "The downtown Steamboat tavern where Winter House cameras rolled after the slopes.",
+   "city": "Steamboat Springs",
+   "region": "CO",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "41 8th St",
+   "lat": 40.4862,
+   "lng": -106.8329,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://newcountry991.com/reality-tv-show-filming-third-season-in-steamboat-springs-colorado/"
+   ],
+   "checked": "2026-12-25 check: Reported resident sighting via regional radio site; no current-status source."
+  },
+  {
+   "id": "timber-and-torch",
+   "name": "Timber & Torch",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kyle Cooke",
+    "Amanda Batula",
+    "Danielle Olivera"
+   ],
+   "shows": [
+    "wh"
+   ],
+   "scene": "Reported Season 3 filming and dining spot at the base of the mountain.",
+   "hook": "Slopeside bites where the Season 3 crew reportedly refueled on camera.",
+   "city": "Steamboat Springs",
+   "region": "CO",
+   "country": "USA",
+   "neighborhood": "Gondola Square",
+   "address": "2200 Village Inn Ct",
+   "lat": 40.4575,
+   "lng": -106.8045,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://newcountry991.com/reality-tv-show-filming-third-season-in-steamboat-springs-colorado/",
+    "https://kekbfm.com/steamboat-springs-colorado-reality-show/"
+   ],
+   "checked": "2026-12-25 check: Reported sighting only; address sources disagree (Village Inn Ct vs Mt Werner Cir)."
+  },
+  {
+   "id": "pizza-mamma",
+   "name": "Pizza Mamma",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Alicia Carmody"
+   ],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "Alicia helps run her fiancé Billy Kitsilis's pizzeria; it appears in the Season 1 premiere.",
+   "hook": "Alicia's family pizzeria, already famous after one RHORI premiere.",
+   "city": "Cranston",
+   "region": "RI",
+   "country": "USA",
+   "address": "640 Reservoir Ave",
+   "lat": 41.7887,
+   "lng": -71.4402,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.tvinsider.com/gallery/real-housewives-of-rhode-island-cast-ages-jobs-details/",
+    "https://www.visitrhodeisland.com/listing/pizza-mamma/12812/",
+    "https://www.aol.com/news/real-housewives-ri-spotlights-local-020035477.html"
+   ],
+   "checked": "2026-12-25 check: Soft-opened 2025; featured in the April 2026 premiere; Visit Rhode Island listing active."
+  },
+  {
+   "id": "the-slater-center",
+   "name": "The Slater Center",
+   "kind": "shop",
+   "link": "co-owned",
+   "people": [
+    "Liz McGraw"
+   ],
+   "shows": [
+    "rhori"
+   ],
+   "hook": "Liz and Gerry McGraw's dispensary, billed as the biggest in the Ocean State. 21+ only.",
+   "city": "Providence",
+   "region": "RI",
+   "country": "USA",
+   "address": "1 Corliss St",
+   "lat": 41.839,
+   "lng": -71.4138,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.tvinsider.com/gallery/real-housewives-of-rhode-island-cast-ages-jobs-details/",
+    "https://slatercenter.com/contact-us/"
+   ],
+   "checked": "2026-12-25 check: Business website active. Cannabis dispensary: adults 21+ only."
+  },
+  {
+   "id": "audreys-coffee-house-and-lounge",
+   "name": "Audrey's Coffee House & Lounge",
+   "kind": "cafe",
+   "link": "co-owned",
+   "people": [
+    "Ashley Iaconetti"
+   ],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "Ashley and husband Jared Haibon's cafe; its business struggles feature in RHORI.",
+   "hook": "Bachelor Nation's favorite couple pour lattes here, now with a Housewife behind the counter.",
+   "city": "Wakefield (South Kingstown)",
+   "region": "RI",
+   "country": "USA",
+   "neighborhood": "South County Commons",
+   "address": "60 S County Commons Way",
+   "lat": 41.4468,
+   "lng": -71.4995,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bostonglobe.com/2021/08/17/metro/ashley-jared-bachelor-open-cafe-rhode-island",
+    "https://www.rimonthly.com/the-new-audreys-coffee-house-and-lounge/",
+    "https://www.bravotv.com/index.php/the-daily-dish/ashley-iaconetti-jared-haibon-detail-struggles-of-audreys-coffee-house-lounge-business-rhori-preview"
+   ],
+   "checked": "2026-12-25 check: Bravo 2026 RHORI preview discusses the running business; Visit Rhode Island listing active."
+  },
+  {
+   "id": "the-diamond-bar",
+   "name": "The Diamond Bar",
+   "kind": "shop",
+   "link": "filmed",
+   "people": [
+    "Rosie DiMare"
+   ],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "Summer 2025: Rosie and her husband were seen going in with cameras following.",
+   "hook": "A Wickenden Street stop where RHORI cameras tailed Rosie inside.",
+   "city": "Providence",
+   "region": "RI",
+   "country": "USA",
+   "neighborhood": "Fox Point",
+   "address": "387 Wickenden St",
+   "lat": 41.8199,
+   "lng": -71.3965,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.golocalprov.com/news/exclusive-photos-of-scenes-of-real-housewives-of-ri",
+    "https://reviews.birdeye.com/the-diamond-bar-169782655462824"
+   ],
+   "checked": "2026-12-25 check: Reported filming sighting; address from an unclaimed listing."
+  },
+  {
+   "id": "water-street-kitchen-and-bar",
+   "name": "Water Street Kitchen & Bar",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Liz McGraw"
+   ],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "Summer 2025: Liz was seen dining here with a consent-to-film notice posted.",
+   "hook": "Waterfront East Greenwich dining with a side of Housewife drama.",
+   "city": "East Greenwich",
+   "region": "RI",
+   "country": "USA",
+   "address": "28 Water St",
+   "lat": 41.6627,
+   "lng": -71.4497,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.golocalprov.com/news/exclusive-photos-of-scenes-of-real-housewives-of-ri",
+    "https://www.visitrhodeisland.com/listing/water-street-kitchen-and-bar/9858/"
+   ],
+   "checked": "2026-12-25 check: Visit Rhode Island and OpenTable listings active (one says seasonal)."
+  },
+  {
+   "id": "point-judith-lighthouse",
+   "name": "Point Judith Lighthouse",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "One of the Rhode Island sights in the Season 1 premiere.",
+   "hook": "RHORI's postcard shot: the lighthouse that says 'welcome to the Ocean State'.",
+   "city": "Narragansett",
+   "region": "RI",
+   "country": "USA",
+   "address": "1460 Ocean Rd",
+   "lat": 41.3612,
+   "lng": -71.4813,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.aol.com/news/real-housewives-ri-spotlights-local-020035477.html"
+   ],
+   "checked": "2026-12-25 check: Coast Guard lighthouse; grounds visitable (tower itself generally closed to the public)."
+  },
+  {
+   "id": "goddard-memorial-state-park",
+   "name": "Goddard Memorial State Park",
+   "kind": "park",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhori"
+   ],
+   "scene": "Production was spotted filming here in summer 2025.",
+   "hook": "Bayside state park where RHORI cameras were spotted before the show even aired.",
+   "city": "Warwick",
+   "region": "RI",
+   "country": "USA",
+   "lat": 41.656,
+   "lng": -71.436,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://mobileapp.bostonglobe.com/4ZLERUZC2VEHTESDP2YNVLGMFQ/content.html",
+    "https://www.aol.com/news/real-housewives-ri-spotlights-local-020035477.html"
+   ],
+   "checked": "2026-12-25 check: State park, open to the public."
+  },
+  {
+   "id": "old-lady-gang",
+   "name": "Old Lady Gang (Castleberry Hill original)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kandi Burruss",
+    "Todd Tucker"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Kandi's flagship soul-food spot and home base of the Bravo spinoff 'Kandi & The Gang'.",
+   "hook": "Kandi's mom and aunties run the menu here, and the fried chicken comes with a side of RHOA lore.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Castleberry Hill",
+   "address": "177 Peters St SW",
+   "lat": 33.7491,
+   "lng": -84.4004,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ajc.com/entertainment/dining/review-old-lady-gang-brings-rhoa-star-family-castleberry-hill/LbXL54wTSFbWubCf2cGZRP",
+    "https://www.bravotv.com/the-daily-dish/todd-tucker-old-lady-gang-olg-restaurant-news-announcement-december-2025",
+    "https://www.bravotv.com/eat-drink-love/the-feast/kandi-burruss-old-lady-gang-restaurant-closed"
+   ],
+   "checked": "Bravo Dec 2025: Todd Tucker says the restaurant will be revamped in 2026; an earlier Bravo piece reported a temporary closure for a refresh; map listings conflict. No 2026 confirmation it is serving."
+  },
+  {
+   "id": "old-lady-gang-east-point",
+   "name": "Old Lady Gang (Camp Creek)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kandi Burruss",
+    "Todd Tucker"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "The second OLG outpost, for when the Castleberry Hill line is out the door.",
+   "city": "East Point",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Camp Creek Marketplace",
+   "address": "3480 Camp Creek Pkwy",
+   "lat": 33.6577,
+   "lng": -84.5024,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ajc.com/blog/radiotvtalk/kandi-burruss-opens-second-olg-restaurant-camp-creek-area/7PutsaZYPwo098gzfLLlRK",
+    "https://www.mallsinamerica.com/georgia/camp-creek-marketplace/old-lady-gang",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025"
+   ],
+   "checked": "Bravo April 2025 still lists an East Point location; no 2026 source found."
+  },
+  {
+   "id": "old-lady-gang-atlanta",
+   "name": "Old Lady Gang (State Farm Arena)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kandi Burruss",
+    "Todd Tucker"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "Hawks game plus Kandi's wings: the most Atlanta night out possible.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "1 State Farm Dr (inside the arena)",
+   "lat": 33.7573,
+   "lng": -84.3963,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://essence.com/entertainment/kandi-burruss-just-philips-arena-restaurant",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025"
+   ],
+   "checked": "Bravo April 2025 lists the arena location; ticketed venue, no 2026 source found."
+  },
+  {
+   "id": "blaze-steak-and-seafood",
+   "name": "Blaze Steak & Seafood",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kandi Burruss",
+    "Todd Tucker"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "Named after Kandi and Todd's daughter, this steakhouse is the grown-up sibling to OLG.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Cascade",
+   "address": "3752 Cascade Rd SW",
+   "lat": 33.7246,
+   "lng": -84.5048,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2020,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.theinfatuation.com/atlanta/reviews/blaze-steak-and-seafood",
+    "https://www.essence.com/love/kandi-burruss-todd-tucker-blaze-restaurant",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-todd-tuckers-restaurant-update-daughter-blaze-update"
+   ],
+   "checked": "Opened Nov 2020; briefly closed after a May 2021 inspection then reopened; a landlord rent suit was later reported. No 2025-2026 status found."
+  },
+  {
+   "id": "tags-boutique",
+   "name": "TAGS Boutique",
+   "kind": "boutique",
+   "link": "co-owned",
+   "people": [
+    "Kandi Burruss"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "Kandi's early-seasons boutique, co-founded with her friend Peaches, from the pre-OLG era.",
+   "city": "Smyrna",
+   "region": "GA",
+   "country": "USA",
+   "lat": 33.884,
+   "lng": -84.5144,
+   "precision": "town",
+   "status": "unknown",
+   "opened": 2009,
+   "confidence": "confirmed",
+   "sources": [
+    "https://ajc.com/blog/radiotvtalk/how-kandi-burruss-tags-boutique-doing/HhzIBwfy6H5RmUUqRjc6QP",
+    "https://www.essence.com/news/kandi-burrus-to-open-atl-boutique/?amp=1"
+   ],
+   "checked": "Only 2009-2010 coverage found; almost certainly no longer operating but no source states a closing date."
+  },
+  {
+   "id": "bar-one",
+   "name": "Bar One (original Grant Park lounge)",
+   "kind": "lounge",
+   "link": "owned",
+   "people": [
+    "Peter Thomas",
+    "Cynthia Bailey"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Peter and Cynthia's lounge was a running storyline in the early Cynthia seasons, neighbors' complaints and all.",
+   "hook": "The lounge Peter and Cynthia fought over on camera, before Bar One went multi-city.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Grant Park",
+   "lat": 33.7376,
+   "lng": -84.37,
+   "precision": "town",
+   "status": "closed",
+   "closed": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ajc.com/blog/radiotvtalk/peter-thomas-outraged-former-grant-park-bar-one-neighbors/bxwN3BLKyiGAQ7MwHYHuIL",
+    "https://bravotv.com/the-daily-dish/whats-up-with-the-baileys-bar-one"
+   ],
+   "checked": "AJC: Grant Park location closed around the end of 2014; a planned Auburn Ave move later also closed (Bravo)."
+  },
+  {
+   "id": "the-bailey-agency-school-of-fashion",
+   "name": "The Bailey Agency School of Fashion",
+   "kind": "other",
+   "link": "founded",
+   "people": [
+    "Cynthia Bailey"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Cynthia's modeling school appeared on the show from season 4.",
+   "hook": "Where Cynthia taught Atlanta how to walk like a supermodel.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Glenwood Park",
+   "address": "924 Garrett St",
+   "lat": 33.7376,
+   "lng": -84.3497,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2011,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.essence.com/news/real-housewives-of-atlanta-cynthia-bailey-launch-fashion-school",
+    "https://patch.com/georgia/eastatlanta/matador-mexican-cantina-closed-in-glenwood-park"
+   ],
+   "checked": "Opened July 2011; a brief Memorial Dr move was shut down; no recent status found."
+  },
+  {
+   "id": "kenya-moore-hair-spa",
+   "name": "Kenya Moore Hair Spa",
+   "kind": "salon",
+   "link": "owned",
+   "people": [
+    "Kenya Moore"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "The spa's build-out and soft opening were Kenya's season 16 storyline.",
+   "hook": "Kenya's twirl-worthy salon had a star-studded opening and a dramatic finale.",
+   "city": "Chamblee",
+   "region": "GA",
+   "country": "USA",
+   "address": "5211 Peachtree Blvd",
+   "lat": 33.8935,
+   "lng": -84.2963,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2024,
+   "closed": 2026,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.blackenterprise.com/kenya-moore-exit-atlanta-salon-landlord-dispute/",
+    "https://blackamericaweb.com/2026/04/26/kenya-moore-hair-spa-closure-brit-eady-quad-webb/",
+    "https://bombshellbybleu.com/p/kenya-moore-hair-spa-open"
+   ],
+   "checked": "Black America Web / Black Enterprise, Apr 2026: evicted and closed after a landlord dispute (contents put out Apr 24, 2026)."
+  },
+  {
+   "id": "linnethia-lounge",
+   "name": "Linnethia Lounge",
+   "kind": "lounge",
+   "link": "owned",
+   "people": [
+    "NeNe Leakes"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "NeNe's lounge, run with her son Brentt, where the hostess was the main attraction.",
+   "city": "Duluth",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Pleasant Hill Rd area",
+   "lat": 34.0029,
+   "lng": -84.1446,
+   "precision": "town",
+   "status": "unknown",
+   "opened": 2020,
+   "confidence": "confirmed",
+   "sources": [
+    "https://blackenterprise.com/this-was-for-us-to-do-together-nene-leakes-seeks-buyers-for-atlanta-lounge-after-sons-stroke/",
+    "https://atlantablackstar.com/?p=557838"
+   ],
+   "checked": "2023: NeNe said she planned to sell after Brentt's stroke; AJC says she ran it until late (year unclear). No confirmed sale or closing date."
+  },
+  {
+   "id": "swagg-boutique",
+   "name": "Swagg Boutique (Sugarloaf Mills)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "NeNe Leakes"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "NeNe's mall boutique, as loud and glam as her taglines.",
+   "city": "Lawrenceville",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Sugarloaf Mills",
+   "address": "5900 Sugarloaf Pkwy",
+   "lat": 33.9813,
+   "lng": -84.092,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ajc.com/life/radiotvtalk-blog/nene-leakes-swagg-boutique-at-sugarloaf-mills-shutting-down/3SO23BTDMZDNFFS376GNDVGB5U",
+    "https://www.ajc.com/life/radiotvtalk-blog/tmz-sugarloaf-mills-landlord-sues-nene-leakes-for-22900-in-unpaid-rent/HIH2D64XS5A7TFT57ZUYNSXWGU"
+   ],
+   "checked": "Going-out-of-business signs July 2020; landlord says she vacated when the lease ended Jan 2022."
+  },
+  {
+   "id": "swagg-boutique-oxon-hill",
+   "name": "Swagg Boutique (MGM National Harbor)",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "NeNe Leakes"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "NeNe brought her Swagg to the DMV casino floor, years before her Potomac cameos.",
+   "city": "Oxon Hill",
+   "region": "MD",
+   "country": "USA",
+   "neighborhood": "National Harbor",
+   "address": "MGM National Harbor, 101 MGM National Ave",
+   "lat": 38.7944,
+   "lng": -77.0089,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2020,
+   "confidence": "confirmed",
+   "sources": [
+    "https://afro.com/rhoa-star-opens-boutique-at-national-harbor/",
+    "https://www.blackenterprise.com/nene-leakes-sued-for-unpaid-rent/"
+   ],
+   "checked": "Black Enterprise and AJC: all Swagg stores closed during the 2020 pandemic."
+  },
+  {
+   "id": "nanas-chicken-n-waffles",
+   "name": "Nana's Chicken-N-Waffles (Sandy Springs)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kelli Ferrell"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Kelli's Aug 2025 media launch here was filmed by Bravo cameras for RHOA (Pinky Cole shot scenes with the cast).",
+   "hook": "Kelli's chicken and waffles came inside the perimeter, cameras rolling.",
+   "city": "Sandy Springs",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "The Prado",
+   "address": "The Prado, 5600 Roswell Rd",
+   "lat": 33.9134,
+   "lng": -84.3787,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ebony.com/inside-rhoa-kelli-ferrell-second-nanas-restaurant-georgia/",
+    "https://www.fox5atlanta.com/news/nanas-chicken-waffles-sweetens-sandy-springs-culinary-scene",
+    "https://www.ajc.com/arts-entertainment/2025/08/slutty-vegans-pinky-cole-shooting-with-real-housewives-of-atlanta"
+   ],
+   "checked": "Opened summer 2025 (Ebony, Fox 5, AJC Aug 2025); no closure reports found."
+  },
+  {
+   "id": "nanas-chicken-n-waffles-mcdonough",
+   "name": "Nana's Chicken-N-Waffles (McDonough)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kelli Ferrell"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Drew Sidora posted about finding this location locked, kicking off her feud with Kelli.",
+   "hook": "The locked door that launched a thousand Drew vs. Kelli comments.",
+   "city": "McDonough",
+   "region": "GA",
+   "country": "USA",
+   "lat": 33.4473,
+   "lng": -84.1469,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.aol.com/rhoa-star-drew-sidora-unpacks-175407314.html",
+    "https://theblast.com/769010/rhoa-star-drew-sidora-throws-shade-costar-business-closed-down/"
+   ],
+   "checked": "AOL/Page Six interview describes it as the now-closed McDonough location; closing year not stated."
+  },
+  {
+   "id": "nanas-chicken-n-waffles-conyers",
+   "name": "Nana's Chicken-N-Waffles (original Conyers)",
+   "kind": "restaurant",
+   "link": "founded",
+   "people": [
+    "Kelli Ferrell"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "Where Kelli's waffle story started, years before her peach.",
+   "city": "Conyers",
+   "region": "GA",
+   "country": "USA",
+   "lat": 33.6676,
+   "lng": -84.0177,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2016,
+   "closed": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ebony.com/inside-rhoa-kelli-ferrell-second-nanas-restaurant-georgia/",
+    "https://simplybuckhead.com/comfort-food-nanas-chicken-n-waffles/"
+   ],
+   "checked": "Ebony 2025: opened in Conyers 2016, relocated to McDonough 2022."
+  },
+  {
+   "id": "the-red-carpet-boutique",
+   "name": "The Red Carpet Boutique",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Marlo Hampton"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "hook": "Marlo's first fashion shop, back when she was still just a friend of the peach.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "lat": 33.749,
+   "lng": -84.388,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2008,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/index%2Ephp/the-daily-dish/what-does-marlo-hampton-do-for-a-living",
+    "https://www.tvinsider.com/people/marlo-hampton/"
+   ],
+   "checked": "Bravo says the 2008 boutique has since closed; no address or closing year given."
+  },
+  {
+   "id": "mary-macs-tea-room",
+   "name": "Mary Mac's Tea Room",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Kandi Burruss"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "A regular lunch stop for Kandi's mom and aunties, filmed for the show.",
+   "hook": "Atlanta's grand old Southern dining room, approved by the Old Lady Gang themselves.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Midtown",
+   "address": "224 Ponce de Leon Ave NE",
+   "lat": 33.7726,
+   "lng": -84.3797,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1945,
+   "confidence": "reported",
+   "sources": [
+    "https://www.narcity.com/atlanta/these-foodies-rated-the-real-housewives-of-atlanta-cast-restaurants-they-didnt-hold-back"
+   ],
+   "checked": "Long-running institution; no closure reports found (Dec 2026 search)."
+  },
+  {
+   "id": "intercontinental-buckhead-atlanta",
+   "name": "InterContinental Buckhead Atlanta",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Kim Zolciak"
+   ],
+   "shows": [
+    "rhoa"
+   ],
+   "scene": "Kim threw her daughter's birthday sleepover here.",
+   "hook": "Book Kim Z's sleepover suite energy, minus the wig drama.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Buckhead",
+   "address": "3315 Peachtree Rd NE",
+   "lat": 33.8467,
+   "lng": -84.3672,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://exploregeorgia.org/things-to-do/list/real-housewives-of-atlanta-film-tour"
+   ],
+   "checked": "Listed on Explore Georgia's official RHOA film tour; operating hotel."
+  },
+  {
+   "id": "wow-medi-spa",
+   "name": "WOW Medi Spa",
+   "kind": "spa",
+   "link": "co-owned",
+   "people": [
+    "Dr. Jackie Walters"
+   ],
+   "shows": [
+    "m2m"
+   ],
+   "hook": "Dr. Jackie's med spa, for when the OB-GYN energy turns to glow-ups.",
+   "city": "Duluth",
+   "region": "GA",
+   "country": "USA",
+   "lat": 34.0029,
+   "lng": -84.1446,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.bravotv.com/people/jacqueline-walters",
+    "https://entertainmentnow.com/bravo/dr-jackie-shows-workout-routine/"
+   ],
+   "checked": "Bravo bio says she co-founded WOW Medi Spa; one source places it in Duluth. No address or current status found."
+  },
+  {
+   "id": "wolf-mountain-vineyards",
+   "name": "Wolf Mountain Vineyards",
+   "kind": "winery",
+   "link": "filmed",
+   "people": [
+    "Mariah Huq",
+    "Dr. Jackie Walters",
+    "Toya Bush-Harris",
+    "Quad Webb",
+    "Dr. Simone Whitmore",
+    "Lisa Nicole Cloud"
+   ],
+   "shows": [
+    "m2m"
+   ],
+   "scene": "Season 1 group trip to North Georgia wine country.",
+   "hook": "Season 1's mountain wine outing: sip where the M2M ladies first clinked glasses.",
+   "city": "Dahlonega",
+   "region": "GA",
+   "country": "USA",
+   "address": "180 Wolf Mountain Trail",
+   "lat": 34.5862,
+   "lng": -83.9934,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-married-to-medicine-filmed"
+   ],
+   "checked": "Operating winery; season link only from a fan filming guide."
+  },
+  {
+   "id": "sewing-down-south",
+   "name": "Sewing Down South (flagship)",
+   "kind": "shop",
+   "link": "founded",
+   "people": [
+    "Craig Conover"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "scene": "Craig's pillow business went from couch-side hobby to this storefront on camera.",
+   "hook": "Craig's pillows got a whole King Street storefront, and yes, there's a yarn wall.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "Upper King",
+   "address": "493 King St",
+   "lat": 32.7889,
+   "lng": -79.9398,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.postandcourier.com/charleston_sc/craig-conover-sewing-down-south-renovations-anniversary/article_40ce9cd0-3126-4b1e-be69-2251a8e055fd.html",
+    "https://prnewswire.com/news-releases/craig-conovers-sewing-down-south-flagship-store-celebrates-grand-opening-this-weekend-on-king-street-301291688.html"
+   ],
+   "checked": "Post and Courier, May 2026: renovated and reopened for its 5th anniversary."
+  },
+  {
+   "id": "by-the-way",
+   "name": "By The Way",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Craig Conover",
+    "Austen Kroll"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "hook": "Craig and Austen finally opened a bar together instead of just closing them down.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "Cannonborough Elliotborough",
+   "address": "45 1/2 Spring St",
+   "lat": 32.7903,
+   "lng": -79.9425,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.postandcourier.com/business/charleston-restaurant-bar-by-the-way-southern-charm/article_dbf815a4-b656-11ef-a5a5-e7a92cc2aa8d.html",
+    "https://www.bravotv.com/the-daily-dish/austen-kroll-posts-by-the-way-restraurant-update-may-2025"
+   ],
+   "checked": "Opened Dec 12, 2024 (Post and Courier); Bravo May 2025 status update; P&C May 2026 still names Craig as co-owner."
+  },
+  {
+   "id": "the-palace-hotel",
+   "name": "The Palace Hotel",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Shep Rose"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "scene": "Shep's beloved dive (famous for hot dogs) shows up across early seasons; the original Hanover St bar closed and it relocated in 2023.",
+   "hook": "Not a hotel, but a hot dog bar Shep calls his favorite in history.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "East Side",
+   "address": "525 Meeting St",
+   "lat": 32.7955,
+   "lng": -79.9387,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.postandcourier.com/food/southern-charm-stars-bar-palace-hotel-opens-with-new-location-same-top-notch-hot-dogs/article_d204f37e-c28c-11ed-bb19-9b08cf5c1957.html",
+    "https://www.bravotv.com/the-daily-dish/what-does-shep-rose-do-for-a-living"
+   ],
+   "checked": "Post and Courier 2023: reopened at 525 Meeting St; Bravo profile calls it 'now-closed' (undated). Status and Shep's current stake unclear."
+  },
+  {
+   "id": "the-commodore",
+   "name": "The Commodore",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Shep Rose"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "hook": "Live funk, a Sunday mechanical bull and a co-owner who loves a nap.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "address": "504 Meeting St",
+   "lat": 32.7942,
+   "lng": -79.9395,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/what-does-shep-rose-do-for-a-living",
+    "https://www.bravotv.com/the-daily-dish/southern-charm-shep-rose-injures-knee-mechanical-bull"
+   ],
+   "checked": "Bravo names Shep as co-owner (undated); listing reviews run to mid-2025 but don't confirm ownership. Street address from general knowledge, verify."
+  },
+  {
+   "id": "the-alley",
+   "name": "The Alley",
+   "kind": "bar",
+   "link": "co-owned",
+   "people": [
+    "Shep Rose"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "hook": "Bowling, beers and Shep: an era that ended for a hotel.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "address": "131 Columbus St",
+   "lat": 32.7953,
+   "lng": -79.9409,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2012,
+   "closed": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://live5news.com/2024/05/15/downtown-charlestons-alley-set-close-its-doors-june-1",
+    "https://www.bravotv.com/the-daily-dish/what-does-shep-rose-do-for-a-living"
+   ],
+   "checked": "Live 5 News: closed June 1, 2024 for hotel redevelopment; Bravo says Shep once co-owned it."
+  },
+  {
+   "id": "maven-salon",
+   "name": "Maven salon",
+   "kind": "salon",
+   "link": "co-owned",
+   "people": [
+    "Madison LeCroy"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "hook": "Madison's turquoise two-story salon, where the blowouts were as sharp as her comebacks.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "lat": 32.7765,
+   "lng": -79.9311,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/southern-charm/lookbook/madison-lecroys-hair-salon-tour-photos-southern-charm",
+    "https://www.bravotv.com/the-daily-dish/madison-lecroy-opening-new-hair-salon"
+   ],
+   "checked": "Bravo: she and her partner closed it 'several years ago'; she later said she was looking for space for a new salon. No address or closing year."
+  },
+  {
+   "id": "gentry-bar-and-room",
+   "name": "Gentry Bar & Room",
+   "kind": "bar",
+   "link": "owned",
+   "people": [
+    "JD Madison"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "scene": "JD's bar was a frequent backdrop in early seasons.",
+   "hook": "JD Madison's King Street bar, a fixture of Thomas-era Southern Charm.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "address": "276 King St",
+   "lat": 32.7808,
+   "lng": -79.9338,
+   "precision": "venue",
+   "status": "closed",
+   "confidence": "confirmed",
+   "sources": [
+    "https://charlestoncitypaper.com/?p=107848",
+    "https://www.realitytea.com/?p=484467",
+    "https://www.opentable.com/r/gentry-bar-and-room-charleston"
+   ],
+   "checked": "Charleston City Paper: closed amid unpaid-rent suit; OpenTable shows permanently closed. Year not given."
+  },
+  {
+   "id": "republic-garden-and-lounge",
+   "name": "Republic Garden & Lounge",
+   "kind": "club",
+   "link": "owned",
+   "people": [
+    "Leva Bonaparte",
+    "Lamar Bonaparte"
+   ],
+   "shows": [
+    "shosp",
+    "sc"
+   ],
+   "scene": "The nightclub at the heart of Southern Hospitality; the staff drama happens on this floor.",
+   "hook": "The VIP tables, the sparklers, the staff drama: Southern Hospitality HQ.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "Upper King",
+   "address": "462 King St",
+   "lat": 32.7876,
+   "lng": -79.9391,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://online.charlestoncvb.com/visitors-guide-2026/269/",
+    "https://www.bravotv.com/the-daily-dish/where-is-southern-hospitality-filmed"
+   ],
+   "checked": "Listed in the official 2026 Explore Charleston Visitors Guide."
+  },
+  {
+   "id": "bourbon-n-bubbles",
+   "name": "Bourbon N' Bubbles",
+   "kind": "bar",
+   "link": "owned",
+   "people": [
+    "Leva Bonaparte",
+    "Lamar Bonaparte"
+   ],
+   "shows": [
+    "shosp",
+    "sc"
+   ],
+   "scene": "Leva's champagne-and-bourbon lounge, occasionally featured on Southern Hospitality; it has a secret door to Lamar's.",
+   "hook": "Bourbon on one side, bubbles on the other, and a secret door Leva loves to show off.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "Upper King",
+   "address": "570 King St",
+   "lat": 32.7908,
+   "lng": -79.9422,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://prnewswire.com/news-releases/charlestons-bourbon-n-bubbles-announces-grand-opening-this-thursday-november-29th-300755259.html",
+    "https://www.bravotv.com/the-daily-dish/leva-shares-four-restaurants-with-her-husbandbusiness-partner"
+   ],
+   "checked": "Opened Nov 2018; Bravo (c. 2023) lists it among the Bonapartes' current spots; no 2025-2026 source."
+  },
+  {
+   "id": "lamars-sporting-club",
+   "name": "Lamar's Sporting Club",
+   "kind": "bar",
+   "link": "owned",
+   "people": [
+    "Leva Bonaparte",
+    "Lamar Bonaparte"
+   ],
+   "shows": [
+    "shosp",
+    "sc"
+   ],
+   "hook": "Leva named a sports lounge after her husband and connected it to her bourbon bar.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "Upper King",
+   "lat": 32.7905,
+   "lng": -79.942,
+   "precision": "town",
+   "status": "unknown",
+   "opened": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.postandcourier.com/food/lamars-sporting-club-open-downtown-charleston-sc/article_5de44d28-5251-11ee-bd0c-b7e6eea427cb.html",
+    "https://www.bravotv.com/southern-charm/style-living/leva-bonaparte-celebrates-the-lamars-sporting-club-launch"
+   ],
+   "checked": "Opened Aug 25, 2023 in the former 1st Place sports pub on King St; no 2025-2026 status found. Exact address not confirmed."
+  },
+  {
+   "id": "home-team-bbq",
+   "name": "Home Team BBQ (Sullivan's Island)",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Shep Rose",
+    "Craig Conover",
+    "Austen Kroll"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "scene": "A go-to casual hangout the cast has been filmed at many times over the seasons.",
+   "hook": "Island BBQ and beach-town beers, Southern Charm style.",
+   "city": "Sullivan's Island",
+   "region": "SC",
+   "country": "USA",
+   "address": "2209 Middle St",
+   "lat": 32.7633,
+   "lng": -79.8381,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.narcity.com/places-in-charleston-where-the-southern-charm-cast-is-always-hanging-out-at/home-team-bbq"
+   ],
+   "checked": "Narcity 2022; operating restaurant, no closure reports found."
+  },
+  {
+   "id": "the-battery-and-white-point-garden",
+   "name": "The Battery & White Point Garden",
+   "kind": "park",
+   "link": "filmed",
+   "people": [
+    "Shep Rose",
+    "Craig Conover",
+    "Patricia Altschul"
+   ],
+   "shows": [
+    "sc"
+   ],
+   "scene": "The cast has been filmed strolling the Battery seawall many times.",
+   "hook": "The postcard seawall where half of Southern Charm's walk-and-talks happen.",
+   "city": "Charleston",
+   "region": "SC",
+   "country": "USA",
+   "neighborhood": "South of Broad",
+   "address": "East Battery & Murray Blvd",
+   "lat": 32.77,
+   "lng": -79.9306,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.narcity.com/places-in-charleston-where-the-southern-charm-cast-is-always-hanging-out-at",
+    "https://screenrant.com/southern-charm-filmed-charleston-south-carolina-history-sightseeing/"
+   ],
+   "checked": "Public park."
+  },
+  {
+   "id": "oz",
+   "name": "Oz",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Ashley Darby",
+    "Michael Darby"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "The Darbys' Aussie restaurant was a major season 1-2 storyline (cameras spotted filming there June 2016).",
+   "hook": "Ashley and Michael's Aussie brunch spot, the original RHOP restaurant drama.",
+   "city": "Arlington",
+   "region": "VA",
+   "country": "USA",
+   "neighborhood": "Clarendon",
+   "address": "2950 Clarendon Blvd",
+   "lat": 38.8873,
+   "lng": -77.096,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2015,
+   "closed": 2019,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.arlnow.com/2019/06/25/just-in-oz-restaurant-in-clarendon-to-close/",
+    "https://www.arlnow.com/2016/06/22/spotted-reality-show-filming-at-oz-in-clarendon"
+   ],
+   "checked": "ARLnow: closed June 30, 2019."
+  },
+  {
+   "id": "tally-ho-restaurant",
+   "name": "Tally Ho Restaurant",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Karen Huger",
+    "Gizelle Bryant"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "Season 9 premiere: Karen takes Gizelle to breakfast at her long-time local haunt.",
+   "hook": "The Grande Dame's breakfast diner, where Karen and Gizelle kicked off season 9.",
+   "city": "Potomac",
+   "region": "MD",
+   "country": "USA",
+   "address": "9923 Falls Rd",
+   "lat": 39.0175,
+   "lng": -77.2089,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bethesdamagazine.com/2025/04/14/the-real-housewives-of-potomac-spots/"
+   ],
+   "checked": "Bethesda Magazine, Apr 2025: operating, manager interviewed."
+  },
+  {
+   "id": "all-set-restaurant-and-bar",
+   "name": "All Set Restaurant & Bar",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Ashley Darby",
+    "Monique Samuels"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "Used across several seasons, including a season 2 date and a season 7 patio confrontation.",
+   "hook": "RHOP's repeat patio, where dates and dust-ups both happened.",
+   "city": "Silver Spring",
+   "region": "MD",
+   "country": "USA",
+   "address": "8630 Fenton St",
+   "lat": 38.9974,
+   "lng": -77.0262,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.mymcmedia.org/?p=16782",
+    "https://bethesdamagazine.com/2025/04/14/the-real-housewives-of-potomac-spots/"
+   ],
+   "checked": "Montgomery Community Media 2020 and Bethesda Magazine 2025 cite filming; current status not confirmed. Address from general knowledge, verify."
+  },
+  {
+   "id": "mix-bar-and-grille",
+   "name": "Mix Bar and Grille",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Karen Huger",
+    "Gizelle Bryant"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "Appears in the very first RHOP episode.",
+   "hook": "Potomac Village's bar and grille, seen in RHOP's first-ever episode.",
+   "city": "Potomac",
+   "region": "MD",
+   "country": "USA",
+   "address": "9812 Falls Rd",
+   "lat": 39.0167,
+   "lng": -77.2082,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-potomac-filmed"
+   ],
+   "checked": "Fan filming guide only; status not confirmed."
+  },
+  {
+   "id": "community",
+   "name": "Community (Bethesda)",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Gizelle Bryant"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "Gizelle filmed a breakfast with her daughters here in 2017.",
+   "hook": "Gizelle's mom-and-daughters breakfast spot, cameras included.",
+   "city": "Bethesda",
+   "region": "MD",
+   "country": "USA",
+   "address": "Norfolk Ave",
+   "lat": 38.9883,
+   "lng": -77.0985,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bethesdamagazine.com/2017/10/06/real-housewives-of-potomac-films-in-bethesda/"
+   ],
+   "checked": "Bethesda Magazine Oct 2017; no current status found."
+  },
+  {
+   "id": "k-stewart-beauty-and-wellness",
+   "name": "K Stewart Beauty & Wellness",
+   "kind": "spa",
+   "link": "owned",
+   "people": [
+    "Keiarna Stewart"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "hook": "Keiarna's Fells Point med spa: IVs, lasers and RHOP-level glow.",
+   "city": "Baltimore",
+   "region": "MD",
+   "country": "USA",
+   "neighborhood": "Fells Point",
+   "address": "1310 Fleet St",
+   "lat": 39.2843,
+   "lng": -76.5975,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/rhop-recap-keiarna-stewarts-career-job-details-explained",
+    "https://practicefinder.newpatientsinc.com/medspa/k-stewart-beauty-and-wellness-baltimore-md/"
+   ],
+   "checked": "Bravo calls it her flagship Baltimore spa; listings active with recent reviews."
+  },
+  {
+   "id": "arizonas-steakhouse",
+   "name": "Arizona's Steakhouse",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Gizelle Bryant"
+   ],
+   "shows": [
+    "rhop"
+   ],
+   "scene": "Owned by Gizelle's three daughters; Gizelle shared the 2019 relaunch on social media.",
+   "hook": "Gizelle's girls became teen restaurateurs at this Georgia steakhouse.",
+   "city": "Lithonia",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Near The Mall at Stonecrest",
+   "lat": 33.7034,
+   "lng": -84.094,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.wsbtv.com/news/local/teen-daughters-of-real-housewives-star-apparently-now-own-restaurant/999178926/",
+    "https://www.bravotv.com/the-real-housewives-of-potomac/the-feast/gizelle-bryants-daughter-have-restaurant-arizonas-see-the-menu"
+   ],
+   "checked": "2019 coverage of the relaunch; no recent status found."
+  },
+  {
+   "id": "bar-one-baltimore",
+   "name": "Bar One Baltimore",
+   "kind": "lounge",
+   "link": "owned",
+   "people": [
+    "Peter Thomas"
+   ],
+   "shows": [
+    "rhoa",
+    "rhop"
+   ],
+   "hook": "Peter Thomas took Bar One to Harbor East, where it crossed paths with the Potomac crowd.",
+   "city": "Baltimore",
+   "region": "MD",
+   "country": "USA",
+   "neighborhood": "Harbor East",
+   "lat": 39.283,
+   "lng": -76.6,
+   "precision": "town",
+   "status": "closed",
+   "opened": 2021,
+   "closed": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.thebanner.com/culture/food-drink/bar-one-baltimore-closed-peter-thomas-HOCDKKG7N5ADVLRGOJLIGKYRRE",
+    "https://www.wbaltv.com/article/real-housewives-alum-peter-thomas-opening-afro-caribbean-style-restaurant-bar-one-baltimore-harbor-east/35217904"
+   ],
+   "checked": "Baltimore Banner: permanently closed in May (year inferred 2023 from ~2-year run since 2021). rhop link via Peter's appearances with Wendy Osefo is 'reported' level."
+  },
+  {
+   "id": "oasis-winery",
+   "name": "Oasis Winery",
+   "kind": "winery",
+   "link": "owned",
+   "people": [
+    "Michaele Salahi",
+    "Tareq Salahi"
+   ],
+   "shows": [
+    "rhodc"
+   ],
+   "scene": "The Salahis' family winery featured in their RHODC storyline.",
+   "hook": "The Salahis' winery, the most Real Housewives of D.C. thing you can still drive past.",
+   "city": "Hume",
+   "region": "VA",
+   "country": "USA",
+   "lat": 38.8306,
+   "lng": -77.9941,
+   "precision": "town",
+   "status": "closed",
+   "closed": 2013,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.nbcwashington.com/news/local/salahis-forced-to-liquidate-vineyard/1902655/",
+    "https://en.wikipedia.org/wiki/Tareq_Salahi"
+   ],
+   "checked": "Assets auctioned 2011; land and buildings sold at auction May 2013, ending Salahi involvement."
+  },
+  {
+   "id": "the-white-house",
+   "name": "The White House",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Michaele Salahi",
+    "Tareq Salahi"
+   ],
+   "shows": [
+    "rhodc"
+   ],
+   "scene": "The Salahis' November 2009 state-dinner gatecrash became the defining storyline of RHODC's only season.",
+   "hook": "The one guest list the Salahis didn't need to be on.",
+   "city": "Washington",
+   "region": "DC",
+   "country": "USA",
+   "address": "1600 Pennsylvania Ave NW",
+   "lat": 38.8977,
+   "lng": -77.0365,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Real_Housewives_of_D.C.",
+    "https://washingtonian.com/?p=148916"
+   ],
+   "checked": "Public landmark (tours by request)."
+  },
+  {
+   "id": "seaspice",
+   "name": "Seaspice",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Marysol Patton"
+   ],
+   "shows": [
+    "rhom"
+   ],
+   "scene": "Marysol confirmed the cast filmed a couple of scenes here during the Peacock seasons.",
+   "hook": "Riverside seafood towers, Peacock-era RHOM approved.",
+   "city": "Miami",
+   "region": "FL",
+   "country": "USA",
+   "neighborhood": "Miami River",
+   "address": "422 NW North River Dr",
+   "lat": 25.777,
+   "lng": -80.2003,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.miaminewtimes.com/restaurants/real-housewives-of-miami-star-marysol-patton-shares-her-favorite-local-restaurants-13711412"
+   ],
+   "checked": "Miami New Times interview; operating, no closure reports found."
+  },
+  {
+   "id": "kiki-on-the-river",
+   "name": "Kiki on the River",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Larsa Pippen"
+   ],
+   "shows": [
+    "rhom"
+   ],
+   "scene": "The cast celebrated Larsa's birthday here (July 2021, Peacock revival).",
+   "hook": "Plate-smashing Greek party energy for Larsa's birthday bash.",
+   "city": "Miami",
+   "region": "FL",
+   "country": "USA",
+   "neighborhood": "Miami River",
+   "address": "450 NW North River Dr",
+   "lat": 25.7778,
+   "lng": -80.201,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-miami-filmed"
+   ],
+   "checked": "Fan filming guide; restaurant operating, no closure reports found."
+  },
+  {
+   "id": "versailles-restaurant",
+   "name": "Versailles Restaurant",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Marysol Patton",
+    "Alexia Echevarria"
+   ],
+   "shows": [
+    "rhom"
+   ],
+   "scene": "A few scenes filmed here in season 2, episode 4.",
+   "hook": "Cafecito at Miami's most famous Cuban counter, a season 2 stop.",
+   "city": "Miami",
+   "region": "FL",
+   "country": "USA",
+   "neighborhood": "Little Havana",
+   "address": "3555 SW 8th St",
+   "lat": 25.7655,
+   "lng": -80.2532,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1971,
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-miami-filmed"
+   ],
+   "checked": "Landmark restaurant, operating; season link from a fan filming guide."
+  },
+  {
+   "id": "bar-one-miami-beach",
+   "name": "Bar One Miami Beach",
+   "kind": "lounge",
+   "link": "owned",
+   "people": [
+    "Peter Thomas"
+   ],
+   "shows": [
+    "rhoa",
+    "rhop"
+   ],
+   "scene": "The RHOP cast dined here on a Miami trip.",
+   "hook": "Peter Thomas's bayfront lounge facing Star Island, Bar One's glossiest chapter.",
+   "city": "Miami Beach",
+   "region": "FL",
+   "country": "USA",
+   "neighborhood": "Bentley Bay",
+   "address": "Bentley Bay, West Ave",
+   "lat": 25.7739,
+   "lng": -80.1418,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2019,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.miaminewtimes.com/food-drink/real-housewives-of-atlantas-peter-thomas-opening-miami-beach-restaurant-11238420/",
+    "https://www.narcity.com/miami/the-real-housewives-of-potomac-cast-went-to-these-5-miami-spots-heres-how-much-they-cost"
+   ],
+   "checked": "Soft-opened Jan 2019; no 2025-2026 status found."
+  },
+  {
+   "id": "shoma-bazaar",
+   "name": "Shoma Bazaar",
+   "kind": "shop",
+   "link": "co-owned",
+   "people": [
+    "Stephanie Shojaee"
+   ],
+   "shows": [
+    "rhom"
+   ],
+   "scene": "Food hall from Stephanie's family development company; the entrance sculpture is inspired by her and her dog.",
+   "hook": "A food hall with a statue of its Housewife owner and her dog out front.",
+   "city": "Doral",
+   "region": "FL",
+   "country": "USA",
+   "address": "9420 NW 41st St",
+   "lat": 25.8105,
+   "lng": -80.3462,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.timeout.com/miami/news/a-massive-new-food-hall-is-opening-in-doral-this-week-030822",
+    "https://www.miaminewtimes.com/restaurants/shoma-bazaar-to-open-second-food-hall-location-in-hialeah-17040965",
+    "https://therealdeal.com/miami/2022/03/23/stephanie-shojaee-promoted-to-shoma-group-president"
+   ],
+   "checked": "Opened March 2022 (Time Out); 2022-2023 coverage only. Sources confirm Shojaee ownership; her RHOM casting is from the task list, not these sources."
+  },
+  {
+   "id": "stephan-pyles",
+   "name": "Stephan Pyles",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "LeeAnne Locken"
+   ],
+   "shows": [
+    "rhod"
+   ],
+   "scene": "Season 1, 'Mouth of the South': LeeAnne storms off after a group confrontation.",
+   "hook": "The table LeeAnne walked out on in RHOD's very first season.",
+   "city": "Dallas",
+   "region": "TX",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "1807 Ross Ave",
+   "lat": 32.788,
+   "lng": -96.7985,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2016,
+   "confidence": "confirmed",
+   "sources": [
+    "https://dallasnews.com/arts-entertainment/tv/2016/05/10/real-housewives-of-dallas-amps-up-the-husband-wife-drama-and-comedy",
+    "https://dallasnews.com/food/2016/04/28/stephan-pyles-on-the-closure-of-his-iconic-dallas-restaurant-i-think-theyre-gonna-miss-this-place-more-than-i-will"
+   ],
+   "checked": "Dallas Morning News: closed April 30, 2016."
+  },
+  {
+   "id": "saint-ann-restaurant-and-bar",
+   "name": "Saint Ann Restaurant & Bar",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "LeeAnne Locken",
+    "D'Andra Simmons"
+   ],
+   "shows": [
+    "rhod"
+   ],
+   "scene": "LeeAnne and D'Andra meet for a heart-to-heart (season 2 era).",
+   "hook": "Patio sit-down spot where LeeAnne and D'Andra tried to clear the air.",
+   "city": "Dallas",
+   "region": "TX",
+   "country": "USA",
+   "neighborhood": "Harwood District",
+   "address": "2501 N Harwood St",
+   "lat": 32.7905,
+   "lng": -96.804,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://dallasnews.com/arts-entertainment/tv/2017/09/05/surprise-d-andra-and-brandi-spit-some-real-talk-on-real-housewives-of-dallas",
+    "https://www.opentable.com/r/saint-ann-restaurant-and-bar"
+   ],
+   "checked": "Owner replies to reviews in Nov 2024 show it operating; no closure found. Address from general knowledge, verify."
+  },
+  {
+   "id": "bistro-31",
+   "name": "Bistro 31",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Brandi Redmond",
+    "Stephanie Hollman",
+    "Cary Deuber"
+   ],
+   "shows": [
+    "rhod"
+   ],
+   "scene": "Brandi, Stephanie and Cary meet for lunch with tables blocked off for filming (Dallas Observer episode 3 recap; season not stated).",
+   "hook": "Highland Park Village lunch, with surrounding tables cleared for the Housewives.",
+   "city": "Dallas",
+   "region": "TX",
+   "country": "USA",
+   "neighborhood": "Highland Park Village",
+   "address": "31 Highland Park Village",
+   "lat": 32.835,
+   "lng": -96.806,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2011,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.dallasobserver.com/?p=40572081",
+    "https://hpvillage.com/?p=10437"
+   ],
+   "checked": "Dallas Observer recap; no 2025-2026 status found."
+  },
+  {
+   "id": "bistecca",
+   "name": "Bistecca (formerly The Grotto)",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Brandi Redmond",
+    "Stephanie Hollman"
+   ],
+   "shows": [
+    "rhod"
+   ],
+   "scene": "Italian steakhouse dinner filmed for RHOD (Dallas Observer episode 3 recap; season not stated).",
+   "hook": "Suburban steakhouse dinner, RHOD-style: cameras rolling, tab on Bravo.",
+   "city": "Highland Village",
+   "region": "TX",
+   "country": "USA",
+   "address": "2300 Highland Village Rd, Ste 500",
+   "lat": 33.0718,
+   "lng": -97.044,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.dallasobserver.com/?p=40572081",
+    "https://opentable.fr/bistecca-an-italian-steakhouse-formerly-the-grotto"
+   ],
+   "checked": "OpenTable listing active (undated). Observer says Flower Mound; listing address is Highland Village (adjacent)."
+  },
+  {
+   "id": "beauty-lab-laser",
+   "name": "Beauty Lab + Laser (Murray / 900 East)",
+   "kind": "spa",
+   "link": "co-owned",
+   "people": [
+    "Heather Gay"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "Heather's med spa, the original Beauty Lab, where the injectables and the drama both get a refresh.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Murray / Millcreek",
+   "address": "5496 S 900 E",
+   "lat": 40.6517,
+   "lng": -111.8653,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Heather_Gay",
+    "https://www.fresha.com/lvp/beauty-lab-laser-south-900-east-salt-lake-city-A8vEjZ"
+   ],
+   "checked": "Dec 2026 web search; MapQuest listing shows reviews through Dec 2025; Wikipedia says co-founded with Andrea Robinson in Murray in 2017. Assumed this 900 East listing is the original Murray clinic."
+  },
+  {
+   "id": "beauty-lab-laser-riverton",
+   "name": "Beauty Lab + Laser (Riverton)",
+   "kind": "spa",
+   "link": "co-owned",
+   "people": [
+    "Heather Gay"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "Beauty Lab's second home in the south valley, for when Murray is just too far for a touch-up.",
+   "city": "Riverton",
+   "region": "UT",
+   "country": "USA",
+   "address": "13221 Tree Sparrow Dr, Suite R150",
+   "lat": 40.5165,
+   "lng": -111.984,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://sltrib.com/artsliving/2022/09/27/shes-known-real-housewives-slc",
+    "https://reviews.birdeye.com/beauty-lab-laser-169813402724343",
+    "https://www.fresha.com/lvp/beauty-lab-laser-riverton-tree-sparrow-drive-riverton-QvVa7Z"
+   ],
+   "checked": "Dec 2026 web search; Fresha listing with current hours; Salt Lake Tribune 2022 on the second location."
+  },
+  {
+   "id": "meredith-marks-boutique",
+   "name": "Meredith Marks boutique",
+   "kind": "boutique",
+   "link": "owned",
+   "people": [
+    "Meredith Marks"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "Meredith's Main Street jewelry and fashion shop, the one she gave Bravo a full tour of.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Main Street",
+   "address": "511 Main St",
+   "lat": 40.644,
+   "lng": -111.4955,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.parkcitymag.com/style-and-shopping/2020/12/reality-star-meredith-marks-on-her-real-life-in-park-city",
+    "https://www.mountainluxury.com/park-city-ut/shopping/boutique-retail/"
+   ],
+   "checked": "Dec 2026 web search; Address from Park City Magazine (Dec 2020); Mountain Luxury directory (undated) still lists it. No 2025-26 confirmation found."
+  },
+  {
+   "id": "silver",
+   "name": "Silver",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Lisa Barlow"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "Before Vida and Luxe, Lisa co-founded this posh Main Street restaurant that opened during Sundance.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Main Street",
+   "address": "508 Main St",
+   "lat": 40.6439,
+   "lng": -111.4958,
+   "precision": "venue",
+   "status": "closed",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.parkrecord.com/?p=23558",
+    "https://chewandchat.com/2011/09/silver-restaurant-in-park-city.html",
+    "https://www.groupon.com/biz/evanston-wy/silver-restaurant"
+   ],
+   "checked": "Dec 2026 web search; Groupon and Airbnb listings mark it closed; no source gives the closing year."
+  },
+  {
+   "id": "lunatic-fringe",
+   "name": "Lunatic Fringe (South Temple)",
+   "kind": "salon",
+   "link": "co-owned",
+   "people": [
+    "Angie Katsanevas"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "Angie K and Shawn's salon brand, started in a tiny SLC space in 1999 and now in three states.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "address": "445 E South Temple",
+   "lat": 40.769,
+   "lng": -111.877,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 1999,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/angie-katsanevas-shawn-trujillo-lunatic-fringe-salon-business-updates-september-2026",
+    "https://www.hair.com/salon-spotlight-lunatic-fringe.html"
+   ],
+   "checked": "Dec 2026 web search; Bravo (Sept 2026) says the Utah salons operate; this branch's own status not separately confirmed. Angie says she owns three salons, the rest are franchises; which three is not stated."
+  },
+  {
+   "id": "lunatic-fringe-salt-lake-city",
+   "name": "Lunatic Fringe (Sugar House)",
+   "kind": "salon",
+   "link": "co-owned",
+   "people": [
+    "Angie Katsanevas"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "hook": "A Sugar House branch of Angie's salon empire, for the full Angie K blowout experience.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Sugar House",
+   "address": "2545 E Parleys Way",
+   "lat": 40.715,
+   "lng": -111.813,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/angie-katsanevas-shawn-trujillo-lunatic-fringe-salon-business-updates-september-2026",
+    "https://local.demandforce.com/b/lunatic-fringe-salon-sugarhouse"
+   ],
+   "checked": "Dec 2026 web search; Listing found; whether company-owned or franchise not stated."
+  },
+  {
+   "id": "handle",
+   "name": "Handle",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Meredith Marks"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Season 1, Episode 2: Meredith and Seth Marks have dinner here.",
+   "hook": "Where Meredith and Seth did date night in season 1; still one of Park City's best tables.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "address": "136 Heber Ave",
+   "lat": 40.6463,
+   "lng": -111.4946,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://sltrib.com/artsliving/food/2021/01/03/look-utah-restaurants",
+    "https://www.saltlakemagazine.com/handle-best-restaurant-2025"
+   ],
+   "checked": "Dec 2026 web search; Salt Lake Magazine 2025 Best Restaurant list; Park City Magazine Feb 2025 10th anniversary."
+  },
+  {
+   "id": "prohibition",
+   "name": "Prohibition",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [
+    "Whitney Rose"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Hosted Whitney's 1920s-themed party.",
+   "hook": "A speakeasy-style bar that was made for Whitney's roaring twenties bash.",
+   "city": "Murray",
+   "region": "UT",
+   "country": "USA",
+   "address": "151 E 6100 S",
+   "lat": 40.6383,
+   "lng": -111.8848,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.foratravel.com/guides/FKLU8H/a-real-housewives-guide-to-salt-lake-city-carolina-jost",
+    "https://saltlakemagazine.com/directory/prohibition",
+    "https://www.opentable.com/r/prohibition-salt-lake-city?lang=it"
+   ],
+   "checked": "Dec 2026 web search; OpenTable and Salt Lake Magazine directory list it as operating; scene from Fora travel guide and Visit Salt Lake blog (search snippet)."
+  },
+  {
+   "id": "valters-osteria",
+   "name": "Valter's Osteria",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [
+    "Mary Cosby"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Site of Mary's Met Gala luncheon; owner Valter Nassi appeared on the show.",
+   "hook": "Valter Nassi's beloved Tuscan dining room, the backdrop for Mary's Met Gala lunch.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "173 W Broadway (300 South)",
+   "lat": 40.7625,
+   "lng": -111.8963,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2012,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/rhoslc-restaurant-owner-valter-nassi-dies",
+    "https://sltrib.com/artsliving/food/2022/09/21/valter-nassi-who-brought-high",
+    "https://www.ksl.com/article/28184840"
+   ],
+   "checked": "Dec 2026 web search; Valter Nassi died Sept 2022 and staff planned to carry on; no 2025-26 status found."
+  },
+  {
+   "id": "lake-effect",
+   "name": "Lake Effect",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [
+    "Whitney Rose",
+    "Mary Cosby"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Whitney and Mary meet over avocado tacos and crab cakes to talk vow renewals.",
+   "hook": "The downtown cocktail bar where Whitney and Mary had their tacos-and-tea sit-down.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "155 W 200 S",
+   "lat": 40.765,
+   "lng": -111.8955,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://sltrib.com/artsliving/food/2021/01/03/look-utah-restaurants"
+   ],
+   "checked": "Dec 2026 web search; MapQuest listing shows open with reviews through Sept 2025. Bar named via Visit Salt Lake blog snippet; SL Tribune describes the scene without naming it."
+  },
+  {
+   "id": "la-caille",
+   "name": "La Caille",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "French estate restaurant seen on RHOSLC and also on The Secret Lives of Mormon Wives.",
+   "hook": "A 20-acre French chateau fantasy at the mouth of Little Cottonwood Canyon, Bravo and Hulu approved.",
+   "city": "Sandy",
+   "region": "UT",
+   "country": "USA",
+   "address": "9565 Wasatch Blvd",
+   "lat": 40.577,
+   "lng": -111.792,
+   "precision": "venue",
+   "status": "open",
+   "opened": 1973,
+   "confidence": "reported",
+   "sources": [
+    "https://www.visitutah.com/de-de/Articles/Utahs-Reality-TV-Trail",
+    "https://www.opentable.com/r/la-caille-restaurant-sandy?scpref=114"
+   ],
+   "checked": "Dec 2026 web search; OpenTable listing active. RHOSLC link from Visit Utah's Reality TV Trail (German version); specific episode not identified."
+  },
+  {
+   "id": "park-city-culinary-institute",
+   "name": "Park City Culinary Institute",
+   "kind": "other",
+   "link": "filmed",
+   "people": [
+    "Mary Cosby"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Season 2: Mary's fancy cooking class for the wives.",
+   "hook": "Mary's season 2 cooking class, where the knives were not the sharpest thing in the room.",
+   "city": "Salt Lake City",
+   "region": "UT",
+   "country": "USA",
+   "lat": 40.7608,
+   "lng": -111.891,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.visitsaltlake.com/blog/stories/post/walk-in-the-fabulous-footsteps-of-the-real-housewives/"
+   ],
+   "checked": "Dec 2026 web search; Visit Salt Lake blog (search snippet only; page could not be fetched). Street address not verified."
+  },
+  {
+   "id": "gallery-mar",
+   "name": "Gallery MAR",
+   "kind": "shop",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Season 1: cast and crew spotted taping scenes in and around the gallery.",
+   "hook": "A Main Street art gallery that got a season 1 cameo.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Main Street",
+   "address": "436 Main St",
+   "lat": 40.643,
+   "lng": -111.4958,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-salt-lake-city-filmed"
+   ],
+   "checked": "Dec 2026 web search; Cinemaholic only; current status not checked."
+  },
+  {
+   "id": "boneyard-saloon-and-wine-dive",
+   "name": "Boneyard Saloon & Wine Dive",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Named by TownLift among the Park City spots featured in RHOSLC's first four seasons.",
+   "hook": "One of the Park City haunts the wives have hit on camera.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "address": "1251 Kearns Blvd",
+   "lat": 40.664,
+   "lng": -111.501,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+   ],
+   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+  },
+  {
+   "id": "350-main",
+   "name": "350 Main",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Named by TownLift among the Park City spots featured in RHOSLC's first four seasons.",
+   "hook": "One of the Park City haunts the wives have hit on camera.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "address": "350 Main St",
+   "lat": 40.6418,
+   "lng": -111.4961,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+   ],
+   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+  },
+  {
+   "id": "alpine-distilling",
+   "name": "Alpine Distilling (Main Street bar)",
+   "kind": "bar",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Named by TownLift among the Park City spots featured in RHOSLC's first four seasons.",
+   "hook": "One of the Park City haunts the wives have hit on camera.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "address": "364 Main St",
+   "lat": 40.642,
+   "lng": -111.4961,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+   ],
+   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+  },
+  {
+   "id": "woodward-park-city",
+   "name": "Woodward Park City",
+   "kind": "park",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Named by TownLift among Park City spots featured in RHOSLC's first four seasons.",
+   "hook": "The action-sports mountain park that once traded snowboarders for Housewives.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "address": "3863 W Kilby Rd",
+   "lat": 40.752,
+   "lng": -111.576,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+   ],
+   "checked": "Dec 2026 web search; TownLift Sept 2024 snippet; status not verified."
+  },
+  {
+   "id": "goldener-hirsch",
+   "name": "Goldener Hirsch",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Named by TownLift among Park City spots featured in RHOSLC's first four seasons.",
+   "hook": "An Austrian-style Deer Valley ski hotel with a RHOSLC cameo on its resume.",
+   "city": "Park City",
+   "region": "UT",
+   "country": "USA",
+   "neighborhood": "Deer Valley",
+   "lat": 40.62,
+   "lng": -111.488,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+   ],
+   "checked": "Dec 2026 web search; TownLift Sept 2024 snippet; hotel has been rebuilt/relocated in recent years, so address left out."
+  },
+  {
+   "id": "bonneville-salt-flats",
+   "name": "Bonneville Salt Flats",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Meredith Marks"
+   ],
+   "shows": [
+    "rhoslc"
+   ],
+   "scene": "Season 2: Meredith's photo shoot on the salt.",
+   "hook": "Endless white salt and one Meredith Marks photo shoot. Bring sunglasses.",
+   "city": "Wendover",
+   "region": "UT",
+   "country": "USA",
+   "lat": 40.76,
+   "lng": -113.89,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/where-is-the-real-housewives-of-salt-lake-city-filmed",
+    "https://www.foratravel.com/guides/FKLU8H/a-real-housewives-guide-to-salt-lake-city-carolina-jost"
+   ],
+   "checked": "Dec 2026 web search; Public BLM land, always visitable (conditions vary)."
+  },
+  {
+   "id": "the-glass-house-by-caroline-brooks",
+   "name": "The Glass House by Caroline Brooks",
+   "kind": "salon",
+   "link": "founded",
+   "people": [
+    "Caroline Brooks"
+   ],
+   "shows": [
+    "rhodubai"
+   ],
+   "hook": "Caroline B's luxury salon and spa in City Walk, glam HQ for the Dubai wives.",
+   "city": "Dubai",
+   "region": "Dubai",
+   "country": "UAE",
+   "neighborhood": "City Walk",
+   "address": "City Walk, Building 18, Al Wasl",
+   "lat": 25.206,
+   "lng": 55.261,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.citywalk.ae/en/unwind/the-glass-house",
+    "https://fresha.com/a/the-glass-house-by-caroline-brooks-dby-dubai-city-walk-building-18-lfbqlpmw",
+    "https://www.tvmaze.com/characters/1200315/the-real-housewives-of-dubai-caroline-brooks"
+   ],
+   "checked": "Dec 2026 web search; City Walk directory and Fresha list it with hours (undated); no closure report found."
+  },
+  {
+   "id": "gaia",
+   "name": "GAIA",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhodubai"
+   ],
+   "scene": "Listed by Bayut among venues featured on RHODubai.",
+   "hook": "A buzzy Greek spot in DIFC that made the RHODubai dinner rotation.",
+   "city": "Dubai",
+   "region": "Dubai",
+   "country": "UAE",
+   "neighborhood": "DIFC",
+   "address": "Gate Village 4, DIFC",
+   "lat": 25.213,
+   "lng": 55.281,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai"
+   ],
+   "checked": "Dec 2026 web search; Bayut blog (search snippet); scene details not found."
+  },
+  {
+   "id": "scalini",
+   "name": "Scalini",
+   "kind": "restaurant",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhodubai"
+   ],
+   "scene": "Listed by Bayut among venues featured on RHODubai.",
+   "hook": "Old-school Italian glamour at the Four Seasons, Housewives-tested.",
+   "city": "Dubai",
+   "region": "Dubai",
+   "country": "UAE",
+   "neighborhood": "Jumeirah",
+   "address": "Restaurant Village, Four Seasons Resort Dubai at Jumeirah Beach",
+   "lat": 25.204,
+   "lng": 55.242,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai"
+   ],
+   "checked": "Dec 2026 web search; Bayut blog (search snippet)."
+  },
+  {
+   "id": "address-sky-view",
+   "name": "Address Sky View",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "rhodubai"
+   ],
+   "scene": "Cinemaholic says the production seemingly used the hotel's interiors for key season 1 scenes.",
+   "hook": "Sky bridge, Burj views, and (maybe) a season 1 showdown or two.",
+   "city": "Dubai",
+   "region": "Dubai",
+   "country": "UAE",
+   "neighborhood": "Downtown Dubai",
+   "lat": 25.201,
+   "lng": 55.27,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-dubai-filmed"
+   ],
+   "checked": "Dec 2026 web search; Single source and hedged ('seemingly'); treat as shaky."
+  },
+  {
+   "id": "atlantis-the-palm",
+   "name": "Atlantis The Palm",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Kyle Richards",
+    "Lisa Vanderpump"
+   ],
+   "shows": [
+    "rhobh"
+   ],
+   "scene": "RHOBH stayed here on its 2016 Dubai trip; The Real Housewives of Melbourne also stayed here.",
+   "hook": "The pink Palm megaresort that hosted the Beverly Hills wives' Dubai getaway.",
+   "city": "Dubai",
+   "region": "Dubai",
+   "country": "UAE",
+   "neighborhood": "Palm Jumeirah",
+   "address": "Crescent Rd, Palm Jumeirah",
+   "lat": 25.1304,
+   "lng": 55.1171,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.luxurytravelmagazine.com/news-articles/the-real-housewives-of-beverly-hills-at-atlantis-the-palm-dubai",
+    "https://blog.atlantisthepalm.com/?p=6439"
+   ],
+   "checked": "Dec 2026 web search; Major operating resort. People list is a best guess at the 2016 cast, not verified per person."
+  },
+  {
+   "id": "triton-luxury-villa",
+   "name": "Triton Luxury Villa",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Luann de Lesseps",
+    "Ramona Singer",
+    "Kyle Richards",
+    "Teresa Giudice"
+   ],
+   "shows": [
+    "rhugt"
+   ],
+   "scene": "Season 1 (Turks & Caicos): the whole trip was filmed at this rental villa.",
+   "hook": "The villa where the very first Ultimate Girls Trip turned paradise into a pressure cooker.",
+   "city": "Providenciales",
+   "region": "Turks and Caicos",
+   "country": "Turks and Caicos Islands",
+   "lat": 21.78,
+   "lng": -72.2,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip:_Turks_%26_Caicos",
+    "https://smartertravel.com/create-your-own-real-housewives-ultimate-girls-trip"
+   ],
+   "checked": "Dec 2026 web search; Rentable villa; listed at town level per brief. People list is partial."
+  },
+  {
+   "id": "villa-aye",
+   "name": "Villa Aye",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Heather Gay",
+    "Whitney Rose",
+    "Gizelle Bryant",
+    "Candiace Dillard Bassett",
+    "Porsha Williams",
+    "Leah McSweeney",
+    "Alexia Nepola",
+    "Marysol Patton"
+   ],
+   "shows": [
+    "rhugt",
+    "rhoslc"
+   ],
+   "scene": "Season 3 (Thailand): the eight-bedroom villa on Phuket's Millionaire's Mile.",
+   "hook": "A cliffside Phuket villa that rents for thousands a night. Heather and Whitney approved.",
+   "city": "Phuket",
+   "region": "Phuket",
+   "country": "Thailand",
+   "neighborhood": "Cape Amarin / Millionaire's Mile",
+   "lat": 7.96,
+   "lng": 98.28,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/villa-aye-thailand-where-real-housewives-ultimate-girls-trip-season-3-stayed",
+    "https://www.tatnews.org/2023/03/the-real-housewives-ultimate-girls-trip-tv-show-filmed-in-phuket"
+   ],
+   "checked": "Dec 2026 web search; Bravo lists rental rates; rental villa, town level per brief."
+  },
+  {
+   "id": "villa-dunes",
+   "name": "Villa Dunes",
+   "kind": "hotel",
+   "link": "filmed",
+   "people": [
+    "Luann de Lesseps",
+    "Ramona Singer",
+    "Sonja Morgan",
+    "Dorinda Medley",
+    "Kelly Killoren Bensimon",
+    "Kristen Taekman"
+   ],
+   "shows": [
+    "rhugt",
+    "rhony"
+   ],
+   "scene": "RHUGT: RHONY Legacy stayed here, the same villa RHONY used for its famous season 5 St. Barts trip (the 'pirate house').",
+   "hook": "The St. Barts 'pirate house' above Saline Beach: two RHONY eras, one villa.",
+   "city": "Saline",
+   "region": "St. Barthelemy",
+   "country": "France (St. Barts)",
+   "lat": 17.91,
+   "lng": -62.82,
+   "precision": "town",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/rhugt-rhony-legacy-st-barts-villa-hotels-cost",
+    "https://wimco.com/villa-rentals/caribbean/st-barthelemy/rhugt-season-5"
+   ],
+   "checked": "Dec 2026 web search; Rental villa listed by WIMCO; town level per brief."
+  },
+  {
+   "id": "marrakech",
+   "name": "Marrakech, the Ex-Wives Club trip",
+   "kind": "town",
+   "link": "filmed",
+   "people": [
+    "Vicki Gunvalson",
+    "Brandi Glanville",
+    "Phaedra Parks",
+    "Eva Marcille",
+    "Camille Grammer",
+    "Caroline Manzo",
+    "Alex McCord",
+    "Gretchen Rossi"
+   ],
+   "shows": [
+    "rhugt"
+   ],
+   "scene": "The second Ex-Wives Club season was filmed in and around Marrakech; the exact villa was never named publicly.",
+   "hook": "The Ex-Wives Club took Morocco, and Morocco is still recovering.",
+   "city": "Marrakech",
+   "region": "Marrakesh-Safi",
+   "country": "Morocco",
+   "lat": 31.6295,
+   "lng": -7.9811,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://fr.le360.ma/medias/la-telerealite-americaine-real-housewives-ultimate-girls-trip-en-tournage-a-marrakech-273639/",
+    "https://www.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip"
+   ],
+   "checked": "Dec 2026 web search; Town-level only; no public venue identified."
+  },
+  {
+   "id": "ao-po-grand-marina",
+   "name": "Ao Po Grand Marina",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Lee Rosbach"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck season 7 (Thailand): home port of M/Y Valor, where guests arrived and left.",
+   "hook": "Valor's season 7 home port, where every charter began and every tip meeting ended.",
+   "city": "Phuket",
+   "region": "Phuket",
+   "country": "Thailand",
+   "lat": 8.07,
+   "lng": 98.44,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.cheatsheet.com/news/below-deck-thailand-superyacht-and-destinations-revealed.html",
+    "https://thecinemaholic.com/below-deck-filming-locations"
+   ],
+   "checked": "Dec 2026 web search; Operating marina."
+  },
+  {
+   "id": "coral-sea-marina",
+   "name": "Coral Sea Marina",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Jason Chambers",
+    "Aesha Scott"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Down Under season 1: superyacht Thalassa docked here for weeks in Sept 2021.",
+   "hook": "Down Under's first home port, gateway to the Whitsundays and the reef.",
+   "city": "Airlie Beach",
+   "region": "QLD",
+   "country": "Australia",
+   "lat": -20.266,
+   "lng": 148.723,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.mackayandwhitsundaylife.com/article/whitsunday-islands-to-debut-on-below-deck",
+    "https://oceanmagazine.com.au/?p=62920"
+   ],
+   "checked": "Dec 2026 web search; Operating marina; named by one local source."
+  },
+  {
+   "id": "simpson-bay-lagoon",
+   "name": "Simpson Bay Lagoon",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Lee Rosbach"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck's most-used Caribbean base: the lagoon's superyacht marinas hosted several early seasons (season 1 was based in St. Maarten).",
+   "hook": "The lagoon where Below Deck was born, ringed by superyacht marinas.",
+   "city": "Simpson Bay",
+   "region": "Sint Maarten",
+   "country": "Sint Maarten",
+   "lat": 18.045,
+   "lng": -63.09,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.visitstmaarten.com/where-to-stay/yacht/",
+    "https://www.bravotv.com/the-daily-dish/every-below-deck-filming-location"
+   ],
+   "checked": "Dec 2026 web search; Which marina each season used is not confirmed."
+  },
+  {
+   "id": "birgu-waterfront",
+   "name": "Birgu waterfront (Grand Harbour)",
+   "kind": "landmark",
+   "link": "filmed",
+   "people": [
+    "Sandy Yawn"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Mediterranean in Malta: M/Y Home was seen docked on the Birgu waterfront during filming.",
+   "hook": "Captain Sandy's tricky Malta docks, framed by 16th-century fortress walls.",
+   "city": "Birgu",
+   "region": "Malta",
+   "country": "Malta",
+   "lat": 35.888,
+   "lng": 14.522,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://lovinmalta.com/news/spotted-below-deck-mediterranean-crew-filming-on-superyacht-in-malta",
+    "https://thecinemaholic.com/where-was-below-deck-mediterranean-season-7-filmed"
+   ],
+   "checked": "Dec 2026 web search; Local reports disagree whether it was season 6 or 7."
+  },
+  {
+   "id": "sibenik",
+   "name": "Sibenik, Below Deck Med season 6",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Mediterranean season 6 aboard Lady Michelle was based in Sibenik.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Sibenik",
+   "region": "Sibenik-Knin",
+   "country": "Croatia",
+   "lat": 43.735,
+   "lng": 15.8952,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://tvblackbox.com.au/page/2021/06/07/airdate-below-deck-mediterranean-returns-for-a-brand-new-season/"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "dubrovnik",
+   "name": "Dubrovnik, Below Deck Med season 11",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Mediterranean season 11 (2026) aboard M/Y Akira One was based in Dubrovnik.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Dubrovnik",
+   "region": "Dubrovnik-Neretva",
+   "country": "Croatia",
+   "lat": 42.6507,
+   "lng": 18.0944,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.yachtcharterfleet.com/news/below-deck-mediterranean-season-11-sets-sail-in-croatia-aboard-luxury-charter-yacht-akira-one"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa, Below Deck Med season 8",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Mediterranean season 8 aboard M/Y Mustique was based in Genoa.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Genoa",
+   "region": "Liguria",
+   "country": "Italy",
+   "lat": 44.4056,
+   "lng": 8.9463,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/below-deck-mediterranean-filming-locations"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "athens",
+   "name": "Athens, Below Deck Med season 9",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Mediterranean season 9 started from the port of Athens.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Athens",
+   "region": "Attica",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.distractify.com/p/where-was-below-deck-season-nine-filmed"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "corfu",
+   "name": "Corfu, Below Deck Sailing Yacht season 1",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Sailing Yacht season 1: Parsifal III was based in Corfu.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Corfu",
+   "region": "Ionian Islands",
+   "country": "Greece",
+   "lat": 39.6243,
+   "lng": 19.9217,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://thecinemaholic.com/where-is-below-deck-sailing-yacht-filmed"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "canouan",
+   "name": "Canouan, Below Deck Down Under season 4",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Down Under season 4: M/Y Katina was docked at Canouan.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Canouan",
+   "region": "Grenadines",
+   "country": "St. Vincent and the Grenadines",
+   "lat": 12.71,
+   "lng": -61.33,
+   "precision": "town",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/the-daily-dish/where-is-below-deck-down-under-filmed-season-4-location-details"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "st-georges",
+   "name": "St. George's, Below Deck season 11",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck season 11 was filmed in Grenada; the yacht was docked at St. George's.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "St. George's",
+   "region": "St. George",
+   "country": "Grenada",
+   "lat": 12.0561,
+   "lng": -61.7488,
+   "precision": "town",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.dexerto.com/reality-tv/where-was-below-deck-season-11-filmed-2510802"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "cairns",
+   "name": "Cairns, Below Deck Down Under season 2",
+   "kind": "town",
+   "link": "filmed",
+   "people": [],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Below Deck Down Under season 2 was filmed out of Cairns.",
+   "hook": "A Below Deck charter base: the marina life is real, the tips are not guaranteed.",
+   "city": "Cairns",
+   "region": "QLD",
+   "country": "Australia",
+   "lat": -16.9186,
+   "lng": 145.7781,
+   "precision": "town",
+   "status": "open",
+   "confidence": "reported",
+   "sources": [
+    "https://www.wikiwand.com/en/articles/Below_Deck_Down_Under"
+   ],
+   "checked": "Dec 2026 web search; Town-level; exact marina not confirmed."
+  },
+  {
+   "id": "marlou",
+   "name": "Marlou (DTLA)",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Marcos Spaziani"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "scene": "Owned by Below Deck Sailing Yacht chef Marcos Spaziani with chef Louis Huh.",
+   "hook": "Chef Marcos's post-Parsifal restaurant in downtown LA.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Downtown",
+   "address": "819 S Flower St (O Hotel)",
+   "lat": 34.048,
+   "lng": -118.261,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.bravotv.com/below-deck-sailing-yacht/style-living/chef-marcos-spaziani-shares-an-update-on-his-culinary-career",
+    "https://patch.com/california/los-angeles/marlou-opens-dtla"
+   ],
+   "checked": "Dec 2026 web search; No 2025-26 status found."
+  },
+  {
+   "id": "marlou-los-angeles",
+   "name": "Marlou (Koreatown)",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Marcos Spaziani"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "hook": "Marcos's short-lived second Marlou, upstairs on Wilshire.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Koreatown",
+   "address": "3630 Wilshire Blvd",
+   "lat": 34.0617,
+   "lng": -118.305,
+   "precision": "venue",
+   "status": "closed",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.opentable.com/r/marlou-koreatown-los-angeles?lang=de",
+    "https://whatnow.com/?p=200168"
+   ],
+   "checked": "Dec 2026 web search; OpenTable marks it permanently closed; year not given."
+  },
+  {
+   "id": "loumar-at-nerano",
+   "name": "Lou'Mar at Nerano",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Marcos Spaziani"
+   ],
+   "shows": [
+    "bd"
+   ],
+   "hook": "Marcos and Louis Huh's global menu inside Beverly Hills' Nerano.",
+   "city": "Beverly Hills",
+   "region": "CA",
+   "country": "USA",
+   "address": "9960 S Santa Monica Blvd",
+   "lat": 34.0663,
+   "lng": -118.4085,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2023,
+   "confidence": "reported",
+   "sources": [
+    "https://www.realitytea.com/2023/08/21/below-deck-sailing-yacht-chef-marcos-spaziani-opening-new-beverly-hills-restaurant/",
+    "https://whatnowlosangeles.com/marlou-has-hopes-of-expanding/"
+   ],
+   "checked": "Dec 2026 web search; Opened Sept 2023 per search summary; current status unknown."
+  },
+  {
+   "id": "girl-and-the-goat",
+   "name": "Girl & the Goat (Chicago)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The Season 4 champ's flagship, the restaurant that made West Loop a dining destination.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "809 W Randolph St",
+   "lat": 41.8842,
+   "lng": -87.648,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2010,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stephanie_Izard",
+    "https://www.chicagogourmet.org/stephanie-izard"
+   ],
+   "checked": "Dec 2026 web search; Listed as current in Wikipedia/bios; no closure news."
+  },
+  {
+   "id": "little-goat-diner",
+   "name": "Little Goat Diner",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Izard's diner across the street, for goat-level brunch without the reservation stress.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "820 W Randolph St",
+   "lat": 41.8846,
+   "lng": -87.6483,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stephanie_Izard",
+    "https://www.chicagogourmet.org/stephanie-izard"
+   ],
+   "checked": "Dec 2026 web search; Listed as current."
+  },
+  {
+   "id": "duck-duck-goat",
+   "name": "Duck Duck Goat",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Izard's playful take on Chinese food in Fulton Market.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "857 W Fulton Market",
+   "lat": 41.8866,
+   "lng": -87.6493,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stephanie_Izard",
+    "https://www.chicagogourmet.org/stephanie-izard"
+   ],
+   "checked": "Dec 2026 web search; Listed as current."
+  },
+  {
+   "id": "cabra",
+   "name": "Cabra (Chicago)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Rooftop Peruvian plates from Stephanie Izard over the West Loop.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "The Hoxton, 200 N Green St",
+   "lat": 41.8856,
+   "lng": -87.6487,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stephanie_Izard",
+    "https://www.chicagogourmet.org/stephanie-izard"
+   ],
+   "checked": "Dec 2026 web search; Listed as current."
+  },
+  {
+   "id": "girl-and-the-goat-los-angeles",
+   "name": "Girl & the Goat (Los Angeles)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The Goat goes west: Izard's Arts District outpost.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "555-7 Mateo St",
+   "lat": 34.04,
+   "lng": -118.232,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.opentable.com/blog/?p=60106",
+    "https://en.wikipedia.org/wiki/Stephanie_Izard"
+   ],
+   "checked": "Dec 2026 web search; Listed as current."
+  },
+  {
+   "id": "cabra-los-angeles",
+   "name": "Cabra (Los Angeles)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Izard's Peruvian rooftop in downtown LA.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "The Hoxton, 1060 S Broadway",
+   "lat": 34.041,
+   "lng": -118.2575,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stephanie_Izard"
+   ],
+   "checked": "Dec 2026 web search; Bios mention LA Cabra; 2025-26 status not confirmed."
+  },
+  {
+   "id": "valley-goat",
+   "name": "Valley Goat",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Stephanie Izard"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Izard's first Bay Area restaurant, big shareable plates in Silicon Valley.",
+   "city": "Sunnyvale",
+   "region": "CA",
+   "country": "USA",
+   "address": "Treehouse Hotel, 1100 N Mathilda Ave",
+   "lat": 37.404,
+   "lng": -122.031,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://sfist.com/2025/03/26/food-network-celeb-stephanie-izzard",
+    "https://treehousehotels.com/silicon-valley/eat-drink/valley-goat"
+   ],
+   "checked": "Dec 2026 web search; Opened late March 2025."
+  },
+  {
+   "id": "arlo-grey",
+   "name": "Arlo Grey",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Kristen Kish"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The Top Chef host's own restaurant, looking out over Lady Bird Lake.",
+   "city": "Austin",
+   "region": "TX",
+   "country": "USA",
+   "address": "The LINE Austin, 111 E Cesar Chavez St",
+   "lat": 30.263,
+   "lng": -97.744,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2018,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kristen_Kish",
+    "https://www.thelinehotel.com/?p=1101"
+   ],
+   "checked": "Dec 2026 web search; Wikipedia and Bravo bio list it as current; no closure news."
+  },
+  {
+   "id": "ember-and-rye",
+   "name": "Ember & Rye",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Richard Blais"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Blais's steakhouse with a live-fire twist at the Park Hyatt Aviara.",
+   "city": "Carlsbad",
+   "region": "CA",
+   "country": "USA",
+   "address": "Park Hyatt Aviara, 7100 Aviara Resort Dr",
+   "lat": 33.095,
+   "lng": -117.28,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.prweb.com/releases/renowned-steakhouse-ember--rye-announces-re-opening-on-june-22-302176612.html",
+    "https://www.opentable.com/r/ember-and-rye-carlsbad"
+   ],
+   "checked": "Dec 2026 web search; Reopened June 2024; OpenTable active 2025."
+  },
+  {
+   "id": "four-flamingos",
+   "name": "Four Flamingos",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Richard Blais"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Blais does Florida seafood with a tropical wink.",
+   "city": "Orlando",
+   "region": "FL",
+   "country": "USA",
+   "address": "Hyatt Regency Grand Cypress, 1 Grand Cypress Blvd",
+   "lat": 28.385,
+   "lng": -81.51,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2021,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Richard_Blais",
+    "https://www.fox35orlando.com/news/celebrity-chef-richard-blais-to-open-new-orlando-restaurant"
+   ],
+   "checked": "Dec 2026 web search; Listed as current; opened Dec 2021."
+  },
+  {
+   "id": "la-zozzona",
+   "name": "La Zozzona",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Richard Blais"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The flagship Italian spot of Blais's six-restaurant Scottsdale takeover.",
+   "city": "Scottsdale",
+   "region": "AZ",
+   "country": "USA",
+   "address": "Grand Hyatt Scottsdale Resort, 7500 E Doubletree Ranch Rd",
+   "lat": 33.556,
+   "lng": -111.922,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://prnewswire.com/news-releases/acclaimed-chef-and-restaurateur-richard-blais-opens-la-zozzona-302331762.html",
+    "https://azpbs.org/horizon/2025/01/richard-blais-opens-first-restaurants-arizona"
+   ],
+   "checked": "Dec 2026 web search; Opened Dec 2024; resort also has Tiki Taka, Mesa Centrale and more by Blais."
+  },
+  {
+   "id": "the-crack-shack",
+   "name": "The Crack Shack (Mission Hills)",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Richard Blais"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Blais's fried-chicken-and-eggs hangout, the original Crack Shack.",
+   "city": "San Diego",
+   "region": "CA",
+   "country": "USA",
+   "address": "2266 Kettner Blvd",
+   "lat": 32.728,
+   "lng": -117.172,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "reported",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Richard_Blais"
+   ],
+   "checked": "Dec 2026 web search; Chain listed on Blais's Wikipedia page; his current involvement and this address not verified."
+  },
+  {
+   "id": "playa-provisions",
+   "name": "Playa Provisions",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Brooke Williamson"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Brooke's beachside four-in-one: bar, dockside, grain and ice cream.",
+   "city": "Playa del Rey",
+   "region": "CA",
+   "country": "USA",
+   "address": "119 Culver Blvd",
+   "lat": 33.959,
+   "lng": -118.447,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.foodnetwork.com/profiles/talent/brooke-williamson/bio",
+    "https://en.wikipedia.org/wiki/Brooke_Williamson"
+   ],
+   "checked": "Dec 2026 web search; Bio says in business since 2014 (undated)."
+  },
+  {
+   "id": "da-kikokiko",
+   "name": "Da Kikokiko",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Brooke Williamson"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Brooke's Hawaiian poke-and-plates spot in Playa Vista.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "Runway Playa Vista",
+   "lat": 33.977,
+   "lng": -118.418,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/da-kikokiko",
+    "https://www.laweekly.com/brooke-williamsons-da-kikokiko-opens-today/"
+   ],
+   "checked": "Dec 2026 web search; No 2025-26 confirmation."
+  },
+  {
+   "id": "rose-mary",
+   "name": "Rose Mary",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Joe Flamm"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 15 champ Joe Flamm's Italian-Croatian 'Adriatic drinking food'.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "932 W Fulton Market",
+   "lat": 41.8866,
+   "lng": -87.65,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.wbez.org/food-drink/2024/09/25/joe-flamm-rose-mary-il-carciofo-restaurant-chicago-gourmet",
+    "https://franoi.com/dining/top-chef-victor-finding-success-in-windy-city/"
+   ],
+   "checked": "Dec 2026 web search; 2025 Jean Banchet nominee."
+  },
+  {
+   "id": "il-carciofo",
+   "name": "Il Carciofo",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Joe Flamm"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Flamm's Roman trattoria, artichokes front and centre.",
+   "city": "Chicago",
+   "region": "IL",
+   "country": "USA",
+   "address": "1045 W Fulton St",
+   "lat": 41.8868,
+   "lng": -87.653,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.opentable.com/blog/il-carciofo-chicago/",
+    "https://www.finedininglovers.com/experts/joe-flamm"
+   ],
+   "checked": "Dec 2026 web search; Described as newly opened (2024-25)."
+  },
+  {
+   "id": "huso",
+   "name": "Huso",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Buddha Lo"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Two-time Top Chef winner Buddha Lo's Michelin-starred tasting menu behind a caviar shop.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Tribeca",
+   "address": "323A Greenwich St",
+   "lat": 40.717,
+   "lng": -74.0105,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Huso_(restaurant)",
+    "https://guide.michelin.com/ie/en/new-york-state/new-york/restaurant/huso"
+   ],
+   "checked": "Dec 2026 web search; Moved to Tribeca in 2025 after a fire; Michelin listing current."
+  },
+  {
+   "id": "time-and-tide",
+   "name": "Time and Tide",
+   "kind": "restaurant",
+   "link": "staff",
+   "people": [
+    "Danny Garcia"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 21 winner Danny Garcia's seafood room, built with his late mentor James Kent.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "address": "360 Park Ave S",
+   "lat": 40.742,
+   "lng": -73.986,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2024,
+   "closed": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.timeout.com/newyork/news/the-latest-restaurant-from-this-top-chef-winner-is-now-open-in-flatiron-102824",
+    "https://secretnyc.co/top-chef-winner-opening-puerto-rico-bodega-nyc-halal/"
+   ],
+   "checked": "Dec 2026 web search; Secret NYC: closed June 2025; NYC Tourism marks it out of business."
+  },
+  {
+   "id": "gunshow",
+   "name": "Gunshow",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kevin Gillespie"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Kevin Gillespie's dim-sum-style cart service, where chefs pitch you dishes tableside.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "neighborhood": "Glenwood Park",
+   "address": "924 Garrett St SE",
+   "lat": 33.736,
+   "lng": -84.375,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kevin_Gillespie_(chef)",
+    "https://www.ajc.com/things-to-do/atlanta-restaurant-blog/revival-closed-in-decatur/3LHBC2ESJRD75NEHYAC6IAV4EE"
+   ],
+   "checked": "Dec 2026 web search; Open per 2023 AJC and Wikipedia; no newer check."
+  },
+  {
+   "id": "nadair",
+   "name": "Nadair",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kevin Gillespie"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Gillespie's 2024 restaurant in the old Floataway Cafe space.",
+   "city": "Atlanta",
+   "region": "GA",
+   "country": "USA",
+   "address": "1123 Zonolite Rd NE (former Floataway Cafe)",
+   "lat": 33.8,
+   "lng": -84.342,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2024,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kevin_Gillespie_(chef)",
+    "https://www.ajc.com/things-to-do/atlanta-restaurant-blog/kevin-gillespie-to-open-nadair-in-former-floataway-cafe-space-next-year/K4M5KERPIFEC3OUZDTTB7DSLGM"
+   ],
+   "checked": "Dec 2026 web search; Opened 2024 per Wikipedia."
+  },
+  {
+   "id": "revival",
+   "name": "Revival",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kevin Gillespie"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Gillespie's Southern comfort house in Decatur, sadly gone.",
+   "city": "Decatur",
+   "region": "GA",
+   "country": "USA",
+   "address": "129 Church St",
+   "lat": 33.776,
+   "lng": -84.296,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2023,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.ajc.com/things-to-do/atlanta-restaurant-blog/revival-closed-in-decatur/3LHBC2ESJRD75NEHYAC6IAV4EE"
+   ],
+   "checked": "Dec 2026 web search; Closed Feb 2023 after burglary and storm damage. Street address from memory; verify."
+  },
+  {
+   "id": "voltaggio-brothers-steak-house",
+   "name": "Voltaggio Brothers Steak House",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Michael Voltaggio",
+    "Bryan Voltaggio"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The season 6 brothers' rivalry, settled over steak at MGM National Harbor.",
+   "city": "Oxon Hill",
+   "region": "MD",
+   "country": "USA",
+   "address": "MGM National Harbor, 101 MGM National Ave",
+   "lat": 38.795,
+   "lng": -77.008,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2016,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michael_Voltaggio",
+    "https://wtop.com/food-restaurant/2024/08/voltaggio-brothers-michael-bryan/"
+   ],
+   "checked": "Dec 2026 web search; Listed as 2016-present; Aug 2024 WTOP on menu changes."
+  },
+  {
+   "id": "blackbelly",
+   "name": "Blackbelly",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Hosea Rosenberg"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 5 champ Hosea's butcher shop and restaurant, Michelin Green Star.",
+   "city": "Boulder",
+   "region": "CO",
+   "country": "USA",
+   "address": "1606 Conestoga St",
+   "lat": 40.015,
+   "lng": -105.223,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://guide.michelin.com/us/en/colorado/boulder_1261512/restaurant/blackbelly-market",
+    "https://bouldercoloradousa.com/food-and-drink/chef-guides-to-boulder/boulders-top-chef/"
+   ],
+   "checked": "Dec 2026 web search; Michelin Guide listing current."
+  },
+  {
+   "id": "santo",
+   "name": "Santo",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Hosea Rosenberg"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Hosea's ode to Northern New Mexico food, green chile included.",
+   "city": "Boulder",
+   "region": "CO",
+   "country": "USA",
+   "address": "1265 Alpine Ave",
+   "lat": 40.027,
+   "lng": -105.28,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://bouldercoloradousa.com/food-and-drink/chef-guides-to-boulder/boulders-top-chef/"
+   ],
+   "checked": "Dec 2026 web search; Michelin recommended 2023 per Visit Boulder; address from memory, verify."
+  },
+  {
+   "id": "ramen-hood",
+   "name": "Ramen Hood",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Ilan Hall"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 2 winner Ilan Hall's all-vegan ramen stall at Grand Central Market.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "Grand Central Market, 317 S Broadway",
+   "lat": 34.0507,
+   "lng": -118.2489,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2015,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ilan_Hall"
+   ],
+   "checked": "Dec 2026 web search; Wikipedia lists 2015-present (undated)."
+  },
+  {
+   "id": "the-gorbals",
+   "name": "The Gorbals (Los Angeles)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Ilan Hall"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Ilan Hall's cheeky Scottish-Jewish downtown spot, closed but not forgotten.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "Alexandria Hotel, 501 S Spring St",
+   "lat": 34.0475,
+   "lng": -118.25,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2009,
+   "closed": 2014,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ilan_Hall",
+    "https://www.villagevoice.com/?p=392067"
+   ],
+   "checked": "Dec 2026 web search; Closed 2014 per Wikipedia. Address from memory; verify."
+  },
+  {
+   "id": "kin-shop",
+   "name": "Kin Shop",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Harold Dieterle"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 1 winner Harold Dieterle's Thai-inspired West Village spot.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "address": "469 6th Ave",
+   "lat": 40.736,
+   "lng": -73.999,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2015,
+   "confidence": "confirmed",
+   "sources": [
+    "https://bravotv.com/the-daily-dish/harold-dieterle-top-chef-to-shutter-nyc-restaurants",
+    "https://en.wikipedia.org/wiki/Harold_Dieterle"
+   ],
+   "checked": "Dec 2026 web search; Closed late 2015."
+  },
+  {
+   "id": "perilla",
+   "name": "Perilla",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Harold Dieterle"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "The very first Top Chef's very first restaurant, on a tiny Village street.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "address": "9 Jones St",
+   "lat": 40.7317,
+   "lng": -74.0026,
+   "precision": "venue",
+   "status": "closed",
+   "closed": 2015,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.timeout.com/newyork/restaurants/perilla-closed",
+    "https://en.wikipedia.org/wiki/Harold_Dieterle"
+   ],
+   "checked": "Dec 2026 web search; Closed Dec 2015."
+  },
+  {
+   "id": "daybird",
+   "name": "Daybird",
+   "kind": "restaurant",
+   "link": "co-owned",
+   "people": [
+    "Mei Lin"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 12 winner Mei Lin's Sichuan hot chicken, numbing and glorious.",
+   "city": "Los Angeles",
+   "region": "CA",
+   "country": "USA",
+   "address": "240 N Virgil Ave, Suite 5 (Silver Lake Plaza)",
+   "lat": 34.075,
+   "lng": -118.287,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/daybird"
+   ],
+   "checked": "Dec 2026 web search; Report (via Eater LA) that Lin stepped away from Daybird and 88 Club; whether Daybird still operates is unclear."
+  },
+  {
+   "id": "laurel",
+   "name": "Laurel",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Nicholas Elmi"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 11 winner Nick Elmi's tiny French-leaning BYOB, Philly's former No. 1.",
+   "city": "Philadelphia",
+   "region": "PA",
+   "country": "USA",
+   "neighborhood": "East Passyunk",
+   "address": "1617 E Passyunk Ave",
+   "lat": 39.929,
+   "lng": -75.164,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://inquirer.com/food/restaurants/laurel-restaurant-closing-east-passyunk-20250626.html",
+    "https://fortune.com/longform/philadelphia-restaurants-laurel-nicholas-elmi/"
+   ],
+   "checked": "Dec 2026 web search; Inquirer June 2025: planned to close at end of 2025 and look for a Center City site. Final status not confirmed."
+  },
+  {
+   "id": "sbraga",
+   "name": "Sbraga",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kevin Sbraga"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 7 winner Kevin Sbraga's namesake on the Avenue of the Arts.",
+   "city": "Philadelphia",
+   "region": "PA",
+   "country": "USA",
+   "address": "440 S Broad St",
+   "lat": 39.945,
+   "lng": -75.165,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2011,
+   "closed": 2017,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.inquirer.com/philly/blogs/the-insider/Sbraga-closes-Sbraga-and-The-Fat-Ham-in-University-City.html",
+    "https://billypenn.com/2017/01/22/what-shut-down-sbraga-and-the-fat-ham/"
+   ],
+   "checked": "Dec 2026 web search; Closed Jan 2017."
+  },
+  {
+   "id": "stubborn-seed",
+   "name": "Stubborn Seed (Miami Beach)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Jeremy Ford"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 13 champ Jeremy Ford's Michelin-starred South of Fifth spot.",
+   "city": "Miami Beach",
+   "region": "FL",
+   "country": "USA",
+   "neighborhood": "South of Fifth",
+   "address": "101 Washington Ave",
+   "lat": 25.77,
+   "lng": -80.134,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stubborn_Seed",
+    "https://timeout.com/miami/restaurants/stubborn-seed"
+   ],
+   "checked": "Dec 2026 web search; Listed as Michelin-starred and current."
+  },
+  {
+   "id": "stubborn-seed-las-vegas",
+   "name": "Stubborn Seed (Las Vegas)",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Jeremy Ford"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Jeremy Ford brings the Seed to the Strip.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "address": "Resorts World, 3000 S Las Vegas Blvd",
+   "lat": 36.134,
+   "lng": -115.166,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2025,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stubborn_Seed"
+   ],
+   "checked": "Dec 2026 web search; Opened 2025 per Wikipedia."
+  },
+  {
+   "id": "kbc",
+   "name": "KBC",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kelsey Barnard Clark"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Season 16 winner Kelsey's Southern cafe, market and catering kitchen downtown.",
+   "city": "Dothan",
+   "region": "AL",
+   "country": "USA",
+   "address": "151 N Foster St",
+   "lat": 31.224,
+   "lng": -85.391,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kelsey_Barnard_Clark"
+   ],
+   "checked": "Dec 2026 web search; MapQuest shows a 'closed' flag with reviews through Nov 2025; unclear if hours or permanent."
+  },
+  {
+   "id": "craft",
+   "name": "Craft",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Tom Colicchio"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Head judge Tom Colicchio's flagship, a 25-year Flatiron legend.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "address": "43 E 19th St",
+   "lat": 40.7383,
+   "lng": -73.989,
+   "precision": "venue",
+   "status": "closed",
+   "opened": 2001,
+   "closed": 2026,
+   "confidence": "confirmed",
+   "sources": [
+    "https://thefern.org/2026/06/tom-colicchios-final-service/",
+    "https://whatnow.com/?p=404409"
+   ],
+   "checked": "Dec 2026 web search; Final service June 27, 2026."
+  },
+  {
+   "id": "craftsteak",
+   "name": "Craftsteak",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Tom Colicchio"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Colicchio's Vegas steakhouse, still going strong at the MGM Grand.",
+   "city": "Las Vegas",
+   "region": "NV",
+   "country": "USA",
+   "address": "MGM Grand, 3799 Las Vegas Blvd S",
+   "lat": 36.1025,
+   "lng": -115.17,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://entertainmentnow.com/bravo/tom-colicchio-restaurant-news-top-chef/",
+    "https://en.wikipedia.org/wiki/Tom_Colicchio"
+   ],
+   "checked": "Dec 2026 web search; Reported to remain open (2026)."
+  },
+  {
+   "id": "temple-court",
+   "name": "Temple Court",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Tom Colicchio"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Dinner under the Beekman's jaw-dropping Victorian atrium, Tom style.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "neighborhood": "Financial District",
+   "address": "The Beekman, 5 Beekman St",
+   "lat": 40.7113,
+   "lng": -74.0067,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://entertainmentnow.com/bravo/tom-colicchio-restaurant-news-top-chef/",
+    "https://en.wikipedia.org/wiki/Tom_Colicchio"
+   ],
+   "checked": "Dec 2026 web search; Reported to remain open (2026)."
+  },
+  {
+   "id": "tatiana-by-kwame-onwuachi",
+   "name": "Tatiana by Kwame Onwuachi",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Kwame Onwuachi"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Top Chef alum Kwame's Afro-Caribbean hit at Lincoln Center.",
+   "city": "New York",
+   "region": "NY",
+   "country": "USA",
+   "address": "David Geffen Hall, 10 Lincoln Center Plaza",
+   "lat": 40.774,
+   "lng": -73.983,
+   "precision": "venue",
+   "status": "unknown",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tatiana_by_Kwame_Onwuachi",
+    "https://restaurantbusinessonline.com/topics/chef-kwame-onwuachi-returns-new-york-city-new-restaurant-tatiana"
+   ],
+   "checked": "Dec 2026 web search; Opened Nov 2022; 2024 James Beard semifinalist; no 2025-26 source found."
+  },
+  {
+   "id": "kann",
+   "name": "Kann",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Gregory Gourdet"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Top Chef finalist and judge Gregory Gourdet's Haitian restaurant, James Beard Best New Restaurant.",
+   "city": "Portland",
+   "region": "OR",
+   "country": "USA",
+   "address": "548 SE Ash St",
+   "lat": 45.522,
+   "lng": -122.659,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2022,
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gregory_Gourdet",
+    "https://www.islands.com/2048058/kann-oregon-portland-best-restaurant-2025-award-winning-caribbean-food"
+   ],
+   "checked": "Dec 2026 web search; Resy and Islands 2025 coverage. Address from memory; verify."
+  },
+  {
+   "id": "tin-roof",
+   "name": "Tin Roof",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Sheldon Simeon"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Fan-favorite Sheldon Simeon's Maui lunch counter, mochiko chicken and all.",
+   "city": "Kahului",
+   "region": "HI",
+   "country": "USA",
+   "address": "360 Papa Pl",
+   "lat": 20.885,
+   "lng": -156.458,
+   "precision": "venue",
+   "status": "open",
+   "opened": 2016,
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.hawaiimagazine.com/celebrate-10-years-of-tin-roof-on-maui/",
+    "https://mauinow.com/2016/04/04/chef-sheldon-simeon-opens-tin-roof-in-kahului/"
+   ],
+   "checked": "Dec 2026 web search; Hawaii Magazine: 10-year celebration Aug 2026. Address from memory; verify."
+  },
+  {
+   "id": "koko-head-cafe",
+   "name": "Koko Head Cafe",
+   "kind": "cafe",
+   "link": "owned",
+   "people": [
+    "Lee Anne Wong"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Lee Anne Wong's island brunch house, now serving dinner too.",
+   "city": "Honolulu",
+   "region": "HI",
+   "country": "USA",
+   "neighborhood": "Kaimuki",
+   "address": "1120 12th Ave",
+   "lat": 21.283,
+   "lng": -157.8,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://kokoheadcafe.com",
+    "https://alohastatedaily.com/2025/07/25/iconic-brunch-spot-koko-head-cafe-launches-its-new-dinner-menu"
+   ],
+   "checked": "Dec 2026 web search; Dinner menu launched July 2025."
+  },
+  {
+   "id": "toups-meatery",
+   "name": "Toups' Meatery",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Isaac Toups"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Fan favorite Isaac Toups's Cajun meat temple in Mid-City.",
+   "city": "New Orleans",
+   "region": "LA",
+   "country": "USA",
+   "neighborhood": "Mid-City",
+   "address": "845 N Carrollton Ave",
+   "lat": 29.978,
+   "lng": -90.095,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.opentable.ca/toups-meatery?lang=fr"
+   ],
+   "checked": "Dec 2026 web search; OpenTable listing shows a June 2026 event. Address from memory; verify."
+  },
+  {
+   "id": "herb-and-wood",
+   "name": "Herb & Wood",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Brian Malarkey"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Top Chef alum Brian Malarkey's glam Little Italy dining room.",
+   "city": "San Diego",
+   "region": "CA",
+   "country": "USA",
+   "neighborhood": "Little Italy",
+   "address": "2210 Kettner Blvd",
+   "lat": 32.727,
+   "lng": -117.171,
+   "precision": "venue",
+   "status": "open",
+   "confidence": "confirmed",
+   "sources": [
+    "https://www.sandiegoville.com/2026/02/another-city-another-concept-celebrity.html",
+    "https://sandiego.org/members/restaurants/herb-wood.aspx"
+   ],
+   "checked": "Dec 2026 web search; SanDiegoVille Feb 2026 says it endures."
+  },
+  {
+   "id": "610-magnolia",
+   "name": "610 Magnolia",
+   "kind": "restaurant",
+   "link": "owned",
+   "people": [
+    "Edward Lee"
+   ],
+   "shows": [
+    "tc"
+   ],
+   "hook": "Top Chef alum Edward Lee's Louisville fine-dining landmark.",
+   "city": "Louisville",
+   "region": "KY",
+   "country": "USA",
+   "address": "610 W Magnolia Ave",
+   "lat": 38.23,
+   "lng": -85.763,
+   "precision": "venue",
+   "status": "unknown",
+   "confidence": "confirmed",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Edward_Lee_(chef)"
+   ],
+   "checked": "Dec 2026 web search; Wikipedia lists it as current (undated); no 2025-26 check."
+  }
+ ]
+}

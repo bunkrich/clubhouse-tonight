@@ -39,7 +39,7 @@ GROUPS = ["Schedule", "Extras", "Site"]
 MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("Past 7 days", "/#past"), ("WWHL", "/wwhl"),
         ("Holidays", "/holiday-schedule"), ("Shows", "/#lineup"),
         ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Christmas episodes", "/extras/watch/christmas/"), ("Trip Atlas", "/extras/trips/"),
-        ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
+        ("Bravo Spots", "/extras/spots/"), ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
         ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
 # every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44
@@ -238,15 +238,15 @@ class TheStyles(unittest.TestCase):
 
     def test_a_link_is_a_full_touch_target_with_its_icon(self):
         self.assertIn("min-height:44px", self.rule(".mn a"))
-        self.assertIn("mask:var(--mi) calc(var(--i)*-20px) 0/380px 20px", self.rule(".mn a::before"))
+        self.assertIn("mask:var(--mi) calc(var(--i)*-20px) 0/400px 20px", self.rule(".mn a::before"))
 
     def test_the_icons_are_one_drawing_of_one_per_link(self):
         sprite = re.search(r'\n:root\{--mi:url\("data:image/svg\+xml,([^"]*)"\)\}', self.kit).group(1)
-        self.assertIn("viewBox='0 0 456 24'", sprite)
+        self.assertIn("viewBox='0 0 480 24'", sprite)
         self.assertEqual(sprite.count("%3Cpath"), len(MENU))
         self.assertEqual(re.findall(r"translate\((\d+)\)", sprite), [str(24 * i) for i in range(1, len(MENU))])
         self.assertNotIn("http", sprite.replace("http://www.w3.org/2000/svg", ""), "nothing is fetched")
-        self.assertEqual(380, 20 * len(MENU), "the 20 px icons: one drawing, as wide as every icon side by side")
+        self.assertEqual(400, 20 * len(MENU), "the 20 px icons: one drawing, as wide as every icon side by side")
 
     def test_a_browser_with_no_popover_shows_the_links_under_the_bar(self):
         self.assertIn("@supports not selector(:popover-open){.mb,.mn p{display:none}.bar{position:relative}.bar .bar-in{flex-wrap:wrap}"

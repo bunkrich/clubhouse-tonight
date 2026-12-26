@@ -133,11 +133,12 @@ class BuildGates(unittest.TestCase):
         home, show = read(os.path.join(self.copy, "index.html")), read(os.path.join(self.copy, "wwhl.html"))
         trips, watch = read(os.path.join(self.copy, "extras", "trips", "index.html")), read(os.path.join(self.copy, "extras", "watch", "index.html"))
         guide = read(os.path.join(self.copy, "extras", "episodes", "rhobh", "season-1", "index.html"))
+        spots = read(os.path.join(self.copy, "extras", "spots", "index.html"))   # Bravo Spots' own script (Dec 25, 2026)
         for f in sorted(os.listdir(os.path.join(self.copy, "assets"))):
             # show.js is the show pages' own script; extras.css and trips.js are the Extras pages' own (Phase 4A) and
             # watch.js is the Watch guide's (Phase 4B); showpage.css is the show pages' own (Afterglow step 6). The homepage loads none of them
             # episodes.js is the RHOBH S1 episode guide's own (Dec 16, moved out of the page for its 12,000-byte budget)
-            page = show if f in ("show.js", "showpage.css") else trips if f in ("extras.css", "trips.js") else watch if f == "watch.js" else guide if f == "episodes.js" else home
+            page = show if f in ("show.js", "showpage.css") else trips if f in ("extras.css", "trips.js") else spots if f == "spots.js" else watch if f == "watch.js" else guide if f == "episodes.js" else home
             self.assertIn(f'/assets/{f}?v={seen[-1]}"', page, "the page asks for its shared files by this build's ID")
         self.assertIn(f'data-build="{seen[-1]}"', trips, "an Extras page carries this build's ID")
         self.assertIn(f'data-build="{seen[-1]}"', read(os.path.join(self.copy, "extras", "watch", "rhony", "index.html")), "a franchise guide carries this build's ID")
