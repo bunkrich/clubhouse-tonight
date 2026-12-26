@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", holidays: "/extras/watch/christmas/",   /* the holiday guides: the menu's holiday entry is Christmas episodes */ trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */

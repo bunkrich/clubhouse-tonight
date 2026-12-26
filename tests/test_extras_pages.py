@@ -51,7 +51,7 @@ HAVE_CHROME = draw.browser() is not None
 HUB, ICONIC, XMAS, EPISODES, TRIPS = extras.PAGES[:5]
 WATCH = extras.WATCH                                   # Phase 4B
 GUIDES = [p for p in extras.PAGES[6:] if p != extras.SPOTS and p != extras.HOLIDAYS and p not in extras.HOLIDAY_PAGES]   # one per franchise in data/extras/franchises.json
-HOLS = [extras.HOLIDAYS] + extras.HOLIDAY_PAGES   # the holiday guides (Dec 26, 2026): the menu's entry for them is Christmas episodes
+HOLS = ["extras/watch/christmas/index.html", extras.HOLIDAYS] + extras.HOLIDAY_PAGES   # the holiday guides (Dec 26, 2026): the menu's entry for them is Holiday episodes
 NY = extras.FRANCHISE("rhony")
 DOUBTFUL = ["rhoa-6-061", "rhony-4-027", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins (Dec 26 fact-check: RHONY S9's Tequila stop is confirmed, Morocco's town is still unnamed)
 TITLES = {HUB: "Clubhouse Extras: Real Housewives Watch Guide, Trip Map & More",
@@ -200,7 +200,7 @@ class AsBuilt(Site):
             self.assertIn(dict(areas).get("All Extras"), ("true", "page"), f"{f}: the menu does not mark Extras")
             self.assertEqual([x for x in areas if x[1] and not x[0] == "All Extras" and not x[1] == "page"], [], f"{f}: the menu marks something else")
             marked = [a.get("href") for a in menu.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]
-            here = "/extras/watch/" if f in GUIDES else "/extras/watch/christmas/" if f in HOLS else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it
+            here = "/extras/watch/" if f in GUIDES else "/extras/watch/holidays/" if f in HOLS else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it
             self.assertIn(here, marked, f"{f}: the menu does not mark the page it is on")
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "footer"]), 1, f)
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "h1"]), 1, f)

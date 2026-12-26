@@ -6,7 +6,7 @@
 - **Data:** `data/extras/editorial/holidays.json` (hand-owned; schema `holidays.schema.json`; `validate.py` rules: known holiday, known episode, no repeats, ranks 1..n, a page address that isn't a franchise's). A holiday with `page` gets its own page; the rest sit on the index. 49 new sources (47 TVmaze episode pages, Wikipedia RHONY S14, one Sportskeeda recap).
 - **Research rule:** an episode is listed only when a source's summary names the holiday; a title alone is not enough. Left out for now: RHOA S17E16 "Halloween Hot Pocket" and RHOSLC S6E14 "My Big Fat Greek Mother's Day" (no summary yet), RHONJ S9E2 "Easter Wives Hunt" (summary never mentions Easter), costume or haunted-house parties that aren't Halloween (RHONJ S6E4, RHOP S4E12, RHOD S4E7). Wikipedia rate-limited the session, so only TVmaze's summaries were searched in full; seasons with gaps on TVmaze (RHOBH 14-16, RHOSLC 5-7, RHOP 6 and 10, RHORI 1) may hide more.
 - **No Peacock buttons:** peacocktv.com is outside the session's network, so no exact episode link could be checked. Rows link to the watch guide instead.
-- **Not in the site menu:** the menu still says "Christmas episodes" (the homepage is near its byte budget). Brent decides whether it becomes "Holiday episodes".
+- **Site menu:** Brent picked "Holiday episodes" (Dec 26): the menu link now opens /extras/watch/holidays/ and is marked on the Christmas guide and every holiday guide.
 
 ## 2026-12-26 · Fact-check of every Extras page (PR, Brent: "push and merge the changes if it passes the tests")
 - **Why:** Notion task "CT Extras · Audit and confirm every fact on the Extras pages", plus the 71 Bravo Spots marked "Check first".
