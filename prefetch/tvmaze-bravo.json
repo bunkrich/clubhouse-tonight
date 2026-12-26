@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-25T17:21:45+00:00",
+ "read_at": "2026-12-26T06:33:44+00:00",
  "days": [
-  "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
@@ -20,7 +19,8 @@
   "2027-01-06",
   "2027-01-07",
   "2027-01-08",
-  "2027-01-09"
+  "2027-01-09",
+  "2027-01-10"
  ],
  "days_ok": 16,
  "rows": [
@@ -143,6 +143,16 @@
    "episode": 1,
    "title": "Episode 1",
    "url": "https://www.tvmaze.com/episodes/3790077/the-real-housewives-of-beverly-hills-16x01-episode-1"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "The Real Housewives of Potomac",
+   "season": 11,
+   "episode": 13,
+   "title": "Cry Me a River Thames",
+   "url": "https://www.tvmaze.com/episodes/3867238/the-real-housewives-of-potomac-11x13-cry-me-a-river-thames"
   }
  ]
 }
