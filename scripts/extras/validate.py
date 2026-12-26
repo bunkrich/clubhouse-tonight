@@ -11,6 +11,7 @@
    - no pin at a private home: stop types home/address/residence fail, and so does a venue-precision stop whose
      name says it is someone's home
    - a confirmed iconic flag names its episode and a source
+   - no Bravo link goes through index.php or its encoded form index%2ephp (audit DATA-15)
 
 3. logs/extras-log.csv is append-only: compared with the same file at --log-base (default HEAD; CI passes
    origin/main), using the site's own rule in logcheck.py.
@@ -25,6 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
+BRAVO_INDEX = re.compile(r"bravotv\.com/index(?:%2e|\.)php/", re.I)
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
 
@@ -276,6 +278,21 @@ def validate(data_dir=None):
             errs.append(f"{srel}: {at}: has a closing year but is not marked closed")
         if s.get("opened") and s.get("closed") and s["closed"] < s["opened"]:
             errs.append(f"{srel}: {at}: closed before it opened")
+
+    # Bravo links are the clean address (Dec 26, 2026, audit DATA-15). Search results sometimes hand back
+    # bravotv.com/index%2ephp/... or /index.php/...: the same page under an encoded or internal path, which the site
+    # then published. Write https://www.bravotv.com/<path> instead.
+    def links(rel, v, at):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                links(rel, x, f"{at}.{k}" if at else k)
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                links(rel, x, f"{at}[{i}]")
+        elif isinstance(v, str) and BRAVO_INDEX.search(v):
+            errs.append(f"{rel}: {at}: Bravo link {v!r} goes through index.php; use https://www.bravotv.com/{BRAVO_INDEX.split(v)[-1]}")
+    for lrel, doc in docs.items():
+        links(lrel, doc, "")
 
     for sid in sorted(sources - used):
         warns.append(f"sources.json: {sid} is not used anywhere")
