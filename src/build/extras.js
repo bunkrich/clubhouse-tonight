@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/christmas/", holidays: "/extras/watch/christmas/",   /* the holiday guides: the menu's holiday entry is Christmas episodes */ trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -114,6 +114,47 @@ function christmas(o) {
   }), {
     picks: x.picks.map(pick).join("\n"), count: x.count, chev: CHEV, rows: x.rows.map(row).join(""), script: script("christmas.js"),
     faq: x.faq.map(q => `<details class="qa"><summary>${esc(q.q)}${PLUS}</summary><p>${esc(q.a)}</p></details>`).join(""),
+  }));
+}
+
+/* ------------------------------------------------------------------------------- the other holidays (Dec 26, 2026) */
+/* The index (/extras/watch/holidays/) and one page per holiday with a page key, from data/extras/editorial/holidays.json.
+   A row is the Christmas list's (.rank) plus the season's place in the watch guide and the row's sources. */
+const HOLS = "/extras/watch/holidays/";
+const holRow = (r, i) => `<li><b>${i + 1}</b><div><h3>${esc(r.title)}</h3><p class="k">${dot(r.key)}${esc(r.short)} · S${r.season} E${r.number} · ${esc(r.aired_long)}</p><p>${esc(r.hook)}</p>` +
+  `<p class="go"><a href="${esc(r.guide)}">Season ${r.season} in the watch guide</a><span aria-hidden="true">·</span>${r.sources.map(s => `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}</a>`).join('<span aria-hidden="true">·</span>')}</p></div></li>`;
+const holCred = "Episode titles, air dates and what happens come from each episode’s summary on <a href=\"https://www.tvmaze.com/\">TVmaze</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>) and the other sources linked on each row. An episode is listed only when a source says the holiday is in it; a title alone is not enough. The lines are our own words. Air dates are the original US Bravo dates.";
+const holCss = () => `<style>${assets.css(read("holiday.css")).trim()}</style>\n`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function holidayPage(o, h) {
+  const x = o.holidays, n = h.rows.length;
+  const chips = [`<a class="chip" href="/extras/watch/christmas/">Christmas</a>`]
+    .concat(x.holidays.filter(y => y.page).map(y => `<a class="chip" href="/extras/watch/${y.page}/"${y.key === h.key ? ' aria-current="page"' : ""}>${esc(y.name)}</a>`))
+    .concat([`<a class="chip" href="${HOLS}">Every holiday</a>`]).join("");
+  return page.fill(tpl("holiday.html"), Object.assign(shell(o.build, "holidays", {
+    slug: `extras/watch/${h.page}/`, title: `Real Housewives ${h.name} Episodes, Every Franchise`,
+    desc: `Every Real Housewives ${h.name} episode we could source: ${plural(n, "episode", "episodes")} across ${plural(h.franchises, "franchise", "franchises")}, what happens in each and where it sits in the watch guide.`,
+    more: holCss(),
+  }), {
+    name: esc(h.name), lede: esc(h.lede),
+    count_line: `${plural(n, "episode", "episodes")} from ${plural(h.franchises, "franchise", "franchises")}, the most ${esc(h.name)} first.`,
+    rows: h.rows.map(holRow).join(""), chips, cred: holCred,
+  }));
+}
+function holidaysIndex(o) {
+  const x = o.holidays;
+  const card = (href, name, k, words) => `<a class="tool card" href="${href}"><span class="em" aria-hidden="true"><i class="ic" style="--i:9"></i></span><span class="k">${esc(k)}</span><h3>${esc(name)}</h3><p>${esc(words)}</p><span class="go">See the episodes →</span></a>`;
+  const cards = [card("/extras/watch/christmas/", "Christmas", `${x.christmas} episodes`, "Christmas mornings, holiday parties and New Year’s, ranked, with the picks to start with.")]
+    .concat(x.holidays.filter(h => h.page).map(h => card(`/extras/watch/${h.page}/`, h.name, plural(h.rows.length, "episode", "episodes"), h.lede))).join("");
+  const small = x.holidays.filter(h => !h.page).map(h => `<div class="pad card hsm"><h3 id="h-${esc(h.key)}">${esc(h.name)}</h3><ol class="rank hol" aria-labelledby="h-${esc(h.key)}">${h.rows.map(holRow).join("")}</ol></div>`).join("");
+  const total = x.count + x.christmas;
+  return page.fill(tpl("holidays.html"), Object.assign(shell(o.build, "holidays", {
+    slug: "extras/watch/holidays/", title: "Housewives Holiday Episodes: Halloween, Thanksgiving & More",
+    desc: `Every Real Housewives holiday episode we could source, ${total} in all: Christmas, Halloween, Thanksgiving, the Fourth of July, Valentine’s Day, Easter and more.`,
+    more: holCss(),
+  }), {
+    lede: `${total} holiday episodes across the franchises. Pick a holiday to see every episode it shows up in, the most festive first.`,
+    cards, small, cred: holCred,
   }));
 }
 
@@ -293,7 +334,7 @@ function franchise(o, f) {
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
-  "extras/spots/index.html": spots,
+  "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
 };
 
 /** Every page, by file. A page that cannot be drawn throws, and the build stops. */
@@ -304,6 +345,11 @@ function render(o) {
   for (const f of o.franchises || []) {
     if (!/^[a-z0-9]+$/.test(f.key || "")) throw new Error(`a franchise's key must be lower-case letters and digits, not ${JSON.stringify(f.key)}: it is the page's address`);
     out[`extras/watch/${f.key}/index.html`] = franchise(o, f);
+  }
+  for (const h of (o.holidays || { holidays: [] }).holidays) {
+    if (!h.page) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(h.page)) throw new Error(`a holiday's page must be lower-case letters, digits and dashes, not ${JSON.stringify(h.page)}: it is the page's address`);
+    out[`extras/watch/${h.page}/index.html`] = holidayPage(o, h);
   }
   return out;
 }

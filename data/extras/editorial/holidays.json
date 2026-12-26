@@ -1,0 +1,602 @@
+{
+ "about": "Hand-owned. The holiday guides (/extras/watch/holidays/ and one page per holiday with a page key) render from this file only; Christmas, holiday parties and New Year's stay in holiday.json, which the Christmas guide owns. Brent (Dec 26, 2026): 'we should have different pages for holidays, like christmas episodes, thanksgiving, 4th of july, etc'. Claude's research, Dec 26: an episode is listed only when a source's episode summary names the holiday (TVmaze, Wikipedia or a published recap); a title alone is not enough (RHOA S17E16 'Halloween Hot Pocket' and RHOSLC S6E14 'My Big Fat Greek Mother's Day' wait for a summary). A holiday with a page key gets its own page; rank is the order on it, most holiday first.",
+ "holidays": [
+  {
+   "key": "halloween",
+   "name": "Halloween",
+   "page": "halloween",
+   "lede": "Costume parties, haunted houses and a pageant or two. The Housewives take October seriously."
+  },
+  {
+   "key": "thanksgiving",
+   "name": "Thanksgiving",
+   "page": "thanksgiving",
+   "lede": "Turkey, Friendsgiving and family feuds served at the same table."
+  },
+  {
+   "key": "july4",
+   "name": "Fourth of July",
+   "page": "fourth-of-july",
+   "lede": "Beach houses, barbecues and fireworks, on the screen and at the table."
+  },
+  {
+   "key": "valentines",
+   "name": "Valentine’s Day",
+   "page": "valentines-day",
+   "lede": "Dinner parties, Galentine’s weekends and a few awkward dates."
+  },
+  {
+   "key": "easter",
+   "name": "Easter",
+   "page": "easter",
+   "lede": "Egg hunts, Greek Easter and a family table or two."
+  },
+  {
+   "key": "mothers_day",
+   "name": "Mother’s Day",
+   "page": "mothers-day",
+   "lede": "Brunches, drag shows and a lunch Miami calls a massacre."
+  },
+  {
+   "key": "st_patricks",
+   "name": "St. Patrick’s Day",
+   "page": null
+  },
+  {
+   "key": "passover",
+   "name": "Passover",
+   "page": null
+  },
+  {
+   "key": "cinco_de_mayo",
+   "name": "Cinco de Mayo",
+   "page": null
+  },
+  {
+   "key": "hanukkah",
+   "name": "Hanukkah",
+   "page": null
+  },
+  {
+   "key": "mardi_gras",
+   "name": "Mardi Gras",
+   "page": null
+  },
+  {
+   "key": "labor_day",
+   "name": "Labor Day",
+   "page": null
+  }
+ ],
+ "episodes": [
+  {
+   "episodeId": "rhony-s10e01",
+   "holiday": "halloween",
+   "rank": 1,
+   "hook": "Dorinda throws a Halloween party nobody will forget, and the whole group is back together for it.",
+   "sources": [
+    "tvmaze-rhony-s10e01"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhobh-s09e16",
+   "holiday": "halloween",
+   "rank": 2,
+   "hook": "Kyle plans a Halloween-inspired bash for Farrah’s 30th birthday, and Lisa Rinna makes a bold move there.",
+   "sources": [
+    "tvmaze-rhobh-s09e16"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s02e10",
+   "holiday": "halloween",
+   "rank": 3,
+   "hook": "Kelly hosts a big Halloween party and invites everyone, Bethenny too, then barely shows up to it herself.",
+   "sources": [
+    "tvmaze-rhony-s02e10"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s13e06",
+   "holiday": "halloween",
+   "rank": 4,
+   "hook": "The women glam up for Luann’s ’70s Halloween pageant, and Heather’s slip comes back to haunt her.",
+   "sources": [
+    "tvmaze-rhony-s13e06"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s13e07",
+   "holiday": "halloween",
+   "rank": 5,
+   "hook": "The pageant itself: the women compete in Luann’s ’70s Halloween show before the trip turns serious.",
+   "sources": [
+    "tvmaze-rhony-s13e07"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoa-s13e14",
+   "holiday": "halloween",
+   "rank": 6,
+   "hook": "Fallyn’s Halloween party goes off the rails as the Atlanta tensions boil over.",
+   "sources": [
+    "tvmaze-rhoa-s13e14"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoa-s10e18",
+   "holiday": "halloween",
+   "rank": 7,
+   "hook": "Eva’s spooky Halloween birthday party, where Kim and NeNe meet for the first time since the roaches.",
+   "sources": [
+    "tvmaze-rhoa-s10e18"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s03e02",
+   "holiday": "halloween",
+   "rank": 8,
+   "hook": "Tricks, treats and the fallout from Melissa’s christening, with Halloween as the backdrop.",
+   "sources": [
+    "tvmaze-rhonj-s03e02"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s11e13",
+   "holiday": "halloween",
+   "rank": 9,
+   "hook": "Marge throws a Halloween bash, and Jennifer’s drinking threatens to wreck it.",
+   "sources": [
+    "tvmaze-rhonj-s11e13"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhod-s02e03",
+   "holiday": "halloween",
+   "rank": 10,
+   "hook": "Stephanie’s Halloween party, where LeeAnne shows up dressed to kill, anger management or not.",
+   "sources": [
+    "tvmaze-rhod-s02e03"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s12e11",
+   "holiday": "halloween",
+   "rank": 11,
+   "hook": "Halloween in the city: the women scream their way through the Blood Manor haunted house.",
+   "sources": [
+    "tvmaze-rhony-s12e11"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s12e12",
+   "holiday": "halloween",
+   "rank": 12,
+   "hook": "Halloween week ends with Luann’s voodoo dinner party, and Ramona is the one everyone turns on.",
+   "sources": [
+    "tvmaze-rhony-s12e12"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s11e05",
+   "holiday": "halloween",
+   "rank": 13,
+   "hook": "Dorinda gets Bluestone Manor ready for the women’s first Halloween there, and Luann fights over rooms.",
+   "sources": [
+    "tvmaze-rhony-s11e05"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhugt-s05e08",
+   "holiday": "halloween",
+   "rank": 14,
+   "hook": "Luann takes center stage at her own Halloween bash, and Gizelle is over it.",
+   "sources": [
+    "tvmaze-rhugt-s05e08"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s17e12",
+   "holiday": "halloween",
+   "rank": 15,
+   "hook": "Taylor’s pumpkin-carving party, where Gina confronts Shannon about the rumors.",
+   "sources": [
+    "tvmaze-rhoc-s17e12"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s03e04",
+   "holiday": "thanksgiving",
+   "rank": 1,
+   "hook": "The family splits for Thanksgiving: Teresa hosts a Friendsgiving while the Gorgas feast with the Wakiles.",
+   "sources": [
+    "tvmaze-rhonj-s03e04"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhodubai-s01e02",
+   "holiday": "thanksgiving",
+   "rank": 2,
+   "hook": "Nina and Lesa bring an American Thanksgiving to Dubai, and Ayan arrives with a surprise gift.",
+   "sources": [
+    "tvmaze-rhodubai-s01e02"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s14e04",
+   "holiday": "thanksgiving",
+   "rank": 3,
+   "hook": "Sai throws a Friendsgiving for Brynn, whose past makes the holidays a hard time for her.",
+   "sources": [
+    "wikipedia-rhony-s14",
+    "tvmaze-rhony-s14e04"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s09e03",
+   "holiday": "thanksgiving",
+   "rank": 4,
+   "hook": "With Heather out of town for the holidays, the women sit down to a “Fakes-giving” feast and air their grievances.",
+   "sources": [
+    "tvmaze-rhoc-s09e03"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s06e07",
+   "holiday": "july4",
+   "rank": 1,
+   "hook": "Fourth of July weekend in the Hamptons, where a clambake turns into the episode’s fireworks.",
+   "sources": [
+    "tvmaze-rhony-s06e07"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s04e05",
+   "holiday": "july4",
+   "rank": 2,
+   "hook": "Jeana, Vicki and Tamra spend the Fourth at Lake Havasu, and Jeana brings the one guest Vicki can’t stand.",
+   "sources": [
+    "tvmaze-rhoc-s04e05"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhori-s01e01",
+   "holiday": "july4",
+   "rank": 3,
+   "hook": "The very first Rhode Island episode ends at Jo-Ellen’s Fourth of July party, where small-town secrets come out.",
+   "sources": [
+    "tvmaze-rhori-s01e01"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhobh-s14e12",
+   "holiday": "july4",
+   "rank": 4,
+   "hook": "Dorit hosts a Fourth of July barbecue, and Bozoma and Kyle finally have it out.",
+   "sources": [
+    "sportskeeda-rhobh-s14e12"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s09e15",
+   "holiday": "valentines",
+   "rank": 1,
+   "hook": "Heather throws a Valentine’s Day dinner party full of cheeky games, while Lizzie has a rough birthday.",
+   "sources": [
+    "tvmaze-rhoc-s09e15"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s06e07",
+   "holiday": "valentines",
+   "rank": 2,
+   "hook": "The whole hour is Valentine’s Day in Jersey, from Dina’s chocolates for one to Melissa’s date night.",
+   "sources": [
+    "tvmaze-rhonj-s06e07"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s05e01",
+   "holiday": "valentines",
+   "rank": 3,
+   "hook": "Lisa’s Valentine’s Day “Besos” party opens the season, with no love for Whitney.",
+   "sources": [
+    "tvmaze-rhoslc-s05e01"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s13e16",
+   "holiday": "valentines",
+   "rank": 4,
+   "hook": "A Galentine’s weekend at Ramona’s in the Hamptons, after Sonja’s brush with Covid.",
+   "sources": [
+    "tvmaze-rhony-s13e16"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s13e17",
+   "holiday": "valentines",
+   "rank": 5,
+   "hook": "Galentine’s game night gets wild when Sonja’s ex calls.",
+   "sources": [
+    "tvmaze-rhony-s13e17"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s01e09",
+   "holiday": "valentines",
+   "rank": 6,
+   "hook": "Heather spends an awkward Valentine’s Day with her ex, and Whitney spills a rumor at Sharrieff’s party.",
+   "sources": [
+    "tvmaze-rhoslc-s01e09"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s14e02",
+   "holiday": "valentines",
+   "rank": 7,
+   "hook": "Braunwyn and Sean spend Valentine’s Day in their love shack, then Tamra’s housewarming lights up.",
+   "sources": [
+    "tvmaze-rhoc-s14e02"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhobh-s01e02",
+   "holiday": "easter",
+   "rank": 1,
+   "hook": "Easter weekend in Beverly Hills, as Kyle and Kim start squabbling in Palm Desert.",
+   "sources": [
+    "tvmaze-rhobh-s01e02"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s04e07",
+   "holiday": "easter",
+   "rank": 2,
+   "hook": "Angie’s Greek Easter party goes wrong when Monica’s mom steps in.",
+   "sources": [
+    "tvmaze-rhoslc-s04e07"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s10e07",
+   "holiday": "easter",
+   "rank": 3,
+   "hook": "The Jersey women get ready for Easter while Teresa’s family takes the news that Joe lost his appeal.",
+   "sources": [
+    "tvmaze-rhonj-s10e07"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s12e13",
+   "holiday": "easter",
+   "rank": 4,
+   "hook": "Easter arrives in the OC, and Shannon turns to her mom for advice about her marriage.",
+   "sources": [
+    "tvmaze-rhoc-s12e13"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhom-s06e09",
+   "holiday": "mothers_day",
+   "rank": 1,
+   "hook": "A ghost from the past melts down the Mother’s Day lunch before it even starts.",
+   "sources": [
+    "tvmaze-rhom-s06e09"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhom-s06e12",
+   "holiday": "mothers_day",
+   "rank": 2,
+   "hook": "Nicole and the Bros get to the bottom of the “Mother’s Day Massacre”.",
+   "sources": [
+    "tvmaze-rhom-s06e12"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhonj-s10e10",
+   "holiday": "mothers_day",
+   "rank": 3,
+   "hook": "Margaret hosts a Mother’s Day drag brunch and spars with her own mother about the move.",
+   "sources": [
+    "tvmaze-rhonj-s10e10"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhop-s08e10",
+   "holiday": "mothers_day",
+   "rank": 4,
+   "hook": "Candiace hosts a Mother’s Day brunch, and a few empty seats say a lot.",
+   "sources": [
+    "tvmaze-rhop-s08e10"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s07e03",
+   "holiday": "st_patricks",
+   "rank": 1,
+   "hook": "The women go green for a rowdy St. Patrick’s night in San Francisco, and Angie spills a secret.",
+   "sources": [
+    "tvmaze-rhoslc-s07e03"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoc-s12e08",
+   "holiday": "st_patricks",
+   "rank": 2,
+   "hook": "Vicki is green with envy when Kelly plans St. Patrick’s Day with Shannon and Meghan.",
+   "sources": [
+    "tvmaze-rhoc-s12e08"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s16e03",
+   "holiday": "passover",
+   "rank": 1,
+   "hook": "Daisy hosts a Seder in Brooklyn that turns out less than festive.",
+   "sources": [
+    "tvmaze-rhony-s16e03"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s16e04",
+   "holiday": "passover",
+   "rank": 2,
+   "hook": "Daisy’s Passover Seder wraps up with Erika’s invite to her private island.",
+   "sources": [
+    "tvmaze-rhony-s16e04"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s02e19",
+   "holiday": "cinco_de_mayo",
+   "rank": 1,
+   "hook": "Jen hosts a Cinco de Mayo party in Zion, and Lisa finally goes off.",
+   "sources": [
+    "tvmaze-rhoslc-s02e19"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhoslc-s02e20",
+   "holiday": "cinco_de_mayo",
+   "rank": 2,
+   "hook": "The Cinco de Mayo party keeps going, and so does the fight over Meredith’s father’s memorial.",
+   "sources": [
+    "tvmaze-rhoslc-s02e20"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s15e06",
+   "holiday": "cinco_de_mayo",
+   "rank": 3,
+   "hook": "Erin throws a Cinco de Mayo party for her mezcal line.",
+   "sources": [
+    "tvmaze-rhony-s15e06"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhobh-s12e10",
+   "holiday": "hanukkah",
+   "rank": 1,
+   "hook": "Dorit finds comfort in Hanukkah traditions, while a frosty lunch leaves Diana anything but festive.",
+   "sources": [
+    "tvmaze-rhobh-s12e10"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhugt-s03e04",
+   "holiday": "mardi_gras",
+   "rank": 1,
+   "hook": "Gizelle hosts a shady Mardi Gras dinner on the girls trip.",
+   "sources": [
+    "tvmaze-rhugt-s03e04"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhony-s03e02",
+   "holiday": "labor_day",
+   "rank": 1,
+   "hook": "Ramona and LuAnn throw dueling Labor Day parties, and the women have to pick one.",
+   "sources": [
+    "tvmaze-rhony-s03e02"
+   ],
+   "confidence": "confirmed",
+   "checked": "2026-12-26"
+  }
+ ]
+}

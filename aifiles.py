@@ -172,16 +172,22 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
             guides = [(x["abbr"], x["key"]) for x in json.load(f)["franchises"]]
     except (OSError, ValueError, KeyError):
         guides = []
+    try:   # the holiday guides with a page of their own (Dec 26, 2026)
+        with open("data/extras/editorial/holidays.json", encoding="utf-8") as f:
+            hols = [(x["name"], x["page"]) for x in json.load(f)["holidays"] if x["page"]]
+    except (OSError, ValueError, KeyError):
+        hols = []
     extras = f"""
 ## Clubhouse Extras
 - [All Extras]({SITE}/extras/): everything between episodes
 - [Watch guide]({SITE}/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
 - [Christmas episodes]({SITE}/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
+- [Holiday episodes]({SITE}/extras/watch/holidays/): every other Real Housewives holiday episode, from Halloween, Thanksgiving and the Fourth of July to Valentine's Day, Easter and Mother's Day, each with sources
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
 - [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
-""" + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+""" + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}

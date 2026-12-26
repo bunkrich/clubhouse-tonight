@@ -1,0 +1,17 @@
+<!-- One holiday's guide (/extras/watch/<page>/): Halloween, Thanksgiving, the Fourth of July and the rest with a page key
+     in data/extras/editorial/holidays.json (Dec 26, 2026). Filled in by src/build/extras.js from src/build/extras.py's
+     holidays(). The list is in the file's rank order, most holiday first. Christmas has its own guide (christmas.html). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras · {{name}}</p><h1>The Housewives <span class="g">{{name}}</span> episodes</h1><p class="lede">{{lede}} {{count_line}}</p></header>
+<section class="band" aria-label="The {{name}} episodes"><div class="wrap read"><h2 class="sr">Every {{name}} episode</h2><div class="pad card"><ol class="rank hol">{{rows}}</ol></div></div></section>
+<section class="band" aria-labelledby="h-more"><div class="wrap read"><h2 class="sec" id="h-more">More holidays</h2><nav class="chips" aria-label="Holiday guides">{{chips}}</nav></div></section>
+<section class="band"><div class="wrap read"><p class="cred">{{cred}}</p></div></section>
+</main>
+{{footer}}
+</body>
+</html>

@@ -109,7 +109,7 @@ def validate(data_dir=None):
     files = {"franchises.json": "franchises", "seasons.json": "seasons", "sources.json": "sources",
              "editorial/start-here.json": "start-here", "editorial/holiday.json": "holiday",
              "editorial/iconic.json": "iconic", "editorial/trips.json": "trips",
-             "editorial/spots.json": "spots"}
+             "editorial/spots.json": "spots", "editorial/holidays.json": "holidays"}
     for rel in sorted(os.listdir(os.path.join(d, "episodes"))):
         files[f"episodes/{rel}"] = "episodes"
     for rel in sorted(os.listdir(os.path.join(d, "editorial", "cards"))):
@@ -261,6 +261,40 @@ def validate(data_dir=None):
             if s["precision"] == "venue" and RESIDENCE.search(s["name"]):
                 errs.append(f"{rel}: {at}: venue stop {s['name']!r} looks like a private home")
 
+    # The other holidays (Dec 26, 2026): every row names a holiday in the file and an episode that exists, appears once,
+    # and each holiday's ranks run 1..n. A holiday's page address must not be a franchise's (/extras/watch/<key>/).
+    hrel = "editorial/holidays.json"
+    hdoc = docs.get(hrel, {"holidays": [], "episodes": []})
+    hkeys = [h["key"] for h in hdoc["holidays"]]
+    if len(set(hkeys)) != len(hkeys):
+        errs.append(f"{hrel}: a holiday key is listed twice")
+    hpages = [h["page"] for h in hdoc["holidays"] if h["page"]]
+    if len(set(hpages)) != len(hpages):
+        errs.append(f"{hrel}: two holidays share a page")
+    for h in hdoc["holidays"]:
+        if h["page"] in fr or h["page"] in ("christmas", "holidays"):
+            errs.append(f"{hrel}: {h['key']}: page {h['page']!r} is taken")
+        if h["page"] and not h.get("lede"):
+            errs.append(f"{hrel}: {h['key']}: a holiday with a page needs its lede")
+    hseen = set()
+    for r in hdoc["episodes"]:
+        at = f"{r['holiday']} {r['episodeId']}"
+        if r["holiday"] not in hkeys:
+            errs.append(f"{hrel}: {at}: unknown holiday")
+        if (r["holiday"], r["episodeId"]) in hseen:
+            errs.append(f"{hrel}: {at}: listed twice")
+        hseen.add((r["holiday"], r["episodeId"]))
+        if r["episodeId"] not in episodes:
+            errs.append(f"{hrel}: {at}: not in episodes/*.json")
+        refs(hrel, at, r["sources"])
+        conflict_ok(hrel, at, r)
+    for k in hkeys:
+        ranks = sorted(r["rank"] for r in hdoc["episodes"] if r["holiday"] == k)
+        if ranks != list(range(1, len(ranks) + 1)):
+            errs.append(f"{hrel}: {k}: rank must run 1..{len(ranks)} with no gaps or repeats")
+        if not ranks:
+            errs.append(f"{hrel}: {k}: no episodes")
+
     # Bravo Spots: public places only. A spot whose name reads like a home must be a business or landmark, and a
     # season's rented house is a town-level pin with no street address.
     srel = "editorial/spots.json"
@@ -303,6 +337,7 @@ def validate(data_dir=None):
         "iconic_shown": sum(1 for x in docs["editorial/iconic.json"]["iconic"] if x["confidence"] in common.PUBLIC),
         "trips": len(docs[rel]["trips"]),
         "spots": len(docs.get(srel, {}).get("spots", [])),
+        "holidays": len(hdoc["episodes"]),
         "facts": sum(len(c["facts"]) for r, doc in docs.items() if r.startswith("editorial/cards/") for c in doc["episodes"]),
         "sources": len(sources),
     }
