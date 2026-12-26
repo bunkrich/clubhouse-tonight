@@ -68,7 +68,7 @@ const shortDate = iso => noon(iso).toLocaleDateString("en-US", { month: "short",
 function cleanTitle(it) {
   const parts = it.title.split(" · ");
   if (it.show === "WWHL") return parts[0];
-  return (/^S\d+ E\d+$/.test(parts[0]) ? parts[1] : parts[0]) || it.title;
+  return (/^S\d+(?: E\d+(?:[–-]\d+)?)?$/.test(parts[0]) ? parts[1] : parts[0]) || it.title;   // "S7", "S16 E12", "S2 E2–1"
 }
 // "8:00 PM" → "8 PM", "~9:30 PM" → "9:30 PM"; after-midnight airings keep their weekday so they aren't read a day early: "Wed 3:30 AM" → "Wed 3:30"
 const shortTime = t => { t = t.replace("~", ""); const m = t.match(/^([A-Z][a-z]{2}) (\d+:\d+) AM$/); return m ? `${m[1]} ${m[2]}` : t.replace(":00 ", " "); };
