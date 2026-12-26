@@ -3,51 +3,55 @@
  "facts": {
   "EP|2026-12-28|Below Deck": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2026-12-29|RHONY": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2026-12-30|RHOSLC": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2027-01-03|RHOP": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2027-01-04|Below Deck": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2027-01-05|RHONY": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2027-01-06|RHOSLC": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
+  ],
+  "EP|2027-01-07|Southern Charm": [
+   "bravo_schedule",
+   "2026-12-26"
   ],
   "EP|2027-01-12|RHONY": [
    "tvline",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "EP|2027-01-13|Wife Swap: RH Edition": [
    "dmagazine",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "EP|2027-01-19|RHONJ": [
    "entertainmentnow+tvline",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "EP|2027-01-20|Wife Swap: RH Edition": [
    "entertainmentnow",
@@ -55,7 +59,7 @@
   ],
   "EP|2027-01-27|Wife Swap: RH Edition": [
    "tvline",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "PREMIERE|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
@@ -63,11 +67,11 @@
   ],
   "PREMIERE|2027-01-19|RHONJ": [
    "entertainmentnow+tvline",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "REUNION|RHONY": [
    "bravo_schedule+tvline",
-   "2026-12-25"
+   "2026-12-26"
   ],
   "REUNION|RHOSLC": [
    "entertainmentnow",
@@ -75,15 +79,19 @@
   ],
   "WWHL|2027-01-04": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "WWHL|2027-01-05": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
   ],
   "WWHL|2027-01-06": [
    "bravo_schedule",
-   "2026-12-24"
+   "2026-12-26"
+  ],
+  "WWHL|2027-01-07": [
+   "bravo_schedule",
+   "2026-12-26"
   ]
  },
  "decisions": {

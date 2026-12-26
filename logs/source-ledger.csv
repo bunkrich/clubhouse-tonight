@@ -169,3 +169,9 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-25,reunion,RHONY,,"Part 1 airs Tue Jan 5 at 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-25,radar_item,,,"Holiday weeks: movies on Christmas Day evening; past Dec 24 part dropped",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-25,radar_item,Summer House,,"Reported premiere Mon Feb 15, 2027 at 9:00 PM (source link now EntertainmentNow)",entertainmentnow,"https://entertainmentnow.com/bravo/summer-house-season-11-trailer-premiere-date/",rep
+2026-12-26,episode_added,Southern Charm,2027-01-07,"S12 E7 · Something Old, Something New 20:00",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-26,runtime,Southern Charm,2027-01-07,"90",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-26,wwhl_airtime,WWHL,2027-01-07,"2027-01-08 03:30",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-26,wwhl_episode_number,WWHL,2027-01-07,"4",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-26,aftershow,RHONY,2026-12-29,"Next: Dec 29, after RHONY E16 (episode date from the grid)",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-26,radar_item,,,"Holiday weeks: past Christmas Day part dropped",bravo_schedule,"https://www.bravotv.com/schedule",ok
