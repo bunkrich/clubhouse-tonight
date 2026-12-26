@@ -512,11 +512,11 @@ def run():
                                  "rows": [dict(ep_row(x, False), key=x[0] + x[1], end=ep_window(x)[1]) for x in up[1:]]})
             # every aired episode of this season: the archive (history.json) plus anything that aired since this morning's build
             seen = {}
-            for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season} E", r[3])] + past:
-                k = history.key(x)
-                seen[k] = history.merge_row(seen[k], x) if k in seen else list(x)
+            # a row whose number isn't posted yet ("S7 · new episode, number not posted yet") is this season's too (DATA-07)
+            for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season}(?!\d)", r[3])] + past:
+                history.fold(seen, x)
             aired = sorted(seen.values(), key=lambda x: (x[0], x[1] or ""), reverse=True)
-            this_season = season and aired and all(re.match(rf"S{season} E", x[3]) for x in aired)
+            this_season = season and aired and all(re.match(rf"S{season}(?!\d)", x[3]) for x in aired)
             if aired:
                 nums = [int(m.group(1)) for x in aired for m in [re.match(rf"S{season} E(\d+)", x[3])] if m]
                 head = (f"Season {season} Episodes" if off_air else f"Season {season} So Far") if this_season else "Recent Episodes"
@@ -620,8 +620,7 @@ def run():
         else:
             ld_rows = {}
             for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season} E", r[3])] + [x for x in c["EPISODES"] if x[2] == s and x[0] >= since8]:
-                k = history.key(x)
-                ld_rows[k] = history.merge_row(ld_rows[k], x) if k in ld_rows else list(x)
+                history.fold(ld_rows, x)
             ld_eps = ld_episodes(sorted(ld_rows.values(), key=lambda x: (x[0], x[1] or "")))
         if ld_eps:
             ld["episode"] = ld_eps

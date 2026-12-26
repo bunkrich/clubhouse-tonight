@@ -22,10 +22,46 @@ ABOUT = ("Every Bravo episode and WWHL night Clubhouse Tonight has listed, kept 
          "(see sources). Times are Eastern; a blank time means it wasn't confirmed for that episode. https://clubhousetonight.com")
 
 
+EP = re.compile(r"S(\d+) E(\d+(?:[–-]\d+)?)")
+
+
 def key(row):
-    """Show + season/episode, so a corrected air date replaces the old row instead of adding a second one."""
-    m = re.match(r"S(\d+) E(\d+(?:[–-]\d+)?)", row[3])
+    """Show + season/episode, so a corrected air date replaces the old row instead of adding a second one.
+    A row with no episode number yet ("S7 · new episode, number not posted yet") is keyed by show + air date."""
+    m = EP.match(row[3])
     return f"{row[2]}|S{m.group(1)}E{m.group(2)}" if m else f"{row[2]}|{row[0]}"
+
+
+def numbered(row):
+    return bool(EP.match(row[3]))
+
+
+def _same_airing(a, b):
+    """The same show on the same night, at the same time when both times are known."""
+    return a[2] == b[2] and a[0] == b[0] and (not a[1] or not b[1] or a[1] == b[1])
+
+
+def fold(rows, x):
+    """Fold row x into rows (key -> row) the way the archive does, and return rows.
+
+    Dec 26, 2026 (audit DATA-07): the key comes from the label, so a row archived before its number was posted
+    ("S7 · new episode, number not posted yet", keyed by date) and the same row once data.js fills the number in
+    ("S7 E16 · ...", keyed by episode) used to become two rows for good. Now the numbered row takes the unnumbered
+    one's place, and an unnumbered row for an airing already numbered is merged into it, keeping the number."""
+    k = key(x)
+    if numbered(x):
+        for kk in [kk for kk, r in rows.items() if not numbered(r) and _same_airing(r, x)]:
+            old = rows.pop(kk)
+            rows[k] = merge_row(merge_row(old, rows[k]) if k in rows else old, x)
+            return rows
+    else:
+        twins = [kk for kk, r in rows.items() if numbered(r) and _same_airing(r, x)]
+        if len(twins) == 1:
+            r = rows[twins[0]]
+            rows[twins[0]] = merge_row(r, x[:3] + [r[3]] + list(x[4:]))
+            return rows
+    rows[k] = merge_row(rows[k], x) if k in rows else list(x)
+    return rows
 
 
 RANK = {"ok": 3, "chk": 2, "li": 1, "rep": 0}
@@ -86,6 +122,12 @@ def lost(old, new):
     nk = {key(r): r for r in new.get("episodes", [])}
     for r in old.get("episodes", []):
         k = key(r)
+        if k not in nk and not numbered(r):   # its number was filled in: the numbered row carries it now (DATA-07)
+            took = [n for n in new.get("episodes", []) if numbered(n) and _same_airing(n, r)]
+            if len(took) == 1:
+                n = took[0]
+                out += [f"{k} field {i}" for i, v in enumerate(r) if i != 3 and v not in (None, "") and (i >= len(n) or n[i] in (None, ""))]
+                continue
         if k not in nk:
             out.append(f"episode {k}")
         else:
@@ -113,8 +155,7 @@ def add(h, c, before):
     rows = {key(r): r for r in h["episodes"]}
     for r in c.get("EPISODES", []):
         if r[0] < before:
-            k = key(r)
-            rows[k] = merge_row(rows.get(k, []), r)
+            fold(rows, r)
     h["episodes"] = sorted(rows.values(), key=lambda r: (r[0], r[1] or "", r[2]))
     w = c.get("WWHL", {})
     for night, a in (w.get("airings") or {}).items():  # only Bravo's real airtimes (no invented default times)
