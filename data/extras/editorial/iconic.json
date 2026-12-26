@@ -53,13 +53,14 @@
   },
   {
    "episodeId": "rhoa-s13e18",
-   "why": "Cynthia's Friendmas, and the $1,000 wig gift that starts the drama.",
+   "why": "Cynthia's Friendmas, and Drew's gag-gift wig for Kenya that starts the drama.",
    "kind": "holiday",
    "confidence": "confirmed",
    "sources": [
-    "tvmaze"
+    "tvmaze",
+    "bravo-dish-rhoa-s13e18-wig"
    ],
-   "checked": "2026-12-07"
+   "checked": "2026-12-26"
   },
   {
    "episodeId": "rhop-s05e19",
@@ -138,13 +139,13 @@
   },
   {
    "episodeId": "rhoslc-s02e10",
-   "why": "Jen Shah's arrest, while cameras rolled on the cast trip to Vail.",
+   "why": "The cast heads to Vail in shock, hours after federal agents came for Jen Shah.",
    "kind": "moment",
    "confidence": "confirmed",
    "sources": [
     "bravo-rhoslc-s02e10"
    ],
-   "checked": "2026-12-09"
+   "checked": "2026-12-26"
   }
  ]
 }

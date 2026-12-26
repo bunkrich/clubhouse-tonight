@@ -147,10 +147,10 @@
    "episodeId": "rhoa-s13e18",
    "playlistRank": 8,
    "holiday": "christmas",
-   "hook": "Cynthia’s Friendmas, and the $1,000 wig gift.",
+   "hook": "Cynthia's Friendmas, and the gag-gift wig that sets off the drama.",
    "christmasScore": 7.5,
    "dramaScore": 7.5,
-   "blurb": "Cynthia hosts a holiday Friendmas, and the present everyone reacts to is Drew’s $1,000 wig. The shade is immediate, and Drew and Toya clash. Away from the party, Drew and Ralph are setting up time for her oldest boy with his birth father.",
+   "blurb": "Cynthia hosts a holiday Friendmas with a $1,000 gift budget, and the present everyone reacts to is Drew's gag gift for Kenya: a wig. The shade is immediate, and Drew and Toya clash. Away from the party, Drew and Ralph are setting up time for her oldest boy with his birth father.",
    "peacock": {
     "url": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-atlanta/6574381223813355112/seasons/13/episodes/how-the-wig-stole-christmas-episode-18/2efeff32-d1b2-3880-9183-0e51b7ace32e",
     "exact": true,
@@ -158,10 +158,11 @@
    },
    "sources": [
     "peacock-rhoa-s13e18",
-    "bravo-rhoa-s13e18"
+    "bravo-rhoa-s13e18",
+    "bravo-dish-rhoa-s13e18-wig"
    ],
    "confidence": "confirmed",
-   "checked": "2026-12-07"
+   "checked": "2026-12-26"
   },
   {
    "episodeId": "rhonj-s03e09",
@@ -239,15 +240,15 @@
    "episodeId": "rhom-s07e17",
    "playlistRank": 13,
    "holiday": "christmas",
-   "hook": "Marysol’s Christmas pajama gift grab, rival holiday plans, and Stephanie’s Christmas party, where the Julia–Adriana feud blows up.",
+   "hook": "Stephanie's Christmas bash, where Adriana takes the stage and then hits her limit with Julia, and Marysol exposes a secret.",
    "christmasScore": 6.5,
    "dramaScore": 7,
    "peacock": null,
    "sources": [
-    "tvmaze"
+    "bravo-rhom-s07e17"
    ],
    "confidence": "confirmed",
-   "checked": "2026-12-06"
+   "checked": "2026-12-26"
   },
   {
    "episodeId": "rhony-s05e10",
@@ -342,7 +343,7 @@
    "episodeId": "rhony-s09e11",
    "playlistRank": 20,
    "holiday": "holiday_party",
-   "hook": "Bethenny’s yearly holiday bash goes on without one longtime guest, and a New Year’s Eve wedding gets closer.",
+   "hook": "Bethenny's yearly holiday bash goes on without Ramona, and Luann marries Tom on New Year's Eve.",
    "christmasScore": 4.5,
    "dramaScore": 8,
    "peacock": null,
@@ -350,7 +351,7 @@
     "tvmaze"
    ],
    "confidence": "confirmed",
-   "checked": "2026-12-06"
+   "checked": "2026-12-26"
   },
   {
    "episodeId": "rhod-s02e10",
@@ -384,7 +385,7 @@
    "episodeId": "rhoc-s09e04",
    "playlistRank": 23,
    "holiday": "holiday_party",
-   "hook": "Tamra’s ugly Christmas sweater party, where the sweaters are the least ugly part.",
+   "hook": "An ugly Christmas sweater party where Tamra and Heather meet newcomer Lizzie, and the sweaters are the least ugly part.",
    "christmasScore": 4.5,
    "dramaScore": 4.5,
    "peacock": null,
@@ -393,7 +394,7 @@
     "bravo-photos-rhoc-s09e04"
    ],
    "confidence": "confirmed",
-   "checked": "2026-12-15"
+   "checked": "2026-12-26"
   },
   {
    "episodeId": "rhony-s10e09",
