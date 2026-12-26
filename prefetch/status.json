@@ -1,6 +1,6 @@
 {
  "date_et": "2026-12-26",
- "finished_et": "2026-12-26T06:15:22-05:00",
+ "finished_et": "2026-12-26T09:29:40-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
@@ -27,7 +27,7 @@
   "page_copy": {
    "age": null,
    "cache": null,
-   "last_modified": "Fri, 25 Dec 2026 21:49:07 GMT"
+   "last_modified": null
   },
   "not_listed_yet": [],
   "file": "prefetch/bravo-grid.json",
@@ -45,8 +45,8 @@
  "diff": {
   "ok": true,
   "file": "prefetch/diff.json",
-  "items": 3,
+  "items": 1,
   "tonight_or_tomorrow": 0,
-  "grid_read_at": "2026-12-26T11:14:58.172Z"
+  "grid_read_at": "2026-12-26T14:29:20.724Z"
  }
 }
