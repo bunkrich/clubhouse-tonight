@@ -36,8 +36,7 @@ def write(c, arch, pages, page_names, short_names, today, t12, history):
     rows = {}
     for x in arch.get("episodes", []) + c.get("EPISODES", []):
         if s0 <= x[0] <= s1:
-            k = history.key(x)
-            rows[k] = history.merge_row(rows[k], x) if k in rows else list(x)
+            history.fold(rows, x)
     eps = sorted(rows.values(), key=lambda x: (x[0], x[1] or "99:99", x[2]))
 
     # WWHL nights this week (archive + data.js airings and guests)

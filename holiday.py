@@ -15,7 +15,7 @@ NAMES = {(12, 24): "Christmas Eve", (12, 25): "Christmas Day", (12, 31): "New Ye
 # Last year's pattern, shown as history only (never used to fill this year's nights). Each line needs a source.
 LAST_YEAR = [
     ("RHOP had no new episode on Sun, Dec 28, 2025 and returned Sun, Jan 4, 2026 with Season 10, Episode 13.",
-     "https://www.bravotv.com/index%2ephp/the-daily-dish/whats-new-on-bravo-tonight-december-28-2005-rhop-married-to-medicine"),
+     "https://www.bravotv.com/the-daily-dish/whats-new-on-bravo-tonight-december-28-2005-rhop-married-to-medicine"),
 ]
 
 
@@ -71,8 +71,7 @@ def build(c, sp, active, chip, arch=None):
     import history
     eps = {}
     for x in [r for r in arch.get("episodes", []) if first <= r[0] <= last] + [x for x in c["EPISODES"] if first <= x[0] <= last]:
-        k = history.key(x)
-        eps[k] = history.merge_row(eps[k], x) if k in eps else list(x)
+        history.fold(eps, x)
     eps = list(eps.values())
     airings, guests = dict(w.get("airings") or {}), dict(w.get("guests") or {})
     for night, n in (arch.get("wwhl") or {}).items():
