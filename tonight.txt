@@ -1,13 +1,10 @@
 Clubhouse Tonight · What's new on Bravo, the next 7 nights
-Source: https://clubhousetonight.com · Updated Fri, Dec 25, 2026 · All times Eastern (ET)
+Source: https://clubhousetonight.com · Updated Sat, Dec 26, 2026 · All times Eastern (ET)
 TV days roll over at 6:00 AM ET, so a late-night airing stays under the night before.
 New Bravo episodes usually land on Peacock at 6:00 AM ET the next morning.
 If you use this schedule, please link to https://clubhousetonight.com (or the show's page).
 
-TONIGHT · FRI, DEC 25
-  Bravo: no new episodes
-
-SAT, DEC 26
+TONIGHT · SAT, DEC 26
   Bravo: no new episodes
 
 SUN, DEC 27
@@ -31,10 +28,13 @@ THU, DEC 31
   Peacock 6:00 AM  The Real Housewives of Salt Lake City · S7 · new episode, number not posted yet
   Peacock 6:00 AM  Wife Swap: The Real Housewives Edition · S2 E2–1 · Mommy Cheerest / Nine Kids And A Baby Gorgeous
 
+FRI, JAN 1
+  Bravo: no new episodes
+
 UPCOMING PREMIERES
   Wed, Dec 30, 2026, 9:00 PM ET  Wife Swap: The Real Housewives Edition S2 · two-episode premiere, then Wednesdays
   Tue, Jan 19, 2027, 8:00 PM ET  The Real Housewives of New Jersey S15 · 8:00 PM (press report)
 
-Show pages: https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/rhop · https://clubhousetonight.com/below-deck · https://clubhousetonight.com/rhony · https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
+Show pages: https://clubhousetonight.com/rhop · https://clubhousetonight.com/below-deck · https://clubhousetonight.com/rhony · https://clubhousetonight.com/rhoslc · https://clubhousetonight.com/small-town-trouble-texas · https://clubhousetonight.com/wife-swap-rh-edition · https://clubhousetonight.com/southern-charm · https://clubhousetonight.com/rhonj · https://clubhousetonight.com/wwhl
 JSON feed: https://clubhousetonight.com/schedule.json · Docs for developers: https://clubhousetonight.com/developers
 Not affiliated with Bravo, NBCUniversal or Peacock.
