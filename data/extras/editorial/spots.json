@@ -1,6 +1,6 @@
 {
  "about": "Hand-owned. Bravo Spots (/extras/spots/): real places tied to Bravo shows that fans can visit. extras/make.py writes extras/data/spots.json from it. Public businesses and landmarks only: never a home or private address (a rented season house is a town-level pin with no street). status: open, closed (with the year when a source gives it) or unknown (we could not confirm it is still open). confidence: confirmed = a source states the Bravo link; reported = only a tabloid or fan source does. lat/lng are approximate; the page's Directions link searches the name and address. Hooks are original text. First researched Dec 25, 2026 from web search results.",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "spots": [
   {
    "id": "sur-restaurant-and-lounge",
@@ -155,15 +155,16 @@
    "lat": 34.0723,
    "lng": -118.3652,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2017,
    "confidence": "confirmed",
    "sources": [
     "https://www.nbclosangeles.com/news/local/real-housewives-star-lisa-vanderpump-opens-dog-rescue-center-in-west-hollywood/31866/?amp=1",
     "https://dogtrekker.com/directories/vanderpump-dog-foundation/",
-    "https://www.petfinder.com/member/us/ca/los-angeles/vanderpump-dogs-ca2597"
+    "https://www.petfinder.com/member/us/ca/los-angeles/vanderpump-dogs-ca2597",
+    "https://www.vanderpumpdogs.org/rescue-center"
    ],
-   "checked": "Listings (Petfinder, DogTrekker, MapQuest) still show the 3rd St address; no dated 2025-26 status found."
+   "checked": "2026-12-26 check: The foundation site lists the rescue center at 8134 W 3rd St with daily hours; no closure reported."
   },
   {
    "id": "something-about-her",
@@ -259,7 +260,7 @@
     "https://www.tmz.com/2025/07/26/jax-taylor-stepping-away-from-los-angeles-bar/",
     "https://ca.news.yahoo.com/visited-jax-taylor-brittany-cartwrights-220108227.html"
    ],
-   "checked": "TMZ July 26, 2025: Jax exited and signage came down; reports conflict on whether the sign returned. Current operation unconfirmed."
+   "checked": "TMZ July 26, 2025: Jax exited and signage came down; reports conflict on whether the sign returned. Current operation unconfirmed. 2026-12-26 check: TMZ (July 2025) said the bar would carry on under a new name after Jax left; no new name or 2026 status found."
   },
   {
    "id": "kentucky-castle",
@@ -432,14 +433,15 @@
    "lat": 38.9608,
    "lng": -119.942,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2024,
    "confidence": "confirmed",
    "sources": [
     "https://mynews4.com/news/local/lisa-vanderpump-opens-wolf-by-vanderpump-in-south-lake-tahoe",
-    "https://lasvegassun.com/news/2024/apr/22/reality-tv-star-unveils-swanky-restaurant-with-lon/"
+    "https://lasvegassun.com/news/2024/apr/22/reality-tv-star-unveils-swanky-restaurant-with-lon/",
+    "https://www.opentable.com/r/wolf-by-vanderpump-harveys-lake-tahoe-stateline"
    ],
-   "checked": "Opened April 18, 2024; no 2026-dated status found (still described as operating in late-2025 Scottsdale coverage)."
+   "checked": "2026-12-26 check: OpenTable still takes bookings at Harveys; no closure reported since the April 2024 opening."
   },
   {
    "id": "wolf-by-vanderpump-scottsdale",
@@ -546,13 +548,13 @@
    "lat": 52.087,
    "lng": -0.722,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
     "https://www.disneyplus.com/explore/articles/vanderpump-villa-season-3",
     "https://www.aol.com/articles/vanderpump-villa-season-3-bringing-212134679.html"
    ],
-   "checked": "Disney+ explainer names Rosecroft Park, Buckinghamshire; real estate name not public, so listed at town level only."
+   "checked": "2026-12-26 check: Town-level pin for a private rental; a town has no opening hours, so it is shown like the other town pins."
   },
   {
    "id": "craigs",
@@ -705,7 +707,7 @@
     "https://www.palmspringslife.com/kyle-richard-palm-desert/",
     "https://www.bravotv.com/the-real-housewives-of-beverly-hills/style-living/kyle-richards-opens-new-store-in-palm-desert"
    ],
-   "checked": "Opened late 2021 (Palm Springs Life); no 2025-26 status found."
+   "checked": "Opened late 2021 (Palm Springs Life); no 2025-26 status found. 2026-12-26 check: No closure reported, but no dated sign of it after the opening coverage either."
   },
   {
    "id": "sutton",
@@ -787,12 +789,12 @@
    "lat": 33.7307,
    "lng": -117.9955,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://bravotv.com/the-daily-dish/paul-nassif-flecha-cantina-restaurant-with-mark-wahlberg"
    ],
-   "checked": "Bravo opening coverage; listings show hours but no dated 2025-26 status."
+   "checked": "2026-12-26 check: Diner reviews run to Dec 2025 and no closure is reported (one map listing says closed, likely stale)."
   },
   {
    "id": "cut-fitness",
@@ -907,12 +909,13 @@
    "lat": 33.642,
    "lng": -117.599,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://patch.com/california/ranchosantamargarita/patch-picks-top-places-to-spot-the-real-housewives-of927923b89b"
+    "https://patch.com/california/ranchosantamargarita/patch-picks-top-places-to-spot-the-real-housewives-of927923b89b",
+    "https://www.opentable.com/r/hannas-prime-steak-rancho-santa-margarita"
    ],
-   "checked": "Only an old (season 6 era) Patch article; current status unknown."
+   "checked": "2026-12-26 check: Now styled Hanna's Prime Steak; OpenTable takes bookings and reviews run to Nov 2025."
   },
   {
    "id": "olivers-trattoria",
@@ -1161,14 +1164,16 @@
    "lat": 40.9913,
    "lng": -74.0326,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.bravotv.com/the-daily-dish/gia-giudice-teresa-giudice-announce-new-restaurant-il-vero-for-spring-2026-details",
     "https://www.bravotv.com/the-daily-dish/gia-giudice-teresa-giudice-il-vero-restaurant-opening-party-guests-photos-september-2026",
-    "https://jerseydigs.com/gia-guidice-restaurant/"
+    "https://jerseydigs.com/gia-guidice-restaurant/",
+    "https://njmonthly.com/articles/eat-drink/bravo-star-gia-giudice-debuts-italian-restaurant-il-vero/"
    ],
-   "checked": "2026-12-25 check: Latest source (Bravo, Sept 2026): pre-opening party held, official opening date not yet announced. A Patch headline says it got an opening date but the date was not visible. Re-check before marking open."
+   "checked": "2026-12-26 check: NJ Monthly reports Gia has opened Il Vero (opening night was set for fall 2026, after the September party).",
+   "opened": 2026
   },
   {
    "id": "the-brownstone",
@@ -1281,7 +1286,7 @@
     "https://dailyvoice.com/new-jersey/ridgefieldpark/business/burger-boss-a-mob-themed-eatery-to-take-shot-at-wood-ridge-spot/674470/",
     "https://bravotv.com/the-daily-dish/rachel-fuda-husband-business"
    ],
-   "checked": "2026-12-25 check: Daily Voice (undated) names co-owners Rachel Del Vescovo and John Fuda and says the opening was pending; no proof it opened or is open now."
+   "checked": "2026-12-25 check: Daily Voice (undated) names co-owners Rachel Del Vescovo and John Fuda and says the opening was pending; no proof it opened or is open now. 2026-12-26 check: Only the pre-opening Daily Voice story found; no sign it opened or closed."
   },
   {
    "id": "posche",
@@ -1310,7 +1315,7 @@
     "https://www.bravotv.com/the-daily-dish/siggy-flickers-daughter-in-posche-fashion-show-photos",
     "https://www.hobokengirl.com/rhonj-star-kim-depaola-shares-details-about-her-posche-by-kim-d-fashion-show-in-bayonne/"
    ],
-   "checked": "2026-12-25 check: MapQuest shows it open but undated; no 2025-26 source found."
+   "checked": "2026-12-25 check: MapQuest shows it open but undated; no 2025-26 source found. 2026-12-26 check: Only undated listings found."
   },
   {
    "id": "lu-nello",
@@ -1562,14 +1567,15 @@
    "lat": 40.7398,
    "lng": -74.0082,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2004,
    "confidence": "confirmed",
    "sources": [
     "https://www.bravotv.com/the-real-housewives-of-new-york-city/season-2/blogs/kelly-killoren-bensimon/pure-drama",
-    "https://www.bustle.com/articles/190214-a-real-housewives-of-new-york-city-location-guide-only-the-most-passionate-fans-will-appreciate"
+    "https://www.bustle.com/articles/190214-a-real-housewives-of-new-york-city-location-guide-only-the-most-passionate-fans-will-appreciate",
+    "https://meatpacking-district.com/collection/2021-memorial-day-in-mtpk/brass-monkey"
    ],
-   "checked": "2026-12-25 check: Listings conflict (one MapQuest copy says closed); a review dated Jan 2026 exists. No closure news found."
+   "checked": "2026-12-26 check: Its own site and the Meatpacking District BID list current hours; reviews run to Oct 2025."
   },
   {
    "id": "the-regency",
@@ -1687,7 +1693,7 @@
     "https://www.bravotv.com/the-daily-dish/ramona-singer-opens-up-about-her-single-life",
     "https://www.timeout.com/newyork/restaurants/aoa-bar-and-grill"
    ],
-   "checked": "2026-12-25 check: OpenTable still lists it but newest review seen is June 2022; no closure report found. Treat as likely closed until checked."
+   "checked": "2026-12-25 check: OpenTable still lists it but newest review seen is June 2022; no closure report found. Treat as likely closed until checked. 2026-12-26 check: No closure reported, but the newest dated review found is from 2020."
   },
   {
    "id": "zarin-fabrics",
@@ -1710,7 +1716,7 @@
    "lat": 40.7176,
    "lng": -73.9909,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 1936,
    "confidence": "confirmed",
    "sources": [
@@ -1718,7 +1724,7 @@
     "https://therealdeal.com/new-york/2011/01/04/real-housewives-of-new-york-city-jill-zarin-looks-to-lease-out-part-of-grand-street-store-space-for-zarin-fabrics/",
     "https://www.timeout.com/newyork/shopping/zarin-fabrics-home-furnishings"
    ],
-   "checked": "2026-12-25 check: No 2025-26 source found; a later fire closed some departments temporarily. Run by David Zarin since 2007; Jill's own role was brief."
+   "checked": "2026-12-26 check: Reviews dated 2025 and its own site; family-run on Orchard St since 1936."
   },
   {
    "id": "rebecca-minkoff-soho-flagship",
@@ -1747,7 +1753,7 @@
     "https://businesswire.com/news/home/20141119006724/en/Rebecca-Minkoff-Unveils-First-Flagship-Store-and-Introduces-Immersive-Retail-Experience-for-Next-Generation-Shoppers",
     "https://en.wikipedia.org/wiki/Rebecca_Minkoff_(company)"
    ],
-   "checked": "2026-12-25 check: No current source on whether the store is still open. Minkoff was a friend (not full Housewife) in Season 15 and left in 2025."
+   "checked": "2026-12-25 check: No current source on whether the store is still open. Minkoff was a friend (not full Housewife) in Season 15 and left in 2025. 2026-12-26 check: No closure reported; the brand was sold to Republic Brands in 2026 and no store news followed."
   },
   {
    "id": "soft-bar-caf",
@@ -1834,14 +1840,14 @@
    "lat": 40.8848,
    "lng": -72.3896,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2010,
    "confidence": "confirmed",
    "sources": [
     "https://www.easthamptonstar.com/archive/keeping-it-unreal-montauk",
     "https://en.wikipedia.org/wiki/Zach_Erdem"
    ],
-   "checked": "2026-12-25 check: Newest status info found is 2023 (owner Zach Erdem expanding); no closure news."
+   "checked": "2026-12-26 check: Listed in 2026 Southampton guides and hosted a Labor Day 2026 party."
   },
   {
    "id": "summer-house-water-mill",
@@ -1869,13 +1875,13 @@
    "lat": 40.9176,
    "lng": -72.3615,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.bravotv.com/the-daily-dish/where-is-summer-house-filmed",
     "https://www.easthamptonstar.com/archive/summer-house-moves-west"
    ],
-   "checked": "2026-12-25 check: Town-level only; houses are private rentals."
+   "checked": "2026-12-26 check: Town-level pin for a private rental; a town has no opening hours, so it is shown like the other town pins."
   },
   {
    "id": "summer-house-amagansett",
@@ -1899,13 +1905,13 @@
    "lat": 40.995,
    "lng": -72.095,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.easthamptonstar.com/archive/keeping-it-unreal-montauk",
     "https://www.danspapers.com/2016/06/bravo-begins-filming-summer-house-reality-tv-show-in-montauk"
    ],
-   "checked": "2026-12-25 check: Town-level only."
+   "checked": "2026-12-26 check: Town-level pin for a private rental; a town has no opening hours, so it is shown like the other town pins."
   },
   {
    "id": "winter-house-stowe",
@@ -1934,13 +1940,13 @@
    "lat": 44.4654,
    "lng": -72.6874,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.mynbc5.com/article/new-reality-show-set-to-boost-tourism-in-stowe/37995501",
     "https://en.wikipedia.org/wiki/Winter_House_(TV_series)"
    ],
-   "checked": "2026-12-25 check: Town-level only. Show paused Feb 2024 with no Season 4."
+   "checked": "2026-12-26 check: Town-level pin for a private rental; a town has no opening hours, so it is shown like the other town pins."
   },
   {
    "id": "winter-house-steamboat-springs",
@@ -1967,13 +1973,13 @@
    "lat": 40.485,
    "lng": -106.8317,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://en.wikipedia.org/wiki/Winter_House_(TV_series)",
     "https://www.distractify.com/p/where-is-winter-house-filmed"
    ],
-   "checked": "2026-12-25 check: Town-level only."
+   "checked": "2026-12-26 check: Town-level pin for a private rental; a town has no opening hours, so it is shown like the other town pins."
   },
   {
    "id": "smugglers-notch-resort",
@@ -2061,12 +2067,13 @@
    "lat": 40.4862,
    "lng": -106.8329,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://newcountry991.com/reality-tv-show-filming-third-season-in-steamboat-springs-colorado/"
+    "https://newcountry991.com/reality-tv-show-filming-third-season-in-steamboat-springs-colorado/",
+    "https://www.steamboatchamber.com/listing/oneils-tavern-%26-grill/4845/"
    ],
-   "checked": "2026-12-25 check: Reported resident sighting via regional radio site; no current-status source."
+   "checked": "2026-12-26 check: Steamboat Chamber listing and fall 2025 reviews; no closure reported."
   },
   {
    "id": "timber-and-torch",
@@ -2091,13 +2098,14 @@
    "lat": 40.4575,
    "lng": -106.8045,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
     "https://newcountry991.com/reality-tv-show-filming-third-season-in-steamboat-springs-colorado/",
-    "https://kekbfm.com/steamboat-springs-colorado-reality-show/"
+    "https://kekbfm.com/steamboat-springs-colorado-reality-show/",
+    "https://www.opentable.com/r/timber-and-torch-steamboat-springs"
    ],
-   "checked": "2026-12-25 check: Reported sighting only; address sources disagree (Village Inn Ct vs Mt Werner Cir)."
+   "checked": "2026-12-26 check: OpenTable still takes bookings at the base area; no closure reported."
   },
   {
    "id": "pizza-mamma",
@@ -2214,7 +2222,7 @@
     "https://www.golocalprov.com/news/exclusive-photos-of-scenes-of-real-housewives-of-ri",
     "https://reviews.birdeye.com/the-diamond-bar-169782655462824"
    ],
-   "checked": "2026-12-25 check: Reported filming sighting; address from an unclaimed listing."
+   "checked": "2026-12-25 check: Reported filming sighting; address from an unclaimed listing. 2026-12-26 check: GoLocal Prov photographed the cast filming here; no dated sign it is open now."
   },
   {
    "id": "water-street-kitchen-and-bar",
@@ -2307,7 +2315,7 @@
     "rhoa"
    ],
    "scene": "Kandi's flagship soul-food spot and home base of the Bravo spinoff 'Kandi & The Gang'.",
-   "hook": "Kandi's mom and aunties run the menu here, and the fried chicken comes with a side of RHOA lore.",
+   "hook": "Kandi's mom and aunties ran the menu at the flagship, and the fried chicken came with a side of RHOA lore.",
    "city": "Atlanta",
    "region": "GA",
    "country": "USA",
@@ -2316,15 +2324,16 @@
    "lat": 33.7491,
    "lng": -84.4004,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2017,
    "confidence": "confirmed",
    "sources": [
     "https://www.ajc.com/entertainment/dining/review-old-lady-gang-brings-rhoa-star-family-castleberry-hill/LbXL54wTSFbWubCf2cGZRP",
     "https://www.bravotv.com/the-daily-dish/todd-tucker-old-lady-gang-olg-restaurant-news-announcement-december-2025",
-    "https://www.bravotv.com/eat-drink-love/the-feast/kandi-burruss-old-lady-gang-restaurant-closed"
+    "https://www.bravotv.com/eat-drink-love/the-feast/kandi-burruss-old-lady-gang-restaurant-closed",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-explained-why-she-closed-old-lady-gang-restaurant"
    ],
-   "checked": "Bravo Dec 2025: Todd Tucker says the restaurant will be revamped in 2026; an earlier Bravo piece reported a temporary closure for a refresh; map listings conflict. No 2026 confirmation it is serving."
+   "checked": "2026-12-26 check: Bravo, Dec 13 2026: Kandi confirmed the last Old Lady Gang closed after her divorce; this original location had closed before that."
   },
   {
    "id": "old-lady-gang-east-point",
@@ -2338,7 +2347,7 @@
    "shows": [
     "rhoa"
    ],
-   "hook": "The second OLG outpost, for when the Castleberry Hill line is out the door.",
+   "hook": "The second OLG outpost, and the last one still serving before the brand closed in 2026.",
    "city": "East Point",
    "region": "GA",
    "country": "USA",
@@ -2347,15 +2356,17 @@
    "lat": 33.6577,
    "lng": -84.5024,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2018,
    "confidence": "confirmed",
    "sources": [
     "https://www.ajc.com/blog/radiotvtalk/kandi-burruss-opens-second-olg-restaurant-camp-creek-area/7PutsaZYPwo098gzfLLlRK",
     "https://www.mallsinamerica.com/georgia/camp-creek-marketplace/old-lady-gang",
-    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025"
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-explained-why-she-closed-old-lady-gang-restaurant"
    ],
-   "checked": "Bravo April 2025 still lists an East Point location; no 2026 source found."
+   "checked": "2026-12-26 check: Bravo, Dec 13 2026: Kandi confirmed the last Old Lady Gang location (reported as Camp Creek) is closed.",
+   "closed": 2026
   },
   {
    "id": "old-lady-gang-atlanta",
@@ -2369,7 +2380,7 @@
    "shows": [
     "rhoa"
    ],
-   "hook": "Hawks game plus Kandi's wings: the most Atlanta night out possible.",
+   "hook": "Hawks game plus Kandi's wings, back when OLG had a stand inside the arena.",
    "city": "Atlanta",
    "region": "GA",
    "country": "USA",
@@ -2378,13 +2389,14 @@
    "lat": 33.7573,
    "lng": -84.3963,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "confirmed",
    "sources": [
     "https://essence.com/entertainment/kandi-burruss-just-philips-arena-restaurant",
-    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025"
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-restaurants-old-lady-gang-updates-april-2025",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-explained-why-she-closed-old-lady-gang-restaurant"
    ],
-   "checked": "Bravo April 2025 lists the arena location; ticketed venue, no 2026 source found."
+   "checked": "2026-12-26 check: Bravo, Dec 13 2026: Kandi says every Old Lady Gang is now closed, so the arena stand is gone too."
   },
   {
    "id": "blaze-steak-and-seafood",
@@ -2398,7 +2410,7 @@
    "shows": [
     "rhoa"
    ],
-   "hook": "Named after Kandi and Todd's daughter, this steakhouse is the grown-up sibling to OLG.",
+   "hook": "Named after Kandi and Todd's daughter, this steakhouse was the grown-up sibling to OLG.",
    "city": "Atlanta",
    "region": "GA",
    "country": "USA",
@@ -2407,15 +2419,16 @@
    "lat": 33.7246,
    "lng": -84.5048,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2020,
    "confidence": "confirmed",
    "sources": [
     "https://www.theinfatuation.com/atlanta/reviews/blaze-steak-and-seafood",
     "https://www.essence.com/love/kandi-burruss-todd-tucker-blaze-restaurant",
-    "https://www.bravotv.com/the-daily-dish/kandi-burruss-todd-tuckers-restaurant-update-daughter-blaze-update"
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-todd-tuckers-restaurant-update-daughter-blaze-update",
+    "https://www.bravotv.com/the-daily-dish/kandi-burruss-explained-why-she-closed-old-lady-gang-restaurant"
    ],
-   "checked": "Opened Nov 2020; briefly closed after a May 2021 inspection then reopened; a landlord rent suit was later reported. No 2025-2026 status found."
+   "checked": "2026-12-26 check: Bravo, Dec 13 2026, says Blaze also appears to be closed; map listings mark it permanently closed. A March 2025 rent suit was reported."
   },
   {
    "id": "tags-boutique",
@@ -2435,14 +2448,16 @@
    "lat": 33.884,
    "lng": -84.5144,
    "precision": "town",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2009,
    "confidence": "confirmed",
    "sources": [
     "https://ajc.com/blog/radiotvtalk/how-kandi-burruss-tags-boutique-doing/HhzIBwfy6H5RmUUqRjc6QP",
-    "https://www.essence.com/news/kandi-burrus-to-open-atl-boutique/?amp=1"
+    "https://www.essence.com/news/kandi-burrus-to-open-atl-boutique/?amp=1",
+    "https://www.ajc.com/life/radiotvtalk-blog/nene-leakes-swagg-boutique-at-sugarloaf-mills-shutting-down/3SO23BTDMZDNFFS376GNDVGB5U"
    ],
-   "checked": "Only 2009-2010 coverage found; almost certainly no longer operating but no source states a closing date."
+   "checked": "2026-12-26 check: AJC: TAGS left Smyrna, moving to Buckhead in 2012 and later Castleberry Hill. The Smyrna store is gone; no current TAGS store found.",
+   "closed": 2012
   },
   {
    "id": "bar-one",
@@ -2502,7 +2517,7 @@
     "https://www.essence.com/news/real-housewives-of-atlanta-cynthia-bailey-launch-fashion-school",
     "https://patch.com/georgia/eastatlanta/matador-mexican-cantina-closed-in-glenwood-park"
    ],
-   "checked": "Opened July 2011; a brief Memorial Dr move was shut down; no recent status found."
+   "checked": "Opened July 2011; a brief Memorial Dr move was shut down; no recent status found. 2026-12-26 check: Bravo's bio still names the school; no dated sign it is running now."
   },
   {
    "id": "kenya-moore-hair-spa",
@@ -2554,14 +2569,15 @@
    "lat": 34.0029,
    "lng": -84.1446,
    "precision": "town",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2020,
    "confidence": "confirmed",
    "sources": [
     "https://blackenterprise.com/this-was-for-us-to-do-together-nene-leakes-seeks-buyers-for-atlanta-lounge-after-sons-stroke/",
     "https://atlantablackstar.com/?p=557838"
    ],
-   "checked": "2023: NeNe said she planned to sell after Brentt's stroke; AJC says she ran it until late (year unclear). No confirmed sale or closing date."
+   "checked": "2026-12-26 check: Black Enterprise says NeNe closed the lounge in 2023 after Brentt fell ill; AJC says she ran it from 2020 until late that year.",
+   "closed": 2023
   },
   {
    "id": "swagg-boutique",
@@ -2816,7 +2832,7 @@
     "https://www.bravotv.com/people/jacqueline-walters",
     "https://entertainmentnow.com/bravo/dr-jackie-shows-workout-routine/"
    ],
-   "checked": "Bravo bio says she co-founded WOW Medi Spa; one source places it in Duluth. No address or current status found."
+   "checked": "Bravo bio says she co-founded WOW Medi Spa; one source places it in Duluth. No address or current status found. 2026-12-26 check: Now listed as WOW Aesthetics at 3630 Savannah Pl Dr, Duluth; listings are undated."
   },
   {
    "id": "wolf-mountain-vineyards",
@@ -2922,7 +2938,7 @@
     "sc"
    ],
    "scene": "Shep's beloved dive (famous for hot dogs) shows up across early seasons; the original Hanover St bar closed and it relocated in 2023.",
-   "hook": "Not a hotel, but a hot dog bar Shep calls his favorite in history.",
+   "hook": "Not a hotel, but the hot dog bar Shep called his favorite in history.",
    "city": "Charleston",
    "region": "SC",
    "country": "USA",
@@ -2931,14 +2947,14 @@
    "lat": 32.7955,
    "lng": -79.9387,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2023,
    "confidence": "confirmed",
    "sources": [
     "https://www.postandcourier.com/food/southern-charm-stars-bar-palace-hotel-opens-with-new-location-same-top-notch-hot-dogs/article_d204f37e-c28c-11ed-bb19-9b08cf5c1957.html",
     "https://www.bravotv.com/the-daily-dish/what-does-shep-rose-do-for-a-living"
    ],
-   "checked": "Post and Courier 2023: reopened at 525 Meeting St; Bravo profile calls it 'now-closed' (undated). Status and Shep's current stake unclear."
+   "checked": "2026-12-26 check: Bravo, Mar 2025, calls it the now-closed Palace Hotel (after its 2023 move to Meeting St)."
   },
   {
    "id": "the-commodore",
@@ -2965,7 +2981,7 @@
     "https://www.bravotv.com/the-daily-dish/what-does-shep-rose-do-for-a-living",
     "https://www.bravotv.com/the-daily-dish/southern-charm-shep-rose-injures-knee-mechanical-bull"
    ],
-   "checked": "Bravo names Shep as co-owner (undated); listing reviews run to mid-2025 but don't confirm ownership. Street address from general knowledge, verify."
+   "checked": "Bravo names Shep as co-owner (undated); listing reviews run to mid-2025 but don't confirm ownership. Street address from general knowledge, verify. 2026-12-26 check: Bravo (Mar 2025) says Shep has a stake; no sign of it after mid-2025."
   },
   {
    "id": "the-alley",
@@ -3106,14 +3122,15 @@
    "lat": 32.7908,
    "lng": -79.9422,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2018,
    "confidence": "confirmed",
    "sources": [
     "https://prnewswire.com/news-releases/charlestons-bourbon-n-bubbles-announces-grand-opening-this-thursday-november-29th-300755259.html",
-    "https://www.bravotv.com/the-daily-dish/leva-shares-four-restaurants-with-her-husbandbusiness-partner"
+    "https://www.bravotv.com/the-daily-dish/leva-shares-four-restaurants-with-her-husbandbusiness-partner",
+    "https://whiskyadvocate.com/bourbon-n-bubbles-charleston-for-whisky-lovers"
    ],
-   "checked": "Opened Nov 2018; Bravo (c. 2023) lists it among the Bonapartes' current spots; no 2025-2026 source."
+   "checked": "2026-12-26 check: Whisky Advocate wrote it up as open in Dec 2025; no closure reported."
   },
   {
    "id": "lamars-sporting-club",
@@ -3136,14 +3153,15 @@
    "lat": 32.7905,
    "lng": -79.942,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "opened": 2023,
    "confidence": "confirmed",
    "sources": [
     "https://www.postandcourier.com/food/lamars-sporting-club-open-downtown-charleston-sc/article_5de44d28-5251-11ee-bd0c-b7e6eea427cb.html",
-    "https://www.bravotv.com/southern-charm/style-living/leva-bonaparte-celebrates-the-lamars-sporting-club-launch"
+    "https://www.bravotv.com/southern-charm/style-living/leva-bonaparte-celebrates-the-lamars-sporting-club-launch",
+    "https://online.charlestoncvb.com/visitors-guide-2026/258/"
    ],
-   "checked": "Opened Aug 25, 2023 in the former 1st Place sports pub on King St; no 2025-2026 status found. Exact address not confirmed."
+   "checked": "2026-12-26 check: Listed in the official Explore Charleston 2026 visitors guide at 570 King St, next to Bourbon N' Bubbles."
   },
   {
    "id": "home-team-bbq",
@@ -3292,7 +3310,7 @@
     "https://www.mymcmedia.org/?p=16782",
     "https://bethesdamagazine.com/2025/04/14/the-real-housewives-of-potomac-spots/"
    ],
-   "checked": "Montgomery Community Media 2020 and Bethesda Magazine 2025 cite filming; current status not confirmed. Address from general knowledge, verify."
+   "checked": "Montgomery Community Media 2020 and Bethesda Magazine 2025 cite filming; current status not confirmed. Address from general knowledge, verify. 2026-12-26 check: Newest dated review is Sept 2025; no closure reported."
   },
   {
    "id": "mix-bar-and-grille",
@@ -3315,12 +3333,13 @@
    "lat": 39.0167,
    "lng": -77.2082,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "reported",
    "sources": [
-    "https://thecinemaholic.com/where-is-the-real-housewives-of-potomac-filmed"
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-potomac-filmed",
+    "https://www.storereporter.com/mix-bar-and-grille-closes-in-potomac-village/"
    ],
-   "checked": "Fan filming guide only; status not confirmed."
+   "checked": "2026-12-26 check: OpenTable marks it permanently closed and a local report covers the closing (year not given)."
   },
   {
    "id": "community",
@@ -3342,12 +3361,13 @@
    "lat": 38.9883,
    "lng": -77.0985,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "confirmed",
    "sources": [
-    "https://bethesdamagazine.com/2017/10/06/real-housewives-of-potomac-films-in-bethesda/"
+    "https://bethesdamagazine.com/2017/10/06/real-housewives-of-potomac-films-in-bethesda/",
+    "https://mocoshow.com/?p=99223"
    ],
-   "checked": "Bethesda Magazine Oct 2017; no current status found."
+   "checked": "2026-12-26 check: Its Norfolk Ave space became Anthony's Coal Fired Pizza in January 2020 (MoCo Show), so Community closed by then."
   },
   {
    "id": "k-stewart-beauty-and-wellness",
@@ -3397,13 +3417,14 @@
    "lat": 33.7034,
    "lng": -84.094,
    "precision": "town",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "confirmed",
    "sources": [
     "https://www.wsbtv.com/news/local/teen-daughters-of-real-housewives-star-apparently-now-own-restaurant/999178926/",
-    "https://www.bravotv.com/the-real-housewives-of-potomac/the-feast/gizelle-bryants-daughter-have-restaurant-arizonas-see-the-menu"
+    "https://www.bravotv.com/the-real-housewives-of-potomac/the-feast/gizelle-bryants-daughter-have-restaurant-arizonas-see-the-menu",
+    "https://lv.foursquare.com/v/arizonas/4af76e88f964a520400922e3"
    ],
-   "checked": "2019 coverage of the relaunch; no recent status found."
+   "checked": "2026-12-26 check: Foursquare marks it Now Closed and a Roadtrippers listing says closed permanently (date not given)."
   },
   {
    "id": "bar-one-baltimore",
@@ -3608,7 +3629,7 @@
     "https://www.miaminewtimes.com/food-drink/real-housewives-of-atlantas-peter-thomas-opening-miami-beach-restaurant-11238420/",
     "https://www.narcity.com/miami/the-real-housewives-of-potomac-cast-went-to-these-5-miami-spots-heres-how-much-they-cost"
    ],
-   "checked": "Soft-opened Jan 2019; no 2025-2026 status found."
+   "checked": "Soft-opened Jan 2019; no 2025-2026 status found. 2026-12-26 check: Bravo (undated) says Peter still owns it; no dated sign it is open now."
   },
   {
    "id": "shoma-bazaar",
@@ -3630,7 +3651,7 @@
    "lat": 25.8105,
    "lng": -80.3462,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2022,
    "confidence": "confirmed",
    "sources": [
@@ -3638,7 +3659,7 @@
     "https://www.miaminewtimes.com/restaurants/shoma-bazaar-to-open-second-food-hall-location-in-hialeah-17040965",
     "https://therealdeal.com/miami/2022/03/23/stephanie-shojaee-promoted-to-shoma-group-president"
    ],
-   "checked": "Opened March 2022 (Time Out); 2022-2023 coverage only. Sources confirm Shojaee ownership; her RHOM casting is from the task list, not these sources."
+   "checked": "2026-12-26 check: Reviews run to late 2025 and the owners are opening a second hall in Hialeah."
   },
   {
    "id": "stephan-pyles",
@@ -3719,18 +3740,19 @@
    "region": "TX",
    "country": "USA",
    "neighborhood": "Highland Park Village",
-   "address": "31 Highland Park Village",
+   "address": "87 Highland Park Village",
    "lat": 32.835,
    "lng": -96.806,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2011,
    "confidence": "confirmed",
    "sources": [
     "https://www.dallasobserver.com/?p=40572081",
-    "https://hpvillage.com/?p=10437"
+    "https://hpvillage.com/?p=10437",
+    "https://www.opentable.com/r/bistro-31-dallas"
    ],
-   "checked": "Dallas Observer recap; no 2025-2026 status found."
+   "checked": "2026-12-26 check: OpenTable reviews run to April 2026. Address corrected to 87 Highland Park Village (OpenTable)."
   },
   {
    "id": "bistecca",
@@ -3753,13 +3775,14 @@
    "lat": 33.0718,
    "lng": -97.044,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.dallasobserver.com/?p=40572081",
-    "https://opentable.fr/bistecca-an-italian-steakhouse-formerly-the-grotto"
+    "https://opentable.fr/bistecca-an-italian-steakhouse-formerly-the-grotto",
+    "https://communityimpact.com/flower-mound-highland-village-argyle/dining/bistecca-celebrates-30-years-in-highland-village/"
    ],
-   "checked": "OpenTable listing active (undated). Observer says Flower Mound; listing address is Highland Village (adjacent)."
+   "checked": "2026-12-26 check: OpenTable takes bookings, reviews run to Nov 2025, and it marked 30 years in 2024 (Community Impact)."
   },
   {
    "id": "beauty-lab-laser",
@@ -3845,7 +3868,7 @@
     "https://www.parkcitymag.com/style-and-shopping/2020/12/reality-star-meredith-marks-on-her-real-life-in-park-city",
     "https://www.mountainluxury.com/park-city-ut/shopping/boutique-retail/"
    ],
-   "checked": "Dec 2026 web search; Address from Park City Magazine (Dec 2020); Mountain Luxury directory (undated) still lists it. No 2025-26 confirmation found."
+   "checked": "Dec 2026 web search; Address from Park City Magazine (Dec 2020); Mountain Luxury directory (undated) still lists it. No 2025-26 confirmation found. 2026-12-26 check: A Park City shopping directory still lists the Main Street boutique (undated)."
   },
   {
    "id": "silver",
@@ -3902,7 +3925,7 @@
     "https://www.bravotv.com/the-daily-dish/angie-katsanevas-shawn-trujillo-lunatic-fringe-salon-business-updates-september-2026",
     "https://www.hair.com/salon-spotlight-lunatic-fringe.html"
    ],
-   "checked": "Dec 2026 web search; Bravo (Sept 2026) says the Utah salons operate; this branch's own status not separately confirmed. Angie says she owns three salons, the rest are franchises; which three is not stated."
+   "checked": "Dec 2026 web search; Bravo (Sept 2026) says the Utah salons operate; this branch's own status not separately confirmed. Angie says she owns three salons, the rest are franchises; which three is not stated. 2026-12-26 check: Listings are undated."
   },
   {
    "id": "lunatic-fringe-salt-lake-city",
@@ -3930,7 +3953,7 @@
     "https://www.bravotv.com/the-daily-dish/angie-katsanevas-shawn-trujillo-lunatic-fringe-salon-business-updates-september-2026",
     "https://local.demandforce.com/b/lunatic-fringe-salon-sugarhouse"
    ],
-   "checked": "Dec 2026 web search; Listing found; whether company-owned or franchise not stated."
+   "checked": "Dec 2026 web search; Listing found; whether company-owned or franchise not stated. 2026-12-26 check: Listings are undated."
   },
   {
    "id": "handle",
@@ -4011,7 +4034,7 @@
    "lat": 40.7625,
    "lng": -111.8963,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2012,
    "confidence": "confirmed",
    "sources": [
@@ -4019,7 +4042,7 @@
     "https://sltrib.com/artsliving/food/2022/09/21/valter-nassi-who-brought-high",
     "https://www.ksl.com/article/28184840"
    ],
-   "checked": "Dec 2026 web search; Valter Nassi died Sept 2022 and staff planned to carry on; no 2025-26 status found."
+   "checked": "2026-12-26 check: Reviews run to Oct 2025; no closure reported."
   },
   {
    "id": "lake-effect",
@@ -4101,7 +4124,7 @@
    "sources": [
     "https://www.visitsaltlake.com/blog/stories/post/walk-in-the-fabulous-footsteps-of-the-real-housewives/"
    ],
-   "checked": "Dec 2026 web search; Visit Salt Lake blog (search snippet only; page could not be fetched). Street address not verified."
+   "checked": "Dec 2026 web search; Visit Salt Lake blog (search snippet only; page could not be fetched). Street address not verified. 2026-12-26 check: Newest reviews found are from 2024."
   },
   {
    "id": "gallery-mar",
@@ -4122,12 +4145,13 @@
    "lat": 40.643,
    "lng": -111.4958,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://thecinemaholic.com/where-is-the-real-housewives-of-salt-lake-city-filmed"
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-salt-lake-city-filmed",
+    "https://gallerymar.com/"
    ],
-   "checked": "Dec 2026 web search; Cinemaholic only; current status not checked."
+   "checked": "2026-12-26 check: Its own site lists 436 Main St and current hours."
   },
   {
    "id": "boneyard-saloon-and-wine-dive",
@@ -4147,12 +4171,13 @@
    "lat": 40.664,
    "lng": -111.501,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/",
+    "https://www.parkcitymag.com/businesses/boneyard-saloon-wine-dive"
    ],
-   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+   "checked": "2026-12-26 check: Park City Magazine listing and reviews from Sept 2025; no closure reported."
   },
   {
    "id": "350-main",
@@ -4172,12 +4197,13 @@
    "lat": 40.6418,
    "lng": -111.4961,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/",
+    "https://www.opentable.com/r/350-main-park-city"
    ],
-   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+   "checked": "2026-12-26 check: OpenTable takes bookings with 2025 reviews."
   },
   {
    "id": "alpine-distilling",
@@ -4202,7 +4228,7 @@
    "sources": [
     "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
    ],
-   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified."
+   "checked": "Dec 2026 web search; TownLift Sept 2024 (search snippet); address from memory of public listings, status not verified. 2026-12-26 check: Listings disagree on the address (350, 364 or 447 Main St)."
   },
   {
    "id": "woodward-park-city",
@@ -4222,12 +4248,13 @@
    "lat": 40.752,
    "lng": -111.576,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/",
+    "https://www.skiutah.com/members/woodward-park-city/snowreport"
    ],
-   "checked": "Dec 2026 web search; TownLift Sept 2024 snippet; status not verified."
+   "checked": "2026-12-26 check: Listed with a 2025/26 winter season by Ski Utah and other ski guides."
   },
   {
    "id": "goldener-hirsch",
@@ -4247,12 +4274,13 @@
    "lat": 40.62,
    "lng": -111.488,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/"
+    "https://townlift.com/2024/09/real-housewives-of-salt-lake-city-season-5-premieres-sept-18/",
+    "https://www.hospitalitynet.org/announcement/41007165/auberge-resorts-collection-welcomes-the-goldener-hirsch-at-legendary-deer-valley-utah"
    ],
-   "checked": "Dec 2026 web search; TownLift Sept 2024 snippet; hotel has been rebuilt/relocated in recent years, so address left out."
+   "checked": "2026-12-26 check: Booking sites list 2026 rates and 2025 guest reviews (Auberge Resorts Collection)."
   },
   {
    "id": "bonneville-salt-flats",
@@ -4301,14 +4329,14 @@
    "lat": 25.206,
    "lng": 55.261,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.citywalk.ae/en/unwind/the-glass-house",
     "https://fresha.com/a/the-glass-house-by-caroline-brooks-dby-dubai-city-walk-building-18-lfbqlpmw",
     "https://www.tvmaze.com/characters/1200315/the-real-housewives-of-dubai-caroline-brooks"
    ],
-   "checked": "Dec 2026 web search; City Walk directory and Fresha list it with hours (undated); no closure report found."
+   "checked": "2026-12-26 check: City Walk's own directory lists the salon with daily hours."
   },
   {
    "id": "gaia",
@@ -4329,12 +4357,13 @@
    "lat": 25.213,
    "lng": 55.281,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai"
+    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai",
+    "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/gaia-1197077"
    ],
-   "checked": "Dec 2026 web search; Bayut blog (search snippet); scene details not found."
+   "checked": "2026-12-26 check: Listed in the current Michelin Guide at Gate Village 4, DIFC."
   },
   {
    "id": "scalini",
@@ -4355,12 +4384,13 @@
    "lat": 25.204,
    "lng": 55.242,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai"
+    "https://www.bayut.com/mybayut/featured-places-real-housewives-dubai",
+    "https://www.thenationalnews.com/lifestyle/food/2026/09/04/uae-restaurants-reopening-dubai-abu-dhabi/"
    ],
-   "checked": "Dec 2026 web search; Bayut blog (search snippet)."
+   "checked": "2026-12-26 check: The National, Sept 2026: Scalini reopened after a renovation."
   },
   {
    "id": "address-sky-view",
@@ -4380,12 +4410,13 @@
    "lat": 25.201,
    "lng": 55.27,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "reported",
    "sources": [
-    "https://thecinemaholic.com/where-is-the-real-housewives-of-dubai-filmed"
+    "https://thecinemaholic.com/where-is-the-real-housewives-of-dubai-filmed",
+    "https://guide.michelin.com/en/hotels-stays/dubai/address-sky-view-14385"
    ],
-   "checked": "Dec 2026 web search; Single source and hedged ('seemingly'); treat as shaky."
+   "checked": "2026-12-26 check: Listed in the Michelin Guide's hotels; a May 2026 listing describes the Sky Bridge open to guests."
   },
   {
    "id": "atlantis-the-palm",
@@ -4439,13 +4470,14 @@
    "lat": 21.78,
    "lng": -72.2,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.wikipedia.org/wiki/The_Real_Housewives_Ultimate_Girls_Trip:_Turks_%26_Caicos",
-    "https://smartertravel.com/create-your-own-real-housewives-ultimate-girls-trip"
+    "https://smartertravel.com/create-your-own-real-housewives-ultimate-girls-trip",
+    "https://www.villasofdistinction.com/villa/turks-caicos/providenciales/triton"
    ],
-   "checked": "Dec 2026 web search; Rentable villa; listed at town level per brief. People list is partial."
+   "checked": "2026-12-26 check: Still bookable through villa agents (Villas of Distinction)."
   },
   {
    "id": "villa-aye",
@@ -4508,13 +4540,14 @@
    "lat": 17.91,
    "lng": -62.82,
    "precision": "town",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://bravotv.com/the-daily-dish/rhugt-rhony-legacy-st-barts-villa-hotels-cost",
-    "https://wimco.com/villa-rentals/caribbean/st-barthelemy/rhugt-season-5"
+    "https://wimco.com/villa-rentals/caribbean/st-barthelemy/rhugt-season-5",
+    "https://wimco.com/villa-rentals/caribbean/st-barthelemy/les-dunes"
    ],
-   "checked": "Dec 2026 web search; Rental villa listed by WIMCO; town level per brief."
+   "checked": "2026-12-26 check: Still bookable; WIMCO lists it as Les Dunes, Saline."
   },
   {
    "id": "marrakech",
@@ -4872,13 +4905,14 @@
    "lat": 34.048,
    "lng": -118.261,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "confirmed",
    "sources": [
     "https://www.bravotv.com/below-deck-sailing-yacht/style-living/chef-marcos-spaziani-shares-an-update-on-his-culinary-career",
-    "https://patch.com/california/los-angeles/marlou-opens-dtla"
+    "https://patch.com/california/los-angeles/marlou-opens-dtla",
+    "https://www.opentable.com/r/marlou-koreatown-los-angeles"
    ],
-   "checked": "Dec 2026 web search; No 2025-26 status found."
+   "checked": "2026-12-26 check: Marlou has left the O Hotel. 2025 listings put O by Marcos Spaziani at 819 S Flower St, so Marcos may still cook here under a new name (not confirmed). The Koreatown Marlou is closed too (OpenTable)."
   },
   {
    "id": "marlou-los-angeles",
@@ -4919,7 +4953,7 @@
    "shows": [
     "bd"
    ],
-   "hook": "Marcos and Louis Huh's global menu inside Beverly Hills' Nerano.",
+   "hook": "Marcos and Louis Huh's global menu upstairs at Beverly Hills' Nerano, until 2025.",
    "city": "Beverly Hills",
    "region": "CA",
    "country": "USA",
@@ -4927,14 +4961,16 @@
    "lat": 34.0663,
    "lng": -118.4085,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "opened": 2023,
    "confidence": "reported",
    "sources": [
     "https://www.realitytea.com/2023/08/21/below-deck-sailing-yacht-chef-marcos-spaziani-opening-new-beverly-hills-restaurant/",
-    "https://whatnowlosangeles.com/marlou-has-hopes-of-expanding/"
+    "https://whatnowlosangeles.com/marlou-has-hopes-of-expanding/",
+    "https://www.gayot.com/restaurants/loumar-nerano-beverly-hills-ca-90212_2la230901-03.html"
    ],
-   "checked": "Dec 2026 web search; Opened Sept 2023 per search summary; current status unknown."
+   "checked": "2026-12-26 check: GAYOT and OpenTable: Lou'Mar closed in April 2025.",
+   "closed": 2025
   },
   {
    "id": "girl-and-the-goat",
@@ -5096,7 +5132,7 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Stephanie_Izard"
    ],
-   "checked": "Dec 2026 web search; Bios mention LA Cabra; 2025-26 status not confirmed."
+   "checked": "Dec 2026 web search; Bios mention LA Cabra; 2025-26 status not confirmed. 2026-12-26 check: Sources disagree: Time Out marks it closed, OpenTable still shows 2025 bookings."
   },
   {
    "id": "valley-goat",
@@ -5240,7 +5276,7 @@
   },
   {
    "id": "the-crack-shack",
-   "name": "The Crack Shack (Mission Hills)",
+   "name": "The Crack Shack (Little Italy)",
    "kind": "restaurant",
    "link": "co-owned",
    "people": [
@@ -5260,9 +5296,11 @@
    "status": "unknown",
    "confidence": "reported",
    "sources": [
-    "https://en.wikipedia.org/wiki/Richard_Blais"
+    "https://en.wikipedia.org/wiki/Richard_Blais",
+    "https://www.afar.com/places/the-crack-shack-san-diego"
    ],
-   "checked": "Dec 2026 web search; Chain listed on Blais's Wikipedia page; his current involvement and this address not verified."
+   "checked": "Dec 2026 web search; Chain listed on Blais's Wikipedia page; his current involvement and this address not verified. 2026-12-26 check: 2266 Kettner Blvd is in Little Italy, the original Crack Shack (opened 2015). No dated 2026 sign found.",
+   "neighborhood": "Little Italy"
   },
   {
    "id": "playa-provisions",
@@ -5307,7 +5345,7 @@
    "city": "Los Angeles",
    "region": "CA",
    "country": "USA",
-   "address": "Runway Playa Vista",
+   "address": "12746 W Jefferson Blvd (Runway Playa Vista)",
    "lat": 33.977,
    "lng": -118.418,
    "precision": "venue",
@@ -5317,7 +5355,7 @@
     "https://www.timeout.com/los-angeles/restaurants/da-kikokiko",
     "https://www.laweekly.com/brooke-williamsons-da-kikokiko-opens-today/"
    ],
-   "checked": "Dec 2026 web search; No 2025-26 confirmation."
+   "checked": "Dec 2026 web search; No 2025-26 confirmation. 2026-12-26 check: No closure reported, but no dated sign since the opening coverage."
   },
   {
    "id": "rose-mary",
@@ -5590,12 +5628,13 @@
    "lat": 40.027,
    "lng": -105.28,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
-    "https://bouldercoloradousa.com/food-and-drink/chef-guides-to-boulder/boulders-top-chef/"
+    "https://bouldercoloradousa.com/food-and-drink/chef-guides-to-boulder/boulders-top-chef/",
+    "https://guide.michelin.com/en/colorado/boulder_1261512/restaurant/santo"
    ],
-   "checked": "Dec 2026 web search; Michelin recommended 2023 per Visit Boulder; address from memory, verify."
+   "checked": "2026-12-26 check: Listed in the current Michelin Guide; reviews run to late 2025."
   },
   {
    "id": "ramen-hood",
@@ -5616,13 +5655,14 @@
    "lat": 34.0507,
    "lng": -118.2489,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2015,
    "confidence": "confirmed",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ilan_Hall"
+    "https://en.wikipedia.org/wiki/Ilan_Hall",
+    "https://grandcentralmarket.com/vendor/ramen-hood/"
    ],
-   "checked": "Dec 2026 web search; Wikipedia lists 2015-present (undated)."
+   "checked": "2026-12-26 check: Grand Central Market's vendor page lists it with hours; reviews run to Dec 2025."
   },
   {
    "id": "the-gorbals",
@@ -5713,14 +5753,14 @@
    "id": "daybird",
    "name": "Daybird",
    "kind": "restaurant",
-   "link": "co-owned",
+   "link": "founded",
    "people": [
     "Mei Lin"
    ],
    "shows": [
     "tc"
    ],
-   "hook": "Season 12 winner Mei Lin's Sichuan hot chicken, numbing and glorious.",
+   "hook": "The Sichuan hot chicken spot Season 12 winner Mei Lin founded: numbing and glorious.",
    "city": "Los Angeles",
    "region": "CA",
    "country": "USA",
@@ -5728,12 +5768,12 @@
    "lat": 34.075,
    "lng": -118.287,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/daybird"
    ],
-   "checked": "Dec 2026 web search; Report (via Eater LA) that Lin stepped away from Daybird and 88 Club; whether Daybird still operates is unclear."
+   "checked": "2026-12-26 check: Reviews run to Jan 2026. Eater LA reported in 2025 that Mei Lin stepped away from Daybird, so it is listed as hers by founding only."
   },
   {
    "id": "laurel",
@@ -5746,7 +5786,7 @@
    "shows": [
     "tc"
    ],
-   "hook": "Season 11 winner Nick Elmi's tiny French-leaning BYOB, Philly's former No. 1.",
+   "hook": "Season 11 winner Nick Elmi's tiny French-leaning BYOB, once Philly's No. 1, closed in 2025.",
    "city": "Philadelphia",
    "region": "PA",
    "country": "USA",
@@ -5755,13 +5795,15 @@
    "lat": 39.929,
    "lng": -75.164,
    "precision": "venue",
-   "status": "unknown",
+   "status": "closed",
    "confidence": "confirmed",
    "sources": [
     "https://inquirer.com/food/restaurants/laurel-restaurant-closing-east-passyunk-20250626.html",
-    "https://fortune.com/longform/philadelphia-restaurants-laurel-nicholas-elmi/"
+    "https://fortune.com/longform/philadelphia-restaurants-laurel-nicholas-elmi/",
+    "https://www.inquirer.com/food/restaurants/laurel-restaurant-east-passyunk-closing-20251119.html"
    ],
-   "checked": "Dec 2026 web search; Inquirer June 2025: planned to close at end of 2025 and look for a Center City site. Final status not confirmed."
+   "checked": "2026-12-26 check: Philadelphia Inquirer: Laurel served its last dinner in late November 2025 when its lease ended.",
+   "closed": 2025
   },
   {
    "id": "sbraga",
@@ -5866,12 +5908,12 @@
    "lat": 31.224,
    "lng": -85.391,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "confidence": "confirmed",
    "sources": [
     "https://en.wikipedia.org/wiki/Kelsey_Barnard_Clark"
    ],
-   "checked": "Dec 2026 web search; MapQuest shows a 'closed' flag with reviews through Nov 2025; unclear if hours or permanent."
+   "checked": "2026-12-26 check: Reviews run to Nov 2025; no closure reported."
   },
   {
    "id": "craft",
@@ -5976,14 +6018,15 @@
    "lat": 40.774,
    "lng": -73.983,
    "precision": "venue",
-   "status": "unknown",
+   "status": "open",
    "opened": 2022,
    "confidence": "confirmed",
    "sources": [
     "https://en.wikipedia.org/wiki/Tatiana_by_Kwame_Onwuachi",
-    "https://restaurantbusinessonline.com/topics/chef-kwame-onwuachi-returns-new-york-city-new-restaurant-tatiana"
+    "https://restaurantbusinessonline.com/topics/chef-kwame-onwuachi-returns-new-york-city-new-restaurant-tatiana",
+    "https://www.ilovetheupperwestside.com/two-upper-west-side-restaurants-named-2026-james-beard-award-semifinalists/"
    ],
-   "checked": "Dec 2026 web search; Opened Nov 2022; 2024 James Beard semifinalist; no 2025-26 source found."
+   "checked": "2026-12-26 check: Lincoln Center lists it with hours, and Kwame was a 2026 James Beard semifinalist for it."
   },
   {
    "id": "kann",
@@ -6148,7 +6191,7 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Edward_Lee_(chef)"
    ],
-   "checked": "Dec 2026 web search; Wikipedia lists it as current (undated); no 2025-26 check."
+   "checked": "Dec 2026 web search; Wikipedia lists it as current (undated); no 2025-26 check. 2026-12-26 check: Wikipedia still lists it among Edward Lee's restaurants; no dated sign found."
   }
  ]
 }
