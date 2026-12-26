@@ -151,7 +151,8 @@ class Starting(Site):
             raw = self.page(f)
             size = len(gzip.compress(raw.encode(), 9))
             self.assertLessEqual(size, output.PAGE_BUDGET, f)
-            self.assertLess(size, 8000, f"{f} is {size} bytes compressed: well inside its budget when this was written, so look at what grew")
+            # /widget grew by its preview of the two widgets on Dec 26, 2026 (D-51): about 1,200 bytes on this fixture day
+            self.assertLess(size, 10000 if f == "widget.html" else 8000, f"{f} is {size} bytes compressed: well inside its budget when this was written, so look at what grew")
             self.assertEqual(output.TITLE.search(raw).group(1).replace("&amp;", "&"), title, f)
             self.assertEqual(raw.count("<title>"), 1, f)
             self.assertLessEqual(len(title), output.TITLE_MAX, f)

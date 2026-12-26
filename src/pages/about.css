@@ -14,3 +14,8 @@ form[name=contact] button:active{transform:scale(.97)}
 #contact .ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-weight:600}
 .sent #contact .ok{display:block}
 .sent form[name=contact]{display:none}
+/* the status-tag key (D-25): the four pills the site uses (DESIGN.md 4.4), each with what it means */
+.key{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--gap2);align-items:baseline;margin:14px 0 0}
+.key>div{display:contents}
+.key dt{margin:0}
+.key dd{margin:0;font-size:15px;color:var(--mute)}
