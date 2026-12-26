@@ -1,0 +1,23 @@
+/* /widget: the preview of the iPhone widget (src/build/wpreview.js). It is a picture of the widget, so its sizes are
+   widget.js's own points and its colours the widget's night sky, the same in light and dark mode: these numbers draw
+   the widget, not the site, and are not spacing tokens. Two changes from widget.js: no word under 11 px, and the dim
+   grey is lifted (#7d7299 to #8d82aa) so the date and the footer pass 4.5:1. Inlined into the page by src/build/pages.js. */
+.wpv{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--gap);margin:0}
+.wpv .note{flex-basis:100%;text-align:center;margin:0}
+.wdg{width:min(100%,338px);min-height:354px;border-radius:24px;padding:16px 16px 14px;background:linear-gradient(#1d0d33,#0b0718);color:#f5f1ff;box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:13px;line-height:1.25;display:flex;flex-direction:column;text-align:left}
+.wdg.md{min-height:158px}
+.wdg p{margin:0}
+.wdg .hd{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;margin-bottom:12px}
+.wdg .hd i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#ff4fae,#ff8a7a 55%,#ffd25a)}
+.wdg .hd em{font-style:normal;color:#ff4fae;margin-left:-3px}
+.wdg .hd span{margin-left:auto;font-size:11px;font-weight:600;color:#4dc9ff}
+.wdg .dl{font-size:11px;font-weight:800;color:#aea3c8;margin:8px 0 5px}
+.wdg .hd+.dl{margin-top:0}
+.wdg .dl.t{color:#4dc9ff}
+.wdg .dl span{font-weight:600;color:#8d82aa;margin-left:7px}
+.wdg .wr{display:flex;align-items:center;gap:4px;height:17px;margin-bottom:4px}
+.wdg .wt{min-width:44px;flex:none;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.wdg .cd{width:42px;height:17px;flex:none;border-radius:5px;display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--c);background:var(--t);margin-right:6px}
+.wdg .wn{min-width:0;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdg .wq{font-size:12px;color:#aea3c8}
+.wdg .ft{margin-top:auto;padding-top:8px;font-size:11px;color:#8d82aa}

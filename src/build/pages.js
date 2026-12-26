@@ -15,7 +15,7 @@
    hostname (checks N06, N07). /me, the 404 page and the beta page are noindex and load no analytics at all, as in v1
    (check N16); their head says so in a robots tag, word for word v1's. */
 const fs = require("fs"), path = require("path");
-const page = require("./page.js"), assets = require("./assets.js");
+const page = require("./page.js"), assets = require("./assets.js"), wpreview = require("./wpreview.js");
 
 const DIR = path.join(__dirname, "..", "pages");
 const read = n => fs.readFileSync(path.join(DIR, n), "utf8");
@@ -67,13 +67,15 @@ function about(o) {
 }
 
 /** /widget. The code in the box is widget.js itself, every byte (PLAN 2.7.4): only the five characters HTML needs
-    escaped are, and a browser hands the same text back. The build's check N23 and the parity script both compare it. */
+    escaped are, and a browser hands the same text back. The build's check N23 and the parity script both compare it.
+    The preview above the steps is drawn from this build's schedule.json, the widget's own feed (src/build/wpreview.js). */
 function widget(o) {
   return page.fill(tpl("widget.html"), Object.assign(shell("/widget"), {
-    head: head({ build: o.build, slug: "widget", title: "Bravo Schedule iPhone Widget · Clubhouse Tonight", og: "Clubhouse Tonight iPhone widget", css: [CARDS, "docs.css"],
+    head: head({ build: o.build, slug: "widget", title: "Bravo Schedule iPhone Widget · Clubhouse Tonight", og: "Clubhouse Tonight iPhone widget", css: [CARDS, "docs.css", "widget.css"],
       desc: "Put tonight's Bravo lineup, WWHL guests or Peacock drops on your iPhone home screen with a free widget. Setup takes two minutes.",
       ogdesc: "A free iPhone home-screen widget that shows the next new Bravo episodes or Peacock drops at a glance." }),
     code: esc(fs.readFileSync(path.join(o.root || ".", "widget.js"), "utf8")), script: script("widget.js"),
+    preview: wpreview.preview(JSON.parse(fs.readFileSync(path.join(o.root || ".", "schedule.json"), "utf8"))),
   }));
 }
 
