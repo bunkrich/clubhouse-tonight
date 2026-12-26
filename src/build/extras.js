@@ -169,7 +169,7 @@ function episodes(o) {
 function tripNames() {
   const m = /var NAME = (\{[^{}]*\});/.exec(fs.readFileSync(path.join(__dirname, "..", "ui", "trips.js"), "utf8"));
   if (!m) throw new Error("src/ui/trips.js no longer says var NAME = {...}, so Trip Atlas's chips and legend cannot be drawn");
-  return JSON.parse(m[1].replace(/([A-Z]+):/g, '"$1":'));
+  return JSON.parse(m[1].replace(/([A-Za-z]+):/g, '"$1":'));
 }
 function trips(o) {
   const t = o.trips, NAME = tripNames(), KEYS = Object.keys(NAME);

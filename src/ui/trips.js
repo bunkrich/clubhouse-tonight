@@ -11,8 +11,8 @@
 (function () {
   "use strict";
   var d = document, $ = function (id) { return d.getElementById(id); };
-  var NAME = { RHOBH: "Beverly Hills", RHONY: "New York", RHOA: "Atlanta", RHOSLC: "Salt Lake City", RHOP: "Potomac", RHOC: "Orange County", RHOM: "Miami", RHONJ: "New Jersey", RHOD: "Dallas", RHUGT: "Ultimate Girls Trip" };
-  var HOME = { RHOBH: [34.07, -118.4], RHONY: [40.71, -74.0], RHOA: [33.75, -84.39], RHOSLC: [40.76, -111.89], RHOP: [39.02, -77.2], RHOC: [33.64, -117.6], RHOM: [25.76, -80.19], RHONJ: [40.9, -74.2], RHOD: [32.78, -96.8] };
+  var NAME = { RHOBH: "Beverly Hills", RHONY: "New York", RHOA: "Atlanta", RHOSLC: "Salt Lake City", RHOP: "Potomac", RHOC: "Orange County", RHOM: "Miami", RHONJ: "New Jersey", RHOD: "Dallas", RHODubai: "Dubai", RHUGT: "Ultimate Girls Trip" };
+  var HOME = { RHOBH: [34.07, -118.4], RHONY: [40.71, -74.0], RHOA: [33.75, -84.39], RHOSLC: [40.76, -111.89], RHOP: [39.02, -77.2], RHOC: [33.64, -117.6], RHOM: [25.76, -80.19], RHONJ: [40.9, -74.2], RHOD: [32.78, -96.8], RHODubai: [25.2, 55.27] };
   var KEYS = Object.keys(NAME), FIRST = 12;
   var COL = {};
   try { COL = JSON.parse($("shows").textContent); } catch (e) { }

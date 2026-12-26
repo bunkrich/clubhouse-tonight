@@ -142,7 +142,7 @@ class Pages(unittest.TestCase):
         hours = round(sum(s["episodeCount"] * s["streamMinEst"] for s in data["seasons"]) / 60)
         self.assertEqual((h["episodes"], h["hours"], h["franchises"]), (eps, hours, 13))
         self.assertGreaterEqual(eps, 2222)                       # never shrinks below the Phase 1 library
-        self.assertEqual((h["trips"], h["trips_confirmed"], h["countries"]), (166, 143, 37))
+        self.assertEqual((h["trips"], h["trips_confirmed"], h["countries"]), (177, 174, 38))
         self.assertGreaterEqual(len(h["iconic"]), 9)
         page = open(os.path.join(ROOT, "extras", "index.html"), encoding="utf-8").read()
         self.assertIn(f'<div class="k">Episodes counted</div><div class="v">{eps:,}</div>', page)   # v2's tile (Phase 4A); v1's counted up from data-to

@@ -52,7 +52,7 @@ HUB, ICONIC, XMAS, EPISODES, TRIPS = extras.PAGES[:5]
 WATCH = extras.WATCH                                   # Phase 4B
 GUIDES = [p for p in extras.PAGES[6:] if p != extras.SPOTS]   # one per franchise in data/extras/franchises.json
 NY = extras.FRANCHISE("rhony")
-DOUBTFUL = ["rhoa-6-061", "rhony-9-041", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins
+DOUBTFUL = ["rhoa-6-061", "rhony-4-027", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins (Dec 26 fact-check: RHONY S9's Tequila stop is confirmed, Morocco's town is still unnamed)
 TITLES = {HUB: "Clubhouse Extras: Real Housewives Watch Guide, Trip Map & More",
           ICONIC: None, XMAS: None,
           EPISODES: "RHOBH Season 1 Episode Guide: Every Episode, Places, Fun Facts", TRIPS: None,
@@ -313,7 +313,7 @@ class AsBuilt(Site):
         inline = [s for s in re.findall(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page, re.S) if s.strip()]
         self.assertEqual(len(inline), 1, "one inline block: the franchise colours, as JSON")
         colours = json.loads(inline[0])
-        self.assertEqual(sorted(colours), sorted(["RHOBH", "RHONY", "RHOA", "RHOSLC", "RHOP", "RHOC", "RHOM", "RHONJ", "RHOD", "RHUGT"]))
+        self.assertEqual(sorted(colours), sorted(["RHOBH", "RHONY", "RHOA", "RHOSLC", "RHOP", "RHOC", "RHOM", "RHONJ", "RHOD", "RHODubai", "RHUGT"]))
         self.assertLess(len(gzip.compress(page.encode(), 9)), 4500, "it was 12,633 bytes with its script inside")
         data = json.loads(self.page("extras/data/trips.json"))
         sure = [t for t in data["trips"] if t["status"] == "confirmed"]
@@ -330,7 +330,7 @@ class AsBuilt(Site):
         for tid in DOUBTFUL:
             self.assertEqual(by[tid]["status"], "confirmed", f"{tid}: the trip happened; only where its pin sits is in doubt")
             self.assertEqual([s["status"] for s in by[tid]["stops"]], ["unconfirmed"], tid)
-        self.assertEqual(by["rhoc-6-080"]["status"], "title-only", "the one doubtful trip is hidden by default as a whole")
+        self.assertEqual(by["rhonj-9-119"]["status"], "title-only", "a doubtful trip is hidden by default as a whole")
         self.assertEqual(set(by[DOUBTFUL[0]]["stops"][0]), {"name", "type", "lat", "lng", "precision", "status"} & set(by[DOUBTFUL[0]]["stops"][0]))
 
 
@@ -480,7 +480,7 @@ EMOJI = re.compile("[\U0001F000-\U0001FAFF\uFE0F]")   # pictographs and the emoj
 def trip_names():
     """Trip Atlas's own list of franchises, in its order (NAME in src/ui/trips.js, main's words)."""
     m = re.search(r"var NAME = (\{[^{}]*\});", read(os.path.join(ROOT, "src", "ui", "trips.js")))
-    return json.loads(re.sub(r"([A-Z]+):", r'"\1":', m.group(1)))
+    return json.loads(re.sub(r"([A-Za-z]+):", r'"\1":', m.group(1)))
 
 
 class AuditFixesAsBuilt(Site):
@@ -875,7 +875,7 @@ TRIP_PLAN = r"""[
   ["Next in the sheet", function(){var b=[].filter.call(d.querySelectorAll("#sheet button"),function(x){return /Next/.test(x.textContent)})[0];b.focus();b.click()}, state],
   ["Escape from the sheet", function(){key(d.activeElement,"Escape")}, state],
   ["Show all", function(){var b=q("#more");b.focus();b.click()}, state],
-  ["a doubtful trip opened from the list", function(){var b=q('#list button.trip[data-id="rhony-9-041"]');b.focus();b.click()}, state],
+  ["a doubtful trip opened from the list", function(){var b=q('#list button.trip[data-id="rhony-4-027"]');b.focus();b.click()}, state],
   ["+ Unverified", function(){key(d.activeElement,"Escape");var b=q('.seg [data-s="all"]');b.focus();b.click()}, state],
   ["Confirmed again", function(){var b=q('.seg [data-s="sure"]');b.focus();b.click()}, state]
 ]"""
@@ -938,7 +938,7 @@ class TripAtlasInABrowser(Site):
         for tid in DOUBTFUL:
             self.assertNotIn(tid, self.st("as it opens")["pins"], f"{tid}'s pin is drawn by default")
             self.assertIn(tid, s["ids"], f"{tid} happened and stays in the list")
-        self.assertNotIn("rhoc-6-080", s["ids"], "the one doubtful trip is title-only: not listed until + Unverified")
+        self.assertNotIn("rhonj-9-119", s["ids"], "a title-only trip is not listed until + Unverified")
 
     def test_plus_unverified_brings_them_back_marked_and_confirmed_hides_them_again(self):
         a, b, c = self.st("as it opens"), self.st("+ Unverified"), self.st("Confirmed again")
@@ -952,11 +952,11 @@ class TripAtlasInABrowser(Site):
 
     def test_a_doubtful_trip_opens_from_the_list_with_no_pin_and_says_so(self):
         s = self.st("a doubtful trip opened from the list")
-        self.assertEqual(s["current"], "rhony-9-041")
+        self.assertEqual(s["current"], "rhony-4-027")
         self.assertEqual(s["sel"], 0, "it has no pin to mark while Confirmed is picked")
-        self.assertIn("Tequila, Jalisco", s["sheet"])
+        self.assertIn("Marrakech", s["sheet"])
         self.assertIn("Unconfirmed", s["sheet"])
-        self.assertEqual(s["hash"], "#rhony-9-041")
+        self.assertEqual(s["hash"], "#rhony-4-027")
 
     def test_every_pin_is_a_named_button_and_one_is_in_the_tab_order(self):
         for name in ("as it opens", "ArrowRight", "Enter on a pin", "Escape", "+ Unverified", "Confirmed again"):

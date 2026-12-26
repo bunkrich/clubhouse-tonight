@@ -4,6 +4,88 @@
  "note": "Public places only; no homes or private addresses. status: confirmed = a source states it; title-only = Wikipedia episode title points to it; unconfirmed = needs a check. Hooks are original text.",
  "trips": [
   {
+   "id": "rhobh-s01-t01",
+   "franchise": "rhobh",
+   "season": 1,
+   "year": 2010,
+   "episodeIds": [
+    "rhobh-s01e01"
+   ],
+   "episodesLabel": "S1 E1",
+   "destination": "Sacramento, California",
+   "country": "USA",
+   "hook": "Adrienne flies the group by private jet to watch her family's Sacramento Kings play.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Sacramento",
+     "type": "city",
+     "lat": 38.5816,
+     "lng": -121.4944,
+     "precision": "city",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhobh-s01-t02",
+   "franchise": "rhobh",
+   "season": 1,
+   "year": 2010,
+   "episodeIds": [
+    "rhobh-s01e03"
+   ],
+   "episodesLabel": "S1 E3",
+   "destination": "Las Vegas, Nevada",
+   "country": "USA",
+   "hook": "A Jay-Z show at Adrienne's Palms casino, and a Camille and Kyle blow-up that follows them home.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Palms Casino Resort",
+     "type": "hotel",
+     "lat": 36.1147,
+     "lng": -115.1955,
+     "precision": "venue",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhobh-s01-t03",
+   "franchise": "rhobh",
+   "season": 1,
+   "year": 2010,
+   "episodeIds": [
+    "rhobh-s01e05",
+    "rhobh-s01e06"
+   ],
+   "episodesLabel": "S1 E5–6",
+   "destination": "New York City",
+   "country": "USA",
+   "hook": "Broadway for Kelsey's opening night, after a first night in New York that goes very wrong.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "New York City",
+     "type": "city",
+     "lat": 40.759,
+     "lng": -73.9845,
+     "precision": "city",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
    "id": "rhobh-s02-t01",
    "legacyId": "rhobh-2-000",
    "franchise": "rhobh",
@@ -1292,6 +1374,14 @@
      "lng": -103.8371,
      "precision": "city",
      "confidence": "confirmed"
+    },
+    {
+     "name": "Villa base on the Pacific coast (town not named in source)",
+     "type": "region",
+     "lat": 20.7716,
+     "lng": -105.5184,
+     "precision": "region",
+     "confidence": "unconfirmed"
     }
    ]
   },
@@ -1580,6 +1670,122 @@
      "type": "region",
      "lat": 18.2206,
      "lng": -63.0686,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhony-s15-t01",
+   "franchise": "rhony",
+   "season": 15,
+   "year": 2024,
+   "episodeIds": [
+    "rhony-s15e02",
+    "rhony-s15e03",
+    "rhony-s15e04"
+   ],
+   "episodesLabel": "S15 E2–4",
+   "destination": "The Hamptons, New York",
+   "country": "USA",
+   "hook": "The new cast's first girls' trip: tennis, a Shabbat dinner and a prank that lands badly.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "The Hamptons",
+     "type": "region",
+     "lat": 40.9634,
+     "lng": -72.1848,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhony-s15-t02",
+   "franchise": "rhony",
+   "season": 15,
+   "year": 2024,
+   "episodeIds": [
+    "rhony-s15e11",
+    "rhony-s15e12",
+    "rhony-s15e13",
+    "rhony-s15e14"
+   ],
+   "episodesLabel": "S15 E11–14",
+   "destination": "San Juan, Puerto Rico",
+   "country": "USA",
+   "hook": "Room fights, San Juan shopping and a beach day that goes sideways.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "San Juan",
+     "type": "city",
+     "lat": 18.4655,
+     "lng": -66.1057,
+     "precision": "city",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhony-s16-t01",
+   "franchise": "rhony",
+   "season": 16,
+   "year": 2026,
+   "episodeIds": [
+    "rhony-s16e05",
+    "rhony-s16e06",
+    "rhony-s16e07"
+   ],
+   "episodesLabel": "S16 E5–7",
+   "destination": "Moskito Island, British Virgin Islands",
+   "country": "British Virgin Islands",
+   "hook": "Erika's invite to Moskito Island, where news of Sai's divorce filing takes over paradise.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Moskito Island",
+     "type": "island",
+     "lat": 18.512,
+     "lng": -64.37,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhony-s16-t02",
+   "franchise": "rhony",
+   "season": 16,
+   "year": 2026,
+   "episodeIds": [
+    "rhony-s16e14",
+    "rhony-s16e15"
+   ],
+   "episodesLabel": "S16 E14–15",
+   "destination": "Martha's Vineyard, Massachusetts",
+   "country": "USA",
+   "hook": "Hailey's bonding trip starts with a private-plane split and Jessel left behind.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Martha's Vineyard",
+     "type": "island",
+     "lat": 41.388,
+     "lng": -70.645,
      "precision": "region",
      "confidence": "confirmed"
     }
@@ -3125,6 +3331,35 @@
      "type": "city",
      "lat": 33.6634,
      "lng": -116.31,
+     "precision": "city",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhoc-s18-t03",
+   "franchise": "rhoc",
+   "season": 18,
+   "year": 2024,
+   "episodeIds": [
+    "rhoc-s18e14",
+    "rhoc-s18e15",
+    "rhoc-s18e16"
+   ],
+   "episodesLabel": "S18 E14–16",
+   "destination": "London, England",
+   "country": "UK",
+   "hook": "Shannon turns 60 in London: high tea, a double-decker bus and hard questions about her DUI.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "London",
+     "type": "city",
+     "lat": 51.5074,
+     "lng": -0.1278,
      "precision": "city",
      "confidence": "confirmed"
     }
@@ -4880,6 +5115,90 @@
    ]
   },
   {
+   "id": "rhodubai-s01-t01",
+   "franchise": "rhodubai",
+   "season": 1,
+   "year": 2022,
+   "episodeIds": [
+    "rhodubai-s01e10",
+    "rhodubai-s01e11"
+   ],
+   "episodesLabel": "S1 E10–11",
+   "destination": "Nurai Island, Abu Dhabi",
+   "country": "UAE",
+   "hook": "Caroline's post-wedding island weekend, with party games that dig up secrets.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Nurai Island",
+     "type": "island",
+     "lat": 24.616,
+     "lng": 54.48,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhodubai-s01-t02",
+   "franchise": "rhodubai",
+   "season": 1,
+   "year": 2022,
+   "episodeIds": [
+    "rhodubai-s01e12"
+   ],
+   "episodesLabel": "S1 E12",
+   "destination": "Ras Al Khaimah, UAE",
+   "country": "UAE",
+   "hook": "Sara's desert trip north of Dubai, all culture on top and drama underneath.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Ras Al Khaimah",
+     "type": "region",
+     "lat": 25.7895,
+     "lng": 55.9432,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhodubai-s02-t01",
+   "franchise": "rhodubai",
+   "season": 2,
+   "year": 2024,
+   "episodeIds": [
+    "rhodubai-s02e08",
+    "rhodubai-s02e09",
+    "rhodubai-s02e10"
+   ],
+   "episodesLabel": "S2 E8–10",
+   "destination": "Bali, Indonesia",
+   "country": "Indonesia",
+   "hook": "Bali waterfalls and a dinner fallout between Ayan and Lesa, with one wife missing.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Bali",
+     "type": "region",
+     "lat": -8.3405,
+     "lng": 115.092,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
    "id": "rhugt-s01-t01",
    "legacyId": "rhugt-1-167",
    "franchise": "rhugt",
@@ -4979,6 +5298,81 @@
      "type": "region",
      "lat": 17.8962,
      "lng": -62.8498,
+     "precision": "region",
+     "confidence": "confirmed"
+    }
+   ]
+  },
+  {
+   "id": "rhugt-s05-t01",
+   "franchise": "rhugt",
+   "season": 5,
+   "year": 2026,
+   "episodeIds": [
+    "rhugt-s05e01",
+    "rhugt-s05e02",
+    "rhugt-s05e03",
+    "rhugt-s05e04",
+    "rhugt-s05e05",
+    "rhugt-s05e06",
+    "rhugt-s05e07",
+    "rhugt-s05e08",
+    "rhugt-s05e09"
+   ],
+   "episodesLabel": "S5 E1–9",
+   "destination": "Orange County to the Berkshires",
+   "country": "USA",
+   "hook": "A 20th-anniversary tour through six franchise home towns, from an OC yacht to a Berkshires manor.",
+   "confidence": "confirmed",
+   "sources": [
+    "tvmaze"
+   ],
+   "stops": [
+    {
+     "name": "Orange County",
+     "type": "region",
+     "lat": 33.6189,
+     "lng": -117.9298,
+     "precision": "region",
+     "confidence": "confirmed"
+    },
+    {
+     "name": "Beverly Hills",
+     "type": "city",
+     "lat": 34.0736,
+     "lng": -118.4004,
+     "precision": "city",
+     "confidence": "confirmed"
+    },
+    {
+     "name": "Atlanta",
+     "type": "city",
+     "lat": 33.749,
+     "lng": -84.388,
+     "precision": "city",
+     "confidence": "confirmed"
+    },
+    {
+     "name": "Miami",
+     "type": "city",
+     "lat": 25.7617,
+     "lng": -80.1918,
+     "precision": "city",
+     "confidence": "confirmed"
+    },
+    {
+     "name": "New York City",
+     "type": "city",
+     "lat": 40.7128,
+     "lng": -74.006,
+     "precision": "city",
+     "confidence": "confirmed"
+    },
+    {
+     "name": "The Berkshires",
+     "type": "region",
+     "lat": 42.3118,
+     "lng": -73.1822,
      "precision": "region",
      "confidence": "confirmed"
     }
