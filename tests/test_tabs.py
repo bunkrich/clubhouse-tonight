@@ -38,7 +38,7 @@ PAGES = sorted(output.migrated(ROOT))          # every page v2 builds
 GROUPS = ["Schedule", "Extras", "Site"]
 MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("Past 7 days", "/#past"), ("WWHL", "/wwhl"),
         ("Holidays", "/holiday-schedule"), ("Shows", "/#lineup"),
-        ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Christmas episodes", "/extras/watch/christmas/"), ("Trip Atlas", "/extras/trips/"),
+        ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Holiday episodes", "/extras/watch/holidays/"), ("Trip Atlas", "/extras/trips/"),
         ("Bravo Spots", "/extras/spots/"), ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
         ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
@@ -50,7 +50,10 @@ BEFORE = {"/", "/#week", "/#coming", "/wwhl", "/holiday-schedule", "/extras/", "
 # The menu's "Calendar feed" downloaded the raw feed, a one-time copy; since the audit (UX-05, Dec 23, 2026) it jumps to the
 # homepage's "Put it in your calendar" card, whose buttons subscribe to that same feed. /developers keeps the raw link.
 MOVED = {"/calendar.ics": ("/#calendar", {"index.html": 'href="webcal://clubhousetonight.com/calendar.ics"',
-                                          "developers.html": '<a href="/calendar.ics">'})}
+                                          "developers.html": '<a href="/calendar.ics">'}),
+         # Brent, Dec 26, 2026: the menu's "Christmas episodes" became "Holiday episodes", the holiday guides' front page,
+         # whose first card is the Christmas guide
+         "/extras/watch/christmas/": ("/extras/watch/holidays/", {"extras/watch/holidays/index.html": 'href="/extras/watch/christmas/"'})}
 _seen = {}
 
 
@@ -133,7 +136,9 @@ class OnEveryPage(unittest.TestCase):
         self.assertEqual(cur("widget.html"), {"Tonight": "true", "iPhone widget": "page"})
         self.assertEqual(cur("rhoslc.html"), {"Tonight": "true"})
         self.assertEqual(cur("extras/index.html"), {"All Extras": "page"})
-        self.assertEqual(cur("extras/watch/christmas/index.html"), {"All Extras": "true", "Christmas episodes": "page"})
+        self.assertEqual(cur("extras/watch/christmas/index.html"), {"All Extras": "true", "Holiday episodes": "page"})
+        self.assertEqual(cur("extras/watch/holidays/index.html"), {"All Extras": "true", "Holiday episodes": "page"})
+        self.assertEqual(cur("extras/watch/halloween/index.html"), {"All Extras": "true", "Holiday episodes": "page"})
         self.assertEqual(cur("extras/watch/rhobh/index.html"), {"All Extras": "true", "Watch guide": "page"})
         for f in PAGES:
             if f in output.EXTRAS or f.startswith("beta/"):

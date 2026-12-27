@@ -11,7 +11,7 @@
 const MENU = [
   ["Schedule", [["Tonight", "/", 0, "tonight"], ["This week", "/#week", 1], ["Coming up", "/#coming", 2], ["Past 7 days", "/#past", 3],
     ["WWHL", "/wwhl", 4, "wwhl"], ["Holidays", "/holiday-schedule", 5, "holiday"], ["Shows", "/#lineup", 6]]],
-  ["Extras", [["All Extras", "/extras/", 7, "extras"], ["Watch guide", "/extras/watch/", 8], ["Christmas episodes", "/extras/watch/christmas/", 9],
+  ["Extras", [["All Extras", "/extras/", 7, "extras"], ["Watch guide", "/extras/watch/", 8], ["Holiday episodes", "/extras/watch/holidays/", 9],
     ["Trip Atlas", "/extras/trips/", 10], ["Bravo Spots", "/extras/spots/", 11], ["Iconic episodes", "/extras/iconic/", 12], ["Season 1 episodes", "/extras/episodes/rhobh/season-1/", 13]]],
   ["Site", [["Calendar feed", "/#calendar", 14], ["iPhone widget", "/widget", 15], ["About", "/about", 16], ["Send a schedule fix", "/about#contact", 17],
     ["For developers", "/developers", 18], ["Privacy", "/about#privacy", 19]]],

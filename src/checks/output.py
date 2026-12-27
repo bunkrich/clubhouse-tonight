@@ -1021,7 +1021,14 @@ def _franchise_pages():
 
 EXTRAS_FRANCHISES = _franchise_pages()
 EXTRAS_SPOTS = "extras/spots/index.html"   # Bravo Spots (Dec 25, 2026)
-EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS]
+def _holiday_pages():
+    """The holiday guides (Dec 26, 2026): the index, then one page per holiday with a page key."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "extras", "editorial", "holidays.json"), encoding="utf-8") as f:
+        return ["extras/watch/holidays/index.html"] + ["extras/watch/%s/index.html" % h["page"] for h in json.load(f)["holidays"] if h["page"]]
+
+
+EXTRAS_HOLIDAYS = _holiday_pages()
+EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS
 EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS

@@ -37,8 +37,18 @@ def franchise_keys():
 
 FRANCHISE = lambda key: f"extras/watch/{key}/index.html"
 SPOTS = "extras/spots/index.html"
+HOLIDAYS = "extras/watch/holidays/index.html"   # every holiday but Christmas (Dec 26, 2026), from data/extras/editorial/holidays.json
+
+
+def holidays_doc():
+    with open(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+HOLIDAY = lambda page: f"extras/watch/{page}/index.html"
+HOLIDAY_PAGES = [HOLIDAY(h["page"]) for h in holidays_doc()["holidays"] if h["page"]]   # one page per holiday with a page key
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS]
+         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES
 ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -120,6 +130,28 @@ def christmas(data, today):
                           sources=[[u, t] for u, t in r["sourceLinks"]])
     return {"picks": [pick(r) for r in x["picks"]], "rows": [row(r) for r in x["rows"]], "faq": x["faq"],
             "count": x["count"], "franchises": x["franchises"]}
+
+
+def holidays(data, today, doc=None):
+    """The holiday guides: the index (/extras/watch/holidays/) and one page per holiday with a page key. Only public
+    rows (bundle.shown) are drawn, in each holiday's rank order. Christmas keeps its own guide; the index points to it."""
+    doc = doc or holidays_doc()
+    xmas = bundle.christmas(data, today)
+    out = []
+    for h in doc["holidays"]:
+        rows = []
+        for r in sorted((r for r in doc["episodes"] if r["holiday"] == h["key"] and bundle.shown(r)), key=lambda r: r["rank"]):
+            e = data["episodes"][r["episodeId"]]
+            f = data["fr"][e["franchise"]]
+            rows.append({"key": f["key"], "short": f["short"], "season": e["season"], "number": e["number"], "title": e["title"],
+                         "aired_long": long_date(e["aired"]), "year": e["aired"][:4], "hook": r["hook"],
+                         "guide": bundle.watch_link(f["key"], e["season"]),
+                         "sources": [[data["sources"][sid]["url"], data["sources"][sid].get("label", data["sources"][sid]["publisher"])] for sid in r["sources"]]})
+        if rows:
+            out.append({"key": h["key"], "name": h["name"], "page": h["page"], "lede": h.get("lede", ""), "rows": rows,
+                        "franchises": len({r["key"] for r in rows})})
+    return {"holidays": out, "count": sum(len(h["rows"]) for h in out), "franchises": len({r["key"] for h in out for r in h["rows"]}),
+            "christmas": xmas["count"]}
 
 
 def episodes():
@@ -324,6 +356,7 @@ def franchise(data, key, premieres, shows=()):
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
     return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data), "spots": spots(),
+            "holidays": holidays(data, today),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 
