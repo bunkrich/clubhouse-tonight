@@ -38,6 +38,7 @@ Last updated: Sat, Dec 26, 2026.
 - [Watch guide](https://clubhousetonight.com/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
 - [Christmas episodes](https://clubhousetonight.com/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
 - [Holiday episodes](https://clubhousetonight.com/extras/watch/holidays/): every other Real Housewives holiday episode, from Halloween, Thanksgiving and the Fourth of July to Valentine's Day, Easter and Mother's Day, each with sources
+- [Confessional](https://clubhousetonight.com/extras/confessional/): a webcam booth that turns a 20-second rant into a reality-show confessional, made and kept in the browser
 - [Trip Atlas](https://clubhousetonight.com/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots](https://clubhousetonight.com/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes](https://clubhousetonight.com/extras/iconic/): the episodes fans still quote, by franchise

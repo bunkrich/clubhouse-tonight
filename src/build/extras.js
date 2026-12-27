@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -69,6 +69,7 @@ function hub(o) {
       tool("/extras/watch/christmas/", '<i class="ic" style="--i:9"></i>', `${h.holiday} episodes · ${h.picks} to start with`, "Christmas episodes", `The ${h.picks_word} best holiday episodes, each with a Peacock link, plus all ${h.holiday} ranked.`, "See the picks →") +
       tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
+      tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
       tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:13"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
@@ -331,10 +332,28 @@ function franchise(o, f) {
   }));
 }
 
+/* ------------------------------------------------------------------------------------ Confessional (Dec 27, 2026) */
+/* A webcam booth: the page is a form, a canvas and three steps; /assets/confessional.js does the rest in the browser.
+   It has no menu line of its own, so the menu marks only the Extras side (All Extras, "true"). The producer's questions are our own words. */
+const QUESTIONS = ["But did you say it to her face?", "And how did that make you feel?", "Do you think she'll apologize?",
+  "Is this friendship over?", "Would you say that at the reunion?", "Who else knows about this?", "Are you the villain here?",
+  "Did you really think she wouldn't find out?"];
+function confessional(o) {
+  return page.fill(tpl("confessional.html"), Object.assign(shell(o.build, "confessional", {
+    slug: "extras/confessional/", title: "Confessional: Turn Your Webcam Into a Reality TV Confessional",
+    desc: "Rant for 20 seconds and get a reality-show confessional back: a glam living room, a slow zoom, your name and title, a producer's question and a music sting. It all stays in your browser.",
+    more: `<style>${assets.css(read("confessional.css")).trim()}</style>\n`,
+  }), {
+    questions: QUESTIONS.map(q => `<option>${esc(q)}</option>`).join(""),
+    qjson: JSON.stringify(QUESTIONS).replace(/</g, "\\u003c"), build: o.build,
+  }));
+}
+
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
   "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
+  "extras/confessional/index.html": confessional,
 };
 
 /** Every page, by file. A page that cannot be drawn throws, and the build stops. */
