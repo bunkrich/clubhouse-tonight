@@ -1,0 +1,51 @@
+<!-- Confessional (/extras/confessional/), Dec 27, 2026: a webcam booth that turns a 20-second rant into a reality-show
+     confessional. Everything happens in the visitor's browser: /assets/confessional.js (src/ui/confessional.js) draws the
+     camera into a canvas over a drawn living room, adds the slow zoom, the name slide, the producer's question and a
+     music sting made with Web Audio, and records the canvas with MediaRecorder. Nothing is uploaded: the clip only leaves
+     the device when the visitor saves or shares it. No Bravo logos, clips or music: the set and the sting are our own.
+     The camera needs camera=(self) and microphone=(self) on this one address (netlify.toml); every other page keeps (). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras · Confessional</p><h1>Your <span class="g">confessional</span></h1><p class="lede">Hit record and complain about anything for 20 seconds. We add the glam living room, the soft light, the slow zoom, your name and a producer with one more question.</p></header>
+<section class="band" aria-labelledby="h-booth"><div class="wrap"><h2 class="sr" id="h-booth">The booth</h2>
+<div class="booth">
+<div class="cf-stage card" id="stage"><canvas id="cv" width="1280" height="720" role="img" aria-label="Your confessional: the camera picture on a drawn living room set"></canvas>
+<p class="cf-pill" id="pill" hidden aria-live="polite"></p>
+<video id="out" class="cf-out" controls playsinline hidden></video></div>
+<div class="cf-side card pad">
+<form class="cf-form" id="who" autocomplete="off">
+<label><span>Your name</span><input class="inp" id="nm" maxlength="24" placeholder="Jordan" spellcheck="false"></label>
+<label><span>Your title</span><input class="inp" id="tt" maxlength="44" placeholder="Brunch Closer, Midnight Founder"></label>
+<label><span>The producer asks</span><select class="inp" id="pq"><option value="">A surprise question</option>{{questions}}</select></label>
+</form>
+<div class="cf-acts" id="acts">
+<button class="btn p" type="button" id="cam">Turn on the camera</button>
+<button class="btn p" type="button" id="rec" hidden>Record 20 seconds</button>
+<button class="btn" type="button" id="shade" hidden aria-keyshortcuts="Space">Shade! <kbd>Space</kbd></button>
+<button class="btn" type="button" id="stop" hidden>Cut</button>
+<a class="btn p" id="save" hidden download="confessional.webm">Save the clip</a>
+<button class="btn" type="button" id="share" hidden>Send it</button>
+<button class="btn" type="button" id="again" hidden>Another take</button>
+</div>
+<p class="cf-msg" id="msg" role="status"></p>
+<p class="cf-note">Your camera picture stays on this device. The clip is made right here in your browser and nothing is uploaded; it only goes anywhere when you save or send it.</p>
+<noscript><p class="cf-msg">The booth needs JavaScript to use your camera.</p></noscript>
+</div>
+</div></div></section>
+<section class="band" aria-labelledby="h-how"><div class="wrap"><h2 class="sec" id="h-how">How it works</h2>
+<ol class="cf-steps">
+<li class="card pad"><b>1</b><h3>Get mad</h3><p>Turn on the camera, tap Record and complain about anything for 20 seconds. Tap Cut to end it early.</p></li>
+<li class="card pad"><b>2</b><h3>Throw shade</h3><p>Say the shady part and tap Shade (or press the space bar): the camera punches in and the sting hits.</p></li>
+<li class="card pad"><b>3</b><h3>Send it</h3><p>Your name slides in, the producer asks one more thing, and you save the clip or send it to the group chat.</p></li>
+</ol>
+<p class="cred">The set, the lighting and the music sting are drawn and played by this page, not taken from any show. Works best in Chrome, Edge, Firefox or Safari on a computer or phone with a camera.</p></div></section>
+</main>
+{{footer}}
+<script type="application/json" id="qs">{{qjson}}</script>
+<script src="/assets/confessional.js?v={{build}}" defer></script>
+</body>
+</html>

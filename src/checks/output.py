@@ -1028,8 +1028,9 @@ def _holiday_pages():
 
 
 EXTRAS_HOLIDAYS = _holiday_pages()
-EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec 27, 2026)
+EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL]
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]

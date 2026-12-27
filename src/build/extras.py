@@ -37,6 +37,7 @@ def franchise_keys():
 
 FRANCHISE = lambda key: f"extras/watch/{key}/index.html"
 SPOTS = "extras/spots/index.html"
+CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec 27, 2026): no data, the page and its script only
 HOLIDAYS = "extras/watch/holidays/index.html"   # every holiday but Christmas (Dec 26, 2026), from data/extras/editorial/holidays.json
 
 
@@ -48,8 +49,8 @@ def holidays_doc():
 HOLIDAY = lambda page: f"extras/watch/{page}/index.html"
 HOLIDAY_PAGES = [HOLIDAY(h["page"]) for h in holidays_doc()["holidays"] if h["page"]]   # one page per holiday with a page key
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES
-ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL]
+ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js", "confessional.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}

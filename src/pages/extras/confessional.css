@@ -1,0 +1,24 @@
+/* Confessional's own look (Dec 27, 2026), written into its page so no other Extras page carries it. The stage is a card
+   holding the canvas the clip is drawn on; the side card holds the name, the title, the producer's question and the
+   buttons, which are the site's own (.btn, .inp: rule #1, one look per job). */
+.booth{display:grid;gap:var(--gap2);grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1000px){.booth{grid-template-columns:minmax(0,1fr) 340px}}
+.cf-stage{overflow:hidden;padding:0;background:#1b0d22}
+.cf-stage canvas,.cf-out{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;margin:0 auto}
+.cf-out{position:absolute;inset:0;height:100%;max-height:none;background:#1b0d22}
+.cf-pill{position:absolute;top:12px;left:12px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(20,8,26,.72);color:#fff;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cf-pill.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b5c;margin-right:8px;vertical-align:1px}
+.cf-side{display:flex;flex-direction:column;gap:14px;padding-bottom:var(--pad)}
+.cf-form{display:grid;gap:12px}
+.cf-form label span{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.cf-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cf-acts .btn{flex:1 1 auto}
+.cf-acts kbd{font:inherit;font-size:12px;opacity:.7;border:1px solid currentColor;border-radius:6px;padding:0 5px}
+@media (hover:none){.cf-acts kbd{display:none}}
+.cf-msg{font-size:15px;color:var(--ink);font-weight:600}
+.cf-msg:empty{display:none}
+.cf-note{font-size:14px;color:var(--mute)}
+.cf-steps{list-style:none;display:grid;gap:var(--gap2);grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin:14px 0 18px}
+.cf-steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,var(--fill1),var(--fill2));color:var(--on-fill);font-weight:800;margin-bottom:8px}
+.cf-steps h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.cf-steps p{color:var(--mute)}

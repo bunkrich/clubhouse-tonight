@@ -183,6 +183,7 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Watch guide]({SITE}/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
 - [Christmas episodes]({SITE}/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
 - [Holiday episodes]({SITE}/extras/watch/holidays/): every other Real Housewives holiday episode, from Halloween, Thanksgiving and the Fourth of July to Valentine's Day, Easter and Mother's Day, each with sources
+- [Confessional]({SITE}/extras/confessional/): a webcam booth that turns a 20-second rant into a reality-show confessional, made and kept in the browser
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise

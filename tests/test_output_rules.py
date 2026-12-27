@@ -151,7 +151,8 @@ class Starting(Base):
         self.assertEqual(output.EXTRAS, five + ["extras/watch/index.html"] + [f"extras/watch/{k}/index.html" for k in keys]
                          + ["extras/spots/index.html"]   # Bravo Spots (Dec 25, 2026)
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
-                         + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]])
+                         + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
+                         + ["extras/confessional/index.html"])   # Confessional, the webcam booth (Dec 27, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])
@@ -1479,6 +1480,12 @@ class NetlifyRules(unittest.TestCase):
         pp = nr.headers_for(cfg, "/")["permissions-policy"]
         self.assertNotIn("interest-cohort", pp)
         self.assertEqual(pp, "camera=(), microphone=(), geolocation=(), payment=()")
+        # Confessional (Dec 27, 2026): the one page that may use the camera and microphone, for itself only. Netlify adds
+        # its rule to the one above; in a Permissions-Policy the later camera= and microphone= win.
+        booth = nr.headers_for(cfg, "/extras/confessional/")["permissions-policy"]
+        self.assertTrue(booth.endswith("camera=(self), microphone=(self), geolocation=(), payment=()"), booth)
+        for other in ("/extras/", "/extras/spots/", "/about", "/extras/confessional-x/"):
+            self.assertEqual(nr.headers_for(cfg, other)["permissions-policy"], pp, other)
         self.assertEqual(nr.headers_for(cfg, "/site.webmanifest")["content-type"], "application/manifest+json")
         for asked, icon in (("/favicon.ico", "/icon-192.png"), ("/apple-touch-icon-precomposed.png", "/apple-touch-icon.png")):
             self.assertEqual(nr.moved(cfg, asked), icon)

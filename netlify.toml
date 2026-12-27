@@ -22,6 +22,13 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     Cache-Control = "public, max-age=300, must-revalidate"
 
+# Confessional (Dec 27, 2026): the webcam booth is the one page that may ask for the camera and microphone, and only for
+# itself. Netlify adds this to the rule above; in a Permissions-Policy the later camera= and microphone= win. Nothing it
+# records is sent anywhere (src/ui/confessional.js).
+[[headers]]
+  for = "/extras/confessional/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(self), geolocation=(), payment=()"
 [[headers]]
   for = "/*.png"
   [headers.values]
