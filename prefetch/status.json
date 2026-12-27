@@ -1,13 +1,12 @@
 {
- "date_et": "2026-12-26",
- "finished_et": "2026-12-26T13:38:58-05:00",
+ "date_et": "2026-12-27",
+ "finished_et": "2026-12-27T01:24:46-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
-  "rows": 331,
-  "premieres": 37,
+  "rows": 344,
+  "premieres": 36,
   "tabs": [
-   "2026-12-25",
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
@@ -22,7 +21,8 @@
    "2027-01-06",
    "2027-01-07",
    "2027-01-08",
-   "2027-01-09"
+   "2027-01-09",
+   "2027-01-10"
   ],
   "page_copy": {
    "age": null,
@@ -36,7 +36,7 @@
  "tvmaze": {
   "state": "ok",
   "days_ok": 16,
-  "rows": 13,
+  "rows": 14,
   "wwhl_rows": 0,
   "file": "prefetch/tvmaze-bravo.json"
  },
@@ -47,6 +47,6 @@
   "file": "prefetch/diff.json",
   "items": 1,
   "tonight_or_tomorrow": 0,
-  "grid_read_at": "2026-12-26T18:38:39.561Z"
+  "grid_read_at": "2026-12-27T06:24:21.848Z"
  }
 }
