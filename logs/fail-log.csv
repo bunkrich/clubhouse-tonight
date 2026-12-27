@@ -59,3 +59,6 @@ date,run,source,error,impact,resolved
 2026-12-26,weekly,futon_critic,"WebFetch ROBOTS_UNREACHABLE: This site's rules for automated access (robots.txt) could not be read, so the page was not fetched (4 Bravo press release pages)","Summer House, RHONJ and Wife Swap releases not read; those rows stay rep",yes: other press reports
 2026-12-26,weekly,deadline,"WebFetch client_error after a redirect to tollbit.deadline.com (premiere calendar and Wife Swap gallery)","one press cross-check missing",yes: other press reports
 2026-12-26,weekly,cost_log,"Could not measure this run: this session's transcript was not found","blank cost row for this run",no
+2026-12-27,daily,tvguide,"WebFetch getaddrinfo ENOTFOUND www.tvguide.com (host outside the session's allowed network domains)","none, RHOSLC Dec 30 stays unnumbered per Bravo's grid",no
+2026-12-27,daily,yahoo,"WebFetch getaddrinfo ENOTFOUND www.yahoo.com (host outside the session's allowed network domains)","one holiday-schedule press story not read",no
+2026-12-27,daily,cost_log,"Could not measure this run: this session's transcript was not found","blank cost row for this run",no

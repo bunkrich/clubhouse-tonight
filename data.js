@@ -13,9 +13,9 @@
    and whenitsout for later nights ("li" until Bravo confirms). To get bravotv.com/schedule as a search result, search
    "Bravo TV schedule today what's on Bravo tonight listings bravotv.com/schedule". Peacock links: search "peacocktv.com <show>
    season <N>", fetch that season page and copy each episode link exactly as it appears. Times are written "8:00 PM". */
-const UPDATED = "2026-12-26";
-const TBA_CHECK = {date:"2026-12-26", sources:["Bravo schedule (prefetch grid read 2026-12-26 11:14 UTC)","TVmaze Bravo listing (prefetch, read today)","TV Insider holiday schedule"], note:"Every episode in the next 7 nights has a time, and no new WWHL is listed until Mon Jan 4. RHOSLC on Dec 30 still has no title on Bravo's grid (it carries a placeholder episode number, 50)."};
-const LISTED_THROUGH = "2027-01-08";
+const UPDATED = "2026-12-27";
+const TBA_CHECK = {date:"2026-12-27", sources:["Bravo schedule (prefetch grid read 2026-12-27 11:14 UTC)","TVmaze Bravo listing (prefetch, read today)","Web search: RHOSLC Dec 30 episode listings (IMDb, TV Guide)"], note:"Every episode in the next 7 nights has a time, and no new WWHL is listed until Mon Jan 4. RHOSLC on Dec 30 still has no title on Bravo's grid (placeholder episode number 50); listings disagree on its number (IMDb E16, TV Guide E17) and Bravo's grid has E16 on Jan 6, so it stays unnumbered."};
+const LISTED_THROUGH = "2027-01-09";
 const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
   "WWHL":["WWHL","#22d3f0","#c40e26","mic","https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112"],
@@ -166,19 +166,16 @@ const CHANGES = [ /* logged, change (may use <b>), status, source URL */
   ["Dec 11","<b>Southern Charm</b> has no new episode on Thu Dec 24: Bravo\u2019s grid shows holiday movies all Christmas Eve","ok","https://www.bravotv.com/schedule"],
   ["Dec 10","<b>RHONY</b> Ep. 15 (75 min) set for Tue Dec 22 at 8:00 PM; <b>RHOSLC</b> Ep. 15 \u201cYour Energy Is Tragic, Tragic\u201d Wed Dec 23 at 8:00 PM, then <b>Small Town Trouble</b> Eps. 6\u20137 back to back from 9:15 PM (Bravo\u2019s grid)","ok","https://www.bravotv.com/schedule"],
   ["Dec 7","<b>RHOP</b> Ep. 11 \u201cGlitch, Please\u201d set for Sun Dec 20 at 8:00 PM, with a new <b>WWHL</b> at 9:00 PM that night (Bravo\u2019s grid)","ok","https://www.bravotv.com/schedule"],
-  ["Dec 5","<b>WWHL</b> Dec 14\u201317 airtimes on Bravo\u2019s grid: Mon 9:00 PM, Tue night 3:30 AM, Wed 10:15 PM, Thu 9:00 PM","ok","https://www.bravotv.com/schedule"],
-  ["Dec 5","<b>Southern Charm</b> Ep. 6 set for Thu Dec 17 at 8:00 PM; <b>Small Town Trouble</b> Ep. 5 runs 75 minutes on Dec 16","ok","https://www.bravotv.com/schedule"],
-  ["Dec 5","<b>BravoCon 2027</b> dates set: Oct 22\u201324, 2027 at Caesars Forum, Las Vegas","ok","https://www.bravotv.com/the-daily-dish/bravocon-2027-everything-to-know"],
 ];
 const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD). Remove an item the day it premieres and add it to HISTORY. check.js fails the build if any item is unverified for 7+ days. */
-  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
-  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
-  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-26"],
-  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
-  ["Below Deck Down Under S5","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
-  ["The Valley: Persian Style S2","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
-  ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-26"],
-  ["Holiday weeks","Bravo's grid has a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-26"]
+  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-27"],
+  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-27"],
+  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-27"],
+  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-27"],
+  ["Below Deck Down Under S5","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-27"],
+  ["The Valley: Persian Style S2","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-27"],
+  ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-27"],
+  ["Holiday weeks","Bravo's grid has a Married at First Sight marathon plus repeats on Sun Dec 27 (no new RHOP); no new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-27"]
 ];
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],
