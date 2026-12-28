@@ -72,6 +72,13 @@ rows.forEach(function (li, i) {
 li.querySelectorAll(".rs button").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-s") <= (st.r[i] || 0) ? "true" : "false"); });
 });
 }
+var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>' };
+var sprite = d.createElement("div"); sprite.hidden = true;
+sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
+d.body.appendChild(sprite);
+var gi = function (k, lead, html) { return '<p class="gx gx-' + k + '"><svg aria-hidden="true"><use href="#gi-' + k + '"/></svg><span><b>' + lead + "</b> " + html + "</span></p>"; };
 function fill() {
 rows.forEach(function (li, i) {
 var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
@@ -80,9 +87,9 @@ if (e[8]) h += '<a class="txt" href="' + esc(e[8]) + '" aria-label="' + esc(OUT[
 h += '<span class="rs" role="group" aria-label="Your rating for ' + esc(name) + '">';
 for (var s = 1; s <= 5; s++) h += '<button type="button" data-s="' + s + '" aria-pressed="false" aria-label="' + s + (s === 1 ? " star" : " stars") + '">★</button>';
 h += "</span></p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
-if (e[7]) h += '<p class="k rf"><b>Fun fact</b> ' + esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a></p>";
-if (e[10]) h += '<p class="k rf"><b>Watch for</b> ' + esc(e[10]) + "</p>";
-if (e[9]) h += '<p class="k rf"><b>Also in it</b> ' + esc(e[9]) + "</p>";
+var more = (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
+(e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
+if (more) h += '<div class="rwx">' + more + "</div>";
 x.innerHTML = h;
 x.querySelectorAll(".rs button").forEach(function (b) {
 b.addEventListener("click", function () { var v = +b.getAttribute("data-s"); if (st.r[i] === v) delete st.r[i]; else st.r[i] = v; save(); stars(); });
@@ -151,51 +158,221 @@ svg.addEventListener("keydown", function (ev) {
 if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); show(cur < 0 ? 0 : cur + (ev.key === "ArrowRight" ? 1 : -1)); }
 });
 }
-var VIEWS = { na: [-122, -58, 12, 50], w: [-130, 120, -12, 66] }, K = 4, P = function (lat, lng) { return [(lng + 180) * K, (90 - lat) * K]; };
+var RAD = Math.PI / 180, VIEWS = { na: [-95, 29, 3.1], w: [-45, 28, 1] };
 function maps() {
-var svg = $("map"), seg = svg.closest(".rwmap").querySelectorAll(".seg button"), land = null, view = "na";
+var cv = $("map"), box = cv.parentNode, ctx = cv.getContext("2d"), seg = box.closest(".rwmap").querySelectorAll(".seg button");
+var layer = d.createElement("div"); layer.className = "gpins"; box.appendChild(layer);
+var zoom = d.createElement("div"); zoom.className = "zoom";
+zoom.innerHTML = '<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button>';
+box.appendChild(zoom);
+var st = { l: VIEWS.na[0], p: VIEWS.na[1], k: VIEWS.na[2] }, view = "na", fly = null, spin = false, sel = "", W = 0, H = 0, R = 0, dpr = 1;
+var land = [], states = [], col = {}, pins = [], shown = false, raf = 0, last = 0, flow = 0;
+var vec = function (lng, lat) { var a = lng * RAD, b = lat * RAD; return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]; };
+var rings = function (geo) {
+var out = [];
+geo.features.forEach(function (f) {
+var g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+polys.forEach(function (poly) { poly.forEach(function (r) { if (r[0][1] > -60) out.push(r.map(function (c) { return vec(c[0], c[1]); })); }); });
+});
+return out;
+};
+var M;
+var setM = function () {
+var l = st.l * RAD, p = st.p * RAD, cl = Math.cos(l), sl = Math.sin(l), cp = Math.cos(p), sp = Math.sin(p);
+M = [[-sl, cl, 0], [-sp * cl, -sp * sl, cp], [cp * cl, cp * sl, sp]];
+};
+var rot = function (v) { return [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]]; };
+var scr = function (r) { return [W / 2 + r[0] * R, H / 2 - r[1] * R]; };
+function ring(pts) {
+var n = pts.length, out = null, first = null, started = false, prev = rot(pts[n - 1]);
+var edge = function (a, b) { var t = a[2] / (a[2] - b[2]), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, m = Math.hypot(x, y) || 1; return [x / m, y / m, 0]; };
+var rim = function (a, b) {   // along the rim from a to b, the short way
+var a0 = Math.atan2(a[1], a[0]), a1 = Math.atan2(b[1], b[0]), da = a1 - a0;
+if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+for (var s = 1, m = Math.ceil(Math.abs(da) / 0.15); s <= m; s++) { var t = a0 + da * s / m; to([Math.cos(t), Math.sin(t), 0]); }
+};
+var to = function (r) { var q = scr(r); if (!started) { ctx.moveTo(q[0], q[1]); started = true; } else ctx.lineTo(q[0], q[1]); };
+var vis = 0;
+for (var i = 0; i < n; i++) {
+var c = rot(pts[i]);
+if (c[2] >= 0) {
+vis++;
+if (prev[2] < 0) { var e = edge(prev, c); if (out) rim(out, e); else { first = e; to(e); } out = null; }
+to(c);
+} else if (prev[2] >= 0) { out = edge(prev, c); to(out); }
+prev = c;
+}
+if (out && first) rim(out, first);
+return vis;
+}
+function readCol() {
+var cs = getComputedStyle(box), g = function (n) { return cs.getPropertyValue(n).trim(); };
+col = { sea1: g("--gs1"), sea2: g("--gs2"), land: g("--gl"), coast: g("--gc"), state: g("--gst"), glow: g("--glow"), glow0: g("--glow0"), arc: g("--garc"), grid: g("--ggr") };
+}
+function size() {
+var first = !W; dpr = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight;
+if (first && view === "na" && !fly) st.k = kFor("na");
+cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+draw();
+}
+function arcPts(a, b) {   // a great circle from a to b, lifted off the ground in the middle
+var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], w = Math.acos(Math.max(-1, Math.min(1, dot))), s = Math.sin(w) || 1, out = [];
+for (var i = 0; i <= 40; i++) {
+var t = i / 40, f1 = Math.sin((1 - t) * w) / s, f2 = Math.sin(t * w) / s, h = 1 + Math.sin(Math.PI * t) * Math.min(0.015 + w * 0.05, 0.08);
+out.push([(a[0] * f1 + b[0] * f2) * h, (a[1] * f1 + b[1] * f2) * h, (a[2] * f1 + b[2] * f2) * h]);
+}
+return out;
+}
+function draw() {
+if (!W || !M) return;
+R = Math.min(W, H) / 2 * 0.9 * st.k;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+var cx = W / 2, cy = H / 2;
+var gl = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+gl.addColorStop(0, col.glow); gl.addColorStop(1, col.glow0);
+ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 7); ctx.fill();
+var sea = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
+sea.addColorStop(0, col.sea1); sea.addColorStop(1, col.sea2);
+ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = sea; ctx.fill(); ctx.clip();
+ctx.beginPath(); ctx.strokeStyle = col.grid; ctx.lineWidth = 1;
+for (var g = -165; g <= 180; g += 15) { var mer = []; for (var la = -90; la <= 90; la += 5) mer.push(vec(g, la)); line(mer); }
+for (var p = -75; p <= 75; p += 15) { var par = []; for (var lo = -180; lo <= 180; lo += 5) par.push(vec(lo, p)); line(par); }
+ctx.stroke();
+ctx.beginPath(); land.forEach(function (r) { ring(r); }); ctx.fillStyle = col.land; ctx.fill();
+ctx.strokeStyle = col.coast; ctx.lineWidth = 0.8; ctx.stroke();
+if (st.k > 1.8 && states.length) { ctx.beginPath(); states.forEach(function (r) { ring(r); }); ctx.strokeStyle = col.state; ctx.lineWidth = 0.7; ctx.stroke(); }
+ctx.restore();
+var sh = ctx.createRadialGradient(cx - R * 0.5, cy - R * 0.55, 0, cx - R * 0.5, cy - R * 0.55, R * 1.1);
+sh.addColorStop(0, "rgba(255,255,255,.10)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+ctx.lineCap = "round";
+var close = st.k > 1.8, h0 = scr(rot(home));
+pins.forEach(function (pn) {
+if (!pn.arc || (close && !pn.near)) return;
+var on = pn.g === sel;
+ctx.beginPath(); ctx.strokeStyle = col.arc; ctx.globalAlpha = sel && !on ? 0.35 : 0.9; ctx.lineWidth = on ? 2.6 : 1.6;
+ctx.setLineDash(RM ? [] : [6, 6]); ctx.lineDashOffset = -flow;
+if (close) {   // zoomed in, the globe is nearly flat: a curve drawn on the screen, bowed to one side
+var q = scr(rot(pn.v)), dx = q[0] - h0[0], dy = q[1] - h0[1];
+ctx.moveTo(h0[0], h0[1]); ctx.quadraticCurveTo((h0[0] + q[0]) / 2 + dy * 0.22, (h0[1] + q[1]) / 2 - dx * 0.22, q[0], q[1]);
+} else {
+var pen = false;
+pn.arc.forEach(function (v) {
+var r = rot(v), q = scr(r), seen = r[2] >= 0 || Math.hypot(r[0], r[1]) > 1;
+if (seen) { if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); pen = true; } else pen = false;
+});
+}
+ctx.stroke();
+});
+ctx.setLineDash([]); ctx.globalAlpha = 1;
+var taken = [], fits = function (x, y, w) {
+if (x < 4 || x + w > W - 4 || y < 4 || y + 24 > H - 4) return false;
+for (var j = 0; j < taken.length; j++) { var t = taken[j]; if (x < t[0] + t[2] + 4 && x + w + 4 > t[0] && y < t[1] + 24 && y + 24 > t[1]) return false; }
+return true;
+};
+pins.slice().sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (b.g === "dal") - (a.g === "dal"); }).forEach(function (pn) {
+var r = rot(pn.v), q = scr(r), hid = r[2] < 0.02 || q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20;
+pn.b.hidden = hid; pn.b.tabIndex = hid ? -1 : 0;
+if (hid) return;
+pn.b.style.transform = "translate(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px)";
+var want = close || pn.g === sel || !pn.near, side = "";
+if (want) {
+var w = pn.lw, y = q[1] - 12;
+if (!pn.left && fits(q[0] + 12, y, w)) side = "r"; else if (fits(q[0] - 12 - w, y, w)) side = "l"; else if (fits(q[0] + 12, y, w)) side = "r";
+else if (pn.g === sel) side = q[0] > W / 2 ? "l" : "r";
+if (side) taken.push(side === "r" ? [q[0] + 12, y, w] : [q[0] - 12 - w, y, w]);
+}
+taken.push([q[0] - 9, q[1] - 12, 18]);   // its own dot, which later labels keep clear of
+pn.b.classList.toggle("lab", !!side); pn.b.classList.toggle("left", side === "l");
+});
+}
+function line(pts) {
+var pen = false;
+pts.forEach(function (v) { var r = rot(v); if (r[2] >= 0) { var q = scr(r); if (pen) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; });
+}
+function tick(ts) {
+raf = 0;
+var dt = last ? Math.min(ts - last, 64) : 16; last = ts;
+var moving = false;
+if (fly) {
+var t = Math.min(1, (ts - (fly.t0 || (fly.t0 = ts))) / fly.ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+var dl = fly.l - fly.a.l; dl = ((dl + 540) % 360) - 180;
+st.l = fly.a.l + dl * e; st.p = fly.a.p + (fly.p - fly.a.p) * e;
+st.k = Math.exp(Math.log(fly.a.k) + (Math.log(fly.k) - Math.log(fly.a.k)) * e) * (1 - Math.sin(Math.PI * e) * fly.dip);
+if (t >= 1) fly = null; moving = true;
+} else if (spin) { st.l += dt * 0.004; moving = true; }
+if (!RM) { flow = (flow + dt * 0.02) % 12; moving = true; }
+setM(); draw();
+if (moving && shown) raf = requestAnimationFrame(tick); else last = 0;
+}
+var go = function () { if (!raf && shown) raf = requestAnimationFrame(tick); else if (!shown) { setM(); draw(); } };
+function flyTo(l, p, k) {
+if (RM) { st.l = l; st.p = p; st.k = k; fly = null; go(); return; }
+var far = Math.abs(((l - st.l + 540) % 360) - 180) + Math.abs(p - st.p);
+fly = { a: { l: st.l, p: st.p, k: st.k }, l: l, p: p, k: k, ms: 700 + Math.min(far, 180) * 5, dip: far > 40 && k > 1.5 && st.k > 1.5 ? 0.35 : 0 };
+go();
+}
+var kFor = function (v) { return VIEWS[v][2] * (v === "na" && W && H > W ? Math.min(H / W, 1.25) : 1); };   // a tall phone map can come closer
 var setV = function (v) {
-view = v; var b = VIEWS[v], a = P(b[3], b[0]), z = P(b[2], b[1]);
-svg.setAttribute("viewBox", a[0] + " " + a[1] + " " + (z[0] - a[0]) + " " + (z[1] - a[1]));
+view = v; spin = v === "w" && !RM;
 seg.forEach(function (s) { s.setAttribute("aria-pressed", s.getAttribute("data-v") === v ? "true" : "false"); });
-pins();
+flyTo(VIEWS[v][0], VIEWS[v][1], kFor(v));
 };
 seg.forEach(function (s) { s.addEventListener("click", function () { setV(s.getAttribute("data-v")); }); });
+zoom.children[0].addEventListener("click", function () { spin = false; flyTo(st.l, st.p, Math.min(st.k * 1.6, 9)); });
+zoom.children[1].addEventListener("click", function () { spin = false; flyTo(st.l, st.p, Math.max(st.k / 1.6, 0.8)); });
 var groups = {};
-Object.keys(D.p).forEach(function (k) {
-var p = D.p[k], g = p[3] === "dfw" ? "dal" : k;
-(groups[g] = groups[g] || []).push(k);
-});
+Object.keys(D.p).forEach(function (k) { var p = D.p[k], g = p[3] === "dfw" ? "dal" : k; (groups[g] = groups[g] || []).push(k); });
 var epsOf = function (k) { var out = []; D.e.forEach(function (e, i) { if (e[5].indexOf(k) >= 0) out.push(label(rows[i])); }); return out; };
-function pins() {
-var vb = svg.viewBox.baseVal, r = vb.width / Math.max(svg.clientWidth || 600, 300) * 11, h = "";
+var home = vec(D.p.dal[2], D.p.dal[1]);
 Object.keys(groups).forEach(function (g) {
-var p = D.p[g], xy = P(p[1], p[2]), ks = groups[g], name = g === "dal" ? "Dallas and around" : p[0];
-h += '<circle class="pin' + (g === "dal" ? " home" : "") + '" tabindex="0" role="button" data-g="' + g + '" cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="' + r.toFixed(2) + '" aria-label="' + esc(name + (ks.length > 1 ? ", " + ks.length + " places" : "")) + '"/>';
+var p = D.p[g], ks = groups[g], name = g === "dal" ? "Dallas and around" : p[0], short = g === "dal" ? "Dallas" : p[0].split(",")[0];
+var b = d.createElement("button"); b.type = "button"; b.className = "gp" + (g === "dal" ? " home" : "");
+b.setAttribute("aria-label", name + (ks.length > 1 ? ", " + ks.length + " places" : ""));
+b.innerHTML = "<i></i><span>" + esc(short) + "</span>";
+b.addEventListener("click", function () { tell(g); });
+layer.appendChild(b);
+var v = vec(p[2], p[1]);
+pins.push({ g: g, v: v, b: b, near: p[3] !== "world", left: g === "dal" || g === "car" || g === "cow", lw: short.length * 6.7 + 18, arc: g === "dal" ? null : arcPts(home, v), lng: p[2], lat: p[1] });
 });
-svg.querySelector("#pins").innerHTML = h;
-}
 function tell(g) {
-var ks = groups[g];
-$("mapR").innerHTML = ks.map(function (k) {
+sel = g; spin = false;
+$("mapR").innerHTML = groups[g].map(function (k) {
 var p = D.p[k], e = epsOf(k);
 return "<b>" + esc(p[0]) + "</b>" + (e.length ? " · " + esc(e.join(", ")) : p[6] ? " · every season" : "") + ". " + esc(p[4]) + ' <a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(p[5]) + '">Map ↗</a>';
 }).join("<br>");
-svg.querySelectorAll(".pin").forEach(function (c) { c.classList.toggle("sel", c.getAttribute("data-g") === g); });
+pins.forEach(function (pn) { pn.b.classList.toggle("sel", pn.g === g); pn.b.setAttribute("aria-pressed", pn.g === g ? "true" : "false"); });
+var pn = pins.filter(function (x) { return x.g === g; })[0];
+flyTo(pn.lng, Math.max(-60, Math.min(60, pn.lat)), Math.max(st.k, pn.near ? 3.1 : 1.6));
 }
-svg.addEventListener("click", function (ev) { var c = ev.target.closest && ev.target.closest(".pin"); if (c) tell(c.getAttribute("data-g")); });
-svg.addEventListener("keydown", function (ev) { var c = ev.target.closest && ev.target.closest(".pin"); if (c && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); tell(c.getAttribute("data-g")); } });
-var draw = function () {
-if (land) return; land = 1;
-get("/extras/data/world.json").then(function (geo) {
-var path = function (rings) { return rings.map(function (r) { return "M" + r.map(function (c) { var p = P(c[1], c[0]); return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + "Z"; }).join(""); };
-var h = '<g class="land">' + geo.features.map(function (f) { var g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates; return '<path d="' + polys.map(path).join("") + '"/>'; }).join("") + '</g><g id="pins"></g>';
-svg.innerHTML = h; setV(view);
-}).catch(function () { $("mapR").textContent = "The map could not load. The places are listed below."; });
+var drag = null;
+cv.addEventListener("pointerdown", function (ev) { drag = { x: ev.clientX, y: ev.clientY, l: st.l, p: st.p }; spin = false; fly = null; cv.setPointerCapture(ev.pointerId); box.classList.add("drag"); });
+cv.addEventListener("pointermove", function (ev) {
+if (!drag) return;
+var f = 180 / Math.PI / R;
+st.l = drag.l - (ev.clientX - drag.x) * f;
+if (ev.pointerType !== "touch") st.p = Math.max(-70, Math.min(75, drag.p + (ev.clientY - drag.y) * f));
+setM(); draw();
+});
+var up = function () { drag = null; box.classList.remove("drag"); };
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+cv.addEventListener("wheel", function (ev) {   // a pinch on a trackpad, or ctrl + wheel; a plain wheel scrolls the page
+if (!ev.ctrlKey) return; ev.preventDefault(); spin = false; fly = null;
+st.k = Math.max(0.8, Math.min(9, st.k * Math.exp(-ev.deltaY * 0.01))); setM(); draw();
+}, { passive: false });
+readCol(); setM();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { readCol(); draw(); });
+if ("ResizeObserver" in window) new ResizeObserver(size).observe(box); else { addEventListener("resize", size); size(); }
+var loaded = false;
+var geo = function () {
+if (loaded) return; loaded = true;
+get("/extras/data/world.json").then(function (w) { land = rings(w); draw(); return get("/extras/data/us.json"); })
+.then(function (us) { states = rings(us); draw(); })
+.catch(function () { if (!land.length) $("mapR").textContent = "The map could not load. The places are listed below."; });
 };
-svg.innerHTML = '<g id="pins"></g>'; setV("na");
-if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); draw(); } }, { rootMargin: "400px" }); io.observe(svg); } else draw();
-addEventListener("resize", function () { pins(); });
+if ("IntersectionObserver" in window) {
+new IntersectionObserver(function (es) { shown = es[es.length - 1].isIntersecting; if (shown) { geo(); go(); } }, { rootMargin: "200px" }).observe(box);
+} else { shown = true; geo(); go(); }
 }
 }
 var bingo = $("bingo");
