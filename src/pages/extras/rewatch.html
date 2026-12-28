@@ -1,6 +1,6 @@
 <!-- The Dallas rewatch companion (/extras/rewatch/rhod/, Dec 28, 2026). Every episode, the seasons, the people, the
      facts and the dictionary are written into the page at build, so it all reads with JavaScript off. /assets/rewatch.js
-     adds what needs the visitor's own state (ticks, stars, the spoiler shield, the passport) and draws the charts, the
+     adds what needs the visitor's own state (ticks, the spoiler shield, the passport) and draws the charts, the
      friendship web and the map from /extras/data/rewatch-rhod.json. Built from data/extras/editorial/rewatch-rhod.json
      by rewatch() in src/build/extras.js. Lit by Dallas's colours, in the site's own Extras parts (Brent, Dec 28). -->
 {{head}}
@@ -10,7 +10,7 @@
 {{header}}
 <main id="main">
 <div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/watch/rhod/">Dallas</a><span aria-hidden="true">›</span><span>Rewatch</span></p>
-<p class="eyebrow">The Real Housewives of Dallas · 2016–2021</p><h1 class="title">The Dallas <span class="g">rewatch companion</span></h1><p class="lede">All {{n}} episodes in order. Tick them off as you go, rate them, and keep the spoilers hidden until you get there.</p></div>
+<p class="eyebrow">The Real Housewives of Dallas · 2016–2021</p><h1 class="title">The Dallas <span class="g">rewatch companion</span></h1><p class="lede">All {{n}} episodes in order. Tick them off as you go and keep the spoilers hidden until you get there.</p></div>
 <div class="wrap"><div class="card rwme" id="me" data-facts="episode"><div class="rwp"><p class="k" id="meN">0 of {{n}} watched</p><div class="rwbar" aria-hidden="true"><i id="meBar"></i></div></div>
 <p class="k">Up next</p><h2 id="nextT"><a href="#e-{{first_id}}" data-fact="title">{{first_title}}</a></h2><p class="sub" id="nextS">{{first_line}}</p>
 <p class="acts" id="nextA"><a class="pk pko" href="{{first_pk}}" data-track="peacock">{{play}}Watch on Peacock ↗</a><button class="btn" type="button" id="nextDone" hidden>Mark watched</button></p>
@@ -34,7 +34,7 @@
 <a class="tool card" href="/extras/rewatch/rhod/tour/"><span class="k">Dallas in a day</span><h3>Six places from the show you can visit</h3><p>From Southfork Ranch to House of Blues.</p><span class="go">Plan the day →</span></a></div></section>
 <section class="band"><div class="wrap"><p class="acts"><a class="pk pko" href="{{peacock}}" data-track="peacock">Dallas on Peacock ↗</a><a class="btn" href="/extras/watch/?f=rhod">Plan a Dallas binge</a><a class="btn" href="{{pod_url}}">{{pod_name}} ↗</a></p>
 <p class="cred">{{pod_note}}</p>
-<p class="cred">Titles and dates from <a href="https://www.tvmaze.com/shows/14239/the-real-housewives-of-dallas">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), WWHL guests from TVmaze's listings, viewers as reported on <a href="https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas">Wikipedia</a>. Notes and the friendship web are our own words and opinions. Your ticks and stars stay on this device. Checked {{checked}}.</p></div></section>
+<p class="cred">Titles and dates from <a href="https://www.tvmaze.com/shows/14239/the-real-housewives-of-dallas">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), WWHL guests from TVmaze's listings, viewers as reported on <a href="https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas">Wikipedia</a>. Notes and the friendship web are our own words and opinions. Your ticks stay on this device. Checked {{checked}}.</p></div></section>
 </main>
 {{footer}}
 <script src="/assets/rewatch.js?v={{build}}" defer></script>

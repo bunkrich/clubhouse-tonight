@@ -1,8 +1,8 @@
 /* The Dallas rewatch companion's one script (Dec 28, 2026), built to /assets/rewatch.js. All three pages load it:
-   /extras/rewatch/rhod/ (the checklist, the stars, the spoiler shield, the passport, the friendship web, the viewers
+   /extras/rewatch/rhod/ (the checklist, the spoiler shield, the passport, the friendship web, the viewers
    chart and the map), /party/ (bingo, the reunion ballot and the quiz) and /tour/ (nothing yet: it is plain HTML).
    What only this script draws comes from /extras/data/rewatch-rhod.json; the globe's land from /extras/data/world.json and its states from us.json,
-   asked for only when the map comes near the screen. Ticks, stars and picks stay in this browser (localStorage);
+   asked for only when the map comes near the screen. Ticks and picks stay in this browser (localStorage);
    nothing is sent anywhere. Every control it needs is in the page, hidden until this runs, so nothing moves. */
 (function () {
   "use strict";
@@ -18,9 +18,9 @@
   var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
   if (rows.length) companion();
   function companion() {
-    var KEY = "ctRwRhod", st = load(KEY, { w: [], r: {}, sh: false }), D = null;
+    var KEY = "ctRwRhod", st = load(KEY, { w: [], sh: false }), D = null;
     var w = {}; st.w.forEach(function (i) { w[i] = 1; });
-    var save = function () { st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
+    var save = function () { delete st.r; st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
     var idOf = function (li) { return "rhod-" + li.id.slice(2); };   // e-s01e04 -> rhod-s01e04
     var idx = {}; rows.forEach(function (li, i) { idx[idOf(li)] = i; });
     var label = function (li) { return li.querySelector(".w>small").textContent.split(" · ")[0]; };   // "S1 E4"
@@ -42,7 +42,7 @@
     var reset = $("reset"), armed = false;
     reset.addEventListener("click", function () {
       if (!armed) { armed = true; reset.textContent = "Tap again to clear every tick"; return; }
-      armed = false; reset.textContent = "Start over"; w = {}; st.r = {}; save(); paint(); stars();
+      armed = false; reset.textContent = "Start over"; w = {}; save(); paint();
     });
     reset.addEventListener("blur", function () { armed = false; reset.textContent = "Start over"; });
 
@@ -78,12 +78,6 @@
       web(chapterFor(n));
     }
 
-    /* the stars: one to five, kept per episode. Drawn once the data is in, with the episode's links. */
-    function stars() {
-      rows.forEach(function (li, i) {
-        li.querySelectorAll(".rs button").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-s") <= (st.r[i] || 0) ? "true" : "false"); });
-      });
-    }
     /* the extras' line glyphs (a bulb, an eye, two people), drawn once and used by every episode */
     var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
       w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -97,18 +91,13 @@
         var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
         if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
         if (e[8]) h += '<a class="txt" href="' + esc(e[8]) + '" aria-label="' + esc(OUT[e[8].split("/")[2]]) + ' recap of ' + esc(name) + '">Recap ↗</a>';
-        h += '<span class="rs" role="group" aria-label="Your rating for ' + esc(name) + '">';
-        for (var s = 1; s <= 5; s++) h += '<button type="button" data-s="' + s + '" aria-pressed="false" aria-label="' + s + (s === 1 ? " star" : " stars") + '">★</button>';
-        h += "</span></p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
+        h += "</p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
         var more = (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
           (e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
         if (more) h += '<div class="rwx">' + more + "</div>";
         x.innerHTML = h;
-        x.querySelectorAll(".rs button").forEach(function (b) {
-          b.addEventListener("click", function () { var v = +b.getAttribute("data-s"); if (st.r[i] === v) delete st.r[i]; else st.r[i] = v; save(); stars(); });
-        });
       });
-      stars(); paint();
+      paint();
     }
 
     /* an address that names an episode (#e-s02e07, from the dictionary or the tour) opens its season */

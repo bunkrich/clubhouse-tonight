@@ -10,9 +10,9 @@ var OUT = { "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas
 var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
 if (rows.length) companion();
 function companion() {
-var KEY = "ctRwRhod", st = load(KEY, { w: [], r: {}, sh: false }), D = null;
+var KEY = "ctRwRhod", st = load(KEY, { w: [], sh: false }), D = null;
 var w = {}; st.w.forEach(function (i) { w[i] = 1; });
-var save = function () { st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
+var save = function () { delete st.r; st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
 var idOf = function (li) { return "rhod-" + li.id.slice(2); };   // e-s01e04 -> rhod-s01e04
 var idx = {}; rows.forEach(function (li, i) { idx[idOf(li)] = i; });
 var label = function (li) { return li.querySelector(".w>small").textContent.split(" · ")[0]; };   // "S1 E4"
@@ -33,7 +33,7 @@ sh.addEventListener("click", function () { st.sh = !st.sh; save(); paint(); });
 var reset = $("reset"), armed = false;
 reset.addEventListener("click", function () {
 if (!armed) { armed = true; reset.textContent = "Tap again to clear every tick"; return; }
-armed = false; reset.textContent = "Start over"; w = {}; st.r = {}; save(); paint(); stars();
+armed = false; reset.textContent = "Start over"; w = {}; save(); paint();
 });
 reset.addEventListener("blur", function () { armed = false; reset.textContent = "Start over"; });
 function paint() {
@@ -67,11 +67,6 @@ s.classList.toggle("on", all);
 });
 web(chapterFor(n));
 }
-function stars() {
-rows.forEach(function (li, i) {
-li.querySelectorAll(".rs button").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-s") <= (st.r[i] || 0) ? "true" : "false"); });
-});
-}
 var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
 w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>' };
@@ -84,18 +79,13 @@ rows.forEach(function (li, i) {
 var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
 if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
 if (e[8]) h += '<a class="txt" href="' + esc(e[8]) + '" aria-label="' + esc(OUT[e[8].split("/")[2]]) + ' recap of ' + esc(name) + '">Recap ↗</a>';
-h += '<span class="rs" role="group" aria-label="Your rating for ' + esc(name) + '">';
-for (var s = 1; s <= 5; s++) h += '<button type="button" data-s="' + s + '" aria-pressed="false" aria-label="' + s + (s === 1 ? " star" : " stars") + '">★</button>';
-h += "</span></p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
+h += "</p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
 var more = (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
 (e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
 if (more) h += '<div class="rwx">' + more + "</div>";
 x.innerHTML = h;
-x.querySelectorAll(".rs button").forEach(function (b) {
-b.addEventListener("click", function () { var v = +b.getAttribute("data-s"); if (st.r[i] === v) delete st.r[i]; else st.r[i] = v; save(); stars(); });
 });
-});
-stars(); paint();
+paint();
 }
 function go() {
 var el = location.hash && d.getElementById(location.hash.slice(1));

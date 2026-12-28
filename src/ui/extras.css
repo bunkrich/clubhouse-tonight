@@ -419,9 +419,6 @@ nav.chips+.tbl{margin-top:14px}
 .gx b{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gc);margin-bottom:1px}
 .gx a{text-underline-offset:3px;white-space:nowrap}
 .gx-f span{color:var(--ink)}
-.rs{display:inline-flex}
-.rs button{width:28px;height:44px;border:0;background:none;font-size:20px;line-height:1;color:var(--line2);cursor:pointer;padding:0}
-.rs button[aria-pressed=true]{color:var(--star)}
 .rwst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--gap2)}
 .rwst li{padding:var(--pad2);display:grid;gap:2px;border-style:dashed;position:relative}
 .rwst li b{font-size:15px;line-height:1.25}.rwst li small{font-size:13px;color:var(--mute)}

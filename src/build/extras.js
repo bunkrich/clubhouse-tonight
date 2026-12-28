@@ -362,7 +362,7 @@ const rwShell = (o, slug, title, desc) => Object.assign(shell(o.build, "rewatch"
 function rewatch(o) {
   const R = o.rewatch, E = R.episodes, tile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   const first = E[0], mtop = R.peak;
-  /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched"), its stars and links (.x) */
+  /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
   const row = e => `<li id="${anchor(e.id)}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
     `<div class="w"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small>` +
     `<p>${tx(e.note)}</p>${e.iconic ? `<p class="iw">${tx(e.iconic)}</p>` : ""}</div></li>`;
