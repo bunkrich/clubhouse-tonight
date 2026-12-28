@@ -19,6 +19,7 @@
   if (rows.length) companion();
   function companion() {
     var KEY = "ctRwRhod", st = load(KEY, { w: [], sh: false }), D = null;
+    if (!st.q) st.q = {};   // trivia answers, episode index -> the answer picked
     var w = {}; st.w.forEach(function (i) { w[i] = 1; });
     var save = function () { delete st.r; st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
     var idOf = function (li) { return "rhod-" + li.id.slice(2); };   // e-s01e04 -> rhod-s01e04
@@ -42,7 +43,7 @@
     var reset = $("reset"), armed = false;
     reset.addEventListener("click", function () {
       if (!armed) { armed = true; reset.textContent = "Tap again to clear every tick"; return; }
-      armed = false; reset.textContent = "Start over"; w = {}; save(); paint();
+      armed = false; reset.textContent = "Start over"; w = {}; st.q = {}; save(); paint();
     });
     reset.addEventListener("blur", function () { armed = false; reset.textContent = "Start over"; });
 
@@ -58,18 +59,22 @@
         var mine = f.querySelectorAll(".rwl>li"), c = 0; mine.forEach(function (li) { if (w[rows.indexOf(li)]) c++; });
         var s = f.querySelector(".sn"); s.textContent = mine.length + " episodes" + (c ? " · " + (c === mine.length ? "all watched" : c + " watched") : "");
       });
-      $("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? ". That's every episode." : "");
+      var asked = 0, right = 0;
+      Object.keys(st.q).forEach(function (i) { if (D && D.e[i]) { asked++; if (st.q[i] === D.e[i][12][2]) right++; } });
+      $("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? ". That's every episode." : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
+      badges();
+      if (D) rows.forEach(function (li, i) { quiz(i); });
       $("meBar").style.width = (done / rows.length * 100).toFixed(1) + "%";
       sh.setAttribute("aria-pressed", st.sh ? "true" : "false");
       if (n >= 0) {
         var li = rows[n], a = $("nextT").querySelector("a");
         a.textContent = li.querySelector(".w>b").textContent; a.href = "#" + li.id;
         $("nextS").textContent = li.querySelector(".w>small").textContent;
-        if (D) $("nextA").querySelector(".pk").href = D.e[n][0];
+        if (D) { $("nextA").querySelector(".pk").href = D.e[n][0]; $("nextH").innerHTML = gi("h", "The setup", esc(D.e[n][11])); }
         $("nextDone").hidden = false;
       } else {
         $("nextT").querySelector("a").textContent = "You've watched it all"; $("nextS").textContent = "Fill in the reunion ballot or take the quiz next.";
-        $("nextDone").hidden = true;
+        $("nextDone").hidden = true; $("nextH").innerHTML = "";
       }
       d.querySelectorAll(".rwst>li").forEach(function (s) {
         var all = s.getAttribute("data-eps").split(" ").every(function (id) { return w[idx[id]]; });
@@ -81,11 +86,48 @@
     /* the extras' line glyphs (a bulb, an eye, two people), drawn once and used by every episode */
     var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
       w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-      p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>' };
+      p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>',
+      q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>',
+      h: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+      b: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.8 7 22l5-2.8 5 2.8-1.6-8.2M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>' };
     var sprite = d.createElement("div"); sprite.hidden = true;
     sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
     d.body.appendChild(sprite);
     var gi = function (k, lead, html) { return '<p class="gx gx-' + k + '"><svg aria-hidden="true"><use href="#gi-' + k + '"/></svg><span><b>' + lead + "</b> " + html + "</span></p>"; };
+    /* one trivia question per episode, asked only once it is ticked off; the answer stays on this device */
+    function quiz(i) {
+      var el = $("q" + i), t = D.e[i][12], a = st.q[i], h = "";
+      if (!el) return;
+      var key = (w[i] ? 1 : 0) + "|" + (a === undefined ? "" : a);
+      if (el.getAttribute("data-k") === key) return;   // unchanged: keep the buttons (and the focus) as they are
+      el.setAttribute("data-k", key);
+      if (!w[i]) h = "Tick this episode off to unlock its question.";
+      else {
+        h = esc(t[0]) + '<span class="rqa">' + t[1].map(function (o, k) {
+          var c = a === undefined ? "" : k === t[2] ? " ok" : k === a ? " no" : "";
+          return '<button class="chip' + c + '" type="button" data-a="' + k + '"' + (a === undefined ? "" : " disabled") + ">" + esc(o) + "</button>";
+        }).join("") + "</span>";
+        if (a !== undefined) h += '<span class="rqr" role="status">' + (a === t[2] ? "Right!" : "Not quite. It's " + esc(t[1][t[2]]) + ".") + "</span>";
+      }
+      el.innerHTML = '<svg aria-hidden="true"><use href="#gi-q"/></svg><span><b>Trivia</b> ' + h + "</span>";
+      el.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () { st.q[i] = +b.getAttribute("data-a"); save(); paint(); var r = el.querySelector(".rqr"); if (r) { r.setAttribute("tabindex", "-1"); r.focus(); } });
+      });
+    }
+    /* a badge for every season watched to the end, named once it is earned */
+    var BADGE = ["Mad Hatter", "Two-Face", "Queen", "L'Infinity", "Who Shot Brandi?"], had = null;
+    function badges() {
+      var box = $("bd"), now = [];
+      if (!box) { box = d.createElement("ul"); box.className = "rwbd"; box.id = "bd"; box.setAttribute("aria-label", "Season badges"); d.querySelector(".rwp").appendChild(box); }
+      var h = "";
+      d.querySelectorAll(".rws").forEach(function (f, j) {
+        var mine = f.querySelectorAll(".rwl>li"), c = 0; mine.forEach(function (li) { if (w[rows.indexOf(li)]) c++; });
+        var on = c === mine.length; now.push(on);
+        h += '<li class="' + (on ? "on" : "") + (on && had && !had[j] ? " new" : "") + '"><svg aria-hidden="true"><use href="#gi-b"/></svg><b>Season ' + (j + 1) + "</b><small>" +
+          (on ? esc(BADGE[j] || "Done") : c + " of " + mine.length) + "</small></li>";
+      });
+      box.innerHTML = h; had = now;
+    }
     function fill() {
       rows.forEach(function (li, i) {
         var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
@@ -94,7 +136,7 @@
         h += "</p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
         var more = (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
           (e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
-        if (more) h += '<div class="rwx">' + more + "</div>";
+        h += '<div class="rwx">' + more + '<div class="gx gx-q" id="q' + i + '"></div></div>';
         x.innerHTML = h;
       });
       paint();

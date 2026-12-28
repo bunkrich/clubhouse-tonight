@@ -436,12 +436,14 @@ def rewatch_data(doc=None):
     """extras/data/rewatch-rhod.json: what the companion's script needs and the page does not print. Per episode, in
     the page's order: [peacock, podcast or "", viewers in millions, WWHL guests or "", WWHL link or "", place keys,
     viewer rank, fun fact as [text, link, outlet] or 0, recap link or "", who else is in it or "", moment to watch
-    for or ""]. Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
+    for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one]].
+    Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc()
     rank = rewatch_rank(doc)
     fact = lambda e: [e["fact"]["text"], e["fact"]["url"], e["fact"]["by"]] if "fact" in e else 0
     return {"e": [[e["peacock"], e.get("podcast", ""), e["viewersM"], e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
-                   rank[i], fact(e), e.get("recap", ""), "; ".join(e.get("with", [])), e.get("watch", "")]
+                   rank[i], fact(e), e.get("recap", ""), "; ".join(e.get("with", [])), e.get("watch", ""),
+                   e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]]]
                   for i, e in enumerate(doc["episodes"])],
             "p": {p["key"]: [p["name"], p["lat"], p["lng"], p["area"], p["note"], p["maps"], 1 if p.get("home") else 0] for p in doc["places"]},
             "w": [[c["label"], c["from"], c["close"], c["feud"]] for c in doc["web"]["chapters"]]}

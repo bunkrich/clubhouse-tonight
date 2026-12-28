@@ -370,6 +370,10 @@ def validate(data_dir=None):
                 errs.append(f"{rrel}: {e['id']}: the fact says it is from {f['by']}, but its link goes to {f['url'].split('/')[2]}")
             if f and e.get("recap") == f["url"]:
                 errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
+            # Every episode sets itself up (the hook, read before it is watched) and asks one question (after).
+            for k in ("hook", "trivia"):
+                if k not in e:
+                    errs.append(f"{rrel}: {e['id']}: has no {k}; every episode has a hook and a trivia question")
 
     # Bravo links are the clean address (Dec 26, 2026, audit DATA-15). Search results sometimes hand back
     # bravotv.com/index%2ephp/... or /index.php/...: the same page under an encoded or internal path, which the site

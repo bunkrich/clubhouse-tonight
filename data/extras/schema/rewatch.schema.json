@@ -258,6 +258,23 @@
       "type": "string",
       "minLength": 10,
       "maxLength": 120
+     },
+     "hook": {
+      "description": "A spoiler-free line that sets the episode up, shown on the Up next card before it is watched.",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 110
+     },
+     "trivia": {
+      "description": "A question about the episode, unlocked once it is ticked off. c is the index of the right answer in a.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q", "a", "c"],
+      "properties": {
+       "q": {"type": "string", "minLength": 10, "maxLength": 110},
+       "a": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+       "c": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
      }
     }
    }
