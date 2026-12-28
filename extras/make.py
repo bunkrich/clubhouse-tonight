@@ -55,7 +55,9 @@ def build(today=None, build_id=None):
            # the Watch guide's planner loads this; written exactly as main writes it, so the two files are the same bytes
            "extras/data/watch.json": json.dumps(bundle.watch(data), ensure_ascii=False, separators=(",", ":")),
            # Bravo Spots' map and cards load this (from data/extras/editorial/spots.json, with each spot's place worked out)
-           "extras/data/spots.json": json.dumps(v2.spots_data(), ensure_ascii=False, separators=(",", ":"))}
+           "extras/data/spots.json": json.dumps(v2.spots_data(), ensure_ascii=False, separators=(",", ":")),
+           # the Dallas rewatch companion's script loads this (Dec 28, 2026): its links, viewers, WWHL nights, places and friendship web
+           v2.REWATCH_DATA: json.dumps(v2.rewatch_data(), ensure_ascii=False, separators=(",", ":"))}
     back = sorted(os.path.join("extras", d, f) for d in ("src", "ui") if os.path.isdir(os.path.join(HERE, d)) for f in os.listdir(os.path.join(HERE, d)))
     if back:   # a merge from main brought one of its Extras sources back
         raise SystemExit(f"extras/make.py: {', '.join(back)} is back. v2 builds every Extras page from src/pages/extras/ and src/ui/ "

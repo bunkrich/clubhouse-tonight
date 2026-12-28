@@ -35,7 +35,7 @@ const FEED = /\.(json|txt|md|ics|xml)$/i;
 // The site's published feed files (tests/test_hits.py keeps this list equal to what public_folder.py publishes).
 const FEEDS = new Set(["/schedule.json", "/history.json", "/tonight.txt", "/llms.txt", "/calendar.ics", "/sitemap.xml",
   "/robots.txt", "/indexnow.json", "/extras/data/trips.json", "/extras/data/watch.json", "/extras/data/world.json",
-  "/extras/data/spots.json", "/extras/data/us.json"]);
+  "/extras/data/spots.json", "/extras/data/us.json", "/extras/data/rewatch-rhod.json"]);
 const KEY_FILE = /^\/[0-9a-f]{32}\.txt$/;        // IndexNow's key file (hex only)
 const WEEKLY = /^\/weekly(?:-[a-z0-9]+){0,8}\.md$/; // weekly.md and one per show: counted only if the site has it
 const PAGE = /^\/(?:[a-z0-9-]{1,40}\/){0,4}[a-z0-9-]{0,40}$/; // "/", "/rhony", "/extras/watch/christmas/"

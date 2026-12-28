@@ -146,6 +146,46 @@
     "bravo-rhoslc-s02e10"
    ],
    "checked": "2026-12-26"
+  },
+  {
+   "episodeId": "rhod-s02e03",
+   "why": "Brandi and Stephanie finally sit down to fix their broken friendship, and it ends in tears.",
+   "kind": "moment",
+   "confidence": "confirmed",
+   "sources": [
+    "bravo-rhod-top5"
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "episodeId": "rhod-s02e07",
+   "why": "LeeAnne forgets her mic is on at the doctor's office, and what she says about Mark Deuber drives the rest of the season.",
+   "kind": "moment",
+   "confidence": "confirmed",
+   "sources": [
+    "bravo-rhod-top5"
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "episodeId": "rhod-s03e03",
+   "why": "Kameron flies everyone to Beaver Creek on her family's jet, then turns on Stephanie at dinner.",
+   "kind": "moment",
+   "confidence": "confirmed",
+   "sources": [
+    "bravo-rhod-top5"
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "episodeId": "rhod-s03e13",
+   "why": "Denmark goes wrong from day one: a near-fight between D'Andra and LeeAnne, and Brandi's plan at a Michelin-star dinner.",
+   "kind": "moment",
+   "confidence": "confirmed",
+   "sources": [
+    "bravo-rhod-top5"
+   ],
+   "checked": "2026-12-28"
   }
  ]
 }
