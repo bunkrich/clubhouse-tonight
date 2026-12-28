@@ -362,6 +362,14 @@ def validate(data_dir=None):
                 errs.append(f"{rrel}: web {c['label']}: {' and '.join(sorted(pair))} are both close and feuding")
         if len(set(rdoc["bingo"])) != len(rdoc["bingo"]):
             errs.append(f"{rrel}: a bingo square is listed twice")
+        # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
+        by_host = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo"}
+        for e in rdoc["episodes"]:
+            f = e.get("fact")
+            if f and by_host.get(f["url"].split("/")[2]) != f["by"]:
+                errs.append(f"{rrel}: {e['id']}: the fact says it is from {f['by']}, but its link goes to {f['url'].split('/')[2]}")
+            if f and e.get("recap") == f["url"]:
+                errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
 
     # Bravo links are the clean address (Dec 26, 2026, audit DATA-15). Search results sometimes hand back
     # bravotv.com/index%2ephp/... or /index.php/...: the same page under an encoded or internal path, which the site

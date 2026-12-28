@@ -130,7 +130,14 @@
      "Brandi Redmond"
     ],
     "url": "https://www.tvmaze.com/episodes/698468/watch-what-happens-live-13x66-brandi-redmond-shep-rose"
-   }
+   },
+   "fact": {
+    "text": "The Vintage Martini scene with LeeAnne and Tiffany was filmed in March 2015, about a year before the premiere. The shop's owner told the Observer nothing had to be reshot.",
+    "url": "https://www.dallasobserver.com/arts-culture/real-housewives-of-dallas-episode-1-recap-at-an-insider-viewing-party-8203360/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/04/the-real-housewives-of-dallas-episode-1-recap/",
+   "watch": "Brandi's story of why Bryan had to propose twice."
   },
   {
    "id": "rhod-s01e02",
@@ -141,7 +148,18 @@
    ],
    "viewersM": 0.92,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/mad-as-a-hatter-episode-2/ec88d43a-9f32-3532-a33b-9fb66264645b",
-   "podcast": "https://podcasts.apple.com/us/podcast/the-real-housewives-of-dallas-s-1-mad-as-a-hatter/id1358187962?i=1000405928258"
+   "podcast": "https://podcasts.apple.com/us/podcast/the-real-housewives-of-dallas-s-1-mad-as-a-hatter/id1358187962?i=1000405928258",
+   "fact": {
+    "text": "The designer of LeeAnne's hat told the Observer that producers only stepped in to signal him to leave the scene, and that LeeAnne paid him for the hat.",
+    "url": "https://www.dallasobserver.com/arts-culture/the-real-housewives-of-dallas-lose-their-shit-at-a-tea-party-in-episode-2-mad-as-a-hatter-8225149/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/04/the-real-housewives-of-dallas-episode-2-recap/",
+   "with": [
+    "Andre Yabin, who made LeeAnne's hat",
+    "Steve Kemble, KVIL's “What's Hot” host"
+   ],
+   "watch": "The fake poop on LeeAnne's lunch chair, and who she reports it to."
   },
   {
    "id": "rhod-s01e03",
@@ -157,7 +175,8 @@
      "Cary Deuber"
     ],
     "url": "https://www.tvmaze.com/episodes/729343/watch-what-happens-live-13x76-thomas-ravenel-cary-deuber"
-   }
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/04/the-real-housewives-of-dallas-episode-3-recap/"
   },
   {
    "id": "rhod-s01e04",
@@ -176,7 +195,13 @@
      "LeeAnne Locken"
     ],
     "url": "https://www.tvmaze.com/episodes/750789/watch-what-happens-live-13x81-leeanne-locken-cecily-strong"
-   }
+   },
+   "fact": {
+    "text": "Marie's girls' night was in the back room of Stephan Pyles, which holds about 50 people. The restaurant had closed by the time the episode aired.",
+    "url": "https://www.dallasobserver.com/arts-culture/the-real-housewives-of-dallas-finally-throw-champagne-during-episode-4-8263184/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-4-recap/"
   },
   {
    "id": "rhod-s01e05",
@@ -185,7 +210,13 @@
    "places": [],
    "viewersM": 0.78,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/guess-whos-coming-to-dinner-episode-5/a7d52a46-2848-37fd-9ec8-7afa20997bbf",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-guess-whos-coming-to/id1358187962?i=1000405928251"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-guess-whos-coming-to/id1358187962?i=1000405928251",
+   "fact": {
+    "text": "Stephanie's anniversary bracelet came from deBoulle on Preston Road. The on-screen price: $75,000.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-5-recap/",
+    "by": "D Magazine"
+   },
+   "watch": "LeeAnne kicking off her heels and storming down St. Paul Street. Mind the trolley."
   },
   {
    "id": "rhod-s01e06",
@@ -194,7 +225,13 @@
    "places": [],
    "viewersM": 0.88,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/locken-loaded-episode-6/4436d6c5-d2b1-30cc-b1b2-8209c05bd7e3",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-locken-loaded-e-6/id1358187962?i=1000405928155"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-locken-loaded-e-6/id1358187962?i=1000405928155",
+   "fact": {
+    "text": "Years before RHOD, a 2008 sizzle reel starring LeeAnne and Marie was shopped to several networks. No show came of it then.",
+    "url": "https://www.dallasobserver.com/arts-culture/the-real-housewives-of-dallas-finally-throw-champagne-during-episode-4-8263184/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-6-recap/"
   },
   {
    "id": "rhod-s01e07",
@@ -205,7 +242,11 @@
    ],
    "viewersM": 0.85,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/black-and-blues-episode-7/34a83f0b-a570-3d2a-ba38-fd2e00e66bae",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-black-and-blues-e/id1358187962?i=1000405928256"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-black-and-blues-e/id1358187962?i=1000405928256",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-7-recap/",
+   "with": [
+    "Steve Kemble, at the gothic party"
+   ]
   },
   {
    "id": "rhod-s01e08",
@@ -214,7 +255,12 @@
    "places": [],
    "viewersM": 0.89,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/hollman-holiday-episode-8/526b3249-1103-3679-af5c-7c9a9082b38c",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-hollman-holiday-e-8/id1358187962?i=1000405928269"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-hollman-holiday-e-8/id1358187962?i=1000405928269",
+   "fact": {
+    "text": "Every shot of the Trinity River between scenes shows it in flood. The crew filmed a handful once and kept reusing them.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-8-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s01e09",
@@ -225,7 +271,16 @@
    ],
    "viewersM": 0.94,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/killing-time-in-austin-episode-9/5c89aac7-0caf-3470-9132-7b8de9b17921",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-leslie-birkland-marie/id1358187962?i=1000405928264"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-leslie-birkland-marie/id1358187962?i=1000405928264",
+   "fact": {
+    "text": "The chef at the lake house, Colin Jurey of Austin's 416 Bar and Grille, filmed for about three hours: pork tenderloin, potato pancakes and braised cabbage.",
+    "url": "https://www.dallasobserver.com/arts-culture/the-real-housewives-of-dallas-throw-around-death-threats-in-episode-9-8365303/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/06/the-real-housewives-of-dallas-episode-9-recap/",
+   "with": [
+    "Chef Colin Jurey of 416 Bar and Grille"
+   ]
   },
   {
    "id": "rhod-s01e10",
@@ -234,7 +289,12 @@
    "places": [],
    "viewersM": 0.95,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/the-full-nelson-episode-10/dbdd253f-b35c-37ee-a4c4-b1aed71fd5ba",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-the-full-nelson-e/id1358187962?i=1000405928267"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-the-full-nelson-e/id1358187962?i=1000405928267",
+   "fact": {
+    "text": "The duplex near Henderson that Tiffany and Aaron tour was listed at $675,000. LeeAnne is told she could make up to $50,000 a speech.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2016/06/the-real-housewives-of-dallas-episode-10-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s01e11",
@@ -243,7 +303,8 @@
    "places": [],
    "viewersM": 0.84,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/1/episodes/reunion-episode-11/af80375e-336a-3afa-a6ab-9c5800194932",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-reunion-e-11-afterbuzz/id1358187962?i=1000405928260"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-1-reunion-e-11-afterbuzz/id1358187962?i=1000405928260",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2016/06/not-a-recap-of-the-real-housewives-of-dallas-reunion-show/"
   },
   {
    "id": "rhod-s02e01",
@@ -252,7 +313,12 @@
    "places": [],
    "viewersM": 0.84,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/look-whos-not-talking-episode-1/6b4280f4-6ac2-3b54-9d8e-ffd14ab2d8ff",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-look-whos-not-talking/id1358187962?i=1000405928261"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-look-whos-not-talking/id1358187962?i=1000405928261",
+   "fact": {
+    "text": "D Magazine watched this premiere at LeeAnne and D'Andra's viewing party: about 200 friends in a Highland Park theater, cheering every time either was on screen.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-dallas-recap-episode-one-leanne-locken/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e02",
@@ -261,7 +327,12 @@
    "places": [],
    "viewersM": 0.69,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/haute-dogs-of-dallas-episode-2/3b1d6098-1620-3117-8ede-573eb282cd47",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-haute-dogs-of-dallas-e/id1358187962?i=1000405928246"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-haute-dogs-of-dallas-e/id1358187962?i=1000405928246",
+   "fact": {
+    "text": "Travis spent $5.1 million on the new house, which has a pool in the living room, before telling Stephanie.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-2-mutts-mansions-and-so-much-crying/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e03",
@@ -270,7 +341,8 @@
    "places": [],
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/face-to-two-face-episode-3/28429267-3ca6-30f5-a547-01419caf73e2",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-stephanie-hollman/id1358187962?i=1000405928254"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-stephanie-hollman/id1358187962?i=1000405928254",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-3-everyone-makes-up-nobody-fights/"
   },
   {
    "id": "rhod-s02e04",
@@ -279,7 +351,8 @@
    "places": [],
    "viewersM": 0.85,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/by-invitation-only-episode-4/f6b6d680-2571-32bb-8803-631162049976",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-heidi-dillon-guests-on/id1358187962?i=1000405928263"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-heidi-dillon-guests-on/id1358187962?i=1000405928263",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-4-theres-no-gasoline-but-there-are-birkin-raincoats-praise-be/"
   },
   {
    "id": "rhod-s02e05",
@@ -299,6 +372,11 @@
      "Cary Deuber"
     ],
     "url": "https://www.tvmaze.com/episodes/1290193/watch-what-happens-live-14x142-brandi-redmond-cary-deuber-stephanie-hollman"
+   },
+   "fact": {
+    "text": "Sparkle Dog really did reach shelves: brown kibble with a few pink pieces, $28 a bag on Amazon.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-5-catfishin-and-cardboard-posters-and-did-we-hear-the-c-word/",
+    "by": "D Magazine"
    }
   },
   {
@@ -310,7 +388,8 @@
    ],
    "viewersM": 0.85,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/dont-cry-over-spilled-tea-episode-6/bd16a771-87d7-310a-907e-f26175c4f716",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dont-cry-over-spilled/id1358187962?i=1000405928272"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dont-cry-over-spilled/id1358187962?i=1000405928272",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-recap-episode-6/"
   },
   {
    "id": "rhod-s02e07",
@@ -319,7 +398,8 @@
    "places": [],
    "viewersM": 0.83,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/viva-la-mexico-episode-7/144b78b1-3fe2-3631-a87b-f10d7c4fef4b",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-viva-la-mexico-e-7/id1358187962?i=1000405928266"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-viva-la-mexico-e-7/id1358187962?i=1000405928266",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-episode-7-recap/"
   },
   {
    "id": "rhod-s02e08",
@@ -330,7 +410,9 @@
    ],
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/a-mouthful-in-mexico-episode-8/918087a4-3080-341e-8ea5-685c18e4729e",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dandra-simmons-guests/id1358187962?i=1000405928265"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dandra-simmons-guests/id1358187962?i=1000405928265",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-ep-8-schrip-clubs-and-cocktuhls/",
+   "watch": "The novelty Brandi slips into D'Andra's bag."
   },
   {
    "id": "rhod-s02e09",
@@ -341,7 +423,8 @@
    ],
    "viewersM": 0.81,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/youve-yacht-to-be-kidding-episode-9/bfcd04ba-5ce8-38f9-9051-a45244785d98",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-youve-yacht-to-be/id1358187962?i=1000405928247"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-youve-yacht-to-be/id1358187962?i=1000405928247",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-episode-9-recap-season-2/"
   },
   {
    "id": "rhod-s02e10",
@@ -350,7 +433,8 @@
    "places": [],
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/dont-cry-over-shattered-glass-episode-10/c6e6d21f-8fe4-30c9-a8a8-ac58f145c3af",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-leeanne-locken-guests/id1358187962?i=1000405928270"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-leeanne-locken-guests/id1358187962?i=1000405928270",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-ep-10-this-is-why-you-have-plastic/"
   },
   {
    "id": "rhod-s02e11",
@@ -366,7 +450,13 @@
      "LeeAnne Locken"
     ],
     "url": "https://www.tvmaze.com/episodes/1338684/watch-what-happens-live-14x172-leeanne-locken-kelly-dodd"
-   }
+   },
+   "fact": {
+    "text": "The Round-Up Saloon, the bar named in LeeAnne's rumor about Mark, told the Observer it doesn't support what the show said, and that none of the women ever contacted it.",
+    "url": "https://www.dallasobserver.com/arts-culture/round-up-saloon-distances-itself-from-real-housewives-storyline-about-sexual-favors-10004130/",
+    "by": "Dallas Observer"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-ep-11-fifty-shades-of-pink/"
   },
   {
    "id": "rhod-s02e12",
@@ -375,7 +465,12 @@
    "places": [],
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/the-beginning-of-the-end-episode-12/148def23-2a01-309e-864d-f2daf59bf550",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-the-beginning-of-the/id1358187962?i=1000405928253"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-the-beginning-of-the/id1358187962?i=1000405928253",
+   "fact": {
+    "text": "Mark's seventh-anniversary gifts to Cary: an $8,000 Hermès wallet and a Birkin.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-episode-12-the-finale/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e13",
@@ -391,6 +486,11 @@
      "Brandi Redmond"
     ],
     "url": "https://www.tvmaze.com/episodes/1348700/watch-what-happens-live-14x182-brandi-redmond-and-kristen-chenoweth"
+   },
+   "fact": {
+    "text": "The police report Andy asks about is real: a 2008 report by a former boyfriend, who asked for no prosecution. LeeAnne told Andy she never went at anyone with a knife.",
+    "url": "https://www.dallasobserver.com/arts-culture/leeanne-locken-denied-this-police-report-exists-on-the-real-housewives-of-dallas-reunion-10046583/",
+    "by": "Dallas Observer"
    }
   },
   {
@@ -409,7 +509,8 @@
    "places": [],
    "viewersM": 0.76,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/your-amygdala-is-showing-episode-1/8be0749a-973d-33aa-9c70-ed15989af56b",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-your-amygdala-is/id1358187962?i=1000417907466"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-your-amygdala-is/id1358187962?i=1000417907466",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/08/real-housewives-of-dallas-season-3-episode-1-recap/"
   },
   {
    "id": "rhod-s03e02",
@@ -418,7 +519,12 @@
    "places": [],
    "viewersM": 0.75,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/bubbles-and-brooding-episode-2/2ade5fba-731e-3086-a428-8ceb901d720f",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-bubbles-and-brooding-e/id1358187962?i=1000418358879"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-bubbles-and-brooding-e/id1358187962?i=1000418358879",
+   "fact": {
+    "text": "Stephanie's house, where she talks with her mom, had just had $1.7 million in renovations.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/08/the-real-housewives-of-dallas-recap-season-three-episode-two/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s03e03",
@@ -428,7 +534,12 @@
     "bvc"
    ],
    "viewersM": 0.75,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/the-badger-of-beaver-creek-episode-3/a51ce604-9282-3cd1-b636-2885589624cd"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/the-badger-of-beaver-creek-episode-3/a51ce604-9282-3cd1-b636-2885589624cd",
+   "fact": {
+    "text": "Kameron's Beaver Creek house is 11,192 square feet, and she says all of its wood came from an old Colorado gold mine.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/08/real-housewives-of-dallas-season-three-episode-three-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s03e04",
@@ -439,7 +550,8 @@
    ],
    "viewersM": 0.74,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/god-save-the-queen-bitch-episode-4/91501685-c6b7-3e0a-bb63-41022fe25c5c",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-god-save-the-queen-b-e/id1358187962?i=1000419207330"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-god-save-the-queen-b-e/id1358187962?i=1000419207330",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/09/the-real-housewives-of-dallas-season-three-episode-four-recap/"
   },
   {
    "id": "rhod-s03e05",
@@ -456,6 +568,11 @@
      "Cary Deuber"
     ],
     "url": "https://www.tvmaze.com/episodes/1537128/watch-what-happens-live-15x141-cary-deuber-stephanie-hollman"
+   },
+   "fact": {
+    "text": "Brandi's gift at D'Andra's 49th birthday at the Fort Worth Stockyards: a $2,000 necklace.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/09/the-real-housewives-of-dallas-recap-remember-the-bowls/",
+    "by": "D Magazine"
    }
   },
   {
@@ -472,7 +589,15 @@
      "LeeAnne Locken"
     ],
     "url": "https://www.tvmaze.com/episodes/1537133/watch-what-happens-live-15x146-leeanne-locken-brendan-schaub"
-   }
+   },
+   "fact": {
+    "text": "Steve Kemble finally helps LeeAnne lock in a wedding date, at the Crescent Hotel before its remodel.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/09/the-real-housewives-of-dallas-season-three-episode-six-recap/",
+    "by": "D Magazine"
+   },
+   "with": [
+    "Steve Kemble"
+   ]
   },
   {
    "id": "rhod-s03e07",
@@ -481,7 +606,12 @@
    "places": [],
    "viewersM": 0.61,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/babes-in-brandiland-episode-7/6a0e253e-5179-31b0-9597-100c95f11293",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-babes-in-brandiland-e-7/id1358187962?i=1000420550467"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-babes-in-brandiland-e-7/id1358187962?i=1000420550467",
+   "fact": {
+    "text": "Bravo priced Stephanie's new bathroom on screen. The glass wall with an automatic shade alone cost $60,000.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/09/the-real-housewives-of-dallas-season-three-episode-seven-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s03e08",
@@ -490,7 +620,8 @@
    "places": [],
    "viewersM": 0.65,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/off-the-leash-episode-8/31decf2e-15df-36fa-8486-ad48a01fa33f",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-off-the-leash-e-8/id1358187962?i=1000421057138"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-off-the-leash-e-8/id1358187962?i=1000421057138",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-eight/"
   },
   {
    "id": "rhod-s03e09",
@@ -499,7 +630,8 @@
    "places": [],
    "viewersM": 0.68,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/80s-ladies-episode-9/bdf33dc5-0576-3b47-b047-8e37c10fd483",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-80s-ladies-e-9/id1358187962?i=1000421563053"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-80s-ladies-e-9/id1358187962?i=1000421563053",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-nine-recap/"
   },
   {
    "id": "rhod-s03e10",
@@ -515,7 +647,8 @@
      "Kameron Westcott"
     ],
     "url": "https://www.tvmaze.com/episodes/1552797/watch-what-happens-live-15x166-kameron-westcott-carson-kressley"
-   }
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-ten-recap/"
   },
   {
    "id": "rhod-s03e11",
@@ -524,7 +657,15 @@
    "places": [],
    "viewersM": 0.67,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/a-recipe-for-disaster-episode-11/f9eeed40-8844-3e53-9766-52b603b1c349",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-a-recipe-for-disaster-e-11/id1358187962?i=1000422550624"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-a-recipe-for-disaster-e-11/id1358187962?i=1000422550624",
+   "fact": {
+    "text": "The ring shopping is at De Boulle with Nick Boulle, named one of Town & Country's Top 50 Bachelors that year.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-eipsode-eleven/",
+    "by": "D Magazine"
+   },
+   "with": [
+    "Nick Boulle of De Boulle"
+   ]
   },
   {
    "id": "rhod-s03e12",
@@ -533,7 +674,8 @@
    "places": [],
    "viewersM": 0.56,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/wheres-copenhagen-episode-12/fdf8dd45-70e9-3272-817a-ad19e120df89",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-wheres-copenhagen-e-12/id1358187962?i=1000422973868"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-wheres-copenhagen-e-12/id1358187962?i=1000422973868",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-season-three-episode-12-recap/"
   },
   {
    "id": "rhod-s03e13",
@@ -544,7 +686,12 @@
    ],
    "viewersM": 0.65,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/something-is-rotten-in-denmark-episode-13/73764689-5535-3b67-8c16-50dbe249c111",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-something-is-rotten-in/id1358187962?i=1000423441531"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-something-is-rotten-in/id1358187962?i=1000423441531",
+   "fact": {
+    "text": "Home base in Copenhagen is the Nobis Hotel, whose restaurant has a Michelin star.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-recap-season-three-episode-thirteen/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s03e14",
@@ -555,7 +702,8 @@
    ],
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/growers-and-show-ers-episode-14/8404ad1a-9995-3ca4-8582-ebe551acee23",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-growers-and-show-ers-e-14-review/id1358187962?i=1000423893820"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-growers-and-show-ers-e-14-review/id1358187962?i=1000423893820",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-recap-season-three-episode-14/"
   },
   {
    "id": "rhod-s03e15",
@@ -566,7 +714,8 @@
    ],
    "viewersM": 0.63,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/game-of-phones-episode-15/85896941-b745-3243-9457-db875d4553fb",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-game-of-phones-e-15-review/id1358187962?i=1000424783850"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-game-of-phones-e-15-review/id1358187962?i=1000424783850",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-recap-season-three-episode-15/"
   },
   {
    "id": "rhod-s03e16",
@@ -582,6 +731,11 @@
      "LeeAnne Locken"
     ],
     "url": "https://www.tvmaze.com/episodes/1577020/watch-what-happens-live-15x192-melissa-gorga-leeanne-locken"
+   },
+   "fact": {
+    "text": "The season's end cards reveal Kameron's next idea: a Sparkle Dog spray made of edible glitter.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-finale-recap-season-three/",
+    "by": "D Magazine"
    }
   },
   {
@@ -591,7 +745,8 @@
    "places": [],
    "viewersM": 0.81,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/reunion-part-1-episode-17/a8e1e61f-d653-3ff2-ac23-f075564a2d6d",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-reunion-part-1-e-17-review/id1358187962?i=1000425253371"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-reunion-part-1-e-17-review/id1358187962?i=1000425253371",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/12/the-real-housewives-of-dallas-season-three-reunion-recap/"
   },
   {
    "id": "rhod-s03e18",
@@ -600,7 +755,8 @@
    "places": [],
    "viewersM": 0.66,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/reunion-part-2-episode-18/43bb6e28-6c1c-3a95-ba5b-5d710745e5fc",
-   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-reunion-part-2-e-18-review/id1358187962?i=1000425701667"
+   "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-reunion-part-2-e-18-review/id1358187962?i=1000425701667",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2018/12/the-real-housewives-of-dallas-reunion-part-two-recap/"
   },
   {
    "id": "rhod-s04e01",
@@ -609,7 +765,8 @@
    "places": [],
    "viewersM": 0.68,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/of-friiends-and-frenemies-episode-1/c91dd8cd-f320-331e-a938-152b1438f69d",
-   "podcast": "https://podcasts.apple.com/us/podcast/of-friends-and-frenemies-season-4-episode-1/id1358187962?i=1000448693846"
+   "podcast": "https://podcasts.apple.com/us/podcast/of-friends-and-frenemies-season-4-episode-1/id1358187962?i=1000448693846",
+   "recap": "https://www.dmagazine.com/style-beauty-wellness/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-one/"
   },
   {
    "id": "rhod-s04e02",
@@ -636,7 +793,15 @@
      "Brandi Redmond"
     ],
     "url": "https://www.tvmaze.com/episodes/1715439/watch-what-happens-live-16x144-tanya-tucker-and-brandi-redmond"
-   }
+   },
+   "fact": {
+    "text": "After an awkward ask in her shop, designer Nardos agrees to give LeeAnne a $25,000 couture wedding gown as a favor.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-three/",
+    "by": "D Magazine"
+   },
+   "with": [
+    "Designer Nardos"
+   ]
   },
   {
    "id": "rhod-s04e04",
@@ -654,7 +819,8 @@
      "Stephanie Hollman"
     ],
     "url": "https://www.tvmaze.com/episodes/1719580/watch-what-happens-live-16x149-andi-dorfman-stephanie-hollman"
-   }
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-four/"
   },
   {
    "id": "rhod-s04e05",
@@ -665,7 +831,8 @@
    ],
    "viewersM": 0.65,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/worst-vacation-ever-episode-5/a41f554a-b4e4-36f1-b71b-5e4f9cee8047",
-   "podcast": "https://podcasts.apple.com/us/podcast/worst-vacation-ever-season-4-episode-5-the-real/id1358187962?i=1000452123937"
+   "podcast": "https://podcasts.apple.com/us/podcast/worst-vacation-ever-season-4-episode-5-the-real/id1358187962?i=1000452123937",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-five-recap/"
   },
   {
    "id": "rhod-s04e06",
@@ -681,6 +848,11 @@
      "Kameron Westcott"
     ],
     "url": "https://www.tvmaze.com/episodes/1735898/watch-what-happens-live-16x159-kameron-westcott-paula-abdul"
+   },
+   "fact": {
+    "text": "To save her company, D'Andra plans to move the business into her house, saving $8,000 a month.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-six-recap/",
+    "by": "D Magazine"
    }
   },
   {
@@ -690,7 +862,15 @@
    "places": [],
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/ghost-busted-episode-7/669b501d-7abe-3256-96f9-1c7725e864c0",
-   "podcast": "https://podcasts.apple.com/us/podcast/ghost-busted-guess-whos-coming-to-happy-hour-season/id1358187962?i=1000454708819"
+   "podcast": "https://podcasts.apple.com/us/podcast/ghost-busted-guess-whos-coming-to-happy-hour-season/id1358187962?i=1000454708819",
+   "fact": {
+    "text": "The haunted house is Hill House Manor in Gainesville, built in the 1850s and said to have been a speakeasy and a brothel. Nobody called it haunted until Linda Hill bought it in 2004.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-seven-recap/",
+    "by": "D Magazine"
+   },
+   "with": [
+    "Linda Hill, owner of Hill House Manor"
+   ]
   },
   {
    "id": "rhod-s04e08",
@@ -706,7 +886,13 @@
      "D'Andra Simmons"
     ],
     "url": "https://www.tvmaze.com/episodes/1740077/watch-what-happens-live-16x169-dandra-simmons-jenna-dewan"
-   }
+   },
+   "fact": {
+    "text": "When D'Andra came home in 2004 to help run the family company, she had just been appointed a deputy assistant secretary for energy efficiency in Washington.",
+    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-trust-company-mom-rhod-recap",
+    "by": "Bravo"
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-eight-recap/"
   },
   {
    "id": "rhod-s04e09",
@@ -723,7 +909,8 @@
      "Kary Brittingham"
     ],
     "url": "https://www.tvmaze.com/episodes/1752421/watch-what-happens-live-16x174-kary-brittingham-stephanie-hollman"
-   }
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-nine-recap/"
   },
   {
    "id": "rhod-s04e10",
@@ -741,7 +928,13 @@
    "places": [],
    "viewersM": 0.61,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/my-life-on-the-dee-list-episode-11/8ef03e53-d735-3394-bb33-3fc3a1afe1b6",
-   "podcast": "https://podcasts.apple.com/us/podcast/my-life-on-the-dee-list-season-4-episode-11-the/id1358187962?i=1000456779599"
+   "podcast": "https://podcasts.apple.com/us/podcast/my-life-on-the-dee-list-season-4-episode-11-the/id1358187962?i=1000456779599",
+   "fact": {
+    "text": "Medieval Times was only the pre-party. The real 50th was midlife-crisis themed, with a $75,000 band in the Hollmans' backyard.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/11/the-real-housewives-of-dallas-season-four-episode-11/",
+    "by": "D Magazine"
+   },
+   "watch": "Stephanie in hysterics at Medieval Times."
   },
   {
    "id": "rhod-s04e12",
@@ -752,7 +945,12 @@
    ],
    "viewersM": 0.66,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/babes-in-thailand-episode-12/3b58fa57-3458-35fd-ba10-cce6743efc43",
-   "podcast": "https://podcasts.apple.com/us/podcast/babes-in-thailand-season-4-episode-12-the-real/id1358187962?i=1000457421781"
+   "podcast": "https://podcasts.apple.com/us/podcast/babes-in-thailand-season-4-episode-12-the-real/id1358187962?i=1000457421781",
+   "fact": {
+    "text": "To keep the joke a secret, D'Andra had the L'Infinity dress shipped to a P.O. box in someone else's name.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/11/the-real-housewives-of-dallas-season-four-episode-12-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s04e13",
@@ -763,7 +961,12 @@
    ],
    "viewersM": 0.67,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/one-fight-in-bangkok-episode-13/36a74c51-92cf-3dec-8c2e-176678ba7ef4",
-   "podcast": "https://podcasts.apple.com/us/podcast/one-fight-in-bangkok-season-4-episode-13-the-real/id1358187962?i=1000458727665"
+   "podcast": "https://podcasts.apple.com/us/podcast/one-fight-in-bangkok-season-4-episode-13-the-real/id1358187962?i=1000458727665",
+   "fact": {
+    "text": "Cabbages & Condoms is a real Bangkok restaurant chain that gives its profits to Thailand's Population & Community Development Association.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/12/the-real-housewives-of-dallas-season-four-episode-13-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s04e14",
@@ -774,7 +977,8 @@
    ],
    "viewersM": 0.61,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/triggered-in-thailand-episode-14/fca27470-3c93-31f2-a9e6-d8f0978ea373",
-   "podcast": "https://podcasts.apple.com/us/podcast/triggered-in-thailand-season-4-episode-14-the-real/id1358187962?i=1000459379235"
+   "podcast": "https://podcasts.apple.com/us/podcast/triggered-in-thailand-season-4-episode-14-the-real/id1358187962?i=1000459379235",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2019/12/the-real-housewives-of-dallas-season-four-thailand-recap/"
   },
   {
    "id": "rhod-s04e15",
@@ -790,6 +994,11 @@
      "Brandi Redmond"
     ],
     "url": "https://www.tvmaze.com/episodes/1787046/watch-what-happens-live-16x207-margaret-josephs-vicki-gunvalson-brandi-redmond"
+   },
+   "fact": {
+    "text": "A wardrobe-rental party was filmed this season, at the now-closed Circo, and never aired.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/12/the-real-housewives-of-dallas-season-four-finale-recap/",
+    "by": "D Magazine"
    }
   },
   {
@@ -799,7 +1008,8 @@
    "places": [],
    "viewersM": 0.75,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/reunion-part-1-episode-16/4d29acbe-b11a-33c5-8d60-03f0b166570a",
-   "podcast": "https://podcasts.apple.com/us/podcast/reunion-parts-1-2-season-4-episodes-16-17-the-real/id1358187962?i=1000461988216"
+   "podcast": "https://podcasts.apple.com/us/podcast/reunion-parts-1-2-season-4-episodes-16-17-the-real/id1358187962?i=1000461988216",
+   "recap": "https://www.dmagazine.com/arts-entertainment/2020/01/the-real-housewives-of-dallas-season-four-reunion-recap/"
   },
   {
    "id": "rhod-s04e17",
@@ -815,7 +1025,8 @@
      "Stephanie Hollman"
     ],
     "url": "https://www.tvmaze.com/episodes/1787049/watch-what-happens-live-17x04-danielle-staub-stephanie-hollman"
-   }
+   },
+   "recap": "https://www.dmagazine.com/arts-entertainment/2020/01/the-real-housewives-of-dallas-reunion-recap-part-two/"
   },
   {
    "id": "rhod-s05e01",
@@ -830,7 +1041,13 @@
      "Stephanie Hollman"
     ],
     "url": "https://www.tvmaze.com/episodes/1997403/watch-what-happens-live-18x03-stephanie-hollman-carson-kressley"
-   }
+   },
+   "fact": {
+    "text": "Filmed in summer 2020: Kameron's garage sale around June 26 and Stephanie's pool party on June 27. It first aired as a New Year's Eve sneak peek, days after D'Andra was hospitalized with COVID-19.",
+    "url": "https://www.dallasobserver.com/arts-culture/nobody-is-getting-the-corona-said-a-real-housewife-of-dallas-before-a-cast-member-got-the-corona-11974348/",
+    "by": "Dallas Observer"
+   },
+   "watch": "Stephanie's \"Nobody's getting the corona\" confessional."
   },
   {
    "id": "rhod-s05e02",
@@ -845,7 +1062,15 @@
      "Kameron Westcott"
     ],
     "url": "https://www.tvmaze.com/episodes/2004004/watch-what-happens-live-18x08-kameron-westcott-and-cheyenne-jackson"
-   }
+   },
+   "fact": {
+    "text": "The \"sacred medicine\" in D'Andra's shaman scene is Rapé, a tobacco snuff from the Amazon, she told fans afterward.",
+    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-family-spiritual-journey-rhod-recap",
+    "by": "Bravo"
+   },
+   "with": [
+    "Darrin Davis, D'Andra's shaman"
+   ]
   },
   {
    "id": "rhod-s05e03",
@@ -853,7 +1078,12 @@
    "key": false,
    "places": [],
    "viewersM": 0.55,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/karyd-away-episode-3/2dd513f7-7ab2-338b-b554-fc188a6bf802"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/karyd-away-episode-3/2dd513f7-7ab2-338b-b554-fc188a6bf802",
+   "fact": {
+    "text": "Kary's 50th had only seven guests, all COVID-tested first. Kameron says she pulled the Saint-Tropez-style party together in five days.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/style-living/kameron-westcott-threw-kary-brittingham-50th-birthday",
+    "by": "Bravo"
+   }
   },
   {
    "id": "rhod-s05e04",
@@ -896,7 +1126,12 @@
    "key": false,
    "places": [],
    "viewersM": 0.54,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/another-one-bites-the-crust-episode-6/8636d452-a4c6-361f-9289-692599fa5d0f"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/another-one-bites-the-crust-episode-6/8636d452-a4c6-361f-9289-692599fa5d0f",
+   "fact": {
+    "text": "Tiffany's text said she'd wrap up around 10:30 PM because of a work meeting the next day. Kameron set an alarm for 10:22.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhod-tiffany-moon-explains-party-end-time",
+    "by": "Bravo"
+   }
   },
   {
    "id": "rhod-s05e07",
@@ -906,7 +1141,12 @@
     "aus"
    ],
    "viewersM": 0.53,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/getting-weird-in-austin-episode-7/8c40c4dd-c9b1-3f6e-b3eb-493f957a9768"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/getting-weird-in-austin-episode-7/8c40c4dd-c9b1-3f6e-b3eb-493f957a9768",
+   "fact": {
+    "text": "The Austin rental is The Echelon on Lake Austin: six acres, 9 bedrooms, 11.5 baths, five kitchens and a two-story boathouse.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/style-living/the-echelon-see-inside-the-rhod-austin-vacation-house",
+    "by": "Bravo"
+   }
   },
   {
    "id": "rhod-s05e08",
@@ -934,7 +1174,12 @@
      "Kary Brittingham"
     ],
     "url": "https://www.tvmaze.com/episodes/2042411/watch-what-happens-live-18x47-dandra-simmons-kary-brittingham"
-   }
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/kary-brittingham-dandra-simmons-austin-trip-drama-rhod-recap",
+   "with": [
+    "Darrin Davis, D'Andra's shaman",
+    "Olivia, Kary's daughter"
+   ]
   },
   {
    "id": "rhod-s05e10",
@@ -942,7 +1187,17 @@
    "key": true,
    "places": [],
    "viewersM": 0.61,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/a-simmons-by-any-other-name-episode-10/faca7ee4-fd98-3bdf-8609-f710679ed8de"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/a-simmons-by-any-other-name-episode-10/faca7ee4-fd98-3bdf-8609-f710679ed8de",
+   "fact": {
+    "text": "D'Andra was born a Callaway. She later joked that an opportunist would have kept it, since it's spelled like Callaway Golf (no relation).",
+    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-last-name-change-mama-dee-drama-rhod-recap",
+    "by": "Bravo"
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/rhod-recap-kameron-westcott-holds-snake-andy-cohen-reacts",
+   "with": [
+    "Jennifer Davis, a friend of the cast"
+   ],
+   "watch": "Kameron, who had never held a snake, bonding with one."
   },
   {
    "id": "rhod-s05e11",
@@ -968,7 +1223,15 @@
     "bow"
    ],
    "viewersM": 0.49,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/bigfoot-bigger-drama-episode-13/da736619-b961-3861-a851-1a8b75c67b9b"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/bigfoot-bigger-drama-episode-13/da736619-b961-3861-a851-1a8b75c67b9b",
+   "fact": {
+    "text": "The camping trip was filmed the last weekend of August 2020, and Kameron posted afterward that a scorpion stung her on it.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhod-season-5-photos-kameron-westcott-scorpion-sting",
+    "by": "Bravo"
+   },
+   "with": [
+    "Charles, a local hunter"
+   ]
   },
   {
    "id": "rhod-s05e14",
@@ -983,7 +1246,17 @@
      "Tiffany Moon"
     ],
     "url": "https://www.tvmaze.com/episodes/2059512/watch-what-happens-live-18x67-tiffany-moon-and-isaac-mizrahi"
-   }
+   },
+   "fact": {
+    "text": "Asked on WWHL if the Oklahoma house's owners ever called about the salsa, Stephanie said no: \"We got it pretty clean.\"",
+    "url": "https://www.bravotv.com/the-daily-dish/stephanie-hollman-oklahoma-home-owners-reaction-rhod-salsa-prank",
+    "by": "Bravo"
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/rhod-salsa-prank-kary-brittingham-tiffany-moon-kameron-westcott-react",
+   "with": [
+    "Grace, Tiffany's mother"
+   ],
+   "watch": "Kary's salsa revenge for the stink bomb, and her clean-up after."
   },
   {
    "id": "rhod-s05e15",
@@ -993,7 +1266,12 @@
     "south"
    ],
    "viewersM": 0.55,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/straight-outta-the-80s-episode-15/35ebd4de-25d5-34eb-95a6-f4dd20b94ceb"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/straight-outta-the-80s-episode-15/35ebd4de-25d5-34eb-95a6-f4dd20b94ceb",
+   "fact": {
+    "text": "D'Andra's stepmother asked that their meeting not be filmed. Jeremy picked D'Andra up two and a half hours later.",
+    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-meets-with-stepmother-rhod-recap",
+    "by": "Bravo"
+   }
   },
   {
    "id": "rhod-s05e16",
@@ -1011,6 +1289,11 @@
      "D'Andra Simmons"
     ],
     "url": "https://www.tvmaze.com/episodes/2076416/watch-what-happens-live-18x76-stephanie-hollman-dandra-simmons"
+   },
+   "fact": {
+    "text": "The series' last regular episode ends on a card: D'Andra and her stepmother have not kept in touch.",
+    "url": "https://www.bravotv.com/the-daily-dish/are-dandra-simmons-kary-brittingham-friends-rhod-recap",
+    "by": "Bravo"
    }
   },
   {
@@ -1019,7 +1302,12 @@
    "key": false,
    "places": [],
    "viewersM": 0.37,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-1-episode-17/ef8e8800-655e-3d25-aad4-d2660d4a4150"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-1-episode-17/ef8e8800-655e-3d25-aad4-d2660d4a4150",
+   "fact": {
+    "text": "Kary says she and Eduardo decided to separate after filming wrapped, and told their kids just before the reunion.",
+    "url": "https://www.bravotv.com/the-daily-dish/kary-brittingham-husband-eduardo-brittingham-divorce-rhod-recap",
+    "by": "Bravo"
+   }
   },
   {
    "id": "rhod-s05e18",
@@ -1027,7 +1315,12 @@
    "key": true,
    "places": [],
    "viewersM": 0.52,
-   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-2-episode-18/f3730804-e6dc-310a-bad9-19505b02e48c"
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-2-episode-18/f3730804-e6dc-310a-bad9-19505b02e48c",
+   "fact": {
+    "text": "Brandi says the resurfaced video of Bryan was from 2018, at a joint bachelor-bachelorette party in Las Vegas.",
+    "url": "https://www.bravotv.com/the-daily-dish/brandi-redmond-husband-bryan-redmond-video-rhod-recap",
+    "by": "Bravo"
+   }
   }
  ],
  "places": [

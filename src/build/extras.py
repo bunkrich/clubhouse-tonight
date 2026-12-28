@@ -416,12 +416,33 @@ def rewatch(data, doc=None):
             "wwhl": sum(1 for e in doc["episodes"] if "wwhl" in e), "iconic_n": sum(1 for e in eps if e["iconic"])}
 
 
+def rewatch_rank(doc):
+    """Each episode's place by viewers, worked out from viewersM: "#3 of 78", with "tied" when another episode drew
+    the same, and "Season 4 high" or "Season 4 low" when it was its season's best or worst."""
+    eps = doc["episodes"]
+    vs = [e["viewersM"] for e in eps]
+    out = []
+    for e in eps:
+        v, s_ = e["viewersM"], int(e["id"][-5:-3])
+        mine = [x["viewersM"] for x in eps if int(x["id"][-5:-3]) == s_]
+        r = f"{'tied ' if vs.count(v) > 1 else ''}#{1 + sum(1 for x in vs if x > v)} of {len(eps)}"
+        if v == max(mine): r += f" · Season {s_} high"
+        elif v == min(mine): r += f" · Season {s_} low"
+        out.append(r)
+    return out
+
+
 def rewatch_data(doc=None):
     """extras/data/rewatch-rhod.json: what the companion's script needs and the page does not print. Per episode, in
-    the page's order: [peacock, podcast or "", viewers in millions, WWHL guests or "", WWHL link or "", place keys]."""
+    the page's order: [peacock, podcast or "", viewers in millions, WWHL guests or "", WWHL link or "", place keys,
+    viewer rank, fun fact as [text, link, outlet] or 0, recap link or "", who else is in it or "", moment to watch
+    for or ""]. Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc()
-    return {"e": [[e["peacock"], e.get("podcast", ""), e["viewersM"], e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"]]
-                  for e in doc["episodes"]],
+    rank = rewatch_rank(doc)
+    fact = lambda e: [e["fact"]["text"], e["fact"]["url"], e["fact"]["by"]] if "fact" in e else 0
+    return {"e": [[e["peacock"], e.get("podcast", ""), e["viewersM"], e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
+                   rank[i], fact(e), e.get("recap", ""), "; ".join(e.get("with", [])), e.get("watch", "")]
+                  for i, e in enumerate(doc["episodes"])],
             "p": {p["key"]: [p["name"], p["lat"], p["lng"], p["area"], p["note"], p["maps"], 1 if p.get("home") else 0] for p in doc["places"]},
             "w": [[c["label"], c["from"], c["close"], c["feud"]] for c in doc["web"]["chapters"]]}
 

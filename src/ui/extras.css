@@ -412,6 +412,7 @@ nav.chips+.tbl{margin-top:14px}
 .rwl .x .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px}
 .rwl .x .k{font-size:13px;color:var(--mute);margin-top:6px}
 .rwl .x .k a{text-underline-offset:3px}
+.rwl .x .rf{font-size:14px;line-height:1.45;text-wrap:pretty}.rwl .x .rf b{color:var(--ink);font-weight:650;margin-right:2px}
 .rs{display:inline-flex}
 .rs button{width:28px;height:44px;border:0;background:none;font-size:20px;line-height:1;color:var(--line2);cursor:pointer;padding:0}
 .rs button[aria-pressed=true]{color:var(--star)}

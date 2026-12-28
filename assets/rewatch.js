@@ -6,6 +6,7 @@ var load = function (k, dflt) { try { return JSON.parse(localStorage.getItem(k) 
 var keep = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full or private */ } };
 var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
 var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var OUT = { "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo" };
 var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
 if (rows.length) companion();
 function companion() {
@@ -75,9 +76,13 @@ function fill() {
 rows.forEach(function (li, i) {
 var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
 if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
+if (e[8]) h += '<a class="txt" href="' + esc(e[8]) + '" aria-label="' + esc(OUT[e[8].split("/")[2]]) + ' recap of ' + esc(name) + '">Recap ↗</a>';
 h += '<span class="rs" role="group" aria-label="Your rating for ' + esc(name) + '">';
 for (var s = 1; s <= 5; s++) h += '<button type="button" data-s="' + s + '" aria-pressed="false" aria-label="' + s + (s === 1 ? " star" : " stars") + '">★</button>';
-h += "</span></p><p class=\"k\">" + e[2] + "M viewers" + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
+h += "</span></p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
+if (e[7]) h += '<p class="k rf"><b>Fun fact</b> ' + esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a></p>";
+if (e[10]) h += '<p class="k rf"><b>Watch for</b> ' + esc(e[10]) + "</p>";
+if (e[9]) h += '<p class="k rf"><b>Also in it</b> ' + esc(e[9]) + "</p>";
 x.innerHTML = h;
 x.querySelectorAll(".rs button").forEach(function (b) {
 b.addEventListener("click", function () { var v = +b.getAttribute("data-s"); if (st.r[i] === v) delete st.r[i]; else st.r[i] = v; save(); stars(); });

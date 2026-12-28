@@ -212,6 +212,52 @@
         "pattern": "^https://www\\.tvmaze\\.com/episodes/"
        }
       }
+     },
+     "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "url",
+       "by"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 240
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://(www\\.dmagazine\\.com|www\\.dallasobserver\\.com|www\\.bravotv\\.com)/[a-z0-9/_.-]+$"
+       },
+       "by": {
+        "enum": [
+         "D Magazine",
+         "Dallas Observer",
+         "Bravo"
+        ]
+       }
+      }
+     },
+     "recap": {
+      "type": "string",
+      "pattern": "^https://(www\\.dmagazine\\.com|www\\.dallasobserver\\.com|www\\.bravotv\\.com)/[a-z0-9/_.-]+$"
+     },
+     "with": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 60
+      }
+     },
+     "watch": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 120
      }
     }
    }
