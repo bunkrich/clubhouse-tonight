@@ -13,9 +13,9 @@
    and whenitsout for later nights ("li" until Bravo confirms). To get bravotv.com/schedule as a search result, search
    "Bravo TV schedule today what's on Bravo tonight listings bravotv.com/schedule". Peacock links: search "peacocktv.com <show>
    season <N>", fetch that season page and copy each episode link exactly as it appears. Times are written "8:00 PM". */
-const UPDATED = "2026-12-28";
-const TBA_CHECK = {date:"2026-12-28", sources:["Bravo schedule (prefetch grid read 2026-12-28 11:15 UTC)","TVmaze Bravo listing (prefetch, read today)","Web search: RHOSLC S7 Dec 30 episode number and title"], note:"Every episode in the next 7 nights has a time, and no new WWHL is listed until Mon Jan 4. RHOSLC on Dec 30 still has no title on Bravo's grid (placeholder episode number 50) and no listing found today settles its number, so it stays unnumbered."};
-const LISTED_THROUGH = "2027-01-10";
+const UPDATED = "2026-12-29";
+const TBA_CHECK = {date:"2026-12-29", sources:["Bravo schedule (prefetch grid read 2026-12-29 11:15 UTC)","TVmaze Bravo listing (prefetch, read today)","Web search: RHOSLC S7 Dec 30 episode number and title","Web search: WWHL Jan 4 2027 guests"], note:"Every episode in the next 7 nights has a time. RHOSLC on Dec 30 still has no title on Bravo's grid (placeholder episode number 50) and no listing found today settles its number, so it stays unnumbered. No guests are published yet for WWHL's Mon Jan 4 return."};
+const LISTED_THROUGH = "2027-01-11";
 const SKIPS = [["2026-12-24","Southern Charm","Christmas Eve: Bravo's grid has holiday movies all evening, no new episode"],["2026-12-27","RHOP","Bravo's grid has a Married at First Sight marathon and Wife Swap repeats all evening, no new episode"],["2026-12-31","Southern Charm","New Year's Eve: Bravo's grid has movies all evening, no new episode"]]; /* ["YYYY-MM-DD","Show","why"]: a night Bravo really skips a show that has a weekly GRID slot (holiday, special). check.js fails on a missing weekly episode otherwise. */ /* last date episode listings are filled in */
 const SHOWS = { /* code, colour pair [bright, deep] taken from each show's current Bravo key art/logo, icon, Peacock page */
   "WWHL":["WWHL","#22d3f0","#c40e26","mic","https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112"],
@@ -83,10 +83,10 @@ const WWHL = { /* Watch What Happens Live. Bravo moves its airtime night to nigh
   off:[["2026-11-22","2026-11-28","Off for Thanksgiving week \u00b7 Peacock goes from E191 (Nov 19) to E192 (Nov 29)","ok"],["2026-12-22","2027-01-03","Off for the holidays \u00b7 New episodes return Mon Jan 4 with Season 24","ok"]],
   airings:{ /* viewing night "YYYY-MM-DD" -> [episode no., actual Bravo airtime "YYYY-MM-DD HH:MM" ET (can be after midnight, i.e. the next date), st, runtime minutes (optional; default 30)].
      Copy each airtime from bravotv.com/schedule/watch-what-happens-live (rows marked NETWORK PREMIERE). Peacock: next morning, 6 AM. */
-    "2026-12-20":[207,"2026-12-20 21:00","ok"],"2026-12-21":[208,"2026-12-21 21:00","ok"],"2027-01-04":[1,"2027-01-05 03:30","ok"],"2027-01-05":[2,"2027-01-05 21:00","ok"],"2027-01-06":[3,"2027-01-06 22:15","ok"],"2027-01-07":[4,"2027-01-08 03:30","ok"],"2027-01-10":[5,"2027-01-11 03:31","ok",29]
+    "2026-12-21":[208,"2026-12-21 21:00","ok"],"2027-01-04":[1,"2027-01-05 03:30","ok"],"2027-01-05":[2,"2027-01-05 21:00","ok"],"2027-01-06":[3,"2027-01-06 22:15","ok"],"2027-01-07":[4,"2027-01-08 03:30","ok"],"2027-01-10":[5,"2027-01-11 03:31","ok",29],"2027-01-11":[6,"2027-01-11 21:00","ok"]
   },
   guests:{ /* viewing night "YYYY-MM-DD":["Guest & Guest","st"]. Guests are confirmed separately from airtimes. */
-    "2026-12-20":["Monique Samuels & Courtney Ajin\u00e7a","ok"],"2026-12-21":["Kaylee Brown & Alex Wright","ok"]
+    "2026-12-21":["Kaylee Brown & Alex Wright","ok"]
   }
 };
 const HISTORY = [ /* past premieres, newest first: date, show, season, night/time, source */
@@ -107,7 +107,6 @@ const HISTORY = [ /* past premieres, newest first: date, show, season, night/tim
   ["2026-01-08","The Valley: Persian Style","S1 series premiere","Thu 9:00 PM"]
 ];
 const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis (optional), Peacock: early drop date, or "streaming" if already on Peacock before the Bravo airing, or null (= next day 6 AM), Peacock episode URL (optional), runtime in minutes from Bravo's grid (optional; default 60) */
-  ["2026-12-20","20:00","RHOP","S11 E11 \u00b7 Glitch, Please","ok","Tia invites the group to London and everyone wonders who will actually go, Courtney and Alexis vent after their double date with the Rusches, and Ashley has a hard talk with her boyfriend, Josh.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/11/episodes/glitch-please-episode-11/00288177-9228-3202-a056-ab2f985f2cd1"],
   ["2026-12-21","20:00","Below Deck","S13 E11 \u00b7 New Sheriff On Deck","ok","Captain Kerry keeps an eye on Chef Moe as the galley heats up, a heartbroken stew stirs tension on the interior, and a leadership shake-up causes trouble from day one.",null,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10"],
   ["2026-12-22","20:00","RHONY","S16 E15 \u00b7 Alpaca Your Bags","ok","On day two in Martha's Vineyard the group heads into town without Jessel, Erika tells Erin something about Devyn that shakes her trust, and a phone call to Daisy rattles the whole friend group.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episodes/alpaca-your-bags-episode-15/2d997908-24d4-3d74-9577-fb15594501b6",75],
   ["2026-12-23","20:00","RHOSLC","S7 E15 \u00b7 Your Energy Is Tragic, Tragic","ok","Lisa debuts her new song at Premiere with a selective guest list, Whitney and Justin talk about their future, Bronwyn opens up about her relationship, and Meredith and Seth try to end a year-long feud.",null,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7/episodes/your-energy-is-tragic-tragic-episode-15/e925443c-f224-3aa0-af43-7f7eca2ab57a",75],
@@ -123,6 +122,7 @@ const EPISODES = [ /* date, time, show, "S E · title · note", status, synopsis
   ["2027-01-06","21:15","Wife Swap: RH Edition","S2 E3 \u00b7 There's No Crying In Trapeze!","ok","RHOC's Gina Kirschenheiter, who outsources everything from meals to chores, trades lives with April Chodkowski, a disciplined trapeze performer who travels by RV: Gina tries circus life on the road in Florida while April teaches Gina's family about teamwork."],
   ["2027-01-07","20:00","Southern Charm","S12 E7 \u00b7 Something Old, Something New","ok","Austen and Molly come clean about their late night together and Salley is stunned, a run-in with an ex stirs up old feelings for Shep, and Whitner gets an unsettling text from an unknown number.",null,"",90],
   ["2027-01-10","20:00","RHOP","S11 E13 \u00b7 Cry Me A River Thames","ok","On the second day in London the group goes shopping and walks through Notting Hill, Ashley digs into what went wrong between Wendy and Stacey, Karen raises a problem about Stacey's wedding, and Wendy opens up about how her legal fight has worn on her.",null,"",90],
+  ["2027-01-11","20:00","Below Deck","S13 E14 \u00b7 Love At First Charter","ok","The galley gets tense, Rainbeau finds a new footing with the stews, Rosa and Kaylee's friendship stays rocky, Jessenia loses patience with James and Alex hits her with a surprise, while a new flirtation starts up."],
   ["2027-01-12","20:00","RHONY","S16 \u00b7 Reunion Part 2","rep",""],
   ["2027-01-13","21:00","Wife Swap: RH Edition","S2 E4 \u00b7 Everything's Running Smoothie","rep","Featuring Stephanie Hollman."],
   ["2027-01-19","20:00","RHONJ","S15 premiere","rep",""],
@@ -169,14 +169,14 @@ const CHANGES = [ /* logged, change (may use <b>), status, source URL */
   ["Dec 7","<b>RHOP</b> Ep. 11 \u201cGlitch, Please\u201d set for Sun Dec 20 at 8:00 PM, with a new <b>WWHL</b> at 9:00 PM that night (Bravo\u2019s grid)","ok","https://www.bravotv.com/schedule"],
 ];
 const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD). Remove an item the day it premieres and add it to HISTORY. check.js fails the build if any item is unverified for 7+ days. */
-  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-28"],
-  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-28"],
-  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-28"],
-  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-28"],
-  ["Below Deck Down Under S5","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-28"],
-  ["The Valley: Persian Style S2","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-28"],
-  ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-28"],
-  ["Holiday weeks","No new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-28"]
+  ["RHOBH S16","Expected February, after RHOSLC; Leah Remini and Tracy Tutor reported joining","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-29"],
+  ["RHOA S18","Expected March, after RHOP","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-29"],
+  ["RHORI S2","Renewed in May; expected April","rep","https://entertainmentnow.com/real-housewives/bravo-2027-real-housewives-premiere-schedule/","2026-12-29"],
+  ["Married to Medicine S13","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-29"],
+  ["Below Deck Down Under S5","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-29"],
+  ["The Valley: Persian Style S2","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-29"],
+  ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-29"],
+  ["Holiday weeks","No new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-29"]
 ];
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],

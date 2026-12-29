@@ -178,3 +178,5 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-28,episode_added,RHOP,2027-01-10,"20:00 · S11 E13 · Cry Me A River Thames · 90 min",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-28,wwhl_airtime,WWHL,2027-01-10,"2027-01-11 03:31 · E5 · 29 min",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-28,radar_item,,,"Holiday weeks: past Dec 27 note dropped; no new WWHL Dec 22–Jan 3, New Year's week lineup unchanged",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-29,episode_added,Below Deck,2027-01-11,"20:00 · S13 E14 · Love At First Charter",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-29,wwhl_airtime,WWHL,2027-01-11,"2027-01-11 21:00 · E6",bravo_schedule,"https://www.bravotv.com/schedule",ok
