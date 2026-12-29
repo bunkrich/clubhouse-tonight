@@ -1,9 +1,9 @@
 {
- "today": "2026-12-28",
- "grid_read_at": "2026-12-28T21:02:47.379Z",
+ "today": "2026-12-29",
+ "grid_read_at": "2026-12-29T07:37:06.164Z",
  "window": [
-  "2026-12-28",
-  "2027-01-10"
+  "2026-12-29",
+  "2027-01-11"
  ],
  "items": [
   {
@@ -35,19 +35,48 @@
    },
    "edit": "add EPISODES row [\"2027-01-10\",\"21:30\",\"Nelly & Ashanti: We Belong Together\",\"S2 E2 · Easter Eggstravaganza\",\"ok\",\"\",null,\"\",35]",
    "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "missing_episode",
+   "key": "EP|2027-01-11|Below Deck",
+   "night": "2027-01-11",
+   "site": null,
+   "grid": {
+    "time": "20:00",
+    "season": 13,
+    "episode": "14",
+    "title": "Love At First Charter",
+    "runtime": 60
+   },
+   "edit": "add EPISODES row [\"2027-01-11\",\"20:00\",\"Below Deck\",\"S13 E14 · Love At First Charter\",\"ok\"]",
+   "tonight_or_tomorrow": false
+  },
+  {
+   "kind": "wwhl_missing",
+   "key": "WWHL|2027-01-11",
+   "night": "2027-01-11",
+   "site": null,
+   "grid": {
+    "episode": 6,
+    "airtime": "2027-01-11 21:00",
+    "runtime": 30
+   },
+   "edit": "add WWHL.airings[\"2027-01-11\"] = [6,\"2027-01-11 21:00\",\"ok\"]",
+   "tonight_or_tomorrow": false
   }
  ],
  "counts": {
-  "missing_episode": 2
+  "missing_episode": 3,
+  "wwhl_missing": 1
  },
- "total": 2,
+ "total": 4,
  "tonight_or_tomorrow": 0,
  "skipped_grid_rows": {
   "movie": 0,
-  "out_of_scope": 12,
+  "out_of_scope": 0,
   "unknown_show": 10,
-  "before_today": 0
+  "before_today": 1
  },
  "rules": "Bravo's grid owns date, time, runtime, season/episode and title. apply_grid.py applies what it may; any other item is applied by the daily run or recorded in checked.json \"decisions\" as \"<key>|<kind>\": reason. reconcile.py never edits data.js itself. TVmaze is not read here.",
- "generated_at": "2026-12-28T21:03:06+00:00"
+ "generated_at": "2026-12-29T07:37:26+00:00"
 }
