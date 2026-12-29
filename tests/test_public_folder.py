@@ -138,6 +138,18 @@ class ThisRepo(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
+    def test_no_published_file_names_the_creator(self):
+        """Brent, Dec 28, 2026: take his name and links off the site "for now" (an anonymous Instagram account is planned).
+        No file Netlify publishes may show his name, his own site or his handle. Putting the credit back needs his yes:
+        then change this test in the same PR."""
+        words = re.compile(r"\bBrent\b|Unkrich|bunkrich\.com|@bunkrich|tiktok\.com/@", re.I)
+        for f in self.copied:
+            if f.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".woff", ".gz", ".br")):
+                continue
+            with open(os.path.join(self.out, *f.split("/")), encoding="utf-8", errors="replace") as fh:
+                hit = words.search(fh.read())
+            self.assertIsNone(hit, f"{f} names the creator: {hit and hit.group(0)!r}")
+
     def test_netlify_serves_the_folder_this_script_makes(self):
         build = self.toml.split("[build]", 1)[1].split("\n[", 1)[0]
         self.assertRegex(build, r'(?m)^\s*publish\s*=\s*"_public"\s*$')
