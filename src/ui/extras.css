@@ -174,6 +174,10 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .atlas .zoom button:first-child{border-top:0}
 .atlas .zoom button:hover{background:var(--track)}
 .atlas .credit{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--faint)}
+.atlas.glb{background:radial-gradient(120% 90% at 50% 45%,color-mix(in srgb,var(--c1) 14%,var(--card2)),var(--card2))}
+.glb .land .glo{fill:url(#gglo)}.glb .land .sea{fill:url(#gsea)}.glb .land .shn{fill:url(#gsh);pointer-events:none}
+.glb .land .grat{fill:none;stroke:var(--ggr);stroke-width:1}.glb .land .ld{fill:var(--gl);stroke:var(--gc);stroke-width:.8}
+.glb .pin.bk{display:none}.glb .arc{stroke:var(--garc);stroke-opacity:.9;stroke-width:2;stroke-dasharray:6 6;stroke-linecap:round}.glb .home{fill:var(--garc)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .lg{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);display:inline-block}
@@ -455,8 +459,9 @@ nav.chips+.tbl{margin-top:14px}
 .rwv .b{fill:var(--c1)}.rwv .b.re{fill:var(--accent)}.rwv .b.hi{fill:var(--ink)}
 .rwv .gl{stroke:var(--line2);stroke-dasharray:3 4}.rwv .sep{stroke:var(--line)}.rwv .axis{stroke:var(--line2)}
 .rwv .gt{fill:var(--faint);font-size:11px}
-.rwat{--gs1:#eef1ff;--gs2:#cdd5f3;--gl:#fff;--gc:rgba(91,33,182,.28);--gst:rgba(91,33,182,.16);--ggr:rgba(91,33,182,.08);--garc:#7c3aed;--glow:rgba(192,132,252,.42);--glow0:rgba(192,132,252,0);position:relative;overflow:hidden;height:min(62vh,520px);min-height:320px;border-radius:var(--r2);background:radial-gradient(120% 90% at 50% 45%,color-mix(in srgb,var(--c1) 14%,var(--card2)),var(--card2));touch-action:pan-y;-webkit-user-select:none;user-select:none}
-@media (prefers-color-scheme:dark){.rwat{--gs1:#2a2160;--gs2:#0d0a24;--gl:#3b3470;--gc:rgba(216,200,255,.35);--gst:rgba(216,200,255,.18);--ggr:rgba(216,200,255,.07);--garc:#e2c6ff;--glow:rgba(192,132,252,.5);--glow0:rgba(192,132,252,0);background:radial-gradient(120% 90% at 50% 45%,#221a4a,#0a0718)}}
+.rwat,.glb{--gs1:#eef1ff;--gs2:#cdd5f3;--gl:#fff;--gc:rgba(91,33,182,.28);--gst:rgba(91,33,182,.16);--ggr:rgba(91,33,182,.08);--garc:#7c3aed;--glow:rgba(192,132,252,.42);--glow0:rgba(192,132,252,0)}
+.rwat{position:relative;overflow:hidden;height:min(62vh,520px);min-height:320px;border-radius:var(--r2);background:radial-gradient(120% 90% at 50% 45%,color-mix(in srgb,var(--c1) 14%,var(--card2)),var(--card2));touch-action:pan-y;-webkit-user-select:none;user-select:none}
+@media (prefers-color-scheme:dark){.rwat,.glb{--gs1:#2a2160;--gs2:#0d0a24;--gl:#3b3470;--gc:rgba(216,200,255,.35);--gst:rgba(216,200,255,.18);--ggr:rgba(216,200,255,.07);--garc:#e2c6ff;--glow:rgba(192,132,252,.5);--glow0:rgba(192,132,252,0)}.rwat,.atlas.glb{background:radial-gradient(120% 90% at 50% 45%,#221a4a,#0a0718)}}
 .rwat canvas{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
 .rwat.drag canvas{cursor:grabbing}
 .gpins{position:absolute;inset:0;pointer-events:none}
