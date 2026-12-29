@@ -1352,7 +1352,7 @@ def events(base):
         for d in [n for n in root.walk(False) if n.tag == "details" and n.get("data-track") == "section_open" and not n.get("id")]:
             p.append(f"N08 {f}: a section that reports section_open has no id, so the report could not say which section was opened")
     # The last four of the 19 (Phase 3B). tests/test_pages.py proves each one fires in a browser, with v1's details.
-    #   /about       the TikTok link reports tiktok_click; coming back from a sent form reports contact_sent
+    #   /about       a TikTok link, if the page has one again, reports tiktok_click; coming back from a sent form reports contact_sent
     #   /widget      a copy that worked reports widget_copy
     #   /developers  every link to a feed file v1 counted (.json and .md) reports feed_click
     wired = lambda name, ran: re.search(r"""(?:["']%s["']|\b%s\s*:\s*function)""" % (name, name), ran)
@@ -1366,9 +1366,11 @@ def events(base):
                 p.append(f"N08 {f}: no script the page runs reports the event {name}")
         links = [n for n in root.walk(False) if n.tag == "a" and n.get("href")]
         if f == "about.html":
+            # Since Dec 28, 2026 the page carries no TikTok link (Brent took his name and links off the site "for now"), so a
+            # link is no longer required. One put back must still report tiktok_click, which stays one of the 19.
             tiktok = [a for a in links if "tiktok.com" in a.get("href")]
-            if not tiktok or any(a.get("data-track") != "tiktok_click" for a in tiktok):
-                p.append(f"N08 {f}: the TikTok link is gone or no longer reports the event tiktok_click")
+            if any(a.get("data-track") != "tiktok_click" for a in tiktok):
+                p.append(f"N08 {f}: a TikTok link no longer reports the event tiktok_click")
         if f == "developers.html":
             feeds = [a for a in links if a.get("href").endswith((".json", ".md")) and a.inside("main") is not None]
             if not feeds:

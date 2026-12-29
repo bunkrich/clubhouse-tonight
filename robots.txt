@@ -1,4 +1,4 @@
-# AI training robots may not copy this site (Brent's choice, Dec 14, 2026).
+# AI training robots may not copy this site (the owner's choice, Dec 14, 2026).
 # AI search robots that link back to the site stay welcome under "*" below:
 # OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User.
 # Google-Extended stays allowed too, so Gemini answers can still cite the site.

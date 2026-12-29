@@ -219,9 +219,10 @@ class Starting(Site):
         """Main's PR 123 (Dec 14, 2026): a message is stored by Netlify and copied to Discord, so "only to Brent" was not true."""
         about = self.page("about.html")
         self.assertIn("<li>Messages sent through the form are stored by the site's host, Netlify, and copied to a private Discord channel that only "
-                      "Brent can see. They are used only to reply or fix the site. Messages are kept until you ask us to delete them. "
+                      "the site's creator can see. They are used only to reply or fix the site. Messages are kept until you ask us to delete them. "
                       "To delete yours, send a request through the same form.</li>", about)
         self.assertNotIn("go only to Brent", about)
+
 
     def test_every_page_in_the_sitemap_links_the_png_icon(self):
         """Main's PR 123: the 192 px PNG stands next to the SVG, for anything that cannot read an SVG icon."""
@@ -406,8 +407,9 @@ class N07Analytics(Site):
 
 class N08Events(Site):
     def test_the_tiktok_link(self):
-        with self.changed("about.html", self.swap(' data-track="tiktok_click"', "")):
-            self.says("N08", "The TikTok link on /about lost data-track", output.events(self.site), r"^N08 about\.html: the TikTok link is gone or no longer reports the event tiktok_click$")
+        """Dec 28, 2026: the TikTok link is off /about for now. One put back without data-track is still caught."""
+        with self.changed("about.html", self.swap("<h2>Who made it</h2>", '<h2>Who made it</h2><a href="https://www.tiktok.com/@example">TikTok</a>')):
+            self.says("N08", "A TikTok link on /about without data-track", output.events(self.site), r"^N08 about\.html: a TikTok link no longer reports the event tiktok_click$")
 
     def test_a_feed_link(self):
         with self.changed("developers.html", self.swap('<a href="/history.json" data-track="feed_click">', '<a href="/history.json">')):
@@ -426,7 +428,7 @@ class N08Events(Site):
             self.says("N08", "The shared script no longer knows feed_click", output.events(self.site), r"^N08 developers\.html: no script the page runs reports the event feed_click$")
 
     def test_an_event_name_nobody_reads(self):
-        with self.changed("about.html", self.swap('data-track="tiktok_click"', 'data-track="tiktok_tap"')):
+        with self.changed("about.html", self.swap('<a class="back" href="/" data-track="nav">', '<a class="back" href="/" data-track="tiktok_tap">')):
             self.says("N08", "/about names an event that is not one of the 19", output.events(self.site), r'^N08 about\.html: data-track="tiktok_tap" is not one of the site\'s 19 event names')
 
     def test_the_19_are_all_accounted_for(self):
@@ -552,8 +554,10 @@ class About(Site):
     def setUpClass(cls):
         cls.plain = visit("about.html", """[
           ["load", function(){}, %s],
-          ["the TikTok link", function(){tap('#main a[href*="tiktok.com"]')}, null, sent],
-          ["the creator's link", function(){tap('#main a[href="https://bunkrich.com"]')}, null, sent],
+          ["the TikTok link", function(){var w=q("#main section"),a=d.createElement("a");a.className="btn";a.href="https://www.tiktok.com/@example";
+            a.target="_blank";a.rel="me noopener";a.setAttribute("data-track","tiktok_click");a.textContent="TikTok";w.appendChild(a);tap('#main a[href*="tiktok.com"]')}, null, sent],
+          ["an outside link", function(){var a=d.createElement("a");a.href="https://www.bravotv.com/schedule";a.textContent="Bravo";
+            q("#main section").appendChild(a);tap('#main a[href="https://www.bravotv.com/schedule"]')}, null, sent],
           ["back to tonight's schedule", function(){tap('.eyebrow a')}, null, sent],
           ["two seconds after the page opened", function(){}, null, function(){return performance.now()>2200}]
         ]""" % cls.STATE)
@@ -563,10 +567,11 @@ class About(Site):
         ]""" % cls.STATE, start="/?sent=1#contact")
 
     def test_the_tiktok_link_sends_tiktok_click_alone_as_v1_did(self):
+        """The page has no TikTok link since Dec 28, 2026; the step puts one back, to prove the shared script still counts it."""
         self.assertEqual(taps(self.plain["the TikTok link"]), [["tiktok_click", None]])
 
     def test_the_other_links_report_as_on_every_v2_page(self):
-        self.assertEqual(taps(self.plain["the creator's link"]), [["outbound", {"host": "bunkrich.com", "area": "page"}]])
+        self.assertEqual(taps(self.plain["an outside link"]), [["outbound", {"host": "bravotv.com", "area": "page"}]])
         self.assertEqual(taps(self.plain["back to tonight's schedule"]), [["nav", {"to": "/"}]])
 
     def test_the_page_does_not_link_to_the_code_repository(self):
