@@ -1,0 +1,24 @@
+<!-- The Dallas watch party kit (/extras/rewatch/rhod/party/, Dec 28, 2026): bingo, a reunion ballot and the "Which
+     Dallas Housewife are you?" quiz. Every square, category and question is written into the page at build;
+     /assets/rewatch.js deals a new bingo card, marks squares, copies the ballot and scores the quiz. -->
+{{head}}
+<body class="lit rw" style="{{lit}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/rhod/">Dallas rewatch</a><span aria-hidden="true">›</span><span>Watch party</span></p>
+<p class="eyebrow">The Real Housewives of Dallas · Watch party kit</p><h1 class="title">Bring the <span class="g">Dallas drama</span> home</h1><p class="lede">A bingo card for any episode, a ballot for the reunion and a quiz to settle who's who on the couch.</p></div>
+<section class="band" aria-labelledby="h-bingo"><div class="wrap"><h2 class="sec" id="h-bingo">Dallas bingo</h2><p class="sub">Tap a square when it happens. Five in a row wins. Everyone gets a different card.</p>
+<div class="card rwbg"><div class="rwbingo" id="bingo" data-all="{{more}}">{{bingo}}</div><p class="acts"><button class="btn" type="button" id="deal" hidden>Deal a new card</button><span class="k" id="bingoR" aria-live="polite"></span></p></div></div></section>
+<section class="band" aria-labelledby="h-ballot"><div class="wrap"><h2 class="sec" id="h-ballot">Reunion ballot</h2><p class="sub">Fill it in before the reunion starts, then see who called it.</p>
+<form class="card rwform" id="ballot"><label class="rwq">Which reunion<select class="inp" name="season">{{reunions}}</select></label>{{ballot}}<p class="acts"><button class="btn" type="button" id="copyB" hidden>Copy my ballot</button><span class="k" id="ballotR" aria-live="polite"></span></p></form></div></section>
+<section class="band" aria-labelledby="h-quiz"><div class="wrap"><h2 class="sec" id="h-quiz">Which Dallas Housewife are you?</h2><p class="sub">Six questions. Pick the answer that sounds most like you.</p>
+<form class="card rwform" id="quiz" data-p="{{people}}">{{quiz}}<p class="acts"><button class="btn" type="submit" id="quizGo" hidden>See my Housewife</button></p><div class="rwres" id="quizR" aria-live="polite"></div></form></div></section>
+<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="/extras/rewatch/rhod/">Back to the rewatch</a><a class="btn" href="/extras/rewatch/rhod/tour/">Dallas in a day</a></p>
+<p class="cred">Bingo squares, ballot and quiz are our own words, for fun. Nothing you pick leaves this device.</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/rewatch.js?v={{build}}" defer></script>
+</body>
+</html>
