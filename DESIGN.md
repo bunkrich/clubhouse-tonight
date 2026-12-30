@@ -115,8 +115,8 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 - **A section's heading starts at the outer left edge of the card under it** (D-44; D-42 inset it to the card's words, and Brent's Dec 15 review asked for it back at the edge). So do the line under the heading and a note under a card. The page's own title and the line under it stay at the page's edge too, so every left edge on a page is one line.
 - **Nothing makes the page scroll sideways.** A strip that scrolls (the day strip, the Extras rail) runs edge to edge: it takes back the page's gutters, pads itself by the same amount so its first item lines up with the cards, moves sideways only (`overflow: auto hidden`) and keeps its scroll to itself (`overscroll-behavior-x: contain`).
 - **Day cards: 1 column or a full 7-day strip, never anything in between.**
-  - Under 900 px: one column, everything stacked.
-  - 900 to 1839 px: two panes. Day cards stay in one column (at most 860 px); Coming Up and Schedule Notes sit beside them (D-18).
+  - Under 1440 px: one column, everything stacked (D-52: phones, and iPads in either direction).
+  - 1440 to 1839 px: two panes. Day cards stay in one column (at most 860 px); Coming Up and Schedule Notes sit beside them (D-18, D-52).
   - 1840 px and up: the 7-day strip, 1,920 px wide at most, so each day card is at least 240 px (D-44: at 1440 a card was 180 px and its titles were cut off).
 - **Homepage order:** the week (Tonight first), Coming Up, Schedule Notes, Current Weekly Lineup, About This Schedule, and last the calendar card ("Put it in your calendar", D-44: once you know what's on, you add it). There is no "More" drawer: every section sits with its topic.
   - Coming Up: premiere cards, then On the radar, Reunions, Events.

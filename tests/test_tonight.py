@@ -420,7 +420,11 @@ class TheStyles(unittest.TestCase):
         wide = self.css[self.css.index("@media (min-width:1840px){"):]
         self.assertIn(".strip{display:none}", wide)
         self.assertNotIn(".strip{display:none}", self.css[:self.css.index("@media (min-width:1840px){")])
-        self.assertNotIn("1440px", self.css)
+        self.assertNotIn("@media (min-width:1440px){", self.css, "the strip no longer starts at 1440 px")
+        self.assertNotIn("repeat(7", self.css[:self.css.index("@media (min-width:1840px){")], "seven columns only from 1840 px")
+        # since D-52, 1440 px is where the two panes start (tests/test_ipad.py), never the strip
+        self.assertEqual(self.css.count("1440px"), 1)
+        self.assertIn("@media (min-width:1440px) and (max-width:1839.98px){.split{", self.css)
 
     def test_on_a_wide_screen_the_empty_pill_keeps_its_place(self):
         """There the pill has a line of its own under the heading. If it took no room until the script filled it, the card would grow and push the page down."""
