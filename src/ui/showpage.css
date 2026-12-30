@@ -126,3 +126,10 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .find>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* a season with no date yet (Dec 30, 2026): the first line of "What We Know" and of "Past Premieres" starts at the card's padding */
 .blk>.pad>[data-facts=item]:first-child>p:first-child,.blk>.pad>.kv:first-child{margin-top:0}
+/* where the next season stands (Dec 30, 2026): five steps, lit in the show's colour as far as the season has got. Our guess is in
+   a dashed box, the look of a night Bravo has not listed */
+.blk .steps{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.blk .steps li{padding-top:7px;border-top:4px solid var(--line2);font-size:clamp(10px,2.9vw,11.5px);font-weight:600;letter-spacing:-.01em;color:var(--mute)}
+.blk .steps .on{border-color:color-mix(in srgb,var(--c1) var(--icm),#000);color:var(--ink);font-weight:720}
+.blk .guess{margin-top:14px;padding:var(--pad2);border:1px dashed var(--line2);border-radius:var(--r)}
+.blk .guess p{margin:0}.blk .guess .gw{margin:8px 0 4px;font-family:var(--num);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}

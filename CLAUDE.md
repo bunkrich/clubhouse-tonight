@@ -9,12 +9,13 @@ The README explains the design and the build in full. This file holds the rules 
 3. For work on the rebuild, follow **The v2 rebuild** below: it starts from `v2`, not `main`.
 
 ## How the site works
-- `data.js` is the only data file. Every episode, airing, premiere and source lives there.
+- `data.js` is the schedule's only data file. Every episode, airing, premiere and source lives there.
 - The page designs are the templates in `src/pages/`, drawn in Node by `src/build/` (see the v2 notes below, which describe `main` since the Dec 16 cutover). `build.py` makes everything else: `index.html`, the show pages, `sitemap.xml`, `schedule.json`, `history.json`, `calendar.ics`, `tonight.txt`, `llms.txt`, `widget.html`, `developers.html` and `version.txt`.
 - **Never hand-edit generated files.** Change `data.js`, the templates and code under `src/` or the `.py`/`.js` sources, then rebuild.
 - Build: `python3 build.py`. It needs node only (no Chrome and no pre-render since the cutover; the browser tests need headless Chrome). The build runs in a staged copy and only publishes if `check.js` and `validate.py` pass, so a failed build changes nothing. Fix the cause and don't work around the checks.
 - Preview: `python3 -m http.server`, then open http://localhost:8000.
 - **West Coast times:** the built pages are Eastern. A browser on Pacific time also loads `assets/west.js` (`src/ui/west.js`), which turns them: Bravo airs at the same clock time on its Pacific feed (so 3 hours later), and a Peacock drop is one moment everywhere (6 AM ET is 3 AM PT). So write a Peacock time as `6 AM ET` and an airing as `8:00 PM ET`, or it won't be turned. `calendar-pt.ics` is the Pacific calendar. `tests/test_west.py` holds it.
+- **Next seasons** (Dec 30, 2026, D-55): how far each show's next season has got is in `data/next-season.json` (its `about` lines are the rules), and `src/build/next_season.py` checks it and works out "Our guess". It is on the show pages only: never put a guess in `data.js`, the homepage or a feed.
 - `history.json` is the episode archive. Never trim it.
 - **Netlify serves `_public/`, not the repo root.** `public_folder.py` makes that folder on every deploy: a copy of the repo without the private files. A file is private when a 404 rule in `netlify.toml` covers it, so a new source, script, log or doc needs a rule there (a folder rule `"/dir/*"` covers everything inside it). `tests/test_public_folder.py` fails if a new kind of file would be published. Built files are still committed; never commit `_public/`.
 - **Clubhouse Extras** (`/extras/`) has its own data in `data/extras/` (schemas in `data/extras/schema/`). Edit the data, then run `python3 extras/make.py` (`--check` in CI) and `python3 scripts/extras/validate.py`. Never hand-edit the built Extras pages. `extras/BUILD-NOTE.md` logs each Extras PR.
