@@ -59,6 +59,7 @@ def rewatch_data_files(key, doc=None):
 
 REWATCH_PAGES = [REWATCH_INDEX] + [p for k in rewatch_keys() for p in rewatch_pages(k)] + guides.order_pages()   # the last ones: every city in one list, by air date (Dec 30, 2026)
 ORDER_DATA = "extras/data/rewatch-order.json"
+ROBOTS_AT = '<meta name="color-scheme"'   # the robots tag goes right before this one, as src/build/pages.js puts it
 
 
 # The WWHL guest archive (Dec 30, 2026): a search over every guest, then one page per year. The past nights are in
@@ -672,4 +673,9 @@ def pages(build, today, data=None):
     out = json.loads(r.stdout)
     if sorted(out) != sorted(PAGES):
         raise RuntimeError(f"the Extras builder drew {sorted(out)}, not the {len(PAGES)} pages it is meant to ({sorted(PAGES)})")
+    for f in out:   # a rewatch page that is not in search yet (IN_SEARCH in scripts/extras/rewatch.py) says so in its head
+        if not guides.in_search(f):
+            if out[f].count(ROBOTS_AT) != 1:
+                raise RuntimeError(f"{f}: no single place in its head for the robots tag")
+            out[f] = out[f].replace(ROBOTS_AT, '<meta name="robots" content="noindex">\n' + ROBOTS_AT)
     return out

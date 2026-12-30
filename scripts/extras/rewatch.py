@@ -113,6 +113,25 @@ def order_pages():
     return [b + "index.html"] + [f"{b}{y}/index.html" for y in sorted({d[:4] for d, _k, _e in order()})]
 
 
+# The one switch for what search engines list (Brent, Dec 30, 2026: "Google sees one page per rewatch guide for now").
+# These rewatch pages are in search: /extras/rewatch/, each guide's front page and the air order's. Every other one
+# (seasons, cast, party, tour, a year of the air order) carries a noindex robots tag and stays out of sitemap.xml; its
+# links are still followed, and fans reach it as before. "*" stands for one folder name. To open more pages in batches,
+# add a line, such as "extras/rewatch/rhobh/season-*/index.html" or "extras/rewatch/*/cast/index.html", and rebuild.
+# Never block them in robots.txt: a search engine has to read a page to see its noindex.
+IN_SEARCH = [
+    "extras/rewatch/index.html",
+    "extras/rewatch/*/index.html",
+]
+
+
+def in_search(page):
+    """Is this page meant for search results? Every page that is not a rewatch page is, as far as this list goes."""
+    if not page.startswith("extras/rewatch/"):
+        return True
+    return any(re.fullmatch("[^/]*".join(map(re.escape, p.split("*"))), page) for p in IN_SEARCH)
+
+
 def due(everything=False):
     """What a person (or the weekly deep dive) still has to write, newest first."""
     out = []

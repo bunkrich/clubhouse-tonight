@@ -605,7 +605,7 @@ class N11Sitemap(Base):
     def test_the_five_extras_pages_are_already_listed(self):
         """The plan expected these on the day-one list. main's build already lists them, so nothing needs an allowance."""
         listed = read(self.p("sitemap.xml"))
-        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/rewatch/rhobh/season-1/"):
+        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/rewatch/rhobh/"):
             self.assertIn(f"<loc>https://clubhousetonight.com{u}</loc>", listed)
         self.assertFalse([k for k in day_one.KNOWN if k[0] == "N11"])
 
@@ -706,6 +706,11 @@ class N16Noindex(Base):
             self.assertIn("N16 /schedule.json: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)", said)
             self.assertIn("N16 /history.json: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)", said)
             self.assertEqual(len(said), 2)
+
+    def test_a_rewatch_page_that_is_not_in_search_yet(self):
+        """Brent, Dec 30, 2026: one page per rewatch guide for now (IN_SEARCH in scripts/extras/rewatch.py)."""
+        with self.changed("extras/rewatch/rhod/season-1/index.html", lambda s: s.replace('<meta name="robots" content="noindex">', "")):
+            self.assertEqual(output.noindex(self.site), ['N16 extras/rewatch/rhod/season-1/index.html: it must carry <meta name="robots" content="noindex">; this page is not meant for search results'])
 
     def test_the_404_and_beta_pages_are_held_too(self):
         for name in ("404.html", "beta/slc-receipts/index.html"):

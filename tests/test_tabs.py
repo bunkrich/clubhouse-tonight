@@ -54,7 +54,7 @@ MOVED = {"/calendar.ics": ("/#calendar", {"index.html": 'href="webcal://clubhous
          # Brent, Dec 26, 2026: the menu's "Christmas episodes" became "Holiday episodes", the holiday guides' front page,
          # whose first card is the Christmas guide
          # Brent, Dec 30, 2026: the RHOBH Season 1 guide went into the Beverly Hills rewatch guide
-         "/extras/episodes/rhobh/season-1/": ("/extras/rewatch/", {"netlify.toml": 'to = "/extras/rewatch/rhobh/season-1/"'}),
+         "/extras/episodes/rhobh/season-1/": ("/extras/rewatch/", {"netlify.toml": 'to = "/extras/rewatch/rhobh/"'}),
          "/extras/watch/christmas/": ("/extras/watch/holidays/", {"extras/watch/holidays/index.html": 'href="/extras/watch/christmas/"'})}
 _seen = {}
 

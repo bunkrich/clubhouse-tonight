@@ -177,8 +177,26 @@ class AsBuilt(Site):
 
     def test_the_sitemap_holds_their_addresses(self):
         sm = self.page("sitemap.xml")
-        for u in ["/" + f[:-len("index.html")] for f in extras.PAGES]:
+        for u in ["/" + f[:-len("index.html")] for f in extras.PAGES if extras.guides.in_search(f)]:
             self.assertIn(f"<loc>https://clubhousetonight.com{u}</loc>", sm)
+
+    def test_google_sees_one_page_per_rewatch_guide(self):
+        """Brent, Dec 30, 2026: only each guide's front page, the list of guides and the air order's front page are in
+        search for now. Every other rewatch page says noindex, follows its links, stays out of the sitemap and is not
+        blocked in robots.txt (a search engine has to read a page to see its noindex). No page is on both sides."""
+        listed = set(re.findall(r"<loc>https://clubhousetonight\.com/([^<]*)</loc>", self.page("sitemap.xml")))
+        hidden = {f for f in extras.PAGES if re.search(r'<meta name="robots"[^>]*noindex', self.page(f))}
+        self.assertFalse({f[:-len("index.html")] for f in hidden} & listed, "a page can't be in the sitemap and say noindex")
+        mine = [f for f in extras.PAGES if f.startswith("extras/rewatch/")]
+        if extras.guides.IN_SEARCH == ["extras/rewatch/index.html", "extras/rewatch/*/index.html"]:   # until pages are opened in batches
+            want = {"extras/rewatch/index.html", "extras/rewatch/air-order/index.html"} | {f"extras/rewatch/{k}/index.html" for k in extras.rewatch_keys()}
+            self.assertEqual(set(mine) - hidden, want)
+        self.assertEqual(hidden, {f for f in mine if not extras.guides.in_search(f)})
+        for f in hidden:
+            self.assertEqual(re.findall(r'<meta name="robots" content="([^"]*)">', self.page(f)), ["noindex"], f)
+        self.assertNotIn("/extras", self.page("robots.txt"))
+        for to in re.findall(r'to = "/(extras/rewatch/[^"]*)"\s+status = 301', read(os.path.join(ROOT, "netlify.toml"))):
+            self.assertIn(to, listed, "an old address search engines know leads to a page they may list")
 
     def test_they_sit_on_the_shared_system(self):
         """The shared bar with Tonight and Extras, the shared footer, the shared stylesheet and script; the Extras
@@ -260,7 +278,7 @@ class AsBuilt(Site):
         old = "/extras/episodes/rhobh/season-1"
         rules = re.findall(r'from = "([^"]+)"\s+to = "([^"]+)"\s+status = (\d+)', read(os.path.join(ROOT, "netlify.toml")))
         for a in (old + "/", old):
-            self.assertIn((a, "/extras/rewatch/rhobh/season-1/", "301"), rules)
+            self.assertIn((a, "/extras/rewatch/rhobh/", "301"), rules)
         for f in output.migrated(self.site) + ["sitemap.xml", "llms.txt"]:
             self.assertNotIn(old, self.page(f), f)
         new, doc = "extras/rewatch/rhobh/season-1/index.html", json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "rewatch-rhobh.json")))

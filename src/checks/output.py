@@ -534,7 +534,7 @@ def noindex(base):
     own = dict(cfg, headers=[h for h in cfg.get("headers", []) if h.get("for") != "/*"])   # not counting the preview-wide guard
     p = []
     for f in public_files(base, cfg):
-        if any(r.match(f) for r in NOINDEX_PAGES) and not _noindex(_read(base, f)):
+        if (any(r.match(f) for r in NOINDEX_PAGES) or not rewatch.in_search(f)) and not _noindex(_read(base, f)):
             p.append(f'N16 {f}: it must carry <meta name="robots" content="noindex">; this page is not meant for search results')
         if any(r.match(f) for r in NOINDEX_FEEDS) and "noindex" not in nr.headers_for(own, "/" + f).get("x-robots-tag", "").lower():
             p.append(f"N16 /{f}: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)")
@@ -1032,11 +1032,14 @@ def _holiday_pages():
 
 EXTRAS_HOLIDAYS = _holiday_pages()
 EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec 27, 2026)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts", "extras"))
+import rewatch  # noqa: E402  (which rewatch pages there are, and IN_SEARCH, which of them search engines may list)
+
+
 def _rewatch_pages():
     """The rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30): /extras/rewatch/, then each guide's hub,
     one page per season, its cast and party pages and, when it has one, its tour, in franchises.json's order."""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts", "extras"))
-    import rewatch   # a season that starts airing gets its page from here too, before anyone has written it up
+    # a season that starts airing gets its page from here too, before anyone has written it up
     return ["extras/rewatch/index.html"] + [p for k in rewatch.keys() for p in rewatch.pages(k)] + rewatch.order_pages()   # every city in one list, by air date
 
 

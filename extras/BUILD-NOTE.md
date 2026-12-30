@@ -1,5 +1,11 @@
 # Clubhouse Extras build note
 
+## 2026-12-30 · Google sees one page per rewatch guide for now
+- **Asked:** Brent (Dec 30) approved it on a decision card, after the search audit.
+- **Shipped:** in search are `/extras/rewatch/`, each guide's front page and `/extras/rewatch/air-order/`. Every season, cast, party, tour and air order year page carries `<meta name="robots" content="noindex">` and is out of `sitemap.xml`, the Dallas ones that were already live included. Links are still followed and nothing is blocked in `robots.txt`.
+- **The switch:** `IN_SEARCH` in `scripts/extras/rewatch.py`. Add a line to open more pages in batches, then rebuild. The robots tag, the sitemap and checks N11 and N16 all read it.
+- **Held by:** `tests/test_extras_pages.py` (no page is in the sitemap and noindex at once) and `tests/test_output_rules.py`.
+
 ## 2026-12-30 · Air order: every city in one list
 - **Asked:** Brent (Dec 30): "Since you have the premiere dates of every episode, you should be able to order the episodes in order that they aired if you want to watch them that way too."
 - **Shipped:** `/extras/rewatch/air-order/` and a page per year (2006 to now), every episode of every franchise by the date it first aired. Up next works across every cast, a visitor can leave cities out or start from a later year, and a tick is the same tick the city's guide keeps.
@@ -8,7 +14,7 @@
 
 ## 2026-12-30 · The RHOBH Season 1 guide moves into the Beverly Hills rewatch guide
 - **Asked:** Brent (Dec 30): "you can remove that one season one Beverly Hills page".
-- **Shipped:** `/extras/episodes/rhobh/season-1/` is gone and answers with a 301 to `/extras/rewatch/rhobh/season-1/`, which carries what it had: the drama in full, the fun facts, the honesty tags, who else is on screen, when it was filmed and a source per place. The menu's "Season 1 episodes" is now "Rewatch guides" (`/extras/rewatch/`), and an iconic moment's link opens the episode in its rewatch guide once that show has one.
+- **Shipped:** `/extras/episodes/rhobh/season-1/` is gone and answers with a 301 to `/extras/rewatch/rhobh/` (the page search engines list); `/extras/rewatch/rhobh/season-1/` carries what it had: the drama in full, the fun facts, the honesty tags, who else is on screen, when it was filmed and a source per place. The menu's "Season 1 episodes" is now "Rewatch guides" (`/extras/rewatch/`), and an iconic moment's link opens the episode in its rewatch guide once that show has one.
 - **Kept:** `data/extras/editorial/cards/rhobh-s01.json`, as the record of what the old page said and where it came from.
 
 ## 2026-12-30 · WWHL guest archive (/extras/wwhl-guests/)
