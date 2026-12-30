@@ -135,6 +135,9 @@ function show(m, o, srcA) {
     if (s.t === "prem") return open + `<p class="lead"><b data-fact="date">${esc(s.date)}</b>${s.when ? ` · <span data-fact="when">${esc(s.when)}</span>` : ""}</p>` +
       (s.items.length ? `<ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` : "") + "</div></section>";
     if (s.t === "radar") return open + `<p><b data-fact="title">${esc(s.title)}</b>: <span data-fact="text">${esc(s.text)}</span> ${pill(s.st)}</p><p class="note">${srcA(s.src)}</p></div></section>`;
+    /* a season with no date yet: one line per thing known, each with its date, its tag and its source */
+    if (s.t === "news") return open + s.items.map(x => `<div data-facts="item"><p>${x.date ? `<b data-fact="date">${esc(x.date)}</b>: ` : ""}<span data-fact="text">${esc(x.text)}</span> ${pill(x.st)}</p><p class="note">${srcA(x.src)}</p></div>`).join("") + "</div></section>";
+    if (s.t === "past") return head + `<div class="pad card"><ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul></div></section>`;
     if (s.t === "cast") return open + `<p data-fact="text">${esc(s.text)}</p><p class="note">From <a href="${esc(s.src)}" data-fact="src@" data-track="source">Bravo's official cast announcement</a>.</p></div></section>`;
     if (s.t === "extras") return open + s.items.map(x => `<div data-facts="item"><p><b data-fact="title">${esc(x.title)}</b>: <span data-fact="text">${esc(x.text)}</span></p>${x.note ? `<p class="soft" data-fact="note">${esc(x.note)}</p>` : ""}</div>`).join("") + "</div></section>";
     /* WWHL only: the search of the guest archive (/extras/wwhl-guests/, Dec 30, 2026). A plain GET form, so it works before any script */
