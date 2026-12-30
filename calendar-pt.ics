@@ -1,0 +1,468 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Clubhouse Tonight//Bravo schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Clubhouse Tonight · Bravo (Pacific)
+X-WR-CALDESC:Every new Bravo episode and Watch What Happens Live night\, wi
+ th Peacock drop times. Fan-made at clubhousetonight.com\; updates every mo
+ rning.
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+URL:https://clubhousetonight.com/
+SOURCE;VALUE=URI:https://clubhousetonight.com/calendar-pt.ics
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+X-LIC-LOCATION:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:below-deck-20261221-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261221T200000
+DTEND;TZID=America/Los_Angeles:20261221T210000
+SUMMARY:Below Deck · S13 E11 · New Sheriff On Deck
+DESCRIPTION:Below Deck · S13 E11 · New Sheriff On Deck\n\nCaptain Kerry k
+ eeps an eye on Chef Moe as the galley heats up\, a heartbroken stew stirs 
+ tension on the interior\, and a leadership shake-up causes trouble from da
+ y one.\n\nOn Peacock Tue\, Dec 22 at 3:00 AM PT.\nWatch: https://www.peaco
+ cktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episode
+ s/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10\n\nF
+ ull schedule: https://clubhousetonight.com/below-deck\nClubhouse Tonight 
+ · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/below-deck
+END:VEVENT
+BEGIN:VEVENT
+UID:rhony-20261222-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261222T200000
+DTEND;TZID=America/Los_Angeles:20261222T211500
+SUMMARY:RHONY · S16 E15 · Alpaca Your Bags
+DESCRIPTION:The Real Housewives of New York City · S16 E15 · Alpaca Your 
+ Bags\n\nOn day two in Martha's Vineyard the group heads into town without 
+ Jessel\, Erika tells Erin something about Devyn that shakes her trust\, an
+ d a phone call to Daisy rattles the whole friend group.\n\nOn Peacock Wed\
+ , Dec 23 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/
+ the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episod
+ es/alpaca-your-bags-episode-15/2d997908-24d4-3d74-9577-fb15594501b6\n\nFul
+ l schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan-m
+ ade\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
+UID:rhoslc-20261223-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261223T200000
+DTEND;TZID=America/Los_Angeles:20261223T211500
+SUMMARY:RHOSLC · S7 E15 · Your Energy Is Tragic\, Tragic
+DESCRIPTION:The Real Housewives of Salt Lake City · S7 E15 · Your Energy 
+ Is Tragic\, Tragic\n\nLisa debuts her new song at Premiere with a selectiv
+ e guest list\, Whitney and Justin talk about their future\, Bronwyn opens 
+ up about her relationship\, and Meredith and Seth try to end a year-long f
+ eud.\n\nOn Peacock Thu\, Dec 24 at 3:00 AM PT.\nWatch: https://www.peacock
+ tv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813
+ 296112/seasons/7/episodes/your-energy-is-tragic-tragic-episode-15/e925443c
+ -f224-3aa0-af43-7f7eca2ab57a\n\nFull schedule: https://clubhousetonight.co
+ m/rhoslc\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Pea
+ cock.
+URL:https://clubhousetonight.com/rhoslc
+END:VEVENT
+BEGIN:VEVENT
+UID:small-town-trouble-texas-20261223-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261223T211500
+DTEND;TZID=America/Los_Angeles:20261223T233000
+SUMMARY:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry / Wi
+ tchful Thinking
+DESCRIPTION:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry 
+ / Witchful Thinking · finale\n\nIn two back-to-back episodes\, Aaryn take
+ s Annari to the family ranch she has long avoided\, Alli makes a big caree
+ r move\, a ghost hunt stirs up tension\, and an unexpected guest at the Wa
+ termelon Thump rattles Gabby.\n\nOn Peacock Thu\, Dec 24 at 3:00 AM PT.\nW
+ atch: https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4
+ 841643441022334112/seasons/1/episodes/cowgirls-dont-cry-episode-6/00e2b30c
+ -9fa2-332e-8f60-04366935b4e2\n\nFull schedule: https://clubhousetonight.co
+ m/small-town-trouble-texas\nClubhouse Tonight · fan-made\, not affiliated
+  with Bravo or Peacock.
+URL:https://clubhousetonight.com/small-town-trouble-texas
+END:VEVENT
+BEGIN:VEVENT
+UID:below-deck-20261228-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261228T200000
+DTEND;TZID=America/Los_Angeles:20261228T210000
+SUMMARY:Below Deck · S13 E12 · Baddies On Deck
+DESCRIPTION:Below Deck · S13 E12 · Baddies On Deck\n\nRosa and Kaylee's f
+ eud keeps building\, Chef Moe's anxiety spirals as the guests' demands pil
+ e up\, and things heat up between Jessenia and Alex.\n\nOn Peacock Tue\, D
+ ec 29 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/b
+ elow-deck/7650158968969233112/seasons/13\n\nFull schedule: https://clubhou
+ setonight.com/below-deck\nClubhouse Tonight · fan-made\, not affiliated w
+ ith Bravo or Peacock.
+URL:https://clubhousetonight.com/below-deck
+END:VEVENT
+BEGIN:VEVENT
+UID:rhony-20261229-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261229T200000
+DTEND;TZID=America/Los_Angeles:20261229T211500
+SUMMARY:RHONY · S16 E16 · Bridge Over Troubled Friendships
+DESCRIPTION:The Real Housewives of New York City · S16 E16 · Bridge Over 
+ Troubled Friendships\n\nOn the last day in Martha's Vineyard\, Hailey lead
+ s a bike ride to a famous bridge\, Jessel reveals potentially damaging inf
+ ormation about Daisy\, and Carole takes time to remember her late husband.
+ \n\nOn Peacock Wed\, Dec 30 at 3:00 AM PT.\nPeacock: https://www.peacocktv
+ .com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400
+ 112/seasons/16\n\nFull schedule: https://clubhousetonight.com/rhony\nClubh
+ ouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
+UID:rhoslc-20261230-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261230T200000
+DTEND;TZID=America/Los_Angeles:20261230T210000
+SUMMARY:RHOSLC · S7
+DESCRIPTION:The Real Housewives of Salt Lake City · S7 · new episode\, nu
+ mber not posted yet\n\nOn Peacock Thu\, Dec 31 at 3:00 AM PT.\nPeacock: ht
+ tps://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-c
+ ity/8062314053813296112/seasons/7\n\nFull schedule: https://clubhousetonig
+ ht.com/rhoslc\nClubhouse Tonight · fan-made\, not affiliated with Bravo o
+ r Peacock.
+URL:https://clubhousetonight.com/rhoslc
+END:VEVENT
+BEGIN:VEVENT
+UID:wife-swap-rh-edition-20261230-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261230T210000
+DTEND;TZID=America/Los_Angeles:20261230T230000
+SUMMARY:Wife Swap: RH Edition · S2 E2–1 · Mommy Cheerest / Nine Kids An
+ d A Baby Gorgeous
+DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E2–1 · Mommy Ch
+ eerest / Nine Kids And A Baby Gorgeous\n\nTwo back-to-back episodes: RHOA'
+ s hands-off mom Angela Oakley trades homes with a devoted cheer mom at 9:0
+ 0 PM\, then at 10:00 PM RHOSLC's Lisa Barlow swaps lives with a mother of 
+ nine.\n\nOn Peacock Thu\, Dec 31 at 3:00 AM PT.\nPeacock: https://www.peac
+ ocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940
+ 197890112\n\nFull schedule: https://clubhousetonight.com/wife-swap-rh-edit
+ ion\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wife-swap-rh-edition
+END:VEVENT
+BEGIN:VEVENT
+UID:rhop-20270103-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270103T200000
+DTEND;TZID=America/Los_Angeles:20270103T210000
+SUMMARY:RHOP · S11 E12 · London Calling
+DESCRIPTION:The Real Housewives of Potomac · S11 E12 · London Calling\n\n
+ The group tries to rescue the London trip at Stacey's bachelorette party\,
+  Tia shows everyone her hometown and uncovers a secret\, and unsettling ne
+ ws for Wendy puts a friendship to the test.\n\nOn Peacock Mon\, Jan 4 at 3
+ :00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/the-real-ho
+ usewives-of-potomac/8038056425113847112/seasons/11\n\nFull schedule: https
+ ://clubhousetonight.com/rhop\nClubhouse Tonight · fan-made\, not affiliat
+ ed with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhop
+END:VEVENT
+BEGIN:VEVENT
+UID:below-deck-20270104-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270104T200000
+DTEND;TZID=America/Los_Angeles:20270104T213000
+SUMMARY:Below Deck · S13 E13 · Grill Or Be Grilled
+DESCRIPTION:Below Deck · S13 E13 · Grill Or Be Grilled\n\nChef Moe makes 
+ a shocking decision\, a new crew member catches Kaylee's eye\, Fraser hand
+ les a clash between two stews over hurtful comments\, and James isn't sure
+  about the leadership on deck.\n\nOn Peacock Tue\, Jan 5 at 3:00 AM PT.\nP
+ eacock: https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969
+ 233112/seasons/13\n\nFull schedule: https://clubhousetonight.com/below-dec
+ k\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/below-deck
+END:VEVENT
+BEGIN:VEVENT
+UID:rhony-20270105-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270105T200000
+DTEND;TZID=America/Los_Angeles:20270105T210000
+SUMMARY:RHONY · S16 E17 · Reunion Part 1
+DESCRIPTION:The Real Housewives of New York City · S16 E17 · Reunion Part
+  1\n\nThe Season 16 reunion begins\, looking back on a season of friendshi
+ ps that grew stronger\, new ones that formed and others that took unexpect
+ ed turns.\n\nOn Peacock Wed\, Jan 6 at 3:00 AM PT.\nPeacock: https://www.p
+ eacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/80235831
+ 01930400112/seasons/16\n\nFull schedule: https://clubhousetonight.com/rhon
+ y\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
+UID:rhoslc-20270106-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270106T200000
+DTEND;TZID=America/Los_Angeles:20270106T211500
+SUMMARY:RHOSLC · S7 E16 · A Prom To Remember
+DESCRIPTION:The Real Housewives of Salt Lake City · S7 E16 · A Prom To Re
+ member\n\nWhitney throws a '90s prom to bring everyone together\, but not 
+ all the women are on board\; Angie and Shawn talk about their future\, and
+  Bronwyn keeps her distance from Lisa and Meredith\, who want answers and 
+ know who to call to get them.\n\nOn Peacock Thu\, Jan 7 at 3:00 AM PT.\nPe
+ acock: https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-sa
+ lt-lake-city/8062314053813296112/seasons/7\n\nFull schedule: https://clubh
+ ousetonight.com/rhoslc\nClubhouse Tonight · fan-made\, not affiliated wit
+ h Bravo or Peacock.
+URL:https://clubhousetonight.com/rhoslc
+END:VEVENT
+BEGIN:VEVENT
+UID:wife-swap-rh-edition-20270106-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270106T211500
+DTEND;TZID=America/Los_Angeles:20270106T221500
+SUMMARY:Wife Swap: RH Edition · S2 E3 · There's No Crying In Trapeze!
+DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E3 · There's No C
+ rying In Trapeze!\n\nRHOC's Gina Kirschenheiter\, who outsources everythin
+ g from meals to chores\, trades lives with April Chodkowski\, a discipline
+ d trapeze performer who travels by RV: Gina tries circus life on the road 
+ in Florida while April teaches Gina's family about teamwork.\n\nOn Peacock
+  Thu\, Jan 7 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-onli
+ ne/tv/wife-swap-the-real-housewives-edition/6519457940197890112\n\nFull sc
+ hedule: https://clubhousetonight.com/wife-swap-rh-edition\nClubhouse Tonig
+ ht · fan-made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wife-swap-rh-edition
+END:VEVENT
+BEGIN:VEVENT
+UID:southern-charm-20270107-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270107T200000
+DTEND;TZID=America/Los_Angeles:20270107T213000
+SUMMARY:Southern Charm · S12 E7 · Something Old\, Something New
+DESCRIPTION:Southern Charm · S12 E7 · Something Old\, Something New\n\nAu
+ sten and Molly come clean about their late night together and Salley is st
+ unned\, a run-in with an ex stirs up old feelings for Shep\, and Whitner g
+ ets an unsettling text from an unknown number.\n\nOn Peacock Fri\, Jan 8 a
+ t 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/southern
+ -charm/8058982241606202112/seasons/12\n\nFull schedule: https://clubhouset
+ onight.com/southern-charm\nClubhouse Tonight · fan-made\, not affiliated 
+ with Bravo or Peacock.
+URL:https://clubhousetonight.com/southern-charm
+END:VEVENT
+BEGIN:VEVENT
+UID:rhop-20270110-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270110T200000
+DTEND;TZID=America/Los_Angeles:20270110T213000
+SUMMARY:RHOP · S11 E13 · Cry Me A River Thames
+DESCRIPTION:The Real Housewives of Potomac · S11 E13 · Cry Me A River Tha
+ mes\n\nOn the second day in London the group goes shopping and walks throu
+ gh Notting Hill\, Ashley digs into what went wrong between Wendy and Stace
+ y\, Karen raises a problem about Stacey's wedding\, and Wendy opens up abo
+ ut how her legal fight has worn on her.\n\nOn Peacock Mon\, Jan 11 at 3:00
+  AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/the-real-house
+ wives-of-potomac/8038056425113847112/seasons/11\n\nFull schedule: https://
+ clubhousetonight.com/rhop\nClubhouse Tonight · fan-made\, not affiliated 
+ with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhop
+END:VEVENT
+BEGIN:VEVENT
+UID:below-deck-20270111-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270111T200000
+DTEND;TZID=America/Los_Angeles:20270111T210000
+SUMMARY:Below Deck · S13 E14 · Love At First Charter
+DESCRIPTION:Below Deck · S13 E14 · Love At First Charter\n\nThe galley ge
+ ts tense\, Rainbeau finds a new footing with the stews\, Rosa and Kaylee's
+  friendship stays rocky\, Jessenia loses patience with James and Alex hits
+  her with a surprise\, while a new flirtation starts up.\n\nOn Peacock Tue
+ \, Jan 12 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/
+ tv/below-deck/7650158968969233112/seasons/13\n\nFull schedule: https://clu
+ bhousetonight.com/below-deck\nClubhouse Tonight · fan-made\, not affiliat
+ ed with Bravo or Peacock.
+URL:https://clubhousetonight.com/below-deck
+END:VEVENT
+BEGIN:VEVENT
+UID:rhony-20270112-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270112T200000
+DTEND;TZID=America/Los_Angeles:20270112T210000
+SUMMARY:RHONY · S16 · Reunion Part 2
+DESCRIPTION:The Real Housewives of New York City · S16 · Reunion Part 2\n
+ \nOn Peacock Wed\, Jan 13 at 3:00 AM PT.\nPeacock: https://www.peacocktv.c
+ om/watch-online/tv/the-real-housewives-of-new-york-city/802358310193040011
+ 2/seasons/16\nFrom press reports\; Bravo hasn't confirmed it yet.\n\nFull 
+ schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan-mad
+ e\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
+UID:wife-swap-rh-edition-20270113-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270113T210000
+DTEND;TZID=America/Los_Angeles:20270113T220000
+SUMMARY:Wife Swap: RH Edition · S2 E4 · Everything's Running Smoothie
+DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E4 · Everything's
+  Running Smoothie\n\nFeaturing Stephanie Hollman.\n\nOn Peacock Thu\, Jan 
+ 14 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/wife
+ -swap-the-real-housewives-edition/6519457940197890112\nFrom press reports\
+ ; Bravo hasn't confirmed it yet.\n\nFull schedule: https://clubhousetonigh
+ t.com/wife-swap-rh-edition\nClubhouse Tonight · fan-made\, not affiliated
+  with Bravo or Peacock.
+URL:https://clubhousetonight.com/wife-swap-rh-edition
+END:VEVENT
+BEGIN:VEVENT
+UID:rhonj-20270119-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270119T200000
+DTEND;TZID=America/Los_Angeles:20270119T210000
+SUMMARY:RHONJ · S15 premiere
+DESCRIPTION:The Real Housewives of New Jersey · S15 premiere\n\nOn Peacock
+  Wed\, Jan 20 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-onl
+ ine/tv/the-real-housewives-of-new-jersey/6825525389042832112\nFrom press r
+ eports\; Bravo hasn't confirmed it yet.\n\nFull schedule: https://clubhous
+ etonight.com/rhonj\nClubhouse Tonight · fan-made\, not affiliated with Br
+ avo or Peacock.
+URL:https://clubhousetonight.com/rhonj
+END:VEVENT
+BEGIN:VEVENT
+UID:wife-swap-rh-edition-20270120-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270120T210000
+DTEND;TZID=America/Los_Angeles:20270120T220000
+SUMMARY:Wife Swap: RH Edition · S2 E5 · Ranch Realness
+DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E5 · Ranch Realne
+ ss\n\nFeaturing Phaedra Parks.\n\nOn Peacock Thu\, Jan 21 at 3:00 AM PT.\n
+ Peacock: https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-hous
+ ewives-edition/6519457940197890112\nFrom press reports\; Bravo hasn't conf
+ irmed it yet.\n\nFull schedule: https://clubhousetonight.com/wife-swap-rh-
+ edition\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peac
+ ock.
+URL:https://clubhousetonight.com/wife-swap-rh-edition
+END:VEVENT
+BEGIN:VEVENT
+UID:wife-swap-rh-edition-20270127-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270127T210000
+DTEND;TZID=America/Los_Angeles:20270127T220000
+SUMMARY:Wife Swap: RH Edition · S2 E6 · 9021-Oh No
+DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E6 · 9021-Oh No 
+ · finale\n\nFeaturing Crystal Kung-Minkoff.\n\nOn Peacock Thu\, Jan 28 at
+  3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/wife-swap
+ -the-real-housewives-edition/6519457940197890112\nFrom press reports\; Bra
+ vo hasn't confirmed it yet.\n\nFull schedule: https://clubhousetonight.com
+ /wife-swap-rh-edition\nClubhouse Tonight · fan-made\, not affiliated with
+  Bravo or Peacock.
+URL:https://clubhousetonight.com/wife-swap-rh-edition
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20261221-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20261221T210000
+DTEND;TZID=America/Los_Angeles:20261221T213000
+SUMMARY:WWHL #208 · Kaylee Brown & Alex Wright
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 208\nGuests:
+  Kaylee Brown & Alex Wright\n\nOn Peacock Tue\, Dec 22 at 3:00 AM PT.\nWat
+ ch: https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with
+ -andy-cohen/8809822949267363112\n\nFull schedule: https://clubhousetonight
+ .com/wwhl\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Pe
+ acock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270104-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270105T033000
+DTEND;TZID=America/Los_Angeles:20270105T040000
+SUMMARY:WWHL #1 · Guests TBA · Mon night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 1\nGuests no
+ t announced yet. This calendar updates every morning.\nAirs after midnight
+ : this is the Mon night episode\, on Bravo Tue at 3:30 AM PT.\n\nOn Peacoc
+ k Tue\, Jan 5 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-onlin
+ e/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull s
+ chedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\
+ , not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270105-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270105T210000
+DTEND;TZID=America/Los_Angeles:20270105T213000
+SUMMARY:WWHL #2 · Guests TBA
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 2\nGuests no
+ t announced yet. This calendar updates every morning.\n\nOn Peacock Wed\, 
+ Jan 6 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/wat
+ ch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule:
+  https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not af
+ filiated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270106-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270106T221500
+DTEND;TZID=America/Los_Angeles:20270106T224500
+SUMMARY:WWHL #3 · Guests TBA
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 3\nGuests no
+ t announced yet. This calendar updates every morning.\n\nOn Peacock Thu\, 
+ Jan 7 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/wat
+ ch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule:
+  https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not af
+ filiated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270107-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270108T033000
+DTEND;TZID=America/Los_Angeles:20270108T040000
+SUMMARY:WWHL #4 · Guests TBA · Thu night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 4\nGuests no
+ t announced yet. This calendar updates every morning.\nAirs after midnight
+ : this is the Thu night episode\, on Bravo Fri at 3:30 AM PT.\n\nOn Peacoc
+ k Fri\, Jan 8 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-onlin
+ e/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull s
+ chedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\
+ , not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270110-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270111T033100
+DTEND;TZID=America/Los_Angeles:20270111T040000
+SUMMARY:WWHL #5 · Guests TBA · Sun night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 5\nGuests no
+ t announced yet. This calendar updates every morning.\nAirs after midnight
+ : this is the Sun night episode\, on Bravo Mon at 3:31 AM PT.\n\nOn Peacoc
+ k Mon\, Jan 11 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-onli
+ ne/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull 
+ schedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made
+ \, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270111-pt@clubhousetonight.com
+DTSTAMP:20261229T110000Z
+DTSTART;TZID=America/Los_Angeles:20270111T210000
+DTEND;TZID=America/Los_Angeles:20270111T213000
+SUMMARY:WWHL #6 · Guests TBA
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 6\nGuests no
+ t announced yet. This calendar updates every morning.\n\nOn Peacock Tue\, 
+ Jan 12 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/wa
+ tch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule
+ : https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not a
+ ffiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+END:VCALENDAR

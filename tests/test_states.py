@@ -154,7 +154,7 @@ class TheQuietCard(unittest.TestCase):
         r = c.one(".row.nxt")
         self.assertEqual(r.one("b").text, "RHOP")
         self.assertIn("Thu", r.one(".tm").text, "the day it airs sits under the time")
-        self.assertEqual(c.one(".pkl").text, "Lands on Peacock Fri at 6 AM")
+        self.assertEqual(c.one(".pkl").text, "Lands on Peacock Fri at 6 AM ET")
 
     def test_the_next_row_carries_no_tag(self):
         """Its facts belong to its own night's card; here they are a v2-only label, so parity does not count them twice."""
