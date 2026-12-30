@@ -236,8 +236,26 @@ class Built(unittest.TestCase):
             return "\n".join(out) + "\n"
         for name, sources in (("site.js", ["ui/site.js"]), ("home.js", ["render/schedule.js", "ui/home.js"]), ("show.js", ["ui/show.js"])):
             want = "".join(stripped(read(os.path.join(ROOT, "src", f))) for f in sources)
-            self.assertEqual(self.fresh[name], want, name)
             self.assertGreater(len(want), 1200)
+            if name == "home.js":   # the homepage's own script also loses the spaces the language doesn't need (D-55)
+                self.assertEqual(self.fresh[name].replace(" ", ""), want.replace(" ", ""), "only spaces may go")
+                self.same_program(want, self.fresh[name])
+            else:
+                self.assertEqual(self.fresh[name], want, name)
+
+    def same_program(self, a, b):
+        """Both texts parse to one and the same program: every string, template, pattern and operator alike. The parser is the one
+        inside Node, so nothing is installed."""
+        js = """const p = require("internal/deps/acorn/acorn/dist/acorn"), [a, b] = JSON.parse(require("fs").readFileSync(0, "utf8"));
+          const tree = s => JSON.stringify(p.parse(s, { ecmaVersion: "latest" }), (k, v) => k === "start" || k === "end" ? undefined : v);
+          process.stdout.write(String(tree(a) === tree(b)));"""
+        r = subprocess.run(["node", "--expose-internals", "-e", js], input=json.dumps([a, b]), capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout), (0, "true"), r.stderr[-400:])
+
+    def test_a_space_lost_from_a_string_is_caught(self):
+        with self.assertRaises(AssertionError):
+            self.same_program('x = "a b";', 'x = "ab";')
+        self.same_program("x = a + b;", "x=a+b;")
 
     def test_the_stylesheet_keeps_every_rule(self):
         """Comments and spacing go; every rule and every value stays, in the same order."""

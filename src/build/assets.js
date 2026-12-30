@@ -28,6 +28,8 @@
 
    The sources stay readable; what ships loses its comments and indentation. Nothing else is rewritten, so the
    shipped code is the code that was tested. No tools beyond Node.
+   The homepage's own script also loses the spaces no part of the language needs (squeeze, D-55), because the homepage has the
+   tightest budget. tests/test_ui.py parses both forms and holds them to the same program.
 
    From a shell:  node src/build/assets.js <site root>     writes <site root>/assets/ */
 const fs = require("fs"), path = require("path");
@@ -37,6 +39,8 @@ const CSS = ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "u
 const MORE_CSS = { "home.css": ["ui/home.css"], "extras.css": ["ui/show.css", "ui/extras.css"], "showpage.css": ["ui/show.css", "ui/showpage.css"] };   // stylesheets one part of the site loads on top of site.css
 const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "west.js": ["ui/west.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "confessional.js": ["ui/confessional.js"], "rewatch.js": ["ui/rewatch.js"], "episodes.js": ["ui/episodes.js"], "wwhl.js": ["ui/wwhl.js"],
   "watch.js": ["render/plan.js", "render/watch.js", "ui/watch.js"] };
+
+const SQUEEZED = ["home.js"];   // the homepage's own script. Not site.js: checks N07 and N18 read its analytics lines as written
 
 /** A stylesheet without its comments and the white space no rule needs. */
 function css(text) {
@@ -59,12 +63,48 @@ function js(text) {
   return out.join("\n") + "\n";
 }
 
+/** Code without the spaces around its punctuation. Strings, the text of templates and patterns are copied untouched, line
+    breaks stay (so no missing semicolon can start to matter), / is left alone, and + and - never meet another sign. */
+function squeeze(code) {
+  const PUNCT = "{}()[],;:?=<>&|*", SIGN = "+-!";
+  let out = "", i = 0;
+  const spare = (a, b) => PUNCT.includes(a) || PUNCT.includes(b) || SIGN.includes(a) !== SIGN.includes(b);
+  const quoted = q => { let j = i + 1; while (code[j] !== q) j += code[j] === "\\" ? 2 : 1; out += code.slice(i, j + 1); i = j + 1; };
+  const pattern = () => { let j = i + 1, set = false; while (set || code[j] !== "/") { if (code[j] === "\\") j++; else if (code[j] === "[") set = true; else if (code[j] === "]") set = false; j++; } out += code.slice(i, j + 1); i = j + 1; };
+  const template = () => {
+    out += code[i++];
+    while (code[i] !== "`") {
+      if (code[i] === "\\") { out += code.slice(i, i + 2); i += 2; }
+      else if (code.startsWith("${", i)) { out += "${"; i += 2; run(true); out += "}"; i++; }
+      else out += code[i++];
+    }
+    out += code[i++];
+  };
+  // up to the end, or to the } that closes a template's ${
+  const run = inner => {
+    let depth = 0;
+    while (i < code.length) {
+      const c = code[i];
+      if (inner && c === "}" && !depth) return;
+      if (c === "{") depth++; else if (c === "}") depth--;
+      if (c === '"' || c === "'") quoted(c);
+      else if (c === "`") template();
+      else if (c === "/" && /(?:[(,=:[!&|?{};>]|\breturn)\s*$/.test(out)) pattern();
+      else if (c === " " && spare(out[out.length - 1], code[i + 1])) i++;
+      else { out += c; i++; }
+    }
+  };
+  run(false);
+  return out;
+}
+
 /** Every built file, by name. */
 function build() {
   const read = f => fs.readFileSync(path.join(SRC, f), "utf8");
   const files = { "site.css": css(CSS.map(read).join("\n")) };
   for (const name of Object.keys(MORE_CSS)) files[name] = css(MORE_CSS[name].map(read).join("\n"));
   for (const name of Object.keys(JS)) files[name] = JS[name].map(f => js(read(f))).join("");
+  for (const name of SQUEEZED) files[name] = squeeze(files[name]);
   return files;
 }
 
@@ -75,4 +115,4 @@ if (require.main === module) {
   for (const name of Object.keys(files)) fs.writeFileSync(path.join(dir, name), files[name]);
 }
 
-module.exports = { build, css, js, CSS, MORE_CSS, JS };
+module.exports = { build, css, js, squeeze, SQUEEZED, CSS, MORE_CSS, JS };
