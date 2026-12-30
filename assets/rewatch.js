@@ -29,6 +29,7 @@ var sprite = d.createElement("div"); sprite.hidden = true;
 sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
 d.body.appendChild(sprite);
 }
+var CV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var gi = function (k, lead, html) { return '<p class="gx gx-' + k + '"><svg aria-hidden="true"><use href="#gi-' + k + '"/></svg><span><b>' + lead + "</b> " + html + "</span></p>"; };
 d.querySelectorAll(".rwic").forEach(function (a) {
 var s = state(a.getAttribute("data-rw")), n = +a.getAttribute("data-n"), c = s.w.length;
@@ -39,7 +40,7 @@ a.querySelector(".go").textContent = c >= n ? "Every episode watched ✓" : c + 
 var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
 if (rows.length) season();
 function season() {
-var S = d.body.getAttribute("data-s"), st = state(K), D = null;
+var S = d.body.getAttribute("data-s"), AIR = d.body.hasAttribute("data-air"), st = state(K), D = null;
 var codeOf = function (li) { return li.id.slice(2); };   // e-s01e04 -> s01e04
 var label = function (li) { return li.querySelector(".w>small").textContent.split(" · ")[0]; };   // "S1 E4"
 var on = function (li) { return st.w.indexOf(codeOf(li)) >= 0; };
@@ -73,16 +74,16 @@ li.querySelector(".tk").setAttribute("aria-pressed", w ? "true" : "false");
 li.classList.toggle("on", w); li.classList.toggle("nx", i === n);
 var hide = st.sh && !w && n >= 0 && i > n && !li.classList.contains("seen");
 li.classList.toggle("sh", hide); li.querySelector(".rv").hidden = !hide;
-var c = codeOf(li); if (D && st.q[c] !== undefined) { asked++; if (st.q[c] === D.e[i][12][2]) right++; }
-if (D) quiz(i);
+var c = codeOf(li); if (D && st.q[c] !== undefined) { if (D.e[i][12]) { asked++; if (st.q[c] === D.e[i][12][2]) right++; } }
+if (D && D.e[i]) quiz(i);
 });
-$("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? ". Season " + S + " done: badge earned." : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
+$("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? (AIR ? ". All caught up." : ". Season " + S + " done: badge earned.") : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
 $("meBar").style.width = (done / rows.length * 100).toFixed(1) + "%";
 sh.setAttribute("aria-pressed", st.sh ? "true" : "false");
 }
 function quiz(i) {
 var el = $("q" + i), t = D.e[i][12], c = codeOf(rows[i]), a = st.q[c], w = on(rows[i]), h = "";
-if (!el) return;
+if (!el || !t) return;
 var key = (w ? 1 : 0) + "|" + (a === undefined ? "" : a);
 if (el.getAttribute("data-k") === key) return;   // unchanged: keep the buttons (and the focus) as they are
 el.setAttribute("data-k", key);
@@ -99,17 +100,19 @@ el.querySelectorAll("button").forEach(function (b) {
 b.addEventListener("click", function () { st.q[c] = +b.getAttribute("data-a"); save(); paint(); var r = el.querySelector(".rqr"); if (r) { r.setAttribute("tabindex", "-1"); r.focus(); } });
 });
 }
+var fact = function (f) { return esc(f[0]) + ' <a href="' + esc(f[1]) + '">' + esc(f[2]) + " ↗</a>" + (f[3] ? ' <span class="tag">' + esc(f[3]) + "</span>" : ""); };
 function fill() {
 rows.forEach(function (li, i) {
-var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
+var e = D.e[i]; if (!e) return; var x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
 if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
 if (e[8]) h += '<a class="txt" href="' + esc(e[8][0]) + '" aria-label="' + esc(e[8][1]) + " recap of " + esc(name) + '">Recap ↗</a>';
 var k = [e[2] != null ? e[2] + "M viewers" + (e[6] ? ", " + esc(e[6]) : "") : ""].filter(Boolean);
 if (e[3]) k.push('WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>");
 h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
-var more = gi("h", "The setup", esc(e[11])) + (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
-(e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
-h += '<div class="rwx">' + more + '<div class="gx gx-q" id="q' + i + '"></div></div>';
+var more = (e[11] ? gi("h", "The setup", esc(e[11])) : "") + (e[7].length ? gi("f", "Fun fact", fact(e[7][0])) : "") +
+(e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
+(e[13] || e[7].length > 1 ? '<details class="rwtg rwdr"><summary>' + (e[13] ? "The drama, in full" : "More fun facts") + CV + "</summary>" + (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join("") + "</details>" : "");
+if (more || e[12]) h += '<div class="rwx">' + more + (e[12] ? '<div class="gx gx-q" id="q' + i + '"></div>' : "") + "</div>";
 x.innerHTML = h;
 });
 paint();
@@ -148,14 +151,14 @@ var ids = a.getAttribute("data-eps").split(" "), c = ids.filter(on).length, all 
 a.querySelector(".sn").textContent = ids.length + " episodes" + (c ? " · " + (all ? "all watched" : c + " watched") : "");
 a.classList.toggle("on", all); now.push(all);
 h += '<li class="' + (all ? "on" : "") + (all && had && !had[j] ? " new" : "") + '"><svg aria-hidden="true"><use href="#gi-b"/></svg><b>Season ' + D.s[j][0] + "</b><small>" +
-(all ? esc(D.s[j][2] || "Done") : c + " of " + ids.length) + "</small></li>";
+(all ? esc(D.s[j][3] ? "All caught up" : D.s[j][2] || "Done") : c + " of " + ids.length) + "</small></li>";
 });
 box.innerHTML = h; had = now;
 if (n >= 0) {
 var c = D.c[n], s = +c.slice(1, 3), a = $("nextT").querySelector("a");
 a.textContent = D.t[n]; a.href = "season-" + s + "/#e-" + c;
 $("nextS").textContent = lbl(c) + (D.r[n] ? " · Reunion" : "");
-$("nextA").querySelector(".pk").href = D.k[n]; $("nextH").innerHTML = gi("h", "The setup", esc(D.h[n]));
+$("nextA").querySelector(".pk").href = D.k[n]; $("nextH").innerHTML = D.h[n] ? gi("h", "The setup", esc(D.h[n])) : "";
 $("nextDone").hidden = false;
 } else {
 $("nextT").querySelector("a").textContent = "You've watched it all"; $("nextS").textContent = "Fill in the reunion ballot or take the quiz next.";
@@ -177,22 +180,43 @@ return c;
 function webSetup() {
 chapters = [].slice.call($("webC").querySelectorAll("button"));
 chapters.forEach(function (b, j) { b.addEventListener("click", function () { pick = j; web(j); }); });
-web(chapterFor(nextI()));
+all = allSeasons(); web(chapterFor(nextI()));
+}
+var all = null;
+function allSeasons() {
+var P = {}, L = {};
+D.w.forEach(function (c) {
+[2, 3].forEach(function (t) { c[t].forEach(function (p) {
+var k = p.slice().sort().join("|"), x = P[k] || (P[k] = { p: p, n: [0, 0], first: t });
+x.n[t - 2]++; if (t === 3) L[k] = 1;
+}); });
+});
+var fs = Object.keys(L).map(function (k) { return P[k]; }).sort(function (a, b) { return b.n[1] - a.n[1] || b.n[0] - a.n[0]; });
+return { f: fs, max: fs.length ? fs[0].n[1] : 1, turned: fs.filter(function (x) { return x.n[0]; }) };
+}
+function webAll(line) {
+var N = D.w.length, st = function (n) { return n + " of " + N + " stretches"; };
+var h = all.f.slice().reverse().map(function (x) { return line(x.p, "fd", 1.5 + 5 * x.n[1] / all.max); }).join("");
+var li = function (x) { return "<li><b>" + esc(x.p[0]) + " and " + esc(x.p[1]) + "</b> <small>" + st(x.n[1]) + (x.n[0] ? ", close in " + x.n[0] : "") + "</small></li>"; };
+$("webF").innerHTML = all.f.length ? '<h3 class="k">The longest feuds</h3><ol class="rwfl">' + all.f.slice(0, 6).map(li).join("") + "</ol>" +
+(all.turned.length ? '<p class="k">Close at one point and feuding at another: ' + all.turned.slice(0, 8).map(function (x) { return esc(x.p[0]) + " and " + esc(x.p[1]); }).join("; ") + "." + "</p>" : "") : "";
+return h;
 }
 function web(auto) {
 if (!D || !chapters.length) return;
-var j = pick >= 0 ? pick : auto, ch = D.w[j], names = [];
+var j = pick >= 0 ? pick : auto, every = j === D.w.length, ch = every ? ["All seasons", "", [], all.f.map(function (x) { return x.p; })] : D.w[j], names = [];
 D.w.forEach(function (c) { c[2].concat(c[3]).forEach(function (p) { p.forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); }); });
 chapters.forEach(function (b, k) { b.setAttribute("aria-pressed", k === j ? "true" : "false"); });
 var here = {}; ch[2].concat(ch[3]).forEach(function (p) { here[p[0]] = here[p[1]] = 1; });
 var W = 600, H = 400, cx = W / 2, cy = H / 2, R = 150, pos = {};
 names.forEach(function (x, k) { var a = -Math.PI / 2 + 2 * Math.PI * k / names.length; pos[x] = [cx + R * 1.45 * Math.cos(a), cy + R * Math.sin(a)]; });
-var line = function (p, cls) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; };
-var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join("");
+var line = function (p, cls, w) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"' + (w ? ' style="stroke-width:' + w.toFixed(1) + '"' : "") + "/>"; };
+var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + (every ? webAll(line) : ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join(""));
+if (!every) $("webF").innerHTML = "";
 names.forEach(function (x) { var p = pos[x], o = here[x]; h += '<g class="nd' + (o ? "" : " off") + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? 26 : -16)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
 $("web").innerHTML = h + "</svg>";
 var say = function (ps) { return ps.map(function (p) { return p[0] + " and " + p[1]; }).join(", "); };
-$("web").setAttribute("aria-label", ch[0] + ". Close: " + (say(ch[2]) || "nobody") + ". Feuding: " + (say(ch[3]) || "nobody") + ".");
+$("web").setAttribute("aria-label", ch[0] + (every ? "" : ". Close: " + (say(ch[2]) || "nobody")) + ". Feuding: " + (say(ch[3]) || "nobody") + ".");
 }
 function views() {
 var box = $("views"); if (!box) return;

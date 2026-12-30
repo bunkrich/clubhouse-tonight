@@ -159,6 +159,12 @@
         "minLength": 1
        }
       }
+     },
+     "filmed": {
+      "description": "When the season was filmed, with how we know.",
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 200
      }
     }
    }
@@ -262,6 +268,15 @@
        "by": {
         "type": "string",
         "minLength": 1
+       },
+       "tag": {
+        "description": "How sure it is, when the source doesn't simply state it.",
+        "enum": [
+         "inferred",
+         "says",
+         "conflict",
+         "unconfirmed"
+        ]
        }
       }
      },
@@ -272,7 +287,7 @@
      "with": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 6,
       "items": {
        "type": "string",
        "minLength": 3,
@@ -322,6 +337,51 @@
         "maximum": 2
        }
       }
+     },
+     "more": {
+      "description": "More fun facts, after the first.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text",
+        "url",
+        "by"
+       ],
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 20,
+         "maxLength": 240
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+        },
+        "by": {
+         "type": "string",
+         "minLength": 1
+        },
+        "tag": {
+         "description": "How sure it is, when the source doesn't simply state it.",
+         "enum": [
+          "inferred",
+          "says",
+          "conflict",
+          "unconfirmed"
+         ]
+        }
+       }
+      }
+     },
+     "drama": {
+      "description": "The episode's drama told in full, in our own words, from the sources the guide names.",
+      "type": "string",
+      "minLength": 60,
+      "maxLength": 700
      }
     }
    }
@@ -380,6 +440,33 @@
      },
      "left": {
       "type": "boolean"
+     },
+     "tag": {
+      "description": "How sure it is, when the source doesn't simply state it.",
+      "enum": [
+       "inferred",
+       "says",
+       "conflict",
+       "unconfirmed"
+      ]
+     },
+     "src": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "url",
+       "by"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+       },
+       "by": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
      }
     }
    }

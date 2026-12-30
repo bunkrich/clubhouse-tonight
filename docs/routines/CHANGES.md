@@ -245,3 +245,17 @@ the Saturday Dec 26 run would spend another.
 | Weekly BUILD AND SHIP (commit) | "Weekly deep dive YYYY-MM-DD: <what changed>" | Until Jan 1, 2027, the first line of every commit the run pushes to main (a log-only commit too) ends with ` [skip netlify]`; from Jan 1 the tag is left off | The freeze rule in CLAUDE.md. The run's changes go live with the next morning's daily refresh build, as CLAUDE.md says for every non-refresh commit. costlog.py still finds the run by the first line's start (`^Weekly deep dive`) |
 
 Nothing else changes: the daily refresh still builds, and the prefetch request commits already carry the tag.
+
+## The rewatch guides keep up with the seasons (RW, Dec 30, 2026)
+
+Brent, Dec 30, 2026: "This also needs to update like at the end of each season or something, or even as the episodes air or
+something." The build does the daily half with no routine change: `scripts/extras/rewatch.py` adds each aired episode to its
+guide from history.json, so it shows up with the morning refresh.
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Weekly 1 (files it may edit) | data.js, history.json, checked.json and its logs | also data/extras/editorial/rewatch-<key>.json, for Part E only | The notes, hooks and trivia live there |
+| Weekly Part E | (none) | Writes up each new episode, and finishes a season once it is over; `python3 scripts/extras/rewatch.py due` lists what is missing | A script can't write a note, a trivia question or a season's taglines |
+| Weekly report | (none) | One line on the guides, only when something was due | So Brent sees it |
+
+The daily routine and the scheduled-task prompts don't change.

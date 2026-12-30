@@ -374,15 +374,15 @@ function rewatch(o, R) {
     `<span><b>Season ${S.season} · ${S.year}</b><span class="sn">${S.episodes} episodes</span><small>${tx(S.cast.join(", "))}</small>${S.trips ? `<small>Trips: ${tx(S.trips)}</small>` : ""}</span><span class="go" aria-hidden="true">→</span></a></li>`).join("");
   const stamps = R.stamps.map(t => `<li class="card" data-eps="${t.eps.join(" ")}"><b>${tx(t.name)}</b><small>${tx(t.label)}</small></li>`).join("");
   const passport = R.stamps.length ? `<section class="band" aria-labelledby="h-pass"><div class="wrap"><h2 class="sec" id="h-pass">Trip passport</h2><p class="sub">Every cast trip, stamped once you've watched all of its episodes.</p>\n<ul class="rwst">${stamps}</ul></div></section>` : "";
-  const places = R.places.map(p => `<li><b>${tx(p.name)}</b> <small>${tx(p.labels.join(", "))}</small> <a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.maps)}">Map ↗</a></li>`).join("");
-  const viewers = R.views ? `<section class="band" aria-labelledby="h-view"><div class="wrap"><div class="card chart"><p class="k">Viewers per episode</p><h2 id="h-view">From ${R.views.first}M at the premiere to ${R.views.last}M at the end</h2><div class="rwsvg rwv" id="views"></div><p class="k" id="viewR" aria-live="polite">Peak: ${R.peak.m}M viewers, ${R.peak.label}. Point at a bar for its episode.</p></div></div></section>` : "";
+  const places = R.places.map(p => `<li><b>${tx(p.name)}</b> <small>${tx(p.labels.join(", "))}</small> <a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.maps)}">Map ↗</a>${p.src ? ` <a class="txt" href="${esc(p.src.url)}">${tx(p.src.by)} ↗</a>` : ""}${p.tag ? ` <span class="tag">${p.tag}</span>` : ""}</li>`).join("");
+  const viewers = R.views ? `<section class="band" aria-labelledby="h-view"><div class="wrap"><div class="card chart"><p class="k">Viewers per episode</p><h2 id="h-view">From ${R.views.first}M at the premiere to ${R.views.last}M ${R.airing ? "so far" : "at the end"}</h2><div class="rwsvg rwv" id="views"></div><p class="k" id="viewR" aria-live="polite">Peak: ${R.peak.m}M viewers, ${R.peak.label}. Point at a bar for its episode.</p></div></div></section>` : "";
   const trips = R.stamps.length ? (R.stamps.length > 1 ? `${tx(R.stamps[0].name.split(",")[0])} to ${tx(R.stamps[R.stamps.length - 1].name.split(",")[0])}` : tx(R.stamps[0].name)) : "No trips";
   return page.fill(tpl("rewatch.html"), Object.assign(rwShell(o, R, R.base.slice(1), `${R.abbr} Rewatch Guide: Every ${R.city} Episode, With a Checklist`,
     `Rewatch all ${E.length} episodes of ${R.show}: a season-by-season checklist with a spoiler shield, trivia for every episode, WWHL guests and viewers, every trip on a globe and the friendship web.`), {
     n: E.length, lede: tx(R.lede), first_href: first.href, first_title: tx(first.title), first_line: `${SE(first)} · ${esc(first.aired_fmt)}`, first_pk: esc(R.first_pk), play: PLAY,
     tiles: rwTile("Episodes", E.length, `${R.seasons.length} ${R.seasons.length === 1 ? "season" : "seasons"}, reunions included`) + rwTile("Watch time", `${Math.round(R.hours)} h`, "About 43 minutes each") +
       rwTile("Trips", R.stamps.length, trips) + (R.iconic_n ? rwTile("Iconic", R.iconic_n, "Bravo's own picks") : rwTile("Key episodes", R.key_n, "Our picks if you're short on time")),
-    seasons, fix: rwFix(R), passport, web_note: tx(R.web_note), chapters: R.web.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${tx(c)}</button>`).join(""),
+    seasons, fix: (R.airing ? `Season ${R.airing} is airing now: each new episode joins this guide the morning after it airs. ` : "") + rwFix(R), passport, web_note: tx(R.web_note), chapters: R.web.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${tx(c)}</button>`).join(""),
     viewers, places, more: rwMore(R), peacock: esc(R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
     pod: R.podcast ? `<a class="btn" href="${esc(R.podcast.url)}">${tx(R.podcast.label || "After-show podcast")} ↗</a>` : "", web: "",
   })).replace("{{pod_note}}", "") + "";
@@ -391,19 +391,19 @@ function rewatchSeason(o, R, S, i) {
   const mine = R.episodes.filter(e => e.s === S.season);
   /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
   const row = e => `<li id="e-${e.code}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
-    `<div class="w"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : e.key ? ' <span class="tag key">Key</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small>` +
-    `<p>${tx(e.note)}</p>${e.iconic ? `<p class="iw">${tx(e.iconic)}</p>` : ""}</div></li>`;
+    `<div class="w"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : e.key ? ' <span class="tag key">Key</span>' : e.auto ? ' <span class="tag key">New</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small>` +
+    `<p>${e.note ? tx(e.note) : "Just aired. Our note is on its way."}</p>${e.iconic ? `<p class="iw">${tx(e.iconic)}</p>` : ""}</div></li>`;
   const prev = R.seasons[i - 1], next = R.seasons[i + 1];
   const nav = (prev ? `<a class="btn" href="${prev.href}">← Season ${prev.season}</a>` : "") + (next ? `<a class="btn p" href="${next.href}">Season ${next.season} →</a>` : `<a class="btn p" href="${R.base}party/">Done? The reunion ballot →</a>`);
   return page.fill(tpl("rewatch-season.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}season-${S.season}/`, `${R.abbr} Season ${S.season} Rewatch: Every Episode (${S.year})`,
     `Every episode of ${R.show} Season ${S.season} (${S.aired}): what happens, trivia, the WWHL guests that night, viewers and a Peacock link, with a spoiler shield.`), {
-    s: S.season, aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), cast: tx(S.cast.join(", ")), friends: S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : "",
-    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small></li>`).join("")}</ul></details>` : ""), rows: mine.map(row).join(""), fix: rwFix(R, S.season), nav,
+    s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), cast: tx(S.cast.join(", ") || "to come"), friends: S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : "",
+    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.filmed ? `<p class="k">Filmed: ${tx(S.filmed)}</p>` : "") + (S.airing ? `<p class="k">Airing now: each new episode joins this page the morning after it airs.</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small></li>`).join("")}</ul></details>` : ""), rows: mine.map(row).join(""), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }
 function rewatchCast(o, R) {
-  const sh = R.seasons.map(S => `<th scope="col">S${S.season}</th>`).join("");
+  const sh = R.seasons.slice(0, R.table).map(S => `<th scope="col">S${S.season}</th>`).join("");
   const RL = { m: '<i class="m" aria-hidden="true"></i>', f: '<i class="f" aria-hidden="true"></i>', g: '<i class="g" aria-hidden="true"></i>', "-": "" };   // drawn by CSS: a glyph like ◐ is missing from many fonts
   const tl = R.timeline.map(t => `<tr><th scope="row">${tx(t.name)}</th>${[...t.roles].map(r => `<td>${RL[r]}<span class="sr">${{ m: "Housewife", f: "Friend", g: "Guest", "-": "Not in it" }[r]}</span></td>`).join("")}</tr>`).join("");
   const now = R.now.map(n => `<div class="card box"><p class="lab">${tx(n.years)}</p><h3>${tx(n.name)}</h3><p>${tx(n.text)}</p><p class="srcs"><a href="${esc(n.source.url)}">${tx(n.source.label)}</a></p></div>`).join("");

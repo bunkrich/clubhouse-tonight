@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "extras"))
 import bundle  # noqa: E402  (main's: joins data/extras/ into what each page shows)
+import rewatch as guides  # noqa: E402  (the rewatch guides' data, with every episode that has aired since they were written)
 import plan  # noqa: E402  (main's: the planner's math, and the order the franchises are watched in)
 
 WATCH = "extras/watch/index.html"
@@ -47,23 +48,7 @@ HOLIDAYS = "extras/watch/holidays/index.html"   # every holiday but Christmas (D
 REWATCH_INDEX = "extras/rewatch/index.html"
 
 
-def rewatch_keys():
-    """Every franchise with a rewatch guide, in franchises.json's order."""
-    have = {f[len("rewatch-"):-5] for f in os.listdir(os.path.join(ROOT, "data", "extras", "editorial")) if f.startswith("rewatch-") and f.endswith(".json")}
-    return [k for k in franchise_keys() if k in have]
-
-
-def rewatch_doc(key="rhod"):
-    with open(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{key}.json"), encoding="utf-8") as f:
-        return json.load(f)
-
-
-def rewatch_pages(key, doc=None):
-    """A guide's pages: the hub, one per season, the cast, the party and (when it has one) the tour."""
-    doc = doc or rewatch_doc(key)
-    b = f"extras/rewatch/{key}/"
-    return ([b + "index.html"] + [f"{b}season-{s['season']}/index.html" for s in doc["seasons"]] + [b + "cast/index.html", b + "party/index.html"]
-            + ([b + "tour/index.html"] if doc.get("tour") else []))
+rewatch_keys, rewatch_doc, rewatch_pages = guides.keys, guides.load, guides.pages   # scripts/extras/rewatch.py
 
 
 def rewatch_data_files(key, doc=None):
@@ -434,6 +419,11 @@ def _span(se, ids):
     return out
 
 
+# How sure a fun fact or a place is, when its source doesn't simply state it (the Beverly Hills Season 1 page's badges,
+# in every guide since Dec 30, 2026). No tag: the linked source states it.
+TAGS = {"inferred": "Our deduction", "says": "A cast member's claim", "conflict": "Sources disagree", "unconfirmed": "Unconfirmed"}
+
+
 def code(eid):
     return eid.split("-")[-1]   # rhod-s01e04 -> s01e04
 
@@ -443,6 +433,7 @@ def rewatch(data, key="rhod", doc=None):
     our note, its iconic flag (editorial/iconic.json, confirmed only) and its links; the seasons, the cast, the people,
     the facts, the dictionary, the party and the tour. One model for all of the guide's pages."""
     doc = doc or rewatch_doc(key)
+    tvs, live = doc["tv"], doc["airing"]
     fr = _franchise(key)
     base = f"/extras/rewatch/{key}/"
     fix = {f["id"]: f for f in doc["airedFix"]}
@@ -450,10 +441,10 @@ def rewatch(data, key="rhod", doc=None):
     places = {p["key"]: p for p in doc["places"]}
     eps = []
     for x in doc["episodes"]:
-        tv = data["episodes"][x["id"]]
+        tv = tvs[x["id"]]
         aired = fix[x["id"]]["aired"] if x["id"] in fix else tv["aired"]
         eps.append({"id": x["id"], "code": code(x["id"]), "s": tv["season"], "e": tv["number"], "title": tv["title"], "aired": aired, "aired_fmt": med_date(aired),
-                    "reunion": tv["type"] == "reunion", "note": x["note"], "key": x["key"], "iconic": ic.get(x["id"], ""),
+                    "reunion": tv["type"] == "reunion", "note": x["note"], "auto": bool(x.get("auto")), "key": x["key"], "iconic": ic.get(x["id"], ""),
                     "places": [places[k]["name"] for k in x["places"]], "href": f"{base}season-{tv['season']}/#e-{code(x['id'])}"})
     se = {e["id"]: (e["s"], e["e"], e["reunion"]) for e in eps}
     seasons = []
@@ -461,13 +452,13 @@ def rewatch(data, key="rhod", doc=None):
         mine = [e for e in eps if e["s"] == s["season"]]
         seasons.append(dict(s, episodes=len(mine), hours=round(len(mine) * 43 / 60, 1), year=mine[0]["aired"][:4], first=mine[0]["code"],
                             href=f"{base}season-{s['season']}/", ids=[e["code"] for e in mine], keys=sum(1 for e in mine if e["key"]),
-                            iconic=sum(1 for e in mine if e["iconic"])))
+                            iconic=sum(1 for e in mine if e["iconic"]), airing=s["season"] in live))
     known = [(e["viewersM"], i) for i, e in enumerate(doc["episodes"]) if e.get("viewersM") is not None]
     top = max(known)[1] if known else None
     at = {p["key"]: [x["id"] for x in doc["episodes"] if p["key"] in x["places"]] for p in doc["places"]}
     stamps = [{"key": p["key"], "name": p["name"], "eps": [code(i) for i in at[p["key"]]], "label": "; ".join(_span(se, at[p["key"]]))}
               for p in doc["places"] if p["area"] != "home" and any(not se[i][2] for i in at[p["key"]])]   # a reunion taping isn't a trip
-    plist = [{"name": p["name"], "maps": p["maps"], "labels": _span(se, at[p["key"]]) if not p.get("home") else ["every season"]} for p in doc["places"]]
+    plist = [{"name": p["name"], "maps": p["maps"], "src": p.get("src"), "tag": TAGS.get(p.get("tag"), ""), "labels": _span(se, at[p["key"]]) if not p.get("home") else ["every season"]} for p in doc["places"]]
     cast = list(dict.fromkeys(c for s_ in doc["seasons"] for c in s_["cast"]))   # every Housewife, in the order she joined
     ep_link = lambda i: {"href": eps[[e["id"] for e in eps].index(i)]["href"], "label": f"S{se[i][0]} " + ("Reunion" if se[i][2] else f"E{se[i][1]}")}
     tour = doc.get("tour")
@@ -480,10 +471,10 @@ def rewatch(data, key="rhod", doc=None):
             "episodes": eps, "seasons": seasons, "hours": round(len(eps) * 43 / 60, 1), "peacock": doc["peacock"], "podcast": doc.get("podcast"),
             "fixes": [dict(f, aired_fmt=med_date(f["aired"]), label=f"S{se[f['id']][0]} E{se[f['id']][1]}") for f in doc["airedFix"]], "now": doc["now"], "facts": doc["facts"],
             "dictionary": [dict(d, links=[ep_link(i) for i in d["eps"]]) for d in doc["dictionary"]],
-            "timeline": doc["timeline"], "sources": doc["sources"], "tour": tour, "tvmaze": doc["tvmaze"], "wiki": doc["wiki"],
+            "timeline": doc["timeline"], "airing": live[-1] if live else 0, "table": len(doc["timeline"][0]["roles"]), "sources": doc["sources"], "tour": tour, "tvmaze": doc["tvmaze"], "wiki": doc["wiki"],
             "bingo": doc["bingo"], "ballot": doc["ballot"], "quiz": doc["quiz"], "web_note": doc["web"]["note"], "lede": doc["lede"],
             "peak": {"m": doc["episodes"][top]["viewersM"], "label": f"S{eps[top]['s']} E{eps[top]['e']}"} if top is not None else None,
-            "stamps": stamps, "places": plist, "cast": cast, "web": [c["label"] for c in doc["web"]["chapters"]],
+            "stamps": stamps, "places": plist, "cast": cast, "web": [c["label"] for c in doc["web"]["chapters"]] + (["All seasons" if len(doc["seasons"]) > 1 else "The whole season"] if len(doc["web"]["chapters"]) > 1 else []),
             "views": {"first": first_with[0]["viewersM"], "last": first_with[-1]["viewersM"]} if first_with else None,
             "first": eps[0], "first_pk": doc["episodes"][0]["peacock"], "checked_fmt": med_date(doc["checked"]),
             "wwhl": sum(1 for e in doc["episodes"] if "wwhl" in e), "iconic_n": sum(1 for e in eps if e["iconic"]), "key_n": sum(1 for e in eps if e["key"])}
@@ -515,28 +506,27 @@ def rewatch_data(key="rhod", doc=None):
     viewers, Peacock link, hook and places, the seasons ([number, episodes, badge]), the places, the friendship web
     and where the globe starts. extras/data/rewatch-<key>-s<N>.json, for a season page, per episode in the page's
     order: [peacock, podcast or "", viewers in millions or null, WWHL guests or "", WWHL link or "", place keys,
-    viewer rank or "", fun fact as [text, link, outlet] or 0, recap as [link, outlet] or 0, who else is in it or "",
-    moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one]].
+    viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
+    moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or ""].
     Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc(key)
     rank = rewatch_rank(doc)
     E = doc["episodes"]
-    with open(os.path.join(ROOT, "data", "extras", "episodes", f"{key}.json"), encoding="utf-8") as f:
-        tv = {e["id"]: e for e in json.load(f)["episodes"]}
+    tv = doc["tv"]
     out = {f"extras/data/rewatch-{key}.json": {
         "c": [code(e["id"]) for e in E], "t": [tv[e["id"]]["title"] for e in E], "r": [1 if tv[e["id"]]["type"] == "reunion" else 0 for e in E], "v": [e.get("viewersM") for e in E], "k": [e["peacock"] for e in E],
         "h": [e["hook"] for e in E], "l": [e["places"] for e in E],
-        "s": [[s["season"], sum(1 for e in E if int(e["id"][-5:-3]) == s["season"]), s["badge"]] for s in doc["seasons"]],
+        "s": [[s["season"], sum(1 for e in E if int(e["id"][-5:-3]) == s["season"]), s["badge"], 1 if s["season"] in doc["airing"] else 0] for s in doc["seasons"]],
         "p": {p["key"]: [p["name"], p["lat"], p["lng"], p["area"], p["note"], p["maps"], 1 if p.get("home") else 0, 1 if p.get("left") else 0] for p in doc["places"]},
         "w": [[c["label"], code(c["from"]), c["close"], c["feud"]] for c in doc["web"]["chapters"]],
         "g": doc["globe"]}}
-    fact = lambda e: [e["fact"]["text"], e["fact"]["url"], e["fact"]["by"]] if "fact" in e else 0
+    facts = lambda e: [[f["text"], f["url"], f["by"]] + ([TAGS[f["tag"]]] if f.get("tag") else []) for f in ([e["fact"]] if "fact" in e else []) + e.get("more", [])]
     for s in doc["seasons"]:
         mine = [(i, e) for i, e in enumerate(E) if int(e["id"][-5:-3]) == s["season"]]
         out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"e": [
             [e["peacock"], e.get("podcast", ""), e.get("viewersM"), e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
-             rank[i], fact(e), [e["recap"], outlet(e["recap"])] if e.get("recap") else 0, "; ".join(e.get("with", [])), e.get("watch", ""),
-             e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]]] for i, e in mine]}
+             rank[i], facts(e), [e["recap"], outlet(e["recap"])] if e.get("recap") else 0, "; ".join(e.get("with", [])), e.get("watch", ""),
+             e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", "")] for i, e in mine]}
     return out
 
 
@@ -545,7 +535,7 @@ def rewatch_index(data):
     out = []
     for k in rewatch_keys():
         doc, fr = rewatch_doc(k), _franchise(k)
-        eps = [data["episodes"][e["id"]] for e in doc["episodes"]]
+        eps = [doc["tv"][e["id"]] for e in doc["episodes"]]
         out.append({"key": k, "city": doc.get("city", fr["short"]), "show": fr["name"], "episodes": len(eps), "seasons": len(doc["seasons"]),
                     "years": f"{eps[0]['aired'][:4]}–{eps[-1]['aired'][:4]}" if eps[0]["aired"][:4] != eps[-1]["aired"][:4] else eps[0]["aired"][:4],
                     "hours": round(len(eps) * 43 / 60), "card": doc["card"], "codes": [code(e["id"]) for e in doc["episodes"]][:0]})

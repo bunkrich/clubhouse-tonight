@@ -329,6 +329,9 @@ def validate(data_dir=None):
             errs.append(f"{rrel}: its franchise is {fk!r}, so the file is editorial/rewatch-{fk}.json")
         mine = sorted(i for i, e in episodes.items() if e["franchise"] == fk and e["type"] in ("episode", "reunion"))
         ids = [e["id"] for e in rdoc["episodes"]]
+        # A season still airing: an episode that aired after the guide was checked (or hasn't aired) may be missing. The
+        # page adds it by itself the morning after it airs (rewatch.py), and the weekly deep dive writes its notes.
+        mine = [i for i in mine if i in ids or (episodes[i]["aired"] or "9999") <= rdoc["checked"]]
         if ids != mine:
             errs.append(f"{rrel}: episodes must be every {fk} episode once, in order ({len(ids)} listed, {len(mine)} in episodes/{fk}.json)"
                         + (f"; missing {sorted(set(mine) - set(ids))[:5]}" if set(mine) - set(ids) else "") + (f"; not in it {sorted(set(ids) - set(mine))[:5]}" if set(ids) - set(mine) else ""))
@@ -338,6 +341,8 @@ def validate(data_dir=None):
         if sum(1 for p in rdoc["places"] if p.get("home")) != 1:
             errs.append(f"{rrel}: exactly one place is home (the globe's home pin)")
         for pl in rdoc["places"]:
+            if pl.get("src") and OUTLETS.get(pl["src"]["url"].split("/")[2]) != pl["src"]["by"]:
+                errs.append(f"{rrel}: place {pl['key']}: its source says {pl['src']['by']}, but its link goes to {pl['src']['url'].split('/')[2]}")
             if RESIDENCE.search(re.sub(r"^House of ", "", pl["name"])):   # "House of Blues" is a venue
                 errs.append(f"{rrel}: place {pl['key']}: {pl['name']!r} looks like a private home")
         seasons_n = [s["season"] for s in rdoc["seasons"]]
@@ -376,6 +381,11 @@ def validate(data_dir=None):
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
             f = e.get("fact")
+            if e.get("more") and not f:
+                errs.append(f"{rrel}: {e['id']}: its first fun fact goes in fact, the others in more")
+            for g in e.get("more", []):
+                if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
+                    errs.append(f"{rrel}: {e['id']}: a fact says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
             if f and OUTLETS.get(f["url"].split("/")[2]) != f["by"]:
                 errs.append(f"{rrel}: {e['id']}: the fact says it is from {f['by']}, but its link goes to {f['url'].split('/')[2]}")
             if e.get("recap") and e["recap"].split("/")[2] not in OUTLETS:

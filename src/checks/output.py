@@ -21,6 +21,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 from . import day_one
 from . import dom
@@ -1032,19 +1033,9 @@ EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec
 def _rewatch_pages():
     """The rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30): /extras/rewatch/, then each guide's hub,
     one page per season, its cast and party pages and, when it has one, its tour, in franchises.json's order."""
-    ed = os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "extras")
-    with open(os.path.join(ed, "franchises.json"), encoding="utf-8") as f:
-        order = [x["key"] for x in json.load(f)["franchises"]]
-    out = ["extras/rewatch/index.html"]
-    for k in order:
-        p = os.path.join(ed, "editorial", f"rewatch-{k}.json")
-        if not os.path.exists(p):
-            continue
-        with open(p, encoding="utf-8") as f:
-            doc = json.load(f)
-        b = f"extras/rewatch/{k}/"
-        out += [b + "index.html"] + [f"{b}season-{s['season']}/index.html" for s in doc["seasons"]] + [b + "cast/index.html", b + "party/index.html"] + ([b + "tour/index.html"] if doc.get("tour") else [])
-    return out
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts", "extras"))
+    import rewatch   # a season that starts airing gets its page from here too, before anyone has written it up
+    return ["extras/rewatch/index.html"] + [p for k in rewatch.keys() for p in rewatch.pages(k)]
 
 
 EXTRAS_REWATCH = _rewatch_pages()
