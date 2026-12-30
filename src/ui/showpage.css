@@ -119,4 +119,5 @@ details[open]>summary .plus{transform:rotate(45deg)}
 
 /* the other shows' pages */
 .showpg .more h2.sec{font-size:22px;letter-spacing:-.03em;line-height:1.15}
-
+/* a season with no date yet (Dec 30, 2026): the first line of "What We Know" and of "Past Premieres" starts at the card's padding */
+.blk>.pad>[data-facts=item]:first-child>p:first-child,.blk>.pad>.kv:first-child{margin-top:0}
