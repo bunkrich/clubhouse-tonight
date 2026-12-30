@@ -1,0 +1,1520 @@
+{
+ "about": "Hand-owned: the Dubai rewatch guide (/extras/rewatch/rhodubai/). Notes, picks, hooks and trivia are our own words from each episode's TVmaze summary and the sources named here. Titles and air dates come from episodes/rhodubai.json (TVmaze). Viewers: Wikipedia, where published. Places: towns and public venues only, never a home.",
+ "franchise": "rhodubai",
+ "checked": "2026-12-30",
+ "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112",
+ "tvmaze": "https://www.tvmaze.com/shows/61377/the-real-housewives-of-dubai",
+ "wiki": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dubai",
+ "lede": "Two seasons of couture, camels and one very important goat.",
+ "card": "Two seasons, a live goat at Thanksgiving and one voice note.",
+ "globe": [
+  55.2,
+  25.2,
+  8
+ ],
+ "city": "Dubai",
+ "airedFix": [],
+ "seasons": [
+  {
+   "season": 1,
+   "aired": "Jun 1 to Sep 7, 2022",
+   "cast": [
+    "Chanel Ayan",
+    "Sara Al Madani",
+    "Caroline Brooks",
+    "Lesa Milan",
+    "Nina Ali",
+    "Caroline Stanbury"
+   ],
+   "new": [],
+   "friends": [
+    "Phaedra Parks (guest)"
+   ],
+   "trips": "Nurai Island, Abu Dhabi (E10 to E11), Ras Al Khaimah (E12).",
+   "badge": "The Golden Goat",
+   "taglines": [
+    [
+     "Chanel Ayan",
+     "They don't hate me because I'm beautiful, they hate me because I am basic."
+    ],
+    [
+     "Sara Al Madani",
+     "A woman should be what she wants - who and what she wants."
+    ],
+    [
+     "Caroline Brooks",
+     "The desert is ruthless, but nothing is more savage than me."
+    ],
+    [
+     "Lesa Milan",
+     "The only thing you can take from me, are notes."
+    ],
+    [
+     "Nina Ali",
+     "If you think money can't buy you happiness, you clearly haven't been to Dubai."
+    ],
+    [
+     "Caroline Stanbury",
+     "In the city of gold, nothing shines brighter than me."
+    ]
+   ]
+  },
+  {
+   "season": 2,
+   "aired": "Jun 2 to Sep 17, 2024",
+   "cast": [
+    "Chanel Ayan",
+    "Sara Al Madani",
+    "Taleen Marie",
+    "Caroline Brooks",
+    "Lesa Milan",
+    "Caroline Stanbury"
+   ],
+   "new": [
+    "Taleen Marie"
+   ],
+   "friends": [
+    "Saba Yussouf"
+   ],
+   "trips": "Bali (E8 to E10).",
+   "badge": "Voice Note Survivor",
+   "taglines": [
+    [
+     "Caroline Stanbury",
+     "The only thing old about me, darling, is my money."
+    ],
+    [
+     "Sara Al Madani",
+     "In the land of excess, I find my riches within."
+    ],
+    [
+     "Taleen Marie",
+     "Take it from me: if you know how to stay chill, you will never get burned."
+    ],
+    [
+     "Caroline Brooks",
+     "I may be building glass houses, but you'll never see me crack."
+    ],
+    [
+     "Lesa Milan",
+     "The desert might be hot, but I always find the shade."
+    ],
+    [
+     "Chanel Ayan",
+     "If you're jealous of me, that's OK honey, I would be jealous too."
+    ]
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "id": "rhodubai-s01e01",
+   "note": "Stanbury celebrates her engagement on a yacht, Brooks lets slip that Ayan wasn't invited, and it all boils over at Nina's dinner under the new moon.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.77,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/sand-dunes-and-donts-episode-1/dd27aa36-496e-32c3-a016-f0a6104438cf",
+   "fact": {
+    "text": "The breakout star was a puppy. Coco peed on the bed, Stanbury and Sergio kept drinking their smoothies, and she later said they changed the sheets \"eventually.\"",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodubai-is-caroline-stanburys-dog-coco-the-breakout-star-of-rhodubai-season-1",
+    "by": "Bravo"
+   },
+   "hook": "A yacht party, a rooftop dinner and one name left off the list.",
+   "trivia": {
+    "q": "Who finds out she wasn't invited to the yacht party?",
+    "a": [
+     "Lesa",
+     "Nina",
+     "Ayan"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s01e02",
+   "note": "Lesa and Nina put on an American Thanksgiving in the desert. Ayan questions Nina's loyalty, then arrives at Lesa's with a gift that walks in by itself.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.66,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/the-g.o.a.t-episode-2/5d8970a3-2275-3306-abac-d020fbdbd9fc",
+   "wwhl": {
+    "guests": "Chanel Ayan, Crystal Kung Minkoff",
+    "cast": [
+     "Chanel Ayan"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2342559/watch-what-happens-live-19x95-chanel-ayan-crystal-kung-minkoff"
+   },
+   "fact": {
+    "text": "Ayan explained that a goat is a gift of real value in Kenyan culture. That night on Watch What Happens Live she added that it wandered off and Lesa had to find it.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-dubai/style-living/chanel-ayan-explains-why-she-brought-lesa-milan-a-goat",
+    "by": "Bravo"
+   },
+   "hook": "Thanksgiving in the desert, and a guest who brings something unforgettable.",
+   "trivia": {
+    "q": "What does Ayan bring to Lesa's Thanksgiving dinner?",
+    "a": [
+     "A camel ride",
+     "A live goat",
+     "A gold cake"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s01e03",
+   "note": "Fashion Week comes to Dubai and Lesa has the biggest night of her career. Ayan and Brooks pick over their fight, and Stanbury frets about Sergio's baby fever.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.64,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/lemons-into-lemonade-episode-3/8263bc4d-96a3-3081-90c4-9b36df116a52",
+   "fact": {
+    "text": "Lesa's label already had a famous client. Beyoncé wore a white Mina Roe dress to her 2017 baby shower, and the brand's website crashed.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-dubai/style-living/beyonce-wears-mina-roe-by-lesa-milan-for-2017-baby-shower",
+    "by": "Bravo"
+   },
+   "hook": "It's Fashion Week, and the designers aren't the only ones putting on a show.",
+   "trivia": {
+    "q": "Which event does Lesa show her designs at?",
+    "a": [
+     "Dubai Fashion Week",
+     "Paris Fashion Week",
+     "A charity gala"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s01e04",
+   "note": "Stanbury and Sergio hit a wall over having kids. Brooks gets moving on her spa, and the whole group is back in one room when Sergio laughs with the wrong people.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.66,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/desert-detente-episode-4/4fef8f7b-4c6c-312c-a2c9-8fa8817be4f1",
+   "wwhl": {
+    "guests": "Caroline Stanbury, Dorit Kemsley",
+    "cast": [
+     "Caroline Stanbury"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2351770/watch-what-happens-live-19x105-caroline-stanbury-dorit-kemsley"
+   },
+   "hook": "Everyone's together again for the first time since that dinner. Sergio is in a good mood.",
+   "trivia": {
+    "q": "What do Stanbury and Sergio disagree about?",
+    "a": [
+     "The wedding budget",
+     "Moving to Spain",
+     "Having children"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s01e05",
+   "note": "Stanbury and Ayan start to patch things up. Phaedra Parks visits Brooks, a ski suit starts a war with Lesa, and Ayan's birthday turns on a seating plan.",
+   "key": true,
+   "places": [
+    "ski"
+   ],
+   "viewersM": 0.5,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/piping-tea-with-a-hint-of-peach-episode-5/f5f93b73-f52b-369a-bcba-69d4cd5acfae",
+   "fact": {
+    "text": "Phaedra wasn't just passing through. She said Brooks was helping her look for a home in Dubai, and that their families are good friends.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodubai-phaedra-parks-appearance-explained",
+    "by": "Bravo"
+   },
+   "with": [
+    "Phaedra Parks (Atlanta)"
+   ],
+   "hook": "A familiar peach lands in Dubai, and a ski outfit causes more trouble than it should.",
+   "trivia": {
+    "q": "Which Atlanta Housewife visits Brooks?",
+    "a": [
+     "Kandi Burruss",
+     "Phaedra Parks",
+     "Porsha Williams"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s01e06",
+   "note": "High tea clears the air between Stanbury and Lesa, for now. Brooks throws a pool party where Ayan goes after Nina, and Sara gives advice nobody ordered.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.58,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/dinner-on-the-rocks-episode-6/1e85d934-4759-3283-a88b-21cade28954b",
+   "wwhl": {
+    "guests": "Nina Ali, Caroline Brooks",
+    "cast": [
+     "Caroline Brooks",
+     "Nina Ali"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2361547/watch-what-happens-live-19x115-nina-ali-caroline-brooks"
+   },
+   "hook": "High tea, then a pool party. Only one of them stays civilized.",
+   "trivia": {
+    "q": "What do Stanbury and Lesa share while they clear the air?",
+    "a": [
+     "High tea",
+     "A spa day",
+     "A desert drive"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s01e07",
+   "note": "Sergio's parents meet Stanbury's for the first time, Nina worries about her father, and Ayan arrives at the engagement party in white lace and a cape.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.53,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/meet-the-carrallos-episode-7/ae74b8d5-dd0a-331a-a32e-8e4f902d802b",
+   "wwhl": {
+    "guests": "Sutton Stracke, Lesa Milan",
+    "cast": [
+     "Lesa Milan"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2365357/watch-what-happens-live-19x120-sutton-stracke-lesa-milan"
+   },
+   "fact": {
+    "text": "Ayan's lace bodysuit and cape were by Amato Couture. Stanbury called her the \"rudest wedding guest ever\"; Ayan said the invitation told her to wear white.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-dubai/style-living/chanel-ayan-defends-amato-couture-wedding-dress",
+    "by": "Bravo"
+   },
+   "hook": "Two families meet for the first time, and one guest dresses for the occasion.",
+   "trivia": {
+    "q": "What color is Ayan's outfit at the engagement party?",
+    "a": [
+     "Gold",
+     "Red",
+     "White"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s01e08",
+   "note": "Sara and Brooks blow up a desert party, then Stanbury and Sergio get their wedding. Brooks' mother visits and old family history comes with her.",
+   "key": true,
+   "places": [
+    "raf"
+   ],
+   "viewersM": 0.62,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/drama-in-the-sandbox-episode-8/6982cf48-b416-3fc4-a385-f683b44578ef",
+   "wwhl": {
+    "guests": "Caroline Stanbury, Brandi Glanville",
+    "cast": [
+     "Caroline Stanbury"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2367490/watch-what-happens-live-19x125-caroline-stanbury-brandi-glanville"
+   },
+   "fact": {
+    "text": "The wedding was December 18, 2021, seven months before it aired. Stanbury wore two gowns by the Greek designer Celia Kritharioti, plus a third the night before.",
+    "url": "https://www.bravotv.com/ladies-of-london/style-living/caroline-stanbury-marries-sergio-carrallo-see-her-wedding-dresses",
+    "by": "Bravo"
+   },
+   "hook": "A party in the sand, and then a wedding. Who's on speaking terms by the time of the vows?",
+   "trivia": {
+    "q": "Who gets married in this episode?",
+    "a": [
+     "Lesa and Rich",
+     "Stanbury and Sergio",
+     "Sara and Akin"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s01e09",
+   "note": "The newlyweds glow while Brooks feels judged by Sara. Ayan and Nina try to referee and make it worse, and Lesa settles things with a dancehall battle.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.64,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/dancehall-it-out-episode-9/78934236-1461-3963-b5ad-c5cf7f070d05",
+   "hook": "Lesa has a Jamaican solution to the group's problems: a dance battle.",
+   "trivia": {
+    "q": "What kind of dance battle does Lesa throw?",
+    "a": [
+     "Salsa",
+     "Dancehall",
+     "Ballroom"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s01e10",
+   "note": "Stanbury leaves her new husband behind and takes the women to a private island, where Never Have I Ever and Two Truths and a Lie do their work.",
+   "key": true,
+   "places": [
+    "nurai"
+   ],
+   "viewersM": 0.48,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/girls-trippin-episode-10/eede1878-caa8-39df-bf4f-e40207c64543",
+   "hook": "A private island, party games and no husbands. What could go wrong?",
+   "trivia": {
+    "q": "Which island does Stanbury take the group to?",
+    "a": [
+     "Bluewaters Island",
+     "Yas Island",
+     "Nurai Island"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s01e11",
+   "note": "The island weekend ends with Ayan and Stanbury strained and Lesa pressing Nina about where she stands. Then Ayan tells the group what was done to her as a child.",
+   "key": true,
+   "places": [
+    "nurai"
+   ],
+   "viewersM": 0.5,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/salty-waters-episode-11/1457934f-bbb2-39de-a829-20280c4fc717",
+   "hook": "The last day on the island gets serious. This one has a hard story in it, told with courage.",
+   "trivia": {
+    "q": "Who opens up about a painful childhood on the island?",
+    "a": [
+     "Sara",
+     "Brooks",
+     "Ayan"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s01e12",
+   "note": "Lesa and Ayan hold a send-off for a loved one with four legs, then Sara takes everyone north to Ras Al Khaimah for desert, culture and one more round.",
+   "key": false,
+   "places": [
+    "rak"
+   ],
+   "viewersM": 0.48,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/du-bye-girl-episode-12/734506ff-362a-3c5d-9dd3-cf0a6a438001",
+   "fact": {
+    "text": "The loved one is the goat. Lesa and Ayan gathered to remember the Thanksgiving gift that had become the Hall family's pet.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodubai-season-1-finale-cast-updates",
+    "by": "Bravo"
+   },
+   "with": [
+    "Lystra Adams (Cheshire)"
+   ],
+   "hook": "A goodbye, a desert trip north and the end of the first season.",
+   "trivia": {
+    "q": "Who plans the trip to Ras Al Khaimah?",
+    "a": [
+     "Sara",
+     "Nina",
+     "Stanbury"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s01e13",
+   "note": "The first Dubai reunion. The cast takes on myths about the city, and Stanbury says Lesa copied her designs and brings a Book of Lies to prove it.",
+   "key": true,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.55,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/reunion-part-1-episode-13/3aca6c3c-5039-3bb8-a4b2-3f4bda766c48",
+   "fact": {
+    "text": "That's real sand on the set. Andy Cohen's car never showed up that morning, so he came to the first Dubai reunion by taxi.",
+    "url": "https://www.bravotv.com/the-daily-dish/the-real-housewives-of-dubai-reunion-previewed-by-andy-cohen",
+    "by": "Bravo"
+   },
+   "hook": "New York, real sand on the set and one woman with a binder.",
+   "trivia": {
+    "q": "What does Stanbury bring to the reunion?",
+    "a": [
+     "A Book of Lies",
+     "A wedding album",
+     "A goat"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s01e14",
+   "note": "Stanbury and Lesa keep swinging. Ayan talks more about her childhood, and the women swap gifts that say what they really think.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.66,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/1/episodes/reunion-part-2-episode-14/5f18820c-f5db-3e3b-8fd7-74529feb9e30",
+   "fact": {
+    "text": "Phaedra Parks got a cameo without leaving home: she called in on FaceTime during the lunch break to give Brooks a pep talk.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodubai-season-1-reunion-recap-phaedra-parks-cameo-explained",
+    "by": "Bravo"
+   },
+   "hook": "The women exchange gifts. Not all of them are kind.",
+   "trivia": {
+    "q": "What do the women give each other at the reunion?",
+    "a": [
+     "Voice notes",
+     "Gifts",
+     "Letters"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e01",
+   "note": "Stanbury and Sergio's building work tests the marriage, Brooks introduces her old friend Taleen, and Lesa's brunch turns into a hearing about who said what.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.4,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/the-v.v.i.p-episode-1/5187ec8b-7435-3ea8-9d97-68cb0f5a144d",
+   "fact": {
+    "text": "Taleen isn't entirely new. She had a cameo in Season 1, and she'd known Brooks since moving to Dubai.",
+    "url": "https://real-housewives.fandom.com/wiki/Taleen_Marie",
+    "by": "Real Housewives Wiki"
+   },
+   "hook": "New season, new friend, and a brunch where old comments get read back.",
+   "trivia": {
+    "q": "Who brings Taleen into the group?",
+    "a": [
+     "Sara",
+     "Ayan",
+     "Brooks"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s02e02",
+   "note": "Brooks can't let go of what Stanbury said about her. Ayan starts a new business, and Taleen hosts a dinner where Brooks holds nothing back.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.33,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/friendship-on-the-rocks-episode-2/f8a3a390-f9e2-335b-8aff-62455e0da31f",
+   "wwhl": {
+    "guests": "Lesa Milan, Tabatha Coffey",
+    "cast": [
+     "Lesa Milan"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2904409/watch-what-happens-live-21x97-lesa-milan-tabatha-coffey"
+   },
+   "hook": "The new girl hosts dinner. She may regret the guest list.",
+   "trivia": {
+    "q": "Who hosts the dinner where Brooks lets loose?",
+    "a": [
+     "Lesa",
+     "Taleen",
+     "Sara"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e03",
+   "note": "Stanbury tries hypnotherapy, Lesa works on getting her mother to move, and Sara goes on a double date. Then Michael throws a goodbye party for his roommates.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/dont-cross-the-caro-line-episode-3/b1fc24a8-5e17-338f-853b-1d6725934ea1",
+   "wwhl": {
+    "guests": "Caroline Stanbury, Jeff Lewis",
+    "cast": [
+     "Caroline Stanbury"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2915664/watch-what-happens-live-21x102-caroline-stanbury-jeff-lewis"
+   },
+   "fact": {
+    "text": "The hypnotherapist is Marisa Peer, who Bravo notes once worked with Princess Diana. Stanbury's homework was to stop mothering Sergio.",
+    "url": "https://www.bravotv.com/the-daily-dish/how-princess-dianas-therapist-is-helping-caroline-stanbury",
+    "by": "Bravo"
+   },
+   "hook": "Hypnosis, a double date and a farewell party with one name missing.",
+   "trivia": {
+    "q": "What does Stanbury try in order to face her past?",
+    "a": [
+     "Hypnotherapy",
+     "Boxing",
+     "Astrology"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s02e04",
+   "note": "The new home is finally ready, and so are the nerves. Sara's mystery man gets a name, and Ayan throws a queens' dinner where one royal gets dethroned.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.32,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/drama-queens-episode-4/0fbe7108-3840-3129-b837-9b681e6b8a82",
+   "wwhl": {
+    "guests": "Taleen Marie, Bryan Safi",
+    "cast": [
+     "Taleen Marie"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2921930/watch-what-happens-live-21x107-taleen-marie-bryan-safi"
+   },
+   "fact": {
+    "text": "Everyone wore black gowns and pearls, and two of them wore tiaras: Ayan, and Stanbury, who came late.",
+    "url": "https://www.bravotv.com/the-daily-dish/chanel-ayan-queen-themed-dinner-rhodubai",
+    "by": "Bravo"
+   },
+   "hook": "Ayan's invitation has one rule: come as a queen.",
+   "trivia": {
+    "q": "What does Ayan ask her dinner guests to come as?",
+    "a": [
+     "Goddesses",
+     "Brides",
+     "Queens"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s02e05",
+   "note": "Sara's man Akin arrives and meets her son. Taleen takes Brooks to task over some comments, and Stanbury's calm desert getaway isn't calm.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.25,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/a-new-home-and-game-of-telephone-episode-5/fda6c274-d71d-3164-b9d9-d5d5a2bfc5dc",
+   "fact": {
+    "text": "Sara introduced Akin as \"not a boyfriend yet.\" Her son had already asked him when he'd be his stepdad.",
+    "url": "https://www.bravotv.com/the-daily-dish/sara-al-madani-love-interest-akin-fontana-photos-career-background",
+    "by": "Bravo"
+   },
+   "hook": "A love interest lands in Dubai, and a quiet desert escape gets loud.",
+   "trivia": {
+    "q": "Who comes to Dubai to visit Sara?",
+    "a": [
+     "Chris",
+     "Rafael",
+     "Akin"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s02e06",
+   "note": "The desert fight finishes itself off. Sara and Akin give it a name before he flies out, and Brooks notices who skipped her son's birthday.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/deserted-friendships-episode-6/a7a92058-075d-30a3-ad9d-5641a2776b90",
+   "fact": {
+    "text": "Adam Brooks turned 11 at a beach club with surfing, archery, football and a water gun fight. Even his mother said, \"This is a lot.\"",
+    "url": "https://www.bravotv.com/the-daily-dish/caroline-brooks-son-adam-birthday-party-rhodubai",
+    "by": "Bravo"
+   },
+   "hook": "One goodbye at the airport, one birthday party and a few empty chairs.",
+   "trivia": {
+    "q": "Whose birthday do some of the women miss?",
+    "a": [
+     "Lesa's",
+     "Ayan's",
+     "Brooks' son's"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s02e07",
+   "note": "Ayan launches Ayan Beauty with a fashion show. Brooks and Taleen almost make up until Taleen hears more, and Stanbury's housewarming curdles fast.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/the-beauty-and-the-beggar-episode-7/d003009c-353c-396d-b09d-2ac0335f9875",
+   "wwhl": {
+    "guests": "Caroline Brooks, Tracy Tutor",
+    "cast": [
+     "Caroline Brooks"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2940292/watch-what-happens-live-21x116-caroline-brooks-tracy-tutor"
+   },
+   "fact": {
+    "text": "Ayan's son Taj walked in the launch show, and her own gown was flown in from a museum in Egypt.",
+    "url": "https://www.bravotv.com/the-daily-dish/chanel-ayan-ayan-beauty-launch-rhodubai",
+    "by": "Bravo"
+   },
+   "with": [
+    "Dawn Ward (Cheshire)"
+   ],
+   "hook": "A makeup launch with a runway, then a housewarming the host will regret.",
+   "trivia": {
+    "q": "What does Ayan launch?",
+    "a": [
+     "A modeling school",
+     "A beauty line",
+     "A perfume"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e08",
+   "note": "The group flies to Bali minus one, and Stanbury drops her news. Then a voice note gets played at dinner and there's no taking it back.",
+   "key": true,
+   "places": [
+    "bali"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/the-sisterhood-of-the-traveling-voice-note-episode-8/e04beb0d-64f9-3d18-bf75-d0775e6925e0",
+   "wwhl": {
+    "guests": "Lesa Milan, Alyssa Farah Griffin",
+    "cast": [
+     "Lesa Milan"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2948883/watch-what-happens-live-21x121-lesa-milan-alyssa-farah-griffin"
+   },
+   "fact": {
+    "text": "Sergio's airport present for the trip was a giant shirtless poster of himself. Stanbury said she was relieved he hadn't boarded the plane.",
+    "url": "https://www.bravotv.com/the-daily-dish/see-the-ludicrous-gift-sergio-carrallo-gave-caroline-stanbury",
+    "by": "Bravo"
+   },
+   "hook": "Everyone's off to Bali. Someone's phone is about to ruin dinner.",
+   "trivia": {
+    "q": "Where does the group fly?",
+    "a": [
+     "Thailand",
+     "Bali",
+     "The Maldives"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e09",
+   "note": "Ayan and Lesa's friendship cracks over what happened at dinner. Sara leads the group to the waterfalls, and Taleen and Brooks finally say it.",
+   "key": true,
+   "places": [
+    "bali"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/note-to-be-trusted-episode-9/fc7dc07a-1073-3d37-a200-7998cd77dc24",
+   "wwhl": {
+    "guests": "Chanel Ayan, Justin Simien",
+    "cast": [
+     "Chanel Ayan"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2961904/watch-what-happens-live-21x131-chanel-ayan-justin-simien"
+   },
+   "fact": {
+    "text": "Sara says the voice note was about Taleen, not Brooks. \"My messages were clear,\" she told Bravo.",
+    "url": "https://www.bravotv.com/the-daily-dish/sara-al-madani-voice-memo-caroline-brooks",
+    "by": "Bravo"
+   },
+   "hook": "A spiritual trip to a waterfall, after a dinner that was anything but.",
+   "trivia": {
+    "q": "Which best friends fall out in Bali?",
+    "a": [
+     "Ayan and Lesa",
+     "Taleen and Sara",
+     "Stanbury and Brooks"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s02e10",
+   "note": "Three women skip dinner and pay for it. Akin puts Sara on the spot, Stanbury tries to make peace, and Ayan finds out how old she really is.",
+   "key": false,
+   "places": [
+    "bali"
+   ],
+   "viewersM": 0.36,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/dressed-to-the-whines-episode-10/b40d5262-40b0-3770-aed9-88bcaef5bf17",
+   "wwhl": {
+    "guests": "Sara Al Madani, Ariana Madix",
+    "cast": [
+     "Sara Al Madani"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2976276/watch-what-happens-live-21x136-sara-al-madani-ariana-madix"
+   },
+   "fact": {
+    "text": "Bali stuck with Stanbury. By that August she and Sergio were building a 15-room hotel on the island.",
+    "url": "https://www.bravotv.com/the-daily-dish/caroline-stanbury-sergio-carrallo-hospitality-business-details",
+    "by": "Bravo"
+   },
+   "hook": "Three empty seats at dinner, and one Housewife learns a surprising number.",
+   "trivia": {
+    "q": "What does Ayan finally find out?",
+    "a": [
+     "Her shoe size",
+     "Her real age",
+     "Her middle name"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e11",
+   "note": "Back home, Sara comes back to something upsetting. Brooks hosts a polo day where Stanbury and Ayan settle up, and Sergio gives his wife an ultimatum on her birthday.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.24,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/hold-your-horses-episode-11/2df5f5fc-d8c8-30f5-834e-98a6c87af12d",
+   "with": [
+    "Nina Ali"
+   ],
+   "hook": "A day at the polo, a birthday and an ultimatum.",
+   "trivia": {
+    "q": "What sport does Brooks host the group at?",
+    "a": [
+     "Falconry",
+     "Polo",
+     "Tennis"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e12",
+   "note": "Lesa's skincare launch puts some of the women on edge. Taleen takes the couples golfing, where Lesa confronts Brooks and Taleen feeds the fire.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.25,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/serving-the-tee-episode-12/5da6128a-524c-3d90-8b9d-66734ff94134",
+   "hook": "Golf with the husbands. The quiet game doesn't stay quiet.",
+   "trivia": {
+    "q": "What does Lesa launch?",
+    "a": [
+     "A spa",
+     "A skincare line",
+     "A cookbook"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodubai-s02e13",
+   "note": "Sara weighs up ending it with Akin, Ayan and Stanbury throw a goodbye party for the summer, and Lesa and Ayan have the argument that finishes them.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/best-friends-for-never-episode-13/2c26c828-de80-37db-8e03-994c2e071f57",
+   "fact": {
+    "text": "Ayan says one spark for the fallout was a message to Rihanna. Lesa asked her to pitch Mina Roe too; Ayan sent it, then took it back.",
+    "url": "https://www.bravotv.com/the-daily-dish/chanel-ayan-dm-to-rihanna-caused-lesa-milan-drama",
+    "by": "Bravo"
+   },
+   "with": [
+    "Nina Ali",
+    "Dawn Ward (Cheshire)"
+   ],
+   "hook": "A goodbye-for-the-summer party, and a goodbye nobody planned.",
+   "trivia": {
+    "q": "Which two women throw the goodbye party?",
+    "a": [
+     "Taleen and Brooks",
+     "Lesa and Ayan",
+     "Ayan and Stanbury"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodubai-s02e14",
+   "note": "Ayan and Stanbury arrive as allies. Taleen and Brooks go at it, Stanbury clears up the sugar daddy talk, and Taleen has something to say about an ex.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.19,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/reunion-part-1-uncensored-episode-14/8cc61ed7-99c9-3927-9162-736893677e0d",
+   "fact": {
+    "text": "Ayan's train was so long that Andy had to work out where it would go. \"I've never had to negotiate this,\" he said off camera.",
+    "url": "https://www.bravotv.com/the-daily-dish/andy-cohen-makes-rare-negotiation-unseen-rhodubai-season-2-reunion-moment",
+    "by": "Bravo"
+   },
+   "hook": "Red gowns, a desert set and a friendship that switched sides.",
+   "trivia": {
+    "q": "What color is the dress code at this reunion?",
+    "a": [
+     "Red",
+     "Gold",
+     "White"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodubai-s02e15",
+   "note": "The last hour of the show so far. Ayan and Lesa go through the breakup piece by piece, and Stanbury answers the baby question.",
+   "key": true,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.24,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dubai/6296140170137161112/seasons/2/episodes/reunion-part-2-uncensored-episode-15/58ce1455-2c2d-3f0c-805f-9dad1b64e891",
+   "fact": {
+    "text": "The reunion was taped in New York in one day, August 8, 2024. Taleen says it ran from 9 AM to 7 PM with a 45-minute break, also filmed.",
+    "url": "https://real-housewives.fandom.com/wiki/Taleen_Marie",
+    "by": "Real Housewives Wiki"
+   },
+   "hook": "Two former best friends, two sofas and a lot of details.",
+   "trivia": {
+    "q": "How many seasons has Dubai aired?",
+    "a": [
+     "Two",
+     "Three",
+     "One"
+    ],
+    "c": 0
+   }
+  }
+ ],
+ "places": [
+  {
+   "key": "dxb",
+   "name": "Dubai, UAE",
+   "lat": 25.2048,
+   "lng": 55.2708,
+   "area": "home",
+   "note": "Home base for both seasons.",
+   "maps": "Dubai, United Arab Emirates",
+   "home": true,
+   "left": true
+  },
+  {
+   "key": "ski",
+   "name": "Ski Dubai, Mall of the Emirates",
+   "lat": 25.118,
+   "lng": 55.198,
+   "area": "home",
+   "note": "The city's indoor ski slope, where you go when a ski day comes up in the desert.",
+   "maps": "Ski Dubai, Mall of the Emirates"
+  },
+  {
+   "key": "raf",
+   "name": "Raffles The Palm",
+   "lat": 25.1105,
+   "lng": 55.108,
+   "area": "home",
+   "note": "The palace-style resort on Palm Jumeirah that hosted Stanbury and Sergio's wedding.",
+   "maps": "Raffles The Palm Dubai"
+  },
+  {
+   "key": "nurai",
+   "name": "Nurai Island, Abu Dhabi",
+   "lat": 24.616,
+   "lng": 54.48,
+   "area": "region",
+   "note": "A small resort island and Stanbury's girls' trip.",
+   "maps": "Nurai Island, Abu Dhabi"
+  },
+  {
+   "key": "rak",
+   "name": "Ras Al Khaimah",
+   "lat": 25.7895,
+   "lng": 55.9432,
+   "area": "region",
+   "note": "The northern emirate where Sara plans a culture trip.",
+   "maps": "Ras Al Khaimah, United Arab Emirates"
+  },
+  {
+   "key": "bali",
+   "name": "Bali, Indonesia",
+   "lat": -8.3405,
+   "lng": 115.092,
+   "area": "world",
+   "note": "The Season 2 trip: waterfalls, a skipped dinner and that voice note.",
+   "maps": "Bali, Indonesia"
+  },
+  {
+   "key": "nyc",
+   "name": "New York City",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "area": "world",
+   "note": "Both reunions were filmed here.",
+   "maps": "New York City",
+   "left": true
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Chanel Ayan",
+   "roles": "mm"
+  },
+  {
+   "name": "Caroline Stanbury",
+   "roles": "mm"
+  },
+  {
+   "name": "Lesa Milan",
+   "roles": "mm"
+  },
+  {
+   "name": "Caroline Brooks",
+   "roles": "mm"
+  },
+  {
+   "name": "Sara Al Madani",
+   "roles": "mm"
+  },
+  {
+   "name": "Nina Ali",
+   "roles": "mg"
+  },
+  {
+   "name": "Taleen Marie",
+   "roles": "gm"
+  },
+  {
+   "name": "Saba Yussouf",
+   "roles": "-f"
+  },
+  {
+   "name": "Phaedra Parks",
+   "roles": "g-"
+  },
+  {
+   "name": "Dawn Ward",
+   "roles": "-g"
+  },
+  {
+   "name": "Lystra Adams",
+   "roles": "g-"
+  }
+ ],
+ "now": [
+  {
+   "name": "Chanel Ayan",
+   "years": "Seasons 1–2",
+   "text": "The show's biggest export. She played Season 3 of The Traitors in 2025, then guested in 2026 on Ultimate Girls Trip: Roaring 20th and an episode of Potomac.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chanel_Ayan"
+   }
+  },
+  {
+   "name": "Caroline Stanbury",
+   "years": "Seasons 1–2",
+   "text": "Went into the castle a year after Ayan, on Season 4 of The Traitors in 2026, and was out early. She and Sergio have also been building a small hotel in Bali.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Caroline_Stanbury"
+   }
+  },
+  {
+   "name": "Caroline Brooks",
+   "years": "Seasons 1–2",
+   "text": "Runs The Glass House, her spa and salon. She's the one who told fans on January 1, 2025 that the cast had been told there would be no Season 3.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dubai"
+   }
+  },
+  {
+   "name": "Taleen Marie",
+   "years": "Season 2",
+   "text": "Co-founded a dating app after her season. In May 2025 she said the show was \"on pause\", not cancelled.",
+   "source": {
+    "label": "Real Housewives Wiki, May 2025",
+    "url": "https://real-housewives.fandom.com/wiki/Taleen_Marie"
+   }
+  },
+  {
+   "name": "Lesa Milan",
+   "years": "Seasons 1–2",
+   "text": "Still designing Mina Roe, her maternity label. When Season 2 ended she and Ayan, once inseparable, weren't speaking.",
+   "source": {
+    "label": "Bravo, Sep 3, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/real-housewives-dubai-cast-updates-season-2-finale-reunion"
+   }
+  },
+  {
+   "name": "Sara Al Madani",
+   "years": "Seasons 1–2",
+   "text": "Told Bravo she and Akin briefly got back together after the season, until his jealousy came back too.",
+   "source": {
+    "label": "Bravo, Sep 3, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/real-housewives-dubai-cast-updates-season-2-finale-reunion"
+   }
+  },
+  {
+   "name": "Nina Ali",
+   "years": "Season 1",
+   "text": "Left in January 2023 for a new business and a new home, then popped up twice as a guest in Season 2.",
+   "source": {
+    "label": "Bravo, Jan 2023",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodubai-nina-ali-leaving-the-real-housewives-of-dubai"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "lead": "A first for Bravo.",
+   "text": "Other countries had made their own Housewives for years. Dubai was the first international one Bravo produced itself."
+  },
+  {
+   "lead": "They hold gold bars.",
+   "text": "Orange County has oranges and Beverly Hills has diamonds. Dubai's title cards hand each woman a bar of gold."
+  },
+  {
+   "lead": "Beyoncé wore Lesa.",
+   "text": "A white off-the-shoulder dress from Mina Roe, Lesa's maternity label, went to Beyoncé's 2017 baby shower. The brand's website crashed."
+  },
+  {
+   "lead": "Ayan has a cousin on Housewives.",
+   "text": "Ubah Hassan of the rebooted New York cast is her cousin. Ayan gave her advice before she joined."
+  },
+  {
+   "lead": "Two reality lives.",
+   "text": "Stanbury spent three seasons on Ladies of London (2014 to 2017) before the move to Dubai that made this show possible."
+  },
+  {
+   "lead": "Two pageant queens in the franchise.",
+   "text": "Lesa won Miss Jamaica in 2010. Atlanta's Kenya Moore, Miss USA 1993, reached out to support her."
+  },
+  {
+   "lead": "Period. Dot.",
+   "text": "Ayan's catchphrase caught on so fast that Bravo sold it on official merch for $25."
+  },
+  {
+   "lead": "On pause, or over?",
+   "text": "In November 2024 Bravo put the show on pause and never announced a cancellation. Brooks says the cast was told it wasn't coming back."
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dubai"
+  },
+  {
+   "label": "Real Housewives Wiki",
+   "url": "https://real-housewives.fandom.com/wiki/The_Real_Housewives_of_Dubai"
+  },
+  {
+   "label": "Bravo",
+   "url": "https://www.bravotv.com/the-daily-dish/show/the-real-housewives-of-dubai"
+  }
+ ],
+ "dictionary": [
+  {
+   "term": "Come as a queen",
+   "means": "Ayan's dinner dress code. Tiaras encouraged, tardiness noticed.",
+   "eps": [
+    "rhodubai-s02e04"
+   ]
+  },
+  {
+   "term": "The goat",
+   "means": "A Kenyan gift of real value, handed over alive at Lesa's Thanksgiving table. It gets its own memorial later in the season.",
+   "eps": [
+    "rhodubai-s01e02",
+    "rhodubai-s01e12"
+   ]
+  },
+  {
+   "term": "Al Wasl Road",
+   "means": "Lesa's polite way of saying someone has had work done.",
+   "eps": [
+    "rhodubai-s01e07"
+   ]
+  },
+  {
+   "term": "Book of Lies",
+   "means": "The binder Stanbury carries into the first reunion.",
+   "eps": [
+    "rhodubai-s01e13"
+   ]
+  },
+  {
+   "term": "The voice note",
+   "means": "One message from Sara to Lesa that Ayan plays out loud in Bali. Season 2 never recovers.",
+   "eps": [
+    "rhodubai-s02e08",
+    "rhodubai-s02e09"
+   ]
+  },
+  {
+   "term": "The Glass House",
+   "means": "Brooks' spa, her passion project and her Season 2 tagline.",
+   "eps": [
+    "rhodubai-s01e04"
+   ]
+  }
+ ],
+ "web": {
+  "note": "Our reading of each stretch of episodes, from the episode summaries. A line means the two are clearly close or clearly at odds in those episodes; no line means neither.",
+  "chapters": [
+   {
+    "label": "S1 E1–6",
+    "from": "rhodubai-s01e01",
+    "close": [
+     [
+      "Ayan",
+      "Lesa"
+     ],
+     [
+      "Nina",
+      "Stanbury"
+     ],
+     [
+      "Brooks",
+      "Nina"
+     ]
+    ],
+    "feud": [
+     [
+      "Ayan",
+      "Brooks"
+     ],
+     [
+      "Lesa",
+      "Stanbury"
+     ],
+     [
+      "Ayan",
+      "Nina"
+     ]
+    ]
+   },
+   {
+    "label": "S1 E7–14",
+    "from": "rhodubai-s01e07",
+    "close": [
+     [
+      "Ayan",
+      "Lesa"
+     ],
+     [
+      "Nina",
+      "Stanbury"
+     ]
+    ],
+    "feud": [
+     [
+      "Brooks",
+      "Sara"
+     ],
+     [
+      "Ayan",
+      "Stanbury"
+     ],
+     [
+      "Lesa",
+      "Stanbury"
+     ]
+    ]
+   },
+   {
+    "label": "S2 E1–7",
+    "from": "rhodubai-s02e01",
+    "close": [
+     [
+      "Ayan",
+      "Lesa"
+     ],
+     [
+      "Ayan",
+      "Stanbury"
+     ],
+     [
+      "Stanbury",
+      "Taleen"
+     ]
+    ],
+    "feud": [
+     [
+      "Brooks",
+      "Stanbury"
+     ],
+     [
+      "Brooks",
+      "Taleen"
+     ]
+    ]
+   },
+   {
+    "label": "S2 E8–15",
+    "from": "rhodubai-s02e08",
+    "close": [
+     [
+      "Ayan",
+      "Stanbury"
+     ],
+     [
+      "Stanbury",
+      "Taleen"
+     ]
+    ],
+    "feud": [
+     [
+      "Ayan",
+      "Lesa"
+     ],
+     [
+      "Brooks",
+      "Taleen"
+     ],
+     [
+      "Brooks",
+      "Sara"
+     ]
+    ]
+   }
+  ]
+ },
+ "bingo": [
+  "\"Period. Dot.\"",
+  "A drone shot of the Burj Khalifa",
+  "Someone wears a headpiece",
+  "Sergio takes his shirt off",
+  "A camel appears",
+  "Couture at a casual lunch",
+  "Baby talk with Sergio",
+  "A brunch goes wrong",
+  "Somebody arrives by boat",
+  "Stanbury says \"darling\"",
+  "A desert dinner",
+  "Lesa throws shade, sweetly",
+  "Brooks brings up loyalty",
+  "Sara gives advice nobody asked for",
+  "A guest isn't on the list",
+  "The word \"narcissist\"",
+  "A kaftan steals the scene",
+  "Gold on the food",
+  "An outfit takes two people to carry",
+  "Someone storms off over sand",
+  "A business launch",
+  "Matching looks for a couple",
+  "A FaceTime from the kids",
+  "Champagne on a yacht",
+  "\"You weren't invited\"",
+  "A theme party with rules"
+ ],
+ "ballot": [
+  "Best gown",
+  "Best receipt",
+  "Who was right",
+  "Most quotable",
+  "Season MVP"
+ ],
+ "quiz": {
+  "people": {
+   "Ayan": "Ayan: you don't enter a room, you open a show. You're loyal, you're hilarious, and your outfit needs its own seat. Period. Dot.",
+   "Stanbury": "Stanbury: dry, polished and slightly above it. You throw the best party and notice who wore white.",
+   "Lesa": "Lesa: sweet voice, sharp edge. You built the business, booked the chef and kept the receipts.",
+   "Brooks": "Brooks: tough, funny and self-made. Your friendship is hard to win and harder to win back.",
+   "Sara": "Sara: the group's philosopher. You've got a tattoo, a lesson and an opinion on your energy."
+  },
+  "questions": [
+   {
+    "q": "What do you bring to a dinner party?",
+    "a": [
+     [
+      "Something alive",
+      "Ayan"
+     ],
+     [
+      "A better guest list",
+      "Stanbury"
+     ],
+     [
+      "A dish from Jamaica",
+      "Lesa"
+     ],
+     [
+      "A plus-one I trust",
+      "Brooks"
+     ],
+     [
+      "A lesson about life",
+      "Sara"
+     ]
+    ]
+   },
+   {
+    "q": "Pick a Dubai morning.",
+    "a": [
+     [
+      "A runway fitting",
+      "Ayan"
+     ],
+     [
+      "Smoothies in bed",
+      "Stanbury"
+     ],
+     [
+      "Padel, then the studio",
+      "Lesa"
+     ],
+     [
+      "Opening up the spa",
+      "Brooks"
+     ],
+     [
+      "Meditation at sunrise",
+      "Sara"
+     ]
+    ]
+   },
+   {
+    "q": "Someone wears white to your engagement party.",
+    "a": [
+     [
+      "It was me",
+      "Ayan"
+     ],
+     [
+      "I'll remember this forever",
+      "Stanbury"
+     ],
+     [
+      "I'll tell everyone, nicely",
+      "Lesa"
+     ],
+     [
+      "She looked great, let it go",
+      "Brooks"
+     ],
+     [
+      "White is just an energy",
+      "Sara"
+     ]
+    ]
+   },
+   {
+    "q": "A friend sends you a voice note about someone else.",
+    "a": [
+     [
+      "Play it at dinner",
+      "Ayan"
+     ],
+     [
+      "Ask to hear it again",
+      "Stanbury"
+     ],
+     [
+      "Panic, it was sent to me",
+      "Lesa"
+     ],
+     [
+      "I knew it was about me",
+      "Brooks"
+     ],
+     [
+      "I sent it, and I meant it",
+      "Sara"
+     ]
+    ]
+   },
+   {
+    "q": "Your dream trip?",
+    "a": [
+     [
+      "Anywhere with a runway",
+      "Ayan"
+     ],
+     [
+      "A private island",
+      "Stanbury"
+     ],
+     [
+      "Kingston, Jamaica",
+      "Lesa"
+     ],
+     [
+      "A long spa weekend",
+      "Brooks"
+     ],
+     [
+      "The mountains and the stars",
+      "Sara"
+     ]
+    ]
+   },
+   {
+    "q": "Your reunion look?",
+    "a": [
+     [
+      "A train that needs a permit",
+      "Ayan"
+     ],
+     [
+      "Old Hollywood and a huge diamond",
+      "Stanbury"
+     ],
+     [
+      "Sleek and expensive",
+      "Lesa"
+     ],
+     [
+      "Armor",
+      "Brooks"
+     ],
+     [
+      "Something with meaning",
+      "Sara"
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": {
+  "title": "Dubai in a day",
+  "card": "Five places from the show you can visit",
+  "sub": "From an indoor ski slope to a 54th-floor dinner.",
+  "lede": "Five public places tied to the show, in an order that works by taxi. Hours change, so check each one's own site before you go.",
+  "stops": [
+   {
+    "name": "Ski Dubai",
+    "where": "Mall of the Emirates, Al Barsha",
+    "when": "Morning",
+    "what": "Phaedra Parks flies in from Atlanta and gets a ski day in the desert, and Lesa and Stanbury fall out over a ski suit. This is the city's indoor slope.",
+    "eps": [
+     "rhodubai-s01e05"
+    ],
+    "lat": 25.118,
+    "lng": 55.198,
+    "link": "https://www.skidxb.com/",
+    "linkLabel": "Ski Dubai"
+   },
+   {
+    "name": "Atlantis, The Palm",
+    "where": "Palm Jumeirah",
+    "when": "Lunch",
+    "what": "One of the hotels local guides list among the show's settings, and an old Bravo haunt: Beverly Hills stayed here on its Season 6 trip.",
+    "eps": [],
+    "lat": 25.1304,
+    "lng": 55.1171,
+    "link": "https://www.atlantis.com/atlantis-the-palm",
+    "linkLabel": "Atlantis, The Palm"
+   },
+   {
+    "name": "Raffles The Palm",
+    "where": "Palm Jumeirah, West Crescent",
+    "when": "Afternoon",
+    "what": "Where Stanbury and Sergio had their big ceremony. Go for tea and picture two gowns by Celia Kritharioti.",
+    "eps": [
+     "rhodubai-s01e08"
+    ],
+    "lat": 25.1105,
+    "lng": 55.108,
+    "link": "https://www.raffles.com/the-palm-dubai/",
+    "linkLabel": "Raffles The Palm"
+   },
+   {
+    "name": "GAIA",
+    "where": "Gate Village 4, DIFC",
+    "when": "Early evening",
+    "what": "The Greek restaurant in the financial district is one of the best-known places to turn up on the show.",
+    "eps": [],
+    "lat": 25.2131,
+    "lng": 55.2796,
+    "link": "https://gaia-restaurants.com/dubai/the-restaurant/",
+    "linkLabel": "GAIA"
+   },
+   {
+    "name": "CÉ LA VI",
+    "where": "Address Sky View, 54th floor",
+    "when": "Night",
+    "what": "The rooftop with the Burj Khalifa filling the window. Local guides place one of the show's couples' dinners here.",
+    "eps": [],
+    "lat": 25.2013,
+    "lng": 55.2699,
+    "link": "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/ce-la-vi",
+    "linkLabel": "Michelin Guide"
+   }
+  ]
+ }
+}

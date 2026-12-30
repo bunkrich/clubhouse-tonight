@@ -466,7 +466,7 @@ def rewatch(data, key="rhod", doc=None):
     top = max(known)[1] if known else None
     at = {p["key"]: [x["id"] for x in doc["episodes"] if p["key"] in x["places"]] for p in doc["places"]}
     stamps = [{"key": p["key"], "name": p["name"], "eps": [code(i) for i in at[p["key"]]], "label": "; ".join(_span(se, at[p["key"]]))}
-              for p in doc["places"] if p["area"] != "home" and at[p["key"]]]
+              for p in doc["places"] if p["area"] != "home" and any(not se[i][2] for i in at[p["key"]])]   # a reunion taping isn't a trip
     plist = [{"name": p["name"], "maps": p["maps"], "labels": _span(se, at[p["key"]]) if not p.get("home") else ["every season"]} for p in doc["places"]]
     cast = list(dict.fromkeys(c for s_ in doc["seasons"] for c in s_["cast"]))   # every Housewife, in the order she joined
     ep_link = lambda i: {"href": eps[[e["id"] for e in eps].index(i)]["href"], "label": f"S{se[i][0]} " + ("Reunion" if se[i][2] else f"E{se[i][1]}")}
