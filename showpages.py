@@ -131,6 +131,13 @@ def ep_phrase(x):
     return f"the Season {m.group(1)} premiere" if m else "the next episode"
 
 
+def span(a, b):
+    """Two dates as a reader says them: Jan 4 – 11, or Dec 22 – Jan 3. One date when they are the same."""
+    a, b = D(a), D(b)
+    end = "" if a == b else f" – {b.day}" if (a.year, a.month) == (b.year, b.month) else f" – {b:%b} {b.day}"
+    return f"{a:%b} {a.day}{end}"
+
+
 def wwhl_when(night, at):
     ad, t = at[:10], at[11:]
     if ad > night:
@@ -377,7 +384,7 @@ def run():
         slots =[(g[0], sl_[0]) for g in c["GRID"] for sl_ in g[1] if sl_[1] == s and "After Show" not in sl_[2]]
         days_full = {"Sun": "Sundays", "Mon": "Mondays", "Tue": "Tuesdays", "Wed": "Wednesdays", "Thu": "Thursdays", "Fri": "Fridays", "Sat": "Saturdays"}
         cards, sections = [], []   # the next-up cards (the first one shows; the rest wait their turn), then the sections under them
-        skip_txt, hol = "", False
+        skip_txt, hol, brk = "", False, None
 
         if s == "WWHL":
             w = c["WWHL"]
@@ -421,6 +428,12 @@ def run():
                     cards.append(card(d2, "Next episode", hidden=True))
             elif offs:
                 cards.append({"label": "Next episode", "title": offs[0][2], "meta": f"Through {nice(offs[0][1])}."})
+            # the break WWHL is on, or goes on this week, from Bravo's schedule (data.js): said at the top, with the source
+            rest = next((o for o in offs if o[0] <= (today + dt.timedelta(days=6)).isoformat()), None)
+            if rest:
+                brk = {"on": rest[0] <= tstr, "span": span(rest[0], rest[1]), "text": rest[2].replace(" · ", ". ") + ".", "src": "https://www.bravotv.com/schedule"}
+                if rest[3] in UNSURE:
+                    brk["st"] = rest[3]
             if nights:
                 def li(d):
                     a = wwhl_airing(w, d)
@@ -439,11 +452,17 @@ def run():
                         if d == upn[0]:
                             row["hidden"] = True
                     return row
-                sections.append({"t": "list", "id": "nights", "h2": "WWHL Nights & Guests",
-                                 "rows": [li(d) for d in [x for x in nights if x >= tstr] + sorted([x for x in nights if x < tstr], reverse=True)]})
-            # older nights from the archive: who was on, newest first
+                # who is on next, dated, each night with its time and its Peacock morning; the first is the card above until it has aired
+                ahead = [x for x in nights if x >= tstr]
+                if [x for x in ahead if x != (upn or [""])[0]]:   # with one night left, the card above says it all
+                    soon = (D(ahead[0]) - today).days < 7 and not (rest and rest[0] <= tstr)
+                    sections.append({"t": "list", "id": "nights", "roll": True, "h2": ("This Week’s WWHL Guests, " if soon else "The Next WWHL Guests, ") + span(ahead[0], ahead[-1]),
+                                     "rows": [dict(li(d), key=d, drop=f"Peacock · {D(d) + dt.timedelta(days=1):%a} 6 AM") for d in ahead]})
+            sections.append({"t": "find", "h2": "Who Was on WWHL?"})   # a search of the guest archive (/extras/wwhl-guests/)
+            # the nights that have aired, newest first: the last 8 days from data.js, then the archive. The rest are in the guest archive
             older = [d for d in sorted(arch["wwhl"], reverse=True) if d < since and arch["wwhl"][d].get("guests")]
-            if older:
+            aired = sorted([x for x in nights if x < tstr], reverse=True)
+            if older or aired:
                 def old_li(d):
                     n = arch["wwhl"][d]
                     row = {"date": d, "title": n["guests"]}
@@ -456,14 +475,16 @@ def run():
                     if n.get("ep") and w.get("peacock"):   # v2 only (Brent, Dec 14; D-43): the same button the last 8 nights have. An aired, numbered night is on Peacock by now
                         row["pk"] = {"k": "pko", "u": w["peacock"], "aria": "Watch on Peacock: the " + nice(d) + " WWHL"}
                     return row
-                sec = {"t": "list", "id": "earlier", "h2": "Earlier WWHL Guests", "rows": [old_li(d) for d in older[:5]]}
-                if older[5:]:
-                    sec["more"] = {"label": f"{len(older) - 5} earlier nights", "rows": [old_li(d) for d in older[5:]]}
+                rows = [li(d) for d in aired] + [old_li(d) for d in older]
+                sec = {"t": "list", "id": "earlier", "h2": "Recent WWHL Guests", "rows": rows[:5]}
+                if rows[5:]:
+                    sec["more"] = {"label": f"{len(rows[5:20])} earlier nights", "rows": rows[5:20]}   # 20 in all, so the page keeps its size; every night is in the guest archive
                 if w.get("peacock"):
                     sec["gap"] = ["Past episodes are", "streaming on Peacock", w.get("peacock")]
                 sections.append(sec)
-            if offs:
-                sections.append({"t": "off", "side": True, "h2": "Weeks Off", "items": [f"{nice(o[0])} – {nice(o[1])}: {o[2]}" for o in offs]})
+            later = [o for o in offs if o is not rest]   # the one at the top is not said twice
+            if later:
+                sections.append({"t": "off", "side": True, "h2": "Weeks Off", "items": [f"{nice(o[0])} – {nice(o[1])}: {o[2]}" for o in later]})
             ans0 = ww_ans(upn[0]) if upn else ["", "No new WWHL on the schedule right now."]
             qa = []
             if upn:
@@ -477,6 +498,8 @@ def run():
                            "every time here is copied from Bravo's own schedule."))
             else:
                 qa.append(("What time is WWHL on tonight?", "It changes night to night, and some episodes air after midnight. Every time on this page is copied from Bravo's own schedule, in Eastern time."))
+            if rest and rest[0] <= tstr and upn:
+                qa.insert(0, ("When does WWHL come back?", f"New episodes return {nice(upn[0])}. WWHL is off {span(rest[0], rest[1])}, per Bravo's schedule."))
             qa.append(("When does WWHL come out on Peacock?", "Each episode streams on Peacock the next morning at 6:00 AM ET."))
             title = wwhl_title(upn, today)
             # this week's guests by name: the next 7 days, each night once, per Bravo or TV listings
@@ -715,7 +738,7 @@ def run():
         code, c1, c2 = colours(s)
         MODELS.append({"kind": "wwhl" if s == "WWHL" else "show", "slug": sl, "show": s, "name": name, "code": code, "c1": c1, "c2": c2,
                        "title": title, "desc": desc, "og": f"{name} schedule · Clubhouse Tonight", "ld": blocks,
-                       "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "cards": cards, "sections": sections, "qa": qa,
+                       "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "brk": brk, "cards": cards, "sections": sections, "qa": qa,
                        "nav": [chip(x) for x in onair + [x for x in returning if x not in onair] if x != s], "updated": c["UPDATED"],
                        "guide": [GUIDES[sl], f"/extras/watch/{sl}/"] if sl in GUIDES and s != "WWHL" else None})
         pages.append(sl)

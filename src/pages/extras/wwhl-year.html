@@ -1,0 +1,17 @@
+<!-- One year of WWHL guests (/extras/wwhl-guests/<year>/, Dec 30, 2026), a card a month, the newest first. Every name is in the
+     HTML. Filled in by src/build/extras.js from src/build/extras.py's wwhl(). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="crumb"><a href="/extras/wwhl-guests/">Every WWHL guest</a><span aria-hidden="true">›</span><span>{{year}}</span></p><h1>WWHL guests, <span class="g">{{year}}</span></h1><p class="lede">{{lede}}</p></header>
+<section class="band first" aria-label="Guests by month"><div class="wrap">{{months}}</div></section>
+<section class="band" aria-label="Search"><div class="wrap read"><div class="pad card">{{find}}</div></div></section>
+<section class="band" aria-labelledby="h-years"><div class="wrap read"><h2 class="sec" id="h-years">More years</h2>{{years}}</div></section>
+<section class="band"><div class="wrap read"><p class="cred">{{cred}}</p></div></section>
+</main>
+{{footer}}
+</body>
+</html>

@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", rewatch: "/extras/watch/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", wwhl: "/extras/wwhl-guests/",   /* no menu line of its own: /wwhl and the hub lead there */ rewatch: "/extras/watch/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -71,6 +71,7 @@ function hub(o) {
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
       tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
       tool("/extras/rewatch/rhod/", '<i class="ic" style="--i:14"></i>', "Dallas · 78 episodes", "Dallas rewatch", "Tick off every episode with spoilers hidden, then play bingo, take the quiz and tour Dallas.", "Start the rewatch →") +
+      tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →") +
       tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:13"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
@@ -428,11 +429,47 @@ function rewatchTour(o) {
   }));
 }
 
+/* ------------------------------------------------------------------------------ the WWHL guest archive (Dec 30, 2026) */
+/* /extras/wwhl-guests/ is the search (/assets/wwhl.js, which loads the names on the first search), the guests on most
+   often and the latest nights; then one page per year holds every name in plain HTML. src/build/extras.py's wwhl(). */
+const WG = "/extras/wwhl-guests/";
+const wgCss = () => `<style>${assets.css(read("wwhl-guests.css")).trim()}</style>\n`;
+const wgFind = (q, note) => `<form class="find" action="${WG}" role="search"><label for="wq">${q}</label><div><input class="inp" id="wq" name="q" type="search" placeholder="Try Kandi Burruss" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" required><button class="btn p">Search</button></div>${note || ""}</form>`;
+const wgYears = (x, at) => `<nav class="chips" aria-label="Guests by year">${x.years.map(y => `<a class="chip" href="${WG}${y.year}/"${y.year === at ? ' aria-current="page"' : ""}>${y.year}</a>`).join("")}</nav>`;
+const wgCred = 'Nights since November 15, 2026 come from this site’s own daily log. Earlier ones come from the episode list the members of <a href="https://www.tvmaze.com/shows/2836/watch-what-happens-live">TVmaze</a> keep, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and this list is shared under the same license. We gave each guest one spelling, and checked the last 200 episodes against Bravo’s own podcast on December 30, 2026; nights before that have one source. A night with no guest list shows its title. See a mistake? <a href="/about#contact">Send a fix</a>.';
+function wwhlGuests(o) {
+  const x = o.wwhl;
+  return page.fill(tpl("wwhl-guests.html"), Object.assign(shell(o.build, "wwhl", {
+    slug: "extras/wwhl-guests/", title: "WWHL Guest List: Every Guest Since 2009, Searchable",
+    desc: `Search ${x.guests} Watch What Happens Live guests across ${x.episodes} episodes: every night each one was on with Andy Cohen, and who sat next to them.`,
+    more: wgCss(),
+  }), {
+    build: o.build, episodes: x.episodes, guests: x.guests, since: esc(x.since), find: wgFind("Guest’s name", '<noscript><p class="note">The search needs JavaScript. Every name is also on the year pages below.</p></noscript>'),
+    top: x.top.map((g, i) => `<li><b>${i + 1}</b><div><h3><a class="shl" href="${WG}?q=${encodeURIComponent(g[0])}">${esc(g[0])}</a></h3><p class="k">${g[1]} nights · since ${g[2]} · last on ${esc(g[3])}</p></div></li>`).join(""),
+    latest: x.latest.map(n => `<li><b>${esc(n[0])}</b><span>${esc(n[1])}</span></li>`).join(""), years: wgYears(x), cred: wgCred,
+  }));
+}
+function wwhlYear(o, y) {
+  const x = o.wwhl, i = x.years.indexOf(y), none = !y.episodes;
+  return page.fill(tpl("wwhl-year.html"), Object.assign(shell(o.build, "wwhl", {
+    slug: `extras/wwhl-guests/${y.year}/`, title: `WWHL Guests ${y.year}: Who Was on Every Night`,
+    desc: none ? `Every Watch What Happens Live guest of ${y.year}, night by night, added the morning after each episode airs.`
+      : `Every Watch What Happens Live guest of ${y.year}, night by night: ${y.episodes} episodes and ${y.guests} guests with Andy Cohen.`,
+    more: wgCss(),
+  }), {
+    year: y.year, find: wgFind("Find a guest in any year"),
+    lede: none ? `No episode has aired in ${y.year} yet. Each night’s guests are added here the morning after.` : `${plural(y.episodes, "episode", "episodes")} and ${plural(y.guests, "guest", "guests")}, the newest first.${y.often ? ` On most often: ${esc(y.often[0])}, ${y.often[1]} nights.` : ""}`,
+    months: none ? '<div class="pad card"><p><a href="/wwhl" data-track="nav">See who’s on the next WWHL</a></p></div>'
+      : `<div class="wgm">${y.months.map(m => `<section class="pad card"><h2>${m[0]}</h2><ol class="wgn">${m[1].map(r => `<li><b>${r[0]}</b><span>${esc(r[1])}</span></li>`).join("")}</ol></section>`).join("")}</div>`,
+    years: wgYears(x, y.year), cred: wgCred,
+  }));
+}
+
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
   "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
-  "extras/confessional/index.html": confessional,
+  "extras/confessional/index.html": confessional, "extras/wwhl-guests/index.html": wwhlGuests,
   "extras/rewatch/rhod/index.html": rewatch, "extras/rewatch/rhod/party/index.html": rewatchParty, "extras/rewatch/rhod/cast/index.html": rewatchCast, "extras/rewatch/rhod/tour/index.html": rewatchTour,
 };
 
@@ -445,6 +482,7 @@ function render(o) {
     if (!/^[a-z0-9]+$/.test(f.key || "")) throw new Error(`a franchise's key must be lower-case letters and digits, not ${JSON.stringify(f.key)}: it is the page's address`);
     out[`extras/watch/${f.key}/index.html`] = franchise(o, f);
   }
+  for (const y of (o.wwhl || { years: [] }).years) out[`extras/wwhl-guests/${Number(y.year)}/index.html`] = wwhlYear(o, y);
   for (const h of (o.holidays || { holidays: [] }).holidays) {
     if (!h.page) continue;
     if (!/^[a-z][a-z0-9-]*$/.test(h.page)) throw new Error(`a holiday's page must be lower-case letters, digits and dashes, not ${JSON.stringify(h.page)}: it is the page's address`);

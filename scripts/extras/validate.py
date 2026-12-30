@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
+import wwhl_guests  # noqa: E402
 
 BRAVO_INDEX = re.compile(r"bravotv\.com/index(?:%2e|\.)php/", re.I)
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
@@ -110,6 +111,7 @@ def validate(data_dir=None):
              "editorial/start-here.json": "start-here", "editorial/holiday.json": "holiday",
              "editorial/iconic.json": "iconic", "editorial/trips.json": "trips",
              "editorial/spots.json": "spots", "editorial/holidays.json": "holidays",
+             "editorial/wwhl-guests.json": "wwhl-guests",
              "editorial/rewatch-rhod.json": "rewatch"}
     for rel in sorted(os.listdir(os.path.join(d, "episodes"))):
         files[f"episodes/{rel}"] = "episodes"
@@ -296,6 +298,26 @@ def validate(data_dir=None):
         if not ranks:
             errs.append(f"{hrel}: {k}: no episodes")
 
+    # The WWHL guest archive (Dec 30, 2026): nights in date order, all before the day the site's own archive takes over; a night has
+    # guests or a title; nobody is named twice on one night, or under a name wwhl_guests.py gives another spelling.
+    wrel = "editorial/wwhl-guests.json"
+    wdoc = docs.get(wrel, {"before": "", "nights": []})
+    if [n[0] for n in wdoc["nights"]] != sorted(n[0] for n in wdoc["nights"]):
+        errs.append(f"{wrel}: the nights are not in date order")
+    for n in wdoc["nights"]:
+        if len(n) != 3 or not isinstance(n[1], list) or not isinstance(n[2], str) or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(n[0])):
+            errs.append(f"{wrel}: {n!r} is not [date, [guests], title]")
+            continue
+        if n[0] >= wdoc["before"]:
+            errs.append(f"{wrel}: {n[0]}: history.json holds the nights from {wdoc['before']} on")
+        if not n[1] and not n[2]:
+            errs.append(f"{wrel}: {n[0]}: no guests and no title")
+        if len(set(n[1])) != len(n[1]) or any(not g.strip() for g in n[1]):
+            errs.append(f"{wrel}: {n[0]}: a guest is empty or named twice")
+        for g in n[1]:
+            if g in wwhl_guests.NAME:
+                errs.append(f"{wrel}: {n[0]}: {g!r} is {wwhl_guests.NAME[g]!r} (ONE in wwhl_guests.py)")
+
     # Bravo Spots: public places only. A spot whose name reads like a home must be a business or landmark, and a
     # season's rented house is a town-level pin with no street address.
     srel = "editorial/spots.json"
@@ -400,6 +422,7 @@ def validate(data_dir=None):
         "trips": len(docs[rel]["trips"]),
         "spots": len(docs.get(srel, {}).get("spots", [])),
         "holidays": len(hdoc["episodes"]),
+        "wwhl_nights": len(wdoc["nights"]),
         "facts": sum(len(c["facts"]) for r, doc in docs.items() if r.startswith("editorial/cards/") for c in doc["episodes"]),
         "sources": len(sources),
     }
