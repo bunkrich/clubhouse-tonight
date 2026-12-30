@@ -180,3 +180,14 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-28,radar_item,,,"Holiday weeks: past Dec 27 note dropped; no new WWHL Dec 22–Jan 3, New Year's week lineup unchanged",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-29,episode_added,Below Deck,2027-01-11,"20:00 · S13 E14 · Love At First Charter",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-29,wwhl_airtime,WWHL,2027-01-11,"2027-01-11 21:00 · E6",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-30,wwhl_airtime,WWHL,2027-01-12,"2027-01-12 21:00 · E7",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-30,episode_number,RHONY,2027-01-12,"S16 E18 · Reunion Part 2, now confirmed at 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-30,peacock_link,Below Deck,2026-12-28,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episodes/baddies-on-deck-episode-12/c8135015-7c0c-3c48-abb5-2e4bd177868b",peacock,"https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13",ok
+2026-12-30,peacock_link,RHONY,2026-12-29,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16/episodes/bridge-over-troubled-friendships-episode-16/4ae3b33c-7c55-31e4-87ed-f30ad852f75a",peacock,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16",ok
+2026-12-30,episode_added,RHONY,2027-01-19,"21:15 · S16 E19 · Reunion Part 3",pinknews,"https://www.thepinknews.com/2026/12/29/rhony-season-16-reunion-dates-trailer/",rep
+2026-12-30,episode_added,RHONY,2027-01-19,"21:15 · S16 E19 · Reunion Part 3",justjared,"https://www.justjared.com/2026/12/29/real-housewives-of-new-york-city-season-16-reunion-air-dates-seating-chart/",rep
+2026-12-30,episode_added,RHONY,2027-01-19,"S16 E19 · Reunion Part 3 (date only)",wikipedia,"https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City_season_16",rep
+2026-12-30,reunion,RHONY,,"Three parts: Jan 5 and Jan 12 at 8:00 PM, Part 3 on Jan 19 at 9:15 PM",pinknews,"https://www.thepinknews.com/2026/12/29/rhony-season-16-reunion-dates-trailer/",rep
+2026-12-30,reunion,RHONY,,"Parts 1 and 2: Jan 5 and Jan 12 at 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-30,aftershow,RHONY,,"Off the nightly schedule: regular season ended Dec 29 with E16; no reunion After Show listed",bravo_schedule,"https://www.bravotv.com/schedule",chk
+2026-12-30,radar_item,,,"Holiday weeks: past Dec 29 part dropped",bravo_schedule,"https://www.bravotv.com/schedule",ok

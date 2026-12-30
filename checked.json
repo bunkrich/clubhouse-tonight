@@ -1,113 +1,117 @@
 {
  "_about": "When each upcoming fact was last checked, and against what. Key -> [source, YYYY-MM-DD]. Keys: EP|night|show, WWHL|night (airing), WG|night (guests), REUNION|show, PREMIERE|date|show. build.py stamps grid-matched EP/WWHL rows automatically (dated by the grid's read day); everything else is stamped by whoever checks it. check.js enforces the freshness clock and owner sources. 'decisions' holds reasons for diff items deliberately not applied: key|kind -> reason.",
  "facts": {
-  "EP|2026-12-29|RHONY": [
-   "bravo_schedule",
-   "2026-12-29"
-  ],
   "EP|2026-12-30|RHOSLC": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-03|RHOP": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-04|Below Deck": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-05|RHONY": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-06|RHOSLC": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-07|Southern Charm": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-10|RHOP": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-11|Below Deck": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "EP|2027-01-12|RHONY": [
-   "tvline",
-   "2026-12-26"
+   "bravo_schedule",
+   "2026-12-30"
   ],
   "EP|2027-01-13|Wife Swap: RH Edition": [
    "yahoo+dmagazine",
    "2026-12-26"
   ],
   "EP|2027-01-19|RHONJ": [
-   "entertainmentnow+tvline",
-   "2026-12-26"
+   "entertainmentnow",
+   "2026-12-30"
+  ],
+  "EP|2027-01-19|RHONY": [
+   "pinknews+justjared+wikipedia",
+   "2026-12-30"
   ],
   "EP|2027-01-20|Wife Swap: RH Edition": [
    "yahoo",
    "2026-12-26"
   ],
   "EP|2027-01-27|Wife Swap: RH Edition": [
-   "yahoo+tvline",
-   "2026-12-26"
+   "tvline",
+   "2026-12-30"
   ],
   "PREMIERE|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "PREMIERE|2027-01-19|RHONJ": [
-   "entertainmentnow+tvline",
-   "2026-12-26"
+   "entertainmentnow",
+   "2026-12-30"
   ],
   "PREMIERE|2027-02-15|Summer House": [
-   "entertainmentnow+pinknews+tvinsider",
-   "2026-12-24"
+   "entertainmentnow",
+   "2026-12-30"
   ],
   "REUNION|RHONY": [
-   "bravo_schedule+tvline",
-   "2026-12-26"
+   "bravo_schedule+pinknews+justjared",
+   "2026-12-30"
   ],
   "REUNION|RHOSLC": [
    "entertainmentnow",
-   "2026-12-26"
+   "2026-12-30"
   ],
   "WWHL|2027-01-04": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "WWHL|2027-01-05": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "WWHL|2027-01-06": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "WWHL|2027-01-07": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "WWHL|2027-01-10": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
   ],
   "WWHL|2027-01-11": [
    "bravo_schedule",
-   "2026-12-29"
+   "2026-12-30"
+  ],
+  "WWHL|2027-01-12": [
+   "bravo_schedule",
+   "2026-12-30"
   ]
  },
  "decisions": {
