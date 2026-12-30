@@ -58,7 +58,8 @@ PLAN = r"""[
   ["a premiere's trailer", function(){tap('[data-track="trailer"]')}, null, sent],
   ["a Source link in a fold", function(){tap('#s-radar [data-track="source"]')}, null, sent],
   ["All episodes", function(){tap('#days a[href="/rhony"][data-track="show_page"]')}, null, sent],
-  ["a Peacock button", function(){tap('#days [data-track="peacock"]')}, null, sent],
+  ["a Peacock button", function(){tap('#days .day [data-track="peacock"]')}, null, sent],
+  ["last night's Peacock button", function(){tap('#days .last [data-track="peacock"]')}, null, sent],
   ["a show's name under Coming up", function(){tap('#coming [data-track="show_link"]')}, null, sent],
   ["an untagged link to another site", function(){tap('#days a[data-fact="online"]')}, null, sent],
   ["an untagged link on this site", function(){tap('#s-extras a[href="/extras/"]')}, null, sent],
@@ -140,7 +141,7 @@ class EveryEvent(unittest.TestCase):
         self.assertEqual(self.sent(step), [], step + " must send nothing")
 
     def test_every_step_ran(self):
-        self.assertEqual(len(self.order), 25)
+        self.assertEqual(len(self.order), 26)
 
     def test_between_them_the_taps_send_all_14_homepage_events_and_no_other(self):
         names = {n for s in self.steps.values() for n, _ in s["events"]}
@@ -176,6 +177,7 @@ class EveryEvent(unittest.TestCase):
 
     def test_peacock_names_the_show_the_part_of_the_page_and_the_night(self):
         self.one("a Peacock button", "peacock", {"show": "RHONY", "area": "week", "night": "2026-12-08"})
+        self.one("last night's Peacock button", "peacock", {"show": "Below Deck", "area": "week", "night": "2026-12-07"})
 
     def test_show_link_names_the_show(self):
         self.one("a show's name under Coming up", "show_link", {"show": "Wife Swap: The Real Housewives Edition S2", "area": "coming"})

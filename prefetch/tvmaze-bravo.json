@@ -3,7 +3,7 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-30T11:16:04+00:00",
+ "read_at": "2026-12-30T15:37:10+00:00",
  "days": [
   "2026-12-30",
   "2026-12-31",
@@ -24,6 +24,16 @@
  ],
  "days_ok": 16,
  "rows": [
+  {
+   "date": "2026-12-30",
+   "time": "20:00",
+   "runtime": 60,
+   "show": "The Real Housewives of Salt Lake City",
+   "season": 7,
+   "episode": 16,
+   "title": "750",
+   "url": "https://www.tvmaze.com/episodes/3875722/the-real-housewives-of-salt-lake-city-7x16-750"
+  },
   {
    "date": "2026-12-30",
    "time": "21:00",
@@ -87,12 +97,12 @@
   {
    "date": "2027-01-06",
    "time": "20:00",
-   "runtime": 60,
+   "runtime": 90,
    "show": "The Real Housewives of Salt Lake City",
    "season": 7,
-   "episode": 16,
+   "episode": 17,
    "title": "A Prom to Remember",
-   "url": "https://www.tvmaze.com/episodes/3868805/the-real-housewives-of-salt-lake-city-7x16-a-prom-to-remember"
+   "url": "https://www.tvmaze.com/episodes/3868805/the-real-housewives-of-salt-lake-city-7x17-a-prom-to-remember"
   },
   {
    "date": "2027-01-06",

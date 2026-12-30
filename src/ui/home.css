@@ -50,6 +50,14 @@
 /* the pill ("Starts in 20 min"), and the Peacock line: both start 17px in, like the heading and the words in a row */
 .tp{min-height:28px;padding:7px 11px;border:1px solid var(--line2);border-radius:99px;background:var(--card2);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
 .pkl{margin:14px 7px 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
+/* "Last night, now on Peacock" (D-55): one card over the Tonight card, a line per episode. From 900px it is one slim
+   bar: the heading, then the episodes beside it */
+.last{grid-column:1/-1;padding:14px 17px 6px}
+.last h2{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.last .live-tag{display:inline-flex;margin:0 0 0 6px}
+.last li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:6px 0}
+.last .si{display:block;width:22px;height:22px;margin:0}
+@media (min-width:900px){.last{display:flex;align-items:center;gap:32px;padding-block:6px}.last h2{flex:none}.last ul{display:flex;flex-wrap:wrap;gap:0 40px;min-width:0}}
 /* ---------- the day strip: phones and tablets (from 1840 px the 7 cards are the strip) ---------- */
 /* it runs edge to edge, so the dates slide off both sides of the screen; at rest the first and last line up with the cards.
    overflow hidden up and down: a finger can only move it sideways. The 4px above and below leave room for the focus ring */
