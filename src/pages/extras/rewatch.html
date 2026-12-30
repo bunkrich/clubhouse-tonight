@@ -1,0 +1,42 @@
+<!-- The Dallas rewatch companion (/extras/rewatch/rhod/, Dec 28, 2026). Every episode, the seasons, the people, the
+     facts and the dictionary are written into the page at build, so it all reads with JavaScript off. /assets/rewatch.js
+     adds what needs the visitor's own state (ticks, the spoiler shield, the passport) and draws the charts, the
+     friendship web and the map from /extras/data/rewatch-rhod.json. Built from data/extras/editorial/rewatch-rhod.json
+     by rewatch() in src/build/extras.js. Lit by Dallas's colours, in the site's own Extras parts (Brent, Dec 28). -->
+{{head}}
+<body class="lit rw" style="{{lit}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/watch/rhod/">Dallas</a><span aria-hidden="true">›</span><span>Rewatch</span></p>
+<p class="eyebrow">The Real Housewives of Dallas · 2016–2021</p><h1 class="title">The Dallas <span class="g">rewatch companion</span></h1><p class="lede">All {{n}} episodes in order. Tick them off as you go, answer each one’s trivia, earn a badge for every season, and keep the spoilers hidden until you get there.</p></div>
+<div class="wrap"><div class="card rwme" id="me" data-facts="episode"><div class="rwp"><p class="k" id="meN">0 of {{n}} watched</p><div class="rwbar" aria-hidden="true"><i id="meBar"></i></div></div>
+<p class="k">Up next</p><h2 id="nextT"><a href="#e-{{first_id}}" data-fact="title">{{first_title}}</a></h2><p class="sub" id="nextS">{{first_line}}</p><div class="rwhk" id="nextH"></div>
+<p class="acts" id="nextA"><a class="pk pko" href="{{first_pk}}" data-track="peacock">{{play}}Watch on Peacock ↗</a><button class="btn" type="button" id="nextDone" hidden>Mark watched</button></p>
+<div class="rwopt" id="opts" hidden><button class="chip" type="button" id="shield" aria-pressed="false">Hide spoilers ahead</button><button class="chip" type="button" id="reset">Start over</button></div></div></div>
+<div class="wrap"><div class="tiles">{{tiles}}</div></div>
+<section class="band" aria-labelledby="h-eps"><div class="wrap"><h2 class="sec" id="h-eps">Every episode</h2>
+<p class="sub">Tap an episode's number to tick it off. ★ Iconic marks the ones Bravo calls the show's best.</p>
+<div class="epl">{{seasons}}</div>
+<p class="cred">{{fix}}</p></div></section>
+<section class="band" aria-labelledby="h-pass"><div class="wrap"><h2 class="sec" id="h-pass">Trip passport</h2><p class="sub">Every cast trip, stamped once you've watched all of its episodes.</p>
+<ul class="rwst">{{stamps}}</ul></div></section>
+<section class="band" aria-labelledby="h-web"><div class="wrap"><h2 class="sec" id="h-web">Who's friends with whom</h2><p class="sub">{{web_note}}</p>
+<div class="card rwweb"><div class="seg" id="webC" role="group" aria-label="Pick a point in the show">{{chapters}}</div><div class="rwsvg" id="web" role="img" aria-label="The friendship web"></div><p class="rwkey"><span><i class="cl"></i>Close</span><span><i class="fd"></i>Feuding</span></p></div></div></section>
+<section class="band" aria-labelledby="h-view"><div class="wrap"><div class="card chart"><p class="k">Viewers per episode</p><h2 id="h-view">From {{first_m}}M at the premiere to {{last_m}}M at the end</h2><div class="rwsvg rwv" id="views"></div><p class="k" id="viewR" aria-live="polite">Peak: {{peak_m}}M viewers, {{peak_label}}. Point at a bar for its episode.</p></div></div></section>
+<section class="band" aria-labelledby="h-map"><div class="wrap"><h2 class="sec" id="h-map">Where they went</h2><p class="sub">Every place the episodes name: public places only, never a home.</p>
+<div class="card rwmap"><div class="seg" role="group" aria-label="Map view"><button type="button" aria-pressed="true" data-v="na">Near home</button><button type="button" aria-pressed="false" data-v="w">The world</button></div><div class="rwat"><canvas id="map" role="img" aria-label="A globe with every place in the show, and an arc from Dallas to each trip"></canvas></div><p class="k" id="mapR" aria-live="polite">Tap a pin for its place and episodes.</p></div>
+<ul class="rwpl">{{places}}</ul></div></section>
+<section class="band" aria-label="More for your rewatch"><div class="wrap rwmore">
+<a class="tool card" href="/extras/rewatch/rhod/cast/"><span class="k">The cast</span><h3>Where are they now</h3><p>Who was in which season, fun facts and the Dallas dictionary.</p><span class="go">Meet the cast →</span></a>
+<a class="tool card" href="/extras/rewatch/rhod/party/"><span class="k">Watch party kit</span><h3>Bingo, a reunion ballot and a quiz</h3><p>Which Dallas Housewife are you?</p><span class="go">Open the kit →</span></a>
+<a class="tool card" href="/extras/rewatch/rhod/tour/"><span class="k">Dallas in a day</span><h3>Six places from the show you can visit</h3><p>From Southfork Ranch to House of Blues.</p><span class="go">Plan the day →</span></a></div></section>
+<section class="band"><div class="wrap"><p class="acts"><a class="pk pko" href="{{peacock}}" data-track="peacock">Dallas on Peacock ↗</a><a class="btn" href="/extras/watch/?f=rhod">Plan a Dallas binge</a><a class="btn" href="{{pod_url}}">{{pod_name}} ↗</a></p>
+<p class="cred">{{pod_note}}</p>
+<p class="cred">Titles and dates from <a href="https://www.tvmaze.com/shows/14239/the-real-housewives-of-dallas">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), WWHL guests from TVmaze's listings, viewers as reported on <a href="https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas">Wikipedia</a>. Notes and the friendship web are our own words and opinions. Your ticks stay on this device. Checked {{checked}}.</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/rewatch.js?v={{build}}" defer></script>
+</body>
+</html>

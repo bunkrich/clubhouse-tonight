@@ -109,7 +109,8 @@ def validate(data_dir=None):
     files = {"franchises.json": "franchises", "seasons.json": "seasons", "sources.json": "sources",
              "editorial/start-here.json": "start-here", "editorial/holiday.json": "holiday",
              "editorial/iconic.json": "iconic", "editorial/trips.json": "trips",
-             "editorial/spots.json": "spots", "editorial/holidays.json": "holidays"}
+             "editorial/spots.json": "spots", "editorial/holidays.json": "holidays",
+             "editorial/rewatch-rhod.json": "rewatch"}
     for rel in sorted(os.listdir(os.path.join(d, "episodes"))):
         files[f"episodes/{rel}"] = "episodes"
     for rel in sorted(os.listdir(os.path.join(d, "editorial", "cards"))):
@@ -312,6 +313,67 @@ def validate(data_dir=None):
             errs.append(f"{srel}: {at}: has a closing year but is not marked closed")
         if s.get("opened") and s.get("closed") and s["closed"] < s["opened"]:
             errs.append(f"{srel}: {at}: closed before it opened")
+
+
+    # The Dallas rewatch companion (Dec 28, 2026): every episode of the franchise appears once, in order; every
+    # episode, place and person it names exists; a place is a town or a public venue (never a home); a corrected air
+    # date says why and where from.
+    rrel = "editorial/rewatch-rhod.json"
+    rdoc = docs.get(rrel)
+    if rdoc:
+        fk = rdoc["franchise"]
+        mine = sorted(i for i, e in episodes.items() if e["franchise"] == fk and e["type"] in ("episode", "reunion"))
+        ids = [e["id"] for e in rdoc["episodes"]]
+        if ids != mine:
+            errs.append(f"{rrel}: episodes must be every {fk} episode once, in order ({len(ids)} listed, {len(mine)} in episodes/{fk}.json)")
+        pkeys = [p["key"] for p in rdoc["places"]]
+        if len(set(pkeys)) != len(pkeys):
+            errs.append(f"{rrel}: a place key is listed twice")
+        for pl in rdoc["places"]:
+            if RESIDENCE.search(re.sub(r"^House of ", "", pl["name"])):   # "House of Blues" is a venue
+                errs.append(f"{rrel}: place {pl['key']}: {pl['name']!r} looks like a private home")
+        seasons_n = {s["season"] for s in rdoc["seasons"]}
+        for e in rdoc["episodes"]:
+            for k in e["places"]:
+                if k not in pkeys:
+                    errs.append(f"{rrel}: {e['id']}: unknown place {k!r}")
+            if int(e["id"][-5:-3]) not in seasons_n:
+                errs.append(f"{rrel}: {e['id']}: its season is not in seasons")
+        named = lambda xs: [x for x in xs if x not in ids]
+        for x in rdoc["dictionary"]:
+            for i in named(x["eps"]):
+                errs.append(f"{rrel}: dictionary {x['term']!r}: unknown episode {i}")
+        for x in rdoc["tour"]["stops"]:
+            for i in named(x["eps"]):
+                errs.append(f"{rrel}: tour {x['name']!r}: unknown episode {i}")
+        for f in rdoc["airedFix"]:
+            if f["id"] not in ids:
+                errs.append(f"{rrel}: airedFix {f['id']}: unknown episode")
+        people = set(rdoc["quiz"]["people"])
+        for q in rdoc["quiz"]["questions"]:
+            for a in q["a"]:
+                if a[1] not in people:
+                    errs.append(f"{rrel}: quiz {q['q']!r}: {a[1]!r} has no result")
+        for c in rdoc["web"]["chapters"]:
+            if c["from"] not in ids:
+                errs.append(f"{rrel}: web {c['label']}: unknown episode {c['from']}")
+            both = {frozenset(x) for x in c["close"]} & {frozenset(x) for x in c["feud"]}
+            for pair in both:   # a line is close or feuding, never both at once
+                errs.append(f"{rrel}: web {c['label']}: {' and '.join(sorted(pair))} are both close and feuding")
+        if len(set(rdoc["bingo"])) != len(rdoc["bingo"]):
+            errs.append(f"{rrel}: a bingo square is listed twice")
+        # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
+        by_host = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo"}
+        for e in rdoc["episodes"]:
+            f = e.get("fact")
+            if f and by_host.get(f["url"].split("/")[2]) != f["by"]:
+                errs.append(f"{rrel}: {e['id']}: the fact says it is from {f['by']}, but its link goes to {f['url'].split('/')[2]}")
+            if f and e.get("recap") == f["url"]:
+                errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
+            # Every episode sets itself up (the hook, read before it is watched) and asks one question (after).
+            for k in ("hook", "trivia"):
+                if k not in e:
+                    errs.append(f"{rrel}: {e['id']}: has no {k}; every episode has a hook and a trivia question")
 
     # Bravo links are the clean address (Dec 26, 2026, audit DATA-15). Search results sometimes hand back
     # bravotv.com/index%2ephp/... or /index.php/...: the same page under an encoded or internal path, which the site

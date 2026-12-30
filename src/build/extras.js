@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", rewatch: "/extras/watch/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -70,6 +70,7 @@ function hub(o) {
       tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
       tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
+      tool("/extras/rewatch/rhod/", '<i class="ic" style="--i:14"></i>', "Dallas · 78 episodes", "Dallas rewatch", "Tick off every episode with spoilers hidden, then play bingo, take the quiz and tour Dallas.", "Start the rewatch →") +
       tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:13"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
@@ -295,6 +296,7 @@ function watch(o) {
 }
 
 /* ------------------------------------------------------------------------------------------- one franchise's guide */
+const REWATCHES = { rhod: "/extras/rewatch/rhod/" };   // a franchise with a rewatch companion: its guide links to it
 function franchise(o, f) {
   const key = f.key;
   const tile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
@@ -318,7 +320,7 @@ function franchise(o, f) {
   }), {
     lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, abbr: esc(f.abbr), badge: badge(key), short: esc(f.short.replace(/\.$/, "")), name: esc(f.name), status: esc(f.status),
     tiles: tile("Seasons", f.seasons) + tile("Episodes", f.episodes_fmt) + tile("Hours, every season", f.hours_fmt, "streaming, no ads") + tile("From our start", f.rec_hours_fmt, `hours, ${f.rec_episodes_fmt} episodes`),
-    start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a></div>`,
+    start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a>${REWATCHES[key] ? `<p><a class="txt" href="${REWATCHES[key]}">Rewatching? Use the episode-by-episode companion</a></p>` : ""}</div>`,
     other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p>${f.other.plan ? `<a class="btn" href="/extras/watch/?f=${key}&amp;start=s1#plan">Plan it</a>` : ""}</div>` : "",
     eras: f.eras.map(e => `<li style="flex:${e.to - e.from + 1}"><b>${esc(e.name)}</b><span>S${e.from}${e.to !== e.from ? "–" + e.to : ""}</span></li>`).join(""),
     seasons_line: `${f.seasons} ${f.seasons === 1 ? "season" : "seasons"}, ${f.episodes_fmt} episodes. Hours are streaming time without ads.`,
@@ -349,11 +351,89 @@ function confessional(o) {
   }));
 }
 
+
+/* --------------------------------------------------------------------- the Dallas rewatch companion (Dec 28, 2026) */
+/* Three pages from one model (rewatch() in src/build/extras.py): the companion, the watch party kit and the tour.
+   The words between tags are escaped as text needs (& < >) and no more: the companion is close to its 12,000 bytes. */
+const tx = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const anchor = id => "e-" + id.replace(/^[a-z]+-/, "");   // rhod-s01e04 -> e-s01e04
+const SE = e => `S${e.s} E${e.e}`;
+const rwShell = (o, slug, title, desc) => Object.assign(shell(o.build, "rewatch", { slug, title, desc }), { build: o.build, lit: cv(o.rewatch.key) + `;--mesh1:${col(o.rewatch.key)[0]};--mesh2:${col(o.rewatch.key)[1]}` });
+function rewatch(o) {
+  const R = o.rewatch, E = R.episodes, tile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const first = E[0], mtop = R.peak;
+  /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
+  const row = e => `<li id="${anchor(e.id)}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
+    `<div class="w"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small>` +
+    `<p>${tx(e.note)}</p>${e.iconic ? `<p class="iw">${tx(e.iconic)}</p>` : ""}</div></li>`;
+  const seasons = R.seasons.map(S => {
+    const mine = E.filter(e => e.s === S.season);
+    return `<details class="fold card rws" id="s${S.season}"${S.season === 1 ? " open" : ""}><summary><span class="em" aria-hidden="true">${S.season}</span><span><b>Season ${S.season} · ${S.year}</b><span><span class="sn">${S.episodes} episodes</span> · ${tx(S.aired)}</span></span>${CHEV}</summary><div class="in">` +
+      `<p class="k">Housewives: ${tx(S.cast.join(", "))}${S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : ""}.</p>${S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : ""}` +
+      `<ol class="rwl">${mine.map(row).join("")}</ol></div></details>`;
+  }).join("");
+  const stamps = R.stamps.map(t => `<li class="card" data-eps="${t.eps.join(" ")}"><b>${tx(t.name)}</b><small>${tx(t.label)}</small></li>`).join("");
+  const fix = rewatchFix(R, E);
+  const places = R.places.map(p => `<li><b>${tx(p.name)}</b> <small>${tx(p.labels.join(", "))}</small> <a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.maps)}">Map ↗</a></li>`).join("");
+  return page.fill(tpl("rewatch.html"), Object.assign(rwShell(o, "extras/rewatch/rhod/", "RHOD Rewatch Guide: Every Dallas Episode, With a Checklist",
+    `Rewatch all ${E.length} episodes of The Real Housewives of Dallas: a checklist with a spoiler shield, the iconic episodes, WWHL guests and viewers for each, every trip on a map and the friendship web.`), {
+    n: E.length, first_id: anchor(first.id).slice(2), first_title: tx(first.title), first_line: `${SE(first)} · ${esc(first.aired_fmt)}`, first_pk: esc(R.first_pk), play: PLAY,
+    tiles: tile("Episodes", E.length, `${R.seasons.length} seasons, reunions included`) + tile("Watch time", `${Math.round(R.hours)} h`, "About 43 minutes each") +
+      tile("Trips", R.stamps.length, "Oklahoma to Thailand") + tile("Iconic", R.iconic_n, "Bravo's own picks"),
+    seasons, fix, stamps, web_note: tx(R.web_note), chapters: R.web.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${tx(c)}</button>`).join(""),
+    first_m: R.views.first, last_m: R.views.last, peak_m: mtop.m, peak_label: mtop.label, places,
+    peacock: esc(R.peacock), pod_url: esc(R.podcast.url), pod_name: "AfterBuzz after-show", pod_note: tx(R.podcast.note), checked: esc(R.checked_fmt),
+  }));
+}
+function rewatchCast(o) {
+  const R = o.rewatch;
+  const sh = R.seasons.map(S => `<th scope="col">S${S.season}</th>`).join("");
+  const RL = { m: '<i class="m" aria-hidden="true"></i>', f: '<i class="f" aria-hidden="true"></i>', g: '<i class="g" aria-hidden="true"></i>', "-": "" };   // drawn by CSS: a glyph like ◐ is missing from many fonts
+  const tl = R.timeline.map(t => `<tr><th scope="row">${tx(t.name)}</th>${[...t.roles].map(r => `<td>${RL[r]}<span class="sr">${{ m: "Housewife", f: "Friend", g: "Guest", "-": "Not in it" }[r]}</span></td>`).join("")}</tr>`).join("");
+  const now = R.now.map(n => `<div class="card box"><p class="lab">${tx(n.years)}</p><h3>${tx(n.name)}</h3><p>${tx(n.text)}</p><p class="srcs"><a href="${esc(n.source.url)}">${tx(n.source.label)}</a></p></div>`).join("");
+  const facts = R.facts.map(f => `<li><b>${tx(f.lead)}</b> ${tx(f.text)}</li>`).join("");
+  const dict = R.dictionary.map(d => `<div><dt>${tx(d.term)}</dt><dd>${tx(d.means)} <span class="k">${d.eps.map((id, j) => `<a href="/extras/rewatch/rhod/#${anchor(id)}">${d.labels[j]}</a>`).join(", ")}</span></dd></div>`).join("");
+  return page.fill(tpl("rewatch-cast.html"), Object.assign(rwShell(o, "extras/rewatch/rhod/cast/", "RHOD Cast: Where Are They Now, Fun Facts and Lingo",
+    "Every Real Housewives of Dallas Housewife and friend, season by season, where each one is now with a dated source, fun facts about the show and the Dallas dictionary of nicknames."), {
+    season_heads: sh, timeline: tl, now, facts, dictionary: dict, checked: esc(R.checked_fmt),
+  }));
+}
+function rewatchFix(R, E) {
+  return R.fixes.map(f => `${SE(E.find(e => e.id === f.id))} is dated ${esc(f.aired_fmt)}: ${tx(f.why)}`).join(" ");
+}
+function rewatchParty(o) {
+  const R = o.rewatch, ppl = Object.keys(R.quiz.people);
+  const bingo = R.bingo.slice(0, 24).map((b, i) => `<button type="button" aria-pressed="false" data-b="${i}">${tx(b)}</button>`);
+  bingo.splice(12, 0, '<button type="button" aria-pressed="true" class="fr" disabled>Free square</button>');
+  const opts = ["", ...R.cast].map(n => `<option${n ? "" : ' value=""'}>${n ? tx(n) : "Pick one"}</option>`).join("");
+  const ballot = R.ballot.map((b, i) => `<label class="rwq">${tx(b)}<select class="inp" name="b${i}">${opts}</select></label>`).join("");
+  /* each question's answers turn by three places, so no Housewife's answer is always first */
+  const quiz = R.quiz.questions.map((q, i) => `<fieldset class="rwq"><legend>${i + 1}. ${tx(q.q)}</legend>${q.a.slice(i * 3 % q.a.length).concat(q.a.slice(0, i * 3 % q.a.length)).map(a => `<label class="chip"><input type="radio" name="q${i}" value="${ppl.indexOf(a[1])}">${tx(a[0])}</label>`).join("")}</fieldset>`).join("");
+  const reunions = R.seasons.map(S => `<option>Season ${S.season}</option>`).join("");
+  return page.fill(tpl("rewatch-party.html"), Object.assign(rwShell(o, "extras/rewatch/rhod/party/", "RHOD Watch Party: Bingo, Reunion Ballot and Quiz",
+    "A Real Housewives of Dallas watch party kit: a fresh bingo card for every guest, a reunion ballot to fill in before it starts and the quiz: which Dallas Housewife are you?"), {
+    bingo: bingo.join(""), ballot, reunions, quiz, more: esc(JSON.stringify(R.bingo)), people: esc(JSON.stringify(ppl.map(k => R.quiz.people[k]))),
+  }));
+}
+function rewatchTour(o) {
+  const R = o.rewatch, T = R.tour, byId = Object.fromEntries(R.episodes.map(e => [e.id, e]));
+  const q = s => encodeURIComponent(s.name + ", " + s.where.split(",")[0]);
+  const stops = T.stops.map((s, i) => `<li class="card"><span class="em" aria-hidden="true">${i + 1}</span><div><p class="lab">${tx(s.when)} · ${tx(s.where)}</p><h3>${tx(s.name)}</h3><p>${tx(s.what)}</p>` +
+    (s.eps.length ? `<p class="k">Seen in ${s.eps.map(id => `<a href="/extras/rewatch/rhod/#${anchor(id)}">${SE(byId[id])}</a>`).join(", ")}</p>` : "") +
+    `<p class="acts"><a class="btn" href="${esc(s.link)}">${tx(s.linkLabel)} ↗</a><a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=${q(s)}">Map ↗</a></p></div></li>`).join("");
+  const route = "https://www.google.com/maps/dir/?api=1&amp;origin=" + q(T.stops[0]) + "&amp;destination=" + q(T.stops[T.stops.length - 1]) + "&amp;waypoints=" + T.stops.slice(1, -1).map(q).join("%7C");
+  return page.fill(tpl("rewatch-tour.html"), Object.assign(rwShell(o, "extras/rewatch/rhod/tour/", "RHOD Tour: Six Dallas Places From the Show in a Day",
+    "A one-day Real Housewives of Dallas tour: Southfork Ranch, Highland Park Village, the Dallas Arboretum, Fair Park and more, in driving order, with the episodes each one is in."), {
+    lede: tx(T.lede), stops, route, checked: esc(R.checked_fmt),
+  }));
+}
+
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
   "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
   "extras/confessional/index.html": confessional,
+  "extras/rewatch/rhod/index.html": rewatch, "extras/rewatch/rhod/party/index.html": rewatchParty, "extras/rewatch/rhod/cast/index.html": rewatchCast, "extras/rewatch/rhod/tour/index.html": rewatchTour,
 };
 
 /** Every page, by file. A page that cannot be drawn throws, and the build stops. */
