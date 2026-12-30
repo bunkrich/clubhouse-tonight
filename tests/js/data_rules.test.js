@@ -310,7 +310,7 @@ test("every rule C01 to C71 has a failing-on-purpose case, and no case names an 
   const have = new Set(CASES.map(c => c[0]));
   assert.deepEqual(rules.IDS.filter(id => !have.has(id)), [], "rules with no test");
   assert.deepEqual([...have].filter(id => !rules.IDS.includes(id)), [], "tests for rules that don't exist");
-  assert.equal(rules.IDS.length, 70);
+  assert.equal(rules.IDS.length, 71);
 });
 
 test("each rule fails on purpose with v1's exact message", { concurrency: 8 }, async (t) => {
