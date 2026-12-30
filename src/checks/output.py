@@ -331,7 +331,7 @@ def apply_day_one(findings, live=False):
 PUBLIC = [
     ("*.html", "the pages in the site's root (build templates are taken out just below)"),
     ("weekly.md", "the weekly Markdown feed"), ("weekly-*.md", "one weekly Markdown file per show"),
-    ("schedule.json", "feed"), ("history.json", "feed"), ("calendar.ics", "feed"), ("tonight.txt", "feed"), ("llms.txt", "feed"),
+    ("schedule.json", "feed"), ("history.json", "feed"), ("calendar.ics", "feed"), ("calendar-pt.ics", "the same calendar for Bravo's Pacific feed"), ("tonight.txt", "feed"), ("llms.txt", "feed"),
     ("version.txt", "the build ID that open tabs compare"), ("robots.txt", ""), ("sitemap.xml", ""), ("site.webmanifest", ""),
     ("sw.js", "the service worker"), ("widget.js", "the iPhone widget script"),
     ("data.js", "v1 serves the raw data file; it holds nothing the pages don't show. Whether it stays public is Brent's call"),
@@ -522,7 +522,7 @@ def stage_guard(base):
 
 # ---------------------------------------------------------------------------------------------------- N16 noindex
 NOINDEX_PAGES = [_glob(x) for x in ("me.html", "404.html", "beta/**/*.html", "v2-design/*.html")]
-NOINDEX_FEEDS = [_glob(x) for x in ("schedule.json", "history.json", "tonight.txt", "version.txt", "calendar.ics", "weekly.md", "weekly-*.md")]
+NOINDEX_FEEDS = [_glob(x) for x in ("schedule.json", "history.json", "tonight.txt", "version.txt", "calendar.ics", "calendar-pt.ics", "weekly.md", "weekly-*.md")]
 
 
 def noindex(base):
@@ -1032,6 +1032,7 @@ EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec
 EXTRAS_REWATCH = ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"]   # the Dallas rewatch companion (Dec 28, 2026)
 EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH
 EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+WEST = "assets/west.js"   # West Coast times: loaded by site.js for a browser on Pacific time, never by a tag in a page
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]
@@ -1516,11 +1517,13 @@ def sw_handover(base):
     for u in sorted(later - {nr.addresses(f)[0] for f in EXTRAS}):
         p.append(f"N13 sw.js: the worker saves {u} when it is visited, but it is not an Extras page v2 builds: only a page v2's builder makes carries the build ID the worker matches (PLAN 7.2.6)")
     for u in sorted(lazy):
-        if u.split("?")[0].lstrip("/") not in EXTRAS_ONLY:
+        if u.split("?")[0].lstrip("/") not in [*EXTRAS_ONLY, WEST]:
             p.append(f"N13 sw.js: {u} is on the worker's saved-when-asked list, but it is not one of the files only Extras pages load")
     for f in EXTRAS_ONLY:
         if os.path.isfile(os.path.join(base, f)) and not [u for u in lazy if u.split("?")[0] == "/" + f]:
             p.append(f"N13 sw.js: /{f} is not on the worker's saved-when-asked list, so a visited Extras page would open offline without it")
+    if os.path.isfile(os.path.join(base, WEST)) and not [u for u in lazy if u.split("?")[0] == "/" + WEST]:
+        p.append(f"N13 sw.js: /{WEST} is not on the worker's saved-when-asked list, so a Pacific viewer's page would show Eastern times offline")
     return p
 
 

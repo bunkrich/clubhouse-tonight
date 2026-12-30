@@ -126,4 +126,7 @@ check(); setInterval(check, 60000);
 addEventListener("online", check); addEventListener("offline", check);
 d.addEventListener("visibilitychange", check);
 }
+if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
+}
 })();

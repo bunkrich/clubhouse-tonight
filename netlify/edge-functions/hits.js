@@ -33,7 +33,7 @@ import { getStore } from "@netlify/blobs";
 
 const FEED = /\.(json|txt|md|ics|xml)$/i;
 // The site's published feed files (tests/test_hits.py keeps this list equal to what public_folder.py publishes).
-const FEEDS = new Set(["/schedule.json", "/history.json", "/tonight.txt", "/llms.txt", "/calendar.ics", "/sitemap.xml",
+const FEEDS = new Set(["/schedule.json", "/history.json", "/tonight.txt", "/llms.txt", "/calendar.ics", "/calendar-pt.ics", "/sitemap.xml",
   "/robots.txt", "/indexnow.json", "/extras/data/trips.json", "/extras/data/watch.json", "/extras/data/world.json",
   "/extras/data/spots.json", "/extras/data/us.json", "/extras/data/rewatch-rhod.json"]);
 const KEY_FILE = /^\/[0-9a-f]{32}\.txt$/;        // IndexNow's key file (hex only)

@@ -306,7 +306,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 
 - Short, plain, fan-friendly. Lead with the fan name (RHONY, not "The Real Housewives of New York City") in titles.
 - Synopses in our own words, one or two lines.
-- Numbers and times: `S12 E3`, `8:00 PM ET`, `Fri 6 AM`.
+- Numbers and times: `S12 E3`, `8:00 PM ET`, `Fri 6 AM ET`.
 - Section headings have no trailing full stop.
 - No exclamation points in UI. No "click here."
 - Bravo's own schedule is the top source. Anything else is tagged (section 4.4).

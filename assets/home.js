@@ -25,12 +25,13 @@ for (let k = 0; k < 2; k++) { const n = ny(g), [a, b, c] = n.d.split("-").map(Nu
 return g;
 };
 const tvDay = n => n.h < 6 ? addDays(n.d, -1) : n.d;
-const today = now => tvDay(ny(now));
-const isLive = (d, now) => now >= etMs(d, "06:00");
+const X = { lag: 0 };
+const today = (now, pk) => tvDay(ny(pk ? now + X.lag : now));
+const isLive = (d, now) => now + X.lag >= etMs(d, "06:00");
 const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PLAY = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>';
 const ic = d => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
-const ICO = { play: ic('<path d="M7.5 4.5v15l12-7.5z"/>'), list: ic('<path d="M8.5 6h12M8.5 12h12M8.5 18h12M3.6 6h.01M3.6 12h.01M3.6 18h.01"/>'), clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'), back: ic('<path d="m14 6-6 6 6 6"/>') };
+const ICO = { clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'), back: ic('<path d="m14 6-6 6 6 6"/>') };
 const ST = { ok: "Confirmed", li: "Listing", rep: "Reported", chk: "Unconfirmed" };
 const unsure = k => k === "li" || k === "rep" || k === "chk";
 const pill = (k, pre) => ST[k] ? `<span class="st${k === "li" ? "" : " " + k}" data-fact="status">${k === "ok" ? "✓ " : ""}${pre || ""}${ST[k]}</span>` : "";
@@ -76,9 +77,9 @@ const pk = (d, show, early, ep, name, now) => {
 const u = peacockUrl(show, ep);
 if (early === "streaming") return pkLive(u, name, 1);
 const drop = early || addDays(d, 1);
-return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1, name);
+return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM ET", 1, name);
 };
-const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM", 0, name);
+const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM ET", 0, name);
 let rid = 0;
 const tm = (t, small, live, done) => `<span data-fact="time">${t ? parts(t)[0] + `<span class="ap"> ${parts(t)[1]}</span>` : "TBA"}</span>${small ? `<small>${small}</small>` : ""}${live ? '<small class="on" data-fact="onnow">On now</small>' : done ? '<small class="ai">Aired</small>' : ""}`;
 const icon = n => `<svg class="si" aria-hidden="true"><use href="#i-${esc(sh(n)[3])}"/></svg>`;
@@ -190,7 +191,7 @@ const lands = (d, eps, w, now) => {
 const as = D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show));
 const n = eps.length + as.length + (w && !w.off ? 1 : 0);
 if (!n || eps.some(e => e[6] || !e[1] || e[4] === "rep" || e[4] === "chk") || as.some(a => !(a.pk && a.pkurl)) || isLive(addDays(d, 1), now)) return "";
-return `<p class="pkl">${n === 1 ? "Lands" : n === 2 ? "Both land" : `All ${n} land`} on Peacock ${ny(now).d > d ? "this morning" : "tomorrow"} at 6 AM</p>`;
+return `<p class="pkl">${n === 1 ? "Lands" : n === 2 ? "Both land" : `All ${n} land`} on Peacock ${ny(now).d > d ? "this morning" : "tomorrow"} at 6 AM ET</p>`;
 };
 const soon = now => {
 const d = today(now), w = wwFor(d, now), it = E.filter(e => e[0] === d && e[1]).map(e => [etMs(d, e[1]), onNow(e, now), etMs(d, e[1]) + runtime(e) * 6e4]);
@@ -218,12 +219,12 @@ const e = E.filter(x => x[0] > d).sort((a, b) => (a[0] + a[1]).localeCompare(b[0
 if (!e) return "";
 const r = row({ kind: "next", show: e[2], tm: tm(e[1], dow(e[0])), word: !e[1], title: esc(e[2]), sub: epLine(e[3]), pill: tag(e[4]),
 panel: full(e[2]) + syn(e) + facts(`<span>${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>`) + acts(showLink(e[2])) }).replace(/ data-facts?="[^"]*"/g, "");
-const pl = e[6] || !e[1] || e[4] === "rep" || e[4] === "chk" ? "" : `<p class="pkl">Lands on Peacock ${dow(addDays(e[0], 1))} at 6 AM</p>`;
+const pl = e[6] || !e[1] || e[4] === "rep" || e[4] === "chk" ? "" : `<p class="pkl">Lands on Peacock ${dow(addDays(e[0], 1))} at 6 AM ET</p>`;
 return `<p class="nx">Next new episode</p>` + r.replace('class="row', 'class="row nxt') + pl;
 };
 const days = (now, view, past) => {
 rid = 0;
-const t0 = today(now), pk7 = view === "peacock";
+const pk7 = view === "peacock", t0 = today(now, pk7);
 let out = "";
 for (let i = past ? -7 : 0; i < 7; i++) {
 const d = addDays(t0, i);
@@ -257,10 +258,10 @@ return out;
 const sig = now => {
 const t = today(now), w = wwFor(t, now);
 return E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const x = wwFor(k, now); return x && x.live; }).join() +
-(ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "");
+(ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "") + (isLive(addDays(t, 1), now) ? "p" : "");
 };
 const lineup = (now, view) => {
-const pk7 = view === "peacock", wd = dt(today(now)).getUTCDay(), G = D.GRID;
+const pk7 = view === "peacock", wd = dt(today(now, pk7)).getUTCDay(), G = D.GRID;
 const already = s => { const r = E.filter(e => e[2] === s); return r.length > 0 && r.every(e => e[6] === "streaming"); };
 const rows = pk7 ? G.map((g, i) => [g[0], G[(i + 6) % 7][1].filter(s => !/After Show/.test(s[2]) && !already(s[1])).map(s => ["06:00", s[1], s[2], ""])]) : G;
 const slot = s => {
@@ -271,17 +272,18 @@ return `<div class="lu-it" data-facts="slot">${pk7 ? "" : `<span class="tm" data
 (u && !after ? `<a class="pk pko lpk" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch ${f} on Peacock">${PLAY}Peacock</a>` : "") + "</div>";
 };
 return `<div class="lu card">${rows.map((g, i) => `<div class="lu-day${i === wd ? " today" : ""}" data-facts="lu" data-key="${g[0]}"><b${i === wd ? ' data-fact="today"' : ""}>${g[0]}</b><div>${g[1].length ? g[1].map(slot).join("") : '<p class="lu-none" data-fact="none">No new originals</p>'}</div></div>`).join("")}</div>` +
-`<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
+`<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM ET the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
 };
 return { days, lineup, sig, soon, wwFor, onNow, sh, fn, slug, hasPage, vars };
 }
-return { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic };
+return Object.assign(X, { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic });
 });
 (function () {
 "use strict";
 var d = document, R = window.CTRender, box = d.getElementById("ct-data"), $ = function (id) { return d.getElementById(id); };
 if (!R || !box) return;
 var C = JSON.parse(box.textContent), S = R.schedule(C.D, C.pages), track = window.ctTrack || function () { };
+var clock = function () { return Date.now() - R.lag; };
 var view = "bravo", past = false, drawn = { day: C.day, view: "bravo", past: false, sig: C.sig };
 try { var q = new URLSearchParams(location.search).get("view"); view = q === "peacock" || q === "bravo" ? q : localStorage.getItem("ctView") === "peacock" ? "peacock" : "bravo"; } catch (e) { }
 var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -297,7 +299,7 @@ var none = $("noprem"), ev = $("s-events");
 if (none) none.hidden = !!d.querySelector("#prem .prem:not([hidden])");
 if (ev) ev.hidden = !ev.querySelector(".ep:not([hidden])");
 }
-function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(Date.now()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
+function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(clock()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
 function light() {
 var c = d.querySelector(".day.now.glow"), b = d.body, g = function (k) { return c ? c.style.getPropertyValue(k) : ""; };
 b.classList.toggle("tn", !!c);
@@ -306,7 +308,7 @@ b.style.setProperty("--dk1", g("--b1")); b.style.setProperty("--dk2", g("--b2"))
 }
 function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
 function tick() {
-var now = Date.now();
+var now = clock();
 pill();
 d.querySelectorAll(".count").forEach(function (el) {
 var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now), tm = el.getAttribute("data-time");
@@ -315,7 +317,7 @@ el.hidden = !!tm && now >= R.etMs(el.getAttribute("data-date"), tm);
 });
 }
 function draw(keep) {
-var now = Date.now(), day = R.today(now), pk7 = view === "peacock", w = R.words(view, past), days = $("days");
+var now = clock(), pk7 = view === "peacock", day = R.today(now, pk7), w = R.words(view, past), days = $("days");
 var open = keep ? [].map.call(days.querySelectorAll('[aria-expanded="true"]'), function (b) { return b.getAttribute("aria-controls"); }) : null;
 days.innerHTML = S.days(now, view, past);
 if (open) days.querySelectorAll("[aria-controls]").forEach(function (b) { b.setAttribute("aria-expanded", String(open.indexOf(b.getAttribute("aria-controls")) >= 0)); });
@@ -330,24 +332,25 @@ window.ctToday = day;
 tidy(day); pill(); centre(); light();
 }
 function freshen() {
-var now = Date.now();
-if (R.today(now) !== drawn.day) return draw(false);
+var now = clock();
+if (R.today(now, view !== "bravo") !== drawn.day) return draw(false);
 if (view !== "bravo" || past || S.sig(now) === drawn.sig) return;
 var f = d.activeElement, key = f && f.closest && f.closest("#days") ? (f.getAttribute("aria-controls") || f.getAttribute("href")) : null;
 draw(true);
 if (key) { var el = [].filter.call(d.querySelectorAll("#days [aria-controls],#days a[href]"), function (x) { return (x.getAttribute("aria-controls") || x.getAttribute("href")) === key; })[0]; if (el) el.focus({ preventScroll: true }); }
 }
 function atSix() {
-var n = R.ny(Date.now()), next = R.etMs(n.h < 6 ? n.d : R.addDays(n.d, 1), "06:00");
-setTimeout(function () { freshen(); atSix(); }, Math.max(1000, next - Date.now() + 1500));
+var n = R.ny(clock()), next = R.etMs(n.h < 6 ? n.d : R.addDays(n.d, 1), "06:00");
+setTimeout(function () { freshen(); atSix(); }, Math.max(1000, next - clock() + 1500));
 }
 window.ctToday = C.day;
-if (view !== "bravo" || R.today(Date.now()) !== C.day || S.sig(Date.now()) !== C.sig) draw(false); else { tidy(C.day); centre(); light(); }
+if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); centre(); light(); }
 tick(); setInterval(tick, 60000);
 atSix(); setInterval(freshen, 3 * 60000);
 var back = function () { freshen(); tick(); };
 d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") back(); });
 addEventListener("pageshow", function (e) { if (e.persisted) back(); });
+window.ctFeed = function (ms) { R.lag = ms; draw(false); tick(); };
 d.querySelectorAll(".seg button").forEach(function (b) {
 b.addEventListener("click", function () {
 var v = b.getAttribute("data-v");
@@ -397,7 +400,7 @@ f.addEventListener("toggle", function () { try { localStorage.setItem("bravoOpen
 });
 var cb = $("calCopy"), st = $("calSt"), timer = 0;
 cb.addEventListener("click", function () {
-var u = "https://clubhousetonight.com/calendar.ics";
+var u = d.querySelector(".cal a").href.replace("webcal", "https");
 var done = function (ok) {
 clearTimeout(timer);
 if (ok) { cb.textContent = "Link copied ✓"; st.textContent = "Calendar link copied."; timer = setTimeout(function () { cb.textContent = "Copy link"; st.textContent = ""; }, 2500); }

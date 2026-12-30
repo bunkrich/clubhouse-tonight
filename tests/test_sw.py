@@ -82,9 +82,10 @@ class Handover(unittest.TestCase):
         self.assertIn("/", json.loads(pages))
         # every shared file the homepage loads is on the worker's required list, with this build's ID in its address
         # (the three files only Extras pages load are on the saved-when-asked list instead: PLAN 7.2.6)
-        extras_only = sorted(f"/assets/{f}?v={build}" for f in extras.ASSETS)
+        west = ["west.js"]   # West Coast times: only a browser on Pacific time asks for it (site.js), so it is saved when asked too
+        extras_only = sorted(f"/assets/{f}?v={build}" for f in extras.ASSETS + west)
         self.assertEqual(sorted(json.loads(lazy)), extras_only)
-        want = sorted(f"/assets/{f}?v={build}" for f in os.listdir(os.path.join(ROOT, "assets")) if f not in extras.ASSETS)
+        want = sorted(f"/assets/{f}?v={build}" for f in os.listdir(os.path.join(ROOT, "assets")) if f not in extras.ASSETS + west)
         self.assertEqual(sorted(json.loads(shared)), want)
         self.assertEqual(json.loads(later), ["/" + p[:-len("index.html")] for p in extras.PAGES], "every Extras page (Phase 4B: the Watch guide and the franchise guides too), and only those")
         self.assertFalse(set(json.loads(later)) & set(json.loads(pages)), "an Extras page is saved at install")

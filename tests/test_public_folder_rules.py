@@ -30,7 +30,7 @@ NEEDS_TOMLLIB = unittest.skipUnless(HAS_TOMLLIB, "this Python has no tomllib (3.
 ALLOWED = [
     r"[a-z0-9-]+\.html",                      # the homepage, show pages, /wwhl, /holiday-schedule and the utility pages
     r"weekly(?:-[a-z0-9-]+)?\.md",            # the weekly Markdown digests
-    r"(?:schedule|history)\.json", r"calendar\.ics", r"(?:tonight|llms|robots|version)\.txt", r"sitemap\.xml",
+    r"(?:schedule|history)\.json", r"calendar(?:-pt)?\.ics", r"(?:tonight|llms|robots|version)\.txt", r"sitemap\.xml",
     r"sw\.js", r"widget\.js", r"data\.js",    # the service worker, the embeddable widget and its data
     r"site\.webmanifest", r"icon(?:-\d+)?\.(?:png|svg)", r"apple-touch-icon\.png", r"og\.jpg",
     r"[0-9a-f]{32}\.txt",                     # the IndexNow key

@@ -291,7 +291,7 @@ def run():
             row["pk"] = {"k": "live", "u": url}
             row["already"] = True
         elif url:
-            row["pk"] = {"k": "live", "u": url} if live else {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+            row["pk"] = {"k": "live", "u": url} if live else {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM ET"}
         if ep[4] in UNSURE and not past:
             row["st"] = ep[4]
         # an aired episode with no confirmed time just shows its date (never "TBA" for something that already aired)
@@ -507,7 +507,7 @@ def run():
                 when_ = ("tonight" if n[0] == tstr else nice(n[0])) + at_time(n[1])
                 what = "Season premiere" if ep_phrase(n).endswith("premiere") else "Next new episode"
                 ans = [f"{what}: {when_}", " on Bravo · "
-                       + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM.")]
+                       + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM ET.")]
                 answers.append(ans)
                 m = {"key": n[0] + n[1], "start": st, "end": en, "day": tv_day_end(st), "ans": ans, "label": label,
                      "when": ("Tonight" if n[0] == tstr else nice(n[0])) + (f" · {t12(n[1])} ET" if n[1] else " · time TBA"), "title": n[3]}
@@ -521,7 +521,7 @@ def run():
                         m["pk"] = {"k": "live", "u": url}
                 elif url:
                     # the answer line above and the button already say when it hits Peacock; spell it out only when there's no button
-                    m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+                    m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM ET"}
                     m["drop"] = at_ny(drop, "06:00")   # when the pill turns into Watch on Peacock (src/ui/show.js)
                 else:
                     m["note"] = f"On Peacock {nice(drop)} at 6:00 AM ET."
@@ -537,7 +537,7 @@ def run():
             elif drops:
                 d0 = drops[0]
                 ans0 = [f"Latest episode: {ep_phrase(d0)}",
-                        f" aired {'tonight' if d0[0] == tstr else nice(d0[0])} · streaming on Peacock {nice(drop_of(d0))} at 6 AM."]
+                        f" aired {'tonight' if d0[0] == tstr else nice(d0[0])} · streaming on Peacock {nice(drop_of(d0))} at 6 AM ET."]
             elif dated:
                 ans0 = [f"Season {coming} premiere: {nice(dated['date'])}{at_time(dated.get('time'))}",
                         " on Bravo" + ("." if dated["st"] == "ok" else ", per press reports. It isn't on Bravo's own schedule yet.")]
@@ -610,7 +610,7 @@ def run():
             usual = bool(up and len(slots) == 1 and up[0][1] == slots[0][1] and D(up[0][0]).strftime("%a") == slots[0][0])
             if up:
                 n0 = up[0]
-                pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM."
+                pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM ET."
                 # No dates in the description: Google showed one for days after it passed (Southern Charm, "Dec 3", seen
                 # Dec 14, 2026). The usual night stays true all season; the next date is on the page itself.
                 if usual:
@@ -770,6 +770,7 @@ def run():
     weekly.write(c, arch, pages, page_names, SHORT, today, t12, history)
     import calfeed
     calfeed.write(c, SHORT)
+    calfeed.write(c, SHORT, "calendar-pt.ics", west=True)
     json.dump(pages, open("showpages.json", "w"))
     print(f"show pages: {len(pages)} ({', '.join(pages)})")
     return pages

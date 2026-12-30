@@ -7,7 +7,8 @@
      4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
      5. the menu: hung under its button, and closed when a link in it is followed or the focus leaves it
      6. the "Updated" pill: says when the morning refresh is late, or when the page is a copy opened offline
-   The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
+     7. West Coast: a browser on Pacific time also loads /assets/west.js on the homepage and the show pages
+   The only requests it makes: /version.txt, /sw.js and /assets/west.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
   var d = document, root = d.documentElement, loc = location, BUILD = root.getAttribute("data-build") || "";
@@ -171,5 +172,10 @@
     check(); setInterval(check, 60000);
     addEventListener("online", check); addEventListener("offline", check);
     d.addEventListener("visibilitychange", check);
+  }
+
+  // ---- 7. West Coast viewers: Bravo's Pacific feed (src/ui/west.js). Nobody else downloads it ----
+  if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+    var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
   }
 })();
