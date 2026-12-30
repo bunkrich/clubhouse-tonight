@@ -594,8 +594,9 @@ COOKIE_CODE = re.compile(r"document\s*\.\s*cookie|\bcookieStore\b|http-equiv\s*=
 def no_cookies(base):
     """N19: no page, script, header or function sets a cookie."""
     p = []
+    public = set(public_files(base))   # listed once: asking again for every page made the check grow with the square of the site
     for f in site_files(base):
-        if f.endswith((".html", ".js", ".mjs")) and (f.startswith("netlify/") or f in set(public_files(base))):
+        if f.endswith((".html", ".js", ".mjs")) and (f.startswith("netlify/") or f in public):
             text = _read(base, f)
             if COOKIE_CODE.search(text):
                 p.append(f"N19 {f}: it reads or sets a cookie; this site uses none (no cookies, no cookie banner)")
