@@ -1,0 +1,4375 @@
+{
+ "about": "Hand-owned: the Miami rewatch guide (/extras/rewatch/rhom/). Notes, picks, hooks and trivia are our own words from each episode's TVmaze summary and the sources named here. Titles and air dates come from episodes/rhom.json (TVmaze). Viewers: Wikipedia, where published. Places: towns and public venues only, never a home.",
+ "franchise": "rhom",
+ "checked": "2026-12-30",
+ "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112",
+ "tvmaze": "https://www.tvmaze.com/shows/5493/the-real-housewives-of-miami",
+ "wiki": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Miami",
+ "lede": "Seven seasons, one eight-year nap, and a mother with second sight.",
+ "card": "Galas, yachts, a psychic mother and an eight-year gap.",
+ "globe": [
+  -79.6,
+  25.9,
+  7
+ ],
+ "city": "Miami",
+ "airedFix": [],
+ "seasons": [
+  {
+   "season": 1,
+   "aired": "Feb 22 to Apr 5, 2011",
+   "cast": [
+    "Lea Black",
+    "Adriana de Moura",
+    "Alexia Nepola",
+    "Marysol Patton",
+    "Larsa Pippen",
+    "Cristy Rice"
+   ],
+   "new": [],
+   "friends": [],
+   "trips": "None together.",
+   "badge": "On the guest list",
+   "filmed": "2010, as Miami Social Club, before Bravo made it a Housewives show.",
+   "taglines": [
+    [
+     "Larsa Pippen",
+     "My husband's got moves, but I run the game."
+    ],
+    [
+     "Cristy Rice",
+     "In my world, attitude is everything. I'm keeping it real."
+    ],
+    [
+     "Adriana de Moura",
+     "I speak five languages but I can get a man with no words."
+    ],
+    [
+     "Marysol Patton",
+     "I put others in the spotlight, but somehow, it keeps finding me."
+    ],
+    [
+     "Alexia Nepola",
+     "Beauty is power, if you know how to use it."
+    ],
+    [
+     "Lea Black",
+     "I care about a lot of things, what others say about me, isn't one of them."
+    ]
+   ]
+  },
+  {
+   "season": 2,
+   "aired": "Sep 13, 2012 to Jan 8, 2013",
+   "cast": [
+    "Lea Black",
+    "Adriana de Moura",
+    "Marysol Patton",
+    "Lisa Hochstein",
+    "Joanna Krupa",
+    "Ana Quincoces",
+    "Karent Sierra"
+   ],
+   "new": [
+    "Lisa Hochstein",
+    "Joanna Krupa",
+    "Ana Quincoces",
+    "Karent Sierra"
+   ],
+   "friends": [
+    "Alexia Nepola"
+   ],
+   "trips": "Bimini, Bahamas (E13 to E15).",
+   "badge": "Lingerie party survivor",
+   "filmed": "Early to mid 2012: a Passover Seder is on screen (our deduction).",
+   "taglines": [
+    [
+     "Joanna Krupa",
+     "I am a model but not always a model citizen."
+    ],
+    [
+     "Karent Sierra",
+     "If you don't like my smile, then don't look my way."
+    ],
+    [
+     "Lisa Hochstein",
+     "My husband's a top plastic surgeon in this town and I'm his top creation."
+    ],
+    [
+     "Adriana de Moura",
+     "I may speak five languages, but my main language is independence."
+    ],
+    [
+     "Marysol Patton",
+     "My job is about making fast decisions, but my personal life, I leave up to destiny."
+    ],
+    [
+     "Ana Quincoces",
+     "Whether in the court room or the kitchen, I bring the heat."
+    ],
+    [
+     "Lea Black",
+     "I can deal with a lot, but I can't deal with stupid."
+    ]
+   ]
+  },
+  {
+   "season": 3,
+   "aired": "Aug 12 to Nov 14, 2013",
+   "cast": [
+    "Lea Black",
+    "Adriana de Moura",
+    "Alexia Nepola",
+    "Lisa Hochstein",
+    "Joanna Krupa"
+   ],
+   "new": [],
+   "friends": [
+    "Marysol Patton",
+    "Ana Quincoces"
+   ],
+   "trips": "Los Angeles (E7), Las Vegas (E13).",
+   "badge": "Plus one to two weddings",
+   "filmed": "The first half of 2013. The reunion was taped October 17, 2013.",
+   "taglines": [
+    [
+     "Alexia Nepola",
+     "This Cuban doll is back on the scene and living the dream."
+    ],
+    [
+     "Lisa Hochstein",
+     "Everyone loves to underestimate me and I love to prove them wrong."
+    ],
+    [
+     "Adriana de Moura",
+     "Some people say that I have secrets but I say, I am full of surprises."
+    ],
+    [
+     "Joanna Krupa",
+     "Don't hate me because I have it all, hate me because I am beautiful."
+    ],
+    [
+     "Lea Black",
+     "I live my life like everything matters, because I think it does."
+    ]
+   ]
+  },
+  {
+   "season": 4,
+   "aired": "Dec 16, 2021 to Mar 10, 2022",
+   "cast": [
+    "Alexia Nepola",
+    "Larsa Pippen",
+    "Lisa Hochstein",
+    "Guerdy Abraira",
+    "Julia Lemigova",
+    "Nicole Martin"
+   ],
+   "new": [
+    "Guerdy Abraira",
+    "Julia Lemigova",
+    "Nicole Martin"
+   ],
+   "friends": [
+    "Adriana de Moura",
+    "Marysol Patton",
+    "Kiki Barth"
+   ],
+   "trips": "The Hamptons (E7 to E9).",
+   "badge": "Back from the dead",
+   "filmed": "Mostly 2021, after Peacock ordered it that February.",
+   "taglines": [
+    [
+     "Alexia Nepola",
+     "My life is like a drama, and the award for best drama…goes to me."
+    ],
+    [
+     "Larsa Pippen",
+     "It's my game now, and the fans are going wild."
+    ],
+    [
+     "Guerdy Abraira",
+     "Darling, I don't just plan the party, I am the party."
+    ],
+    [
+     "Julia Lemigova",
+     "Life is like tennis. You can win at singles, but doubles are more fun."
+    ],
+    [
+     "Lisa Hochstein",
+     "My husband built the perfect wife, and I built the perfect life."
+    ],
+    [
+     "Nicole Martin",
+     "I might be a doctor, but don't test my patience."
+    ]
+   ]
+  },
+  {
+   "season": 5,
+   "aired": "Dec 8, 2022 to Mar 23, 2023",
+   "cast": [
+    "Alexia Nepola",
+    "Larsa Pippen",
+    "Lisa Hochstein",
+    "Guerdy Abraira",
+    "Julia Lemigova",
+    "Nicole Martin"
+   ],
+   "new": [],
+   "friends": [
+    "Adriana de Moura",
+    "Marysol Patton",
+    "Kiki Barth"
+   ],
+   "trips": "Key West (E5 to E7), Nassau, Bahamas (E13 to E14).",
+   "badge": "Rage, release, repeat",
+   "filmed": "Spring 2022 on: Miami's first Formula 1 race is on screen (our deduction).",
+   "taglines": [
+    [
+     "Alexia Nepola",
+     "In Miami, the sun brings the heat, but I bring the fire."
+    ],
+    [
+     "Larsa Pippen",
+     "Hate all you want, because if I were you, I'd hate me too."
+    ],
+    [
+     "Guerdy Abraira",
+     "The only thing that moves faster than my mouth, is my ambition."
+    ],
+    [
+     "Julia Lemigova",
+     "When the chicks fly the coop, it's for this mama bird to spread her wings."
+    ],
+    [
+     "Lisa Hochstein",
+     "You can try to take my castle, but you will never steal my crown."
+    ],
+    [
+     "Nicole Martin",
+     "I am a pro at the rules of engagement, and I have a ring to prove it."
+    ]
+   ]
+  },
+  {
+   "season": 6,
+   "aired": "Nov 1, 2023 to Mar 7, 2024",
+   "cast": [
+    "Alexia Nepola",
+    "Larsa Pippen",
+    "Lisa Hochstein",
+    "Guerdy Abraira",
+    "Julia Lemigova",
+    "Nicole Martin"
+   ],
+   "new": [],
+   "friends": [
+    "Adriana de Moura",
+    "Marysol Patton",
+    "Kiki Barth"
+   ],
+   "trips": "Palm Beach (E6 to E8), Mexico City (E13 to E16).",
+   "badge": "Off the gondola",
+   "filmed": "April to July 2023. The reunion was taped January 18, 2024.",
+   "taglines": [
+    [
+     "Alexia Nepola",
+     "I'm the Cuban doll, and Miami is my dream house."
+    ],
+    [
+     "Larsa Pippen",
+     "I don't need to keep score, because I am always winning."
+    ],
+    [
+     "Guerdy Abraira",
+     "Hard times are temporary, but I'll be fabulous forever."
+    ],
+    [
+     "Julia Lemigova",
+     "My life is like a song and I always sing with pride."
+    ],
+    [
+     "Lisa Hochstein",
+     "Take me off the throne, and I'll take down the kingdom."
+    ],
+    [
+     "Nicole Martin",
+     "Don't let the private plane fool you, this girl always stays grounded."
+    ]
+   ]
+  },
+  {
+   "season": 7,
+   "aired": "Jun 11 to Oct 16, 2025",
+   "cast": [
+    "Alexia Nepola",
+    "Larsa Pippen",
+    "Lisa Hochstein",
+    "Guerdy Abraira",
+    "Julia Lemigova",
+    "Stephanie Shojaee"
+   ],
+   "new": [
+    "Stephanie Shojaee"
+   ],
+   "friends": [
+    "Adriana de Moura",
+    "Marysol Patton",
+    "Kiki Barth"
+   ],
+   "trips": "Milan (E2), Seville and Marbella (E10 to E13), a cruise (E14 to E15).",
+   "badge": "Unfollowed",
+   "filmed": "From September 2024. A hurricane heads for Florida in E5.",
+   "taglines": [
+    [
+     "Alexia Nepola",
+     "I may be a Cuban doll, but I'm no one's toy."
+    ],
+    [
+     "Larsa Pippen",
+     "It's hard to get on my bad side, because I don't have one."
+    ],
+    [
+     "Guerdy Abraira",
+     "I'm a fierce fighter, and an even stronger survivor."
+    ],
+    [
+     "Julia Lemigova",
+     "My chicken coop is full, and now, so is my house."
+    ],
+    [
+     "Lisa Hochstein",
+     "I may not be prompt, but I'm worth the wait."
+    ],
+    [
+     "Stephanie Shojaee",
+     "I don't just sell luxury, I live it."
+    ]
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "id": "rhom-s01e01",
+   "note": "Lea has the group over for dinner. It starts with catching up and ends in tears, when Adriana talks about how her first marriage fell apart.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.21,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/paradise-cost-episode-1/dc7c0e9d-c133-3a4f-ac88-65000eb769ea",
+   "wwhl": {
+    "guests": "Lea Black, Alexia Echevarria, Adriana De Moura",
+    "cast": [
+     "Lea Black",
+     "Adriana de Moura",
+     "Alexia Nepola"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246093/watch-what-happens-live-4x12-lea-black-alexia-echevarria-adriana-de-moura"
+   },
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/adriana-de-moura/midnight-special"
+    },
+    {
+     "who": "Adriana again",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/adriana-de-moura/keeping-him"
+    }
+   ],
+   "hook": "Six women, one long table and a first night in Miami.",
+   "trivia": {
+    "q": "Who opens up about the end of her first marriage?",
+    "a": [
+     "Alexia",
+     "Lea",
+     "Adriana"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s01e02",
+   "note": "Lea's charity gala is close to raising a million dollars again. Then Cristy arrives with two friends and no RSVP, and Lea notices.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.03,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/black-balld-episode-2/de80bb6e-c22f-326b-bb77-dd34ad62f479",
+   "wwhl": {
+    "guests": "Marysol Patton, Cristy Rice",
+    "cast": [
+     "Marysol Patton",
+     "Cristy Rice"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246094/watch-what-happens-live-4x13-marysol-patton-cristy-rice"
+   },
+   "fact": {
+    "text": "Dionne Warwick, Pharrell Williams and Christian Castro all sang at the gala for free, Lea wrote that week.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/lea-black/you-cant-over-give",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "with": [
+    "Dionne Warwick",
+    "Pharrell Williams"
+   ],
+   "drama": "Lea's gala raises money for kids in trouble with the law, and she takes the guest list seriously. Cristy comes with two friends and no RSVP. Lea says nobody eats free at a charity dinner. Cristy says she'd told Lea she probably wouldn't make it, had a flat tire, stayed about 20 minutes and brought a check. It should have ended there. Then the bill arrived.",
+   "more": [
+    {
+     "text": "Larsa missed the gala. She was in New York at a sports event with Scottie.",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/lea-black/you-cant-over-give",
+     "by": "Bravo",
+     "tag": "says"
+    }
+   ],
+   "blogs": [
+    {
+     "who": "Lea",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/lea-black/you-cant-over-give"
+    },
+    {
+     "who": "Cristy",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/cristy-rice/negative-energy"
+    }
+   ],
+   "hook": "The biggest charity night in town, and a list at the door.",
+   "trivia": {
+    "q": "Who turns up at the gala without an RSVP?",
+    "a": [
+     "Larsa",
+     "Marysol",
+     "Cristy"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s01e03",
+   "note": "Adriana's gallery opening is days away and her artist hasn't finished the paintings. She puts together a backup plan, loses her temper on the night, and nobody talks about the art.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.3,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/optical-delusion-episode-3/1c21eb13-f5f3-3fa0-8474-785fe053e6c4",
+   "fact": {
+    "text": "The show was 37 portraits of Miami celebrities. Adriana had an allergic reaction on the day it opened.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/adriana-de-moura/no-good-deed",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/adriana-de-moura/no-good-deed"
+    }
+   ],
+   "hook": "An art show with a small problem: the art.",
+   "trivia": {
+    "q": "What isn't finished in time for Adriana's show?",
+    "a": [
+     "The catering",
+     "The paintings",
+     "The gallery walls"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s01e04",
+   "note": "Alexia and Herman serve a whole Cuban pig to a table that includes Lea, a vegetarian. Cristy opens her mail and finds a bill from Lea for the gala.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.1,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/waterfront-and-center-episode-4/03fbfa6d-73ca-3bef-9c4d-ff2dcd982547",
+   "wwhl": {
+    "guests": "Kathy Griffin, Larsa Pippen",
+    "cast": [
+     "Larsa Pippen"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246098/watch-what-happens-live-4x17-kathy-griffin-larsa-pippen"
+   },
+   "fact": {
+    "text": "The bill came by certified mail with photos of Cristy at the gala. Cristy says she was there about 20 minutes, after a flat tire on Biscayne Boulevard.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/cristy-rice/negative-energy",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/adriana-de-moura/making-ripples"
+    }
+   ],
+   "hook": "Dinner is Cuban, traditional and not at all vegetarian.",
+   "trivia": {
+    "q": "What does Lea send Cristy?",
+    "a": [
+     "Flowers",
+     "An apology",
+     "An invoice"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s01e05",
+   "note": "Larsa's Italian cooking lesson turns into questions for Cristy about the gala bill. Marysol comes home from Aspen married. Alexia has a bad car accident on the way to a fashion show, and Cristy walks it without her.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.19,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/beach-slap-episode-5/97fbedbe-cfa1-37ca-8bb2-7d58c93457cc",
+   "wwhl": {
+    "guests": "Elsa Patton, Marysol Patton",
+    "cast": [
+     "Marysol Patton"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246100/watch-what-happens-live-4x19-elsa-patton-marysol-patton"
+   },
+   "fact": {
+    "text": "Alexia was wedged in so tightly that neighbors pulled her out through the trunk. Cristy walked the show in the dresses made for her.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/alexia-echevarria/humble-thanks",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Alexia",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/alexia-echevarria/humble-thanks"
+    },
+    {
+     "who": "Lea",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/lea-black/sweet-charity"
+    }
+   ],
+   "hook": "A cooking class, a surprise wedding and a runway short one model.",
+   "trivia": {
+    "q": "Where did Marysol elope?",
+    "a": [
+     "Las Vegas",
+     "Paris",
+     "Aspen"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s01e06",
+   "note": "Marysol invites her mother to dinner. Asked to read the table, Elsa tells Larsa she's emotionally immature, and dinner is over. Lea plans a lunch with a surprise for everyone's shoes.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.09,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/miami-mamis-know-best-episode-6/2c38b528-0735-38dd-a6ce-7bbb3a19fabb",
+   "fact": {
+    "text": "Marysol didn't hire a chef for her cooking party. She figured the guests cared more about gossip than lessons, and served her husband's food line.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/marysol-patton/moms-the-word",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "with": [
+    "Michelle Bernstein"
+   ],
+   "watch": "Elsa's face just before she says it.",
+   "drama": "Marysol's mother, Elsa, is a psychic. Larsa says she doesn't believe in it and dares her to prove it. Elsa gives in and says what she sees: a woman who is emotionally immature. Larsa answers by talking about how good her life is, and later calls Elsa a name in front of her daughter. Marysol didn't forget it.",
+   "blogs": [
+    {
+     "who": "Marysol",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/marysol-patton/moms-the-word"
+    },
+    {
+     "who": "Cristy",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/cristy-rice/r-e-s-p-e-c-t"
+    },
+    {
+     "who": "Lea",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-1/blogs/lea-black/why-so-serious"
+    }
+   ],
+   "hook": "Dinner with a guest who can see right through you.",
+   "trivia": {
+    "q": "What does Elsa call Larsa?",
+    "a": [
+     "A great cook",
+     "Her favorite",
+     "Emotionally immature"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s01e07",
+   "note": "Andy goes back over a short, loud first season: the gala bill, Larsa and Elsa, and viewers' questions.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.72,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/1/episodes/miami-housewives-reunion-episode-7/1b4c8348-4d90-3599-a734-f018688039f9",
+   "hook": "Seven episodes in, and there's already plenty to settle.",
+   "trivia": {
+    "q": "Who hosts the reunion?",
+    "a": [
+     "Kathy Griffin",
+     "Lea",
+     "Andy Cohen"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s02e01",
+   "note": "Four new women arrive. Lisa turns out to be Lea's new neighbor, Karent shows off her soap star boyfriend, and Joanna introduces herself temper first.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.06,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/a-tale-of-two-miamis-episode-1/d9359d59-2b95-3ce0-9de4-481214acf339",
+   "wwhl": {
+    "guests": "Joanna Krupa and Lea Black",
+    "cast": [
+     "Lea Black",
+     "Joanna Krupa"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251484/watch-what-happens-live-8x05-joanna-krupa-and-lea-black"
+   },
+   "blogs": [
+    {
+     "who": "Lea",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lea-black/introductions-romance-and-insecurities"
+    }
+   ],
+   "hook": "New season, four new faces and one shared property line.",
+   "trivia": {
+    "q": "Who turns out to be Lea's new neighbor?",
+    "a": [
+     "Ana",
+     "Lisa",
+     "Joanna"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e02",
+   "note": "Karent confronts Ana about texting her boyfriend, Rodolfo. Joanna asks Romain why they've been engaged five years, and Lea's gala meeting gets an earful from a drag queen.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.02,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/text-lies-and-your-smile-is-fake-episode-2/770dc189-22cf-35e9-a304-a07d6334c041",
+   "wwhl": {
+    "guests": "Marysol Patton, Ana Quincoces and Alexia Echevarria",
+    "cast": [
+     "Alexia Nepola",
+     "Marysol Patton",
+     "Ana Quincoces"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251489/watch-what-happens-live-8x10-marysol-patton-ana-quincoces-and-alexia-echevarria"
+   },
+   "with": [
+    "Elaine Lancaster"
+   ],
+   "blogs": [
+    {
+     "who": "Ana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/ana-quincoces/the-saga-continues"
+    },
+    {
+     "who": "Karent",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/karent-sierra/dont-shoot-the-messenger"
+    },
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/so-high-school"
+    }
+   ],
+   "hook": "A phone, a soap star and one text too many.",
+   "trivia": {
+    "q": "What is Rodolfo's job?",
+    "a": [
+     "Chef",
+     "Soap opera actor",
+     "Dentist"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e03",
+   "note": "Mynt turns ten. Adriana flirts with Romain, who owns the club and is engaged to Joanna, and Joanna ends the night in tears and shouting.",
+   "key": true,
+   "places": [
+    "mynt"
+   ],
+   "viewersM": 0.96,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/a-mynt-meltdown-episode-3/4b63576b-e7e1-3e15-ad58-72f1f97bd7af",
+   "fact": {
+    "text": "Romain was also celebrating becoming a citizen that night. Adriana's defense: she's Brazilian, and flirting is how Brazilians talk.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/adriana-de-moura/innocent-flirting-with-romain",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/adriana-de-moura/innocent-flirting-with-romain"
+    }
+   ],
+   "hook": "An anniversary party where the wrong people are having fun.",
+   "trivia": {
+    "q": "What is celebrating its 10th anniversary?",
+    "a": [
+     "Lisa's marriage",
+     "Romain's nightclub",
+     "Lea's gala"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e04",
+   "note": "Romain warns Joanna not to do that again. Adriana poses nude for art, then leaves Karent off a Dalí night, and Ana gives Joanna a cooking lesson.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.84,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/she-beat-me-to-the-tweet-episode-4/3b95daf2-858d-3b86-8af1-3be55fc87441",
+   "wwhl": {
+    "guests": "Brittany Snow, Adriana De Moura",
+    "cast": [
+     "Adriana de Moura"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251499/watch-what-happens-live-8x20-brittany-snow-adriana-de-moura"
+   },
+   "blogs": [
+    {
+     "who": "Ana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/ana-quincoces/leas-cruel-treatment-of-marysol"
+    },
+    {
+     "who": "Karent",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/karent-sierra/family-first-on-rhom"
+    }
+   ],
+   "hook": "Art, a missing invitation and lunch as a peace treaty.",
+   "trivia": {
+    "q": "Which artist's exhibition is Karent left out of?",
+    "a": [
+     "Dalí",
+     "Picasso",
+     "Warhol"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e05",
+   "note": "Marta and Romain try to clear the air. At a charity gala Joanna warns Karent that Adriana is coming for her, and Ana visits Alexia and Frankie, who's recovering.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.87,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/eager-beaver-episode-5/f3eda9b9-c62d-3f7e-b94e-81ec38129395",
+   "hook": "Charity season: black tie, open bar, open season.",
+   "trivia": {
+    "q": "What is the charity night called?",
+    "a": [
+     "Hearts & Stars",
+     "Sun & Sand",
+     "Black & White"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e06",
+   "note": "Alexia's magazine party is where Adriana has been waiting to have it out with Karent. Joanna finds emails between Romain and a dancer from his club.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.76,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/sexting-candles-episode-6/beea6027-6568-3b44-bb0e-ecb49e74820d",
+   "wwhl": {
+    "guests": "Brandy, Lisa Hochstein",
+    "cast": [
+     "Lisa Hochstein"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251509/watch-what-happens-live-8x30-brandy-lisa-hochstein"
+   },
+   "blogs": [
+    {
+     "who": "Karent",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/karent-sierra/alexias-diva-attitude"
+    },
+    {
+     "who": "Joanna",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/joanna-krupa/rhom-meets-mean-girls"
+    }
+   ],
+   "hook": "A cover party, and somebody has been reading the emails.",
+   "trivia": {
+    "q": "What is Alexia's magazine called?",
+    "a": [
+     "Venue",
+     "Cafecito",
+     "Ocean Drive"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e07",
+   "note": "Lisa hosts a lingerie party for breast cancer research. Joe Francis is there, the feathers start an argument about fur, and it's only part one.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.85,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/bras-and-brawls-part-1-episode-7/d264045e-4519-310d-b7d4-aa8a8ba163c0",
+   "fact": {
+    "text": "Lea's feathers were fake. Marysol's fur was real, which is what upset Joanna, who had filmed an animal rights spot at Lisa's house.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/fur-feathers-and-joe-francis",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "with": [
+    "Joe Francis",
+    "Elaine Lancaster"
+   ],
+   "blogs": [
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/fur-feathers-and-joe-francis"
+    }
+   ],
+   "hook": "A charity party with a very small dress code.",
+   "trivia": {
+    "q": "What do guests wear to Lisa's party?",
+    "a": [
+     "Lingerie",
+     "All white",
+     "Swimwear"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e08",
+   "note": "A claim about Joanna and her sister sends Joanna through the party at full volume. Elaine Lancaster takes on Karent's friend, and Joanna and Adriana come to blows.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.35,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/bras-and-brawls-part-2-episode-8/9dc2d02d-566e-3a12-b55f-16dec2a11e6b",
+   "wwhl": {
+    "guests": "Joanna Krupa, Karent Sierra",
+    "cast": [
+     "Joanna Krupa",
+     "Karent Sierra"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251515/watch-what-happens-live-8x36-joanna-krupa-karent-sierra"
+   },
+   "with": [
+    "Joe Francis",
+    "Elaine Lancaster"
+   ],
+   "drama": "Joe Francis has been telling people at the party that he slept with Joanna and her sister Marta. Karent passes it on to Joanna with him standing there. Joanna goes looking for someone to blame, and she and Adriana, who have been circling each other since Mynt, end up in a fight that Marysol called one of the most frightening things she'd ever seen. Joanna later wrote that she regretted it.",
+   "blogs": [
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/adriana-and-joannas-shameful-behavior"
+    },
+    {
+     "who": "Marysol",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/marysol-patton/joanna-and-adrianas-frightening-fight"
+    },
+    {
+     "who": "Karent",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/karent-sierra/double-standards-among-the-wives"
+    }
+   ],
+   "hook": "The same party, an hour later. Everyone has had another drink.",
+   "trivia": {
+    "q": "Which two women end up in a physical fight?",
+    "a": [
+     "Joanna and Adriana",
+     "Lisa and Lea",
+     "Ana and Karent"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e09",
+   "note": "Lea brings in a psychic so her gala has better energy than Lisa's party did. Marysol skips it, sits with Ana, and talks about divorce.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.09,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/conflicting-conflict-episode-9/0d9ef692-cb8f-3bb3-8887-cc03984ba5c9",
+   "with": [
+    "Norman Baker"
+   ],
+   "hook": "A gala needs flowers, a stage and, this year, a psychic.",
+   "trivia": {
+    "q": "Who does Lea hire to fix the mood?",
+    "a": [
+     "A therapist",
+     "A mariachi band",
+     "A psychic"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s02e10",
+   "note": "Alexia calls everyone to a summit dinner to settle the fight. Joanna spikes volleyballs first, and Lea comes even though she's just lost her dog. The peace looks better than it is.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.63,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/a-better-or-bitter-place-episode-10/9cfe1500-c0a3-3086-9a31-222f0349cff8",
+   "hook": "A peace dinner, with assigned seats.",
+   "trivia": {
+    "q": "What does Joanna play before the dinner?",
+    "a": [
+     "Beach volleyball",
+     "Tennis",
+     "Polo"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e11",
+   "note": "Elsa goes to see Lea to end the feud with Marysol. At a shoe show Marysol runs, literally, from Elaine Lancaster, and Karent hosts dinner with Miami's bad boy, Thomas Kramer.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.13,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/uncomfortably-public-relations-episode-11/23d2a089-478d-345d-9c2b-a784f7a77721",
+   "wwhl": {
+    "guests": "Anna Quincoces, Camille Paglia",
+    "cast": [
+     "Ana Quincoces"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251527/watch-what-happens-live-8x48-anna-quincoces-camille-paglia"
+   },
+   "with": [
+    "Thomas Kramer",
+    "Lisa Pliner"
+   ],
+   "blogs": [
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/thug-in-a-cocktail-dress"
+    }
+   ],
+   "hook": "A shoe show where one guest makes a run for it.",
+   "trivia": {
+    "q": "Who does Marysol run away from?",
+    "a": [
+     "Elaine Lancaster",
+     "Lea",
+     "Joe Francis"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s02e12",
+   "note": "Lisa's in-laws want a grandchild now. Adriana throws a 50th anniversary for Frederic's parents and wonders about her own wedding, and Marysol finally sits down with Elaine.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.02,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/parents-fly-south-episode-12/d7684827-cdf7-3f45-9d38-57a49394a123",
+   "wwhl": {
+    "guests": "Lea Black, Erin Andrews",
+    "cast": [
+     "Lea Black"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251532/watch-what-happens-live-8x53-lea-black-erin-andrews"
+   },
+   "hook": "The parents are in town, and they have questions.",
+   "trivia": {
+    "q": "Whose 50th anniversary does Adriana host?",
+    "a": [
+     "Her own parents'",
+     "Frederic's parents'",
+     "Lea and Roy's"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e13",
+   "note": "A weekend in Bimini, which Elsa has already said won't go well. Alexia brings an article about Karent's boyfriend, and Lea turns out to be fun.",
+   "key": true,
+   "places": [
+    "bim"
+   ],
+   "viewersM": 0.95,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/elsa-foretells-a-storm-episode-13/6328dcde-0a13-3f6e-ac02-d48096181f7d",
+   "fact": {
+    "text": "The group split between two houses, one on the bay and one on the ocean, and got around by golf cart.",
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   },
+   "blogs": [
+    {
+     "who": "Karent",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/karent-sierra/the-bimini-plot"
+    },
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/lisa-hochstein/the-karent-trap"
+    }
+   ],
+   "hook": "A quick island getaway, and Elsa has a feeling about it.",
+   "trivia": {
+    "q": "Who predicts the trip will go badly?",
+    "a": [
+     "Lisa",
+     "Elsa",
+     "Romain"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e14",
+   "note": "Alexia tries to explain why she had the article. Karent has a family emergency to deal with, and at dinner Lea and Marysol finally say all of it.",
+   "key": false,
+   "places": [
+    "bim"
+   ],
+   "viewersM": 1.12,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/surrounded-by-hot-water-episode-14/2399bc6a-a903-3225-b248-c8afb7d701b9",
+   "blogs": [
+    {
+     "who": "Ana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/ana-quincoces/leas-changing-friendships"
+    }
+   ],
+   "hook": "Dinner by the pool, with weeks of things unsaid.",
+   "trivia": {
+    "q": "Who has it out over dinner in Bimini?",
+    "a": [
+     "Joanna and Karent",
+     "Lisa and Ana",
+     "Lea and Marysol"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s02e15",
+   "note": "A storm keeps them on the island a little longer. They visit the healing hole, throw flowers into the sea, and go home to make some decisions.",
+   "key": false,
+   "places": [
+    "bim"
+   ],
+   "viewersM": 1.25,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/healing-hole-episode-15/b4c0e279-248f-3a1e-b1c1-b5648a23e408",
+   "fact": {
+    "text": "The flowers were Elsa's idea, by way of Marysol: a cleansing ritual her mother taught her.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/marysol-patton/marysols-wishes-for-the-wives",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Marysol",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/marysol-patton/marysols-wishes-for-the-wives"
+    }
+   ],
+   "hook": "The weather says stay. Nobody asked the weather.",
+   "trivia": {
+    "q": "What keeps the group stuck on Bimini?",
+    "a": [
+     "A lost passport",
+     "A storm",
+     "A broken plane"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e16",
+   "note": "Part one of the reunion takes on the emails, the texts, the lingerie party and who started it.",
+   "key": false,
+   "places": [],
+   "viewersM": 1.21,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/reunion-part-1-episode-16/a31ea12b-7f49-3b1c-b6fa-138d137c6ffa",
+   "hook": "Everyone's back on the couch, dressed this time.",
+   "trivia": {
+    "q": "How many parts does this reunion have?",
+    "a": [
+     "One",
+     "Four",
+     "Two"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s02e17",
+   "note": "Part two brings out Alexia and Elsa. The fight between Joanna and Adriana gets another look, and nobody has changed their story.",
+   "key": false,
+   "places": [],
+   "viewersM": 1.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/reunion-part-2-episode-17/035b481a-3d4b-33c9-990c-657c80be93ce",
+   "hook": "Two more guests, and one of them already knows how it ends.",
+   "trivia": {
+    "q": "Which mother joins the reunion?",
+    "a": [
+     "Joanna's mom",
+     "Elsa",
+     "Adriana's mom"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s02e18",
+   "note": "Andy opens the vault: Adriana's acting gig, Lea and her housekeeper Freida, and scenes that didn't fit anywhere else.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.93,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/2/episodes/lost-footage-episode-18/d6c0380d-425f-3d16-9cfc-9533ec31b3b2",
+   "hook": "The leftovers, and some of them are better than dinner.",
+   "trivia": {
+    "q": "Who hosts the lost footage episode?",
+    "a": [
+     "Andy Cohen",
+     "Elsa",
+     "Lea"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s03e01",
+   "note": "The papers say Adriana was legally married all along, and Lea wants to know why nobody told her. Lisa tries to bring everyone together. Alexia is back.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.35,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/til-lies-do-us-part-episode-1/2d516ae0-643d-3e64-ab57-c69bf8ff38f7",
+   "wwhl": {
+    "guests": "Joanna Krupa, Lea Black",
+    "cast": [
+     "Lea Black",
+     "Joanna Krupa"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251671/watch-what-happens-live-10x37-joanna-krupa-lea-black"
+   },
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/adriana-de-moura/adriana-on-the-wedding-scandal"
+    }
+   ],
+   "hook": "Two weddings to plan, and a question about whether one already happened.",
+   "trivia": {
+    "q": "What secret comes out about Adriana?",
+    "a": [
+     "She was moving",
+     "She sold her gallery",
+     "She was already married"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s03e02",
+   "note": "Adriana and Lea finally meet, and it's loud. Romain asks for something that puts his own wedding at risk, and Lisa's dream property comes with a fight over tearing it down.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.39,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/hurricane-adriana-episode-2/718880cf-4121-3be6-b7bd-b8e916ed4761",
+   "drama": "Adriana had told everyone she was waiting for her wedding. Then the press found a marriage certificate from December 2008. Lea felt lied to by one of her oldest friends. Adriana said a civil ceremony didn't count for her without the church. She also believed Lea had something to do with the story getting out. When they finally meet, neither one came to listen.",
+   "hook": "Storm warnings for a friendship ten years old.",
+   "trivia": {
+    "q": "Who has a showdown with Lea?",
+    "a": [
+     "Adriana",
+     "Lisa",
+     "Marysol"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s03e03",
+   "note": "Lisa invites both sides over and it backfires: Joanna and Lea lay out what they know about Adriana's marriage. Alexia tells the group something about her past.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.32,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/booby-trapped-episode-3/603cb82d-2215-3e28-8a6e-1817c4aa927d",
+   "hook": "A truce party, and somebody has done research.",
+   "trivia": {
+    "q": "Who tries to bring the two sides together?",
+    "a": [
+     "Alexia",
+     "Lisa",
+     "Ana"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e04",
+   "note": "Romain buys a house, agrees to therapy, and doesn't show up for it. Marysol's psychic has news about Elsa, and Frederic confronts Romain at Alexia's party.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.01,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/black-magic-episode-4/a48830d9-e677-3c6c-a51d-a1fd5c1a7dcb",
+   "hook": "A therapy appointment for two, attended by one.",
+   "trivia": {
+    "q": "Who misses the first therapy session?",
+    "a": [
+     "Joanna",
+     "Romain",
+     "Lenny"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e05",
+   "note": "It's gala time and not everyone's saying yes. Alexia tries to be on both sides in one day, and Lisa takes in the news that she'll need a surrogate.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.01,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/a-cause-for-concern-episode-5/f14249af-5cf4-347f-9af5-35531d081528",
+   "wwhl": {
+    "guests": "Adriana De Moura, Ali Larter",
+    "cast": [
+     "Adriana de Moura"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251676/watch-what-happens-live-10x42-adriana-de-moura-ali-larter"
+   },
+   "fact": {
+    "text": "One donor, Monica Heftler, gave $10,000 at the gala in Joanna's name.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/joanna-krupa/joannas-bangin-new-look",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "blogs": [
+    {
+     "who": "Joanna",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/joanna-krupa/joannas-bangin-new-look"
+    }
+   ],
+   "hook": "Two invitations, one Alexia.",
+   "trivia": {
+    "q": "What does Alexia go to before the gala?",
+    "a": [
+     "A polo match",
+     "A boxing match",
+     "A regatta"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s03e06",
+   "note": "Adriana and Lea's sons are friends, which makes RJ's birthday complicated. Lisa's in-laws are back, and Joanna finds out her sister has other priorities.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 1.06,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/a-ple-thora-of-lies-episode-6/2d656a30-29f9-314d-b92a-57dedf5fefcd",
+   "hook": "A kid's birthday party where the parents need supervising.",
+   "trivia": {
+    "q": "Whose birthday is it?",
+    "a": [
+     "Peter's",
+     "Alex's",
+     "RJ's"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s03e07",
+   "note": "Lisa and Lea fly to Los Angeles to help Joanna shop for the wedding, and bond over Birkins. Adriana gives her guests a costume change, and Alexia worries about Peter.",
+   "key": false,
+   "places": [
+    "la"
+   ],
+   "viewersM": 0.81,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/la-la-land-episode-7/57edcab5-7124-3d3a-944d-6c3d0813515d",
+   "blogs": [
+    {
+     "who": "Adriana",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/adriana-de-moura/adrianas-glamorous-great-gatsby-wedding"
+    }
+   ],
+   "hook": "A dress fitting and two women with the same taste in bags.",
+   "trivia": {
+    "q": "What do Lisa and Lea have in common?",
+    "a": [
+     "A hometown",
+     "Birkin bags",
+     "A psychic"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e08",
+   "note": "Elsa comes home from the hospital, as sharp as ever. Joanna and Adriana call off their feud, and Adriana's tasteful bachelorette gets some unplanned dancers.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.65,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/mama-elsa-comes-home-episode-8/c2585621-c354-3113-8dfd-b2e3beb7b493",
+   "wwhl": {
+    "guests": "Alexia Echavarria, Meghan McCain",
+    "cast": [
+     "Alexia Nepola"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251691/watch-what-happens-live-10x57-alexia-echavarria-meghan-mccain"
+   },
+   "blogs": [
+    {
+     "who": "Joanna",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/joanna-krupa/joanna-talks-role-playing"
+    }
+   ],
+   "hook": "A homecoming, a truce and a bachelorette that slips its leash.",
+   "trivia": {
+    "q": "Who comes home from the hospital?",
+    "a": [
+     "Herman",
+     "Romain",
+     "Elsa"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s03e09",
+   "note": "Adriana's list of wedding demands grows, and her bridesmaids start plotting. Marysol confronts Lea for not asking about Elsa, and Lisa jumps in to defend her.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.8,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/birkin-buddies-episode-9/359bdced-86ea-3c90-82e3-5a4725216f35",
+   "hook": "The bride has rules. The bridesmaids have a plan.",
+   "trivia": {
+    "q": "Who defends Lea when Marysol confronts her?",
+    "a": [
+     "Lisa",
+     "Joanna",
+     "Alexia"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s03e10",
+   "note": "Adriana and Frederic get married, in church this time. The guests wait, the bridesmaids try to stay cheerful, and the bride arrives when she's ready.",
+   "key": true,
+   "places": [
+    "bilt"
+   ],
+   "viewersM": 0.86,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/brazilian-bridezilla-episode-10/860d19a5-1325-31cb-8470-0fe55758f5f7",
+   "wwhl": {
+    "guests": "Ja Rule, Lisa Hochstein",
+    "cast": [
+     "Lisa Hochstein"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251701/watch-what-happens-live-10x67-ja-rule-lisa-hochstein"
+   },
+   "fact": {
+    "text": "Guests wore all white for church, then changed into Great Gatsby clothes for the reception. The hotel is from the 1920s, and so was the theme.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/adriana-de-moura/adrianas-glamorous-great-gatsby-wedding",
+    "by": "Bravo"
+   },
+   "hook": "A church full of guests in white, looking at the door.",
+   "trivia": {
+    "q": "What color do guests have to wear in church?",
+    "a": [
+     "Black",
+     "Red",
+     "White"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s03e11",
+   "note": "Lea takes RJ and Lisa home to Texas, and Lisa meets the family Lea doesn't talk about much. Alexia celebrates ten years with Herman while Marysol worries about her mother.",
+   "key": false,
+   "places": [
+    "tx"
+   ],
+   "viewersM": 0.83,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/the-black-sheep-episode-11/fde56cf9-9e9b-3448-b110-b08effff4bc3",
+   "wwhl": {
+    "guests": "Amy Sedaris, Lea Black",
+    "cast": [
+     "Lea Black"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251706/watch-what-happens-live-10x72-amy-sedaris-lea-black"
+   },
+   "blogs": [
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/lisa-hochstein/lisa-loves-texas"
+    },
+    {
+     "who": "Alexia",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/alexia-echevarria/alexias-anniversary-celebration"
+    }
+   ],
+   "hook": "Lea goes home, and brings a witness.",
+   "trivia": {
+    "q": "Which state is Lea from?",
+    "a": [
+     "Texas",
+     "Georgia",
+     "New York"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s03e12",
+   "note": "Lisa wants Lea and Adriana to make up. Joanna, buried in wedding plans, snaps at her for it. In Lea's new ballroom, the two old friends finally talk.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.76,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/bridesmaid-breakdown-episode-12/38578b0e-ed99-3e13-a0a5-04fe9cdb0b9d",
+   "wwhl": {
+    "guests": "Marysol Patton, Nancy Grace",
+    "cast": [
+     "Marysol Patton"
+    ],
+    "url": "https://www.tvmaze.com/episodes/251711/watch-what-happens-live-10x77-marysol-patton-nancy-grace"
+   },
+   "hook": "A new ballroom gets its first big scene.",
+   "trivia": {
+    "q": "What does Lea unveil?",
+    "a": [
+     "A portrait",
+     "A ballroom",
+     "A skincare line"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e13",
+   "note": "Joanna's bachelorette is in Las Vegas. She and Adriana get along, which surprises everyone, and by the end of the night it's Lisa who's in trouble.",
+   "key": true,
+   "places": [
+    "lv"
+   ],
+   "viewersM": 1.37,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/blame-it-on-the-alcohol-episode-13/3e2b5ee2-36ac-35e4-af01-26925a2ba7b9",
+   "hook": "Las Vegas, a two-floor suite and an open bar.",
+   "trivia": {
+    "q": "Where is Joanna's bachelorette?",
+    "a": [
+     "New Orleans",
+     "Las Vegas",
+     "Ibiza"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e14",
+   "note": "The group misses its flight and has a wedding to get to. Romain waits, Joanna gets there, and Lisa and Alexia both have good news.",
+   "key": false,
+   "places": [
+    "carl"
+   ],
+   "viewersM": 0.95,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112",
+   "fact": {
+    "text": "They missed the flight to San Diego for the rehearsal dinner and drove five hours from Las Vegas instead, feeling exactly how you'd think.",
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   },
+   "blogs": [
+    {
+     "who": "Joanna",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/joanna-krupa/joannas-perfect-day"
+    },
+    {
+     "who": "Lisa",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/lisa-hochstein/lisas-vegas-regret"
+    }
+   ],
+   "hook": "A groom at the altar, and a long drive ahead.",
+   "trivia": {
+    "q": "Who does Joanna marry?",
+    "a": [
+     "Rodolfo",
+     "Romain",
+     "Frederic"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e15",
+   "note": "Joanna brings Lisa's fertility into an argument about partying, and a friendship ends on camera. Adriana defends her marriage paperwork one more time.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 1.07,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/reunion-part-1-episode-15/fa6d3442-b837-34a1-a6b6-f4806a0f2afa",
+   "hook": "Two brides, one couch and a friendship on thin ice.",
+   "trivia": {
+    "q": "Which two former best friends fall out here?",
+    "a": [
+     "Alexia and Marysol",
+     "Joanna and Lisa",
+     "Lea and Lisa"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s03e16",
+   "note": "Lisa answers back. Marysol joins to talk about Elsa and to have it out with Lea. It's the last we'll see of Miami for eight years.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 1.0,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/3/episodes/reunion-part-2-episode-16/acfa1114-b9c4-32c1-b7c8-d70ecd8ccf2c",
+   "hook": "The last word, for what turns out to be a very long time.",
+   "trivia": {
+    "q": "How long until the next season?",
+    "a": [
+     "Three years",
+     "About eight years",
+     "One year"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s04e01",
+   "note": "Miami is back. Old friends reunite, three new women join, and Alexia wants to close the door on her marriage to Herman.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.37,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/bienvenidos-same-beaches-new-shade-episode-1/f25c9b79-4611-3b99-9800-03256486038c",
+   "fact": {
+    "text": "The Bravo executive who brought the show back gives the fans credit. She'd wanted it since she was a producer on Seasons 2 and 3.",
+    "url": "https://www.bravotv.com/the-daily-dish/the-real-housewives-of-miami-season-4-cast-details-from-bravo-executive",
+    "by": "Bravo"
+   },
+   "hook": "Same beaches, new faces and eight years of catching up.",
+   "trivia": {
+    "q": "Where did Season 4 stream first?",
+    "a": [
+     "Peacock",
+     "YouTube",
+     "Netflix"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s04e02",
+   "note": "Alexia's wedding plans keep hitting walls. Over sushi it comes out that her fiancé, Todd, and her son Peter aren't getting along.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/sushi-rolls-and-wedding-woes-episode-2/e76e5c81-4e30-31a6-8361-2d371c29fd77",
+   "hook": "A wedding to plan and a dinner that gives too much away.",
+   "trivia": {
+    "q": "What do they eat on the night it comes out?",
+    "a": [
+     "Sushi",
+     "Stone crab",
+     "Pizza"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s04e03",
+   "note": "Alexia meets the man Herman was seeing, looking for answers she can live with. Adriana hosts Martina's first art show and brings two dates.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.34,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/painted-with-pride-episode-3/5eb2a39f-9225-3afd-ac8d-3ebab2a297d7",
+   "with": [
+    "Martina Navratilova"
+   ],
+   "hook": "A tennis champion with a paintbrush, and a host with two dates.",
+   "trivia": {
+    "q": "Whose first art show does Adriana host?",
+    "a": [
+     "Guerdy's",
+     "Frederic's",
+     "Martina Navratilova's"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s04e04",
+   "note": "It's Julia's birthday. Adriana's foot massage annoys Martina, Guerdy and Adriana get into it, and Julia and Guerdy both share something painful from their past.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.32,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/its-your-party-and-ill-cry-if-i-want-to-episode-4/e9748fdf-c49b-331b-ab92-cd49372ea076",
+   "hook": "A birthday, a foot rub and somebody's wife watching.",
+   "trivia": {
+    "q": "Whose birthday is it?",
+    "a": [
+     "Kiki's",
+     "Lisa's",
+     "Julia's"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s04e05",
+   "note": "Julia tries to clean up after her party. Todd and Peter fight and Alexia is in the middle. Nicole thinks about letting her father back in.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.24,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/family-therapy-episode-5/4da78ddc-1c85-3644-9d4a-fd442b1c32bd",
+   "hook": "The day after the party. Bring coffee.",
+   "trivia": {
+    "q": "Who is Alexia caught between?",
+    "a": [
+     "Todd and Peter",
+     "Frankie and Herman",
+     "Marysol and Kiki"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s04e06",
+   "note": "Alexia finds the perfect venue and loses it. Lisa throws a slumber party at the Faena, and Nicole's meeting with her father isn't what she hoped for.",
+   "key": false,
+   "places": [
+    "faena"
+   ],
+   "viewersM": 0.24,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/flirting-at-the-faena-episode-6/192f5ae0-804d-37e4-b66c-96903c1cb078",
+   "hook": "A slumber party with room service.",
+   "trivia": {
+    "q": "Which hotel hosts Lisa's slumber party?",
+    "a": [
+     "The Biltmore",
+     "The Fontainebleau",
+     "The Faena"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s04e07",
+   "note": "The Hamptons, where Lisa learns there are roommates. Marysol says something that has everyone wondering whether to trust Nicole.",
+   "key": false,
+   "places": [
+    "ham"
+   ],
+   "viewersM": 0.25,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/bling-boobs-and-bickering-episode-7/6bcd030e-4c56-3222-9b87-86b7d6f266a6",
+   "hook": "Beach air, big hats and not enough bedrooms.",
+   "trivia": {
+    "q": "What upsets Lisa about the house?",
+    "a": [
+     "The weather",
+     "The food",
+     "Sharing rooms"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s04e08",
+   "note": "They try to put last night behind them. Then Julia proposes to Adriana, who didn't see it coming.",
+   "key": true,
+   "places": [
+    "ham"
+   ],
+   "viewersM": 0.24,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/le-fin-episode-8/473c3fb5-5c67-31e1-a679-8356167cc173",
+   "hook": "A quiet dinner, until somebody proposes.",
+   "trivia": {
+    "q": "Who gets a proposal from Julia?",
+    "a": [
+     "Nicole",
+     "Adriana",
+     "Martina"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s04e09",
+   "note": "Julia has a medical scare and the house stops joking. Larsa has a jewelry party to host, and Adriana is a risk to it.",
+   "key": false,
+   "places": [
+    "ham"
+   ],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/hamptons-hangover-episode-9/9b6db481-332a-3eb9-96c0-cb98abd43c76",
+   "hook": "The last day in the Hamptons doesn't go to plan.",
+   "trivia": {
+    "q": "What is Larsa launching?",
+    "a": [
+     "Jewelry",
+     "Tequila",
+     "Swimwear"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s04e10",
+   "note": "A night out for the single women goes wrong when one of Larsa's famous friends comes up.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.27,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/looking-for-trouble-episode-10/b428f5a9-14ac-3fb6-9a3d-7ffcf2d3ad92",
+   "hook": "Singles night, and the name nobody should say.",
+   "trivia": {
+    "q": "Who is the night out for?",
+    "a": [
+     "The newlyweds",
+     "The single women",
+     "The moms"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s04e11",
+   "note": "The group throws Alexia a bachelorette party, and before the night is over it's a fight.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.25,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/versace-and-venom-episode-11/6c2ad776-6466-3f42-878a-31466456408a",
+   "hook": "A bachelorette party with a very short fuse.",
+   "trivia": {
+    "q": "Whose bachelorette party is it?",
+    "a": [
+     "Nicole's",
+     "Alexia's",
+     "Kiki's"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s04e12",
+   "note": "Alexia's mother gets sicker as the wedding gets closer. She dies on the day Alexia was supposed to be married, and the group comes to be with her.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.34,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/no-wedding-and-a-funeral-episode-12/b57ab0b2-13e6-3b37-9131-838313076ae0",
+   "wwhl": {
+    "guests": "Julia Lemigova and Martina Navratilova",
+    "cast": [
+     "Julia Lemigova"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2280109/watch-what-happens-live-19x36-julia-lemigova-and-martina-navratilova"
+   },
+   "fact": {
+    "text": "Alexia and Todd married that December in a small ceremony at the Eden Rock hotel in St. Barts.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-cast-member-alexia-echevarria-marries-todd-nepola-details",
+    "by": "Bravo"
+   },
+   "hook": "A wedding week that turns into something else.",
+   "trivia": {
+    "q": "Who is Alexia engaged to?",
+    "a": [
+     "Lenny",
+     "Todd",
+     "Marcus"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s04e13",
+   "note": "Julia tells the group things it didn't know, and Larsa answers for her looks and her OnlyFans.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.2,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/reunion-part-1-episode-13/53937da8-8cb1-39ce-855e-b2b0f4107826",
+   "hook": "A new set, a new couch and an old rivalry.",
+   "trivia": {
+    "q": "What does Larsa defend having?",
+    "a": [
+     "A second home",
+     "A talk show",
+     "An OnlyFans page"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s04e14",
+   "note": "Adriana and Larsa argue about a man in more detail than anyone asked for, and the comeback season closes.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.3,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/4/episodes/reunion-part-2-episode-14/79c98f51-f440-3df6-b09f-e7040f69dcf8",
+   "hook": "The last round, and it isn't subtle.",
+   "trivia": {
+    "q": "Who goes head-to-head with Larsa?",
+    "a": [
+     "Guerdy",
+     "Lisa",
+     "Adriana"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e01",
+   "note": "Larsa's party for a new start ends with her and Lisa insulting each other's real estate. Guerdy and Alexia are still sore about the wedding, and things aren't right on Star Island.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.266,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/not-so-new-beginnings-episode-1/055e74b9-e376-30e1-87e8-9687cce8b4d8",
+   "hook": "A party about new beginnings. It begins, all right.",
+   "trivia": {
+    "q": "What is the theme of Larsa's party?",
+    "a": [
+     "Summer in Greece",
+     "New beginnings",
+     "Old Hollywood"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e02",
+   "note": "Alexia gets the wedding party she waited a year for, on a yacht, and Lisa and Larsa carry on their fight on deck. Julia's daughters are grown and the house is quiet.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.249,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/rock-the-boat-episode-2/89a8584b-58cb-3726-9b4d-8ef6b20ca766",
+   "hook": "A long-delayed celebration, at sea.",
+   "trivia": {
+    "q": "Where does Alexia celebrate her marriage?",
+    "a": [
+     "In a museum",
+     "On a yacht",
+     "At a farm"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e03",
+   "note": "Alexia asks whether Adriana's date is married. Julia wants to model again, and Lisa plans a romantic night with Lenny that he isn't in the mood for.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.221,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/date-night-disaster-episode-3/815f52b0-1166-3bef-835e-93fb62e20c13",
+   "hook": "A beach day, a date night and a question about a wedding ring.",
+   "trivia": {
+    "q": "What does Julia want to go back to?",
+    "a": [
+     "Modeling",
+     "Law school",
+     "Tennis"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e04",
+   "note": "Lisa's pool party is called Good Vibes. Inside the house, still wearing a microphone, Lenny tells a friend he may be single soon.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.282,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/hot-mic-in-miami-episode-4/e7aec828-5481-3d2a-bb26-e14b33c2e4aa",
+   "fact": {
+    "text": "Asked if he was still wearing a microphone, Lenny said yes: \"Why do you think I'm whispering?\"",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-season-5-details-on-lenny-hochsteins-hot-mic-moment-recap",
+    "by": "Bravo"
+   },
+   "watch": "Lenny lowering his voice, for all the good it does.",
+   "hook": "Good vibes by the pool. Check who's wearing a mic.",
+   "trivia": {
+    "q": "Who gets caught on a hot mic?",
+    "a": [
+     "Todd",
+     "Marcus",
+     "Lenny"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e05",
+   "note": "Nicole takes everyone out on her boat. On the way to Key West the group can tell something is wrong with Lisa, and she isn't saying.",
+   "key": false,
+   "places": [
+    "key"
+   ],
+   "viewersM": 0.299,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/destination-divorce-episode-5/4fde0a49-089b-37b2-a9c0-f32003e1f66b",
+   "hook": "Bags packed for the Keys, and one friend gone quiet.",
+   "trivia": {
+    "q": "Where is the group going?",
+    "a": [
+     "Key West",
+     "Bimini",
+     "Naples"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e06",
+   "note": "Lisa tells them Lenny is leaving her for someone younger. A card game leads Alexia to insult Julia, and Lisa hears the new girlfriend is at her house with her kids.",
+   "key": true,
+   "places": [
+    "key"
+   ],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/dumped-and-dumbfounded-episode-6/660c853a-c21c-3048-b46f-47ae91b6f135",
+   "fact": {
+    "text": "The card game was Marysol's idea. She called it a party game.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-explosive-fights-episodes-cast-photos",
+    "by": "Bravo"
+   },
+   "drama": "Lisa has barely got the words out, that Lenny wants a divorce and there's someone else, when she learns the girlfriend may be in her house with her children. In between, Marysol brings out cards with questions about the group. Alexia names Julia as the one most likely to have been a prostitute, and Julia, who is from Russia, has heard that joke before. Adriana answers for her by bringing up Alexia's ex-husband's drug case.",
+   "hook": "A birthday trip, a deck of cards and a very bad phone call.",
+   "trivia": {
+    "q": "What starts the trouble between Alexia and Julia?",
+    "a": [
+     "A card game",
+     "A boat race",
+     "A bar tab"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e07",
+   "note": "Guerdy has had it with the group on the last night in Key West. Back in Miami, at a Formula 1 party, Lisa comes face to face with Lenny and his girlfriend.",
+   "key": true,
+   "places": [
+    "key",
+    "mia"
+   ],
+   "viewersM": 0.212,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/stars-and-cigars-episode-7/6ae1815e-7dcf-3ae7-8619-75a82ed19007",
+   "hook": "Fast cars, cigars and the last couple anyone wanted to see.",
+   "trivia": {
+    "q": "Which sport brings everyone out?",
+    "a": [
+     "Formula 1",
+     "Tennis",
+     "Polo"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e08",
+   "note": "Adriana shoots the video for \"Fyah\" with the group as her dancers. Alexia and Guerdy pick that boat to finish their fight, and Larsa asks Julia about a kiss.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.268,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/sing-and-shout-episode-8/72d9018a-1c08-3dc3-9d0e-8f649236c0a9",
+   "fact": {
+    "text": "\"Fighting like pit bulls\" is how Nicole described Alexia and Guerdy. It goes back to an eye roll in Key West, when Alexia said she was born a star.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-explosive-fights-episodes-cast-photos",
+    "by": "Bravo"
+   },
+   "hook": "Lights, camera, backup dancers with grudges.",
+   "trivia": {
+    "q": "What is Adriana's single called?",
+    "a": [
+     "Agua",
+     "Fyah",
+     "Fuego"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e09",
+   "note": "Larsa repeats a rumor about Nicole and the doctors she works with. Nicole takes back her invitation to the engagement party, in the form of a mirror. Lisa finds Lenny in the press.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.285,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/hot-off-the-press-episode-9/d2990b52-b77e-38f7-bc46-41c6d6b58dd5",
+   "drama": "Larsa tells Nicole she's heard she was involved with doctors at her hospital. Nicole, an anesthesiologist, says a rumor like that can end a career. So Larsa is off the list for the engagement party. The notice arrives as a small mirror, with a note asking who's the fakest one of all.",
+   "hook": "An invitation is withdrawn, with a gift attached.",
+   "trivia": {
+    "q": "What does Nicole send Larsa?",
+    "a": [
+     "A cake",
+     "A mirror",
+     "A broom"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e10",
+   "note": "At her engagement party Nicole defends herself against the rumor, which could cost her at work. Her father is there, and she keeps her distance.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.288,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/diamond-rings-and-rumors-episode-10/00bfd857-6c7b-3748-b15b-7926a5bf9fb1",
+   "recap": "https://www.bravotv.com/the-daily-dish/rhom-explosive-fights-episodes-cast-photos",
+   "hook": "A ring, a room full of doctors and one old rumor.",
+   "trivia": {
+    "q": "What is Nicole's job?",
+    "a": [
+     "Surgeon",
+     "Anesthesiologist",
+     "Dentist"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e11",
+   "note": "Alexia invites lawyers to lunch, mostly for Lisa. Her case against Adriana's boyfriend falls apart, and Nicole puts her black card on the table for legal advice.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.252,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/black-card-energy-episode-11/cc8e51ca-58ea-3be3-aa46-b37ff78f0289",
+   "hook": "Lunch with counsel present.",
+   "trivia": {
+    "q": "What does Nicole throw on the table?",
+    "a": [
+     "Her ring",
+     "A subpoena",
+     "Her black card"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e12",
+   "note": "A quadruple date goes from pleasant to tense when Anthony and Todd start in on each other.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.298,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/apology-not-accepted-episode-12/34300d48-9b22-340e-a9ce-675d43dd82b7",
+   "hook": "Four couples, one table and two men with opinions.",
+   "trivia": {
+    "q": "Which two men exchange words?",
+    "a": [
+     "Anthony and Todd",
+     "Lenny and Russell",
+     "Marcus and Steve"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e13",
+   "note": "The Bahamas, with butlers. Adriana gossips about Marysol's ex, Larsa calls her on it, and a drink leaves its glass. Alexia and Adriana try an honest talk.",
+   "key": true,
+   "places": [
+    "nas"
+   ],
+   "viewersM": 0.268,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/brujeria-in-the-bahamas-episode-13/f63f1365-65a4-3819-96c3-cc5e51643e32",
+   "hook": "A two-story suite, and butlers to clean it up.",
+   "trivia": {
+    "q": "What does Adriana throw at Larsa?",
+    "a": [
+     "A menu",
+     "A drink",
+     "A shoe"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s05e14",
+   "note": "Marysol arrives. A healer leads a ritual on the beach to let go of anger, some of the women take it literally, and Adriana gets hurt.",
+   "key": true,
+   "places": [
+    "nas"
+   ],
+   "viewersM": 0.221,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/rage-release-repeat-episode-14/df01824a-7ba0-3b8e-9a94-9634d558b5ed",
+   "fact": {
+    "text": "Adriana spent the rest of the trip in a wheelchair. Guerdy and Kiki had tumbled into her during the ritual.",
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   },
+   "hook": "A candlelit beach, a healer and a lot of feelings.",
+   "trivia": {
+    "q": "What is the beach ritual meant to release?",
+    "a": [
+     "Rage",
+     "Old boyfriends",
+     "Bad luck"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e15",
+   "note": "Alexia is done with Adriana. Lea Black turns up to support Lisa, who has lost her mother-in-law as an ally.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": null,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/lines-in-the-sand-episode-15/8d69cfc8-1dad-3144-92df-e135beb68e24",
+   "hook": "An old friend comes back when she's needed.",
+   "trivia": {
+    "q": "Which original Housewife comes to support Lisa?",
+    "a": [
+     "Cristy Rice",
+     "Joanna Krupa",
+     "Lea Black"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e16",
+   "note": "Guerdy's dinner celebrates where everyone comes from. Adriana asks to be forgiven, and Lisa stands up for herself.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": null,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/melting-pot-meltdown-episode-16/f3efc6aa-b4fb-3d48-8647-0b4ec240dcb8",
+   "hook": "A dinner about where everyone comes from, and where they stand.",
+   "trivia": {
+    "q": "What is Guerdy's party about?",
+    "a": [
+     "Her birthday",
+     "The 1980s",
+     "Everyone's heritage"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e17",
+   "note": "Lisa has more to say about Lenny, and it shocks a group that thought it had heard everything.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": null,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/reunion-part-1-episode-17/9a9532a1-8ad3-37e6-8050-29c6d2b3587c",
+   "hook": "New York, three parts and a lot about one husband.",
+   "trivia": {
+    "q": "Where is this reunion taped?",
+    "a": [
+     "Miami",
+     "Los Angeles",
+     "New York City"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s05e18",
+   "note": "Larsa talks about dating Marcus Jordan. Kiki comes out and tells Lisa what she'd heard about Lenny.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": null,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/reunion-part-2-episode-18/bc10f4be-f045-3438-8051-a292f1ad4d0d",
+   "hook": "A new boyfriend with a very famous dad.",
+   "trivia": {
+    "q": "Who is Larsa's new man?",
+    "a": [
+     "Marcus Jordan",
+     "Jeff Coby",
+     "Scottie Pippen"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s05e19",
+   "note": "Alexia, Marysol and Adriana go over their break, and a letter from nobody in particular leaves the couch silent.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": null,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/5/episodes/reunion-part-3-episode-19/10f2bac3-38b4-3cb7-9cef-55032e50969c",
+   "hook": "The last part comes with mail.",
+   "trivia": {
+    "q": "What leaves everyone speechless?",
+    "a": [
+     "A song",
+     "A mysterious letter",
+     "A walkout"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s06e01",
+   "note": "Lisa has a new boyfriend and an old divorce. Alexia's party is missing her husband. Guerdy gets a phone call from her doctor that changes everything.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.38,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/nuevos-horizontes-episode-1/968bd738-32f5-3081-921f-53c16ba6f759",
+   "wwhl": {
+    "guests": "Alexia Nepola, Garcelle Beauvais",
+    "cast": [
+     "Alexia Nepola"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2674127/watch-what-happens-live-20x181-alexia-nepola-garcelle-beauvais"
+   },
+   "hook": "New horizons, and a call from the doctor.",
+   "trivia": {
+    "q": "What is Lisa still in the middle of?",
+    "a": [
+     "Her divorce",
+     "A move to Canada",
+     "A book tour"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e02",
+   "note": "Guerdy tells her closest friends she has breast cancer. Marysol hosts a boozy brunch, and the group wonders how Alexia and Todd are doing.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.43,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/champagne-confessions-episode-2/68d51a0a-4e35-3825-9c93-48ab07b67e4c",
+   "hook": "Brunch, champagne and something harder to say.",
+   "trivia": {
+    "q": "Who shares a diagnosis with her closest friends?",
+    "a": [
+     "Marysol",
+     "Julia",
+     "Guerdy"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s06e03",
+   "note": "Guerdy asks Larsa to keep her news private. Larsa tells guests at her own party. Marysol leaves red wine on a very expensive rug.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.46,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/loose-lips-episode-3/ffe5f27b-19d1-3a0b-8055-ea8ea21149ee",
+   "fact": {
+    "text": "The rug cost $35,000. Club soda was involved. Marysol: \"They cleaned it up.\"",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/style-living/rhom-recap-marysol-patton-spills-wine-on-larsa-pippens-35k-rug",
+    "by": "Bravo"
+   },
+   "drama": "Guerdy has breast cancer and wants to tell people herself. She tells Larsa. Not long after, at a party for Marcus, Larsa passes it on. She doesn't seem to think of it as breaking a promise. Guerdy does, and it's the fight that runs under everything else this season, right through the reunion.",
+   "hook": "A secret, a party and a white rug.",
+   "trivia": {
+    "q": "Who repeats Guerdy's news?",
+    "a": [
+     "Larsa",
+     "Kiki",
+     "Alexia"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e04",
+   "note": "Larsa and Marcus host a charity basketball game with a team of Housewives, none of whom can play. Adriana makes the van ride unforgettable.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/slam-dunks-and-friendship-flunks-episode-4/c5e5666c-bcac-3f35-8bd4-e576dd10f6cb",
+   "hook": "Charity basketball, played by nobody who plays.",
+   "trivia": {
+    "q": "What sport do they try for charity?",
+    "a": [
+     "Basketball",
+     "Soccer",
+     "Pickleball"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e05",
+   "note": "Julia throws an opera-themed party for Martina's recovery, with a rude name. Guerdy finds out Larsa told. Lisa gets there late, because of the police.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.41,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/a-night-at-the-opera-episode-5/535fa391-0fc5-3dd9-a42a-fc5375b59422",
+   "fact": {
+    "text": "Marysol is missing because she was recovering from a medical procedure.",
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/style-living/rhom-inside-julia-lemigovas-f-k-cancer-party-for-martina",
+    "by": "Bravo"
+   },
+   "with": [
+    "Martina Navratilova"
+   ],
+   "hook": "Opera, champagne and a party with an unprintable name.",
+   "trivia": {
+    "q": "What is the theme of Julia's party?",
+    "a": [
+     "Wimbledon",
+     "A day at the races",
+     "A night at the opera"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s06e06",
+   "note": "Julia sings for Martina after months of secret lessons. Guerdy tells Larsa what it felt like to have her diagnosis passed around. Lisa takes everyone to Palm Beach.",
+   "key": true,
+   "places": [
+    "mia",
+    "pb"
+   ],
+   "viewersM": 0.42,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/farmer-of-the-opera-episode-6/425e5654-5fd4-3c5e-bde5-bbd00934a0a2",
+   "wwhl": {
+    "guests": "Dorit Kemsley, Guerdy Abraira",
+    "cast": [
+     "Guerdy Abraira"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2699455/watch-what-happens-live-20x195-dorit-kemsley-guerdy-abraira"
+   },
+   "fact": {
+    "text": "It stuck. Julia now studies opera at Florida International University.",
+    "url": "https://www.bravotv.com/the-daily-dish/julia-lemigova-career-marriage-martina-navratilova-update-october-2025",
+    "by": "Bravo"
+   },
+   "more": [
+    {
+     "text": "She had practiced in secret for months.",
+     "url": "https://www.bravotv.com/the-real-housewives-of-miami/style-living/rhom-inside-julia-lemigovas-f-k-cancer-party-for-martina",
+     "by": "Bravo"
+    }
+   ],
+   "hook": "Someone has been practicing in secret.",
+   "trivia": {
+    "q": "What does Julia do for Martina?",
+    "a": [
+     "Sings opera",
+     "Plays her at tennis",
+     "Paints her portrait"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e07",
+   "note": "A scavenger hunt turns up something that wasn't on the list. Kiki has heard enough about Lenny, and Julia admits she's friends with Marysol's ex.",
+   "key": false,
+   "places": [
+    "pb"
+   ],
+   "viewersM": 0.44,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/dildo-and-dildont-episode-7/e8a34049-a6c8-3481-bef0-024aca1ba697",
+   "wwhl": {
+    "guests": "Crystal Kung Minkoff, Marysol Patton",
+    "cast": [
+     "Marysol Patton"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2706636/watch-what-happens-live-20x200-crystal-kung-minkoff-marysol-patton"
+   },
+   "hook": "A scavenger hunt where someone finds the wrong thing.",
+   "trivia": {
+    "q": "What game do they play in Palm Beach?",
+    "a": [
+     "A scavenger hunt",
+     "Poker",
+     "Charades"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e08",
+   "note": "Croquet, then dinner, where Lisa gets questions she doesn't like. Her custody fight with Lenny follows her out of town.",
+   "key": false,
+   "places": [
+    "pb"
+   ],
+   "viewersM": 0.35,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/palm-beach-pandemonium-episode-8/5c6bb4a7-d761-3ecf-b8bf-85dcea3af0cd",
+   "hook": "Croquet whites, and the gloves are off.",
+   "trivia": {
+    "q": "What do they play on the lawn?",
+    "a": [
+     "Badminton",
+     "Bocce",
+     "Croquet"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s06e09",
+   "note": "Alexia has 15 days to leave her house. Nicole takes a DNA test, then hosts a Mother's Day lunch with a guest from the past, and it falls apart at the door.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.34,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/mamacita-madness-part-1-episode-9/4be31459-1cdb-333c-9731-e1d3bf17ab1c",
+   "hook": "A lunch for mothers, with one name missing from the invitation.",
+   "trivia": {
+    "q": "What does Nicole take?",
+    "a": [
+     "A driving test",
+     "A lie detector test",
+     "A DNA test"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s06e10",
+   "note": "Lisa goes off when her parenting is questioned. Alexia and Marysol see Ana again and blame Nicole for it. Guerdy has her surgery.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.52,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/mamacita-madness-part-2-episode-10/821d35a3-827a-3cb4-af2c-c3983b33fcb3",
+   "hook": "Part two of a lunch. Nobody has eaten.",
+   "trivia": {
+    "q": "Which former Housewife turns up at lunch?",
+    "a": [
+     "Karent Sierra",
+     "Ana Quincoces",
+     "Cristy Rice"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s06e11",
+   "note": "Marysol's shopping lunch has a guest list, and Nicole isn't on it. Julia makes Adriana own up, and Guerdy can't listen to Alexia and Lisa any more.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.46,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/invite-only-episode-11/cb8a9db3-5c96-3cc4-9bfb-bfb8801aebe3",
+   "wwhl": {
+    "guests": "Lisa Hochstein, Larsa Pippen",
+    "cast": [
+     "Larsa Pippen",
+     "Lisa Hochstein"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2733599/watch-what-happens-live-21x04-lisa-hochstein-larsa-pippen"
+   },
+   "hook": "A shopping lunch, by invitation only.",
+   "trivia": {
+    "q": "Who finds out she's been left out?",
+    "a": [
+     "Nicole",
+     "Larsa",
+     "Kiki"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e12",
+   "note": "Julia walks a runway for the first time in 24 years. Nicole and the husbands investigate the Mother's Day disaster, and Guerdy has hard news.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.49,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/sink-or-swim-episode-12/d99d354d-0f0e-38ca-b426-2465e50778e4",
+   "wwhl": {
+    "guests": "Erika Jayne, Dr. Nicole Martin",
+    "cast": [
+     "Nicole Martin"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2739995/watch-what-happens-live-21x09-erika-jayne-dr-nicole-martin"
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/julia-lemigovas-modeling-career-shan-miami-swim-week-show",
+   "hook": "A runway comeback, a quarter of a century in the making.",
+   "trivia": {
+    "q": "How long had Julia been away from the runway?",
+    "a": [
+     "24 years",
+     "40 years",
+     "5 years"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e13",
+   "note": "Mexico City. Larsa and Alexia start badly, Guerdy hears someone's been talking to the press about her, and dinner is not for the shy.",
+   "key": false,
+   "places": [
+    "mex"
+   ],
+   "viewersM": 0.5,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/miami-in-mexico-episode-13/6107ea68-a773-33c9-b201-be9b26a85263",
+   "wwhl": {
+    "guests": "Alexia Nepola, Sofia Vergara",
+    "cast": [
+     "Alexia Nepola"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2746819/watch-what-happens-live-21x14-alexia-nepola-sofia-vergara"
+   },
+   "hook": "A new city, a daring dinner and a leak.",
+   "trivia": {
+    "q": "Where does Alexia take everyone?",
+    "a": [
+     "Bogotá",
+     "Mexico City",
+     "Cancún"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s06e14",
+   "note": "A visit to the Virgin of Guadalupe brings them together for about an hour. Then comes a gondola, a call from Lenny's side, and a flying juice box.",
+   "key": true,
+   "places": [
+    "mex",
+    "xoch"
+   ],
+   "viewersM": 0.44,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/row-row-row-me-off-this-boat-episode-14/df83a862-ca6e-3e87-a888-03e024de857b",
+   "watch": "How far away the shore is.",
+   "hook": "A shrine in the morning, a boat in the afternoon.",
+   "trivia": {
+    "q": "What gets thrown on the boat?",
+    "a": [
+     "A juice box",
+     "An oar",
+     "A sombrero"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e15",
+   "note": "After the island of dolls, Guerdy gets so sick she leaves by ambulance. Adriana sings at Mexico City Pride, and Kiki loses patience with Lisa.",
+   "key": true,
+   "places": [
+    "mex",
+    "xoch"
+   ],
+   "viewersM": 0.46,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/get-me-off-this-gondola-episode-15/73075c89-de1e-3d86-b47c-da47ee28d52e",
+   "fact": {
+    "text": "Bravo compares this boat ride to the Dinner Party from Hell in Beverly Hills. Part of the screaming was about Lisa feeding stray dogs.",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-gondola-ride-oral-history-behind-the-scenes-secrets-exclusive",
+    "by": "Bravo"
+   },
+   "drama": "The boat ride through the canals had already gone wrong. Lisa was feeding stray dogs, Kiki wanted her to stop, and it turned into screaming. The island of dolls upset Julia badly. Then Guerdy got violently ill in the middle of the water, with no quick way off, and had to be taken by stretcher to an ambulance.",
+   "hook": "An island full of dolls. It's not the scariest part of the day.",
+   "trivia": {
+    "q": "What covers the island they stop at?",
+    "a": [
+     "Old dolls",
+     "Parrots",
+     "Candles"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e16",
+   "note": "A piñata, a goodbye and home. Nicole meets her father's younger girlfriend, and Larsa hears what Michael Jordan thinks of her and Marcus.",
+   "key": false,
+   "places": [
+    "mex",
+    "mia"
+   ],
+   "viewersM": 0.4,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/adios-mexico-episode-16/de69a21d-5947-37e1-bb76-5a2b55d02cb7",
+   "wwhl": {
+    "guests": "Adriana De Moura, Julia Lemigova",
+    "cast": [
+     "Adriana de Moura",
+     "Julia Lemigova"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2766782/watch-what-happens-live-21x28-adriana-de-moura-julia-lemigova"
+   },
+   "hook": "The last night in Mexico comes with a stick and a blindfold.",
+   "trivia": {
+    "q": "Whose dad comments on Larsa's relationship?",
+    "a": [
+     "Marcus Jordan's",
+     "Jody's",
+     "Todd's"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e17",
+   "note": "Guerdy shaves her head before chemotherapy. At Adriana's record party her fight with Larsa comes up again, and Russell, who never gets involved, gets involved.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.47,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/havana-nights-episode-17/601b6155-d236-37a1-93b9-ca55275ac3e9",
+   "wwhl": {
+    "guests": "Kyle Richards, Kiki Barth",
+    "cast": [
+     "Kiki Barth"
+    ],
+    "url": "https://www.tvmaze.com/episodes/2770665/watch-what-happens-live-21x33-kyle-richards-kiki-barth"
+   },
+   "with": [
+    "Emilio Estefan"
+   ],
+   "hook": "A song to celebrate, and a husband who's had enough.",
+   "trivia": {
+    "q": "Who speaks up for Guerdy?",
+    "a": [
+     "Russell",
+     "Todd",
+     "Marcus"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s06e18",
+   "note": "Kiki tells Larsa how she's changed since Marcus. Adriana has written Alexia a poem, and Alexia and Larsa's friendship cracks over lies.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.47,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/reunion-part-1-uncensored-episode-18/e639fe07-ca52-398b-a996-9c0dbaa8201b",
+   "fact": {
+    "text": "It was in the thirties in New York and the set got so cold that the crew brought in heat lamps after lunch.",
+    "url": "https://www.bravotv.com/the-daily-dish/behind-the-scenes-details-of-the-rhom-season-6-reunion",
+    "by": "Bravo"
+   },
+   "more": [
+    {
+     "text": "The set was built to look like the Mexico trip, and Nicole took off her red gloves because they vanished against her red couch.",
+     "url": "https://www.bravotv.com/the-daily-dish/behind-the-scenes-details-of-the-rhom-season-6-reunion",
+     "by": "Bravo"
+    }
+   ],
+   "hook": "New York in January, with a Mexican set and a poem.",
+   "trivia": {
+    "q": "What does Adriana recite?",
+    "a": [
+     "The menu",
+     "A prayer",
+     "A poem"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s06e19",
+   "note": "Alexia and Larsa take it backstage. Nicole talks about losing her father, and Guerdy asks Larsa for the apology she's owed.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/reunion-part-2-uncensored-episode-19/38beeb63-ef88-3faf-9924-81d3575ead71",
+   "recap": "https://www.bravotv.com/the-daily-dish/why-larsa-pippens-calling-alexia-nepola-very-disrespectful",
+   "hook": "Some of the best scenes happen behind the set.",
+   "trivia": {
+    "q": "What does Guerdy want from Larsa?",
+    "a": [
+     "A ride home",
+     "An apology",
+     "A refund"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s06e20",
+   "note": "Back to the gondola. Kiki talks about her past, Larsa and Guerdy try to finish it, and Julia has booked a surprise to sing them out.",
+   "key": false,
+   "places": [
+    "nyc"
+   ],
+   "viewersM": 0.33,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/reunion-part-3-uncensored-episode-20/ce39a234-fe66-3f7e-92e2-c06201e8ddf2",
+   "fact": {
+    "text": "Taping stopped for a moment around 4 PM because Andy couldn't read the teleprompter. A contact lens had been bothering him since morning.",
+    "url": "https://www.bravotv.com/the-daily-dish/behind-the-scenes-details-of-the-rhom-season-6-reunion",
+    "by": "Bravo"
+   },
+   "hook": "The curtain comes down, with a singer.",
+   "trivia": {
+    "q": "Who performs at the end?",
+    "a": [
+     "A mariachi band",
+     "Emilio Estefan",
+     "An opera singer"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e01",
+   "note": "Todd files for divorce and Alexia didn't see it coming. Julia and Martina are adopting two baby boys. Lisa throws Jody an Old Hollywood birthday, and Larsa has a complaint.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/mia-back-in-action-episode-1/30332663-4b8d-3c87-a51a-f52c16084c67",
+   "hook": "Two babies on the way, and papers nobody expected.",
+   "trivia": {
+    "q": "What does Todd do?",
+    "a": [
+     "Moves to Milan",
+     "Buys a boat",
+     "Files for divorce"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e02",
+   "note": "Lisa walks at Milan Fashion Week and ends up closer to Larsa than she'd like. Guerdy thinks about reconstruction, and Alexia talks about her marriage and can't finish.",
+   "key": false,
+   "places": [
+    "mil",
+    "mia"
+   ],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/miami-takes-milan-episode-2/0ec01869-afcb-3ed7-a09a-aea8314b37d0",
+   "wwhl": {
+    "guests": "Alexia Nepola, Marysol Patton",
+    "cast": [
+     "Alexia Nepola",
+     "Marysol Patton"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3274722/watch-what-happens-live-22x101-alexia-nepola-marysol-patton"
+   },
+   "hook": "A runway in Milan, and an awkward seatmate.",
+   "trivia": {
+    "q": "Which city has Lisa on the runway?",
+    "a": [
+     "Paris",
+     "Milan",
+     "New York"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e03",
+   "note": "Marysol gets married, quietly, and then gets a party she didn't ask for, where Guerdy and Julia fight. Lisa flies to Canada to say goodbye to her father.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/worst-wedding-ever-episode-3/42ff6932-8c22-3478-921a-8b0972f5066f",
+   "wwhl": {
+    "guests": "Larsa Pippen, Kiki Barth",
+    "cast": [
+     "Larsa Pippen",
+     "Kiki Barth"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3280113/watch-what-happens-live-22x106-larsa-pippen-kiki-barth"
+   },
+   "hook": "A surprise wedding party with a bigger surprise.",
+   "trivia": {
+    "q": "Who gets a surprise wedding party?",
+    "a": [
+     "Marysol",
+     "Lisa",
+     "Kiki"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s07e04",
+   "note": "Larsa brings in Stephanie, who sells real estate and doesn't do small talk. Adriana hosts a shower for Julia and Martina, and Lisa, who's grieving, leaves early.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/boogers-and-birkins-episode-4/d557ba74-0984-3ef3-882a-92a4e443bf3f",
+   "hook": "A baby shower and a new woman with a private jet.",
+   "trivia": {
+    "q": "Who introduces Stephanie to the group?",
+    "a": [
+     "Larsa",
+     "Marysol",
+     "Alexia"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s07e05",
+   "note": "A hurricane is on its way. Lisa makes the whole group two hours late to Alexia's Greek party, and Stephanie tells her exactly what she thinks.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/miami-goddesses-episode-5/62c03a5f-9bed-3abc-9b1e-bc85feb783e0",
+   "wwhl": {
+    "guests": "Stephanie Shojaee, Sara Foster",
+    "cast": [
+     "Stephanie Shojaee"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3294699/watch-what-happens-live-22x111-stephanie-shojaee-sara-foster"
+   },
+   "hook": "A hurricane is coming, and so, eventually, is Lisa.",
+   "trivia": {
+    "q": "How late does the group arrive?",
+    "a": [
+     "A day",
+     "Ten minutes",
+     "Two hours"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e06",
+   "note": "At Alexia's Greek party, an exercise about narcissists ends with everyone looking at one woman. Guerdy and Russell see a counselor, and Lisa and Larsa try a talk.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/major-red-flags-episode-6/05032246-afa8-350c-a021-fe97e7d7a7f7",
+   "wwhl": {
+    "guests": "Lisa Hochstein, Rebecca Romijn",
+    "cast": [
+     "Lisa Hochstein"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3300610/watch-what-happens-live-22x116-lisa-hochstein-rebecca-romijn"
+   },
+   "hook": "A goddess party with a group exercise. It's not yoga.",
+   "trivia": {
+    "q": "What is the party exercise about?",
+    "a": [
+     "Trust falls",
+     "Narcissists",
+     "Horoscopes"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e07",
+   "note": "Guerdy celebrates being alive, then puts private texts up for the whole party to read. Julia's boys meet Adriana.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.28,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/textual-tension-episode-7/963241ca-c05d-3626-919f-0954b00d4eaf",
+   "wwhl": {
+    "guests": "Guerdy Abraira, Tommy Dorfman",
+    "cast": [
+     "Guerdy Abraira"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3305899/watch-what-happens-live-22x121-guerdy-abraira-tommy-dorfman"
+   },
+   "with": [
+    "Carmen Carrera"
+   ],
+   "hook": "A celebration of life, with a slideshow.",
+   "trivia": {
+    "q": "What does Guerdy show the whole party?",
+    "a": [
+     "Baby photos",
+     "Private text messages",
+     "Her X-rays"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e08",
+   "note": "Guerdy takes heat for the texts, and Julia wonders whose side Adriana is on. Larsa and Kiki host a night on two yachts.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.27,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/dueling-yachts-episode-8/e664e887-5db0-3268-bf40-8206dd814f4b",
+   "wwhl": {
+    "guests": "Julia Lemigova, Issac Mizrahi",
+    "cast": [
+     "Julia Lemigova"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3313352/watch-what-happens-live-22x126-julia-lemigova-issac-mizrahi"
+   },
+   "hook": "Two yachts, one night, no exits.",
+   "trivia": {
+    "q": "How does the group spend the night out?",
+    "a": [
+     "On yachts",
+     "At a casino",
+     "In tents"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s07e09",
+   "note": "Marysol's preppy party asks everyone to answer for something. Julia says she's become distant from her daughters, and there's a plan to get Alexia's mind off Todd.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.26,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/preppy-petty-people-episode-9/4fc25494-4842-3474-bf35-8ccafe53a33a",
+   "wwhl": {
+    "guests": "Adriana De Moura, Loni Love",
+    "cast": [
+     "Adriana de Moura"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3318829/watch-what-happens-live-22x131-adriana-de-moura-loni-love"
+   },
+   "hook": "A preppy dress code, with accountability on the menu.",
+   "trivia": {
+    "q": "What is the theme of Marysol's party?",
+    "a": [
+     "Studio 54",
+     "Preppy",
+     "Pirates"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e10",
+   "note": "Spain. Some fly private and Lisa's trip takes nearly a day. Stephanie and Alexia are fighting by dinner.",
+   "key": false,
+   "places": [
+    "sev"
+   ],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/the-thrill-of-seville-episode-10/e0d33b7c-74c6-35de-a90f-8b825cceaf24",
+   "fact": {
+    "text": "Lisa missed her first flight by a hair, then went by way of London, Madrid and a train. It took 23 hours and 47 minutes.",
+    "url": "https://www.bravotv.com/the-daily-dish/lisa-hochstein-reveals-unaired-reason-she-came-late-to-spain-trip-exclusive",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "hook": "Some arrive by private jet. One arrives by train.",
+   "trivia": {
+    "q": "Which city do they fly to?",
+    "a": [
+     "Seville",
+     "Barcelona",
+     "Madrid"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s07e11",
+   "note": "Larsa wants Lisa to unfollow her ex. Lisa won't. Kiki has been getting death threats, and Jody gets into it by text.",
+   "key": false,
+   "places": [
+    "sev"
+   ],
+   "viewersM": 0.27,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/unfollow-or-unfriend-episode-11/13678a0c-4af5-328d-a100-898150e0f015",
+   "hook": "Flamenco dresses, and an argument about a button on a phone.",
+   "trivia": {
+    "q": "What does Larsa ask Lisa to do?",
+    "a": [
+     "Lend her a dress",
+     "Unfollow her ex",
+     "Leave the trip"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e12",
+   "note": "Lisa needs a notary, urgently, and in Spain. Larsa is furious about texts from Jody. At dinner Adriana and Kiki have the worst fight of the trip.",
+   "key": true,
+   "places": [
+    "sev"
+   ],
+   "viewersM": 0.32,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/uncivil-in-seville-episode-12/f9f5193e-7ef1-3acc-8b8d-a8fcb326304f",
+   "recap": "https://www.bravotv.com/the-daily-dish/see-jody-glidden-texts-to-larsa-pippen-about-lisa-hochstein-drama",
+   "hook": "A search for a notary, and dinner without one.",
+   "trivia": {
+    "q": "What is Lisa hunting for in Seville?",
+    "a": [
+     "A dentist",
+     "A lost bag",
+     "A notary"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e13",
+   "note": "Lisa's divorce is final. Alexia and Marysol won't follow Stephanie's rules for the jet to Marbella, and the birthday ends in shouting on the Plaza de España.",
+   "key": false,
+   "places": [
+    "sev",
+    "mar"
+   ],
+   "viewersM": 0.3,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/next-stop-marbella-episode-13/e388cc5c-bc31-34d0-bcb4-c1f71f1ab679",
+   "recap": "https://www.bravotv.com/the-daily-dish/stephanie-shojaee-talks-spending-40k-on-julia-lemigova-godfather-reveal-spain-trip-exclusive",
+   "hook": "A private jet with a rule book.",
+   "trivia": {
+    "q": "What does Lisa announce?",
+    "a": [
+     "She's moving",
+     "Her divorce is final",
+     "She's engaged"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e14",
+   "note": "Kiki has it out with her father, and Lisa and Jody talk about what's next. Then everyone boards a cruise ship together, on purpose.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.3,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/navigating-friend-ships-episode-14/4c63acb1-106b-3928-9eff-f208227f449f",
+   "hook": "Back from Spain, straight onto a boat.",
+   "trivia": {
+    "q": "Who does Kiki confront?",
+    "a": [
+     "Her agent",
+     "Her father",
+     "Marysol"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e15",
+   "note": "On the cruise Lisa and Larsa make up. Adriana doesn't want a birthday and gets one anyway, and Alexia tells Stephanie that Marysol was behind the trouble in Spain.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/birthday-blues-cruise-episode-15/23855d1c-dee7-33e4-914a-ace246aff437",
+   "wwhl": {
+    "guests": "Jennifer Pedranti, Alexia Nepola",
+    "cast": [
+     "Alexia Nepola"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3357371/watch-what-happens-live-22x142-jennifer-pedranti-alexia-nepola"
+   },
+   "hook": "A birthday cruise for a woman who'd rather skip it.",
+   "trivia": {
+    "q": "Who doesn't want to celebrate her birthday?",
+    "a": [
+     "Adriana",
+     "Larsa",
+     "Kiki"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhom-s07e16",
+   "note": "Adriana learns the cheeky cake was Kiki's idea. She also has to answer accusations of racism, and the group doesn't agree on how she does.",
+   "key": false,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.27,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/the-art-of-arguing-episode-16/2f2e7d02-174b-3676-aeb7-af48eed6d2c2",
+   "wwhl": {
+    "guests": "Gretchen Rossi, Larsa Pippen",
+    "cast": [
+     "Larsa Pippen"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3365116/watch-what-happens-live-22x147-gretchen-rossi-larsa-pippen"
+   },
+   "hook": "About that birthday cake.",
+   "trivia": {
+    "q": "Who was behind Adriana's birthday cake?",
+    "a": [
+     "Lisa",
+     "Julia",
+     "Kiki"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e17",
+   "note": "Stephanie hosts the last party and Adriana sings. Adriana and Julia, best friends since the comeback, are barely speaking.",
+   "key": true,
+   "places": [
+    "mia"
+   ],
+   "viewersM": 0.26,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/frosty-friendships-episode-17/9966727b-6a25-3982-a821-79af562c8d1e",
+   "wwhl": {
+    "guests": "Adriana de Moura, Tamra Judge",
+    "cast": [
+     "Adriana de Moura"
+    ],
+    "url": "https://www.tvmaze.com/episodes/3369869/watch-what-happens-live-22x152-adriana-de-moura-tamra-judge"
+   },
+   "fact": {
+    "text": "Adriana's stage visuals were pictures of herself and her poodle, Basquiat. Stephanie's marketing team redid them that day.",
+    "url": "https://www.bravotv.com/the-daily-dish/stephanie-shojaee-reveals-unseen-rhom-finale-party-details-exclusive",
+    "by": "Bravo",
+    "tag": "says"
+   },
+   "hook": "The last party of the season, with live music.",
+   "trivia": {
+    "q": "Who performs at Stephanie's party?",
+    "a": [
+     "Julia",
+     "Kiki",
+     "Adriana"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e18",
+   "note": "Andy wants to know why Lisa has notes. Then Julia says she and Adriana once slept together, and the room needs a minute.",
+   "key": true,
+   "places": [],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/reunion-part-1-uncensored-and-extended-episode-18/9e720745-a289-3078-a4c5-3257ec4c1b5d",
+   "fact": {
+    "text": "Marysol asked for tissues before filming, \"for the criers.\" When they came, she called them excellent quality.",
+    "url": "https://www.bravotv.com/the-daily-dish/unaired-rhom-season-7-reunion-moments-with-andy-cohen-exclusive-behind-the-scenes-details",
+    "by": "Bravo"
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/julia-lemigova-reveals-she-slept-with-adriana-de-moura-season-7-reunion-bombshell",
+   "watch": "Everyone else on the couch, right after Julia says it.",
+   "drama": "Julia and Adriana have been best friends for years and have spent the season falling out. Julia says it was once more than friendship: the two of them slept together. Adriana doesn't let that stand. Andy has to manage the couch, Julia has a wife at home, and the other women work out what they knew. The argument carries on backstage.",
+   "more": [
+    {
+     "text": "Julia and Marysol turned up in nearly the same blue dress. Marysol says it wasn't planned. She was also wearing her late mother's rings.",
+     "url": "https://www.bravotv.com/the-daily-dish/unaired-rhom-season-7-reunion-moments-with-andy-cohen-exclusive-behind-the-scenes-details",
+     "by": "Bravo"
+    }
+   ],
+   "hook": "One very long couch, and a sentence that stops it.",
+   "trivia": {
+    "q": "Who does Andy ask about her notes?",
+    "a": [
+     "Guerdy",
+     "Stephanie",
+     "Lisa"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhom-s07e19",
+   "note": "Adriana answers Julia, on stage and off it. Stephanie says something about her husband that nobody saw coming.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/reunion-part-2-uncensored-and-extended-episode-19/088cd376-5285-3d61-97e5-70684db04f93",
+   "recap": "https://www.bravotv.com/the-daily-dish/adriana-de-moura-confronts-julia-lemigova-backstage-after-reunion-bombshell",
+   "hook": "The morning after a bombshell, about ten minutes later.",
+   "trivia": {
+    "q": "Who does Stephanie make a surprising statement about?",
+    "a": [
+     "Her sister",
+     "Her husband",
+     "Her pilot"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhom-s07e20",
+   "note": "Andy asks about Lisa and Larsa's fight in a Seville elevator, which the cameras missed. Then everyone gets a last word, for now.",
+   "key": false,
+   "places": [],
+   "viewersM": 0.29,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/reunion-part-3-uncensored-and-extended-episode-20/7d323146-92c3-3ce5-a484-7acc17e4cbc5",
+   "fact": {
+    "text": "The rules taped to everyone's dressing room mirrors came from Adriana.",
+    "url": "https://www.bravotv.com/the-daily-dish/where-the-real-housewives-of-miami-cast-stands-after-season-7-reunion",
+    "by": "Bravo"
+   },
+   "recap": "https://www.bravotv.com/the-daily-dish/andy-cohen-questions-larsa-pippen-lisa-hochstein-elevator-fight-seville",
+   "hook": "What happened in the elevator?",
+   "trivia": {
+    "q": "Where did Lisa and Larsa's unseen fight happen?",
+    "a": [
+     "On the jet",
+     "In a taxi",
+     "In an elevator"
+    ],
+    "c": 2
+   }
+  }
+ ],
+ "places": [
+  {
+   "key": "mia",
+   "name": "Miami, Florida",
+   "lat": 25.7617,
+   "lng": -80.1918,
+   "area": "home",
+   "note": "Home base for every season.",
+   "maps": "Miami, Florida",
+   "home": true,
+   "left": true
+  },
+  {
+   "key": "mynt",
+   "name": "Mynt Lounge, Miami Beach",
+   "lat": 25.7953,
+   "lng": -80.1296,
+   "area": "home",
+   "note": "Romain's nightclub, and the site of Joanna's meltdown.",
+   "maps": "Mynt Lounge, Miami Beach",
+   "src": {
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/ep-3-a-mynt-meltdown",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "faena",
+   "name": "Faena Hotel, Miami Beach",
+   "lat": 25.8078,
+   "lng": -80.1233,
+   "area": "home",
+   "note": "Lisa's grown-up slumber party.",
+   "maps": "Faena Hotel Miami Beach"
+  },
+  {
+   "key": "bilt",
+   "name": "The Biltmore, Coral Gables",
+   "lat": 25.7411,
+   "lng": -80.279,
+   "area": "home",
+   "note": "The 1920s hotel where Adriana had her Gatsby wedding.",
+   "maps": "Biltmore Hotel, Coral Gables",
+   "left": true,
+   "src": {
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/adriana-de-moura/adrianas-glamorous-great-gatsby-wedding",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "key",
+   "name": "Key West, Florida",
+   "lat": 24.5551,
+   "lng": -81.78,
+   "area": "region",
+   "note": "Alexia's birthday trip, a card game and the end of Lisa's marriage.",
+   "maps": "Key West, Florida",
+   "left": true
+  },
+  {
+   "key": "pb",
+   "name": "Palm Beach, Florida",
+   "lat": 26.7056,
+   "lng": -80.0364,
+   "area": "region",
+   "note": "Croquet, a scavenger hunt and one unprintable discovery.",
+   "maps": "Palm Beach, Florida"
+  },
+  {
+   "key": "bim",
+   "name": "Bimini, Bahamas",
+   "lat": 25.728,
+   "lng": -79.296,
+   "area": "region",
+   "note": "The first cast trip: a storm, a dinner fight and a healing hole.",
+   "maps": "Bimini, Bahamas",
+   "src": {
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "nas",
+   "name": "Baha Mar, Nassau",
+   "lat": 25.0755,
+   "lng": -77.3977,
+   "area": "region",
+   "note": "A two-story suite, butlers and a rage ritual on the sand.",
+   "maps": "Baha Mar, Nassau",
+   "src": {
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "la",
+   "name": "Los Angeles, California",
+   "lat": 34.0522,
+   "lng": -118.2437,
+   "area": "world",
+   "note": "Where Joanna went to try on the dress.",
+   "maps": "Los Angeles, California",
+   "left": true
+  },
+  {
+   "key": "tx",
+   "name": "Texas",
+   "lat": 31.0,
+   "lng": -99.0,
+   "area": "world",
+   "note": "Lea's home state. She takes RJ every year, and one year Lisa too.",
+   "maps": "Texas"
+  },
+  {
+   "key": "lv",
+   "name": "The Palms, Las Vegas",
+   "lat": 36.1143,
+   "lng": -115.1953,
+   "area": "world",
+   "note": "Joanna's bachelorette, in a two-floor suite.",
+   "maps": "Palms Casino Resort, Las Vegas",
+   "src": {
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "carl",
+   "name": "Park Hyatt Aviara, Carlsbad",
+   "lat": 33.0959,
+   "lng": -117.2854,
+   "area": "world",
+   "note": "The resort where Joanna married Romain.",
+   "maps": "Park Hyatt Aviara Resort, Carlsbad, California",
+   "src": {
+    "url": "https://www.bravotv.com/the-real-housewives-of-miami/season-3/blogs/joanna-krupa/joannas-perfect-day",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "ham",
+   "name": "Montauk, New York",
+   "lat": 41.0359,
+   "lng": -71.9545,
+   "area": "world",
+   "note": "The Hamptons trip: boxing, clambakes and shared rooms.",
+   "maps": "Montauk, New York",
+   "src": {
+    "url": "https://www.bravotv.com/the-daily-dish/every-cast-trip-on-the-real-housewives-of-miami",
+    "by": "Bravo"
+   }
+  },
+  {
+   "key": "mex",
+   "name": "Mexico City, Mexico",
+   "lat": 19.4326,
+   "lng": -99.1332,
+   "area": "world",
+   "note": "Four episodes of shrines, Pride and shouting.",
+   "maps": "Mexico City"
+  },
+  {
+   "key": "xoch",
+   "name": "Xochimilco, Mexico City",
+   "lat": 19.2573,
+   "lng": -99.1036,
+   "area": "world",
+   "note": "Canals, painted boats and the ride from hell.",
+   "maps": "Xochimilco, Mexico City",
+   "left": true,
+   "tag": "inferred"
+  },
+  {
+   "key": "mil",
+   "name": "Milan, Italy",
+   "lat": 45.4642,
+   "lng": 9.19,
+   "area": "world",
+   "note": "Lisa walks at fashion week.",
+   "maps": "Milan, Italy"
+  },
+  {
+   "key": "sev",
+   "name": "Seville, Spain",
+   "lat": 37.3891,
+   "lng": -5.9845,
+   "area": "world",
+   "note": "Flamenco, a missed flight and a fight in the Plaza de España.",
+   "maps": "Plaza de España, Seville"
+  },
+  {
+   "key": "mar",
+   "name": "Marbella, Spain",
+   "lat": 36.5101,
+   "lng": -4.8825,
+   "area": "world",
+   "note": "Stephanie's jet, Stephanie's rules.",
+   "maps": "Marbella, Spain",
+   "left": true
+  },
+  {
+   "key": "nyc",
+   "name": "New York City",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "area": "world",
+   "note": "Where the cast sits down for reunions.",
+   "maps": "New York City"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Alexia Nepola",
+   "roles": "mfmmmmm"
+  },
+  {
+   "name": "Adriana de Moura",
+   "roles": "mmmffff"
+  },
+  {
+   "name": "Marysol Patton",
+   "roles": "mmfffff"
+  },
+  {
+   "name": "Larsa Pippen",
+   "roles": "m--mmmm"
+  },
+  {
+   "name": "Lea Black",
+   "roles": "mmm----"
+  },
+  {
+   "name": "Cristy Rice",
+   "roles": "m------"
+  },
+  {
+   "name": "Lisa Hochstein",
+   "roles": "-mmmmmm"
+  },
+  {
+   "name": "Joanna Krupa",
+   "roles": "-mm----"
+  },
+  {
+   "name": "Ana Quincoces",
+   "roles": "-mf----"
+  },
+  {
+   "name": "Karent Sierra",
+   "roles": "-m-----"
+  },
+  {
+   "name": "Guerdy Abraira",
+   "roles": "---mmmm"
+  },
+  {
+   "name": "Julia Lemigova",
+   "roles": "---mmmm"
+  },
+  {
+   "name": "Nicole Martin",
+   "roles": "---mmm-"
+  },
+  {
+   "name": "Kiki Barth",
+   "roles": "---ffff"
+  },
+  {
+   "name": "Stephanie Shojaee",
+   "roles": "------m"
+  }
+ ],
+ "now": [
+  {
+   "name": "Lisa Hochstein",
+   "years": "Seasons 2–7",
+   "text": "Settled in a new Miami home after three moves in four years, she said in late 2026, and training for a marathon.",
+   "source": {
+    "label": "Bravo, Dec 2026",
+    "url": "https://www.bravotv.com/the-daily-dish/lisa-hochstein-rare-life-home-updates-december-2026"
+   }
+  },
+  {
+   "name": "Larsa Pippen",
+   "years": "Seasons 1, 4–7",
+   "text": "Celebrated a year with Jeff Coby in January 2026 and told him, and everyone else, that she loves him.",
+   "source": {
+    "label": "Bravo, Jan 2026",
+    "url": "https://www.bravotv.com/the-daily-dish/larsa-pippen-boyfriend-jeff-coby-first-anniversary"
+   }
+  },
+  {
+   "name": "Guerdy Abraira",
+   "years": "Seasons 4–7",
+   "text": "In remission from breast cancer. Her memoir, From Trauma to Trophies, was due out in November 2025.",
+   "source": {
+    "label": "Bravo, Oct 2025",
+    "url": "https://www.bravotv.com/the-daily-dish/where-the-real-housewives-of-miami-cast-stands-after-season-7-reunion"
+   }
+  },
+  {
+   "name": "Julia Lemigova",
+   "years": "Seasons 4–7",
+   "text": "Studying opera at Florida International University, which started with one surprise performance for Martina in Season 6.",
+   "source": {
+    "label": "Bravo, Oct 2025",
+    "url": "https://www.bravotv.com/the-daily-dish/julia-lemigova-career-marriage-martina-navratilova-update-october-2025"
+   }
+  },
+  {
+   "name": "Alexia Nepola",
+   "years": "Seasons 1–7",
+   "text": "Her marriage to Todd ended during Season 7. At the reunion she said the group had carried her through it.",
+   "source": {
+    "label": "Bravo, Oct 2025",
+    "url": "https://www.bravotv.com/the-daily-dish/where-the-real-housewives-of-miami-cast-stands-after-season-7-reunion"
+   }
+  },
+  {
+   "name": "Lea Black",
+   "years": "Seasons 1–3",
+   "text": "Her husband, the defense attorney Roy Black, died on July 21, 2025, at 80. They had been married since 1994. She came back to the show once, to support Lisa in Season 5.",
+   "source": {
+    "label": "Bravo, July 2025",
+    "url": "https://www.bravotv.com/the-daily-dish/roy-black-lea-black-husband-famed-attorney-dead-at-80"
+   }
+  },
+  {
+   "name": "Joanna Krupa",
+   "years": "Seasons 2–3",
+   "text": "She and Romain have since divorced. She has been head judge of Poland's Top Model since 2010 and has a daughter, Asha-Leigh.",
+   "source": {
+    "label": "Bravo, 2023",
+    "url": "https://www.bravotv.com/the-daily-dish/rhom-joanna-krupa-douglas-nunes-divorce-details"
+   }
+  },
+  {
+   "name": "Ana Quincoces",
+   "years": "Seasons 2–3",
+   "text": "Left the law for food and has written four cookbooks. The latest is Modern Cuban.",
+   "source": {
+    "label": "WUSF, Jan 2025",
+    "url": "https://www.wusf.org/arts-culture/2025-01-09/former-real-housewife-ana-quincoces-new-cookcook-modern-cuban"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "lead": "It wasn't meant to be Housewives.",
+   "text": "It was ordered in March 2010 as Miami Social Club, a rework of an earlier Bravo show called Miami Social. It only got the Housewives name after filming."
+  },
+  {
+   "lead": "It was a winter cure.",
+   "text": "Andy Cohen said Bravo put Season 1 on because the winter was so bad and they had Miami on the shelf."
+  },
+  {
+   "lead": "Eight years off the air.",
+   "text": "The Season 3 reunion ended on November 14, 2013. Season 4 came out on Peacock on December 16, 2021."
+  },
+  {
+   "lead": "It's paused again.",
+   "text": "In 2026 the cast said filming for Season 8 had been pushed back and then put on hold. Bravo hasn't said the show is over."
+  },
+  {
+   "lead": "Lea met Roy in court.",
+   "text": "She was a juror in the 1991 trial of William Kennedy Smith. Roy Black was the defense lawyer. They married in 1994."
+  },
+  {
+   "lead": "Its producer grew up with it.",
+   "text": "The Bravo executive who helped bring the show back had worked on Seasons 2 and 3 as a producer."
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Miami"
+  },
+  {
+   "label": "Real Housewives Wiki",
+   "url": "https://real-housewives.fandom.com/wiki/The_Real_Housewives_of_Miami"
+  },
+  {
+   "label": "Bravo",
+   "url": "https://www.bravotv.com/the-daily-dish/show/the-real-housewives-of-miami"
+  }
+ ],
+ "dictionary": [
+  {
+   "term": "Mama Elsa",
+   "means": "Marysol's mother, a psychic with a big laugh and no filter.",
+   "eps": [
+    "rhom-s01e06",
+    "rhom-s02e13",
+    "rhom-s03e08"
+   ]
+  },
+  {
+   "term": "The Gala",
+   "means": "The Blacks' Annual Gala, Lea's charity night. Come with an invitation.",
+   "eps": [
+    "rhom-s01e02",
+    "rhom-s02e09",
+    "rhom-s03e05"
+   ]
+  },
+  {
+   "term": "The invoice",
+   "means": "What Cristy got by certified mail after the gala.",
+   "eps": [
+    "rhom-s01e04"
+   ]
+  },
+  {
+   "term": "The healing hole",
+   "means": "A spring in Bimini, and the mood everyone hoped to be in by the finale.",
+   "eps": [
+    "rhom-s02e15"
+   ]
+  },
+  {
+   "term": "The Birkins",
+   "means": "Handbags, and the start of Lisa and Lea's friendship.",
+   "eps": [
+    "rhom-s03e07",
+    "rhom-s03e09"
+   ]
+  },
+  {
+   "term": "Rage ritual",
+   "means": "A guided session of beach screaming. Somebody ends up in a wheelchair.",
+   "eps": [
+    "rhom-s05e14"
+   ]
+  },
+  {
+   "term": "Mamacita Madness",
+   "means": "Nicole's Mother's Day lunch, told in two parts because one couldn't hold it.",
+   "eps": [
+    "rhom-s06e09",
+    "rhom-s06e10"
+   ]
+  },
+  {
+   "term": "The gondola",
+   "means": "A painted boat in Mexico City that nobody could get off.",
+   "eps": [
+    "rhom-s06e14",
+    "rhom-s06e15"
+   ]
+  }
+ ],
+ "web": {
+  "note": "Our reading of each stretch of episodes, from the episode summaries. A line means the two are clearly close or clearly at odds in those episodes; no line means neither.",
+  "chapters": [
+   {
+    "label": "S1",
+    "from": "rhom-s01e01",
+    "close": [
+     [
+      "Larsa",
+      "Cristy"
+     ],
+     [
+      "Marysol",
+      "Alexia"
+     ]
+    ],
+    "feud": [
+     [
+      "Lea",
+      "Cristy"
+     ],
+     [
+      "Adriana",
+      "Larsa"
+     ],
+     [
+      "Adriana",
+      "Cristy"
+     ],
+     [
+      "Larsa",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "label": "S2 E1–8",
+    "from": "rhom-s02e01",
+    "close": [
+     [
+      "Adriana",
+      "Marysol"
+     ],
+     [
+      "Marysol",
+      "Ana"
+     ],
+     [
+      "Joanna",
+      "Lisa"
+     ]
+    ],
+    "feud": [
+     [
+      "Karent",
+      "Ana"
+     ],
+     [
+      "Karent",
+      "Adriana"
+     ],
+     [
+      "Joanna",
+      "Adriana"
+     ]
+    ]
+   },
+   {
+    "label": "S2 E9–18",
+    "from": "rhom-s02e09",
+    "close": [
+     [
+      "Marysol",
+      "Ana"
+     ],
+     [
+      "Joanna",
+      "Lisa"
+     ],
+     [
+      "Alexia",
+      "Adriana"
+     ]
+    ],
+    "feud": [
+     [
+      "Lea",
+      "Marysol"
+     ],
+     [
+      "Karent",
+      "Alexia"
+     ],
+     [
+      "Joanna",
+      "Adriana"
+     ]
+    ]
+   },
+   {
+    "label": "S3 E1–8",
+    "from": "rhom-s03e01",
+    "close": [
+     [
+      "Joanna",
+      "Lea"
+     ],
+     [
+      "Joanna",
+      "Lisa"
+     ],
+     [
+      "Adriana",
+      "Marysol"
+     ]
+    ],
+    "feud": [
+     [
+      "Adriana",
+      "Lea"
+     ],
+     [
+      "Adriana",
+      "Joanna"
+     ]
+    ]
+   },
+   {
+    "label": "S3 E9–16",
+    "from": "rhom-s03e09",
+    "close": [
+     [
+      "Lisa",
+      "Lea"
+     ],
+     [
+      "Alexia",
+      "Marysol"
+     ]
+    ],
+    "feud": [
+     [
+      "Adriana",
+      "Lea"
+     ],
+     [
+      "Marysol",
+      "Lea"
+     ],
+     [
+      "Joanna",
+      "Lisa"
+     ]
+    ]
+   },
+   {
+    "label": "S4",
+    "from": "rhom-s04e01",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ],
+     [
+      "Julia",
+      "Adriana"
+     ]
+    ],
+    "feud": [
+     [
+      "Adriana",
+      "Larsa"
+     ],
+     [
+      "Adriana",
+      "Guerdy"
+     ],
+     [
+      "Marysol",
+      "Nicole"
+     ]
+    ]
+   },
+   {
+    "label": "S5",
+    "from": "rhom-s05e01",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ],
+     [
+      "Julia",
+      "Adriana"
+     ]
+    ],
+    "feud": [
+     [
+      "Alexia",
+      "Adriana"
+     ],
+     [
+      "Larsa",
+      "Nicole"
+     ],
+     [
+      "Alexia",
+      "Guerdy"
+     ],
+     [
+      "Marysol",
+      "Adriana"
+     ]
+    ]
+   },
+   {
+    "label": "S6 E1–11",
+    "from": "rhom-s06e01",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ],
+     [
+      "Julia",
+      "Guerdy"
+     ]
+    ],
+    "feud": [
+     [
+      "Guerdy",
+      "Larsa"
+     ],
+     [
+      "Alexia",
+      "Nicole"
+     ],
+     [
+      "Kiki",
+      "Lisa"
+     ]
+    ]
+   },
+   {
+    "label": "S6 E12–20",
+    "from": "rhom-s06e12",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ]
+    ],
+    "feud": [
+     [
+      "Guerdy",
+      "Larsa"
+     ],
+     [
+      "Kiki",
+      "Lisa"
+     ],
+     [
+      "Alexia",
+      "Larsa"
+     ]
+    ]
+   },
+   {
+    "label": "S7 E1–9",
+    "from": "rhom-s07e01",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ],
+     [
+      "Larsa",
+      "Kiki"
+     ]
+    ],
+    "feud": [
+     [
+      "Lisa",
+      "Larsa"
+     ],
+     [
+      "Guerdy",
+      "Julia"
+     ],
+     [
+      "Stephanie",
+      "Lisa"
+     ]
+    ]
+   },
+   {
+    "label": "S7 E10–20",
+    "from": "rhom-s07e10",
+    "close": [
+     [
+      "Alexia",
+      "Marysol"
+     ]
+    ],
+    "feud": [
+     [
+      "Stephanie",
+      "Alexia"
+     ],
+     [
+      "Stephanie",
+      "Marysol"
+     ],
+     [
+      "Adriana",
+      "Julia"
+     ],
+     [
+      "Adriana",
+      "Kiki"
+     ]
+    ]
+   }
+  ]
+ },
+ "bingo": [
+  "A yacht",
+  "Someone arrives late",
+  "A cafecito",
+  "A drone shot of the bay",
+  "Spanish, no subtitles",
+  "A cockie cup",
+  "Adriana flirts",
+  "A Birkin",
+  "\"Relax\"",
+  "A husband on speakerphone",
+  "Swimwear at a business meeting",
+  "Someone quotes a text",
+  "A chicken",
+  "Tennis is mentioned",
+  "Champagne before noon",
+  "A party with a planner",
+  "A rumor about a man",
+  "Someone cries in a bathroom",
+  "A seating chart",
+  "A toast that goes wrong",
+  "A pool nobody swims in",
+  "Matching outfits",
+  "Someone says \"energy\"",
+  "A dog in an outfit",
+  "Rain cancels something",
+  "A very small sunglass"
+ ],
+ "ballot": [
+  "Best gown",
+  "Best entrance",
+  "Who was right",
+  "Most quotable",
+  "Season MVP"
+ ],
+ "quiz": {
+  "people": {
+   "Alexia": "Alexia: family first, blowout second, opinions always. Your life is a telenovela and you're the lead.",
+   "Larsa": "Larsa: you wake up early, work out, and never check who's talking. You know who's talking.",
+   "Lisa": "Lisa: you're running late, you look incredible, and you've been through more than people know.",
+   "Guerdy": "Guerdy: you plan it, you light it, you own the room. When life got hard, you got louder.",
+   "Julia": "Julia: a farm, a gown and an open heart. You bring eggs to the party.",
+   "Marysol": "Marysol: one drink in hand and the best line at the table. Your mother taught you everything."
+  },
+  "questions": [
+   {
+    "q": "Your ideal Saturday?",
+    "a": [
+     [
+      "Lunch with the whole family",
+      "Alexia"
+     ],
+     [
+      "The gym, then lunch",
+      "Larsa"
+     ],
+     [
+      "Getting ready",
+      "Lisa"
+     ],
+     [
+      "Hosting something",
+      "Guerdy"
+     ],
+     [
+      "Feeding the chickens",
+      "Julia"
+     ],
+     [
+      "Brunch until dinner",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "q": "A friend repeats your secret.",
+    "a": [
+     [
+      "She's out of the family",
+      "Alexia"
+     ],
+     [
+      "I might have been that friend",
+      "Larsa"
+     ],
+     [
+      "I cry, then I call",
+      "Lisa"
+     ],
+     [
+      "We're discussing it on camera",
+      "Guerdy"
+     ],
+     [
+      "I forgive too fast",
+      "Julia"
+     ],
+     [
+      "I tell a better one",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "q": "Pick a trip.",
+    "a": [
+     [
+      "Key West, my birthday",
+      "Alexia"
+     ],
+     [
+      "The Hamptons, with a launch party",
+      "Larsa"
+     ],
+     [
+      "Milan, on a runway",
+      "Lisa"
+     ],
+     [
+      "Mexico City, minus the boat",
+      "Guerdy"
+     ],
+     [
+      "Anywhere with opera",
+      "Julia"
+     ],
+     [
+      "The Bahamas, with butlers",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "q": "What's in your hand?",
+    "a": [
+     [
+      "A cafecito",
+      "Alexia"
+     ],
+     [
+      "My phone",
+      "Larsa"
+     ],
+     [
+      "A lipstick",
+      "Lisa"
+     ],
+     [
+      "A clipboard",
+      "Guerdy"
+     ],
+     [
+      "A rescue animal",
+      "Julia"
+     ],
+     [
+      "A cockie cup",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "q": "Someone's late to your party.",
+    "a": [
+     [
+      "I noticed",
+      "Alexia"
+     ],
+     [
+      "I'm later",
+      "Larsa"
+     ],
+     [
+      "That was me",
+      "Lisa"
+     ],
+     [
+      "The schedule has a buffer",
+      "Guerdy"
+     ],
+     [
+      "More cake for the goats",
+      "Julia"
+     ],
+     [
+      "We started without them",
+      "Marysol"
+     ]
+    ]
+   },
+   {
+    "q": "Your reunion strategy?",
+    "a": [
+     [
+      "Volume",
+      "Alexia"
+     ],
+     [
+      "Calm, and a little smile",
+      "Larsa"
+     ],
+     [
+      "Notes",
+      "Lisa"
+     ],
+     [
+      "A dramatic hood",
+      "Guerdy"
+     ],
+     [
+      "Total honesty, then regret",
+      "Julia"
+     ],
+     [
+      "One-liners",
+      "Marysol"
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": {
+  "title": "Miami in a day",
+  "card": "Four places from the show you can visit",
+  "sub": "From a 1920s hotel to a red-curtained beach club.",
+  "lede": "Four public places from the show, from Coral Gables to the beach. Check hours before you go.",
+  "stops": [
+   {
+    "name": "The Biltmore",
+    "where": "Coral Gables",
+    "when": "Morning",
+    "what": "The 1920s hotel where Adriana had guests in white for the church and in Gatsby clothes for the party.",
+    "eps": [
+     "rhom-s03e10"
+    ],
+    "lat": 25.7411,
+    "lng": -80.279,
+    "link": "https://www.biltmorehotel.com/",
+    "linkLabel": "The Biltmore"
+   },
+   {
+    "name": "Little Havana",
+    "where": "Calle Ocho, Miami",
+    "when": "Lunch",
+    "what": "Not one scene, but the reason for half the show: the Cuban food and coffee Alexia, Marysol, Ana and Elsa grew up on.",
+    "eps": [
+     "rhom-s01e04"
+    ],
+    "lat": 25.7656,
+    "lng": -80.219,
+    "link": "https://www.miamiandbeaches.com/neighborhoods/little-havana",
+    "linkLabel": "Visit Miami"
+   },
+   {
+    "name": "Faena Hotel",
+    "where": "3201 Collins Ave, Miami Beach",
+    "when": "Afternoon",
+    "what": "Red velvet, gold leaf and a cabana row. Lisa brought everyone here for a slumber party in Season 4.",
+    "eps": [
+     "rhom-s04e06"
+    ],
+    "lat": 25.8078,
+    "lng": -80.1233,
+    "link": "https://www.faena.com/miami-beach",
+    "linkLabel": "Faena Miami Beach"
+   },
+   {
+    "name": "South Beach",
+    "where": "Collins Avenue, Miami Beach",
+    "when": "Night",
+    "what": "The strip of clubs and hotels around Mynt, where Romain's tenth anniversary party went wrong and Joanna met him in the first place.",
+    "eps": [
+     "rhom-s02e03"
+    ],
+    "lat": 25.793,
+    "lng": -80.13,
+    "link": "https://www.bravotv.com/the-real-housewives-of-miami/season-2/blogs/joanna-krupa/how-joanna-met-romain",
+    "linkLabel": "Joanna's 2012 blog"
+   }
+  ]
+ }
+}
