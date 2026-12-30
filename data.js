@@ -30,6 +30,8 @@ const SHOWS = { /* code, colour pair [bright, deep] taken from each show's curre
   "RHOSLC":["SLC","#5ab0ff","#1f31a8","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7"],
   "RHONY":["NY","#ff2d55","#a3001f","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/16"],
   "RHOP":["POT","#ff8ccc","#c2307a","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/11"],
+  "RHOBH":["BH","#6fe6b8","#0e6b52","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-beverly-hills/5893707088515488112"],
+  "RHOA":["ATL","#ffab91","#a8442a","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-atlanta/6574381223813355112"],
   "RHONJ":["NJ","#ffa451","#6d2fb0","crown","https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-jersey/6825525389042832112"],
   "Below Deck":["BD","#ffc53d","#1e3a8a","anchor","https://www.peacocktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13"],
   "Southern Charm":["SC","#b4e06c","#3d6b1d","glass","https://www.peacocktv.com/watch-online/tv/southern-charm/8058982241606202112/seasons/12"],
@@ -178,6 +180,18 @@ const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD).
   ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-29"],
   ["Holiday weeks","No new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHONY Tue Dec 29, RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-29"]
 ];
+const RETURNING = { /* shows on their way back that get a page before a premiere date is out (/rhobh, /rhoa, /rhori). season: the one to come.
+   The timing comes from the show's RADAR row, so keep that row current. news: [date reported, text, status, source URL, last day to show it (optional)].
+   Once PREMIERES or EPISODES has the season, the page follows those rows by itself; delete the entry after the season premieres. */
+  "RHOBH":{season:16, news:[
+    ["2026-12-29","Some TV listings show a premiere on Thu, Jan 7. Bravo's own schedule for that night has Southern Charm at 8:00 PM ET, and no RHOBH through Jan 12.","ok","https://www.bravotv.com/schedule","2027-01-07"],
+    ["2026-08-26","Leah Remini is joining the cast.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills"],
+    ["2026-08-19","Tracy Tutor, from Million Dollar Listing Los Angeles, is joining the cast.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills"]]},
+  "RHOA":{season:18, news:[]},
+  "RHORI":{season:2, news:[
+    ["2026-07-01","Liz McGraw is leaving after one season.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Rhode_Island"],
+    ["2026-05-11","Renewed for Season 2.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Rhode_Island"]]}
+};
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],
   ["Bravo: Wife Swap S2 episode guide","https://www.bravotv.com/the-daily-dish/wife-swap-real-housewives-edition-season-2-everything-to-know"],

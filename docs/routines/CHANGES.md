@@ -245,3 +245,14 @@ the Saturday Dec 26 run would spend another.
 | Weekly BUILD AND SHIP (commit) | "Weekly deep dive YYYY-MM-DD: <what changed>" | Until Jan 1, 2027, the first line of every commit the run pushes to main (a log-only commit too) ends with ` [skip netlify]`; from Jan 1 the tag is left off | The freeze rule in CLAUDE.md. The run's changes go live with the next morning's daily refresh build, as CLAUDE.md says for every non-refresh commit. costlog.py still finds the run by the first line's start (`^Weekly deep dive`) |
 
 Nothing else changes: the daily refresh still builds, and the prefetch request commits already carry the tag.
+
+## Pages for shows on their way back (Dec 30, 2026; audit SEO-07)
+
+Brent, Dec 30, 2026, picking from the "what I'd build next" list: "do number 2" (premiere pages for shows returning in early 2027).
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 4, new RETURNING bullet | A show had no page until PREMIERES or EPISODES named it | `RETURNING` in `data.js` gives a show a page before its premiere is dated. The run keeps the RADAR row's "expected ..." wording, adds sourced news rows, and deletes the entry after the premiere | /rhobh, /rhoa and /rhori are up before the premiere news peaks |
+| check.js | 70 rules | C71 holds RETURNING's shape: a known show, a season number, and a date, status and source on every line | A typo fails loudly |
+
+Nothing else changes: RADAR, PREMIERES and EPISODES keep their rules.
