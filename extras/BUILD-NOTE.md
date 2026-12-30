@@ -3,7 +3,7 @@
 ## 2026-12-30 · WWHL guest archive (/extras/wwhl-guests/)
 - **Shipped:** a search over every WWHL guest since July 16, 2009 (3,262 episodes, 1,959 guests), one page per year with every name in plain HTML (2009 to 2027), and on `/wwhl` a dated list of who is on next, the break with its source, and the same search box. Script: `src/ui/wwhl.js`; data for the search: `extras/data/wwhl-guests.json` (41,780 bytes compressed, loaded on the first search; its budget is 50,000).
 - **Data:** nights before Nov 15, 2026 are in `data/extras/editorial/wwhl-guests.json`, made once by `scripts/extras/wwhl_guests.py` from TVmaze's list (CC BY-SA 4.0). Later nights come from `history.json` on every build, so nobody has to add them.
-- **Checked:** the last 200 episodes against Bravo's own podcast feed. Five nights were fixed. The podcast is not always right either: its Apr 28, 2026 title says Kaitlan Collins, and Bravo's clips from that night show Lindsay Hubbard. Nights older than that rest on TVmaze alone, and the page says so.
+- **Checked:** the last 200 episodes against the show's podcast, as Apple Podcasts lists it. Five nights were fixed. The podcast is not always right either: its Apr 28, 2026 title says Kaitlan Collins, and Peacock's page for that night says Lindsay Hubbard, as the TV listings do. No bravotv.com page backs any of this (D-04). Nights older than that rest on TVmaze alone, and the page says so.
 - **No episode numbers:** TVmaze's and Bravo's differ.
 - **Each December:** raise `WWHL_LAST` in `src/build/extras.py` and the same year in `src/checks/output.py`, so the new year has a page. `tests/test_wwhl_guests.py` fails if a night has no page.
 

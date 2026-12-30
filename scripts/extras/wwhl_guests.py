@@ -105,9 +105,9 @@ NIGHTS = {
     "2020-05-12": (["Ariana Madix", "Tom Sandoval", "James Kennedy", "Raquel Leviss"], "Vanderpump Rules"), "2021-07-01": (["Gail Simmons", "Padma Lakshmi", "Tom Colicchio"], "Top Chef"),
     "2021-10-12": (["Scheana Shay", "Shangela"], ""), "2022-05-08": (["Kandi Burruss"], "Kandi & The Gang"),
     "2023-07-17": ([], "Below Deck Sailing Yacht S4 reunion, part 1"), "2023-07-18": ([], "Below Deck Sailing Yacht S4 reunion, part 2"),
-    # The list has someone else for these nights. Bravo's own WWHL podcast was compared on Dec 30, 2026 (its last 200 episodes), and each
-    # difference settled by Peacock's episode page and Bravo's clips from the night. Apr 28, 2026: the podcast's title says Kaitlan Collins,
-    # Bravo's clips show Lindsay Hubbard; May 20, 2026: Tom Schwartz stood in for Danny Booko
+    # The list has someone else for these nights. The show's podcast was compared on Dec 30, 2026 (its last 200 episodes, in Apple Podcasts'
+    # list), which settles Jan 25, Apr 2 and May 20. Apr 28, 2026: the podcast's title says Kaitlan Collins, Peacock's page says
+    # Lindsay Hubbard, and so do the listings; May 20, 2026: Tom Schwartz stood in for Danny Booko
     "2026-01-25": (["Stacey Rusch", "Dr. Heavenly Kimes"], ""), "2026-04-28": (["Lindsay Hubbard", "Bailey Taylor"], ""), "2026-05-20": (["Tom Schwartz", "Luke Broderick"], ""),
     "2026-04-02": (["Alicia Carmody", "Rosie DiMare", "Ashley Iaconetti", "Liz McGraw", "Rulla Nehme Pontarelli", "Kelsey Swanson", "Jo-Ellen Tiberi"], "The Real Housewives of Rhode Island"),
     "2024-12-01": (["Mia Thornton", "Dr. Wendy Osefo", "Toya Bush-Harris", "Dr. Simone Whitmore"], "Doctors & Wives"),
@@ -120,7 +120,7 @@ TITLE = re.compile(r"reunion|special|housewives|househusbands|housekids|bravocon
 # a title in the list's own words, put the way the site writes one
 TIDY = [(r"\bRhony\b", "RHONY"), (r"\bNyc Ya\b", "NYC Ya"), (r"\bBravocon\b", "BravoCon"), (r"(?<=[A-Za-z0-9] )(Of|At|The|From|With|In|A)\b(?! Housewives\"|$)", lambda m: m.group(0).lower()), (r" - ", ": "), (r'"', ""),
         (r"\bLA$", "Los Angeles"), (r": NY$", ": New York"), (r"Reunion Part (\d)", r"reunion, part \1"), (r"Reunion$", "reunion"), (r"Vol (\d)", r"Vol. \1"), (r"!$", "")]
-ADD = [["2026-05-19", ["Lindsay Hubbard", "Kyle Cooke"], ""]]   # a night TVmaze's list leaves out, from Bravo's episode page and its WWHL podcast
+ADD = [["2026-05-19", ["Lindsay Hubbard", "Kyle Cooke"], ""]]   # a night TVmaze's list leaves out, from the show's podcast in Apple Podcasts
 SKIP = {641138, 2714484}   # listed twice: Kim Richards, Mar 8, 2016; Winter House reunion, Dec 19, 2023
 DATES = {252034: "2015-04-27"}   # listed as 2014, between Apr 26 and Apr 28, 2015: a date the list has wrong, by TVmaze's episode number
 
