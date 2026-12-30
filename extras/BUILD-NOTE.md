@@ -1,5 +1,13 @@
 # Clubhouse Extras build note
 
+## 2026-12-30 · A rewatch guide for every Housewives cast
+- **Asked:** Brent (Dec 30): "let's add the rewatch guides for all the Real Housewives. Do one franchise at a time ... and then go back through all the seasons again".
+- **Shipped:** `/extras/rewatch/` and a guide for each of 13 casts (Dallas was live already), 2,229 episodes. A guide has a front page, a page per season, `/cast/`, `/party/` and `/tour/`. Every episode has a note, a spoiler-free hook and a trivia question; most big ones have the drama told in full. Where a source backs it there is also a fun fact, a recap link, the cast's old blog posts, who else is on screen, and the places on the globe.
+- **Data:** `data/extras/editorial/rewatch-<key>.json`, one per cast. New episodes add themselves from `history.json` (`scripts/extras/rewatch.py`); the weekly routine's Part E writes the words.
+- **Sources:** no fact, recap or place rests on a bravotv.com page (D-04); the validator refuses one. Cast blog posts there are links only, found through web search and never opened.
+- **Second pass:** all 13 again, against recaps of each episode: drama in full on about 320 more, details that a recap contradicted fixed. Still thin: early Orange County (no recaps online), some "where are they now" cards, and taglines for Dallas.
+- **Held by:** `tests/test_rewatch_live.py`, `tests/test_extras_pages.py`, `tests/test_extras.py`, `tests/test_bravo_links.py`.
+
 ## 2026-12-30 · Google sees one page per rewatch guide for now
 - **Asked:** Brent (Dec 30) approved it on a decision card, after the search audit.
 - **Shipped:** in search are `/extras/rewatch/`, each guide's front page and `/extras/rewatch/air-order/`. Every season, cast, party, tour and air order year page carries `<meta name="robots" content="noindex">` and is out of `sitemap.xml`, the Dallas ones that were already live included. Links are still followed and nothing is blocked in `robots.txt`.

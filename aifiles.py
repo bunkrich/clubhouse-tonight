@@ -177,6 +177,8 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
     except OSError:
         rewatch = []
     from src.build import extras
+    # a guide's inner pages are listed once search engines may list them (IN_SEARCH in scripts/extras/rewatch.py)
+    inner = [(a, [p for p in extras.rewatch_pages(k)[1:] if extras.guides.in_search(p)]) for a, k in rewatch]
     wwhl_years = range(extras.WWHL_LAST, extras.WWHL_FIRST - 1, -1)   # the WWHL guest archive: a page a year
     try:   # the holiday guides with a page of their own (Dec 26, 2026)
         with open("data/extras/editorial/holidays.json", encoding="utf-8") as f:
@@ -195,7 +197,7 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
-""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n" + "".join(f"  - {a}: " + ", ".join(f"[{p.split('/')[-2].replace('-', ' ')}]({SITE}/{p[:-len('index.html')]})" for p in extras.rewatch_pages(k)[1:]) + "\n" for a, k in rewatch)) if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n" + "".join(f"  - {a}: " + ", ".join(f"[{p.split('/')[-2].replace('-', ' ')}]({SITE}/{p[:-len('index.html')]})" for p in ps) + "\n" for a, ps in inner if ps)) if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}
