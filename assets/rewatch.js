@@ -143,6 +143,16 @@ var on = function (c) { return st.w.indexOf(c) >= 0; };
 var labelOf = function (i) { return lbl(D.c[i]) + (/^R/.test(D.c[i]) ? "" : ""); };
 var nextI = function () { for (var i = 0; i < D.c.length; i++) if (!on(D.c[i])) return i; return -1; };
 $("nextDone").addEventListener("click", function () { var n = nextI(); if (n >= 0) { st.w.push(D.c[n]); st.w.sort(); keep(SKEY(K), st); paint(); } });
+var SF = {}, want = "";
+function setup(c, s) {
+var i = D.c.filter(function (x) { return +x.slice(1, 3) === s; }).indexOf(c), pk = $("nextA").querySelector(".pk");
+if (want === c) return;
+want = c;
+(SF[s] = SF[s] || get("/extras/data/rewatch-" + K + "-s" + s + ".json")).then(function (f) {
+if (want !== c) return;
+pk.href = f.e[i][0]; $("nextH").innerHTML = f.e[i][11] ? gi("h", "The setup", esc(f.e[i][11])) : "";
+}).catch(function () { delete SF[s]; if (want === c) { want = ""; pk.href = "season-" + s + "/#e-" + c; $("nextH").innerHTML = ""; } });
+}
 var had = null;
 function paint() {
 var n = nextI(), done = D.c.filter(on).length, box = $("bd"), now = [], h = "";
@@ -161,11 +171,11 @@ if (n >= 0) {
 var c = D.c[n], s = +c.slice(1, 3), a = $("nextT").querySelector("a");
 a.textContent = D.t[n]; a.href = "season-" + s + "/#e-" + c;
 $("nextS").textContent = lbl(c) + (D.r[n] ? " · Reunion" : "");
-$("nextA").querySelector(".pk").href = D.k[n]; $("nextH").innerHTML = D.h[n] ? gi("h", "The setup", esc(D.h[n])) : "";
+setup(c, s);
 $("nextDone").hidden = false;
 } else {
 $("nextT").querySelector("a").textContent = "You've watched it all"; $("nextS").textContent = "Fill in the reunion ballot or take the quiz next.";
-$("nextDone").hidden = true; $("nextH").innerHTML = "";
+$("nextDone").hidden = true; $("nextH").innerHTML = ""; want = "";
 }
 d.querySelectorAll(".rwst>li").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-eps").split(" ").every(on)); });
 web(chapterFor(n));

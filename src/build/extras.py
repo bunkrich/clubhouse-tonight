@@ -394,7 +394,7 @@ OUTLETS = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas 
            "www.washingtoncitypaper.com": "Washington City Paper", "www.deseret.com": "Deseret News", "www.saltlakemagazine.com": "Salt Lake Magazine",
            "www.atlantamagazine.com": "Atlanta Magazine", "www.ocweekly.com": "OC Weekly", "www.newportri.com": "Newport Daily News",
            "www.peacocktv.com": "Peacock", "voices.washingtonpost.com": "Washington Post", "live.washingtonpost.com": "Washington Post",
-           "wmagazine.com": "W Magazine", "www.nbcnews.com": "NBC News", "www.cbsnews.com": "CBS News", "real-housewives.fandom.com": "Real Housewives Wiki"}
+           "wmagazine.com": "W Magazine", "sltrib.com": "Salt Lake Tribune", "www.visitsaltlake.com": "Visit Salt Lake", "www.visitutah.com": "Visit Utah", "www.bustle.com": "Bustle", "www.thewrap.com": "TheWrap", "www.nbcnews.com": "NBC News", "www.cbsnews.com": "CBS News", "real-housewives.fandom.com": "Real Housewives Wiki"}
 
 
 def outlet(url):
@@ -503,7 +503,7 @@ def rewatch_rank(doc):
 
 def rewatch_data(key="rhod", doc=None):
     """{file: data} for a guide's scripts. extras/data/rewatch-<key>.json, for the hub: every episode's code, title,
-    viewers, Peacock link, hook and places, the seasons ([number, episodes, badge]), the places, the friendship web
+    viewers and places (the links and hooks are in the season files), the seasons ([number, episodes, badge]), the places, the friendship web
     and where the globe starts. extras/data/rewatch-<key>-s<N>.json, for a season page, per episode in the page's
     order: [peacock, podcast or "", viewers in millions or null, WWHL guests or "", WWHL link or "", place keys,
     viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
@@ -515,8 +515,8 @@ def rewatch_data(key="rhod", doc=None):
     E = doc["episodes"]
     tv = doc["tv"]
     out = {f"extras/data/rewatch-{key}.json": {
-        "c": [code(e["id"]) for e in E], "t": [tv[e["id"]]["title"] for e in E], "r": [1 if tv[e["id"]]["type"] == "reunion" else 0 for e in E], "v": [e.get("viewersM") for e in E], "k": [e["peacock"] for e in E],
-        "h": [e["hook"] for e in E], "l": [e["places"] for e in E],
+        "c": [code(e["id"]) for e in E], "t": [tv[e["id"]]["title"] for e in E], "r": [1 if tv[e["id"]]["type"] == "reunion" else 0 for e in E], "v": [e.get("viewersM") for e in E],
+        "l": [e["places"] for e in E],
         "s": [[s["season"], sum(1 for e in E if int(e["id"][-5:-3]) == s["season"]), s["badge"], 1 if s["season"] in doc["airing"] else 0] for s in doc["seasons"]],
         "p": {p["key"]: [p["name"], p["lat"], p["lng"], p["area"], p["note"], p["maps"], 1 if p.get("home") else 0, 1 if p.get("left") else 0] for p in doc["places"]},
         "w": [[c["label"], code(c["from"]), c["close"], c["feud"]] for c in doc["web"]["chapters"]],
