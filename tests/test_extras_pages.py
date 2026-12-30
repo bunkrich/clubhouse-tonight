@@ -272,6 +272,12 @@ class AsBuilt(Site):
             self.assertIn((mine[k][1], mine[k][2]), by_code[mine[k][0]], f"{k}: Extras draws {mine[k][0]} in other colours than the schedule")
         self.assertEqual(len({v[0] for v in mine.values()}), len(mine), "each franchise has its own tile code")
 
+    def test_a_long_shows_cast_table_scrolls_inside_its_card(self):
+        """Seventeen seasons are wider than a phone. The table scrolls in a box the keyboard can reach, so the page itself
+        never goes sideways (it did for Beverly Hills, New York and Atlanta until Dec 30, 2026)."""
+        for f in [f for f in extras.PAGES if f.startswith("extras/rewatch/") and f.endswith("/cast/index.html")]:
+            self.assertRegex(read(os.path.join(ROOT, f)), r'<div class="scroll-x" tabindex="0" role="region" aria-labelledby="h-cast"><table class="data rwtl">', f)
+
     def test_the_old_rhobh_season_1_guide_lives_in_the_rewatch_guide(self):
         """Brent, Dec 30, 2026: the Beverly Hills Season 1 page went into the Beverly Hills rewatch guide, extras and all.
         Its old address answers with a 301, no page still links it, and the Season 1 page carries what it had."""

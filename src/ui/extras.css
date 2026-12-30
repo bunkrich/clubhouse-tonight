@@ -319,7 +319,7 @@ nav.chips+.tbl{margin-top:14px}
 .ctl .chips,nav.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 4px),168px),1fr));gap:8px}
 .ctl .chips .chip,nav.chips .chip{min-width:0;padding:4px 12px;white-space:normal;line-height:1.2}
 .tbl>summary{grid-template-columns:minmax(0,1fr) 20px;min-height:56px}
-.scroll-x{overflow-x:auto;overflow-y:hidden}   /* one axis only: a table never scrolls up and down inside the page (Dec 15 review) */
+.scroll-x{position:relative;overflow-x:auto;overflow-y:hidden}   /* one axis only: a table never scrolls up and down inside the page (Dec 15 review) */
 .data{border-collapse:collapse;width:100%;font-size:14px}
 .data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.data tr>:first-child{padding-left:0}.data tr>:last-child{padding-right:0}
 .data thead th{font-size:13px;color:var(--mute);font-weight:600}
@@ -454,7 +454,7 @@ nav.chips+.tbl{margin-top:14px}
 .rwpl li{padding:6px 0;border-bottom:1px solid var(--line)}
 .rwpl small{color:var(--mute);font-size:13px}
 .rwtl td{text-align:center}.rwtl th:not([scope=row]){text-align:center}
-.rwtl th:first-child{text-align:left}
+.rwtl th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--solid)}.rwtc{background:var(--solid)}   /* a long show's table scrolls inside its card; the names stay put */
 .rwtl i,.rwkey i:is(.m,.f,.g){display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--c1);vertical-align:middle;margin:0}
 .rwkey i:is(.m,.f,.g){margin-right:6px}
 .rwtl .m,.rwkey .m{background:var(--c1)}.rwtl .f,.rwkey .f{background:linear-gradient(90deg,var(--c1) 50%,transparent 50%)}.rwtl .g,.rwkey .g{border-color:var(--mute)}
