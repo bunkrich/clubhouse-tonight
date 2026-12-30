@@ -1,0 +1,21 @@
+/* The WWHL guest archive's own look (Dec 30, 2026), written into its pages so no other Extras page carries it. */
+.band.first{padding-top:0}
+.find label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.find>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#say{margin-top:10px}
+#say:empty{display:none}
+#found>.card{margin-top:var(--gap2);padding-top:4px;padding-bottom:4px}
+.qa>summary i{font-style:normal;font-weight:500;color:var(--mute);font-size:14px;margin-left:8px}
+#found .wgn{padding-bottom:12px}
+nav.chips{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+nav.chips .chip{justify-content:center;font-variant-numeric:tabular-nums}
+/* a night: the date in its own column, then who was on */
+.wgm{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+.wgm h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.wgn li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.wgn li:first-child{border-top:0}
+.wgn b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wgn.wide li{grid-template-columns:9.5em minmax(0,1fr)}
+.next-up{margin-top:14px}
+.rank .shl{color:inherit;font-weight:inherit;text-underline-offset:4px}
+.rank h3 a{position:relative}.rank h3 a::after{content:"";position:absolute;inset:-12px -4px}

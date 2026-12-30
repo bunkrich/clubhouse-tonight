@@ -153,7 +153,8 @@ class Starting(Base):
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
                          + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
                          + ["extras/confessional/index.html"]   # Confessional, the webcam booth (Dec 27, 2026)
-                         + ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"])   # the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"]
+                         + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])

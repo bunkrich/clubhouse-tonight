@@ -142,7 +142,8 @@ class ThisRepo(unittest.TestCase):
         """Brent, Dec 28, 2026: take his name and links off the site "for now" (an anonymous Instagram account is planned).
         No file Netlify publishes may show his name, his own site or his handle. Putting the credit back needs his yes:
         then change this test in the same PR."""
-        words = re.compile(r"\bBrent\b|Unkrich|bunkrich\.com|@bunkrich|tiktok\.com/@", re.I)
+        # one WWHL guest has it as a last name: Jeremiah Brent, the designer (the guest archive, Dec 30, 2026)
+        words = re.compile(r"(?<!\bJeremiah )\bBrent\b|Unkrich|bunkrich\.com|@bunkrich|tiktok\.com/@", re.I)
         for f in self.copied:
             if f.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff2", ".woff", ".gz", ".br")):
                 continue

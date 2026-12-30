@@ -239,7 +239,9 @@ PAGE_BUDGET = 12_000    # every other page, HTML only
 DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_000,   # D-13 item 6
                "extras/data/watch.json": 4_000,   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
                # Bravo Spots (Dec 25, 2026): its 213 spots, 36,624 bytes, and the US state shapes, 41,372 bytes, when Claude set these
-               "extras/data/spots.json": 40_000, "extras/data/us.json": 44_000}
+               "extras/data/spots.json": 40_000, "extras/data/us.json": 44_000,
+               # the WWHL guest archive (Dec 30, 2026): 3,262 episodes, loaded on the first search. A year adds about 2,500 bytes
+               "extras/data/wwhl-guests.json": 50_000}
 SHARED = re.compile(r"""<link\b(?=[^>]*\brel\s*=\s*["']?stylesheet)[^>]*\bhref\s*=\s*["']?(/[^"'\s>?#]+)|<script\b[^>]*\bsrc\s*=\s*["']?(/[^"'\s>?#]+)""", re.I)
 
 
@@ -1030,8 +1032,9 @@ def _holiday_pages():
 EXTRAS_HOLIDAYS = _holiday_pages()
 EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec 27, 2026)
 EXTRAS_REWATCH = ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"]   # the Dallas rewatch companion (Dec 28, 2026)
-EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_WWHL = ["extras/wwhl-guests/index.html"] + ["extras/wwhl-guests/%d/index.html" % y for y in range(2027, 2008, -1)]   # the WWHL guest archive (Dec 30, 2026): the search, then a page a year
+EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH + EXTRAS_WWHL
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]

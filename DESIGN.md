@@ -257,6 +257,7 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - The Watch guide (Phase 4B): the controls are a glass card, with chips for the franchise, the `.seg` switch for the two-way choices and a slider for each number. The plan is a glass card lit by the franchise it plans (plain when it plans all of them). Each franchise wears its own colour everywhere: its dot, its timeline row, its guide's page.
 - The timeline is one Tab stop. Up and Down move between franchises, Left and Right walk a franchise's seasons, Home and End go to the first and last, and Enter plans that franchise. The season in focus is named in a line under the timeline, so a tap does what a hover would. The season table under it holds every number the picture draws.
 - A franchise guide is lit by its show's colours (`body.lit`), with the show's tile above the headline. Its "Start here" card and its season cards are glass lit by the show's colour from the left (`--lit`), with no line on the edge (D-43); the other way in is a plain card.
+- The WWHL guest archive (`/extras/wwhl-guests/`, Dec 30, 2026): a search box in a glass card, answers as Quick Answers folds, and a card a month on each year's page. A night is one line: the date in its own column in `--mute`, then the guests. `/wwhl` has the same search box (`.find`), and says a break under its answer line, with its source.
 - The Receipts (beta) uses the shared kit, lit in the show's colour.
 - The iPhone widget preview is always dark, like the real widget.
 
