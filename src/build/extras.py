@@ -400,7 +400,7 @@ OUTLETS = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas 
            "www.nytimes.com": "New York Times", "variety.com": "Variety", "www.hollywoodreporter.com": "Hollywood Reporter",
            "www.ocregister.com": "OC Register", "www.sltrib.com": "Salt Lake Tribune", "www.ksl.com": "KSL", "www.miaminewtimes.com": "Miami New Times",
            "www.ajc.com": "Atlanta Journal-Constitution", "www.nj.com": "NJ.com", "www.providencejournal.com": "Providence Journal",
-           "www.bostonglobe.com": "Boston Globe", "www.latimes.com": "Los Angeles Times", "deadline.com": "Deadline",
+           "www.bostonglobe.com": "Boston Globe", "www.boston.com": "Boston.com", "turnto10.com": "NBC 10 WJAR", "www.primetimer.com": "Primetimer", "www.latimes.com": "Los Angeles Times", "deadline.com": "Deadline",
            "www.eonline.com": "E! News", "www.usmagazine.com": "Us Weekly", "en.wikipedia.org": "Wikipedia", "www.tvmaze.com": "TVmaze",
            "www.miamiherald.com": "Miami Herald", "www.bostonmagazine.com": "Boston Magazine", "www.cosmopolitan.com": "Cosmopolitan",
            "www.thedailybeast.com": "Daily Beast", "www.today.com": "Today", "www.townandcountrymag.com": "Town & Country",
