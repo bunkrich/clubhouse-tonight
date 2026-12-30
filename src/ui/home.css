@@ -175,8 +175,8 @@ span.dot{display:none}                                        /* the " · " betw
 @media (min-width:600px){.day{padding:6px 16px 16px}}
 /* one column, capped for reading, until the full 7-day strip fits. Never anything in between. */
 .split>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sep);margin-top:var(--sep)}
-/* two panes, 900 to 1839 px: the nights in one column, never wider than reads well, and Coming up and the notes beside them */
-@media (min-width:900px) and (max-width:1839.98px){.split{display:grid;grid-template-columns:minmax(0,860px) minmax(300px,1fr);gap:var(--gap2) 22px;align-items:start}.split>aside{margin-top:0}}
+/* two panes, 1440 to 1839 px (under 1440 the side pane was a skinny 300 px column on an iPad, Brent, Dec 29): the nights in one column, never wider than reads well, and Coming up and the notes beside them */
+@media (min-width:1440px) and (max-width:1839.98px){.split{display:grid;grid-template-columns:minmax(0,860px) minmax(300px,1fr);gap:var(--gap2) 22px;align-items:start}.split>aside{margin-top:0}}
 /* the 7-day strip: the page's sides come in to 40 px, so each night gets about 240 px at 1840 and 252 px at 1920 */
 @media (min-width:1840px){.wrap.wide{max-width:1920px;--gl:max(40px,env(safe-area-inset-left));--gr:max(40px,env(safe-area-inset-right))}}
 @media (min-width:1840px){
