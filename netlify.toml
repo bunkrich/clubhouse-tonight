@@ -304,6 +304,12 @@
     Content-Type = "text/calendar; charset=utf-8"
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=900"
+[[headers]]
+  for = "/calendar-pt.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=900"
 # Reddit-ready weekly Markdown; served as text so every browser shows it instead of downloading it
 [[headers]]
   for = "/*.md"
@@ -327,6 +333,10 @@
     X-Robots-Tag = "noindex"
 [[headers]]
   for = "/calendar.ics"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/calendar-pt.ics"
   [headers.values]
     X-Robots-Tag = "noindex"
 

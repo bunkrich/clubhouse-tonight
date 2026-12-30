@@ -115,8 +115,8 @@ The dark column and the icons are Afterglow's own. The light colours of RHOBH, R
 - **A section's heading starts at the outer left edge of the card under it** (D-44; D-42 inset it to the card's words, and Brent's Dec 15 review asked for it back at the edge). So do the line under the heading and a note under a card. The page's own title and the line under it stay at the page's edge too, so every left edge on a page is one line.
 - **Nothing makes the page scroll sideways.** A strip that scrolls (the day strip, the Extras rail) runs edge to edge: it takes back the page's gutters, pads itself by the same amount so its first item lines up with the cards, moves sideways only (`overflow: auto hidden`) and keeps its scroll to itself (`overscroll-behavior-x: contain`).
 - **Day cards: 1 column or a full 7-day strip, never anything in between.**
-  - Under 900 px: one column, everything stacked.
-  - 900 to 1839 px: two panes. Day cards stay in one column (at most 860 px); Coming Up and Schedule Notes sit beside them (D-18).
+  - Under 1440 px: one column, everything stacked (D-52: phones, and iPads in either direction).
+  - 1440 to 1839 px: two panes. Day cards stay in one column (at most 860 px); Coming Up and Schedule Notes sit beside them (D-18, D-52).
   - 1840 px and up: the 7-day strip, 1,920 px wide at most, so each day card is at least 240 px (D-44: at 1440 a card was 180 px and its titles were cut off).
 - **Homepage order:** the week (Tonight first), Coming Up, Schedule Notes, Current Weekly Lineup, About This Schedule, and last the calendar card ("Put it in your calendar", D-44: once you know what's on, you add it). There is no "More" drawer: every section sits with its topic.
   - Coming Up: premiere cards, then On the radar, Reunions, Events.
@@ -179,6 +179,7 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 - **A pill's tint sits on a solid fill, everywhere**, so no wash, band or glow behind it reaches the words.
 - **A schedule row names its source in words, not a pill** (Afterglow step 7). A confirmed row carries no tag. Anything else says so on the closed row's second line, in `--mute`, with no badge and no colour: "per TV listings", "per press reports", "sources disagree". The open row says it in full ("Bravo's own schedule doesn't list this yet. It comes from TV listings.") and links the Sources fold. The open panel shows the pill only for `✓ Confirmed`. A quick scan never reads a listing as Bravo's word.
 - WWHL keeps guest and airtime confidence apart: an unconfirmed guest pair reads "Guests per TV listings" (`Guests: Listing` in a pill); an unconfirmed time reads "per TV listings".
+- **The "Updated" pill** (D-53) is one pill at the top of the homepage, a show's page, `/wwhl` and the holiday page. Green `✓ Updated Dec 30` while the page carries today's schedule. From 9:00 AM ET with an earlier day's schedule it turns rose, `Update late · last Dec 29`, and one note line under the page's answer (on the homepage, under its top) says a time or a guest may have changed and links Bravo's schedule. Offline it reads `Offline · saved Dec 29`, with no line. Never a green pill beside a rose one. The shared script does all of it (`src/ui/site.js`, section 6; `tests/test_late.py`).
 - On Coming up the status sits at the right of its card. From Dec 11 to 13 it was a shape there and not a colour; Brent's iPhone feedback asked for one set of coloured pills on the whole site (D-42).
 
 ### 4.5 Day cards and rows
@@ -257,6 +258,7 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - The Watch guide (Phase 4B): the controls are a glass card, with chips for the franchise, the `.seg` switch for the two-way choices and a slider for each number. The plan is a glass card lit by the franchise it plans (plain when it plans all of them). Each franchise wears its own colour everywhere: its dot, its timeline row, its guide's page.
 - The timeline is one Tab stop. Up and Down move between franchises, Left and Right walk a franchise's seasons, Home and End go to the first and last, and Enter plans that franchise. The season in focus is named in a line under the timeline, so a tap does what a hover would. The season table under it holds every number the picture draws.
 - A franchise guide is lit by its show's colours (`body.lit`), with the show's tile above the headline. Its "Start here" card and its season cards are glass lit by the show's colour from the left (`--lit`), with no line on the edge (D-43); the other way in is a plain card.
+- The WWHL guest archive (`/extras/wwhl-guests/`, Dec 30, 2026): a search box in a glass card, answers as Quick Answers folds, and a card a month on each year's page. A night is one line: the date in its own column in `--mute`, then the guests. `/wwhl` has the same search box (`.find`), and says a break under its answer line, with its source.
 - The Receipts (beta) uses the shared kit, lit in the show's colour.
 - The iPhone widget preview is always dark, like the real widget.
 
@@ -305,7 +307,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 
 - Short, plain, fan-friendly. Lead with the fan name (RHONY, not "The Real Housewives of New York City") in titles.
 - Synopses in our own words, one or two lines.
-- Numbers and times: `S12 E3`, `8:00 PM ET`, `Fri 6 AM`.
+- Numbers and times: `S12 E3`, `8:00 PM ET`, `Fri 6 AM ET`.
 - Section headings have no trailing full stop.
 - No exclamation points in UI. No "click here."
 - Bravo's own schedule is the top source. Anything else is tagged (section 4.4).
@@ -328,7 +330,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 1. Does anything that does the same job look different? Fix it (rule 1.1).
 2. Is anything gold that isn't Peacock, or coloured like a show that isn't that show? Fix it (section 5).
 3. Rebuild (never hand-edit generated files) and check 430 / 1180 / 1920 in light and dark.
-4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 42,000 bytes after gzip (D-16). Make the page leaner before asking for more; only Brent can change a budget.
+4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 43,000 bytes after gzip (D-54). Make the page leaner before asking for more; only Brent can change a budget.
 5. Open a PR; Brent checks it before merging (there are no Netlify deploy previews since PR 154, so name the pages to look at).
 
 ## 10. Not settled yet
@@ -344,6 +346,6 @@ These are honest gaps, not rules. Each is decided in the phase named.
 - **Two more proposed show colours** (Phase 4B): Dubai `#c8e66a` / `#55741a` (tile code `DXB`) and D.C. `#b4c7e0` / `#3d5578`. Claude's picks, not checked against Bravo's key art; they pass the contrast rule (N20).
 - **The planner reports nothing** to the stats. None of the 19 event names fits a planner control; a new one is Brent's call.
 - **Three labels are 10.5 px, under the 11 px floor** (found by the Dec 23 audit): the season pill on show pages (`.spl`, Afterglow step 6) and the day and month letters of the date tiles (`.dt` on show pages, step 6; `.pt` on the homepage, step 8). No decision covers them; step 2 kept the homepage row's season pill at 11 px for this rule. Brent decides whether they go to 11 px or join the Watch pill's exception.
-- **The homepage weight** is measured on every build (N01). After the consistency pass (D-42) it is within about 300 bytes of its 42,000-byte budget, with the styles no homepage part uses already moved off it, so the next homepage feature needs a trim first or Brent's call on the budget.
+- **The homepage weight** is measured on every build (N01). After the consistency pass (D-42) it was within about 300 bytes of its budget, then 42,000 bytes (43,000 since D-54), with the styles no homepage part uses already moved off it, so the next homepage feature needs a trim first or Brent's call on the budget.
 
 *Last updated Dec 13, 2026 — the consistency pass from Brent's iPhone feedback (D-42): shared spacing, one set of status colours, one top surface. Rewritten to Afterglow in its step 8 (D-30). Before that: rewritten for v2 at the end of Phase D (Dec 8, D-20). The v1 rulebook this replaces is `DESIGN.md` on `main`.*

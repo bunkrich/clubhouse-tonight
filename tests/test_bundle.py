@@ -216,23 +216,23 @@ class Bundle(unittest.TestCase):
             self.assertEqual([r for r, _ in found], ["V04"], found)
             mine = found[0][1]
             self.assertRegex(mine, r"^index\.html is \d\d,\d{3} bytes compressed with the CSS and JS it links \(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, "
-                                   r"assets/home\.js [\d,]+\), over its 42,000 budget: trim something before adding more$")
+                                   r"assets/home\.js [\d,]+\), over its 43,000 budget: trim something before adding more$")
             old = self.v1()
             self.assertEqual(len(old), 1, old)
-            self.assertRegex(old[0], r"^index\.html is \d\d,\d{3} bytes compressed, over its 42,000 budget: trim something before adding more$")
+            self.assertRegex(old[0], r"^index\.html is \d\d,\d{3} bytes compressed, over its 43,000 budget: trim something before adding more$")
             size = lambda m: int(re.search(r"is ([\d,]+) bytes", m).group(1).replace(",", ""))
             self.assertGreater(size(mine), size(old[0]) + 15_000, "v2's count holds the shared CSS and JS, v1's does not")
             said = validate.bundle(self.stage, self.root)
             self.assertEqual(said[0], mine)
             self.assertTrue(all(re.match(r"^N\d\d ", m) for m in said[1:]), said)
             SEEN.add("V04")
-            PROOF.setdefault("V04", ("the homepage grew past 42,000 bytes compressed, counted with its shared CSS and JS", mine))
+            PROOF.setdefault("V04", ("the homepage grew past 43,000 bytes compressed, counted with its shared CSS and JS", mine))
 
     def test_V04_counts_the_shared_css_and_js(self):
         """The case v1's rule cannot see: the page itself did not grow, a stylesheet it links did."""
         with self.changed("assets/site.css", lambda s: s + "/* " + filler(30_000) + " */"):
             self.assertEqual(self.v1(), [], "v1's rule read the HTML alone, and its styles were inside the HTML")
-            self.expect("V04", "the shared stylesheet grew until the homepage's total passed 42,000 bytes",
+            self.expect("V04", "the shared stylesheet grew until the homepage's total passed 43,000 bytes",
                         re.compile(r"^index\.html is \d\d,\d{3} bytes compressed with the CSS and JS it links \(assets/site\.css \d\d,\d{3}, "), same_as_v1=False)
 
     def test_V05_another_page_over_budget(self):

@@ -6,6 +6,8 @@
      assets/site.js    the small script every v2 page shares (src/ui/site.js)
      assets/home.js    the render code (src/render/schedule.js) followed by the homepage's own script (src/ui/home.js)
      assets/show.js    the show pages' script (src/ui/show.js)
+     assets/west.js    West Coast times (src/ui/west.js): only a browser on Pacific time loads it (site.js), on the homepage
+                       and the show pages, so it is in nobody else's budget
      assets/showpage.css what only the show pages and /wwhl draw (src/ui/showpage.css, Afterglow step 6), on top of site.css
                        The card sections, the answer line and Quick answers (src/ui/show.css) come first in this file and in
                        extras.css, and the utility pages carry them in their own <style>: every page but the homepage
@@ -16,6 +18,7 @@
      assets/spots.js   Bravo Spots (src/ui/spots.js): the map, the spot card and the filters
      assets/confessional.js Confessional (src/ui/confessional.js): the webcam booth, its canvas, sting and recorder
      assets/rewatch.js the rewatch guides (src/ui/rewatch.js): ticks, trivia, badges, charts, the globe, bingo, quiz
+     assets/wwhl.js the WWHL guest archive's search (src/ui/wwhl.js, Dec 30, 2026)
      assets/episodes.js the episode guide's one script (src/ui/episodes.js): opens the episode an address names. Moved
                        out of the page on Dec 16, 2026 so the RHOBH S1 guide stays under its 12,000-byte budget
      assets/watch.js   the Watch guide's planner: its math (src/render/plan.js) and its words (src/render/watch.js),
@@ -32,7 +35,7 @@ const fs = require("fs"), path = require("path");
 const SRC = path.join(__dirname, "..");
 const CSS = ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/motion.css"];
 const MORE_CSS = { "home.css": ["ui/home.css"], "extras.css": ["ui/show.css", "ui/extras.css"], "showpage.css": ["ui/show.css", "ui/showpage.css"] };   // stylesheets one part of the site loads on top of site.css
-const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "confessional.js": ["ui/confessional.js"], "rewatch.js": ["ui/rewatch.js"], "episodes.js": ["ui/episodes.js"],
+const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "west.js": ["ui/west.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "confessional.js": ["ui/confessional.js"], "rewatch.js": ["ui/rewatch.js"], "episodes.js": ["ui/episodes.js"], "wwhl.js": ["ui/wwhl.js"],
   "watch.js": ["render/plan.js", "render/watch.js", "ui/watch.js"] };
 
 /** A stylesheet without its comments and the white space no rule needs. */

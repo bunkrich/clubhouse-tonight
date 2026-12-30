@@ -33,6 +33,24 @@ def guides():
         return {}
 
 
+def last_seasons():
+    """What the Extras data knows about each franchise that has aired: {"RHOBH": {"seasons": [...], "episodes": [...]}}, oldest
+    first (data/extras/, refreshed from TVmaze every week; this only reads it). A show the schedule has never carried has no
+    row in history.json, so its page takes the season that just ended from here."""
+    out = {}
+    try:
+        with open("data/extras/seasons.json", encoding="utf-8") as f:
+            seasons = json.load(f)["seasons"]
+        for key, abbr in guides().items():
+            mine = sorted((x for x in seasons if x["franchise"] == key and x.get("premiere") and not x.get("partial")), key=lambda x: x["season"])
+            if mine:
+                with open(f"data/extras/episodes/{key}.json", encoding="utf-8") as f:
+                    out[abbr] = {"seasons": mine, "episodes": json.load(f)["episodes"]}
+    except FileNotFoundError:   # a build without Extras data: those pages say less
+        return {}
+    return out
+
+
 def nice(s, year=False):
     d = D(s)
     out = d.strftime("%a, %b ") + str(d.day)
@@ -113,6 +131,13 @@ def ep_phrase(x):
     return f"the Season {m.group(1)} premiere" if m else "the next episode"
 
 
+def span(a, b):
+    """Two dates as a reader says them: Jan 4 – 11, or Dec 22 – Jan 3. One date when they are the same."""
+    a, b = D(a), D(b)
+    end = "" if a == b else f" – {b.day}" if (a.year, a.month) == (b.year, b.month) else f" – {b:%b} {b.day}"
+    return f"{a:%b} {a.day}{end}"
+
+
 def wwhl_when(night, at):
     ad, t = at[:10], at[11:]
     if ad > night:
@@ -142,6 +167,19 @@ def page_title(label, wrapped=""):
         return first_fit([f"Is {label} On Tonight? Next New Episode, Time & Peacock", f"{label} – Next Episode & Peacock"])
     return first_fit([f"What Night & Time Is {label} On? Next Episode & Peacock", f"{label} – Next Episode, Night & Time", f"{label} – Next Episode & Peacock",
                       f"{label} – Episodes & Peacock"])
+
+
+def premiere_title(label, season):
+    """The <title> of a show whose next season has not started: "when does RHOBH season 16 premiere" is what people search
+    then (audit SEO-07). It never names a date: Google can show a title days after it read the page."""
+    return first_fit([f"When Does {label} Season {season} Premiere? Date, News & Peacock", f"When Does {label} Season {season} Premiere? Date & Peacock",
+                      f"{label} Season {season} Premiere Date & Peacock", f"{label} Season {season} Premiere Date", f"{label} – Episodes & Peacock"])
+
+
+def expected(row):
+    """'February, after RHOSLC' from a RADAR row's text ("Expected February, after RHOSLC; ..."), or ''."""
+    m = re.search(r"\bexpected ([^;.]+)", row[1], re.I) if row else None
+    return m.group(1).strip() if m else ""
 
 
 def wwhl_title(nights, today):
@@ -198,6 +236,10 @@ def run():
         if s and s not in active:
             active.append(s)
     active.append("WWHL")
+    # Shows on their way back (RETURNING in data.js): the page is up weeks before the premiere (audit SEO-07). It says what is
+    # known until PREMIERES or EPISODES has a row for the season; from then on it is an ordinary show page.
+    returning = c.get("RETURNING", {})
+    FRANCHISES = last_seasons()
     # A show page is permanent once it exists (SEO, Dec 4): when a season wraps the page stays up in a
     # "between seasons" state instead of turning into a 404, so the ranking it built carries into next season.
     # Sources: every show in the episode archive, plus every page an earlier build published.
@@ -207,7 +249,7 @@ def run():
         published = json.load(open("showpages.json"))
     except (OSError, ValueError):
         published = []
-    for s in [r[2] for r in arch["episodes"]] + [known.get(p) for p in published]:
+    for s in [r[2] for r in arch["episodes"]] + list(returning) + [known.get(p) for p in published]:
         if s and s not in active:
             active.append(s)
     page_names = {}
@@ -245,6 +287,8 @@ def run():
         url = (ep[7] if len(ep) > 7 and ep[7] else "") or peacock_url(ep[2])
         live = is_live(drop)
         row = {"date": ep[0], "title": ep[3]}
+        if quiet and off_air and D(ep[0]).year != today.year:   # a season that has wrapped: an earlier year is said, as on WWHL's page
+            row["year"] = True
         if len(ep) > 5 and ep[5]:
             row["syn"] = ep[5]
         if quiet and url and (live or streaming(ep)):
@@ -254,7 +298,7 @@ def run():
             row["pk"] = {"k": "live", "u": url}
             row["already"] = True
         elif url:
-            row["pk"] = {"k": "live", "u": url} if live else {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+            row["pk"] = {"k": "live", "u": url} if live else {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM ET"}
         if ep[4] in UNSURE and not past:
             row["st"] = ep[4]
         # an aired episode with no confirmed time just shows its date (never "TBA" for something that already aired)
@@ -327,10 +371,20 @@ def run():
             seasons = [int(m.group(1)) for r in arch["episodes"] if r[2] == s for m in [re.match(r"S(\d+) E", r[3])] if m]
             season = str(max(seasons)) if seasons else ""
         off_air = s not in onair
+        fr = FRANCHISES.get(s)
+        if not season and fr and off_air:   # never on the schedule: the last season the franchise aired
+            season = str(fr["seasons"][-1]["season"])
+        # the season still to come, for a show whose page is about its premiere: a dated one (PREMIERES), or one with no date yet
+        prem = [p for p in c["PREMIERES"] if p.get("show") == s and p["date"] >= tstr]
+        dated = None if up or tonight or drops else next((p for p in prem if re.search(r" S\d+$", p["title"])), None)
+        coming = re.search(r" S(\d+)$", dated["title"]).group(1) if dated else ""
+        if not coming and off_air and s in returning and int(season or 0) < returning[s]["season"]:
+            coming = str(returning[s]["season"])
+        radar = next((r for r in c.get("RADAR", []) if r[0] in (f"{s} S{coming}", f"{name} S{coming}")), None) if coming else None
         slots =[(g[0], sl_[0]) for g in c["GRID"] for sl_ in g[1] if sl_[1] == s and "After Show" not in sl_[2]]
         days_full = {"Sun": "Sundays", "Mon": "Mondays", "Tue": "Tuesdays", "Wed": "Wednesdays", "Thu": "Thursdays", "Fri": "Fridays", "Sat": "Saturdays"}
         cards, sections = [], []   # the next-up cards (the first one shows; the rest wait their turn), then the sections under them
-        skip_txt, hol = "", False
+        skip_txt, hol, brk = "", False, None
 
         if s == "WWHL":
             w = c["WWHL"]
@@ -374,6 +428,12 @@ def run():
                     cards.append(card(d2, "Next episode", hidden=True))
             elif offs:
                 cards.append({"label": "Next episode", "title": offs[0][2], "meta": f"Through {nice(offs[0][1])}."})
+            # the break WWHL is on, or goes on this week, from Bravo's schedule (data.js): said at the top, with the source
+            rest = next((o for o in offs if o[0] <= (today + dt.timedelta(days=6)).isoformat()), None)
+            if rest:
+                brk = {"on": rest[0] <= tstr, "span": span(rest[0], rest[1]), "text": rest[2].replace(" · ", ". ") + ".", "src": "https://www.bravotv.com/schedule"}
+                if rest[3] in UNSURE:
+                    brk["st"] = rest[3]
             if nights:
                 def li(d):
                     a = wwhl_airing(w, d)
@@ -392,11 +452,17 @@ def run():
                         if d == upn[0]:
                             row["hidden"] = True
                     return row
-                sections.append({"t": "list", "id": "nights", "h2": "WWHL Nights & Guests",
-                                 "rows": [li(d) for d in [x for x in nights if x >= tstr] + sorted([x for x in nights if x < tstr], reverse=True)]})
-            # older nights from the archive: who was on, newest first
+                # who is on next, dated, each night with its time and its Peacock morning; the first is the card above until it has aired
+                ahead = [x for x in nights if x >= tstr]
+                if [x for x in ahead if x != (upn or [""])[0]]:   # with one night left, the card above says it all
+                    soon = (D(ahead[0]) - today).days < 7 and not (rest and rest[0] <= tstr)
+                    sections.append({"t": "list", "id": "nights", "roll": True, "h2": ("This Week’s WWHL Guests, " if soon else "The Next WWHL Guests, ") + span(ahead[0], ahead[-1]),
+                                     "rows": [dict(li(d), key=d, drop=f"Peacock · {D(d) + dt.timedelta(days=1):%a} 6 AM") for d in ahead]})
+            sections.append({"t": "find", "h2": "Who Was on WWHL?"})   # a search of the guest archive (/extras/wwhl-guests/)
+            # the nights that have aired, newest first: the last 8 days from data.js, then the archive. The rest are in the guest archive
             older = [d for d in sorted(arch["wwhl"], reverse=True) if d < since and arch["wwhl"][d].get("guests")]
-            if older:
+            aired = sorted([x for x in nights if x < tstr], reverse=True)
+            if older or aired:
                 def old_li(d):
                     n = arch["wwhl"][d]
                     row = {"date": d, "title": n["guests"]}
@@ -409,14 +475,16 @@ def run():
                     if n.get("ep") and w.get("peacock"):   # v2 only (Brent, Dec 14; D-43): the same button the last 8 nights have. An aired, numbered night is on Peacock by now
                         row["pk"] = {"k": "pko", "u": w["peacock"], "aria": "Watch on Peacock: the " + nice(d) + " WWHL"}
                     return row
-                sec = {"t": "list", "id": "earlier", "h2": "Earlier WWHL Guests", "rows": [old_li(d) for d in older[:5]]}
-                if older[5:]:
-                    sec["more"] = {"label": f"{len(older) - 5} earlier nights", "rows": [old_li(d) for d in older[5:]]}
+                rows = [li(d) for d in aired] + [old_li(d) for d in older]
+                sec = {"t": "list", "id": "earlier", "h2": "Recent WWHL Guests", "rows": rows[:5]}
+                if rows[5:]:
+                    sec["more"] = {"label": f"{len(rows[5:20])} earlier nights", "rows": rows[5:20]}   # 20 in all, so the page keeps its size; every night is in the guest archive
                 if w.get("peacock"):
                     sec["gap"] = ["Past episodes are", "streaming on Peacock", w.get("peacock")]
                 sections.append(sec)
-            if offs:
-                sections.append({"t": "off", "side": True, "h2": "Weeks Off", "items": [f"{nice(o[0])} – {nice(o[1])}: {o[2]}" for o in offs]})
+            later = [o for o in offs if o is not rest]   # the one at the top is not said twice
+            if later:
+                sections.append({"t": "off", "side": True, "h2": "Weeks Off", "items": [f"{nice(o[0])} – {nice(o[1])}: {o[2]}" for o in later]})
             ans0 = ww_ans(upn[0]) if upn else ["", "No new WWHL on the schedule right now."]
             qa = []
             if upn:
@@ -430,6 +498,8 @@ def run():
                            "every time here is copied from Bravo's own schedule."))
             else:
                 qa.append(("What time is WWHL on tonight?", "It changes night to night, and some episodes air after midnight. Every time on this page is copied from Bravo's own schedule, in Eastern time."))
+            if rest and rest[0] <= tstr and upn:
+                qa.insert(0, ("When does WWHL come back?", f"New episodes return {nice(upn[0])}. WWHL is off {span(rest[0], rest[1])}, per Bravo's schedule."))
             qa.append(("When does WWHL come out on Peacock?", "Each episode streams on Peacock the next morning at 6:00 AM ET."))
             title = wwhl_title(upn, today)
             # this week's guests by name: the next 7 days, each night once, per Bravo or TV listings
@@ -448,7 +518,7 @@ def run():
             if slots:
                 when_bits.append(" and ".join(f"{days_full[d]} at {t12(t)}" for d, t in slots) + " on Bravo")
             slot = (f"Season {season}" + (" · " if when_bits else "") if season else "") + (when_bits[0].replace(" on Bravo", " ET") if when_bits else ("" if season else "On Bravo")) + "."
-            if off_air:
+            if off_air or coming:
                 slot = ""  # the answer line already names the season
             answers = []
             def next_card(n, label, hidden=False):
@@ -460,7 +530,7 @@ def run():
                 when_ = ("tonight" if n[0] == tstr else nice(n[0])) + at_time(n[1])
                 what = "Season premiere" if ep_phrase(n).endswith("premiere") else "Next new episode"
                 ans = [f"{what}: {when_}", " on Bravo · "
-                       + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM.")]
+                       + ("already streaming on Peacock." if streaming(n) else f"streaming on Peacock {'tomorrow' if n[0] == tstr else nice(drop)} at 6 AM ET.")]
                 answers.append(ans)
                 m = {"key": n[0] + n[1], "start": st, "end": en, "day": tv_day_end(st), "ans": ans, "label": label,
                      "when": ("Tonight" if n[0] == tstr else nice(n[0])) + (f" · {t12(n[1])} ET" if n[1] else " · time TBA"), "title": n[3]}
@@ -474,7 +544,7 @@ def run():
                         m["pk"] = {"k": "live", "u": url}
                 elif url:
                     # the answer line above and the button already say when it hits Peacock; spell it out only when there's no button
-                    m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM"}
+                    m["pk"] = {"k": "soon", "u": url, "when": D(drop).strftime("%a") + " 6 AM ET"}
                     m["drop"] = at_ny(drop, "06:00")   # when the pill turns into Watch on Peacock (src/ui/show.js)
                 else:
                     m["note"] = f"On Peacock {nice(drop)} at 6:00 AM ET."
@@ -490,19 +560,28 @@ def run():
             elif drops:
                 d0 = drops[0]
                 ans0 = [f"Latest episode: {ep_phrase(d0)}",
-                        f" aired {'tonight' if d0[0] == tstr else nice(d0[0])} · streaming on Peacock {nice(drop_of(d0))} at 6 AM."]
+                        f" aired {'tonight' if d0[0] == tstr else nice(d0[0])} · streaming on Peacock {nice(drop_of(d0))} at 6 AM ET."]
+            elif dated:
+                ans0 = [f"Season {coming} premiere: {nice(dated['date'])}{at_time(dated.get('time'))}",
+                        " on Bravo" + ("." if dated["st"] == "ok" else ", per press reports. It isn't on Bravo's own schedule yet.")]
+            elif coming:
+                ans0 = [f"Season {coming} has no premiere date yet", (f" · expected {expected(radar)}, per press reports." if expected(radar) else " · Bravo hasn't announced one.")]
             elif off_air and season:
-                last = max((r[0] for r in arch["episodes"] if r[2] == s and re.match(rf"S{season} E", r[3])), default="")
+                last = max((r[0] for r in arch["episodes"] if r[2] == s and re.match(rf"S{season} E", r[3])), default="") or (fr["seasons"][-1]["finale"] if fr else "")
                 ans0 = [f"Season {season} has wrapped", (f" · the last episode aired {nice(last, True)}" if last else "")
                         + ". No new season is on Bravo's schedule yet; this page updates the morning one is announced."]
             else:
                 ans0 = ["", f"No new {s if s != name else name} episodes on the schedule right now."]
-            skip_txt, hol = skip_line(s)
-            prem = [p for p in c["PREMIERES"] if p.get("show") == s and p["date"] >= tstr]
+            skip_txt, hol = ("", False) if coming else skip_line(s)
             for p in prem:
                 sections.append({"t": "prem", "h2": f"Premiere: {p['title']}", "date": nice(p["date"], True), "when": p.get("when", ""),
                                  "items": [[x[0], x[1]] for x in p.get("eps", [])]})
-            if off_air:  # what's known about the next season, from RADAR in data.js (same source tags as the homepage)
+            if coming and not dated:   # what is known so far, each line with its own source and tag
+                known_ = [{"text": f"Expected {expected(radar)}." if expected(radar) else radar[1] + ".", "st": radar[2], "src": radar[3]}] if radar else []
+                known_ += [{"date": nice(n[0], True), "text": n[1], "st": n[2], "src": n[3]} for n in returning[s].get("news", []) if len(n) < 5 or tstr <= n[4]]
+                if known_:
+                    sections.append({"t": "news", "id": "known", "h2": f"Season {coming}: What We Know", "items": known_})
+            elif off_air:  # what's known about the next season, from RADAR in data.js (same source tags as the homepage)
                 for r in c.get("RADAR", []):
                     if r[0].startswith(s + " S") or r[0].startswith(name + " S"):
                         sections.append({"t": "radar", "h2": "Next Season", "title": r[0], "text": r[1], "st": r[2] if r[2] in ("rep", "chk") else "", "src": r[3]})
@@ -515,6 +594,10 @@ def run():
             # a row whose number isn't posted yet ("S7 · new episode, number not posted yet") is this season's too (DATA-07)
             for x in [r for r in arch["episodes"] if r[2] == s and season and re.match(rf"S{season}(?!\d)", r[3])] + past:
                 history.fold(seen, x)
+            if not seen and off_air and fr:   # TVmaze's titles and dates (credited in the footer), for a season this site never tracked
+                for e in fr["episodes"]:
+                    if str(e["season"]) == season and e.get("number") and e.get("aired") and e["aired"] < tstr:
+                        history.fold(seen, [e["aired"], "", s, f"S{season} E{e['number']}" + (f" · {e['title']}" if e.get("title") else ""), "ok"])
             aired = sorted(seen.values(), key=lambda x: (x[0], x[1] or ""), reverse=True)
             this_season = season and aired and all(re.match(rf"S{season}(?!\d)", x[3]) for x in aired)
             if aired:
@@ -529,6 +612,9 @@ def run():
             cast = cast_of(s, season)
             if cast:
                 sections.append({"t": "cast", "side": True, "h2": f"Season {season} Cast", "text": cast[0] + ".", "src": cast[2]})
+            if coming and fr:
+                sections.append({"t": "past", "id": "past", "side": True, "h2": f"Past {s} Premieres",
+                                 "items": [[f"Season {x['season']}", nice(x["premiere"], True)] for x in fr["seasons"][:-6:-1]]})
             extras = []
             for a in c.get("AFTERSHOWS", []):
                 if a.get("show") == s and a.get("on"):
@@ -539,14 +625,15 @@ def run():
             if extras:
                 sections.append({"t": "extras", "side": True, "h2": "After Show & Reunion", "items": extras})
             label = s if s != name else name  # fans search the short name (RHONY), so titles lead with it
-            title = page_title(label, season if off_air and season else "")
+            first_night = re.match(r"S(\d+) premiere", up[0][3]) if up else None   # the premiere is on the schedule and hasn't aired
+            title = premiere_title(label, coming or first_night.group(1)) if coming or first_night else page_title(label, season if off_air and season else "")
             slot_txt = " and ".join(f"{days_full[d]} at {t12(t)} ET" for d, t in slots)
             # meta description: the answer first (Google shows ~155 characters), then what the page is
             # the usual night leads ("what night is ... on"), but only when the next episode keeps to it
             usual = bool(up and len(slots) == 1 and up[0][1] == slots[0][1] and D(up[0][0]).strftime("%a") == slots[0][0])
             if up:
                 n0 = up[0]
-                pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM."
+                pk_ = "already streaming on Peacock." if streaming(n0) else f"on Peacock {nice(drop_of(n0))} at 6 AM ET."
                 # No dates in the description: Google showed one for days after it passed (Southern Charm, "Dec 3", seen
                 # Dec 14, 2026). The usual night stays true all season; the next date is on the page itself.
                 if usual:
@@ -556,11 +643,13 @@ def run():
                     desc = f"When the next new {label} episode airs on Bravo and when it hits Peacock."
             elif drops:
                 desc = f"When the latest {label} episode hits Peacock, and the next new one once Bravo schedules it."
+            elif coming:
+                desc = f"When {label} Season {coming} premieres on Bravo, what's known so far, and when episodes hit Peacock."
             elif off_air and season:
                 desc = f"{label} Season {season} has wrapped. Every episode, where to stream it on Peacock, and the next season's premiere date once Bravo announces it."
             else:
                 desc = f"No new {label} episodes are on the schedule right now."
-            if not (off_air and season):
+            if coming or not (off_air and season):
                 # the longest ending that still fits, so Google doesn't cut the sentence
                 tails = ([f" {name} schedule, updated every morning."] if label != name and not usual else []) + [" Updated every morning.", ""]
                 desc += next(t for t in tails if len(desc + t) <= 158 or not t)
@@ -578,6 +667,23 @@ def run():
                 why = next((k[2] for k in (c.get("SKIPS") or []) if k[0] == tstr and k[1] == s), "")
                 qa.append((f"Is there a new {label} tonight?",
                            f"Not tonight{' (' + why + ')' if why else ''}. Next up is {ep_phrase(n0)}, {nice(n0[0])}{at_time(n0[1])} on Bravo."))
+            elif coming:
+                if dated:
+                    per = "" if dated["st"] == "ok" else ", per press reports. It isn't on Bravo's own schedule yet"
+                    when_ = f"{nice(dated['date'], True)}{at_time(dated.get('time'))} on Bravo{per}."
+                    qa.append((f"When does {label} Season {coming} premiere?", when_))
+                    qa.append((f"Is there a new {label} tonight?", f"No. Season {coming} hasn't started yet; it premieres {nice(dated['date'])}."))
+                else:
+                    exp = expected(radar)
+                    qa.append((f"When does {label} Season {coming} premiere?", "Bravo hasn't announced a date." + (f" Press reports expect {exp}." if exp else "")
+                               + " This page is checked every morning and changes when a date is out."))
+                    end = f"Season {season} ended {nice(fr['seasons'][-1]['finale'], True)}, and " if fr else ""
+                    qa.append((f"Is there a new {label} tonight?", f"No. {end}Season {coming} has no premiere date yet."))
+                    if fr:
+                        nights_ = [D(e["aired"]).strftime("%a") for e in fr["episodes"] if str(e["season"]) == season and e.get("aired")]
+                        top = max(sorted(set(nights_)), key=nights_.count)
+                        qa.append((f"What night is {label} on?", f"Season {coming} has no night yet. " + ("" if nights_.count(top) == len(nights_) else "Most of ")
+                                   + f"Season {season} aired on {days_full[top]}."))
             if slot_txt:
                 qa.append((f"What night and time is {label} on?", f"{slot_txt}, on Bravo. Holidays and specials sometimes shift it, so this page follows Bravo's own schedule."))
             pk_next = drops[0] if drops else None
@@ -632,8 +738,8 @@ def run():
         code, c1, c2 = colours(s)
         MODELS.append({"kind": "wwhl" if s == "WWHL" else "show", "slug": sl, "show": s, "name": name, "code": code, "c1": c1, "c2": c2,
                        "title": title, "desc": desc, "og": f"{name} schedule · Clubhouse Tonight", "ld": blocks,
-                       "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "cards": cards, "sections": sections, "qa": qa,
-                       "nav": [chip(x) for x in onair if x != s], "updated": c["UPDATED"],
+                       "ans": ans0, "slot": slot, "skip": skip_txt, "hol": hol, "brk": brk, "cards": cards, "sections": sections, "qa": qa,
+                       "nav": [chip(x) for x in onair + [x for x in returning if x not in onair] if x != s], "updated": c["UPDATED"],
                        "guide": [GUIDES[sl], f"/extras/watch/{sl}/"] if sl in GUIDES and s != "WWHL" else None})
         pages.append(sl)
         page_names[sl] = name
@@ -687,6 +793,7 @@ def run():
     weekly.write(c, arch, pages, page_names, SHORT, today, t12, history)
     import calfeed
     calfeed.write(c, SHORT)
+    calfeed.write(c, SHORT, "calendar-pt.ics", west=True)
     json.dump(pages, open("showpages.json", "w"))
     print(f"show pages: {len(pages)} ({', '.join(pages)})")
     return pages

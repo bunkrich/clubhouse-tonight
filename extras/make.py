@@ -56,7 +56,8 @@ def build(today=None, build_id=None):
            "extras/data/watch.json": json.dumps(bundle.watch(data), ensure_ascii=False, separators=(",", ":")),
            # Bravo Spots' map and cards load this (from data/extras/editorial/spots.json, with each spot's place worked out)
            "extras/data/spots.json": json.dumps(v2.spots_data(), ensure_ascii=False, separators=(",", ":")),
-           }
+           # the WWHL guest archive's search loads this (Dec 30, 2026): every guest and every night
+           v2.WWHL_DATA: json.dumps(v2.wwhl_data(), ensure_ascii=False, separators=(",", ":"))}
     # the rewatch guides' scripts load these (Dallas Dec 28, 2026; every franchise from Dec 30): a hub's viewers, places,
     # friendship web and hooks, and each season's links, WWHL nights, facts and trivia
     for k in v2.rewatch_keys():

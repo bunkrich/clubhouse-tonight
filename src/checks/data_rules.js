@@ -1,8 +1,8 @@
 "use strict";
-/* The data rules, C01 to C70 (PLAN 5.1). v1 kept these in one long script (check.js). They are the same rules here,
+/* The data rules, C01 to C71 (PLAN 5.1). v1 kept these in one long script (check.js). They are the same rules here,
    in the same order, with the same messages, as a function that takes its data and the date as inputs so each rule
    can be tested by itself (tests/js/data_rules.test.js breaks one thing per rule and proves the rule fires).
-   C70 is new in v2 (Dec 23, 2026, audit SEC-02); v1 had no rule for it, so it comes after every v1 message.
+   C70 is new in v2 (Dec 23, 2026, audit SEC-02); v1 had no rule for it, so it comes after every v1 message. C71 (Dec 30, 2026) holds RETURNING.
 
    check.js is still the entry point the build runs. It gathers the inputs and prints what this returns.
 
@@ -20,7 +20,7 @@
 
    No rule may be dropped, loosened or skipped to get a build through (PLAN 2.1.8). A change to a rule is listed in the PR. */
 
-const IDS = Array.from({ length: 70 }, (_, i) => "C" + String(i + 1).padStart(2, "0"));
+const IDS = Array.from({ length: 71 }, (_, i) => "C" + String(i + 1).padStart(2, "0"));
 
 function check(input) {
   const ctx = input.data, today = input.today;
@@ -265,6 +265,18 @@ function check(input) {
     (ctx.SOURCES || []).forEach((x, i) => link(x[1], `SOURCES[${i}] "${x[0]}"`));
     (ctx.AFTERSHOWS || []).forEach(a => link(a.url, `AFTERSHOWS "${a.title}": url`));
   }
+
+  /* RETURNING gives a show a page before its premiere date is out (/rhobh; audit SEO-07), so a typo must fail loudly, and
+     every line of news needs a date, a tag and a source. New Dec 30, 2026. */
+  Object.entries(ctx.RETURNING || {}).forEach(([show, r]) => {
+    const id = `RETURNING["${show}"]`;
+    if (!ctx.FULL || !ctx.FULL[show] || !ctx.SHOWS || !ctx.SHOWS[show]) err("C71", `${id}: show missing from FULL or SHOWS`);
+    if (!r || !Number.isInteger(r.season) || r.season < 1 || !Array.isArray(r.news)) return err("C71", `${id}: must be {season: <number>, news: [...]}`);
+    r.news.forEach((n, i) => {
+      const ok = Array.isArray(n) && isDate(n[0]) && n[0] <= today && typeof n[1] === "string" && n[1].trim() && ["ok", "li", "rep", "chk"].includes(n[2]) && /^https?:\/\/[^\s"'<>]+$/.test(n[3]) && (n[4] == null || isDate(n[4]));
+      if (!ok) err("C71", `${id} news[${i}]: must be [date reported, text, status, source URL, last day to show it (optional)]`);
+    });
+  });
   return out;
 }
 

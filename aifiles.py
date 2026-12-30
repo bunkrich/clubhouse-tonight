@@ -176,6 +176,8 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
         rewatch = [(a, k) for a, k in guides if os.path.exists(f"data/extras/editorial/rewatch-{k}.json")]
     except OSError:
         rewatch = []
+    from src.build import extras
+    wwhl_years = range(extras.WWHL_LAST, extras.WWHL_FIRST - 1, -1)   # the WWHL guest archive: a page a year
     try:   # the holiday guides with a page of their own (Dec 26, 2026)
         with open("data/extras/editorial/holidays.json", encoding="utf-8") as f:
             hols = [(x["name"], x["page"]) for x in json.load(f)["holidays"] if x["page"]]
@@ -188,12 +190,13 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Christmas episodes]({SITE}/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
 - [Holiday episodes]({SITE}/extras/watch/holidays/): every other Real Housewives holiday episode, from Halloween, Thanksgiving and the Fourth of July to Valentine's Day, Easter and Mother's Day, each with sources
 - [Rewatch guides]({SITE}/extras/rewatch/): season-by-season rewatch checklists for Real Housewives franchises, with a note, a spoiler shield and trivia for every episode, WWHL guests and viewers, every trip on a globe, the cast then and now, and a watch party kit
+- [WWHL guest archive]({SITE}/extras/wwhl-guests/): every Watch What Happens Live guest since July 2009, searchable by name
 - [Confessional]({SITE}/extras/confessional/): a webcam booth that turns a 20-second rant into a reality-show confessional, made and kept in the browser
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
 - [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
-""" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n") if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n") if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}

@@ -64,3 +64,15 @@ date,run,source,error,impact,resolved
 2026-12-27,daily,cost_log,"Could not measure this run: this session's transcript was not found","blank cost row for this run",no
 2026-12-28,daily,cost_log,"Could not measure this run: this session's transcript was not found","blank cost row for this run",no
 2026-12-29,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
+2026-12-30,daily,tvinsider,"WebFetch getaddrinfo ENOTFOUND www.tvinsider.com (host outside the session's allowed network domains)","Bravo listings page and Summer House story not read",no
+2026-12-30,daily,nbcuniversal,"WebFetch getaddrinfo ENOTFOUND www.nbcuniversal.com (host outside the session's allowed network domains)","upfront renewals page read only through search results",no
+2026-12-30,daily,allabouttrh,"WebFetch getaddrinfo ENOTFOUND allabouttrh.com (host outside the session's allowed network domains)","one news page not read",no
+2026-12-30,daily,entertainmentnow,"WebFetch getaddrinfo ENOTFOUND entertainmentnow.com (host outside the session's allowed network domains)","three stories read only through search results",no
+2026-12-30,daily,tvline,"WebFetch getaddrinfo ENOTFOUND www.tvline.com (host outside the session's allowed network domains)","January calendar read only through search results",no
+2026-12-30,daily,realitytea,"WebFetch getaddrinfo ENOTFOUND www.realitytea.com (host outside the session's allowed network domains)","one news story not read",no
+2026-12-30,daily,justjared,"WebFetch getaddrinfo ENOTFOUND www.justjared.com (host outside the session's allowed network domains)","RHONY reunion dates read only through search results",no
+2026-12-30,daily,hollywoodoutbreak,"WebFetch getaddrinfo ENOTFOUND www.hollywoodoutbreak.com (host outside the session's allowed network domains)","one RHONY story not read",no
+2026-12-30,daily,pinknews,"WebFetch getaddrinfo ENOTFOUND www.thepinknews.com (host outside the session's allowed network domains)","RHONY reunion dates read only through search results",no
+2026-12-30,daily,deadline,"WebFetch getaddrinfo ENOTFOUND deadline.com (host outside the session's allowed network domains)","RHONJ premiere story not read",no
+2026-12-30,daily,peacock,"WebFetch getaddrinfo ENOTFOUND www.a.peacocktv.com (host outside the session's allowed network domains)","none: www.peacocktv.com opened",no
+2026-12-30,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no

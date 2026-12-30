@@ -108,4 +108,25 @@ nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") n
 nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
 nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
 }
+var up = d.querySelector("[data-upd]"), good = up && up.textContent, note;
+var check = function () {
+var off = navigator.onLine === false, day = good.slice(10);
+var late = !off && new Date(Date.now() - 324e5).toLocaleDateString("sv", { timeZone: "America/New_York" }) > up.getAttribute("data-upd");
+var say = off ? "Offline · saved " + day : late ? "Update late · last " + day : good;
+if (up.textContent !== say) { up.textContent = say; up.className = "st " + (say === good ? "ok" : "chk"); }
+if (late && !note) {
+note = d.createElement("p"); note.className = "note";
+note.innerHTML = 'Today\'s update is running late, so a time or a guest may have changed. <a href="https://www.bravotv.com/schedule" target="_blank" rel="noopener">Check Bravo\'s schedule</a>';
+(d.querySelector(".answer") || up.closest(".top").lastElementChild).after(note);
+}
+if (note) note.hidden = !late;
+};
+if (up) {
+check(); setInterval(check, 60000);
+addEventListener("online", check); addEventListener("offline", check);
+d.addEventListener("visibilitychange", check);
+}
+if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
+}
 })();

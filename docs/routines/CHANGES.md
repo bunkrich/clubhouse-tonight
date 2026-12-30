@@ -246,6 +246,17 @@ the Saturday Dec 26 run would spend another.
 
 Nothing else changes: the daily refresh still builds, and the prefetch request commits already carry the tag.
 
+## Pages for shows on their way back (Dec 30, 2026; audit SEO-07)
+
+Brent, Dec 30, 2026, picking from the "what I'd build next" list: "do number 2" (premiere pages for shows returning in early 2027).
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 4, new RETURNING bullet | A show had no page until PREMIERES or EPISODES named it | `RETURNING` in `data.js` gives a show a page before its premiere is dated. The run keeps the RADAR row's "expected ..." wording, adds sourced news rows, and deletes the entry after the premiere | /rhobh, /rhoa and /rhori are up before the premiere news peaks |
+| check.js | 70 rules | C71 holds RETURNING's shape: a known show, a season number, and a date, status and source on every line | A typo fails loudly |
+
+Nothing else changes: RADAR, PREMIERES and EPISODES keep their rules.
+
 ## The rewatch guides keep up with the seasons (RW, Dec 30, 2026)
 
 Brent, Dec 30, 2026: "This also needs to update like at the end of each season or something, or even as the episodes air or

@@ -1,0 +1,20 @@
+<!-- The WWHL guest archive (/extras/wwhl-guests/, Dec 30, 2026): the search, the guests on most often, the latest nights and
+     the years. Filled in by src/build/extras.js from src/build/extras.py's wwhl(). /assets/wwhl.js draws the search's
+     answers into #found; a search from /wwhl or a year page arrives here as ?q=. -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras · WWHL</p><h1>Every <span class="g">WWHL</span> guest</h1><p class="lede">{{guests}} guests over {{episodes}} episodes of Watch What Happens Live, from {{since}} to now. Type a name to see each night they were on, and who sat next to them.</p></header>
+<section class="band first" aria-label="Search"><div class="wrap read"><div class="pad card">{{find}}<p class="note" id="say" role="status"></p></div><div id="found"></div></div></section>
+<section class="band" aria-labelledby="h-years"><div class="wrap read"><h2 class="sec" id="h-years">Guests by year</h2>{{years}}</div></section>
+<section class="band" aria-labelledby="h-late"><div class="wrap read"><h2 class="sec" id="h-late">Latest guests</h2><div class="pad card"><ol class="wgn wide">{{latest}}</ol><p class="next-up"><a class="btn" href="/wwhl" data-track="nav">See who’s on next</a></p></div></div></section>
+<section class="band" aria-labelledby="h-top"><div class="wrap read"><h2 class="sec" id="h-top">On most often</h2><div class="pad card"><ol class="rank">{{top}}</ol></div></div></section>
+<section class="band"><div class="wrap read"><p class="cred">{{cred}}</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/wwhl.js?v={{build}}" defer></script>
+</body>
+</html>

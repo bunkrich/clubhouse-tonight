@@ -80,7 +80,7 @@ function row(r, gf) {
   const title = `<h3${r.tba ? ' class="tba"' : ""} data-fact="title">${titled(r.title)}</h3>`, pk = (r.already ? '<span class="nolink" data-fact="already">Already on Peacock</span>' : "") + peacock(r.pk);
   const start = `<div class="ep dr${r.tba ? " un" : ""}${gf ? " gf" : ""}" data-facts="ep"${roll}>`;
   if (gf) return start + rail(r) + `<div class="bd">` + title + when + (r.syn ? `<p data-fact="syn">${esc(r.syn)}</p>` : "") +
-    (r.meta || pk ? `<div class="ft"><span${r.meta ? ' data-fact="meta"' : ""}>${r.meta ? epPill(r.meta) : ""}</span>${acts(pk)}</div>` : "") + "</div></div>";
+    (r.meta || pk || r.drop ? `<div class="ft"><span${r.meta ? ' data-fact="meta"' : ""}>${r.meta ? epPill(r.meta) : ""}</span>${r.drop && !pk ? `<span class="nolink" data-fact="drop">${esc(r.drop)}</span>` : ""}${acts(pk)}</div>` : "") + "</div></div>";
   /* The title leads, so moving by heading lands before the date and the time, not after them (audit A11Y-23). Each part
      has its own grid area in showpage.css (.d, .when, h3, .acts), so the tile looks exactly as before. */
   return start + title + rail(r) + `<div class="bd">` + when +
@@ -103,7 +103,7 @@ const iconOf = n => icons[n[1]] || "tv";
 const more = (title, nav) => `<section class="more" data-nosnippet data-indexnow="skip" data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
   nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav" style="${vars(n[2], n[3])}"><svg aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>${esc(n[1])}</a>`).join("") +
   `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a></p></section>`;
-const updated = m => `<span class="st ok" data-fact="updated">✓ Updated ${md(m.updated)}</span>`;
+const updated = m => `<span class="st ok" data-fact="updated" data-upd="${esc(m.updated)}" role="status">✓ Updated ${md(m.updated)}</span>`;
 /** The colour of the very top of a page (--top in showpage.css), for its theme-color tags: the page colour with this much of the
     show's colour in it. A browser mixes it the same way (color-mix in srgb); tests/test_show_tiles.py holds the two together. */
 const TOP = { light: ["#f1ecff", .22], dark: ["#08051c", .32] };
@@ -135,8 +135,14 @@ function show(m, o, srcA) {
     if (s.t === "prem") return open + `<p class="lead"><b data-fact="date">${esc(s.date)}</b>${s.when ? ` · <span data-fact="when">${esc(s.when)}</span>` : ""}</p>` +
       (s.items.length ? `<ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul>` : "") + "</div></section>";
     if (s.t === "radar") return open + `<p><b data-fact="title">${esc(s.title)}</b>: <span data-fact="text">${esc(s.text)}</span> ${pill(s.st)}</p><p class="note">${srcA(s.src)}</p></div></section>`;
+    /* a season with no date yet: one line per thing known, each with its date, its tag and its source */
+    if (s.t === "news") return open + s.items.map(x => `<div data-facts="item"><p>${x.date ? `<b data-fact="date">${esc(x.date)}</b>: ` : ""}<span data-fact="text">${esc(x.text)}</span> ${pill(x.st)}</p><p class="note">${srcA(x.src)}</p></div>`).join("") + "</div></section>";
+    if (s.t === "past") return head + `<div class="pad card"><ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul></div></section>`;
     if (s.t === "cast") return open + `<p data-fact="text">${esc(s.text)}</p><p class="note">From <a href="${esc(s.src)}" data-fact="src@" data-track="source">Bravo's official cast announcement</a>.</p></div></section>`;
     if (s.t === "extras") return open + s.items.map(x => `<div data-facts="item"><p><b data-fact="title">${esc(x.title)}</b>: <span data-fact="text">${esc(x.text)}</span></p>${x.note ? `<p class="soft" data-fact="note">${esc(x.note)}</p>` : ""}</div>`).join("") + "</div></section>";
+    /* WWHL only: the search of the guest archive (/extras/wwhl-guests/, Dec 30, 2026). A plain GET form, so it works before any script */
+    if (s.t === "find") return open + `<form class="find" action="/extras/wwhl-guests/" role="search"><label for="wq">Search every guest since 2009</label><div><input class="inp" id="wq" name="q" type="search" placeholder="Try Kandi Burruss" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" required><button class="btn p">Search</button></div></form>` +
+      `<p><a href="/extras/wwhl-guests/" data-track="nav">See the guests by year</a></p></div></section>`;
     if (s.t === "off") return open + s.items.map(x => `<p data-fact="text">${esc(x)}</p>`).join("") + "</div></section>";
     throw new Error(`the ${m.slug} page has a section of a kind this builder does not know: ${s.t}`);
   };
@@ -145,7 +151,9 @@ function show(m, o, srcA) {
   return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2), own), {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
     top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
-    notes: (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
+    /* WWHL only: the break it is on, or goes on this week, with where that is from (audit, Dec 23, 2026) */
+    notes: (m.brk ? `<p class="note brk" data-facts="break"><b data-fact="when">${m.brk.on ? "On a break" : "Break coming up"}, ${esc(m.brk.span)}.</b> <span data-fact="text">${esc(m.brk.text)}</span> ${pill(m.brk.st)}${srcA(m.brk.src)}</p>` : "") +
+      (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +
       (m.skip || m.hol ? `<p class="note">${m.skip ? `<span data-fact="skip">${esc(m.skip)}</span> ` : ""}${m.hol ? `<a href="/holiday-schedule" data-fact="hol">Christmas &amp; New Year's schedule</a>` : ""}</p>` : "") +
       /* the franchise's Watch guide, when it has one (audit SEO-08): a plain note link, like the holiday one */
       (m.guide ? `<p class="note">New to ${esc(m.guide[0])}? <a href="${esc(m.guide[1])}" data-fact="guide" data-track="nav">Where to start</a></p>` : ""),

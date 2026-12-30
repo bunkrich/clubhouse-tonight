@@ -160,7 +160,8 @@ class Starting(Base):
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
                          + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
                          + ["extras/confessional/index.html"]   # Confessional, the webcam booth (Dec 27, 2026)
-                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)])   # the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)]   # the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])
@@ -199,14 +200,14 @@ class N01Sizes(Base):
         total, parts = output.home_weight(self.site)
         self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/home.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
         self.assertEqual(total, sum(gz(self.p(x)) for x, _ in parts))
-        self.assertLess(total, 42_000)
+        self.assertLess(total, 43_000)
         with self.changed("assets/home.js", lambda s: s + "/* " + filler(30_000) + " */"):
             found = [f for f in output.sizes(self.site) if f[1] == "index.html"]
             self.assertEqual(len(found), 1, "the page alone fits; with its shared files it must not")
             self.assertRegex(found[0][4], r"^N01 index\.html: the homepage is \d\d,\d{3} bytes compressed with its shared files "
-                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
-            self.assertGreater(found[0][2], 42_000)
-            self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 42,000 bytes", [found[0][4]],
+                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 43,000 budget$")
+            self.assertGreater(found[0][2], 43_000)
+            self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 43,000 bytes", [found[0][4]],
                       re.compile(r"^N01 index\.html: the homepage is "), row="N01 homepage total")
 
     def test_the_shared_css_and_js_have_a_budget_of_their_own(self):

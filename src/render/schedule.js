@@ -44,15 +44,19 @@
   };
   /** "Today" is a TV day: it rolls over at 6:00 AM ET, so a 3 AM WWHL still sits under last night and the Peacock day starts with the 6 AM drops. */
   const tvDay = n => n.h < 6 ? addDays(n.d, -1) : n.d;
-  const today = now => tvDay(ny(now));
-  // has that morning's 6:00 AM Peacock drop happened?
-  const isLive = (d, now) => now >= etMs(d, "06:00");
+  /* West Coast (src/ui/west.js): Bravo's Pacific feed airs everything 3 hours later, at the same clock time. So the browser sets
+     X.lag to those 3 hours and passes "now" 3 hours back, and every rule about a Bravo airing holds as written. A Peacock drop is
+     one moment everywhere, so isLive, and the day of the Peacock view (pk), add the lag back. It is 0 for everyone else. */
+  const X = { lag: 0 };
+  const today = (now, pk) => tvDay(ny(pk ? now + X.lag : now));
+  // has that morning's 6:00 AM ET Peacock drop happened?
+  const isLive = (d, now) => now + X.lag >= etMs(d, "06:00");
 
   // ---- drawing bits ----
   const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const PLAY = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>';
   const ic = d => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
-  const ICO = { play: ic('<path d="M7.5 4.5v15l12-7.5z"/>'), list: ic('<path d="M8.5 6h12M8.5 12h12M8.5 18h12M3.6 6h.01M3.6 12h.01M3.6 18h.01"/>'), clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'), back: ic('<path d="m14 6-6 6 6 6"/>') };
+  const ICO = { clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'), back: ic('<path d="m14 6-6 6 6 6"/>') };
   const ST = { ok: "Confirmed", li: "Listing", rep: "Reported", chk: "Unconfirmed" };
   const unsure = k => k === "li" || k === "rep" || k === "chk";
   /** A status pill. Same four words on every page (DESIGN 4.4). */
@@ -113,10 +117,10 @@
       const u = peacockUrl(show, ep);
       if (early === "streaming") return pkLive(u, name, 1);
       const drop = early || addDays(d, 1);
-      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM", 1, name);
+      return isLive(drop, now) ? pkLive(u, name, 1) : pkSoon(u, (early ? "early · " : "") + dow(drop) + " 6 AM ET", 1, name);
     };
     /* Peacock view: watch it now, or the morning it drops. */
-    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM", 0, name);
+    const pkStatus = (live, u, drop, name) => live ? pkLive(u, name) : pkSoon(u, dow(drop) + " 6 AM ET", 0, name);
 
     // ---- one row builder for every kind of row: a real button plus a panel (DESIGN 4.5). Every row starts closed (D-23) ----
     let rid = 0;
@@ -268,7 +272,7 @@
       const as = D.AFTERSHOWS.filter(a => a.on && a.time && eps.some(e => e[2] === a.show));
       const n = eps.length + as.length + (w && !w.off ? 1 : 0);
       if (!n || eps.some(e => e[6] || !e[1] || e[4] === "rep" || e[4] === "chk") || as.some(a => !(a.pk && a.pkurl)) || isLive(addDays(d, 1), now)) return "";
-      return `<p class="pkl">${n === 1 ? "Lands" : n === 2 ? "Both land" : `All ${n} land`} on Peacock ${ny(now).d > d ? "this morning" : "tomorrow"} at 6 AM</p>`;
+      return `<p class="pkl">${n === 1 ? "Lands" : n === 2 ? "Both land" : `All ${n} land`} on Peacock ${ny(now).d > d ? "this morning" : "tomorrow"} at 6 AM ET</p>`;
     };
     /** The Tonight card's pill, as words: "Starts in 20 min" before the first show, "On now" while one is on the air,
         "Next in 40 min" between two, nothing once the last one has started and ended. Bravo airings only (no After Shows). */
@@ -307,7 +311,7 @@
       if (!e) return "";
       const r = row({ kind: "next", show: e[2], tm: tm(e[1], dow(e[0])), word: !e[1], title: esc(e[2]), sub: epLine(e[3]), pill: tag(e[4]),
         panel: full(e[2]) + syn(e) + facts(`<span>${dmd(e[0])} · ${e[1] ? t12(e[1]) + " ET" : "time TBA"}</span>`) + acts(showLink(e[2])) }).replace(/ data-facts?="[^"]*"/g, "");
-      const pl = e[6] || !e[1] || e[4] === "rep" || e[4] === "chk" ? "" : `<p class="pkl">Lands on Peacock ${dow(addDays(e[0], 1))} at 6 AM</p>`;
+      const pl = e[6] || !e[1] || e[4] === "rep" || e[4] === "chk" ? "" : `<p class="pkl">Lands on Peacock ${dow(addDays(e[0], 1))} at 6 AM ET</p>`;
       return `<p class="nx">Next new episode</p>` + r.replace('class="row', 'class="row nxt') + pl;
     };
 
@@ -315,7 +319,7 @@
         The Tonight card comes with its ring, glow, pill and Peacock line, and the day strip sits right under it. */
     const days = (now, view, past) => {
       rid = 0;
-      const t0 = today(now), pk7 = view === "peacock";
+      const pk7 = view === "peacock", t0 = today(now, pk7);
       let out = "";
       for (let i = past ? -7 : 0; i < 7; i++) {
         const d = addDays(t0, i);
@@ -354,12 +358,12 @@
     const sig = now => {
       const t = today(now), w = wwFor(t, now);
       return E.filter(e => onNow(e, now)).map(e => e[0] + e[2]).join() + "|" + Object.keys(W.airings || {}).filter(k => { const x = wwFor(k, now); return x && x.live; }).join() +
-        (ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "");
+        (ny(now).d > t ? "|am" : "") + "|" + E.filter(e => e[0] === t && aired(e, now)).length + (w && wwDone(w, now) ? "w" : "") + (isLive(addDays(t, 1), now) ? "p" : "");
     };
 
     /** The weekly lineup. The Peacock view shifts every slot to the next morning and drops After Shows and seasons already streaming. */
     const lineup = (now, view) => {
-      const pk7 = view === "peacock", wd = dt(today(now)).getUTCDay(), G = D.GRID;
+      const pk7 = view === "peacock", wd = dt(today(now, pk7)).getUTCDay(), G = D.GRID;
       const already = s => { const r = E.filter(e => e[2] === s); return r.length > 0 && r.every(e => e[6] === "streaming"); };
       const rows = pk7 ? G.map((g, i) => [g[0], G[(i + 6) % 7][1].filter(s => !/After Show/.test(s[2]) && !already(s[1])).map(s => ["06:00", s[1], s[2], ""])]) : G;
       const slot = s => {
@@ -370,10 +374,10 @@
           (u && !after ? `<a class="pk pko lpk" href="${esc(u)}" data-fact="pk" data-track="peacock" aria-label="Watch ${f} on Peacock">${PLAY}Peacock</a>` : "") + "</div>";
       };
       return `<div class="lu card">${rows.map((g, i) => `<div class="lu-day${i === wd ? " today" : ""}" data-facts="lu" data-key="${g[0]}"><b${i === wd ? ' data-fact="today"' : ""}>${g[0]}</b><div>${g[1].length ? g[1].map(slot).join("") : '<p class="lu-none" data-fact="none">No new originals</p>'}</div></div>`).join("")}</div>` +
-        `<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
+        `<p class="note" data-fact="note">${pk7 ? "New episodes hit Peacock at 6:00 AM ET the morning after they air. WWHL lands the next morning too." : "WWHL airs Sunday to Thursday nights, but Bravo moves its time night to night (some nights after midnight), so check each night above."}</p>`;
     };
     return { days, lineup, sig, soon, wwFor, onNow, sh, fn, slug, hasPage, vars };
   }
 
-  return { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic };
+  return Object.assign(X, { schedule, esc, dt, addDays, dow, dowl, md, dmd, mdy, diff, parts, t12, ny, etMs, tvDay, today, isLive, pill, ST, unsure, count, countHtml, words, CHEV, PLAY, ICO, ic });
 });
