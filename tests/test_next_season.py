@@ -1,4 +1,4 @@
-"""Where a show's next season stands, and our guess at when it starts (D-55, Dec 30, 2026): src/build/next_season.py,
+"""Where a show's next season stands, and our guess at when it starts (D-56, Dec 30, 2026): src/build/next_season.py,
 data/next-season.json and the section on the built show pages.
 
     python3 -m unittest tests.test_next_season
