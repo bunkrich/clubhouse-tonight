@@ -315,12 +315,32 @@
       return `<p class="nx">Next new episode</p>` + r.replace('class="row', 'class="row nxt') + pl;
     };
 
+    /* "Last night, now on Peacock" (D-55): the episodes that aired last night, one line each, over the Tonight card from 6:00 AM ET,
+       when they land, until tonight's first show starts. A row is left out unless its own facts say it is there to watch: it aired,
+       its drop has come, no press report or disagreeing source stands behind it, and the data has a real Peacock link.
+       lastEnd: the moment it goes. On a night with nothing on, that is midnight.
+       The page is built once, in the morning: home.html loads this script with blocking="render", so an evening visitor's page is
+       redrawn without the card before it is first painted, and nothing jumps. */
+    const lastEnd = now => {
+      const t = today(now), w = wwFor(t, now);
+      return Math.min(etMs(addDays(t, 1), "00:00"), ...E.filter(e => e[0] === t && e[1]).map(e => etMs(t, e[1])), ...(w && w.t ? [etMs(w.ad, w.t)] : []));
+    };
+    const sure = k => k !== "rep" && k !== "chk";
+    const last = now => {
+      const t = today(now), y = addDays(t, -1), w = wwFor(y, now), wa = (W.airings || {})[y];
+      if (now >= lastEnd(now)) return "";
+      const li = (n, sub, u, name) => u ? `<li style="${vars(n)}" data-facts="last">${icon(n)}<span class="what"><b data-fact="show">${esc(n)}</b> ${sub}</span><a class="pk pko lpk" href="${esc(u)}" data-track="peacock" aria-label="Watch ${esc(name)} on Peacock">${PLAY}Peacock</a></li>` : "";
+      const rows = E.filter(e => e[0] === y && e[1] && e[6] !== "streaming" && sure(e[4]) && isLive(dropOf(e), now)).sort(byTime).map(e => li(e[2], epLine(e[3]), peacockUrl(e[2], e[7]), code(e))).join("") +
+        (wa && w.t && sure(wa[2]) && isLive(t, now) ? li("WWHL", line(w.nm && !w.gq ? esc(w.nm) : wwName), W.peacock, "WWHL, " + dmd(y)) : "");
+      return rows && `<section class="last card" data-date="${y}"><h2>Last night <span class="live-tag">On Peacock now</span></h2><ul>${rows}</ul></section>`;
+    };
+
     /** The day cards: the next 7 nights on Bravo (air dates) or the next 7 days on Peacock (drop dates). past adds the 7 before.
         The Tonight card comes with its ring, glow, pill and Peacock line, and the day strip sits right under it. */
     const days = (now, view, past) => {
       rid = 0;
       const pk7 = view === "peacock", t0 = today(now, pk7);
-      let out = "";
+      let out = past || pk7 ? "" : last(now);
       for (let i = past ? -7 : 0; i < 7; i++) {
         const d = addDays(t0, i);
         const lbl = i === 0 ? (pk7 ? "Today" : "Tonight") : i === 1 ? "Tomorrow" : i === -1 ? (pk7 ? "Yesterday" : "Last night") : dowl(d);
