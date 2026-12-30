@@ -179,6 +179,7 @@ There are exactly three Peacock states. Each has one look, used everywhere:
 - **A pill's tint sits on a solid fill, everywhere**, so no wash, band or glow behind it reaches the words.
 - **A schedule row names its source in words, not a pill** (Afterglow step 7). A confirmed row carries no tag. Anything else says so on the closed row's second line, in `--mute`, with no badge and no colour: "per TV listings", "per press reports", "sources disagree". The open row says it in full ("Bravo's own schedule doesn't list this yet. It comes from TV listings.") and links the Sources fold. The open panel shows the pill only for `✓ Confirmed`. A quick scan never reads a listing as Bravo's word.
 - WWHL keeps guest and airtime confidence apart: an unconfirmed guest pair reads "Guests per TV listings" (`Guests: Listing` in a pill); an unconfirmed time reads "per TV listings".
+- **The "Updated" pill** (D-53) is one pill at the top of the homepage, a show's page, `/wwhl` and the holiday page. Green `✓ Updated Dec 30` while the page carries today's schedule. From 9:00 AM ET with an earlier day's schedule it turns rose, `Update late · last Dec 29`, and one note line under the page's answer (on the homepage, under its top) says a time or a guest may have changed and links Bravo's schedule. Offline it reads `Offline · saved Dec 29`, with no line. Never a green pill beside a rose one. The shared script does all of it (`src/ui/site.js`, section 6; `tests/test_late.py`).
 - On Coming up the status sits at the right of its card. From Dec 11 to 13 it was a shape there and not a colour; Brent's iPhone feedback asked for one set of coloured pills on the whole site (D-42).
 
 ### 4.5 Day cards and rows
@@ -329,7 +330,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 1. Does anything that does the same job look different? Fix it (rule 1.1).
 2. Is anything gold that isn't Peacock, or coloured like a show that isn't that show? Fix it (section 5).
 3. Rebuild (never hand-edit generated files) and check 430 / 1180 / 1920 in light and dark.
-4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 42,000 bytes after gzip (D-16). Make the page leaner before asking for more; only Brent can change a budget.
+4. Stay inside the size budgets in `docs/v2/PLAN.md` section 2.9: the homepage's HTML plus shared CSS and JS is 43,000 bytes after gzip (D-54). Make the page leaner before asking for more; only Brent can change a budget.
 5. Open a PR; Brent checks it before merging (there are no Netlify deploy previews since PR 154, so name the pages to look at).
 
 ## 10. Not settled yet
@@ -345,6 +346,6 @@ These are honest gaps, not rules. Each is decided in the phase named.
 - **Two more proposed show colours** (Phase 4B): Dubai `#c8e66a` / `#55741a` (tile code `DXB`) and D.C. `#b4c7e0` / `#3d5578`. Claude's picks, not checked against Bravo's key art; they pass the contrast rule (N20).
 - **The planner reports nothing** to the stats. None of the 19 event names fits a planner control; a new one is Brent's call.
 - **Three labels are 10.5 px, under the 11 px floor** (found by the Dec 23 audit): the season pill on show pages (`.spl`, Afterglow step 6) and the day and month letters of the date tiles (`.dt` on show pages, step 6; `.pt` on the homepage, step 8). No decision covers them; step 2 kept the homepage row's season pill at 11 px for this rule. Brent decides whether they go to 11 px or join the Watch pill's exception.
-- **The homepage weight** is measured on every build (N01). After the consistency pass (D-42) it is within about 300 bytes of its 42,000-byte budget, with the styles no homepage part uses already moved off it, so the next homepage feature needs a trim first or Brent's call on the budget.
+- **The homepage weight** is measured on every build (N01). After the consistency pass (D-42) it was within about 300 bytes of its budget, then 42,000 bytes (43,000 since D-54), with the styles no homepage part uses already moved off it, so the next homepage feature needs a trim first or Brent's call on the budget.
 
 *Last updated Dec 13, 2026 — the consistency pass from Brent's iPhone feedback (D-42): shared spacing, one set of status colours, one top surface. Rewritten to Afterglow in its step 8 (D-30). Before that: rewritten for v2 at the end of Phase D (Dec 8, D-20). The v1 rulebook this replaces is `DESIGN.md` on `main`.*

@@ -162,13 +162,13 @@ Whenever work starts on `v2` (never a blanket "keep ours"):
 
 | What | Budget (bytes after gzip) |
 |---|---|
-| Homepage: HTML plus the shared CSS and JS, counted together (D-13) | 42,000 (was 36,000; Brent raised it on Dec 7, D-16) |
+| Homepage: HTML plus the shared CSS and JS, counted together (D-13) | 43,000 (was 36,000, then 42,000 from Dec 7, D-16; Brent raised it again on Dec 30, D-54) |
 | Any other schedule page or plain Extras page: HTML | 12,000 |
 | Data-heavy Extras pages: HTML | 12,000, with their JSON loaded after first paint |
 | `extras/data/world.json` | 56,000 |
 | `extras/data/trips.json` | 16,000 |
 | `extras/data/watch.json` | 4,000 (D-28, Phase 4B; 2,970 when set) |
-| Shared CSS and shared JS | set in Phase 1 once measured; they count inside the homepage's 42,000 |
+| Shared CSS and shared JS | set in Phase 1 once measured; they count inside the homepage's 43,000 |
 
 Also: page titles are 62 characters or fewer. Every schedule page works with JavaScript off. Lighthouse mobile targets are Performance 95+, Accessibility 100 and SEO 100 wherever it can run. v1's build-failing size checks are kept.
 
@@ -456,7 +456,7 @@ v2 home: `validate.py` stays the gate, with its rules in `src/checks/bundle.py`.
 | V01 | a pre-rendered homepage section (`upd`, `days`, `lu`, `prem`, `stack`, `covered`) is empty | 36 to 38 | Same rule, checked on the build-rendered page |
 | V02 | `index.html` and `version.txt` disagree on the build ID | 39 to 41 | Same |
 | V03 | `index.html` or `version.txt` is missing | 42 to 44 | Same |
-| V04 | the homepage is over 42,000 bytes compressed (was 36,000; raised on Dec 7 for v1 and v2, D-16) | 48 to 52 | Counts HTML plus shared CSS and JS (D-13) |
+| V04 | the homepage is over 43,000 bytes compressed (D-16, D-54) | 48 to 52 | Counts HTML plus shared CSS and JS (D-13) |
 | V05 | any other root page is over 12,000 bytes compressed | 53 to 57 | Walks every folder, including `extras/` and `beta/` |
 | V06 | `schedule.json` is unreadable | 60 to 63 | Same |
 | V07 | `schedule.json`'s `updated` differs from `UPDATED` | 64 | Same |
@@ -683,7 +683,7 @@ Every phase: one branch, one PR, the acceptance list below, a `BUILD-LOG.md` ent
 - **Acceptance.**
   - Parity: zero fact differences on the homepage at every clock case and in both views. Every feed is still identical.
   - N05 to N08, N13, N17 and N22 pass.
-  - The homepage total is 42,000 bytes or less (D-16).
+  - The homepage total is 43,000 bytes or less (D-54).
   - With JavaScript off, the schedule is on the page.
   - Lighthouse mobile on the homepage reaches 95, 100 and 100, or the PR reports the numbers and why not.
   - Checked at 430, 1180 and 1920 px in light and dark.

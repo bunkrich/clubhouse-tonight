@@ -45,7 +45,7 @@ def bundle(stage, root):
 
     # 1b. size budget (Brent wants it fast, not bloated): compressed size of what a phone downloads
     import gzip
-    BUDGET = {"index.html": 42_000}  # bytes after gzip; raise only on purpose (Brent raised it from 36,000 on Dec 7, 2026)
+    BUDGET = {"index.html": 43_000}  # bytes after gzip; raise only on purpose (Brent raised it from 36,000 on Dec 7, 2026, and from 42,000 on Dec 30)
     for f, cap in BUDGET.items():
         gz = len(gzip.compress(rd(f).encode(), 9))
         if gz > cap:

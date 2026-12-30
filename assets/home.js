@@ -316,10 +316,6 @@ el.innerHTML = R.countHtml(t); el.classList.toggle("c2", t.length === 2);
 el.hidden = !!tm && now >= R.etMs(el.getAttribute("data-date"), tm);
 });
 }
-function stale() {
-var off = navigator.onLine === false, old = R.diff(C.D.UPDATED, R.today(clock())) > 2, el = $("stale");
-el.textContent = off ? "Offline · saved " + R.md(C.D.UPDATED) : old ? "Refresh overdue" : ""; el.hidden = !(off || old);
-}
 function draw(keep) {
 var now = clock(), pk7 = view === "peacock", day = R.today(now, pk7), w = R.words(view, past), days = $("days");
 var open = keep ? [].map.call(days.querySelectorAll('[aria-expanded="true"]'), function (b) { return b.getAttribute("aria-controls"); }) : null;
@@ -333,7 +329,7 @@ d.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pr
 $("pastB").innerHTML = past ? R.ICO.back + "<span>Back to tonight</span>" : R.ICO.clock + "<span>Past 7 days</span>";
 drawn = { day: day, view: view, past: past, sig: S.sig(now) };
 window.ctToday = day;
-tidy(day); stale(); pill(); centre(); light();
+tidy(day); pill(); centre(); light();
 }
 function freshen() {
 var now = clock();
@@ -348,14 +344,13 @@ var n = R.ny(clock()), next = R.etMs(n.h < 6 ? n.d : R.addDays(n.d, 1), "06:00")
 setTimeout(function () { freshen(); atSix(); }, Math.max(1000, next - clock() + 1500));
 }
 window.ctToday = C.day;
-if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); light(); }
+if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); centre(); light(); }
 tick(); setInterval(tick, 60000);
 atSix(); setInterval(freshen, 3 * 60000);
 var back = function () { freshen(); tick(); };
 d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") back(); });
 addEventListener("pageshow", function (e) { if (e.persisted) back(); });
 window.ctFeed = function (ms) { R.lag = ms; draw(false); tick(); };
-addEventListener("offline", stale); addEventListener("online", stale);
 d.querySelectorAll(".seg button").forEach(function (b) {
 b.addEventListener("click", function () {
 var v = b.getAttribute("data-v");

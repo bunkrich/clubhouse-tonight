@@ -28,7 +28,7 @@ from src.data import loader
 from . import output
 
 SECTIONS = ["upd", "days", "lu", "prem", "stack", "covered"]   # the homepage parts that are baked into the HTML
-HOME_BUDGET = {"index.html": 42_000}   # bytes after gzip, the page with its shared CSS and JS; raise only on purpose (Brent raised it from 36,000 on Dec 7, 2026)
+HOME_BUDGET = {"index.html": 43_000}   # bytes after gzip, the page with its shared CSS and JS; raise only on purpose (Brent raised it from 36,000 on Dec 7, 2026, and from 42,000 on Dec 30)
 PAGE_BUDGET = 12_000                   # every other page in the site's root
 IDS = ["V%02d" % i for i in range(1, 21)]
 

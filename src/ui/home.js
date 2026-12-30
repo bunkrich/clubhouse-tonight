@@ -7,7 +7,8 @@
    It fills the Tonight card's pill ("Starts in 20 min") every minute; the built page leaves it empty, so a page with no
    script never shows a count that has gone stale.
    It also keeps the countdowns ticking, drops premieres and events once their day has passed, remembers which
-   folds were open, says when the page is offline or out of date, and copies the calendar link. */
+   folds were open, and copies the calendar link.
+   (Offline, or a late morning refresh: the shared script says so in the "Updated" pill.) */
 (function () {
   "use strict";
   var d = document, R = window.CTRender, box = d.getElementById("ct-data"), $ = function (id) { return d.getElementById(id); };
@@ -54,11 +55,6 @@
       el.hidden = !!tm && now >= R.etMs(el.getAttribute("data-date"), tm);
     });
   }
-  /* stale or offline: say so, with the date of the copy on screen */
-  function stale() {
-    var off = navigator.onLine === false, old = R.diff(C.D.UPDATED, R.today(clock())) > 2, el = $("stale");
-    el.textContent = off ? "Offline · saved " + R.md(C.D.UPDATED) : old ? "Refresh overdue" : ""; el.hidden = !(off || old);
-  }
 
   function draw(keep) {
     var now = clock(), pk7 = view === "peacock", day = R.today(now, pk7), w = R.words(view, past), days = $("days");
@@ -73,7 +69,7 @@
     $("pastB").innerHTML = past ? R.ICO.back + "<span>Back to tonight</span>" : R.ICO.clock + "<span>Past 7 days</span>";
     drawn = { day: day, view: view, past: past, sig: S.sig(now) };
     window.ctToday = day;
-    tidy(day); stale(); pill(); centre(); light();
+    tidy(day); pill(); centre(); light();
   }
   /* keep an open tab current: redraw when the TV day changes, or when "On now" changes in the Bravo view */
   function freshen() {
@@ -91,7 +87,7 @@
   }
 
   window.ctToday = C.day;
-  if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); light(); }
+  if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); centre(); light(); }
   tick(); setInterval(tick, 60000);
   atSix(); setInterval(freshen, 3 * 60000);
   /* back on screen: a phone stops the timers of a tab it is not showing, so the pill and the countdowns are redone too */
@@ -100,7 +96,6 @@
   addEventListener("pageshow", function (e) { if (e.persisted) back(); });
   // src/ui/west.js turns the page to the Pacific feed
   window.ctFeed = function (ms) { R.lag = ms; draw(false); tick(); };
-  addEventListener("offline", stale); addEventListener("online", stale);
 
   d.querySelectorAll(".seg button").forEach(function (b) {
     b.addEventListener("click", function () {

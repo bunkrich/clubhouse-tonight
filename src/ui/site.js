@@ -6,7 +6,8 @@
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
      4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
      5. the menu: hung under its button, and closed when a link in it is followed or the focus leaves it
-     6. West Coast: a browser on Pacific time also loads /assets/west.js on the homepage and the show pages
+     6. the "Updated" pill: says when the morning refresh is late, or when the page is a copy opened offline
+     7. West Coast: a browser on Pacific time also loads /assets/west.js on the homepage and the show pages
    The only requests it makes: /version.txt, /sw.js and /assets/west.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
@@ -150,7 +151,30 @@
     nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
   }
 
-  // ---- 6. West Coast viewers: Bravo's Pacific feed (src/ui/west.js). Nobody else downloads it ----
+  // ---- 6. is this page's schedule today's? (audit DATA-02, UX-08) ----
+  /* The refresh lands at about 6:18 AM ET. From 9:00 AM ET a page still carrying an earlier day's date is late: its one pill
+     stops being a green tick, and a line under the top says what that means. 9 hours are taken off the clock, so its New York
+     date only reaches today at 9:00 AM ("sv" writes a date as 2026-12-30). Offline comes first: the copy is what is old. */
+  var up = d.querySelector("[data-upd]"), good = up && up.textContent, note;
+  var check = function () {
+    var off = navigator.onLine === false, day = good.slice(10);
+    var late = !off && new Date(Date.now() - 324e5).toLocaleDateString("sv", { timeZone: "America/New_York" }) > up.getAttribute("data-upd");
+    var say = off ? "Offline · saved " + day : late ? "Update late · last " + day : good;
+    if (up.textContent !== say) { up.textContent = say; up.className = "st " + (say === good ? "ok" : "chk"); }
+    if (late && !note) {
+      note = d.createElement("p"); note.className = "note";
+      note.innerHTML = 'Today\'s update is running late, so a time or a guest may have changed. <a href="https://www.bravotv.com/schedule" target="_blank" rel="noopener">Check Bravo\'s schedule</a>';
+      (d.querySelector(".answer") || up.closest(".top").lastElementChild).after(note);
+    }
+    if (note) note.hidden = !late;
+  };
+  if (up) {
+    check(); setInterval(check, 60000);
+    addEventListener("online", check); addEventListener("offline", check);
+    d.addEventListener("visibilitychange", check);
+  }
+
+  // ---- 7. West Coast viewers: Bravo's Pacific feed (src/ui/west.js). Nobody else downloads it ----
   if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
     var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
   }

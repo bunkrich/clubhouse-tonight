@@ -193,14 +193,14 @@ class N01Sizes(Base):
         total, parts = output.home_weight(self.site)
         self.assertEqual([x for x, _ in parts], ["index.html", "assets/site.css", "assets/home.css", "assets/site.js", "assets/home.js"], "the page and every file of its own it links, once each")
         self.assertEqual(total, sum(gz(self.p(x)) for x, _ in parts))
-        self.assertLess(total, 42_000)
+        self.assertLess(total, 43_000)
         with self.changed("assets/home.js", lambda s: s + "/* " + filler(30_000) + " */"):
             found = [f for f in output.sizes(self.site) if f[1] == "index.html"]
             self.assertEqual(len(found), 1, "the page alone fits; with its shared files it must not")
             self.assertRegex(found[0][4], r"^N01 index\.html: the homepage is \d\d,\d{3} bytes compressed with its shared files "
-                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 42,000 budget$")
-            self.assertGreater(found[0][2], 42_000)
-            self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 42,000 bytes", [found[0][4]],
+                                          r"\(assets/site\.css [\d,]+, assets/home\.css [\d,]+, assets/site\.js [\d,]+, assets/home\.js [\d,]+\), over its 43,000 budget$")
+            self.assertGreater(found[0][2], 43_000)
+            self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 43,000 bytes", [found[0][4]],
                       re.compile(r"^N01 index\.html: the homepage is "), row="N01 homepage total")
 
     def test_the_shared_css_and_js_have_a_budget_of_their_own(self):

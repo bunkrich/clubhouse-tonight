@@ -14,7 +14,7 @@ const loader = require("../data/loader.js"), clock = require("../data/clock.js")
 const { esc, md, dmd, mdy, pill, CHEV, ICO, t12 } = R;
 
 /* what the browser needs to redraw the week: nothing the homepage never reads */
-const PAGE_LISTS = ["UPDATED", "LISTED_THROUGH", "SHOWS", "FULL", "WWHL", "EPISODES", "AFTERSHOWS", "GRID", "SKIPS"];   // SKIPS: a skipped night's "Off this week" row (Afterglow step 7)
+const PAGE_LISTS = ["LISTED_THROUGH", "SHOWS", "FULL", "WWHL", "EPISODES", "AFTERSHOWS", "GRID", "SKIPS"];   // SKIPS: a skipped night's "Off this week" row (Afterglow step 7)
 
 const svg = d => `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC = {
@@ -65,7 +65,8 @@ function render(o) {
      the After Shows that are running */
   const used = new Set(["WWHL", ...D.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
   const only = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => used.has(k)));
-  D.SHOWS = only(all.SHOWS); D.FULL = only(all.FULL);
+  D.SHOWS = only(all.SHOWS);
+  D.FULL = Object.fromEntries(Object.entries(only(all.FULL)).filter(([k, v]) => k !== v));   // a show with no longer name is drawn by its own (fn in schedule.js)
   D.SKIPS = (all.SKIPS || []).filter(k => k[0] >= from);
   D.AFTERSHOWS = all.AFTERSHOWS.filter(a => a.on).map(a => ({ show: a.show, on: a.on, time: a.time, pk: a.pk, url: a.url, pkurl: a.pkurl, st: a.st }));
 
