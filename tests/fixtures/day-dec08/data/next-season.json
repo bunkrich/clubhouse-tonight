@@ -1,0 +1,51 @@
+{
+ "shows": {
+  "RHONY": {
+   "season": 17,
+   "step": null,
+   "reported": "2026-12",
+   "text": "A fan site says cameras could go up in January. Bravo hasn't announced Season 17.",
+   "st": "rep",
+   "src": "https://bravoandcocktails.com/2026/12/14/rhony-cameras-up/",
+   "checked": "2026-12-08"
+  },
+  "RHOSLC": {
+   "season": 8,
+   "step": null,
+   "checked": "2026-12-08"
+  },
+  "RHOP": {
+   "season": 12,
+   "step": null,
+   "checked": "2026-12-08"
+  },
+  "Below Deck": {
+   "season": 14,
+   "step": null,
+   "reported": "2026-11",
+   "text": "Three Below Deck seasons are reported to be ordered for 2027 across its shows. Bravo hasn't confirmed the plans.",
+   "st": "rep",
+   "src": "https://www.realitytea.com/2026/11/19/elow-deck-surprise-renewal-news-cast-scandals/",
+   "checked": "2026-12-08"
+  },
+  "Southern Charm": {
+   "season": 13,
+   "step": null,
+   "checked": "2026-12-08"
+  }
+ },
+ "premieres": {
+  "Below Deck": {
+   "10": "2022-11-21",
+   "11": "2024-02-05",
+   "12": "2025-06-02",
+   "13": "2026-10-12"
+  },
+  "Southern Charm": {
+   "9": "2023-09-14",
+   "10": "2024-12-05",
+   "11": "2025-11-19",
+   "12": "2026-11-12"
+  }
+ }
+}

@@ -45,7 +45,8 @@ def last_seasons():
             mine = sorted((x for x in seasons if x["franchise"] == key and x.get("premiere") and not x.get("partial")), key=lambda x: x["season"])
             if mine:
                 with open(f"data/extras/episodes/{key}.json", encoding="utf-8") as f:
-                    out[abbr] = {"seasons": mine, "episodes": json.load(f)["episodes"]}
+                    out[abbr] = {"seasons": mine, "episodes": json.load(f)["episodes"],
+                                 "starts": [x for x in seasons if x["franchise"] == key and x.get("premiere")]}   # the season on now too, for next_season.py
     except FileNotFoundError:   # a build without Extras data: those pages say less
         return {}
     return out
@@ -240,6 +241,8 @@ def run():
     # known until PREMIERES or EPISODES has a row for the season; from then on it is an ordinary show page.
     returning = c.get("RETURNING", {})
     FRANCHISES = last_seasons()
+    from src.build import next_season   # "Where It Stands": data/next-season.json and our guess, kept apart from the schedule
+    NEXT = next_season.load(shows_meta, today)
     # A show page is permanent once it exists (SEO, Dec 4): when a season wraps the page stays up in a
     # "between seasons" state instead of turning into a 404, so the ranking it built carries into next season.
     # Sources: every show in the episode archive, plus every page an earlier build published.
@@ -581,7 +584,17 @@ def run():
                 known_ += [{"date": nice(n[0], True), "text": n[1], "st": n[2], "src": n[3]} for n in returning[s].get("news", []) if len(n) < 5 or tstr <= n[4]]
                 if known_:
                     sections.append({"t": "news", "id": "known", "h2": f"Season {coming}: What We Know", "items": known_})
-            elif off_air:  # what's known about the next season, from RADAR in data.js (same source tags as the homepage)
+            # where the next season stands (next_season.py). While a season is on, it is about the one after, beside the episodes
+            nxt = None
+            opening = re.match(r"S(\d+) premiere", up[0][3]) if up else None   # the season's own first night is still to come
+            if coming or season:
+                n_ = int(coming or (opening.group(1) if opening else int(season) + 1))
+                timing = next((r for r in c.get("RADAR", []) if r[0] in (f"{s} S{n_}", f"{name} S{n_}")), None)
+                starts = next_season.premieres(NEXT, s, n_, today, fr["starts"] if fr else [], arch["episodes"]) if NEXT else []
+                nxt = next_season.section(NEXT, s, n_, today, starts, dated=bool(dated or opening), timing=timing)
+            if nxt:
+                sections.append(dict(nxt, side=not (coming or off_air)))
+            if off_air and (dated or not coming):  # what's known about the next season, from RADAR in data.js (same source tags as the homepage)
                 for r in c.get("RADAR", []):
                     if r[0].startswith(s + " S") or r[0].startswith(name + " S"):
                         sections.append({"t": "radar", "h2": "Next Season", "title": r[0], "text": r[1], "st": r[2] if r[2] in ("rep", "chk") else "", "src": r[3]})
@@ -684,6 +697,8 @@ def run():
                         top = max(sorted(set(nights_)), key=nights_.count)
                         qa.append((f"What night is {label} on?", f"Season {coming} has no night yet. " + ("" if nights_.count(top) == len(nights_) else "Most of ")
                                    + f"Season {season} aired on {days_full[top]}."))
+            if not coming and next_season.answer(nxt, label):
+                qa.append(next_season.answer(nxt, label))
             if slot_txt:
                 qa.append((f"What night and time is {label} on?", f"{slot_txt}, on Bravo. Holidays and specials sometimes shift it, so this page follows Bravo's own schedule."))
             pk_next = drops[0] if drops else None
