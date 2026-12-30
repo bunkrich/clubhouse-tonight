@@ -345,6 +345,10 @@ def _v2_label(k):
     # summary, which stays tagged in its panel (data-fact="syn"). tests/test_dayof.py holds it to that text.
     if "pv" in k.classes:
         return True
+    # "Last night, now on Peacock" (D-55): a line per episode that aired last night, over the Tonight card. Each is a copy of that
+    # episode's own facts (its show, title, air time, status and Peacock link). tests/test_last_night.py holds it to them.
+    if "last" in k.classes:
+        return True
     return False
 
 

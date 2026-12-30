@@ -137,6 +137,13 @@ function show(m, o, srcA) {
     if (s.t === "radar") return open + `<p><b data-fact="title">${esc(s.title)}</b>: <span data-fact="text">${esc(s.text)}</span> ${pill(s.st)}</p><p class="note">${srcA(s.src)}</p></div></section>`;
     /* a season with no date yet: one line per thing known, each with its date, its tag and its source */
     if (s.t === "news") return open + s.items.map(x => `<div data-facts="item"><p>${x.date ? `<b data-fact="date">${esc(x.date)}</b>: ` : ""}<span data-fact="text">${esc(x.text)}</span> ${pill(x.st)}</p><p class="note">${srcA(x.src)}</p></div>`).join("") + "</div></section>";
+    /* where the next season stands (src/build/next_season.py): five steps, the newest report, then our guess in a dashed box
+       of its own, so it never looks like a date from Bravo */
+    if (s.t === "next") return open + (s.ended ? "" : `<ol class="steps">${s.steps.map(x => `<li${x[1] ? ' class="on"' : ""}><span data-fact="step">${esc(x[0])}</span>${x[1] ? '<span class="sr"> (done)</span>' : ""}</li>`).join("")}</ol>`) +
+      (s.news ? `<p><b data-fact="date">${esc(s.news.date)}</b>: <span data-fact="text">${esc(s.news.text)}</span> ${pill(s.news.st)}</p><p class="note">${srcA(s.news.src)}</p>` : "") +
+      (s.none ? `<p data-fact="text">${esc(s.none)}</p>` : "") +
+      (s.guess ? `<div class="guess"><p><span class="st" data-fact="label">Our guess</span></p><p class="gw" data-fact="guess">${esc(s.guess.when)}</p><p class="note" data-fact="why">${esc(s.guess.why)} That is a pattern, not a date from Bravo.</p></div>` : "") +
+      (s.checked ? `<p class="note">Last checked <span data-fact="checked">${md(s.checked)}</span></p>` : "") + "</div></section>";
     if (s.t === "past") return head + `<div class="pad card"><ul class="kv dated">${s.items.map(x => `<li data-facts="item"><b data-fact="k">${esc(x[0])}</b><span data-fact="v">${esc(x[1])}</span></li>`).join("")}</ul></div></section>`;
     if (s.t === "cast") return open + `<p data-fact="text">${esc(s.text)}</p><p class="note">From <a href="${esc(s.src)}" data-fact="src@" data-track="source">Bravo's official cast announcement</a>.</p></div></section>`;
     if (s.t === "extras") return open + s.items.map(x => `<div data-facts="item"><p><b data-fact="title">${esc(x.title)}</b>: <span data-fact="text">${esc(x.text)}</span></p>${x.note ? `<p class="soft" data-fact="note">${esc(x.note)}</p>` : ""}</div>`).join("") + "</div></section>";
@@ -150,7 +157,7 @@ function show(m, o, srcA) {
   const own = looks.look(m.show).band;
   return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2), own), {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
-    top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
+    top: `<div class="hero">${m.name !== m.show ? `<h1 class="title"><span data-fact="h1">${esc(m.show)}</span> <span class="full" data-fact="full">${esc(m.name)}</span></h1>` : `<h1 class="title" data-fact="h1">${esc(m.show)}</h1>`}</div>`,
     /* WWHL only: the break it is on, or goes on this week, with where that is from (audit, Dec 23, 2026) */
     notes: (m.brk ? `<p class="note brk" data-facts="break"><b data-fact="when">${m.brk.on ? "On a break" : "Break coming up"}, ${esc(m.brk.span)}.</b> <span data-fact="text">${esc(m.brk.text)}</span> ${pill(m.brk.st)}${srcA(m.brk.src)}</p>` : "") +
       (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +

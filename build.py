@@ -63,6 +63,7 @@ def _walk(top):
       _p=os.path.join(_dp,_f).replace(os.sep,"/"); _h.update(_p.encode()); _h.update(_read(_p,"rb"))
 for _top in ("src","data/extras","scripts/extras"): _walk(_top)
 _h.update(_read("extras/make.py","rb"))
+_h.update(_read("data/next-season.json","rb"))   # where each show's next season stands (src/build/next_season.py)
 BUILD=_h.hexdigest()[:12]
 m=re.search(r'UPDATED\s*=\s*"(\d{4}-\d{2}-\d{2})"',d)
 lm=m.group(1) if m else ""

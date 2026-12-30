@@ -45,7 +45,7 @@ OUT = os.path.join(REPO, ".parity")
 # What "the same data" means: the files main owns under the merge rule (PLAN 2.4) that are data, not code.
 SYNC = ["data.js", "history.json", "checked.json", "prefetch", "logs"]
 # A fixture day holds some or all of these. It never holds a log: the logs are append-only and stay main's.
-FIXTURE_FILES = ["data.js", "history.json", "checked.json", "prefetch/bravo-grid.json"]
+FIXTURE_FILES = ["data.js", "history.json", "checked.json", "prefetch/bravo-grid.json", "data/next-season.json"]
 CHROMES = ("google-chrome", "chromium", "chromium-browser", "google-chrome-stable")  # the names v1's prerender.py looks for
 NEVER = {".git", "__pycache__", ".pytest_cache", "node_modules", ".netlify", ".screenshots", ".parity", ".lighthouseci"}
 CLASSES = ("identical", "facts", "by-design", "new", "retired")

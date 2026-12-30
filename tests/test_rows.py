@@ -249,7 +249,8 @@ class Icons(unittest.TestCase):
                 for r in d.all(".row"):
                     self.assertEqual([classes(k) for k in r.one(".tm").children("svg")], [["si"]], r.text[:50])
             week = page.split('id="coming"')[0]   # Coming up's cards about a show carry their icon too (step 8); this counts the week's
-            self.assertEqual(len(self.used(week)), len(dom.parse(page).one("#days").all(".row")))
+            last = dom.parse(page).all("#days .last li")   # the "Last night" card's lines carry theirs too (D-55)
+            self.assertEqual(len(self.used(week)), len(dom.parse(page).one("#days").all(".row")) + len(last))
 
     def test_every_icon_a_row_asks_for_is_on_the_page_once(self):
         for page in (PAGE, BUSY_PAGE, LONG_PAGE):

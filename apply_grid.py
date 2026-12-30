@@ -446,8 +446,10 @@ def grid_age_hours(grid, now):
     return (now - t).total_seconds() / 3600
 
 
-def run(grid, data_path, checked, today, now, dry_run=False):
-    """Returns (results, final_text). results: list of dicts with the log columns."""
+def run(grid, data_path, checked, today, now, dry_run=False, only=None):
+    """Returns (results, final_text). results: list of dicts with the log columns.
+    only: a test on an item (the same-day update passes one, .github/same_day.py). Items that fail it are left alone and not
+    logged, but the plausibility guards still judge the whole grid."""
     with open(data_path, encoding="utf-8") as f:
         text = f.read()
     decisions = (checked or {}).get("decisions", {})
@@ -483,6 +485,8 @@ def run(grid, data_path, checked, today, now, dry_run=False):
     for item in diff["items"]:
         kind = item["kind"]
         frm, to = item["site"], item["grid"]
+        if only and not only(item):
+            continue
         dec = decisions.get(f"{item['key']}|{kind}")
         if dec:
             log(item, "left", f"already decided in checked.json: {dec}", frm, to)

@@ -124,8 +124,17 @@ class BackupTimes(unittest.TestCase):
         for day in (dt.date(2026, 12, 24), dt.date(2027, 7, 1)):
             self.covered(ON_TIME, day)
 
-    def test_still_four_runs_a_day(self):
-        self.assertEqual(len(crons()), 4)
+    def test_five_runs_a_day(self):
+        self.assertEqual(len(crons()), 5)   # the four backups, and the afternoon read for the same-day job (Dec 30, 2026)
+
+    def test_one_run_lands_in_the_afternoon_while_github_is_late(self):
+        """The same-day job needs a read after the morning refresh and before 8 PM ET, when the evening's shows start."""
+        for day in (dt.date(2026, 12, 24), dt.date(2027, 7, 1)):
+            lateness = LATE[0]
+            while lateness <= LATE[1]:
+                starts = [(dt.datetime.combine(day, dt.time(int(h), int(m)), dt.timezone.utc) + lateness).astimezone(ET) for m, h in crons()]
+                self.assertTrue([s for s in starts if s.date() == day and 13 <= s.hour < 20], f"{day} at {lateness} late: {starts}")
+                lateness += dt.timedelta(minutes=1)
 
 
 if __name__ == "__main__":

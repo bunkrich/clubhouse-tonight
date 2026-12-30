@@ -24,7 +24,8 @@ var RETURNING = {"RHOBH": {season: 16, news: [["2026-12-01", "Still shown.", "re
 WINDOW = SETUP + 'RADAR.push(["RHOBH S16", "Renewed; expected February, after RHOSLC; a new face joins", "rep", "%s", "2026-12-08"]);' % SRC
 DATED = SETUP + 'PREMIERES.push({date: "2027-02-10", time: "20:00", show: "RHOBH", title: "The Real Housewives of Beverly Hills S16", when: "8:00 PM", st: "rep", eps: []});'
 NO_NEWS = SETUP
-CASES = {"window": WINDOW, "dated": DATED, "quiet": NO_NEWS}
+LISTED = SETUP + 'EPISODES.push(["2026-12-15", "20:00", "RHOBH", "S16 premiere", "ok", ""]);'
+CASES = {"window": WINDOW, "dated": DATED, "quiet": NO_NEWS, "listed": LISTED}
 
 
 @unittest.skipUnless(shutil.which("node"), "needs node")
@@ -86,6 +87,17 @@ class Returning(unittest.TestCase):
         self.assertEqual("".join(p["ans"]), "Season 16 premiere: Wed, Feb 10 at 8:00 PM ET on Bravo, per press reports. It isn't on Bravo's own schedule yet.")
         self.assertIsNone(self.section(p, "news"))
         self.assertIsNotNone(self.section(p, "prem"))
+
+    def test_where_the_season_stands_follows_the_date(self):
+        for name in ("dated", "listed"):   # PREMIERES has the date, or Bravo's grid already lists the first night
+            s = self.section(self.pages[name]["rhobh"], "next")
+            self.assertEqual(s["h2"], "Season 16: Where It Stands", name)
+            self.assertTrue(all(on for _, on in s["steps"]), name)
+            self.assertNotIn("guess", s)
+        s = self.section(self.pages["window"]["rhop"], "next")
+        self.assertEqual((s["h2"], s["guess"]["when"]), ("Season 12: Where It Stands", "September to October 2027"))
+        self.assertTrue(s["side"], "while a season is on, the next one sits beside the episodes")
+        self.assertIsNone(self.section(self.pages["window"]["wwhl"], "next"))
 
     def test_other_pages_link_to_it(self):
         self.assertIn("rhobh", [n[0] for n in self.pages["window"]["rhony"]["nav"]])
