@@ -1,5 +1,6 @@
 /* The WWHL guest archive's own look (Dec 30, 2026), written into its pages so no other Extras page carries it. */
 .band.first{padding-top:0}
+.wrap .pad.card{padding-bottom:var(--pad)}
 .find label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 .find>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #say{margin-top:10px}
