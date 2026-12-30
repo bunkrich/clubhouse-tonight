@@ -228,7 +228,7 @@ class TheStyles(unittest.TestCase):
                 part = part.strip()
                 if part.startswith(("from", "to")) or not part:
                     continue
-                self.assertRegex(part, r"^(\.showpg|\.band|\.back|\.hero|\.next|\.nt|\.dt|\.spl|\.blk|\.sh|\.ep|\.tba|\.drawer|details\[open\])", part)
+                self.assertRegex(part, r"^(\.showpg|\.band|\.back|\.hero|\.next|\.nt|\.dt|\.spl|\.blk|\.sh|\.ep|\.tba|\.drawer|\.find|details\[open\])", part)
 
 
 class TheContrast(unittest.TestCase):

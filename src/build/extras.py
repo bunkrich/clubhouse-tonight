@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "extras"))
 import bundle  # noqa: E402  (main's: joins data/extras/ into what each page shows)
 import plan  # noqa: E402  (main's: the planner's math, and the order the franchises are watched in)
+import wwhl_guests  # noqa: E402  (one name per guest, for the WWHL guest archive)
 
 WATCH = "extras/watch/index.html"
 
@@ -46,6 +47,17 @@ REWATCH, REWATCH_CAST, REWATCH_PARTY, REWATCH_TOUR = ("extras/rewatch/rhod/index
 REWATCH_DATA = "extras/data/rewatch-rhod.json"
 
 
+# The WWHL guest archive (Dec 30, 2026): a search over every guest, then one page per year. The past nights are in
+# data/extras/editorial/wwhl-guests.json, and every night since the site began comes from history.json, so the daily build
+# keeps it going. WWHL_LAST is the newest year with a page of its own. Raise it each December, here and in
+# src/checks/output.py; until then a later year's nights are on the search page and in the search.
+WWHL = "extras/wwhl-guests/index.html"
+WWHL_FIRST, WWHL_LAST = 2009, 2027
+WWHL_YEAR = lambda y: f"extras/wwhl-guests/{y}/index.html"
+WWHL_PAGES = [WWHL] + [WWHL_YEAR(y) for y in range(WWHL_LAST, WWHL_FIRST - 1, -1)]
+WWHL_DATA = "extras/data/wwhl-guests.json"
+
+
 def holidays_doc():
     with open(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -54,8 +66,8 @@ def holidays_doc():
 HOLIDAY = lambda page: f"extras/watch/{page}/index.html"
 HOLIDAY_PAGES = [HOLIDAY(h["page"]) for h in holidays_doc()["holidays"] if h["page"]]   # one page per holiday with a page key
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL, REWATCH, REWATCH_CAST, REWATCH_PARTY, REWATCH_TOUR]
-ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js", "confessional.js", "rewatch.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL, REWATCH, REWATCH_CAST, REWATCH_PARTY, REWATCH_TOUR] + WWHL_PAGES
+ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js", "confessional.js", "rewatch.js", "wwhl.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
@@ -449,10 +461,73 @@ def rewatch_data(doc=None):
             "w": [[c["label"], c["from"], c["close"], c["feud"]] for c in doc["web"]["chapters"]]}
 
 
+# ------------------------------------------------------------------------------------------- the WWHL guest archive
+def wwhl_nights(doc=None, arch=None):
+    """Every WWHL episode with its guests, oldest first: [date, [guests], title or ""]. The file's nights, then the site's own
+    archive (history.json) from the day the file stops. A date can have two episodes. A night whose guests the site never
+    learned is left out."""
+    if doc is None:
+        with open(os.path.join(ROOT, "data", "extras", "editorial", "wwhl-guests.json"), encoding="utf-8") as f:
+            doc = json.load(f)
+    if arch is None:
+        with open(os.path.join(ROOT, "history.json"), encoding="utf-8") as f:
+            arch = json.load(f)["wwhl"]
+    mine = [wwhl_guests.night({"id": 0, "airdate": d, "name": n["guests"]}) for d, n in sorted(arch.items()) if d >= doc["before"] and n.get("guests")]
+    return doc["nights"] + mine
+
+
+def wwhl_visits(nights):
+    """{guest: [the nights they were on, oldest first]}, the most visits first (then by name). Two episodes on one date are one night."""
+    by = {}
+    for d, guests, _t in nights:
+        for g in guests:
+            if d not in by.setdefault(g, []):
+                by[g].append(d)
+    return dict(sorted(by.items(), key=lambda x: (-len(x[1]), x[0])))
+
+
+def wwhl_data(nights=None):
+    """extras/data/wwhl-guests.json, which the search page's script loads on the first search: "g" the guests, most visits
+    first; "n" the episodes, oldest first, as [date, the guests' places in g, a special's title]; "a" the other names a guest
+    has gone by or is often listed under, as {place in g: "name, name"}, so a search for one finds them."""
+    nights = wwhl_nights() if nights is None else nights
+    names = list(wwhl_visits(nights))
+    at = {g: i for i, g in enumerate(names)}
+    also = {at[g]: ", ".join(v) for g, v in wwhl_guests.ONE.items() if g in at}
+    return {"g": names, "n": [[d, [at[g] for g in gs]] + ([t] if t else []) for d, gs, t in nights], "a": dict(sorted(also.items()))}
+
+
+def _guests(names, title):
+    who = " & ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " & " + names[-1]
+    return f"{title}: {who}" if title and who else title or who
+
+
+def wwhl(nights=None):
+    """The guest archive's pages: the search page's numbers, its most frequent guests and latest nights, and each year by month."""
+    nights = wwhl_nights() if nights is None else nights
+    by = wwhl_visits(nights)
+    day = lambda iso: datetime.date.fromisoformat(iso)
+    years = []
+    for y in range(WWHL_LAST, WWHL_FIRST - 1, -1):
+        mine = [n for n in nights if n[0].startswith(f"{y}-")]
+        months = []
+        for m in range(12, 0, -1):
+            rows = [[f"{day(d):%a} {day(d).day}", _guests(g, t)] for d, g, t in reversed(mine) if int(d[5:7]) == m]
+            if rows:
+                months.append([MONTHS[m - 1], rows])
+        seen = wwhl_visits(mine)
+        most = max((len(v) for v in seen.values()), default=0)
+        often = [g for g, v in seen.items() if len(v) == most]   # named only when it is one, two or three guests, not a long tie
+        years.append({"year": y, "episodes": len(mine), "guests": len({g for n in mine for g in n[1]}), "months": months, "often": [_guests(often, ""), most] if most > 2 and len(often) < 4 else None})
+    return {"episodes": N(len(nights)), "guests": N(len(by)), "since": long_date(nights[0][0]), "last": long_date(nights[-1][0]),
+            "top": [[g, len(v), v[0][:4], med_date(v[-1])] for g, v in list(by.items())[:20]],
+            "latest": [[f"{day(d):%a}, {med_date(d)}", _guests(g, t)] for d, g, t in reversed(nights[-10:])], "years": years}
+
+
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
     return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data), "spots": spots(),
-            "holidays": holidays(data, today), "rewatch": rewatch(data),
+            "holidays": holidays(data, today), "rewatch": rewatch(data), "wwhl": wwhl(),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 

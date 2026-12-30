@@ -89,3 +89,14 @@ date,kind,minutes,model,steps,tokens_new,tokens_reread,tokens_written,tokens_out
 2026-12-27,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahEb8kyMdFyVFkGDhgo,not measured: this session's transcript was not found
 2026-12-28,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahFDVnoGfj1Gg4rqxHx,not measured: this session's transcript was not found
 2026-12-29,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahDxhWmusZEcAhgHxD3,not measured: this session's transcript was not found
+2026-12-25,build,,claude-opus-5-5,,5254540,58995520,1406014,599682,30.9142,,https://claude.ai/code/session_01RsSahEYEtGooqwgtYmjL6c,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-26,build,,claude-opus-5-5,,164,14292214,180565,40729,5.1206,,https://claude.ai/code/session_01RsSahGNNcjAkW4tMajktVZ,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-26,build,,claude-opus-5-5,,1499766,34751990,527872,192936,14.6602,,https://claude.ai/code/session_01RsSahEb7mVATFDC2FptpsP,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-26,build,,claude-opus-5-5,,169,13812215,188508,34181,4.9575,,https://claude.ai/code/session_01RsSahGj1M3YQHGUj7e3xgj,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-26,build,,claude-opus-5-5,,157758,23556516,869190,68495,12.9889,,https://claude.ai/code/session_01RsSahFmnzKaUhRozt5f6oZ,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-26,build,,claude-opus-5-5,,12610,12946725,221130,42846,5.2108,,https://claude.ai/code/session_01RsSahGRTAM8zKgK8AHHLC3,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-28,build,,claude-opus-5-6,,509917,112545091,1813053,438019,45.7083,,https://claude.ai/code/session_01RsSahG62MTYf9N8NFZrwnb,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-29,build,,claude-opus-5-6,,105,6191456,255338,21383,3.7120,,https://claude.ai/code/session_01RsSahFhfhVqeFCLqC3UTHH,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-30,build,,claude-opus-5-6,,420054,9120321,457667,64537,6.6195,,https://claude.ai/code/session_01RsSahE745611EnWjf7P3Mr,"whole-session totals as read on 2026-12-30; steps, minutes and per-model split not in the record"
+2026-12-28,build,,,,,,,,,,https://claude.ai/code/session_01RsSahGc62MTYf9N8NFZrwnb,not measured: the commit's session link has a typo (one letter too many); the same day's session_01RsSahG62MTYf9N8NFZrwnb row covers that work
+2026-12-30,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahHF94uaYnuDgemvdU9,not measured: this session's transcript was not found

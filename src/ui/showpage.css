@@ -119,5 +119,10 @@ details[open]>summary .plus{transform:rotate(45deg)}
 
 /* the other shows' pages */
 .showpg .more h2.sec{font-size:22px;letter-spacing:-.03em;line-height:1.15}
+
+/* WWHL: the break it is on, under the answer line, and the search of the guest archive (Dec 30, 2026) */
+.showpg .top .note.brk{font-size:15px;color:var(--ink)}
+.find label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.find>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 /* a season with no date yet (Dec 30, 2026): the first line of "What We Know" and of "Past Premieres" starts at the card's padding */
 .blk>.pad>[data-facts=item]:first-child>p:first-child,.blk>.pad>.kv:first-child{margin-top:0}

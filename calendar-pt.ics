@@ -31,24 +31,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:below-deck-20261221-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
-DTSTART;TZID=America/Los_Angeles:20261221T200000
-DTEND;TZID=America/Los_Angeles:20261221T210000
-SUMMARY:Below Deck · S13 E11 · New Sheriff On Deck
-DESCRIPTION:Below Deck · S13 E11 · New Sheriff On Deck\n\nCaptain Kerry k
- eeps an eye on Chef Moe as the galley heats up\, a heartbroken stew stirs 
- tension on the interior\, and a leadership shake-up causes trouble from da
- y one.\n\nOn Peacock Tue\, Dec 22 at 3:00 AM PT.\nWatch: https://www.peaco
- cktv.com/watch-online/tv/below-deck/7650158968969233112/seasons/13/episode
- s/new-sheriff-on-deck-episode-11/79171d72-e8b3-3944-a2ac-ff0146844a10\n\nF
- ull schedule: https://clubhousetonight.com/below-deck\nClubhouse Tonight 
- · fan-made\, not affiliated with Bravo or Peacock.
-URL:https://clubhousetonight.com/below-deck
-END:VEVENT
-BEGIN:VEVENT
 UID:rhony-20261222-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261222T200000
 DTEND;TZID=America/Los_Angeles:20261222T211500
 SUMMARY:RHONY · S16 E15 · Alpaca Your Bags
@@ -65,7 +49,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20261223-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261223T200000
 DTEND;TZID=America/Los_Angeles:20261223T211500
 SUMMARY:RHOSLC · S7 E15 · Your Energy Is Tragic\, Tragic
@@ -83,7 +67,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:small-town-trouble-texas-20261223-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261223T211500
 DTEND;TZID=America/Los_Angeles:20261223T233000
 SUMMARY:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry / Wi
@@ -102,22 +86,23 @@ URL:https://clubhousetonight.com/small-town-trouble-texas
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20261228-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261228T200000
 DTEND;TZID=America/Los_Angeles:20261228T210000
 SUMMARY:Below Deck · S13 E12 · Baddies On Deck
 DESCRIPTION:Below Deck · S13 E12 · Baddies On Deck\n\nRosa and Kaylee's f
  eud keeps building\, Chef Moe's anxiety spirals as the guests' demands pil
  e up\, and things heat up between Jessenia and Alex.\n\nOn Peacock Tue\, D
- ec 29 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/b
- elow-deck/7650158968969233112/seasons/13\n\nFull schedule: https://clubhou
- setonight.com/below-deck\nClubhouse Tonight · fan-made\, not affiliated w
- ith Bravo or Peacock.
+ ec 29 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/bel
+ ow-deck/7650158968969233112/seasons/13/episodes/baddies-on-deck-episode-12
+ /c8135015-7c0c-3c48-abb5-2e4bd177868b\n\nFull schedule: https://clubhouset
+ onight.com/below-deck\nClubhouse Tonight · fan-made\, not affiliated with
+  Bravo or Peacock.
 URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20261229-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261229T200000
 DTEND;TZID=America/Los_Angeles:20261229T211500
 SUMMARY:RHONY · S16 E16 · Bridge Over Troubled Friendships
@@ -125,15 +110,17 @@ DESCRIPTION:The Real Housewives of New York City · S16 E16 · Bridge Over
  Troubled Friendships\n\nOn the last day in Martha's Vineyard\, Hailey lead
  s a bike ride to a famous bridge\, Jessel reveals potentially damaging inf
  ormation about Daisy\, and Carole takes time to remember her late husband.
- \n\nOn Peacock Wed\, Dec 30 at 3:00 AM PT.\nPeacock: https://www.peacocktv
- .com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400
- 112/seasons/16\n\nFull schedule: https://clubhousetonight.com/rhony\nClubh
- ouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
+ \n\nOn Peacock Wed\, Dec 30 at 3:00 AM PT.\nWatch: https://www.peacocktv.c
+ om/watch-online/tv/the-real-housewives-of-new-york-city/802358310193040011
+ 2/seasons/16/episodes/bridge-over-troubled-friendships-episode-16/4ae3b33c
+ -7c55-31e4-87ed-f30ad852f75a\n\nFull schedule: https://clubhousetonight.co
+ m/rhony\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peac
+ ock.
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20261230-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261230T200000
 DTEND;TZID=America/Los_Angeles:20261230T210000
 SUMMARY:RHOSLC · S7
@@ -147,7 +134,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20261230-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20261230T210000
 DTEND;TZID=America/Los_Angeles:20261230T230000
 SUMMARY:Wife Swap: RH Edition · S2 E2–1 · Mommy Cheerest / Nine Kids An
@@ -164,7 +151,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270103-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270103T200000
 DTEND;TZID=America/Los_Angeles:20270103T210000
 SUMMARY:RHOP · S11 E12 · London Calling
@@ -180,7 +167,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270104-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270104T200000
 DTEND;TZID=America/Los_Angeles:20270104T213000
 SUMMARY:Below Deck · S13 E13 · Grill Or Be Grilled
@@ -195,7 +182,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270105-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T200000
 DTEND;TZID=America/Los_Angeles:20270105T210000
 SUMMARY:RHONY · S16 E17 · Reunion Part 1
@@ -210,7 +197,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20270106-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T200000
 DTEND;TZID=America/Los_Angeles:20270106T211500
 SUMMARY:RHOSLC · S7 E16 · A Prom To Remember
@@ -227,7 +214,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270106-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T211500
 DTEND;TZID=America/Los_Angeles:20270106T221500
 SUMMARY:Wife Swap: RH Edition · S2 E3 · There's No Crying In Trapeze!
@@ -244,7 +231,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-charm-20270107-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270107T200000
 DTEND;TZID=America/Los_Angeles:20270107T213000
 SUMMARY:Southern Charm · S12 E7 · Something Old\, Something New
@@ -260,7 +247,7 @@ URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270110-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270110T200000
 DTEND;TZID=America/Los_Angeles:20270110T213000
 SUMMARY:RHOP · S11 E13 · Cry Me A River Thames
@@ -277,7 +264,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270111-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T200000
 DTEND;TZID=America/Los_Angeles:20270111T210000
 SUMMARY:Below Deck · S13 E14 · Love At First Charter
@@ -293,21 +280,20 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270112-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270112T200000
 DTEND;TZID=America/Los_Angeles:20270112T210000
-SUMMARY:RHONY · S16 · Reunion Part 2
-DESCRIPTION:The Real Housewives of New York City · S16 · Reunion Part 2\n
- \nOn Peacock Wed\, Jan 13 at 3:00 AM PT.\nPeacock: https://www.peacocktv.c
- om/watch-online/tv/the-real-housewives-of-new-york-city/802358310193040011
- 2/seasons/16\nFrom press reports\; Bravo hasn't confirmed it yet.\n\nFull 
- schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan-mad
- e\, not affiliated with Bravo or Peacock.
+SUMMARY:RHONY · S16 E18 · Reunion Part 2
+DESCRIPTION:The Real Housewives of New York City · S16 E18 · Reunion Part
+  2\n\nOn Peacock Wed\, Jan 13 at 3:00 AM PT.\nPeacock: https://www.peacock
+ tv.com/watch-online/tv/the-real-housewives-of-new-york-city/80235831019304
+ 00112/seasons/16\n\nFull schedule: https://clubhousetonight.com/rhony\nClu
+ bhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270113-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270113T210000
 DTEND;TZID=America/Los_Angeles:20270113T220000
 SUMMARY:Wife Swap: RH Edition · S2 E4 · Everything's Running Smoothie
@@ -322,7 +308,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhonj-20270119-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270119T200000
 DTEND;TZID=America/Los_Angeles:20270119T210000
 SUMMARY:RHONJ · S15 premiere
@@ -335,8 +321,22 @@ DESCRIPTION:The Real Housewives of New Jersey · S15 premiere\n\nOn Peacock
 URL:https://clubhousetonight.com/rhonj
 END:VEVENT
 BEGIN:VEVENT
+UID:rhony-20270119-pt@clubhousetonight.com
+DTSTAMP:20261230T110000Z
+DTSTART;TZID=America/Los_Angeles:20270119T211500
+DTEND;TZID=America/Los_Angeles:20270119T221500
+SUMMARY:RHONY · S16 E19 · Reunion Part 3
+DESCRIPTION:The Real Housewives of New York City · S16 E19 · Reunion Part
+  3\n\nOn Peacock Wed\, Jan 20 at 3:00 AM PT.\nPeacock: https://www.peacock
+ tv.com/watch-online/tv/the-real-housewives-of-new-york-city/80235831019304
+ 00112/seasons/16\nFrom press reports\; Bravo hasn't confirmed it yet.\n\nF
+ ull schedule: https://clubhousetonight.com/rhony\nClubhouse Tonight · fan
+ -made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/rhony
+END:VEVENT
+BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270120-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270120T210000
 DTEND;TZID=America/Los_Angeles:20270120T220000
 SUMMARY:Wife Swap: RH Edition · S2 E5 · Ranch Realness
@@ -351,7 +351,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270127-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270127T210000
 DTEND;TZID=America/Los_Angeles:20270127T220000
 SUMMARY:Wife Swap: RH Edition · S2 E6 · 9021-Oh No
@@ -365,22 +365,8 @@ DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E6 · 9021-Oh No
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
-UID:wwhl-20261221-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
-DTSTART;TZID=America/Los_Angeles:20261221T210000
-DTEND;TZID=America/Los_Angeles:20261221T213000
-SUMMARY:WWHL #208 · Kaylee Brown & Alex Wright
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 208\nGuests:
-  Kaylee Brown & Alex Wright\n\nOn Peacock Tue\, Dec 22 at 3:00 AM PT.\nWat
- ch: https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with
- -andy-cohen/8809822949267363112\n\nFull schedule: https://clubhousetonight
- .com/wwhl\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Pe
- acock.
-URL:https://clubhousetonight.com/wwhl
-END:VEVENT
-BEGIN:VEVENT
 UID:wwhl-20270104-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T033000
 DTEND;TZID=America/Los_Angeles:20270105T040000
 SUMMARY:WWHL #1 · Guests TBA · Mon night
@@ -395,7 +381,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270105-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T210000
 DTEND;TZID=America/Los_Angeles:20270105T213000
 SUMMARY:WWHL #2 · Guests TBA
@@ -409,7 +395,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270106-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T221500
 DTEND;TZID=America/Los_Angeles:20270106T224500
 SUMMARY:WWHL #3 · Guests TBA
@@ -423,7 +409,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270107-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270108T033000
 DTEND;TZID=America/Los_Angeles:20270108T040000
 SUMMARY:WWHL #4 · Guests TBA · Thu night
@@ -438,7 +424,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270110-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T033100
 DTEND;TZID=America/Los_Angeles:20270111T040000
 SUMMARY:WWHL #5 · Guests TBA · Sun night
@@ -453,13 +439,27 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270111-pt@clubhousetonight.com
-DTSTAMP:20261229T110000Z
+DTSTAMP:20261230T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T210000
 DTEND;TZID=America/Los_Angeles:20270111T213000
 SUMMARY:WWHL #6 · Guests TBA
 DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 6\nGuests no
  t announced yet. This calendar updates every morning.\n\nOn Peacock Tue\, 
  Jan 12 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/wa
+ tch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule
+ : https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not a
+ ffiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270112-pt@clubhousetonight.com
+DTSTAMP:20261230T110000Z
+DTSTART;TZID=America/Los_Angeles:20270112T210000
+DTEND;TZID=America/Los_Angeles:20270112T213000
+SUMMARY:WWHL #7 · Guests TBA
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 7\nGuests no
+ t announced yet. This calendar updates every morning.\n\nOn Peacock Wed\, 
+ Jan 13 at 3:00 AM PT.\nWatch: https://www.peacocktv.com/watch-online/tv/wa
  tch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule
  : https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not a
  ffiliated with Bravo or Peacock.

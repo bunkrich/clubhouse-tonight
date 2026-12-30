@@ -172,6 +172,8 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
             guides = [(x["abbr"], x["key"]) for x in json.load(f)["franchises"]]
     except (OSError, ValueError, KeyError):
         guides = []
+    from src.build import extras
+    wwhl_years = range(extras.WWHL_LAST, extras.WWHL_FIRST - 1, -1)   # the WWHL guest archive: a page a year
     try:   # the holiday guides with a page of their own (Dec 26, 2026)
         with open("data/extras/editorial/holidays.json", encoding="utf-8") as f:
             hols = [(x["name"], x["page"]) for x in json.load(f)["holidays"] if x["page"]]
@@ -187,12 +189,13 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Dallas cast, then and now]({SITE}/extras/rewatch/rhod/cast/): who was in which season of The Real Housewives of Dallas, where each Housewife is now with a dated source, fun facts and the Dallas dictionary
 - [Dallas watch party kit]({SITE}/extras/rewatch/rhod/party/): Real Housewives of Dallas bingo, a reunion ballot and the quiz "Which Dallas Housewife are you?"
 - [Dallas in a day]({SITE}/extras/rewatch/rhod/tour/): six public places from The Real Housewives of Dallas to visit in one day, in driving order
+- [WWHL guest archive]({SITE}/extras/wwhl-guests/): every Watch What Happens Live guest since July 2009, searchable by name
 - [Confessional]({SITE}/extras/confessional/): a webcam booth that turns a 20-second rant into a reality-show confessional, made and kept in the browser
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
 - [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
-""" + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}
