@@ -70,7 +70,7 @@ function hub(o) {
       tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
       tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
-      tool("/extras/rewatch/", '<i class="ic" style="--i:13"></i>', `${o.rewatch.length} ${o.rewatch.length === 1 ? "city" : "cities"} · ${o.rewatch.reduce((a, R) => a + R.episodes.length, 0).toLocaleString("en-US")} episodes`, "Rewatch guides", "Tick off every episode with spoilers hidden, answer the trivia, earn season badges, then play bingo and take the quiz.", "Start a rewatch →") +
+      tool("/extras/rewatch/", '<i class="ic" style="--i:13"></i>', `${o.rewatch.length} ${o.rewatch.length === 1 ? "show" : "shows"} · ${o.rewatch.reduce((a, R) => a + R.episodes.length, 0).toLocaleString("en-US")} episodes`, "Rewatch guides", "Tick off every episode with spoilers hidden, answer the trivia, earn season badges, then play bingo and take the quiz.", "Start a rewatch →") +
       tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
@@ -315,7 +315,11 @@ const SE = e => `S${e.s} E${e.e}`;
 const rwShell = (o, R, slug, title, desc) => Object.assign(shell(o.build, "rewatch", { slug, title, desc }), { build: o.build, key: R.key, city: tx(R.city), show: tx(R.show), years: R.years, base: R.base,
   lit: cv(R.key) + `;--mesh1:${col(R.key)[0]};--mesh2:${col(R.key)[1]}` });
 const rwTile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-const rwFix = (R, s) => R.fixes.filter(f => s == null || +f.label.slice(1, f.label.indexOf(" ")) === s).map(f => `${f.label} is dated ${esc(f.aired_fmt)}: ${tx(f.why)}`).join(" ");
+const rwFix = (R, s) => {   // episodes that share one correction share one sentence
+  const by = new Map();
+  R.fixes.filter(f => s == null || +f.label.slice(1, f.label.indexOf(" ")) === s).forEach(f => { const k = f.aired_fmt + "|" + f.why; by.set(k, (by.get(k) || []).concat(f)); });
+  return [...by.values()].map(g => `${g.map(f => f.label).join(", ").replace(/, ([^,]*)$/, " and $1")} ${g.length > 1 ? "are" : "is"} dated ${esc(g[0].aired_fmt)}: ${tx(g[0].why)}`).join(" ");
+};
 const epLinks = ls => ls.map(l => `<a href="${l.href}">${l.label}</a>`).join(", ");
 function rwMore(R) {
   const card = (href, k, h, p, go) => `<a class="tool card" href="${href}"><span class="k">${k}</span><h3>${h}</h3><p>${p}</p><span class="go">${go}</span></a>`;
