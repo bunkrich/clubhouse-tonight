@@ -168,8 +168,9 @@ class ThisRepo(unittest.TestCase):
         }
         seen = set()
         for path in logcheck.APPEND_ONLY:
-            commits = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%h", "origin/main", "--", path],
+            commits = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%H", "origin/main", "--", path],
                                      cwd=ROOT, capture_output=True, text=True).stdout.split()
+            commits = [c[:7] for c in commits]   # always 7, as in known: git's own short form (%h) grew to 8 once the repo was big enough
             prev = None
             for c in commits:
                 r = subprocess.run(["git", "show", f"{c}:{path}"], cwd=ROOT, capture_output=True, text=True)
