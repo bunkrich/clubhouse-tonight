@@ -247,6 +247,7 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - Long lists show the newest few; the rest sit in a drawer whose rows are the same tiles.
 - **A list never repeats the next-up card.**
 - Quick Answers are folds in one card, under a plain heading.
+- **Where It Stands** (D-56): five steps in a row (Renewed, Filming, Filmed, Trailer, Date), each a 4 px line over its word, lit in the show's colour as far as the season has got. Then the newest report with its tag and source. **Our guess** sits in a dashed box (the look of a night Bravo has not listed) with a neutral pill, so it never looks like a fact.
 
 ### 4.8 Extras
 - The hub and guides use the editorial hero: a big headline with one pink-to-violet word, left-aligned like every other page top (D-40).
