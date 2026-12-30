@@ -448,7 +448,7 @@ function rewatchTour(o, R) {
 }
 function rewatchIndex(o) {
   const X = o.rewatch_index, eps = X.reduce((a, x) => a + x.episodes, 0);
-  const cards = X.map(x => `<li><a class="tool card rwic" href="/extras/rewatch/${x.key}/" data-rw="${x.key}" data-n="${x.episodes}" style="${cv(x.key)}">${badge(x.key)}<span class="k">${x.seasons} ${x.seasons === 1 ? "season" : "seasons"} · ${x.episodes} episodes · ${x.years}</span><h3>${tx(x.city)}</h3><p>${tx(x.card)}</p><span class="rwbar" aria-hidden="true"><i></i></span><span class="go">Start the rewatch →</span></a></li>`).join("");
+  const cards = X.map(x => `<li><a class="tool card rwic" href="/extras/rewatch/${x.key}/" data-rw="${x.key}" data-n="${x.episodes}" style="${cv(x.key)}">${badge(x.key)}<span class="k">${x.seasons} ${x.seasons === 1 ? "season" : "seasons"} · ${x.episodes} episodes · ${x.years}</span><h3>${tx(x.city === "D.C." ? "Washington, DC" : x.city)}</h3><p>${tx(x.card)}</p><span class="rwbar" aria-hidden="true"><i></i></span><span class="go">Start the rewatch →</span></a></li>`).join("");
   return page.fill(tpl("rewatch-index.html"), Object.assign(shell(o.build, "rewatch", { slug: "extras/rewatch/", title: "Real Housewives Rewatch Guides: Every Episode, Every City",
     desc: `Season-by-season rewatch checklists for ${X.length} Real Housewives franchises, ${eps.toLocaleString("en-US")} episodes: notes, trivia, badges, trip passports and a spoiler shield.` }), {
     build: o.build, n: X.length, eps: eps.toLocaleString("en-US"), cards,

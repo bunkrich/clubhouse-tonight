@@ -430,6 +430,7 @@ nav.chips+.tbl{margin-top:14px}
 .rqa .chip.no{text-decoration:line-through}
 .rqr{display:block;margin-top:6px;font-weight:700;color:var(--ink)}.rqr:focus{outline:none}
 .rwbd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rwbd:has(li:nth-child(10)){grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
 .rwbd li{display:grid;justify-items:center;text-align:center;gap:1px;padding:8px 4px;border-radius:12px;border:1px dashed var(--line);color:var(--mute)}
 .rwbd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
 .rwbd b{font-size:12px}.rwbd small{font-size:11px;line-height:1.25}

@@ -196,7 +196,7 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
 - [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
-""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n") if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n" + "".join(f"  - {a}: " + ", ".join(f"[{p.split('/')[-2].replace('-', ' ')}]({SITE}/{p[:-len('index.html')]})" for p in extras.rewatch_pages(k)[1:]) + "\n" for a, k in rewatch)) if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}
