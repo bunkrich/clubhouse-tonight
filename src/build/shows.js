@@ -150,7 +150,7 @@ function show(m, o, srcA) {
   const own = looks.look(m.show).band;
   return page.fill(o.templates.show, Object.assign(head(m, o.build), tops(dress(m.c1, m.c2), own), {
     show: esc(m.show), body: `--mesh1:${dress(m.c1, m.c2)[0]};--mesh2:${dress(m.c1, m.c2)[1]};${vars(m.c1, m.c2)}${own ? `;--bl:${own[0]}%;--bk:${own[1]}%` : ""}`, band: band(icons[m.show] || "tv"),
-    top: `<div class="hero"><h1 class="title" data-fact="h1">${esc(m.show)}</h1>` + (m.name !== m.show ? `<p class="full" data-fact="full">${esc(m.name)}</p>` : "") + "</div>",
+    top: `<div class="hero">${m.name !== m.show ? `<h1 class="title"><span data-fact="h1">${esc(m.show)}</span> <span class="full" data-fact="full">${esc(m.name)}</span></h1>` : `<h1 class="title" data-fact="h1">${esc(m.show)}</h1>`}</div>`,
     /* WWHL only: the break it is on, or goes on this week, with where that is from (audit, Dec 23, 2026) */
     notes: (m.brk ? `<p class="note brk" data-facts="break"><b data-fact="when">${m.brk.on ? "On a break" : "Break coming up"}, ${esc(m.brk.span)}.</b> <span data-fact="text">${esc(m.brk.text)}</span> ${pill(m.brk.st)}${srcA(m.brk.src)}</p>` : "") +
       (m.slot ? `<p class="note" data-fact="slot">${esc(m.slot)}</p>` : "") +

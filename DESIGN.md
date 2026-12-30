@@ -305,7 +305,7 @@ The same footer on every page: three short lines (D-42; the list of links above 
 
 ## 7. Copy
 
-- Short, plain, fan-friendly. Lead with the fan name (RHONY, not "The Real Housewives of New York City") in titles.
+- Short, plain, fan-friendly. Lead with the fan name (RHONY, not "The Real Housewives of New York City") in titles. On a show's page the small line with the full name sits inside the main heading (D-55), so a search engine reads both; it looks the same as before.
 - Synopses in our own words, one or two lines.
 - Numbers and times: `S12 E3`, `8:00 PM ET`, `Fri 6 AM ET`.
 - Section headings have no trailing full stop.
