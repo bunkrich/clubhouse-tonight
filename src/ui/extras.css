@@ -517,6 +517,12 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .tag.key{background:color-mix(in srgb,var(--c1) 22%,transparent);color:var(--ink)}
 .rwnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:var(--gap)}
 .rwnav .p{margin-left:auto}
+.rwom .sec{margin-top:var(--gap2)}
+.rwl .w>b a{text-decoration:none}.rwl .w>b a:hover{text-decoration:underline;text-underline-offset:4px}
+.rwl small .dot{margin-right:6px}
+.rwop{padding:var(--pad);display:grid;gap:14px}.rwop .chip .dot{margin-right:6px}
+.rwop .chip[aria-pressed=false]{opacity:.7;text-decoration:line-through}
+.rwop .rwq{display:flex;align-items:center;gap:10px}.rwop .inp{width:auto}
 .rwix{display:grid;gap:var(--gap)}
 @media (min-width:760px){.rwix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1180px){.rwix{grid-template-columns:repeat(3,minmax(0,1fr))}}

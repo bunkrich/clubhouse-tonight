@@ -25,7 +25,8 @@ s: '<path d="M4 5h16v11H11l-5 4v-4H4z"/>', n: '<path d="M4 20l1-4L16.5 4.5l3 3L8
 q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>',
 h: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
 b: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.8 7 22l5-2.8 5 2.8-1.6-8.2M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>' };
-if (K) {
+var ORDER = d.body.getAttribute("data-order");
+if (K || ORDER) {
 var sprite = d.createElement("div"); sprite.hidden = true;
 sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
 d.body.appendChild(sprite);
@@ -39,7 +40,7 @@ a.querySelector(".rwbar i").style.width = Math.min(100, c / n * 100).toFixed(1) 
 a.querySelector(".go").textContent = c >= n ? "Every episode watched ✓" : c + " of " + n + " watched · keep going →";
 });
 var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
-if (rows.length) season();
+if (rows.length && K) season();
 function season() {
 var S = d.body.getAttribute("data-s"), AIR = d.body.hasAttribute("data-air"), st = state(K), D = null;
 var codeOf = function (li) { return li.id.slice(2); };   // e-s01e04 -> s01e04
@@ -132,6 +133,91 @@ get("/extras/data/rewatch-" + K + "-s" + S + ".json").then(function (data) { D =
 if (K === "rhod" && load("ctRwRhod", null) && !load(SKEY(K), null))
 get("/extras/data/rewatch-rhod.json").then(function (h) { legacy(K, h.c); st = state(K); start(); }, start);
 else start();
+}
+if (ORDER) order();
+function order() {
+var O = load("ctRwOrder", {}), ST = {}; O.off = O.off || [];
+var of = function (k) { return ST[k] || (ST[k] = state(k)); };
+var on = function (k, c) { return of(k).w.indexOf(c) >= 0; };
+var set = function (k, c, yes) {
+var s = ST[k] = state(k), i = s.w.indexOf(c);   // read again first: a guide may be open in another tab
+if (yes && i < 0) s.w.push(c); else if (!yes && i >= 0) s.w.splice(i, 1);
+s.w.sort(); keep(SKEY(k), s);
+};
+var go = ORDER === "hub" ? all : year;
+addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });   // back from a guide: its ticks may have changed
+if (load("ctRwRhod", null) && !load(SKEY("rhod"), null)) get("/extras/data/rewatch-rhod.json").then(function (h) { legacy("rhod", h.c); go(); }, go);
+else go();
+function year() {
+var mine = rows.filter(function (li) {
+var p = li.id.split("-"), t = li.querySelector(".tk"), k = p[0], c = p[1];
+li.hidden = O.off.indexOf(k) >= 0;
+t.type = "button"; t.setAttribute("aria-label", li.querySelector("small").textContent.split(" · ").slice(0, 2).join(" ") + " watched");
+t.addEventListener("click", function () { set(k, c, !on(k, c)); paint(); });
+li.is = function () { return on(k, c); };
+return !li.hidden;
+});
+d.querySelectorAll(".rwom").forEach(function (s) { s.hidden = !s.querySelector(".rwl>li:not([hidden])"); });
+if (mine.length < rows.length) { $("less").hidden = false; $("less").innerHTML = (rows.length - mine.length) + ' episodes left out by <a href="/extras/rewatch/air-order/">your list</a>.'; }
+function paint() {
+var n = 0, first = true;
+mine.forEach(function (li) { var w = li.is(); if (w) n++; li.querySelector(".tk").setAttribute("aria-pressed", w ? "true" : "false"); li.classList.toggle("on", w); li.classList.toggle("nx", !w && first); if (!w) first = false; });
+$("meN").textContent = n + " of " + mine.length + " watched" + (mine.length && n === mine.length ? ". That's the whole year." : "");
+$("meBar").style.width = (mine.length ? n / mine.length * 100 : 0).toFixed(1) + "%";
+}
+paint();
+var at = location.hash && d.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView({ block: "center" });
+}
+function all() {
+get("/extras/data/rewatch-order.json").then(function (D) {
+var E = [], Y = Object.keys(D.y).sort(), PG = {}, cur = null, pk = $("nextA").querySelector(".pk"), a = $("nextT").querySelector("a");
+Y.forEach(function (y) { D.y[y].split(" ").forEach(function (x) { var i = x.indexOf("s"); E.push({ y: y, i: +x.slice(0, i), k: D.k[+x.slice(0, i)], c: x.slice(i) }); }); });
+var mine = function (e) { return O.off.indexOf(e.k) < 0; };
+var save = function () { keep("ctRwOrder", O); paint(); };
+$("opts").hidden = false; $("from").value = O.from && D.y[O.from] ? O.from : Y[0];
+$("from").addEventListener("change", function () { O.from = this.value; save(); });
+$("cities").querySelectorAll("button").forEach(function (b) {
+var k = b.getAttribute("data-k"); b.setAttribute("aria-pressed", O.off.indexOf(k) < 0 ? "true" : "false");
+b.addEventListener("click", function () {
+var i = O.off.indexOf(k); if (i >= 0) O.off.splice(i, 1); else if (O.off.length < D.k.length - 1) O.off.push(k);   // one city always stays
+b.setAttribute("aria-pressed", O.off.indexOf(k) < 0 ? "true" : "false"); save();
+});
+});
+$("nextDone").addEventListener("click", function () { if (cur) { set(cur.k, cur.c, true); paint(); } });
+function show(e) {
+var s = +e.c.slice(1, 3), url = e.y + "/#" + e.k + "-" + e.c;
+a.textContent = D.n[e.i] + ", Season " + s + " Episode " + (+e.c.slice(4)); a.href = url;
+$("nextS").textContent = e.y; $("nextH").innerHTML = ""; pk.hidden = true; $("nextY").href = url; $("nextY").hidden = false;
+(PG[e.y] = PG[e.y] || fetch(e.y + "/").then(function (r) { if (!r.ok) throw new Error(e.y); return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); })).then(function (doc) {
+var li = doc.getElementById(e.k + "-" + e.c); if (cur !== e || !li) return;
+$("me").setAttribute("style", li.getAttribute("style"));   // the card takes that show's colours
+var l = li.querySelector(".w>b>a"); a.textContent = li.querySelector(".w>b").textContent; if (l) a.href = l.getAttribute("href");
+$("nextS").textContent = li.querySelector("small").textContent + ", " + e.y;
+}).catch(function () { delete PG[e.y]; });
+if (!D.g[e.i]) return;
+var nth = E.filter(function (x) { return x.k === e.k && +x.c.slice(1, 3) === s; }).map(function (x) { return x.c; }).sort().indexOf(e.c);
+get("/extras/data/rewatch-" + e.k + "-s" + s + ".json").then(function (f) {
+var x = f.e[nth]; if (cur !== e || !x) return;
+pk.href = x[0]; pk.hidden = false; $("nextH").innerHTML = x[11] ? gi("h", "The setup", esc(x[11])) : "";
+}).catch(function () { /* the title still links to the guide */ });
+}
+function paint() {
+var from = $("from").value, L = E.filter(function (e) { return mine(e) && e.y >= from; }), n = L.filter(function (e) { return on(e.k, e.c); }).length;
+var next = L.filter(function (e) { return !on(e.k, e.c); })[0];
+$("meN").textContent = n.toLocaleString("en-US") + " of " + L.length.toLocaleString("en-US") + " watched" + (from > Y[0] ? " since " + from : "");
+$("meBar").style.width = (L.length ? n / L.length * 100 : 0).toFixed(1) + "%";
+d.querySelectorAll("[data-y]").forEach(function (c) {
+var y = c.getAttribute("data-y"), m = E.filter(function (e) { return e.y === y && mine(e); }), w = m.filter(function (e) { return on(e.k, e.c); }).length;
+c.querySelector(".sn").textContent = !m.length ? "Nothing from your list" : m.length + (m.length === 1 ? " episode" : " episodes") + (w ? " · " + (w === m.length ? "all watched" : w + " watched") : "");
+c.classList.toggle("on", !!w && w === m.length);
+});
+$("nextDone").hidden = !next;
+if (!next) { cur = null; a.textContent = "You're all caught up"; a.href = "/"; $("nextS").textContent = "See what airs next on the schedule."; $("nextH").innerHTML = ""; pk.hidden = true; $("nextY").hidden = true; }
+else if (next !== cur) { cur = next; show(next); }
+}
+paint();
+}).catch(function () { /* the years are in the page already */ });
+}
 }
 var me = $("me");
 if (me && !rows.length && K) hub();

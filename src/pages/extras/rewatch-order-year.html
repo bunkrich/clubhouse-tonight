@@ -1,0 +1,20 @@
+<!-- One year of every city in air order (/extras/rewatch/air-order/<year>/, Dec 30, 2026), written into the page at build.
+     /assets/rewatch.js adds the ticks (each city's own) and hides the cities left out on the hub. Built by airYear(). -->
+{{head}}
+<body class="lit rw" data-order="year">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/air-order/">Air order</a><span aria-hidden="true">›</span><span>{{year}}</span></p>
+<p class="eyebrow">Real Housewives in air order</p><h1 class="title">Housewives <span class="g">of {{year}}</span></h1><p class="lede">{{lede}} Tap an episode's number to tick it off.</p></div>
+<div class="wrap"><div class="card rwme rwsh"><div class="rwp"><p class="k" id="meN">0 of {{n}} watched</p><div class="rwbar" aria-hidden="true"><i id="meBar"></i></div></div><p class="k" id="less" hidden></p></div></div>
+<div class="wrap">{{months}}
+<nav class="rwnav" aria-label="Years">{{nav}}</nav></div>
+<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="/extras/rewatch/air-order/">Every year</a></p>
+<p class="cred">Titles and dates from <a href="https://www.tvmaze.com/">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Two episodes on one night go in the order their shows began. Your ticks stay on this device and are the same ones each city's guide uses.</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/rewatch.js?v={{build}}" defer></script>
+</body>
+</html>

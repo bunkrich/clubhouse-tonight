@@ -57,7 +57,8 @@ def rewatch_data_files(key, doc=None):
     return [f"extras/data/rewatch-{key}.json"] + [f"extras/data/rewatch-{key}-s{s['season']}.json" for s in doc["seasons"]]
 
 
-REWATCH_PAGES = [REWATCH_INDEX] + [p for k in rewatch_keys() for p in rewatch_pages(k)]
+REWATCH_PAGES = [REWATCH_INDEX] + [p for k in rewatch_keys() for p in rewatch_pages(k)] + guides.order_pages()   # the last ones: every city in one list, by air date (Dec 30, 2026)
+ORDER_DATA = "extras/data/rewatch-order.json"
 
 
 # The WWHL guest archive (Dec 30, 2026): a search over every guest, then one page per year. The past nights are in
@@ -546,6 +547,51 @@ def rewatch_index(data):
     return out
 
 
+def _names(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def rewatch_order():
+    """/extras/rewatch/air-order/: every episode of every city in the order it aired. The hub's numbers and its years, and
+    each year's episodes by month. An episode links to its place in its city's guide when that city has one."""
+    eps, have = guides.order(), set(rewatch_keys())
+    city = {f["key"]: "D.C." if f["key"] == "rhodc" else f["short"].replace("New York City", "New York") for f in guides._j(guides.X, "franchises.json")["franchises"]}
+    day = datetime.date.fromisoformat
+    began, years = {}, {}
+    for d, k, e in eps:
+        new = k not in began
+        began.setdefault(k, d)
+        y = years.setdefault(d[:4], {"year": d[:4], "n": 0, "cities": [], "new": [], "months": []})
+        y["n"] += 1
+        if k not in y["cities"]:
+            y["cities"].append(k)
+        if new:
+            y["new"].append(f"{city[k]} ({MONTHS[int(d[5:7]) - 1][:3]} {int(d[8:])})")
+        m = MONTHS[int(d[5:7]) - 1]
+        if not y["months"] or y["months"][-1][0] != m:
+            y["months"].append([m, []])
+        y["months"][-1][1].append({"key": k, "code": code(e["id"]), "title": e["title"], "day": f"{day(d):%a}, {med_date(d)[:-6]}", "s": e["season"], "e": e["number"],
+                                   "reunion": e["type"] == "reunion", "tag": "New city" if new else f"Season {e['season']} starts" if e["number"] == 1 else "",
+                                   "href": f"/extras/rewatch/{k}/season-{e['season']}/#e-{code(e['id'])}" if k in have else ""})
+    ds = sorted({d for d, _k, _e in eps})
+    gap = max(((day(b) - day(a)).days, a, b) for a, b in zip(ds, ds[1:]))
+    busy = max(years.values(), key=lambda y: y["n"])
+    d0, k0, e0 = eps[0]
+    pk = next((x["peacock"] for x in rewatch_doc(k0)["episodes"] if x["id"] == e0["id"]), "") if k0 in have else ""
+    return {"n": N(len(eps)), "since": long_date(d0), "last": long_date(eps[-1][0]), "cities": [[k, city[k]] for k in began], "years": list(years.values()),
+            "gap": [gap[0], med_date(gap[1]), med_date(gap[2])], "busy": [busy["year"], busy["n"], len(busy["cities"])],
+            "first": dict(years[d0[:4]]["months"][0][1][0], date=med_date(d0), year=d0[:4], pk=pk), "city": city}
+
+
+def rewatch_order_data():
+    """extras/data/rewatch-order.json, for the hub's Up next: "k" the franchise keys and "n" their names in the order they
+    began, "g" 1 for one with a guide, and "y" each year's episodes as [place in k, code] run together ("0s01e01")."""
+    x, have = rewatch_order(), set(rewatch_keys())
+    at = {k: i for i, (k, _n) in enumerate(x["cities"])}
+    return {"k": [k for k, _n in x["cities"]], "n": [n for _k, n in x["cities"]], "g": [1 if k in have else 0 for k, _n in x["cities"]],
+            "y": {y["year"]: " ".join(f"{at[e['key']]}{e['code']}" for _m, es in y["months"] for e in es) for y in x["years"]}}
+
+
 # ------------------------------------------------------------------------------------------- the WWHL guest archive
 def wwhl_nights(doc=None, arch=None):
     """Every WWHL episode with its guests, oldest first: [date, [guests], title or ""]. The file's nights, then the site's own
@@ -612,7 +658,7 @@ def wwhl(nights=None):
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
     return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "trips": trips(data), "spots": spots(),
-            "holidays": holidays(data, today), "rewatch": [rewatch(data, k) for k in rewatch_keys()], "rewatch_index": rewatch_index(data), "wwhl": wwhl(),
+            "holidays": holidays(data, today), "rewatch": [rewatch(data, k) for k in rewatch_keys()], "rewatch_index": rewatch_index(data), "rewatch_order": rewatch_order(), "wwhl": wwhl(),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 

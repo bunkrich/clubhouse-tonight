@@ -160,7 +160,9 @@ class Starting(Base):
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
                          + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
                          + ["extras/confessional/index.html"]   # Confessional, the webcam booth (Dec 27, 2026)
-                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)]   # the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)]
+                         + ["extras/rewatch/air-order/index.html"] + [f"extras/rewatch/air-order/{y}/index.html" for y in range(2006, 1 + int(max(r[0] for r in json.loads(read(os.path.join(ROOT, "history.json")))["episodes"] if r[2].startswith("RH"))[:4]))]   # every city by air date (Dec 30, 2026)
+                         # the Dallas rewatch companion (Dec 28, 2026)
                          + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)

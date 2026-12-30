@@ -62,6 +62,7 @@ def build(today=None, build_id=None):
     # friendship web and hooks, and each season's links, WWHL nights, facts and trivia
     for k in v2.rewatch_keys():
         out.update({rel: json.dumps(x, ensure_ascii=False, separators=(",", ":")) for rel, x in v2.rewatch_data(k).items()})
+    out[v2.ORDER_DATA] = json.dumps(v2.rewatch_order_data(), ensure_ascii=False, separators=(",", ":"))   # every city, by air date
     back = sorted(os.path.join("extras", d, f) for d in ("src", "ui") if os.path.isdir(os.path.join(HERE, d)) for f in os.listdir(os.path.join(HERE, d)))
     if back:   # a merge from main brought one of its Extras sources back
         raise SystemExit(f"extras/make.py: {', '.join(back)} is back. v2 builds every Extras page from src/pages/extras/ and src/ui/ "

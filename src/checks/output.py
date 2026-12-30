@@ -1037,7 +1037,7 @@ def _rewatch_pages():
     one page per season, its cast and party pages and, when it has one, its tour, in franchises.json's order."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts", "extras"))
     import rewatch   # a season that starts airing gets its page from here too, before anyone has written it up
-    return ["extras/rewatch/index.html"] + [p for k in rewatch.keys() for p in rewatch.pages(k)]
+    return ["extras/rewatch/index.html"] + [p for k in rewatch.keys() for p in rewatch.pages(k)] + rewatch.order_pages()   # every city in one list, by air date
 
 
 EXTRAS_REWATCH = _rewatch_pages()

@@ -64,7 +64,7 @@ class Drawn(unittest.TestCase):
         from src.build import extras
         real, listed = rewatch.aired, extras.PAGES
         rewatch.aired = lambda k: dict(real(k), **({"rhori-s02e01": ("2027-04-04", "Back to the Bay", "")} if k == KEY else {}))
-        extras.PAGES = listed + ["extras/rewatch/rhori/season-2/index.html"]   # worked out when the module loads, so a real build has it
+        extras.PAGES = sorted(set(listed + ["extras/rewatch/rhori/season-2/index.html", "extras/rewatch/air-order/2027/index.html"]))   # a new season's page and a new year's in the air order; worked out when the module loads, so a real build has it
         try:
             import datetime
             pages = extras.pages("0123456789ab", datetime.date(2027, 4, 5))

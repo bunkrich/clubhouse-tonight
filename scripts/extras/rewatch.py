@@ -84,6 +84,35 @@ def pages(key, doc=None):
             + ([b + "tour/index.html"] if doc.get("tour") else []))
 
 
+def order():
+    """Every Real Housewives episode that has aired, in the order it aired, whatever the city (Brent, Dec 30, 2026):
+    [(date, franchise key, episode)], the list behind /extras/rewatch/air-order/. A franchise with a guide lists exactly
+    the guide's episodes, with its corrected dates; one without lists TVmaze's up to the last night in history.json.
+    Two on one night keep the order their shows began in, and a show's own episodes always stay in episode order."""
+    h = _j(ROOT, "history.json")
+    last = max([r[0] for r in h["episodes"]] + list(h["wwhl"]))
+    out = []
+    for f in _j(X, "franchises.json")["franchises"]:
+        k = f["key"]
+        if k in keys():
+            doc = load(k)
+            fix = {x["id"]: x["aired"] for x in doc["airedFix"]}
+            eps = [dict(doc["tv"][e["id"]], aired=fix.get(e["id"], doc["tv"][e["id"]]["aired"])) for e in doc["episodes"]]
+        else:
+            eps = [e for e in _j(X, "episodes", f"{k}.json")["episodes"] if e["aired"] <= last]
+        out += [(e["aired"], k, e) for e in eps]
+    began = {}
+    for d, k, e in sorted(out, key=lambda x: (x[0], x[2]["id"])):
+        began.setdefault(k, d)
+    return sorted(out, key=lambda x: (x[0], began[x[1]], x[1], x[2]["id"]))
+
+
+def order_pages():
+    """The air order's pages: its hub, then one per year with an episode in it. A new year gets its page by itself."""
+    b = "extras/rewatch/air-order/"
+    return [b + "index.html"] + [f"{b}{y}/index.html" for y in sorted({d[:4] for d, _k, _e in order()})]
+
+
 def due(everything=False):
     """What a person (or the weekly deep dive) still has to write, newest first."""
     out = []

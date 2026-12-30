@@ -405,11 +405,41 @@ function rewatchIndex(o) {
   const cards = X.map(x => `<li><a class="tool card rwic" href="/extras/rewatch/${x.key}/" data-rw="${x.key}" data-n="${x.episodes}" style="${cv(x.key)}">${badge(x.key)}<span class="k">${x.seasons} ${x.seasons === 1 ? "season" : "seasons"} · ${x.episodes} episodes · ${x.years}</span><h3>${tx(x.city === "D.C." ? "Washington, DC" : x.city)}</h3><p>${tx(x.card)}</p><span class="rwbar" aria-hidden="true"><i></i></span><span class="go">Start the rewatch →</span></a></li>`).join("");
   return page.fill(tpl("rewatch-index.html"), Object.assign(shell(o.build, "rewatch", { slug: "extras/rewatch/", title: "Real Housewives Rewatch Guides: Every Episode, Every City",
     desc: `Season-by-season rewatch checklists for ${X.length} Real Housewives franchises, ${eps.toLocaleString("en-US")} episodes: notes, trivia, badges, trip passports and a spoiler shield.` }), {
-    build: o.build, n: X.length, eps: eps.toLocaleString("en-US"), cards,
+    build: o.build, n: X.length, eps: eps.toLocaleString("en-US"), cards, air_n: o.rewatch_order.n,
+  }));
+}
+/* Every city's episodes in the order they aired (Brent, Dec 30, 2026): /extras/rewatch/air-order/ and a page per year. */
+const AO = "/extras/rewatch/air-order/";
+const andList = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+function airOrder(o) {
+  const X = o.rewatch_order, f = X.first, Y = X.years;
+  return page.fill(tpl("rewatch-order.html"), Object.assign(shell(o.build, "rewatch", { slug: AO.slice(1), title: "Real Housewives in Air Order: Every Episode by Date",
+    desc: `All ${X.n} Real Housewives episodes from ${X.cities.length} casts in the order they aired since ${X.since}: pick your cities, tick them off and see what's next.` }), {
+    build: o.build, n: X.n, cities_n: X.cities.length, since: tx(X.since), last: tx(X.last), play: PLAY,
+    first_href: f.href || `${AO}${f.year}/#${f.key}-${f.code}`, first_cv: cv(f.key), first_title: tx(f.title), first_line: `${tx(X.city[f.key])} · S${f.s} E${f.e} · ${f.date}`, first_pk: f.pk ? `href="${esc(f.pk)}"` : "hidden",
+    cities: X.cities.map(c => `<button class="chip" type="button" aria-pressed="true" data-k="${c[0]}">${dot(c[0])}${tx(c[1])}</button>`).join(""),
+    from: Y.map(y => `<option>${y.year}</option>`).join(""),
+    tiles: rwTile("Episodes", X.n, `${X.cities.length} casts, reunions included`) + rwTile("Years", Y.length, `${Y[0].year} to ${Y[Y.length - 1].year}`) +
+      rwTile("Busiest year", X.busy[0], `${X.busy[1]} episodes, ${X.busy[2]} casts`) + rwTile("Longest wait", `${X.gap[0]} days`, `${X.gap[1]} to ${X.gap[2]}`),
+    years: Y.map(y => `<li><a class="card rwsc" href="${AO}${y.year}/" data-y="${y.year}"><span class="em" aria-hidden="true">’${y.year.slice(2)}</span><span><b>${y.year}</b><span class="sn">${y.n} episodes</span>` +
+      `<small>${tx(y.cities.map(k => X.city[k]).join(", "))}</small>${y.new.length ? `<small>New: ${tx(andList(y.new))}</small>` : ""}</span><span class="go" aria-hidden="true">→</span></a></li>`).join(""),
+  }));
+}
+function airYear(o, Y, i) {
+  const X = o.rewatch_order, prev = X.years[i - 1], next = X.years[i + 1];
+  const row = e => `<li id="${e.key}-${e.code}" style="${cv(e.key)}"><button class="tk">${e.reunion ? "R" : ""}${e.e}</button><div class="w"><b>${e.href ? `<a href="${e.href}">${tx(e.title)}</a>` : tx(e.title)}</b>` +
+    `${e.tag ? ` <span class="tag key">${e.tag}</span>` : e.reunion ? ' <span class="tag">Reunion</span>' : ""}<small>${dot(e.key).replace(/ style="[^"]*"/, "")}${tx(X.city[e.key])} · S${e.s} E${e.e} · ${e.day}</small></div></li>`;
+  return page.fill(tpl("rewatch-order-year.html"), Object.assign(shell(o.build, "rewatch", { slug: `${AO.slice(1)}${Y.year}/`, title: `Real Housewives ${Y.year}: Every Episode in Air Order`,
+    desc: `Every Real Housewives episode of ${Y.year} in the order it aired: ${Y.n} episodes from ${Y.cities.length === 1 ? "one cast" : `${Y.cities.length} casts`}, with dates and a checklist.` }), {
+    build: o.build, year: Y.year, n: Y.n,
+    lede: `${Y.n} episodes from ${tx(andList(Y.cities.map(k => X.city[k])))}, in the order they aired.${Y.new.length ? ` New that year: ${tx(andList(Y.new))}.` : ""}`,
+    months: Y.months.map(m => `<section class="rwom"><h2 class="sec">${m[0]}</h2><div class="card rwlc"><ol class="rwl">${m[1].map(row).join("")}</ol></div></section>`).join(""),
+    nav: (prev ? `<a class="btn" href="${AO}${prev.year}/">← ${prev.year}</a>` : "") + (next ? `<a class="btn p" href="${AO}${next.year}/">${next.year} →</a>` : ""),
   }));
 }
 function rewatchAll(o) {
-  const out = { "extras/rewatch/index.html": rewatchIndex(o) };
+  const out = { "extras/rewatch/index.html": rewatchIndex(o), "extras/rewatch/air-order/index.html": airOrder(o) };
+  o.rewatch_order.years.forEach((Y, i) => { out[`extras/rewatch/air-order/${Y.year}/index.html`] = airYear(o, Y, i); });
   o.rewatch.forEach(R => {
     const b = R.base.slice(1);
     out[b + "index.html"] = rewatch(o, R);

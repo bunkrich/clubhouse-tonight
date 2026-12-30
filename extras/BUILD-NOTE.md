@@ -1,5 +1,11 @@
 # Clubhouse Extras build note
 
+## 2026-12-30 · Air order: every city in one list
+- **Asked:** Brent (Dec 30): "Since you have the premiere dates of every episode, you should be able to order the episodes in order that they aired if you want to watch them that way too."
+- **Shipped:** `/extras/rewatch/air-order/` and a page per year (2006 to now), every episode of every franchise by the date it first aired. Up next works across every cast, a visitor can leave cities out or start from a later year, and a tick is the same tick the city's guide keeps.
+- **Data:** `scripts/extras/rewatch.py` `order()`; nothing is written by hand. A franchise with a guide lists the guide's episodes, corrected dates included. One without lists TVmaze's up to the last night in `history.json`. A new year gets its page by itself. `extras/data/rewatch-order.json` (about 5,500 bytes compressed) is what the hub's script reads.
+- **Held by:** `tests/test_air_order.py`.
+
 ## 2026-12-30 · The RHOBH Season 1 guide moves into the Beverly Hills rewatch guide
 - **Asked:** Brent (Dec 30): "you can remove that one season one Beverly Hills page".
 - **Shipped:** `/extras/episodes/rhobh/season-1/` is gone and answers with a 301 to `/extras/rewatch/rhobh/season-1/`, which carries what it had: the drama in full, the fun facts, the honesty tags, who else is on screen, when it was filmed and a source per place. The menu's "Season 1 episodes" is now "Rewatch guides" (`/extras/rewatch/`), and an iconic moment's link opens the episode in its rewatch guide once that show has one.
