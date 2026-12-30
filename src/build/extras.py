@@ -507,7 +507,8 @@ def rewatch_data(key="rhod", doc=None):
     and where the globe starts. extras/data/rewatch-<key>-s<N>.json, for a season page, per episode in the page's
     order: [peacock, podcast or "", viewers in millions or null, WWHL guests or "", WWHL link or "", place keys,
     viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
-    moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or ""].
+    moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or "", the cast blogs as [who, link], and what was said afterwards
+    as [who, words, link, outlet]].
     Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc(key)
     rank = rewatch_rank(doc)
@@ -526,7 +527,8 @@ def rewatch_data(key="rhod", doc=None):
         out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"e": [
             [e["peacock"], e.get("podcast", ""), e.get("viewersM"), e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
              rank[i], facts(e), [e["recap"], outlet(e["recap"])] if e.get("recap") else 0, "; ".join(e.get("with", [])), e.get("watch", ""),
-             e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", "")] for i, e in mine]}
+             e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", ""),
+             [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])]] for i, e in mine]}
     return out
 
 

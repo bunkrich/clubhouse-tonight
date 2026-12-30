@@ -21,6 +21,7 @@ var lbl = function (c, r) { var s = +c.slice(1, 3), e = +c.slice(4); return "S" 
 var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
 w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>',
+s: '<path d="M4 5h16v11H11l-5 4v-4H4z"/>', n: '<path d="M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3"/>',
 q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>',
 h: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
 b: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.8 7 22l5-2.8 5 2.8-1.6-8.2M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>' };
@@ -110,7 +111,9 @@ var k = [e[2] != null ? e[2] + "M viewers" + (e[6] ? ", " + esc(e[6]) : "") : ""
 if (e[3]) k.push('WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>");
 h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
 var more = (e[11] ? gi("h", "The setup", esc(e[11])) : "") + (e[7].length ? gi("f", "Fun fact", fact(e[7][0])) : "") +
-(e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
+(e[10] ? gi("w", "Watch for", esc(e[10])) : "") +
+e[15].map(function (q) { return gi("s", esc(q[0]), esc(q[1]) + ' <a href="' + esc(q[2]) + '">' + esc(q[3]) + " ↗</a>"); }).join("") +
+(e[14].length ? gi("n", "Cast blogs from the time", e[14].map(function (b) { return '<a href="' + esc(b[1]) + '">' + esc(b[0]) + " ↗</a>"; }).join(", ")) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
 (e[13] || e[7].length > 1 ? '<details class="rwtg rwdr"><summary>' + (e[13] ? "The drama, in full" : "More fun facts") + CV + "</summary>" + (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join("") + "</details>" : "");
 if (more || e[12]) h += '<div class="rwx">' + more + (e[12] ? '<div class="gx gx-q" id="q' + i + '"></div>' : "") + "</div>";
 x.innerHTML = h;

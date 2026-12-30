@@ -383,7 +383,7 @@ def validate(data_dir=None):
             f = e.get("fact")
             if e.get("more") and not f:
                 errs.append(f"{rrel}: {e['id']}: its first fun fact goes in fact, the others in more")
-            for g in e.get("more", []):
+            for g in e.get("more", []) + e.get("said", []):
                 if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
                     errs.append(f"{rrel}: {e['id']}: a fact says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
             if f and OUTLETS.get(f["url"].split("/")[2]) != f["by"]:
