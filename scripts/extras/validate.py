@@ -378,6 +378,24 @@ def validate(data_dir=None):
                 errs.append(f"{rrel}: web {c['label']}: {' and '.join(sorted(pair))} are both close and feuding")
         if len(set(rdoc["bingo"])) != len(rdoc["bingo"]) or len(rdoc["bingo"]) < 24:
             errs.append(f"{rrel}: bingo needs at least 24 squares, none listed twice")
+        # Nothing a guide says rests on one of Bravo's own pages: no AI run opens bravotv.com (docs/v2/PLAN.md hard rule 3,
+        # D-04; Brent, Dec 30, 2026). A cast blog may be linked ("blogs"), and so may a tour stop's page: links, not sources.
+        def bravo(at, url):
+            if url and re.search(r"(^|[/.])bravotv\.com(/|$)", url):
+                errs.append(f"{rrel}: {at}: {url} is Bravo's own page, and no AI run may read it. Use another source, or leave the fact out")
+        for e in rdoc["episodes"]:
+            for g in [e.get("fact") or {}] + e.get("more", []) + e.get("said", []):
+                bravo(e["id"], g.get("url"))
+            bravo(e["id"] + " recap", e.get("recap"))
+        for pl in rdoc["places"]:
+            bravo("place " + pl["key"], (pl.get("src") or {}).get("url"))
+        for x in rdoc["now"]:
+            bravo("now " + x["name"], x["source"]["url"])
+        for x in rdoc["sources"]:
+            bravo("sources", x["url"])
+        for f in rdoc["airedFix"]:
+            for x in f["sources"]:
+                bravo("airedFix " + f["id"], x["url"])
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
             f = e.get("fact")

@@ -19,10 +19,6 @@
    "why": "TVmaze lists Dec 31, 2020, the night Bravo aired the premiere early as a sneak peek. The official premiere was Tuesday, Jan 5, 2021.",
    "sources": [
     {
-     "label": "Bravo",
-     "url": "https://www.bravotv.com/the-daily-dish/the-real-housewives-of-dallas-season-5-taglines-early-premiere"
-    },
-    {
      "label": "Wikipedia",
      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas_season_5"
     }
@@ -496,11 +492,6 @@
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/face-to-two-face-episode-3/28429267-3ca6-30f5-a547-01419caf73e2",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-stephanie-hollman/id1358187962?i=1000405928254",
-   "fact": {
-    "text": "When Jeremy asked D'Andra's dad for her hand, he answered: \"If you can afford her fancy taste in food and wine!\" D'Andra shared it in her Bravo blog.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/dandra-simmons/dandra-my-new-hashtag-is-sexytime",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-3-everyone-makes-up-nobody-fights/",
    "hook": "Brandi and Stephanie finally sit down to talk. Then it's Stephanie's Halloween party.",
    "trivia": {
@@ -511,7 +502,13 @@
      "Late"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "D'Andra Simmons",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/dandra-simmons/dandra-my-new-hashtag-is-sexytime"
+    }
+   ]
   },
   {
    "id": "rhod-s02e04",
@@ -522,11 +519,10 @@
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/by-invitation-only-episode-4/f6b6d680-2571-32bb-8803-631162049976",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-heidi-dillon-guests-on/id1358187962?i=1000405928263",
    "fact": {
-    "text": "After the prank call, Heidi hired an outside consultant to try to trace it and make sure her family was safe, LeeAnne wrote in her Bravo blog.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/leeanne-locken/leeanne-always-a-bull-never-a-bully",
-    "by": "Bravo"
+    "text": "The D Magazine recap starts with the week's gas panic, then Kameron's dinner with Cary, where her Birkin gets its own raincoat.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-4-theres-no-gasoline-but-there-are-birkin-raincoats-praise-be/",
+    "by": "D Magazine"
    },
-   "recap": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-4-theres-no-gasoline-but-there-are-birkin-raincoats-praise-be/",
    "hook": "An invitation to Memphis gets handed out, and Kameron is right there to see it.",
    "trivia": {
     "q": "Which city is the invite for?",
@@ -536,7 +532,13 @@
      "Memphis"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "LeeAnne Locken",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/leeanne-locken/leeanne-always-a-bull-never-a-bully"
+    }
+   ]
   },
   {
    "id": "rhod-s02e05",
@@ -583,11 +585,6 @@
    "viewersM": 0.85,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/dont-cry-over-spilled-tea-episode-6/bd16a771-87d7-310a-907e-f26175c4f716",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dont-cry-over-spilled/id1358187962?i=1000405928272",
-   "fact": {
-    "text": "For the record, Brandi says it takes her about 15 minutes with no traffic to get to Highland Park, and three minutes to reach a Dallas ZIP code.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-i-called-kameron-a-bitch-because",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-recap-episode-6/",
    "hook": "LeeAnne has a surprise planned at the State Fair. D'Andra is serving tea.",
    "trivia": {
@@ -598,7 +595,13 @@
      "A gavel"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "Brandi Redmond",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-i-called-kameron-a-bitch-because"
+    }
+   ]
   },
   {
    "id": "rhod-s02e07",
@@ -630,11 +633,6 @@
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/a-mouthful-in-mexico-episode-8/918087a4-3080-341e-8ea5-685c18e4729e",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-dandra-simmons-guests/id1358187962?i=1000405928265",
-   "fact": {
-    "text": "Brandi says she brought Sexual Chocolate to Mexico just for a laugh, and had no idea Kameron would be mortified.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-this-made-me-doubt-cary-for-the",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-ep-8-schrip-clubs-and-cocktuhls/",
    "watch": "The novelty Brandi slips into D'Andra's bag.",
    "hook": "Playa del Carmen, a boat day, and a dinner in a cave.",
@@ -646,7 +644,13 @@
      "At the airport"
     ],
     "c": 1
-   }
+   },
+   "blogs": [
+    {
+     "who": "Brandi Redmond",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-this-made-me-doubt-cary-for-the"
+    }
+   ]
   },
   {
    "id": "rhod-s02e09",
@@ -658,11 +662,6 @@
    "viewersM": 0.81,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/youve-yacht-to-be-kidding-episode-9/bfcd04ba-5ce8-38f9-9051-a45244785d98",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-youve-yacht-to-be/id1358187962?i=1000405928247",
-   "fact": {
-    "text": "LeeAnne says the tequila bar night is why she renamed \"tequila\" to \"TO-KILL-YA\".",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/leeanne-locken/leeanne-why-am-i-the-only-bad-person-in",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-episode-9-recap-season-2/",
    "hook": "A room key goes missing, and the group heads out on a yacht.",
    "trivia": {
@@ -673,7 +672,13 @@
      "A room key"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "LeeAnne Locken",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/leeanne-locken/leeanne-why-am-i-the-only-bad-person-in"
+    }
+   ]
   },
   {
    "id": "rhod-s02e10",
@@ -683,11 +688,6 @@
    "viewersM": 0.8,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/dont-cry-over-shattered-glass-episode-10/c6e6d21f-8fe4-30c9-a8a8-ac58f145c3af",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-leeanne-locken-guests/id1358187962?i=1000405928270",
-   "fact": {
-    "text": "Cary worked for Mark for five years before they started dating, and she first went on his couples' trips as the nanny for his two kids, she wrote in her Bravo blog.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/cary-deuber/cary-leeanne-is-trying-to-destroy-me",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-ep-10-this-is-why-you-have-plastic/",
    "hook": "Brandi throws a holiday party. Everyone's coming.",
    "trivia": {
@@ -698,7 +698,13 @@
      "Stephanie's"
     ],
     "c": 1
-   }
+   },
+   "blogs": [
+    {
+     "who": "Cary Deuber",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/cary-deuber/cary-leeanne-is-trying-to-destroy-me"
+    }
+   ]
   },
   {
    "id": "rhod-s02e11",
@@ -795,11 +801,6 @@
    "viewersM": 0.89,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/2/episodes/reunion-part-2-episode-14/e24dfd97-ee4b-3970-acd4-8b3df53f175c",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-2-reunion-part-2-e-14/id1358187962?i=1000405928268",
-   "fact": {
-    "text": "Brandi moved through 13 different schools growing up, and says laughter was how she got through it.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-i-owe-leeanne-an-apology",
-    "by": "Bravo"
-   },
    "hook": "Reunion part two: the marriage rumors and the guest list.",
    "trivia": {
     "q": "Whose wedding guest list comes up?",
@@ -809,7 +810,13 @@
      "Brandi's"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Brandi Redmond",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-i-owe-leeanne-an-apology"
+    }
+   ]
   },
   {
    "id": "rhod-s03e01",
@@ -819,11 +826,6 @@
    "viewersM": 0.76,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/your-amygdala-is-showing-episode-1/8be0749a-973d-33aa-9c70-ed15989af56b",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-your-amygdala-is/id1358187962?i=1000417907466",
-   "fact": {
-    "text": "At the end of 2017 Mama Dee handed D'Andra the keys to the business the two had built together over two decades, D'Andra wrote in her Bravo blog.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/dandra-simmons/dandra-simmons-shocked-by-what-mama-dee",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/08/real-housewives-of-dallas-season-3-episode-1-recap/",
    "hook": "Season 3 opens with a new baby, a new excuse and a new address.",
    "trivia": {
@@ -834,7 +836,13 @@
      "LeeAnne"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "D'Andra Simmons",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/dandra-simmons/dandra-simmons-shocked-by-what-mama-dee"
+    }
+   ]
   },
   {
    "id": "rhod-s03e02",
@@ -895,11 +903,6 @@
    "viewersM": 0.74,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/god-save-the-queen-bitch-episode-4/91501685-c6b7-3e0a-bb63-41022fe25c5c",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-god-save-the-queen-b-e/id1358187962?i=1000419207330",
-   "fact": {
-    "text": "Kameron, one of the pageant judges, says she actually voted for LeeAnne: \"Her rapping was beyond hilarious.\"",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/kameron-westcott/kameron-in-beaver-creek-i-felt-alone",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/09/the-real-housewives-of-dallas-season-three-episode-four-recap/",
    "hook": "Snowmobiles, and a pageant to decide who's \"Queen\".",
    "trivia": {
@@ -910,7 +913,13 @@
      "Queen"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "Kameron Westcott",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/kameron-westcott/kameron-in-beaver-creek-i-felt-alone"
+    }
+   ]
   },
   {
    "id": "rhod-s03e05",
@@ -1010,11 +1019,6 @@
    "viewersM": 0.65,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/off-the-leash-episode-8/31decf2e-15df-36fa-8486-ad48a01fa33f",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-off-the-leash-e-8/id1358187962?i=1000421057138",
-   "fact": {
-    "text": "The smash-it-up scene was filmed at the Anger Room, a Dallas rage room created by Donna Alexander, LeeAnne wrote in her Bravo blog.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-listening-to-dandra-say",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-eight/",
    "hook": "LeeAnne and D'Andra try to clear the air.",
    "trivia": {
@@ -1025,7 +1029,13 @@
      "Travis"
     ],
     "c": 1
-   }
+   },
+   "blogs": [
+    {
+     "who": "LeeAnne Locken",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-listening-to-dandra-say"
+    }
+   ]
   },
   {
    "id": "rhod-s03e09",
@@ -1035,11 +1045,6 @@
    "viewersM": 0.68,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/80s-ladies-episode-9/bdf33dc5-0576-3b47-b047-8e37c10fd483",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-80s-ladies-e-9/id1358187962?i=1000421563053",
-   "fact": {
-    "text": "The Black Tie kick-off party ran from 6:30 to 8:30 PM. LeeAnne points out that Brandi and D'Andra walked in at 9:30, an hour after it ended.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-brandi-and-dandra-are",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-nine-recap/",
    "hook": "A charity night with an '80s look. The guest list is complicated.",
    "trivia": {
@@ -1050,7 +1055,13 @@
      "The Dallas Museum of Art"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "LeeAnne Locken",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-brandi-and-dandra-are"
+    }
+   ]
   },
   {
    "id": "rhod-s03e10",
@@ -1066,11 +1077,6 @@
      "Kameron Westcott"
     ],
     "url": "https://www.tvmaze.com/episodes/1552797/watch-what-happens-live-15x166-kameron-westcott-carson-kressley"
-   },
-   "fact": {
-    "text": "Court used to watch RHOD in bed with popcorn before Kameron joined. Now, she says, he gets anxiety when it's actually airing.",
-    "url": "https://www.bravotv.com/the-daily-dish/the-real-housewives-of-dallas-kameron-westcott-husband-court-westcott-reacts",
-    "by": "Bravo"
    },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/10/the-real-housewives-of-dallas-season-three-episode-ten-recap/",
    "hook": "Cary opens her laser center. LeeAnne is worried about someone's drinking.",
@@ -1119,11 +1125,6 @@
    "viewersM": 0.56,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/wheres-copenhagen-episode-12/fdf8dd45-70e9-3272-817a-ad19e120df89",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-wheres-copenhagen-e-12/id1358187962?i=1000422973868",
-   "fact": {
-    "text": "What you didn't see: Travis surprised Stephanie by flying in the preacher who married them 10 years earlier.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/stephanie-hollman/stephanie-hollman-i-am-tearing-up-all",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-season-three-episode-12-recap/",
    "hook": "Stephanie and Travis are renewing their vows. Next stop, Copenhagen.",
    "trivia": {
@@ -1134,7 +1135,13 @@
      "Adopt a puppy"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Stephanie Hollman",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/stephanie-hollman/stephanie-hollman-i-am-tearing-up-all"
+    }
+   ]
   },
   {
    "id": "rhod-s03e13",
@@ -1172,11 +1179,6 @@
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/growers-and-show-ers-episode-14/8404ad1a-9995-3ca4-8582-ebe551acee23",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-growers-and-show-ers-e-14-review/id1358187962?i=1000423893820",
-   "fact": {
-    "text": "The Baltic Sea was about 48 degrees for the naked plunge, and the air was even colder, Cary wrote. She and Mark went in more than once.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/cary-deuber/cary-deuber-i-just-dont-have-the-same",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-recap-season-three-episode-14/",
    "hook": "Tivoli Gardens, a family surprise, and a very cold sea.",
    "trivia": {
@@ -1187,7 +1189,13 @@
      "Kameron's"
     ],
     "c": 1
-   }
+   },
+   "blogs": [
+    {
+     "who": "Cary Deuber",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/cary-deuber/cary-deuber-i-just-dont-have-the-same"
+    }
+   ]
   },
   {
    "id": "rhod-s03e15",
@@ -1199,11 +1207,6 @@
    "viewersM": 0.63,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/game-of-phones-episode-15/85896941-b745-3243-9457-db875d4553fb",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-game-of-phones-e-15-review/id1358187962?i=1000424783850",
-   "fact": {
-    "text": "LeeAnne says the L'Infinity dress at her fashion show had been stuck in her mind for over 15 years, and that she is \"NOT a designer\".",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-do-i-have-trust-issues",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/11/the-real-housewives-of-dallas-recap-season-three-episode-15/",
    "hook": "The last dinner in Copenhagen, and a question about whose phone is whose.",
    "trivia": {
@@ -1214,7 +1217,13 @@
      "D'Andra"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "LeeAnne Locken",
+     "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-3/blogs/leeanne-locken/leeanne-locken-do-i-have-trust-issues"
+    }
+   ]
   },
   {
    "id": "rhod-s03e16",
@@ -1275,11 +1284,6 @@
    "viewersM": 0.66,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/3/episodes/reunion-part-2-episode-18/43bb6e28-6c1c-3a95-ba5b-5d710745e5fc",
    "podcast": "https://podcasts.apple.com/us/podcast/real-housewives-of-dallas-s-3-reunion-part-2-e-18-review/id1358187962?i=1000425701667",
-   "fact": {
-    "text": "After the reunion aired, D'Andra tweeted that she was nervous to talk about her addiction at first, but felt much better once it was out there.",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-cocaine-addiction-the-real-housewives-of-dallas-season-3-reunion",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2018/12/the-real-housewives-of-dallas-reunion-part-two-recap/",
    "hook": "Reunion, part two. Someone new joins the couch.",
    "trivia": {
@@ -1300,11 +1304,6 @@
    "viewersM": 0.68,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/of-friiends-and-frenemies-episode-1/c91dd8cd-f320-331e-a938-152b1438f69d",
    "podcast": "https://podcasts.apple.com/us/podcast/of-friends-and-frenemies-season-4-episode-1/id1358187962?i=1000448693846",
-   "fact": {
-    "text": "The premiere aired about seven months after it was taped, D'Andra said on Twitter, and by then her company had already turned a corner.",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-business-update-rhod-recap",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/style-beauty-wellness/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-one/",
    "hook": "A new woman joins, a wedding is coming, and Stephanie has a plan called a Friendtervention.",
    "trivia": {
@@ -1411,11 +1410,6 @@
    "viewersM": 0.65,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/worst-vacation-ever-episode-5/a41f554a-b4e4-36f1-b71b-5e4f9cee8047",
    "podcast": "https://podcasts.apple.com/us/podcast/worst-vacation-ever-season-4-episode-5-the-real/id1358187962?i=1000452123937",
-   "fact": {
-    "text": "This isn't Kary's first time on Bravo: she was a charter guest on the Sirocco in Below Deck Mediterranean Season 2, on the same charter as Jason Ziegler.",
-    "url": "https://www.bravotv.com/the-daily-dish/rhod-kary-brittingham-below-deck-med-season-2-jason-ziegler",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-five-recap/",
    "hook": "A sweat lodge and a beach talk on the last full day in Mexico.",
    "trivia": {
@@ -1500,11 +1494,6 @@
      "D'Andra Simmons"
     ],
     "url": "https://www.tvmaze.com/episodes/1740077/watch-what-happens-live-16x169-dandra-simmons-jenna-dewan"
-   },
-   "fact": {
-    "text": "When D'Andra came home in 2004 to help run the family company, she had just been appointed a deputy assistant secretary for energy efficiency in Washington.",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-trust-company-mom-rhod-recap",
-    "by": "Bravo"
    },
    "recap": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-eight-recap/",
    "hook": "A family funeral at Brandi's, and Kary has a girls' night planned.",
@@ -1656,11 +1645,6 @@
    "viewersM": 0.61,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/4/episodes/triggered-in-thailand-episode-14/fca27470-3c93-31f2-a9e6-d8f0978ea373",
    "podcast": "https://podcasts.apple.com/us/podcast/triggered-in-thailand-season-4-episode-14-the-real/id1358187962?i=1000459379235",
-   "fact": {
-    "text": "Kameron's swallowing trouble is achalasia. She had POEM surgery that December and posted from the hospital: \"Pizza on the horizon!!!\"",
-    "url": "https://www.bravotv.com/the-daily-dish/kameron-westcott-on-achalasia-surgery-rhod",
-    "by": "Bravo"
-   },
    "recap": "https://www.dmagazine.com/arts-entertainment/2019/12/the-real-housewives-of-dallas-season-four-thailand-recap/",
    "hook": "The last days in Thailand, and LeeAnne has something to say to Kameron.",
    "trivia": {
@@ -1796,11 +1780,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2004004/watch-what-happens-live-18x08-kameron-westcott-and-cheyenne-jackson"
    },
-   "fact": {
-    "text": "The \"sacred medicine\" in D'Andra's shaman scene is Rapé, a tobacco snuff from the Amazon, she told fans afterward.",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-family-spiritual-journey-rhod-recap",
-    "by": "Bravo"
-   },
    "with": [
     "Darrin Davis, D'Andra's shaman"
    ],
@@ -1822,11 +1801,6 @@
    "places": [],
    "viewersM": 0.55,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/karyd-away-episode-3/2dd513f7-7ab2-338b-b554-fc188a6bf802",
-   "fact": {
-    "text": "Kary's 50th had only seven guests, all COVID-tested first. Kameron says she pulled the Saint-Tropez-style party together in five days.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/style-living/kameron-westcott-threw-kary-brittingham-50th-birthday",
-    "by": "Bravo"
-   },
    "hook": "Kary turns 50. The menu includes chicken feet.",
    "trivia": {
     "q": "What's on the menu at Kary's 50th that gets talked about?",
@@ -1882,11 +1856,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2018407/watch-what-happens-live-18x23-tiffany-moon-stephanie-hollman"
    },
-   "fact": {
-    "text": "Off camera, Tiffany was elected Secretary and Treasurer of the Trauma Anesthesiology Society in January 2021.",
-    "url": "https://www.bravotv.com/the-daily-dish/tiffany-moon-work-doctor-rhod",
-    "by": "Bravo"
-   },
    "hook": "Grapevine, day two: pickle shots and dance moves.",
    "trivia": {
     "q": "What kind of shots go around?",
@@ -1905,11 +1874,6 @@
    "places": [],
    "viewersM": 0.54,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/another-one-bites-the-crust-episode-6/8636d452-a4c6-361f-9289-692599fa5d0f",
-   "fact": {
-    "text": "Tiffany's text said she'd wrap up around 10:30 PM because of a work meeting the next day. Kameron set an alarm for 10:22.",
-    "url": "https://www.bravotv.com/the-daily-dish/rhod-tiffany-moon-explains-party-end-time",
-    "by": "Bravo"
-   },
    "hook": "Tiffany's pizza party. There are rules.",
    "trivia": {
     "q": "What does Tiffany's party have?",
@@ -1930,11 +1894,6 @@
    ],
    "viewersM": 0.53,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/getting-weird-in-austin-episode-7/8c40c4dd-c9b1-3f6e-b3eb-493f957a9768",
-   "fact": {
-    "text": "The Austin rental is The Echelon on Lake Austin: six acres, 9 bedrooms, 11.5 baths, five kitchens and a two-story boathouse.",
-    "url": "https://www.bravotv.com/the-real-housewives-of-dallas/style-living/the-echelon-see-inside-the-rhod-austin-vacation-house",
-    "by": "Bravo"
-   },
    "hook": "A tour bus to Austin.",
    "trivia": {
     "q": "Who overhears D'Andra talking about her?",
@@ -1955,11 +1914,6 @@
    ],
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/austin-we-have-a-problem-episode-8/1baebf40-070c-3bfc-987a-6cc5b948ed0d",
-   "fact": {
-    "text": "Kameron slept through Kary and Brandi's night in Austin, but says she watched the episode 10 times. Kary's verdict: \"We are a situation.\"",
-    "url": "https://www.bravotv.com/the-daily-dish/rhod-cast-trip-to-austin-kameron-westcott-reacts",
-    "by": "Bravo"
-   },
    "hook": "Austin, day two, out on the water.",
    "trivia": {
     "q": "Who make peace on the water?",
@@ -1988,7 +1942,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2042411/watch-what-happens-live-18x47-dandra-simmons-kary-brittingham"
    },
-   "recap": "https://www.bravotv.com/the-daily-dish/kary-brittingham-dandra-simmons-austin-trip-drama-rhod-recap",
    "with": [
     "Darrin Davis, D'Andra's shaman",
     "Olivia, Kary's daughter"
@@ -2011,12 +1964,6 @@
    "places": [],
    "viewersM": 0.61,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/a-simmons-by-any-other-name-episode-10/faca7ee4-fd98-3bdf-8609-f710679ed8de",
-   "fact": {
-    "text": "D'Andra was born a Callaway. She later joked that an opportunist would have kept it, since it's spelled like Callaway Golf (no relation).",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-last-name-change-mama-dee-drama-rhod-recap",
-    "by": "Bravo"
-   },
-   "recap": "https://www.bravotv.com/the-daily-dish/rhod-recap-kameron-westcott-holds-snake-andy-cohen-reacts",
    "with": [
     "Jennifer Davis, a friend of the cast"
    ],
@@ -2077,11 +2024,6 @@
    ],
    "viewersM": 0.49,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/bigfoot-bigger-drama-episode-13/da736619-b961-3861-a851-1a8b75c67b9b",
-   "fact": {
-    "text": "The camping trip was filmed the last weekend of August 2020, and Kameron posted afterward that a scorpion stung her on it.",
-    "url": "https://www.bravotv.com/the-daily-dish/rhod-season-5-photos-kameron-westcott-scorpion-sting",
-    "by": "Bravo"
-   },
    "with": [
     "Charles, a local hunter"
    ],
@@ -2110,12 +2052,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2059512/watch-what-happens-live-18x67-tiffany-moon-and-isaac-mizrahi"
    },
-   "fact": {
-    "text": "Asked on WWHL if the Oklahoma house's owners ever called about the salsa, Stephanie said no: \"We got it pretty clean.\"",
-    "url": "https://www.bravotv.com/the-daily-dish/stephanie-hollman-oklahoma-home-owners-reaction-rhod-salsa-prank",
-    "by": "Bravo"
-   },
-   "recap": "https://www.bravotv.com/the-daily-dish/rhod-salsa-prank-kary-brittingham-tiffany-moon-kameron-westcott-react",
    "with": [
     "Grace, Tiffany's mother"
    ],
@@ -2140,11 +2076,6 @@
    ],
    "viewersM": 0.55,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/straight-outta-the-80s-episode-15/35ebd4de-25d5-34eb-95a6-f4dd20b94ceb",
-   "fact": {
-    "text": "D'Andra's stepmother asked that their meeting not be filmed. Jeremy picked D'Andra up two and a half hours later.",
-    "url": "https://www.bravotv.com/the-daily-dish/dandra-simmons-meets-with-stepmother-rhod-recap",
-    "by": "Bravo"
-   },
    "hook": "D'Andra meets her stepmother. Then it's '80s night at Southfork.",
    "trivia": {
     "q": "Which famous ranch hosts '80s night?",
@@ -2173,11 +2104,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2076416/watch-what-happens-live-18x76-stephanie-hollman-dandra-simmons"
    },
-   "fact": {
-    "text": "The series' last regular episode ends on a card: D'Andra and her stepmother have not kept in touch.",
-    "url": "https://www.bravotv.com/the-daily-dish/are-dandra-simmons-kary-brittingham-friends-rhod-recap",
-    "by": "Bravo"
-   },
    "hook": "A murder-mystery night at Southfork, plus armadillo racing.",
    "trivia": {
     "q": "What kind of racing is there?",
@@ -2196,11 +2122,6 @@
    "places": [],
    "viewersM": 0.37,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-1-episode-17/ef8e8800-655e-3d25-aad4-d2660d4a4150",
-   "fact": {
-    "text": "Kary says she and Eduardo decided to separate after filming wrapped, and told their kids just before the reunion.",
-    "url": "https://www.bravotv.com/the-daily-dish/kary-brittingham-husband-eduardo-brittingham-divorce-rhod-recap",
-    "by": "Bravo"
-   },
    "hook": "Reunion, part one. Two women join remotely.",
    "trivia": {
     "q": "What does Kameron bring to the reunion?",
@@ -2220,9 +2141,9 @@
    "viewersM": 0.52,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-dallas/6722241496996968112/seasons/5/episodes/reunion-part-2-episode-18/f3730804-e6dc-310a-bad9-19505b02e48c",
    "fact": {
-    "text": "Brandi says the resurfaced video of Bryan was from 2018, at a joint bachelor-bachelorette party in Las Vegas.",
-    "url": "https://www.bravotv.com/the-daily-dish/brandi-redmond-husband-bryan-redmond-video-rhod-recap",
-    "by": "Bravo"
+    "text": "The video of Bryan surfaced online and showed him kissing another woman. Brandi said she thought someone had put it out to hurt her.",
+    "url": "https://www.etonline.com/brandi-redmond-breaks-down-over-husbands-infidelity-on-rhod-reunion-165533",
+    "by": "ET"
    },
    "hook": "Reunion, part two. The last time this cast sits together.",
    "trivia": {
@@ -2468,10 +2389,10 @@
   {
    "name": "Stephanie Hollman",
    "years": "Seasons 1 to 5",
-   "text": "Still married to Travis (18 years in April 2026), with two sons in high school. Lives in Dallas and part-time in Montana, volunteers as a CASA advocate for kids in court, and co-hosts the Weekly Dose of BS podcast. She's back on Bravo in Wife Swap: The Real Housewives Edition, Season 2, from Wednesday, Dec 30, 2026.",
+   "text": "Married to Travis for 18 years, living in Dallas and part of the year in Montana. Her episode of Wife Swap: The Real Housewives Edition airs January 13, 2027.",
    "source": {
-    "label": "Bravo, Dec 17, 2026",
-    "url": "https://www.bravotv.com/the-daily-dish/stephanie-hollman-life-after-real-housewives-dallas-details-updates"
+    "label": "Yahoo, Dec 2026",
+    "url": "https://www.yahoo.com/entertainment/tv/articles/know-rhodallas-stephanie-hollman-ahead-162212733.html"
    }
   },
   {
@@ -2535,15 +2456,6 @@
    "source": {
     "label": "Swooon round-up, 2025",
     "url": "https://www.swooon.com/gallery/real-housewives-of-dallas-couples-still-together-relationship-updates/"
-   }
-  },
-  {
-   "name": "Tiffany Hendra",
-   "years": "Season 1, guest in 2 and 4",
-   "text": "Still with Aaron Hendra, married since 2004. After Season 1 they split time between Dallas and his family in Australia. No recent news found.",
-   "source": {
-    "label": "Bravo and round-ups, older",
-    "url": "https://bravotv.com/the-daily-dish/where-is-the-real-housewives-of-dallas-tiffany-hendra-now"
    }
   }
  ],
