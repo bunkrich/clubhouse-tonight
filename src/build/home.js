@@ -27,7 +27,7 @@ const IC = {
 };
 const EXTRAS = [   // v1's "Clubhouse Extras" drawer, link for link
   ["/extras/watch/christmas/", "Christmas episodes: the 8 to watch"], ["/extras/watch/", "Where to start watching"], ["/extras/trips/", "Housewives trip map"],
-  ["/extras/episodes/rhobh/season-1/", "RHOBH Season 1 episode guide"], ["/extras/", "All Extras"],
+  ["/extras/rewatch/", "Rewatch guides, season by season"], ["/extras/", "All Extras"],
 ];
 /* The Bravo / Peacock switch. It sits in the bar (Afterglow step 4); src/ui/home.js finds it by its class. */
 const SWITCH = '<div class="seg" role="group" aria-label="Where you watch"><button type="button" data-v="bravo" aria-pressed="true" data-track="view_switch">Bravo</button>' +

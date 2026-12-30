@@ -1,5 +1,30 @@
 # Clubhouse Extras build note
 
+## 2026-12-30 · A rewatch guide for every Housewives cast
+- **Asked:** Brent (Dec 30): "let's add the rewatch guides for all the Real Housewives. Do one franchise at a time ... and then go back through all the seasons again".
+- **Shipped:** `/extras/rewatch/` and a guide for each of 13 casts (Dallas was live already), 2,229 episodes. A guide has a front page, a page per season, `/cast/`, `/party/` and `/tour/`. Every episode has a note, a spoiler-free hook and a trivia question; most big ones have the drama told in full. Where a source backs it there is also a fun fact, a recap link, the cast's old blog posts, who else is on screen, and the places on the globe.
+- **Data:** `data/extras/editorial/rewatch-<key>.json`, one per cast. New episodes add themselves from `history.json` (`scripts/extras/rewatch.py`); the weekly routine's Part E writes the words.
+- **Sources:** no fact, recap or place rests on a bravotv.com page (D-04); the validator refuses one. Cast blog posts there are links only, found through web search and never opened.
+- **Second pass:** all 13 again, against recaps of each episode: drama in full on about 320 more, details that a recap contradicted fixed. Still thin: early Orange County (no recaps online), some "where are they now" cards, and taglines for Dallas.
+- **Held by:** `tests/test_rewatch_live.py`, `tests/test_extras_pages.py`, `tests/test_extras.py`, `tests/test_bravo_links.py`.
+
+## 2026-12-30 · Google sees one page per rewatch guide for now
+- **Asked:** Brent (Dec 30) approved it on a decision card, after the search audit.
+- **Shipped:** in search are `/extras/rewatch/`, each guide's front page and `/extras/rewatch/air-order/`. Every season, cast, party, tour and air order year page carries `<meta name="robots" content="noindex">` and is out of `sitemap.xml`, the Dallas ones that were already live included. Links are still followed and nothing is blocked in `robots.txt`.
+- **The switch:** `IN_SEARCH` in `scripts/extras/rewatch.py`. Add a line to open more pages in batches, then rebuild. The robots tag, the sitemap and checks N11 and N16 all read it.
+- **Held by:** `tests/test_extras_pages.py` (no page is in the sitemap and noindex at once) and `tests/test_output_rules.py`.
+
+## 2026-12-30 · Air order: every city in one list
+- **Asked:** Brent (Dec 30): "Since you have the premiere dates of every episode, you should be able to order the episodes in order that they aired if you want to watch them that way too."
+- **Shipped:** `/extras/rewatch/air-order/` and a page per year (2006 to now), every episode of every franchise by the date it first aired. Up next works across every cast, a visitor can leave cities out or start from a later year, and a tick is the same tick the city's guide keeps.
+- **Data:** `scripts/extras/rewatch.py` `order()`; nothing is written by hand. A franchise with a guide lists the guide's episodes, corrected dates included. One without lists TVmaze's up to the last night in `history.json`. A new year gets its page by itself. `extras/data/rewatch-order.json` (about 5,500 bytes compressed) is what the hub's script reads.
+- **Held by:** `tests/test_air_order.py`.
+
+## 2026-12-30 · The RHOBH Season 1 guide moves into the Beverly Hills rewatch guide
+- **Asked:** Brent (Dec 30): "you can remove that one season one Beverly Hills page".
+- **Shipped:** `/extras/episodes/rhobh/season-1/` is gone and answers with a 301 to `/extras/rewatch/rhobh/` (the page search engines list); `/extras/rewatch/rhobh/season-1/` carries what it had: the drama in full, the fun facts, the honesty tags, who else is on screen, when it was filmed and a source per place. The menu's "Season 1 episodes" is now "Rewatch guides" (`/extras/rewatch/`), and an iconic moment's link opens the episode in its rewatch guide once that show has one.
+- **Kept:** `data/extras/editorial/cards/rhobh-s01.json`, as the record of what the old page said and where it came from.
+
 ## 2026-12-30 · WWHL guest archive (/extras/wwhl-guests/)
 - **Shipped:** a search over every WWHL guest since July 16, 2009 (3,262 episodes, 1,959 guests), one page per year with every name in plain HTML (2009 to 2027), and on `/wwhl` a dated list of who is on next, the break with its source, and the same search box. Script: `src/ui/wwhl.js`; data for the search: `extras/data/wwhl-guests.json` (41,780 bytes compressed, loaded on the first search; its budget is 50,000).
 - **Data:** nights before Nov 15, 2026 are in `data/extras/editorial/wwhl-guests.json`, made once by `scripts/extras/wwhl_guests.py` from TVmaze's list (CC BY-SA 4.0). Later nights come from `history.json` on every build, so nobody has to add them.

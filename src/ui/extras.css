@@ -95,47 +95,15 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .rank .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .rank p{font-size:15px;color:var(--mute);margin-top:2px}
 .fold .em{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}.fold .em .ic{--s:20px}
-/* ---------- the episode guide ---------- */
+/* ---------- a chart card, its key and a small tag ---------- */
 .chart{padding:var(--pad)}
 .chart .k{font-size:13px;font-weight:600;color:var(--mute)}
 .chart h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 10px}
-.vbars{position:relative;display:flex;align-items:flex-end;gap:clamp(2px,1vw,8px);height:220px;padding:22px 0 0 26px}
-.vbars .gl{position:absolute;left:0;right:0;bottom:calc(22px + (100% - 44px)*var(--h));border-top:1px dashed var(--line);font-size:11px;line-height:1;color:var(--faint);padding-top:2px}
-.vbars .b{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;line-height:22px;color:var(--mute)}
-.vbars .b i{display:block;width:100%;height:calc((100% - 22px)*var(--h));border-radius:4px 4px 0 0;background:var(--c1)}
-.vbars .re i{background:var(--accent2)}.vbars .sp i{background:var(--faint)}
-.vbars .b b{font-size:12px;line-height:1.4;color:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--c1)}
 .key .re{background:var(--accent2)}.key .sp{background:var(--faint)}
-.epl{display:grid;gap:var(--gap2)}
-.epc>summary{grid-template-columns:36px minmax(0,1fr) 20px;align-items:start;padding:14px 0}
-.epc>summary .n{font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
-.epc>summary::after{content:"";width:9px;height:9px;margin:8px 4px 0 auto;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s var(--ease)}
-.epc[open]>summary::after{transform:rotate(225deg);margin-top:12px}
-.epc summary span.w{white-space:normal;overflow:visible}
-.epc summary span.w>b{display:inline;margin-right:6px}
-.epc summary .tag,.epc summary .star{display:inline-flex;vertical-align:2px;margin:0 4px 0 0}
-.epc summary .log{font-size:15px;color:var(--ink);white-space:normal;margin-top:2px}
 .tag{display:inline-flex;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--track);color:var(--mute)}
-.epc .in{display:grid;gap:14px;padding:2px 0 16px}
-.epc .in h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
-.epc .in h3:not(:first-child){margin-top:14px}
-.epc .full .k+.k{margin-top:6px}
-.epc .full .acts{margin-top:10px}
-.epc .drama{font-size:17px;line-height:1.5;max-width:66ch}
-.epc .in .k{font-size:13px;color:var(--mute)}
-.fl{display:grid;gap:12px;counter-reset:f}
-.fl li{position:relative;padding-left:36px;counter-increment:f;font-size:16px;max-width:70ch}
-.fl li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--track);color:var(--mute);display:grid;place-items:center;font:700 13px var(--num)}
-.fl .srcs,.places .srcs{margin-top:3px}
-.places li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
-.places li:first-child{border-top:0;padding-top:0}
-.places small{display:block;font-size:14px;color:var(--mute)}
-.people{display:flex;flex-wrap:wrap;gap:6px}
-.people li{font-size:14px;background:var(--track);border-radius:999px;padding:5px 12px}
-@media (min-width:900px){.epc .in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 28px}.epc .in>.full{grid-column:1/-1}}
 /* the season's notes under the list: the badge key in a card of its own, one badge a line, then the cast, the filming
    dates and the two ways to watch (Dec 15 review: they read as loose lines) */
 .badges{display:grid;gap:8px;margin-top:var(--gap);padding:var(--pad2) var(--pad);border:1px solid var(--rline);border-radius:var(--r2);background:var(--card);box-shadow:var(--rsh);font-size:14px;color:var(--mute)}
@@ -351,7 +319,7 @@ nav.chips+.tbl{margin-top:14px}
 .ctl .chips,nav.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 4px),168px),1fr));gap:8px}
 .ctl .chips .chip,nav.chips .chip{min-width:0;padding:4px 12px;white-space:normal;line-height:1.2}
 .tbl>summary{grid-template-columns:minmax(0,1fr) 20px;min-height:56px}
-.scroll-x{overflow-x:auto;overflow-y:hidden}   /* one axis only: a table never scrolls up and down inside the page (Dec 15 review) */
+.scroll-x{position:relative;overflow-x:auto;overflow-y:hidden}   /* one axis only: a table never scrolls up and down inside the page (Dec 15 review) */
 .data{border-collapse:collapse;width:100%;font-size:14px}
 .data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.data tr>:first-child{padding-left:0}.data tr>:last-child{padding-right:0}
 .data thead th{font-size:13px;color:var(--mute);font-weight:600}
@@ -430,6 +398,7 @@ nav.chips+.tbl{margin-top:14px}
 .rqa .chip.no{text-decoration:line-through}
 .rqr{display:block;margin-top:6px;font-weight:700;color:var(--ink)}.rqr:focus{outline:none}
 .rwbd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rwbd:has(li:nth-child(10)){grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
 .rwbd li{display:grid;justify-items:center;text-align:center;gap:1px;padding:8px 4px;border-radius:12px;border:1px dashed var(--line);color:var(--mute)}
 .rwbd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
 .rwbd b{font-size:12px}.rwbd small{font-size:11px;line-height:1.25}
@@ -485,7 +454,7 @@ nav.chips+.tbl{margin-top:14px}
 .rwpl li{padding:6px 0;border-bottom:1px solid var(--line)}
 .rwpl small{color:var(--mute);font-size:13px}
 .rwtl td{text-align:center}.rwtl th:not([scope=row]){text-align:center}
-.rwtl th:first-child{text-align:left}
+.rwtl th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--solid)}.rwtc{background:var(--solid)}   /* a long show's table scrolls inside its card; the names stay put */
 .rwtl i,.rwkey i:is(.m,.f,.g){display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--c1);vertical-align:middle;margin:0}
 .rwkey i:is(.m,.f,.g){margin-right:6px}
 .rwtl .m,.rwkey .m{background:var(--c1)}.rwtl .f,.rwkey .f{background:linear-gradient(90deg,var(--c1) 50%,transparent 50%)}.rwtl .g,.rwkey .g{border-color:var(--mute)}
@@ -531,3 +500,44 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .rwmore{display:grid;gap:var(--gap)}
 @media (min-width:980px){.rwmore{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rwmore>.tool:nth-child(n){grid-column:auto}   /* the hub's .tool spans (above) are for its own grid */
+/* The rewatch guides for every franchise (Dec 30, 2026): a hub's season cards, a season page's list card and its
+   season-to-season links, and /extras/rewatch/'s one card per guide. Made from the same cards, ems and bars. */
+.rwsg{display:grid;gap:var(--gap2)}
+@media (min-width:760px){.rwsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.rwsg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rwsc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:var(--pad2) var(--pad);text-decoration:none;height:100%}
+.rwsc .em,.rws summary .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card2);border:2px solid var(--line2);color:var(--mute)}
+.rwsc.on .em{background:linear-gradient(135deg,var(--fill1),var(--fill2));color:var(--on-fill);border-color:transparent}
+.rwsc b{display:block;font-size:17px;letter-spacing:-.02em}
+.rwsc .sn{display:block;font-size:14px;color:var(--accent);font-weight:600;margin:2px 0 4px}
+.rwsc small{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:2px}
+.rwsc .go{font-weight:700;color:var(--accent);align-self:center}
+.rwlc{padding:4px var(--pad)}
+.rwsh .k{font-size:14px;margin-top:6px}
+.tag.key{background:color-mix(in srgb,var(--c1) 22%,transparent);color:var(--ink)}
+.rwnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:var(--gap)}
+.rwnav .p{margin-left:auto}
+.rwom .sec{margin-top:var(--gap2)}
+.rwl .w>b a{text-decoration:none}.rwl .w>b a:hover{text-decoration:underline;text-underline-offset:4px}
+.rwl small .dot{margin-right:6px}
+.rwop{padding:var(--pad);display:grid;gap:14px}.rwop .chip .dot{margin-right:6px}
+.rwop .chip[aria-pressed=false]{opacity:.7;text-decoration:line-through}
+.rwop .rwq{display:flex;align-items:center;gap:10px}.rwop .inp{width:auto}
+.rwix{display:grid;gap:var(--gap)}
+@media (min-width:760px){.rwix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.rwix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rwic{height:100%}
+.rwic .badge{margin-bottom:6px}
+.rwic .rwbar{display:block;margin-top:10px}
+.rwtg{margin-top:10px;border-top:1px solid var(--line)}
+.rwtg summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:650;font-size:15px;cursor:pointer;list-style:none}
+.rwtg summary::-webkit-details-marker{display:none}
+.rwtg .chev{width:18px;height:18px;transition:transform .2s var(--ease)}.rwtg[open] .chev{transform:rotate(180deg)}
+.rwtg li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.rwtg small{display:block;font-size:13px;color:var(--mute)}
+.rwdr{margin-top:0}.rwdr>p{font-size:15px;line-height:1.5;padding-bottom:4px;text-wrap:pretty}.rwdr .gx{margin-top:10px}
+.gx .tag{white-space:nowrap}
+.rwfl{display:grid;gap:0 24px;margin-top:4px}
+@media (min-width:760px){.rwfl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rwfl+p{font-size:14px;line-height:1.5;color:var(--mute);margin-top:10px}
+.rwfl li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.rwfl small{display:block;font-size:13px;color:var(--mute)}

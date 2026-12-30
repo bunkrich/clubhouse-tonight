@@ -139,12 +139,19 @@ class Starting(Base):
         for fn in ("json_ld", "share_tags", "analytics", "events", "contact_form", "widget_code", "sw_handover", "sw_headers", "js_off", "nosnippet"):
             self.assertRegex(src.split("def run(build, root=None):")[1], r"\b%s\b" % fn, f"{fn} is not called by run()")
 
+    @staticmethod
+    def rw_pages(k):
+        """A rewatch guide's pages, read straight from its data: the hub, one per season, cast, party and any tour."""
+        doc = json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")))
+        b = f"extras/rewatch/{k}/"
+        return [b + "index.html"] + [f"{b}season-{s['season']}/index.html" for s in doc["seasons"]] + [b + "cast/index.html", b + "party/index.html"] + ([b + "tour/index.html"] if doc.get("tour") else [])
+
     def test_the_pages_v2_builds_so_far(self):
         """Phase 2: the homepage. Phase 3A: /wwhl, /holiday-schedule and the show pages, whose set follows data.js.
         Phase 3B: /about, /widget and /developers, and three pages kept out of search and out of the stats on purpose
         (/me, the 404 page, the beta page), which the checks hold as v2's too."""
         five = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-                "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html"]   # Phase 4A: five Extras pages
+                "extras/trips/index.html"]   # Phase 4A: five Extras pages, four since the RHOBH Season 1 guide joined the rewatch guides (Dec 30, 2026)
         keys = [f["key"] for f in json.loads(read(os.path.join(ROOT, "data", "extras", "franchises.json")))["franchises"]]
         self.assertEqual(len(keys), 13)
         # Phase 4B: the Watch guide and one guide per franchise in the Extras data, which is every Extras page
@@ -153,7 +160,9 @@ class Starting(Base):
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
                          + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
                          + ["extras/confessional/index.html"]   # Confessional, the webcam booth (Dec 27, 2026)
-                         + ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"]
+                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)]
+                         + ["extras/rewatch/air-order/index.html"] + [f"extras/rewatch/air-order/{y}/index.html" for y in range(2006, 1 + int(max(r[0] for r in json.loads(read(os.path.join(ROOT, "history.json")))["episodes"] if r[2].startswith("RH"))[:4]))]   # every city by air date (Dec 30, 2026)
+                         # the Dallas rewatch companion (Dec 28, 2026)
                          + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
@@ -596,7 +605,7 @@ class N11Sitemap(Base):
     def test_the_five_extras_pages_are_already_listed(self):
         """The plan expected these on the day-one list. main's build already lists them, so nothing needs an allowance."""
         listed = read(self.p("sitemap.xml"))
-        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/episodes/rhobh/season-1/"):
+        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/rewatch/rhobh/"):
             self.assertIn(f"<loc>https://clubhousetonight.com{u}</loc>", listed)
         self.assertFalse([k for k in day_one.KNOWN if k[0] == "N11"])
 
@@ -697,6 +706,11 @@ class N16Noindex(Base):
             self.assertIn("N16 /schedule.json: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)", said)
             self.assertIn("N16 /history.json: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)", said)
             self.assertEqual(len(said), 2)
+
+    def test_a_rewatch_page_that_is_not_in_search_yet(self):
+        """Brent, Dec 30, 2026: one page per rewatch guide for now (IN_SEARCH in scripts/extras/rewatch.py)."""
+        with self.changed("extras/rewatch/rhod/season-1/index.html", lambda s: s.replace('<meta name="robots" content="noindex">', "")):
+            self.assertEqual(output.noindex(self.site), ['N16 extras/rewatch/rhod/season-1/index.html: it must carry <meta name="robots" content="noindex">; this page is not meant for search results'])
 
     def test_the_404_and_beta_pages_are_held_too(self):
         for name in ("404.html", "beta/slc-receipts/index.html"):
