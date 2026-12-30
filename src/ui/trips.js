@@ -26,65 +26,148 @@
   var save = function () { try { localStorage.setItem("ctmap3", JSON.stringify({ off: KEYS.filter(function (k) { return !on.has(k); }), season: $("season").value, sure: sure })); } catch (e) { } };
   var mi = function (a, b) { var R = 3958.8, r = Math.PI / 180, d1 = (b[0] - a[0]) * r, d2 = (b[1] - a[1]) * r, x = Math.pow(Math.sin(d1 / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin(d2 / 2), 2); return 2 * R * Math.asin(Math.sqrt(x)); };
 
-  /* ---------- the map: equirectangular, pan and zoom ---------- */
-  var K = 1000 / 360, LATTOP = 84, LATBOT = -58, WW = 1000, WH = (LATTOP - LATBOT) * K;
-  var P = function (lat, lng) { return [(lng + 180) * K, (LATTOP - lat) * K]; };
-  var svg = $("map"), V = { x: 0, y: 0, w: WW, h: WH }, ASKED = V;   // V is what shows; ASKED is the view before it was fitted to the map's shape
-  function fitAspect(v) { var r = svg.clientWidth / svg.clientHeight || 2, w = v.w, h = v.h, cx = v.x + w / 2, cy = v.y + h / 2; if (w / h > r) h = w / r; else w = h * r; return { x: cx - w / 2, y: cy - h / 2, w: w, h: h }; }
-  function clampV(v) { var w = Math.min(Math.max(v.w, WW / 40), WW * 1.6), h = v.h * w / v.w; return { x: Math.min(Math.max(v.x, -w * .5), WW - w * .5), y: Math.min(Math.max(v.y, -h * .5), WH - h * .5), w: w, h: h }; }
-  function setV(v) { ASKED = v; V = clampV(fitAspect(v)); svg.setAttribute("viewBox", V.x + " " + V.y + " " + V.w + " " + V.h); sizePins(); }
-  function pinsOf(id) { return [].slice.call(d.querySelectorAll("#pins circle")).filter(function (c) { return id === undefined || c.getAttribute("data-id") === id; }); }
-  function sizePins() {
-    var s = svg.clientWidth ? V.w / svg.clientWidth : 1;
-    pinsOf().forEach(function (c) { c.setAttribute("r", (+c.getAttribute("data-r0") + (c.getAttribute("data-id") === cur ? 4 : 0)) * s); });
-    [].forEach.call(d.querySelectorAll("#arcs .home"), function (c) { c.setAttribute("r", 4 * s); });
-    var f = d.activeElement; if (halo && halo.classList.contains("on") && f && f.matches && f.matches("#pins circle")) haloOn(f);   // the ring follows a zoom
+  /* ---------- the map: a globe (Dec 29, 2026, Brent: "update our cast trip map to the new map we made for Dallas") ----------
+     An orthographic globe drawn as SVG from world.json, in a 1000 x 1000 space with the globe's centre at 500,500 and
+     the same look as the Dallas rewatch's globe (the --g* colours in extras.css). Dragging turns the globe; zooming
+     narrows the viewBox about its centre and turns the globe toward the pointer, so a pin is still an SVG circle whose
+     cx and cy are in the viewBox's space. A pin on the far side is hidden (class bk) until the globe turns to it. */
+  var WW = 1000, WH = 1000, G = 470, RAD = Math.PI / 180, WORLD = { w: WW * 1.06, h: WH * 1.06 };
+  var rl = -45, rp = 28, M = null, landRings = [], gratRings = [], arcT = null;   // rl, rp: the place that faces the viewer
+  function setM() { var l = rl * RAD, p = rp * RAD, cl = Math.cos(l), sl = Math.sin(l), cp = Math.cos(p), sp = Math.sin(p); M = [[-sl, cl, 0], [-sp * cl, -sp * sl, cp], [cp * cl, cp * sl, sp]]; }
+  var vec = function (lat, lng) { var a = lng * RAD, b = lat * RAD; return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]; };
+  var rot = function (v) { return [M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]]; };
+  var scr = function (r) { return [WW / 2 + r[0] * G, WH / 2 - r[1] * G]; };
+  var P = function (lat, lng) { return scr(rot(vec(lat, lng))); };
+  var wrap = function (a) { return ((a + 540) % 360) - 180; };
+  setM();
+  var svg = $("map"), V = { x: 0, y: 0, w: WW, h: WH }, ASKED = WORLD;   // V is what shows; ASKED is the size asked for before it was fitted to the map's shape
+  function fitAspect(v) { var r = svg.clientWidth / svg.clientHeight || 2, w = v.w, h = v.h; if (w / h > r) h = w / r; else w = h * r; return { w: w, h: h }; }
+  function setV(v) {
+    var f = fitAspect(v), w = Math.min(Math.max(f.w, WW / 40), WW * 2.6), k = w / f.w;
+    ASKED = { w: v.w * k, h: v.h * k };
+    V = { x: WW / 2 - w / 2, y: WH / 2 - f.h * k / 2, w: w, h: f.h * k };
+    svg.setAttribute("viewBox", V.x.toFixed(2) + " " + V.y.toFixed(2) + " " + V.w.toFixed(2) + " " + V.h.toFixed(2)); sizePins();
   }
-  function animateTo(t) {
-    if (RM) { setV(t); return; }
-    var a = { x: V.x, y: V.y, w: V.w, h: V.h }, b = clampV(fitAspect(t)), t0 = null, dur = 700;
+  function pinsOf(id) { return [].slice.call(d.querySelectorAll("#pins circle")).filter(function (c) { return id === undefined || c.getAttribute("data-id") === id; }); }
+  var shown = function (c) { return !c.classList.contains("bk"); };
+  /* one ring of land, clipped to the near side: where it goes behind, it follows the rim until it comes back */
+  function ring(pts) {
+    var n = pts.length, out = null, first = null, s = "", prev = rot(pts[n - 1]);
+    var to = function (r) { var q = scr(r); s += (s ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); };
+    var edge = function (a, b) { var t = a[2] / (a[2] - b[2]), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, m = Math.hypot(x, y) || 1; return [x / m, y / m, 0]; };
+    var rim = function (a, b) { var a0 = Math.atan2(a[1], a[0]), da = wrap((Math.atan2(b[1], b[0]) - a0) / RAD) * RAD; for (var j = 1, m = Math.ceil(Math.abs(da) / .12); j <= m; j++) { var t = a0 + da * j / m; to([Math.cos(t), Math.sin(t), 0]); } };
+    for (var i = 0; i < n; i++) {
+      var c = rot(pts[i]);
+      if (c[2] >= 0) { if (prev[2] < 0) { var e = edge(prev, c); if (out) rim(out, e); else { first = e; to(e); } out = null; } to(c); }
+      else if (prev[2] >= 0) { out = edge(prev, c); to(out); }
+      prev = c;
+    }
+    if (out && first) rim(out, first);
+    return s ? s + "Z" : "";
+  }
+  function line(pts) { var s = "", pen = false; pts.forEach(function (v) { var r = rot(v); if (r[2] >= 0) { var q = scr(r); s += (pen ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); pen = true; } else pen = false; }); return s; }
+  function arcPts(a, b) {   // a great circle from a to b, lifted off the ground in the middle
+    var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], w = Math.acos(Math.max(-1, Math.min(1, dot))), sn = Math.sin(w) || 1, out = [];
+    for (var i = 0; i <= 32; i++) { var t = i / 32, f1 = Math.sin((1 - t) * w) / sn, f2 = Math.sin(t * w) / sn, h = 1 + Math.sin(Math.PI * t) * Math.min(.012 + w * .05, .08); out.push([(a[0] * f1 + b[0] * f2) * h, (a[1] * f1 + b[1] * f2) * h, (a[2] * f1 + b[2] * f2) * h]); }
+    return out;
+  }
+  /* everything that moves when the globe turns or zooms: the land, the grid, the pins, the open trip's arcs, the ring */
+  function sizePins() {
+    var s = svg.clientWidth ? V.w / svg.clientWidth : 1, L = $("land");
+    if (L.querySelector(".ld")) {
+      L.querySelector(".ld").setAttribute("d", landRings.map(ring).join(""));
+      L.querySelector(".grat").setAttribute("d", gratRings.map(line).join(""));
+    }
+    var f = d.activeElement, lost = false;
+    pinsOf().forEach(function (c) {
+      var r = rot(vec(+c.getAttribute("data-la"), +c.getAttribute("data-ln"))), q = scr(r), back = r[2] < .04;
+      c.classList.toggle("bk", back);
+      if (back) { if (c.getAttribute("tabindex") === "0" && c !== f) lost = true; return; }
+      c.setAttribute("cx", q[0].toFixed(2)); c.setAttribute("cy", q[1].toFixed(2));
+      c.setAttribute("r", (+c.getAttribute("data-r0") + (c.getAttribute("data-id") === cur ? 4 : 0)) * s);
+    });
+    if (lost) { var nv = inView(); if (nv) rove(nv); }   // the Tab stop went round the back: the first pin in view takes it
+    var g = $("arcs"), t = arcT;
+    if (!t || !HOME[t.franchise]) g.innerHTML = "";
+    else {
+      var hv = vec(HOME[t.franchise][0], HOME[t.franchise][1]), hr = rot(hv), hq = scr(hr);
+      g.innerHTML = t.stops.filter(function (x) { return !sure || x.status === "confirmed"; }).map(function (x) {
+        var sv = vec(x.lat, x.lng); if (Math.acos(Math.min(1, hv[0] * sv[0] + hv[1] * sv[1] + hv[2] * sv[2])) < .002) return "";
+        var p = "", pen = false;
+        arcPts(hv, sv).forEach(function (v) { var r = rot(v), q = scr(r); if (r[2] >= 0 || Math.hypot(r[0], r[1]) > 1) { p += (pen ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); pen = true; } else pen = false; });
+        return p ? '<path class="arc" d="' + p + '"/>' : "";
+      }).join("") + (hr[2] >= .04 ? '<circle class="home" cx="' + hq[0].toFixed(2) + '" cy="' + hq[1].toFixed(2) + '" r="' + 4 * s + '"/>' : "");
+    }
+    if (halo && halo.classList.contains("on") && f && f.matches && f.matches("#pins circle")) haloOn(f);   // the ring follows a turn or a zoom
+  }
+  /* a flight: the globe turns to (lat, lng) while the view grows or shrinks to size; no flight with reduced motion */
+  var flight = 0;
+  function flyTo(lat, lng, size, ms) {
+    var a = { l: rl, p: rp, w: ASKED.w, h: ASKED.h }, dl = lat === null ? 0 : wrap(lng - rl), dp = lat === null ? 0 : lat - rp, t0 = null, me = ++flight;
+    var b = size ? { w: size.w, h: size.h } : { w: a.w, h: a.h };
+    if (RM) { rl += dl; rp += dp; setM(); setV(b); return; }
     requestAnimationFrame(function step(n) {
+      if (me !== flight) return;
       if (t0 === null) t0 = n;
-      var p = Math.min(1, (n - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      setV({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e });
-      if (p < 1) requestAnimationFrame(step); else ASKED = t;
+      var p = Math.min(1, (n - t0) / (ms || 700)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      rl = wrap(a.l + dl * e); rp = a.p + dp * e; setM();
+      setV({ w: Math.exp(Math.log(a.w) + (Math.log(b.w) - Math.log(a.w)) * e), h: Math.exp(Math.log(a.h) + (Math.log(b.h) - Math.log(a.h)) * e) });
+      if (p < 1) requestAnimationFrame(step);
     });
   }
-  function zoomAt(f, px, py) { var r = svg.getBoundingClientRect(), mx = V.x + (px - r.left) / r.width * V.w, my = V.y + (py - r.top) / r.height * V.h; setV({ x: mx - (mx - V.x) / f, y: my - (my - V.y) / f, w: V.w / f, h: V.h / f }); }
-  function globe() { return { x: 0, y: WH * .02, w: WW, h: WH * .85 }; }
-  function world() { var r = svg.clientWidth / svg.clientHeight || 2; if (r < .9) { var a = P(56, -128), b = P(12, -58); return { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }; } return globe(); }
+  function geoAt(px, py) {   // the place under a point on the screen, or null off the globe
+    var r = svg.getBoundingClientRect(), x = (V.x + (px - r.left) / r.width * V.w - WW / 2) / G, y = (WH / 2 - (V.y + (py - r.top) / r.height * V.h)) / G, z2 = 1 - x * x - y * y;
+    if (z2 < 0) return null;
+    var z = Math.sqrt(z2), v = [M[0][0] * x + M[1][0] * y + M[2][0] * z, M[0][1] * x + M[1][1] * y + M[2][1] * z, M[0][2] * x + M[1][2] * y + M[2][2] * z];
+    return [Math.asin(Math.max(-1, Math.min(1, v[2]))) / RAD, Math.atan2(v[1], v[0]) / RAD];
+  }
+  function zoomAt(f, px, py) {
+    flight++;
+    var g = px === undefined ? null : geoAt(px, py);
+    if (g && f > 1) { rl = wrap(rl + wrap(g[1] - rl) * (1 - 1 / f)); rp = rp + (g[0] - rp) * (1 - 1 / f); setM(); }   // the pointed-at place comes toward the middle
+    setV({ w: ASKED.w / f, h: ASKED.h / f });
+  }
+  function globe() { return WORLD; }
+  function world() { return WORLD; }
   function land(geo) {
-    var out = "";
-    var ring = function (r) { var s = "", prev = null; r.forEach(function (c) { var p = P(Math.max(LATBOT - 5, Math.min(LATTOP + 5, c[1])), c[0]); s += (prev === null || Math.abs(c[0] - prev) > 180 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1); prev = c[0]; }); return s + "Z"; };
+    landRings = [];
     geo.features.forEach(function (f) {
       var g = f.geometry; if (!g) return;
       var polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
-      polys.forEach(function (p) { if (Math.max.apply(null, p[0].map(function (c) { return c[1]; })) < -55) return; p.forEach(function (r) { out += ring(r); }); });
+      polys.forEach(function (p) { if (Math.max.apply(null, p[0].map(function (c) { return c[1]; })) < -55) return; p.forEach(function (r) { landRings.push(r.map(function (c) { return vec(c[1], c[0]); })); }); });
     });
-    $("land").innerHTML = '<path d="' + out + '"/>';
+    gratRings = [];
+    for (var lo = -180; lo < 180; lo += 20) { var m = []; for (var la = -80; la <= 80; la += 5) m.push(vec(la, lo)); gratRings.push(m); }
+    for (var pa = -60; pa <= 60; pa += 20) { var q = []; for (var l2 = -180; l2 <= 180; l2 += 5) q.push(vec(pa, l2)); gratRings.push(q); }
+    var c = 'cx="500" cy="500"';
+    $("land").innerHTML = '<defs><radialGradient id="gsea" cx=".36" cy=".3" r=".78"><stop offset="0" style="stop-color:var(--gs1)"/><stop offset="1" style="stop-color:var(--gs2)"/></radialGradient>' +
+      '<radialGradient id="gglo" r=".5"><stop offset=".76" style="stop-color:var(--glow)"/><stop offset="1" style="stop-color:var(--glow0)"/></radialGradient>' +
+      '<radialGradient id="gsh" cx=".28" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="glo" ' + c + ' r="' + G * 1.24 + '"/><circle class="sea" ' + c + ' r="' + G + '"/><path class="grat"/><path class="ld"/><circle class="shn" ' + c + ' r="' + G + '"/>';
+    sizePins();
   }
-  /* drag to move, pinch to zoom */
-  var pts = new Map(), moved = 0, startV = null, startMid = null, startDist = 0;
+  /* drag to turn, pinch to zoom */
+  var pts = new Map(), moved = 0, startA = null, startMid = null, startDist = 0, startR = null;
   var two = function (a) { return [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; };
   var vals = function () { var a = []; pts.forEach(function (v) { a.push(v); }); return a; };
-  svg.addEventListener("pointerdown", function (e) { try { svg.setPointerCapture(e.pointerId); } catch (x) { } pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; startV = { x: V.x, y: V.y, w: V.w, h: V.h }; var a = vals(); startMid = a.length > 1 ? two(a) : a[0]; startDist = a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0; svg.classList.add("drag"); });
+  var begin = function () { var a = vals(); startA = { w: ASKED.w, h: ASKED.h }; startR = [rl, rp]; startMid = a.length > 1 ? two(a) : a[0]; startDist = a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0; };
+  svg.addEventListener("pointerdown", function (e) { flight++; try { svg.setPointerCapture(e.pointerId); } catch (x) { } pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; begin(); svg.classList.add("drag"); });
   svg.addEventListener("pointermove", function (e) {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]);
-    var a = vals(), r = svg.getBoundingClientRect(), mid = a.length > 1 ? two(a) : a[0], f = 1;
+    var a = vals(), r = svg.getBoundingClientRect(), mid = a.length > 1 ? two(a) : a[0];
     moved = Math.max(moved, Math.hypot(mid[0] - startMid[0], mid[1] - startMid[1]));
-    if (a.length > 1 && startDist) { f = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / startDist; moved = 99; }
-    var w = startV.w / f, h = startV.h / f, ax = startV.x + (startMid[0] - r.left) / r.width * startV.w, ay = startV.y + (startMid[1] - r.top) / r.height * startV.h;
-    setV({ x: ax - (mid[0] - r.left) / r.width * w, y: ay - (mid[1] - r.top) / r.height * h, w: w, h: h });
+    if (a.length > 1 && startDist) { var f = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) / startDist; moved = 99; setV({ w: startA.w / f, h: startA.h / f }); return; }
+    var Rpx = G * r.width / V.w;   // the globe's radius on the screen
+    rl = wrap(startR[0] - (mid[0] - startMid[0]) / Rpx / RAD); rp = Math.max(-80, Math.min(80, startR[1] + (mid[1] - startMid[1]) / Rpx / RAD)); setM(); sizePins();
   });
-  var up = function (e) { pts.delete(e.pointerId); svg.classList.remove("drag"); if (pts.size) { var a = vals(); startV = { x: V.x, y: V.y, w: V.w, h: V.h }; startMid = a[0]; startDist = 0; } };
+  var up = function (e) { pts.delete(e.pointerId); svg.classList.remove("drag"); if (pts.size) begin(); };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   svg.addEventListener("click", function (e) { if (moved > 6) return; var c = e.target.closest("circle[data-id]"); if (c) { rove(c); pick(c.getAttribute("data-id"), false); bring(); } });
   svg.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * .0018), e.clientX, e.clientY); }, { passive: false });
   svg.addEventListener("dblclick", function (e) { zoomAt(2, e.clientX, e.clientY); });
-  var mid = function () { var r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  var zin = function () { var m = mid(); zoomAt(1.8, m[0], m[1]); }, zout = function () { var m = mid(); zoomAt(1 / 1.8, m[0], m[1]); };
-  $("zin").onclick = zin; $("zout").onclick = zout; $("zreset").onclick = function () { animateTo(globe()); };
+  var zin = function () { zoomAt(1.8); }, zout = function () { zoomAt(1 / 1.8); };
+  $("zin").onclick = zin; $("zout").onclick = zout; $("zreset").onclick = function () { flyTo(null, null, globe(), 600); };
   if ("ResizeObserver" in window) new ResizeObserver(function () { setV(ASKED); }).observe(svg);
 
   /* ---------- the map from the keyboard ---------- */
@@ -94,10 +177,10 @@
   /* The first Tab stop on the map (A11Y-07): the pin furthest west of those in view that no pin drawn after it covers,
      so it is neither off the map nor hidden under another pin. */
   function inView() {
-    var all = pinsOf(), m = .04, s = svg.clientWidth ? V.w / svg.clientWidth : 1, at = function (c, k) { return +c.getAttribute(k); };
-    var under = function (c, i) { return all.slice(i + 1).some(function (o) { return Math.hypot(at(o, "cx") - at(c, "cx"), at(o, "cy") - at(c, "cy")) + at(c, "data-r0") * s <= at(o, "data-r0") * s + .01; }); };
+    var all = pinsOf().filter(shown), m = .04, s = svg.clientWidth ? V.w / svg.clientWidth : 1, at = function (c, k) { return +c.getAttribute(k); };
+    var under = function (c, i) { return all.slice(i + 1).some(function (o) { return Math.hypot(at(o, "cx") - at(c, "cx"), at(o, "cy") - at(c, "cy")) <= at(o, "data-r0") * s + .01; }); };   // its middle is under a later pin
     var seen = all.filter(function (c, i) { var x = at(c, "cx"), y = at(c, "cy"); return x >= V.x + V.w * m && x <= V.x + V.w * (1 - m) && y >= V.y + V.h * m && y <= V.y + V.h * (1 - m) && !under(c, i); });
-    return seen.sort(function (a, b) { return at(a, "cx") - at(b, "cx") || at(a, "cy") - at(b, "cy"); })[0] || all[0];
+    return seen.sort(function (a, b) { return at(a, "cx") - at(b, "cx") || at(a, "cy") - at(b, "cy"); })[0] || all[0] || pinsOf()[0];
   }
   /* The focus ring (A11Y-07): one circle drawn after every pin (#halo), so a pin under another still shows it, in the
      focus colour. A pin's own colours are custom properties, so the picked look in extras.css wins over them too. */
@@ -114,7 +197,7 @@
   function near(c, key) {
     var x = +c.getAttribute("cx"), y = +c.getAttribute("cy"), best = null, score = Infinity;
     pinsOf().forEach(function (o) {
-      if (o === c) return;
+      if (o === c || !shown(o)) return;
       var dx = +o.getAttribute("cx") - x, dy = +o.getAttribute("cy") - y;
       var along = key === "ArrowRight" ? dx : key === "ArrowLeft" ? -dx : key === "ArrowDown" ? dy : -dy, across = Math.abs(key === "ArrowRight" || key === "ArrowLeft" ? dy : dx);
       if (along <= .01) return;
@@ -123,21 +206,21 @@
     });
     return best;
   }
-  function reveal(c) {   // bring a focused pin onto the map if the view has moved away from it
+  function reveal(c) {   // turn the globe to a focused pin if it is round the back or off the view (at once, so it can take the focus)
     var x = +c.getAttribute("cx"), y = +c.getAttribute("cy"), m = .06;
-    if (x < V.x + V.w * m || x > V.x + V.w * (1 - m) || y < V.y + V.h * m || y > V.y + V.h * (1 - m)) setV({ x: x - V.w / 2, y: y - V.h / 2, w: V.w, h: V.h });
+    if (!shown(c) || x < V.x + V.w * m || x > V.x + V.w * (1 - m) || y < V.y + V.h * m || y > V.y + V.h * (1 - m)) { flight++; rl = +c.getAttribute("data-ln"); rp = Math.max(-80, Math.min(80, +c.getAttribute("data-la"))); setM(); sizePins(); }
   }
   svg.addEventListener("keydown", function (e) {
     var c = e.target.closest && e.target.closest("circle[data-id]"), k = e.key;
     if (k === "+" || k === "=") { e.preventDefault(); zin(); return; }
     if (k === "-" || k === "_") { e.preventDefault(); zout(); return; }
-    if (k === "0") { e.preventDefault(); animateTo(globe()); return; }
+    if (k === "0") { e.preventDefault(); flyTo(null, null, globe(), 600); return; }
     if (!c) return;
     if (k === "Enter" || k === " " || k === "Spacebar") { e.preventDefault(); pick(c.getAttribute("data-id"), false); return; }
     var all = pinsOf(), to = null;
     if (k === "ArrowRight" || k === "ArrowLeft" || k === "ArrowUp" || k === "ArrowDown") to = near(c, k);
-    else if (k === "Home") to = all.slice().sort(function (a, b) { return a.getAttribute("cx") - b.getAttribute("cx"); })[0];
-    else if (k === "End") to = all.slice().sort(function (a, b) { return b.getAttribute("cx") - a.getAttribute("cx"); })[0];
+    else if (k === "Home") to = all.slice().sort(function (a, b) { return a.getAttribute("data-lng") - b.getAttribute("data-lng"); })[0];   // furthest west, wherever the globe faces
+    else if (k === "End") to = all.slice().sort(function (a, b) { return b.getAttribute("data-lng") - a.getAttribute("data-lng"); })[0];
     else return;
     e.preventDefault();
     if (to) { rove(to); reveal(to); to.focus(); }
@@ -174,12 +257,7 @@
       t.stops.map(function (s) { return "<li><span>" + esc(s.name) + "</span>" + pill(s.status) + "</li>"; }).join("") +
       "</ul>" + (t.status === "confirmed" ? "" : '<p class="meta"><span>Trip status</span>' + pill(t.status) + "</p>") + '<p><a class="txt" href="' + esc(safeUrl(t.source)) + '" target="_blank" rel="noopener" data-track="source">Read the source ↗</a></p><div class="pn"><button class="btn" type="button" data-go="-1"' + (i <= 0 ? " disabled" : "") + '>‹ Previous</button><button class="btn p" type="button" data-go="1"' + (i < 0 || i >= order.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
   }
-  function arcs(t) {
-    var g = $("arcs");
-    if (!t || !HOME[t.franchise]) { g.innerHTML = ""; return; }
-    var h = P(HOME[t.franchise][0], HOME[t.franchise][1]);
-    g.innerHTML = t.stops.filter(function (s) { return !sure || s.status === "confirmed"; }).map(function (s) { var p = P(s.lat, s.lng), dx = p[0] - h[0], dy = p[1] - h[1], dist = Math.hypot(dx, dy); if (dist < 2) return ""; return '<path class="arc" d="M' + h[0] + "," + h[1] + "Q" + ((h[0] + p[0]) / 2 - dy * .2) + "," + ((h[1] + p[1]) / 2 - dist * .25) + " " + p[0] + "," + p[1] + '"/>'; }).join("") + '<circle class="home" cx="' + h[0] + '" cy="' + h[1] + '" r="3"/>';
-  }
+  function arcs(t) { arcT = t; sizePins(); }   // drawn by sizePins, so they turn with the globe
   function pick(id, fly) {
     var t = trips.filter(function (x) { return x.id === id; })[0]; if (!t) return;
     var had = d.activeElement && d.activeElement.closest && d.activeElement.closest("#pins circle");
@@ -190,12 +268,14 @@
     sizePins();
     [].forEach.call(d.querySelectorAll("button.trip"), function (b) { b.setAttribute("aria-current", String(b.getAttribute("data-id") === id)); });
     try { History.prototype.replaceState.call(history, null, "", "#" + id); } catch (e) { }
-    if (fly !== false && t.stops.length) {
-      var ps = t.stops.map(function (s) { return P(s.lat, s.lng); });
-      if (HOME[t.franchise]) ps.push(P(HOME[t.franchise][0], HOME[t.franchise][1]));
-      var xs = ps.map(function (p) { return p[0]; }), ys = ps.map(function (p) { return p[1]; });
-      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), w = Math.max(x1 - x0, 30), h = Math.max(y1 - y0, 20), pad = .35;
-      animateTo({ x: (x0 + x1) / 2 - w * (.5 + pad), y: (y0 + y1) / 2 - h * (.5 + pad), w: w * (1 + 2 * pad), h: h * (1 + 2 * pad) });
+    if (fly !== false && t.stops.length) {   // turn to the trip and zoom until its stops (and home) fill the globe's face
+      var vs = t.stops.map(function (s) { return vec(s.lat, s.lng); });
+      if (HOME[t.franchise]) vs.push(vec(HOME[t.franchise][0], HOME[t.franchise][1]));
+      var c = [0, 0, 0]; vs.forEach(function (v) { c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; });
+      var cm = Math.hypot(c[0], c[1], c[2]) || 1; c = [c[0] / cm, c[1] / cm, c[2] / cm];
+      var spread = Math.max.apply(null, vs.map(function (v) { return Math.acos(Math.max(-1, Math.min(1, v[0] * c[0] + v[1] * c[1] + v[2] * c[2]))); }));
+      var size = Math.max(WW / 40, 2 * G * Math.sin(Math.min(spread * 1.3 + 2.5 * RAD, 80 * RAD)) * 1.25);
+      flyTo(Math.asin(c[2]) / RAD, Math.atan2(c[1], c[0]) / RAD, size >= WORLD.w ? WORLD : { w: size, h: size }, 800);
     }
   }
   /* One column (a phone): the trip card sits under the map and the legend, below the screen. Bring it up, its foot at
@@ -234,12 +314,12 @@
         if (n > 1) { var a = 2 * Math.PI * j / n, r = .18 * Math.sqrt(n); lat += r * Math.sin(a); lng += r * Math.cos(a) / Math.cos(lat * Math.PI / 180); }
         var p = P(lat, lng), r0 = s.precision === "venue" ? 5 : 7, ok = s.status === "confirmed" && t.status === "confirmed";
         var why = ok ? "" : t.status === "confirmed" ? " · this stop unverified" : " · unverified";
-        html += '<circle class="pin' + (ok ? "" : " un") + (t.id === cur ? " sel" : "") + '" role="button" tabindex="-1" data-id="' + esc(t.id) + '" data-r0="' + r0 + '" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + r0 + '" style="--pf:' + (COL[t.franchise] || ["#beb4da"])[0] + ";--ps:" + (COL[t.franchise] || ["", "#574c78"])[1] + '" aria-label="' + esc(s.name + ": " + NAME[t.franchise] + ", " + (t.season ? "Season " + t.season : "Season TBC") + why.replace(" · ", ", ")) + '" data-t="' + esc(s.name) + '" data-u="' + esc(NAME[t.franchise] + " · " + (t.season ? "Season " + t.season : "Season TBC") + why) + '"/>';
+        html += '<circle class="pin' + (ok ? "" : " un") + (t.id === cur ? " sel" : "") + '" role="button" tabindex="-1" data-id="' + esc(t.id) + '" data-r0="' + r0 + '" data-la="' + lat.toFixed(3) + '" data-ln="' + lng.toFixed(3) + '" data-lng="' + s.lng + '" cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + r0 + '" style="--pf:' + (COL[t.franchise] || ["#beb4da"])[0] + ";--ps:" + (COL[t.franchise] || ["", "#574c78"])[1] + '" aria-label="' + esc(s.name + ": " + NAME[t.franchise] + ", " + (t.season ? "Season " + t.season : "Season TBC") + why.replace(" · ", ", ")) + '" data-t="' + esc(s.name) + '" data-u="' + esc(NAME[t.franchise] + " · " + (t.season ? "Season " + t.season : "Season TBC") + why) + '"/>';
       });
     });
     $("pins").innerHTML = html;
-    var first = (cur && pinsOf(cur)[0]) || inView(); if (first) first.setAttribute("tabindex", "0");
-    sizePins();
+    sizePins();   // first, so the pins round the back are known before the Tab stop is chosen
+    var first = (cur && pinsOf(cur).filter(shown)[0]) || inView(); if (first) first.setAttribute("tabindex", "0");
     order = v.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0) || a.franchise.localeCompare(b.franchise); }).map(function (t) { return t.id; });
     var cs = new Set(v.map(function (t) { return t.country; })), conf = v.filter(function (t) { return t.status === "confirmed"; }).length;
     $("nT").textContent = fmt(v.length); $("nC").textContent = fmt(cs.size); $("nS").textContent = fmt(nS); $("nP").textContent = (v.length ? Math.round(conf / v.length * 100) : 0) + "%";
