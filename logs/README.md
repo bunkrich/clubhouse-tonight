@@ -336,5 +336,5 @@ The pages are served from the repo's own files, not from the live site, so analy
   - `kind`: the reconcile kind (time, runtime, episode_number, title, wwhl_number, wwhl_time, wwhl_runtime, missing_episode, wwhl_missing, extra_episode, wwhl_extra).
   - `from` / `to`: the site's value and Bravo's grid value, in short text.
   - `result`: `applied` (code changed data.js and the check passed), `undone` (code tried, the check failed, the file was put back), `handed_over` (left for the AI: a delete, an unknown show, an old grid, or an edit it couldn't make safely), `left` (already decided in checked.json, or nothing to do).
-  - `reason`: why, in a few words.
+  - `reason`: why, in a few words. A reason that starts with `same-day update HH:MM ET` was applied by `.github/same_day.py` after the morning refresh (from Jan 1, 2027), and the site was republished then.
 - Track P3 decides which columns can retire, after reading what the Sunday "weekly stats" task uses. Nothing is trimmed before then.

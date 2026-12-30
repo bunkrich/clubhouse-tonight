@@ -268,3 +268,12 @@ Brent, Dec 30, 2026, picking next-season predictions from the "what I'd build ne
 | Weekly Part C, new bullet | No step | Every entry is re-checked and re-dated once a week, and moved on after a premiere | The page prints the day it was last checked |
 
 Nothing else changes: PREMIERES, RADAR and RETURNING keep their rules, and the guess is worked out by the build, never by a run.
+
+## Same-day updates (D-58, Dec 30, 2026; Brent: "Do 1, 3, 4", 3 being "fixes to tonight's schedule go up that afternoon")
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 2a, new bullet | Only the morning run changed the schedule | The morning run also looks for yesterday's same-day updates, and writes their CHANGES entry and any missing synopsis | Code publishes the fact the same day but writes no wording |
+| `prefetch.yml` (not a routine) | Four timed reads a day, none of which touched the site | A fifth read aimed at the afternoon, and a same-day job after each timed read | See `.github/same_day.py` for the rules |
+
+The scheduled-task prompts don't change.
