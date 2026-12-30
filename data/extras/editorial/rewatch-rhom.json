@@ -1155,7 +1155,8 @@
      "She was already married"
     ],
     "c": 2
-   }
+   },
+   "drama": "Joanna has forgiven Adriana for last season, but she has brought mace in her purse, and a taser too. Lea isn't coming. The rest of them would like to know when Adriana got married, because it turns out that it was years ago. Adriana says that Lea knew: she was the maid of honor. She says that she'll call her, and they'll sit down. Then Marysol tells them that Mama Elsa has had a stroke. It makes the rest of it look small. Adriana and Joanna make up again."
   },
   {
    "id": "rhom-s03e02",
@@ -1395,7 +1396,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/251701/watch-what-happens-live-10x67-ja-rule-lisa-hochstein"
    },
-   "recap": "https://www.realitytea.com/2013/10/15/real-housewives-of-miami-recap-so-i-married-an-axe-murderer/",
    "hook": "A church full of guests in white, looking at the door.",
    "trivia": {
     "q": "What color do guests have to wear in church?",
@@ -1405,7 +1405,13 @@
      "White"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "The guests were asked to dress for The Great Gatsby. The bride was more than an hour and a half late for her own reception.",
+    "url": "https://www.realitytea.com/2013/10/15/real-housewives-of-miami-recap-so-i-married-an-axe-murderer/",
+    "by": "Reality Tea"
+   },
+   "drama": "The reception was due to start at nine. At half past ten the bride's still upstairs getting dressed. There's no dinner either. Alexia gets Marysol and Lisa to talk about Lea, and it goes the way that you'd think. Lenny's in the wedding party, he's worked all week, and he walks out. Lisa finds him waiting for his car and begs him to come back in, and he does. A few blocks away Lea and Joanna, who weren't invited, are watching the hotel through a telescope with some wine."
   },
   {
    "id": "rhom-s03e11",
@@ -1423,7 +1429,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/251706/watch-what-happens-live-10x72-amy-sedaris-lea-black"
    },
-   "recap": "https://www.realitytea.com/2013/10/22/real-housewives-of-miami-recap-50-shades-of-black/",
    "blogs": [
     {
      "who": "Lisa",
@@ -1443,6 +1448,11 @@
      "New York"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Neither of Romain's parents came to his wedding to Joanna.",
+    "url": "https://www.realitytea.com/2013/10/22/real-housewives-of-miami-recap-50-shades-of-black/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1742,7 +1752,8 @@
      "Martina"
     ],
     "c": 1
-   }
+   },
+   "drama": "It's the day after the big dinner in the Hamptons. Nicole says that Marysol's a sociopath for what she stirred up, and Alexia tells Guerdy that she's lucky she missed it. Julia has poured the shots. She'd like everybody to have a good time, and it's a long way from her goats. Then she gets down on her knees in front of Adriana with a ring. It's a promise ring, for a friend. Nobody knows where to look."
   },
   {
    "id": "rhom-s04e09",
@@ -1830,7 +1841,6 @@
     "url": "https://screenrant.com/rhom-alexia-echevarria-todd-nepola-married-st-barths/",
     "by": "Screen Rant"
    },
-   "recap": "https://www.realitytea.com/2022/02/25/real-housewives-of-miami-season-4-finale-recap-alexias-south-beach-suffering/",
    "hook": "A wedding week that turns into something else.",
    "trivia": {
     "q": "Who is Alexia engaged to?",
@@ -1840,7 +1850,15 @@
      "Marcus"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "The wedding in St. Barts was four months after the one that never happened.",
+     "url": "https://www.realitytea.com/2022/02/25/real-housewives-of-miami-season-4-finale-recap-alexias-south-beach-suffering/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Alexia's mother came home from the hospital, and died on the day that Alexia was going to be married. Guerdy, who'd planned the wedding, can't stay in front of the camera. At Nicole's house they all put on black and say some words about her mother, except for Lisa, who's in bright green. Marysol and Nicole say that they might be friends after all. Four months later Alexia and Todd get married in St. Barts, on their own, with the champagne flutes for her mother."
   },
   {
    "id": "rhom-s04e13",
@@ -2028,7 +2046,8 @@
      "Polo"
     ],
     "c": 0
-   }
+   },
+   "drama": "Adriana has a new man, and Alexia has looked him up. She gets out the marriage records at dinner, in front of everybody. Adriana had already rung him to ask, and he'd said that he was divorced. Back home Adriana calls a rehearsal for her music video, and only Kiki comes. Alexia, Marysol and Larsa are at lunch. Larsa was at the club when Lenny and Lisa ran into each other, and \"it got ugly.\" She has one more: a friend says that they saw Julia kissing a man."
   },
   {
    "id": "rhom-s05e08",
@@ -2306,7 +2325,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2674127/watch-what-happens-live-20x181-alexia-nepola-garcelle-beauvais"
    },
-   "recap": "https://www.realitytea.com/2023/11/02/real-housewives-of-miami-season-6-episode-1-recap-the-dramas-already-started/",
    "hook": "New horizons, and a call from the doctor.",
    "trivia": {
     "q": "What is Lisa still in the middle of?",
@@ -2316,7 +2334,20 @@
      "A book tour"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Marcus and Jody were both new this season. The first scene with them is on a yacht.",
+    "url": "https://www.realitytea.com/2023/11/02/real-housewives-of-miami-season-6-episode-1-recap-the-dramas-already-started/",
+    "by": "Reality Tea"
+   },
+   "drama": "Alexia's party is called New Horizons, and Todd hasn't turned up. Larsa and Guerdy are arguing. Julia tells Marysol that she's surprised to see her there, and calls her selfish, and Alexia doesn't step in. The men take some of Todd's cigars outside. Guerdy goes out too, and she's crying. When Larsa comes after her she says, \"When I ask for you, come for me.\" Larsa doesn't understand. Then it's the day before, on a park bench, and Guerdy's telling her husband what the doctor said.",
+   "more": [
+    {
+     "text": "Larsa and Lisa both brought new boyfriends this season, and took them out on a yacht together.",
+     "url": "https://www.realitytea.com/2023/11/02/real-housewives-of-miami-season-6-episode-1-recap-the-dramas-already-started/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhom-s06e02",
@@ -2412,7 +2443,8 @@
      "A night at the opera"
     ],
     "c": 2
-   }
+   },
+   "drama": "Larsa told people that Guerdy had cancer before Guerdy could. Now everybody's at Julia's party for Martina, who's come through it twice. Alexia says that she already knew. Nicole says that Larsa rang her to ask if it was real. When Larsa walks in Guerdy says, \"I'm not talking to you.\" Julia's about to sing in front of people for the first time in her life. Lisa hasn't come, so Larsa calls her. The police are at her house."
   },
   {
    "id": "rhom-s06e06",
@@ -2445,7 +2477,8 @@
      "Paints her portrait"
     ],
     "c": 0
-   }
+   },
+   "drama": "In the car on the way there Lisa's talking about Lenny again. Marysol tells her that Jody will get tired of it, and Guerdy agrees from the back seat: even Russell wouldn't put up with it. Lisa thinks that it's a very negative conversation. In the other car Alexia tells Julia that they won't be sharing a room, and it's something to do with Todd. Julia turns it over for the rest of the ride. \"Is it because I'm a lesbian?\" she asks Adriana."
   },
   {
    "id": "rhom-s06e07",
@@ -2530,7 +2563,6 @@
    ],
    "viewersM": 0.52,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/6/episodes/mamacita-madness-part-2-episode-10/821d35a3-827a-3cb4-af2c-c3983b33fcb3",
-   "recap": "https://www.realitytea.com/2024/01/03/real-housewives-of-miami-season-6-episode-10-recap-mamacita-madness-part-2/",
    "hook": "Part two of a lunch. Nobody has eaten.",
    "trivia": {
     "q": "Which former Housewife turns up at lunch?",
@@ -2540,7 +2572,13 @@
      "Cristy Rice"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "Guerdy came home from surgery to a display that her children had made: a photo, Gatorade, snacks and notes.",
+    "url": "https://www.realitytea.com/2024/01/03/real-housewives-of-miami-season-6-episode-10-recap-mamacita-madness-part-2/",
+    "by": "Reality Tea"
+   },
+   "drama": "The lunch is over, and they're all explaining it. Julia tells Adriana that she was wrong to go after Alexia, and Adriana asks whose friend she is, and leaves. Marysol and Alexia, both in black, go over it with drinks. The story has holes in it like Swiss cheese, says Marysol, and they think that Nicole's hiding something. None of it matters at Guerdy's house. She's home five hours after her surgery. Her boys have left her a photo, some snacks and some notes by the bed. \"This is what home is all about,\" she says."
   },
   {
    "id": "rhom-s06e11",
@@ -2559,7 +2597,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2733599/watch-what-happens-live-21x04-lisa-hochstein-larsa-pippen"
    },
-   "recap": "https://www.realitytea.com/2024/01/10/real-housewives-of-miami-season-6-episode-11-recap-invite-only/",
    "hook": "A shopping lunch, by invitation only.",
    "trivia": {
     "q": "Who finds out she's been left out?",
@@ -2569,6 +2606,11 @@
      "Kiki"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Julia hadn't modeled in a show for more than 20 years before this one.",
+    "url": "https://www.realitytea.com/2024/01/10/real-housewives-of-miami-season-6-episode-11-recap-invite-only/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2657,6 +2699,11 @@
      "text": "Some rowers won't take visitors to the island, out of superstition.",
      "url": "https://en.wikipedia.org/wiki/Island_of_the_Dolls",
      "by": "Wikipedia"
+    },
+    {
+     "text": "The story of the Island of the Dolls is that a man there saw a child drown, and hung up dolls for the ghost to play with.",
+     "url": "https://www.realitytea.com/2024/01/31/real-housewives-of-miami-season-6-episode-14-recap-row-me-off-this-boat/",
+     "by": "Reality Tea"
     }
    ],
    "hook": "A shrine in the morning, a boat in the afternoon.",
@@ -2668,7 +2715,8 @@
      "A sombrero"
     ],
     "c": 0
-   }
+   },
+   "drama": "They're on a boat in the canals near Mexico City. Lisa and Kiki are arguing, and Kiki tells Lisa not to stand up. Lisa stands up. Something flies past her, and she says that it's assault. It was a juice box. \"Call the police!\" says Marysol. Larsa says that Lisa's gone too far and suggests a prayer, and Lisa won't hold hands. Adriana asks God to help some of them more than others. Then the boat goes past the Island of the Dolls, and nobody's laughing."
   },
   {
    "id": "rhom-s06e15",
@@ -2851,7 +2899,8 @@
      "Files for divorce"
     ],
     "c": 2
-   }
+   },
+   "drama": "Lisa and Jody have had dinner with Marcus, and Larsa minds. She'd stayed away from Lenny, she says, because she was Lisa's friend. Lisa says that she wasn't at the dinner, and that she can't tell Jody what to do. Larsa's answer to that can't go on this page. Lisa asks her to have some manners in her house. Marysol tells Lisa that she's had too much to drink. \"Coming from you?!\" says Lisa. She calls Larsa's first breakup fake, and Larsa's asked to leave."
   },
   {
    "id": "rhom-s07e02",
@@ -2949,7 +2998,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3294699/watch-what-happens-live-22x111-stephanie-shojaee-sara-foster"
    },
-   "recap": "https://www.realitytea.com/2025/07/09/real-housewives-of-miami-rhom-season-7-episode-5-recap-miami-goddesses/",
    "hook": "A hurricane is coming, and so, eventually, is Lisa.",
    "trivia": {
     "q": "How late does the group arrive?",
@@ -2959,6 +3007,11 @@
      "Two hours"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "Shoma Bazaar, where Stephanie meets Larsa and Kiki, is her own food hall.",
+    "url": "https://www.realitytea.com/2025/07/09/real-housewives-of-miami-rhom-season-7-episode-5-recap-miami-goddesses/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3022,7 +3075,8 @@
      "Her X-rays"
     ],
     "c": 1
-   }
+   },
+   "drama": "At Guerdy's party the messages between her and Julia go up on the wall. Guerdy says that it's so they can move on. They show that Julia had asked her on the cruise, which isn't how Julia had told it. Marysol says that she might as well have tied Julia to a stake. Outside, Stephanie says that she's staying neutral, Alexia says that there's no such thing, and it gets as far as each other's husbands. Julia has messages of her own on her phone. She won't show them."
   },
   {
    "id": "rhom-s07e08",
@@ -3089,7 +3143,6 @@
    ],
    "viewersM": 0.29,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-miami/6025514763134460112/seasons/7/episodes/the-thrill-of-seville-episode-10/e0d33b7c-74c6-35de-a90f-8b825cceaf24",
-   "recap": "https://www.realitytea.com/2025/08/13/real-housewives-of-miami-rhom-season-7-episode-10-recap-the-thrill-of-seville/",
    "hook": "Some arrive by private jet. One arrives by train.",
    "trivia": {
     "q": "Which city do they fly to?",
@@ -3099,6 +3152,11 @@
      "Madrid"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Stephanie's husband had her moved to a presidential suite of her own.",
+    "url": "https://www.realitytea.com/2025/08/13/real-housewives-of-miami-rhom-season-7-episode-10-recap-the-thrill-of-seville/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3145,7 +3203,8 @@
      "A notary"
     ],
     "c": 2
-   }
+   },
+   "drama": "At dinner in Spain Kiki says that Adriana called her ratchet. Adriana says that Kiki has mentioned her age. Lisa says sorry for the day before, and Adriana talks over it. Stephanie, who's paying, gets up. \"This is the third dinner that all of you guys ruined!\" she says. She's meant to be flying them to Marbella on her jet, and there are two people who can't sit together. Back at the hotel she draws a plan of the seats to see if it can be done. One rule: no zippers."
   },
   {
    "id": "rhom-s07e13",
@@ -3282,7 +3341,20 @@
      "Adriana"
     ],
     "c": 2
-   }
+   },
+   "more": [
+    {
+     "text": "By the end of the season Julia had been in Carmen at the Florida Grand Opera.",
+     "url": "https://www.realitytea.com/2025/09/25/real-housewives-of-miami-rhom-season-7-episode-17-recap-frosty-friendships/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "Lisa and Jody made an app for people who are splitting up. It's called SplitWell.",
+     "url": "https://www.realitytea.com/2025/09/25/real-housewives-of-miami-rhom-season-7-episode-17-recap-frosty-friendships/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Kiki's launching a cocktail to raise money for a health charity in Haiti, and her father's there. Then she tells them what Marysol told her. Adriana did say \"ratchet,\" and it was Marysol who came up with \"wretched\" for her. Nobody says anything for a while. Adriana says that Marysol manipulates people. \"You're old and miserable,\" she tells her. The cards at the end catch up with everybody, and the last one's Alexia's: Todd divorced her, they tried dating, and it didn't last."
   },
   {
    "id": "rhom-s07e18",

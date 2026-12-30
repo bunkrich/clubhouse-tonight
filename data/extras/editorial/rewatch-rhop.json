@@ -578,7 +578,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/582016/watch-what-happens-live-13x16-gizelle-bryant-marlon-wayans"
    },
-   "recap": "https://www.realitytea.com/2016/01/25/real-housewives-potomac-recap-divas-queens-bubalas/",
    "hook": "A naming ceremony, a framed list of rules and a new girl named Ashley.",
    "trivia": {
     "q": "What does Katie host for her twins?",
@@ -588,6 +587,11 @@
      "A first birthday"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Ashley was 26 and Michael was 55. She wanted a baby, and it had to be a Gemini or a Leo.",
+    "url": "https://www.realitytea.com/2016/01/25/real-housewives-potomac-recap-divas-queens-bubalas/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -673,7 +677,8 @@
      "The Hamptons"
     ],
     "c": 1
-   }
+   },
+   "drama": "Ashley has put them all up at the beach, and not everybody's happy with the rooms. At dinner Charrisse asks each of them to say something nice about the others. Gizelle tells Katie that she enjoys her, even if she's a bit ditzy. Then Charrisse asks for stories that show who they really are, and gets asked about her marriage. She cries: Eddie's a good father, and he isn't there. Karen says that her mother has dementia. It's Robyn's turn, and she can't get the words out. A friend of Juan's had been taking their money."
   },
   {
    "id": "rhop-s01e07",
@@ -745,7 +750,6 @@
    "places": [],
    "viewersM": 1.64,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/1/episodes/rules-of-enragement-episode-10/ae414b27-c304-3268-92c9-af844480fd99",
-   "recap": "https://www.realitytea.com/2016/04/04/real-housewives-potomac-finale-recap-rules-enragement/",
    "hook": "A peace lunch. You can guess about the peace.",
    "trivia": {
     "q": "Where is Andrew going without Katie?",
@@ -755,7 +759,19 @@
      "Iceland"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "A guest got out of a limo at the fundraiser and wrote a check for $25,000.",
+    "url": "https://www.realitytea.com/2016/04/04/real-housewives-potomac-finale-recap-rules-enragement/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "Gizelle's father worked with Dr. King. He remembers a fundraiser with unsold tickets: Dr. King prayed, and a man got out of a limo with a check for $25,000.",
+     "url": "https://www.realitytea.com/2016/04/04/real-housewives-potomac-finale-recap-rules-enragement/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhop-s01e11",
@@ -924,7 +940,8 @@
      "Gizelle"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's game night at Monique's, with barbecue and spades. Ashley comes in to ask Gizelle about a rumor to do with Juan, and Monique walks out so that she won't have to hear gossip. A friend runs after her to tell her what they're saying. She goes back in and asks Gizelle what her problem is. Gizelle stays very calm, and she's asked to leave, and picks up her bag. Then Charrisse arrives in tears, and the others go to her. She asks why Gizelle was thrown out. Monique hears her name and heads for the driveway."
   },
   {
    "id": "rhop-s02e06",
@@ -1070,7 +1087,8 @@
      "She is getting divorced"
     ],
     "c": 0
-   }
+   },
+   "drama": "Charrisse has turned part of her house into a champagne room, and there's a ribbon with giant gold scissors. It's lovely, and nobody's talking about it. Gizelle has found out that Karen moved house as soon as they were back from Bermuda. Karen says that it's in Great Falls, that she isn't renting it, and that she's test-driving it. Ashley tells her that she can't be the Grande Dame of Potomac if she doesn't live there. Karen calls her an idiot."
   },
   {
    "id": "rhop-s02e12",
@@ -1156,7 +1174,8 @@
      "The Baltimore Sun"
     ],
     "c": 0
-   }
+   },
+   "drama": "Karen's taking Robyn to lunch, to thank her for picking up the phone when the news about the taxes came out. Juan has told Robyn to leave it alone. She asks Karen to admit that she knew. Everybody thinks so, she says. Karen would like to know who everybody is. \"Betrayed!\" she shouts. Robyn says that it's all over the blogs, and Karen asks her what a blog is. It was in the Post, too, and she's quite proud of that. Robyn tells her to go home to Virginia. Karen tells her to go home alone."
   },
   {
    "id": "rhop-s03e02",
@@ -1181,7 +1200,15 @@
      "A press conference"
     ],
     "c": 2
-   }
+   },
+   "more": [
+    {
+     "text": "Nobody'd met Karen's assistant before. His name's Matt, and he's going to be a legend.",
+     "url": "https://www.realitytea.com/2018/04/09/real-housewives-potomac-recap-crazed-confused/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Karen's holding a press conference, about herself, for four people. There's water, there's no food, and there are notepads. She's in a camouflage jumpsuit. Gizelle's in a T-shirt that says #freeuncleben. Karen hands out printed copies of Gizelle's tweets, and Gizelle says that she only retweeted it. Karen says that she and Ray are married but that their money isn't. Ashley asks if he'll be indicted, and Karen has a question back about Michael and a photo. A waiter stands there the whole time with the water and tries not to laugh."
   },
   {
    "id": "rhop-s03e03",
@@ -1579,7 +1606,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1526428/watch-what-happens-live-15x129-gizelle-bryant-brandi-redmond"
    },
-   "recap": "https://www.realitytea.com/2018/08/06/real-housewives-of-potomac-finale-recap-mind-your-business/",
    "hook": "The pizza has gone cold. The questions haven't.",
    "trivia": {
     "q": "What does Ashley's ultimatum concern?",
@@ -1589,7 +1615,19 @@
      "Having a baby"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "Ashley's parents-in-law weren't in the restaurant, but her own family was: she'd put up $35,000 toward her mother's new start, and it still wasn't finished.",
+    "url": "https://www.realitytea.com/2018/08/06/real-housewives-of-potomac-finale-recap-mind-your-business/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "Robyn had put $35,000 into the house that she was fixing up, fired one contractor, and it still wasn't done.",
+     "url": "https://www.realitytea.com/2018/08/06/real-housewives-of-potomac-finale-recap-mind-your-business/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhop-s03e19",
@@ -1654,7 +1692,8 @@
      "A casserole"
     ],
     "c": 0
-   }
+   },
+   "drama": "Candiace would like her brother at her wedding, and her mother wouldn't. Her mother's also paying for it. Karen comes over, and they have a good laugh about the tree that Ashley gave Candiace last year, which is dead, and Candiace can't work the blender. Then she's crying, and Karen's kind about it. So Candiace goes to see her mother and asks. It goes the way that she was afraid it would, and for once she shouts back."
   },
   {
    "id": "rhop-s04e02",
@@ -1680,7 +1719,8 @@
      "Gizelle"
     ],
     "c": 0
-   }
+   },
+   "drama": "Candiace is getting married, and most of the guests aren't speaking. Ashley tries to talk to Karen and Monique, and they won't. But it's a wedding. Monique says sorry to Gizelle, and Gizelle takes it. Gizelle has baked cookies for Karen, who walks past her, and by the end of the night she goes up to Karen and says that she'd like her friend back. Candiace sings to Chris. Her brother, who had been the whole argument, sits quietly all night. Right at the end he says something."
   },
   {
    "id": "rhop-s04e03",
@@ -1766,7 +1806,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1666099/watch-what-happens-live-16x89-robin-givens-and-robyn-dixon"
    },
-   "recap": "https://www.realitytea.com/2019/06/10/real-housewives-of-potomac-recap-boundaries-bayous-and-beignets/",
    "hook": "An 80th birthday, an old flame and Karen at the end of her patience.",
    "trivia": {
     "q": "Whose 80th birthday is it?",
@@ -1776,6 +1815,11 @@
      "Ray's"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "The dinner in New Orleans had a guest that nobody could shade: the city's first female mayor.",
+    "url": "https://www.realitytea.com/2019/06/10/real-housewives-of-potomac-recap-boundaries-bayous-and-beignets/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2048,7 +2092,8 @@
      "Grande"
     ],
     "c": 1
-   }
+   },
+   "drama": "Karen won't say which shop is going to sell her perfume, and Gizelle can't stop asking. It's Bloomingdale's. Monique has her baby, a boy, and so does Ashley. Candiace and Chris are paying the mortgage on their own, and she isn't speaking to her mother. Robyn sells the house that she's been fixing up since anybody can remember, for a good profit. Gizelle's in hers. It's the first time in a while that they've all got something to be pleased about."
   },
   {
    "id": "rhop-s04e19",
@@ -2130,7 +2175,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1930317/watch-what-happens-live-17x129-gizelle-bryant-keke-palmer"
    },
-   "recap": "https://www.realitytea.com/2020/08/03/real-housewives-of-potomac-season-5-premiere-recap/",
    "hook": "An old love story gets a new chapter, and everybody has read the last one.",
    "trivia": {
     "q": "Who is Gizelle back with?",
@@ -2140,6 +2184,11 @@
      "Kevin"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "The party they were pricing up came to nearly $22,000 for the room.",
+    "url": "https://www.realitytea.com/2020/08/03/real-housewives-of-potomac-season-5-premiere-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2347,7 +2396,8 @@
      "Ashley"
     ],
     "c": 0
-   }
+   },
+   "drama": "Karen has sat them all down to talk about the fight. Candiace is with her therapist, and Monique has come to explain herself. Gizelle says that she has an image to protect, that she won't be near Monique, and leaves. Monique's holding her baby. She says that people have talked wildly to her, and wonders if it's time for her to go. Robyn and Wendy listen, and say that they'd like to see it rather than hear it."
   },
   {
    "id": "rhop-s05e11",
@@ -2582,7 +2632,8 @@
      "Ray"
     ],
     "c": 1
-   }
+   },
+   "drama": "Karen's launching her wigs, and she's asked Candiace to come early. If Candiace had, she'd have walked into Monique. She asks Karen about it and they start to argue. Then there's shouting somewhere else. Michael has gone up to Chris, and Chris has put out an arm to move him away. Michael says that he's going to jail. Juan gets pushed when they're pulled apart. Michael goes on shouting, at the producers now, and Ashley can't get him to stop."
   },
   {
    "id": "rhop-s05e20",
@@ -2827,7 +2878,8 @@
      "Ray"
     ],
     "c": 1
-   }
+   },
+   "drama": "Ashley has driven to Virginia to tell Wendy about a rumor that's going round about Eddie. Wendy goes back into the house to tell everybody, and looks at Gizelle the whole time. Robyn wants to know what's happening, and Wendy tells her what she can do. She says that even God's ashamed of Gizelle. Then she starts on Gizelle's marriage. Ashley says goodnight: she has children to get back to. Candiace follows her into the kitchen to ask why she'd bring something from a blog, and Ashley says that Candiace is the one who talks to them."
   },
   {
    "id": "rhop-s06e08",
@@ -2849,7 +2901,8 @@
      "Potomac"
     ],
     "c": 0
-   }
+   },
+   "drama": "Mia tells Wendy that Gizelle called her a weak b*tch after she'd left the room. She didn't, and it'll take them until dinner to find that out. At the table Robyn asks if Wendy's going to ignore her too, or only Gizelle. Wendy says sorry. Robyn isn't sure that she means it. Then Wendy asks Gizelle about what Mia said, and Mia's in trouble. Wendy makes a speech about needing nothing from Gizelle, and Karen does the faces."
   },
   {
    "id": "rhop-s06e09",
@@ -3075,7 +3128,6 @@
    "places": [],
    "viewersM": 1.02,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/6/episodes/altar-ed-state-of-mind-episode-17/674b01d6-3878-3d43-9d8a-829c9a41c51b",
-   "recap": "https://www.realitytea.com/2021/11/01/real-housewives-of-potomac-season-6-finale-recap-the-whitest-of-privilege/",
    "hook": "The Grande Dame walks down the aisle, for the second time, to the same man.",
    "trivia": {
     "q": "How many years are Karen and Ray celebrating?",
@@ -3085,7 +3137,13 @@
      "10"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "The singer was a surprise: Macy Gray.",
+    "url": "https://www.realitytea.com/2021/11/01/real-housewives-of-potomac-season-6-finale-recap-the-whitest-of-privilege/",
+    "by": "Reality Tea"
+   },
+   "drama": "Karen and Ray are getting married again after 25 years, and Macy Gray's there to sing. Afterward there's Michael and Chris. Chris says that he'd let it all go. Michael would like an apology first. Candiace says that it's the whitest privilege that she's ever seen, and Michael says that he doesn't know what that means. The two men agree to leave each other's wives alone. Candiace isn't as pleased as you'd think. She'd have liked Chris to be angrier."
   },
   {
    "id": "rhop-s06e18",
@@ -3165,7 +3223,15 @@
      "Wendy Williams"
     ],
     "c": 0
-   }
+   },
+   "more": [
+    {
+     "text": "Nicki Minaj asked to be there. She'd said on Instagram that she wanted to host the reunion, and Andy said yes.",
+     "url": "https://www.realitytea.com/2021/11/29/real-housewives-of-potomac-recap-ladies-and-gentleman-nicki-minaj/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Nicki Minaj has the chair and the cards. She'd like to know how Wendy went from politics to candles. She asks the others how well they'd thought Candiace's song would do, and Mia says that she hadn't expected much. Candiace has sold about 20,000 copies of the album. Did she use Auto-Tune? A bit. Then Nicki asks her to sing, right there. She won't do that one. She does another, and the room goes quiet, and nobody can say now that she can't sing."
   },
   {
    "id": "rhop-s06e22",
@@ -3491,7 +3557,8 @@
      "Gizelle"
     ],
     "c": 0
-   }
+   },
+   "drama": "Karen's having a live show, and Ashley has brought her friend Deborah, who says that Chris was flirting at a party last spring. He stood too close at the bar, she says. That's all of it. Nobody has told Candiace who's sitting there. When Robyn does, she goes over. Deborah holds her ground. Ashley tries to get them to sit down and talk, and Candiace says that she won't be talking to a character from Sesame Street."
   },
   {
    "id": "rhop-s07e13",
@@ -4266,7 +4333,20 @@
      "Wigs"
     ],
     "c": 0
-   }
+   },
+   "more": [
+    {
+     "text": "There was an NFL player's wife at the party, and Wendy wanted to know everything about Taylor Swift.",
+     "url": "https://www.realitytea.com/2024/10/06/real-housewives-of-potomac-season-9-episode-1-recap-a-crash-course-in-deflection/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "Jassi's partner played for the Kansas City Chiefs, so Wendy wanted to know everything about Taylor Swift.",
+     "url": "https://www.realitytea.com/2024/10/06/real-housewives-of-potomac-season-9-episode-1-recap-a-crash-course-in-deflection/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "It's Karen's birthday, and there's a drink with no alcohol in it called The Grande Dame. She isn't amused. She arrives in a hat with sparkles on it, asks who her real friends are, and nobody answers. Gizelle hands out hats with names on them. Mia's is \"The King,\" since she has two men. She's laughing about it until Karen and Gizelle bring up her children. Mia says that they're thriving, and walks out. It's the first walkout of the season, and it's the first episode."
   },
   {
    "id": "rhop-s09e02",
@@ -4315,7 +4395,6 @@
    ],
    "viewersM": 0.62,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/9/episodes/bunking-beds-and-butting-heads-episode-4/99e54d04-23a7-378d-96bd-d617d9df8352",
-   "recap": "https://www.realitytea.com/2024/10/27/real-housewives-of-potomac-rhop-season-9-episode-4-recap-bunking-beds-and-butting-heads/",
    "hook": "A lake house, bunk beds and a story someone kept for years.",
    "trivia": {
     "q": "Who is Mia's secret about?",
@@ -4325,7 +4404,13 @@
      "Wendy"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Lake Norman is the man-made lake outside Charlotte. The captain was called Mike.",
+    "url": "https://www.realitytea.com/2024/10/27/real-housewives-of-potomac-rhop-season-9-episode-4-recap-bunking-beds-and-butting-heads/",
+    "by": "Reality Tea"
+   },
+   "drama": "Karen has some bad news for Stacey: they think that she's boring. Not anybody in particular, she says. It's a general consensus. Stacey says that they've just never met anybody so positive. On the boat she asks who said it, everybody looks at the lake, and Wendy points at Mia. It ends in a laugh. At dinner Gizelle and Karen make up. Then Mia says that Karen once rang her by accident, and that she could hear her talking to a man who wasn't Ray."
   },
   {
    "id": "rhop-s09e05",
@@ -4731,7 +4816,8 @@
      "Married"
     ],
     "c": 1
-   }
+   },
+   "drama": "Karen isn't there. She was found guilty in December, and Andy asks why it ever went to a trial. Gizelle has heard that she was offered a deal, and thinks that Karen believed that she'd win. Ashley says that a journalist told her there was somebody else in the car. They all watch some film of Karen and Ray talking about that night, and Gizelle says that it isn't the same as owning it. Stacey finishes with \"still I rise.\" \"Leave Maya Angelou alone!\" says Gizelle."
   },
   {
    "id": "rhop-s10e01",
@@ -4908,7 +4994,6 @@
    "places": [],
    "viewersM": 0.42,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-potomac/8038056425113847112/seasons/10/episodes/guess-whos-back-episode-7/bafb1c03-c4ac-3580-b112-60f53d9ad5eb",
-   "recap": "https://www.realitytea.com/2025/11/17/the-real-housewives-of-potomac-rhop-season-10-episode-7-recap-guess-whos-back/",
    "hook": "A familiar face, five seasons later.",
    "trivia": {
     "q": "Who makes a return?",
@@ -4918,7 +5003,13 @@
      "Monique"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "The three of them were in Texas for two hours.",
+    "url": "https://www.realitytea.com/2025/11/17/the-real-housewives-of-potomac-rhop-season-10-episode-7-recap-guess-whos-back/",
+    "by": "Reality Tea"
+   },
+   "drama": "Jassi's getting married in Texas, and three of them have flown in for it. They have two hours. Then it's back on a plane for World Pride, because Ashley and Gizelle have a float. Everybody gets an airbrushed T-shirt with a name on it that they can't wear home. In comes Monique, dancing. She and Gizelle are fine. Keiarna, who's only just met her, thinks that Monique ought to know something about Stacey and Chris."
   },
   {
    "id": "rhop-s10e08",
@@ -5087,7 +5178,8 @@
      "A front door"
     ],
     "c": 0
-   }
+   },
+   "drama": "It's a girls' trip to Colorado, and the water has stopped. Some of the bedrooms are at 90 degrees, and Gizelle has a twin bed. Wendy says that it's the worst trip of all time. On the second day Gizelle takes over. \"We need amenities! We need water,\" she says, and starts to look for somewhere else. Angel booked it. She's already nervous when Jassi tells her what Monique has been saying about her marriage. \"I will crash out,\" says Angel."
   },
   {
    "id": "rhop-s10e15",
