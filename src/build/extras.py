@@ -391,7 +391,7 @@ OUTLETS = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas 
            "www.thedailybeast.com": "Daily Beast", "www.today.com": "Today", "www.townandcountrymag.com": "Town & Country",
            "www.elle.com": "Elle", "www.vanityfair.com": "Vanity Fair", "www.newsweek.com": "Newsweek", "www.gulfnews.com": "Gulf News",
            "gulfnews.com": "Gulf News", "www.khaleejtimes.com": "Khaleej Times", "www.timeoutdubai.com": "Time Out Dubai",
-           "www.washingtoncitypaper.com": "Washington City Paper", "www.deseret.com": "Deseret News", "www.saltlakemagazine.com": "Salt Lake Magazine",
+           "www.washingtoncitypaper.com": "Washington City Paper", "www.deseret.com": "Deseret News", "www.saltlakemagazine.com": "Salt Lake Magazine", "saltlakemagazine.com": "Salt Lake Magazine",
            "www.atlantamagazine.com": "Atlanta Magazine", "www.ocweekly.com": "OC Weekly", "www.newportri.com": "Newport Daily News",
            "www.peacocktv.com": "Peacock", "voices.washingtonpost.com": "Washington Post", "live.washingtonpost.com": "Washington Post",
            "wmagazine.com": "W Magazine", "sltrib.com": "Salt Lake Tribune", "www.visitsaltlake.com": "Visit Salt Lake", "www.visitutah.com": "Visit Utah", "www.bustle.com": "Bustle", "www.thewrap.com": "TheWrap", "www.nbcnews.com": "NBC News", "www.cbsnews.com": "CBS News", "real-housewives.fandom.com": "Real Housewives Wiki",

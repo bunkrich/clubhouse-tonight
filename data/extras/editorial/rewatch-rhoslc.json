@@ -361,7 +361,29 @@
    ],
    "viewersM": 0.79,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/1/episodes/welcome-to-salt-lake-city-episode-1/8c695843-9eee-3db1-a02a-f5e0e7829c1d",
+   "fact": {
+    "text": "The local paper fact-checked the premiere. The show said the Church of Jesus Christ of Latter-day Saints had about 6 million members; the real figure was about 16.5 million.",
+    "url": "https://www.deseret.com/entertainment/2020/11/11/21561165/real-housewives-of-salt-lake-city-premiere-rhoslc-fact-check-mormon-lds-utah/",
+    "by": "Deseret News"
+   },
    "drama": "Mary once told Jen she smelled like a hospital. Jen had just come from visiting an aunt who had both legs amputated. She hasn't let it go, and Meredith's Tongan-themed birthday party, which Jen is hosting, is where it comes out. Meanwhile Heather learns that Lisa, a friend from college, has been talking about her. Whitney marries Justin again, this time with the wedding she wanted.",
+   "more": [
+    {
+     "text": "Jen's drive downtown is shown out of order. Locals will spot City Creek and 400 South before State Street.",
+     "url": "https://www.deseret.com/entertainment/2020/11/11/21561165/real-housewives-of-salt-lake-city-premiere-rhoslc-fact-check-mormon-lds-utah/",
+     "by": "Deseret News"
+    },
+    {
+     "text": "The lake behind Whitney's vow renewal is manmade. It's in Daybreak, in South Jordan.",
+     "url": "https://www.deseret.com/entertainment/2020/11/11/21561165/real-housewives-of-salt-lake-city-premiere-rhoslc-fact-check-mormon-lds-utah/",
+     "by": "Deseret News"
+    },
+    {
+     "text": "In 2017, on stage at the Eccles Theater, Andy Cohen said a Salt Lake City show had already been tried and dropped.",
+     "url": "https://www.deseret.com/entertainment/2020/11/11/21561165/real-housewives-of-salt-lake-city-premiere-rhoslc-fact-check-mormon-lds-utah/",
+     "by": "Deseret News"
+    }
+   ],
    "hook": "A birthday party in the snow for a woman who didn't ask for one.",
    "trivia": {
     "q": "Whose birthday does Jen celebrate?",
@@ -634,6 +656,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2015682/watch-what-happens-live-18x19-gina-kirschenheiter-whitney-rose"
    },
+   "recap": "https://www.realitytea.com/2021/01/29/real-housewives-of-salt-lake-city-recap-hand/",
    "hook": "Las Vegas, a dinner table and a woman with a pocket watch.",
    "trivia": {
     "q": "Where is the first cast trip?",
@@ -661,6 +684,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2018408/watch-what-happens-live-18x24-lisa-barlow-jeff-lewis"
    },
+   "recap": "https://www.realitytea.com/2021/02/04/real-housewives-of-salt-lake-city-finale/",
    "hook": "A grand opening, a guest list and a few overdue apologies.",
    "trivia": {
     "q": "What is Heather's party celebrating?",
@@ -686,6 +710,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2025866/watch-what-happens-live-18x28-bridget-everett-mary-cosby"
    },
+   "recap": "https://www.realitytea.com/2021/02/11/real-housewives-of-salt-lake-city-reunion/",
    "hook": "Fake snow, six gowns and a first turn on Andy's couch.",
    "trivia": {
     "q": "What did Bravo cover the first reunion set in?",
@@ -704,6 +729,7 @@
    "places": [],
    "viewersM": 0.78,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/1/episodes/reunion-part-2-episode-15/9a16c015-ecbf-36ca-b3c8-6b09e334eb28",
+   "recap": "https://www.realitytea.com/2021/02/18/real-housewives-of-salt-lake-city-reunion2/",
    "hook": "Mary answers the questions everyone has been too polite to ask.",
    "trivia": {
     "q": "Who does Lisa finally lose patience with?",
@@ -722,6 +748,7 @@
    "places": [],
    "viewersM": 0.59,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/1/episodes/reunion-part-3-episode-16/a2b323a7-6628-3ce4-bc52-3b33c1a67484",
+   "recap": "https://www.realitytea.com/2021/02/25/real-housewives-of-salt-lake-city-reunion-pt3/",
    "hook": "The husbands take a seat, and the conversation gets more serious than anyone planned.",
    "trivia": {
     "q": "Whose husband talks about leaving the church?",
@@ -747,6 +774,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2161997/watch-what-happens-live-18x143-mia-thornton-heather-gay"
    },
+   "recap": "https://www.realitytea.com/2021/09/13/real-housewives-of-salt-lake-city-season-2-premiere-recap/",
    "hook": "A new season, two camps and one new face who already knows the hostess.",
    "trivia": {
     "q": "Who brings Jennie into the group?",
@@ -772,6 +800,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2166913/watch-what-happens-live-18x148-meredith-marks-candiace-dillard-bassett"
    },
+   "recap": "https://www.realitytea.com/2021/09/20/real-housewives-of-salt-lake-city-season-2-episode-2-recap/",
    "hook": "An apology is on the way. So are some screenshots.",
    "trivia": {
     "q": "What does Meredith say Jen has been liking?",
@@ -797,6 +826,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2172667/watch-what-happens-live-18x153-robyn-dixon-and-whitney-rose"
    },
+   "recap": "https://www.realitytea.com/2021/09/27/real-housewives-of-salt-lake-city-season-2-episode-3-recap/",
    "hook": "A frozen lake, a few fishing poles and a guest nobody warned Jen about.",
    "trivia": {
     "q": "What does Jen invite the group to do?",
@@ -815,6 +845,18 @@
    "places": [],
    "viewersM": 0.63,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/friendship-roulette-episode-4/00376fb0-f23b-3559-aef5-015f3918385e",
+   "fact": {
+    "text": "Angie and Whitney found out they share an ancestor: a bodyguard to Joseph Smith and Brigham Young.",
+    "url": "https://www.realitytea.com/2021/10/04/real-housewives-of-salt-lake-city-recap-gambling-on-a-takedown/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "The caterers quit about five hours after Angie had met with Lisa. That timing is the whole case.",
+     "url": "https://www.realitytea.com/2021/10/04/real-housewives-of-salt-lake-city-recap-gambling-on-a-takedown/",
+     "by": "Reality Tea"
+    }
+   ],
    "hook": "Casino night. The house always wins, and the caterer never shows.",
    "trivia": {
     "q": "What goes missing at the casino fundraiser?",
@@ -840,6 +882,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2193497/watch-what-happens-live-18x163-ashley-darby-mary-cosby"
    },
+   "recap": "https://www.realitytea.com/2021/10/11/real-housewives-of-salt-lake-city-season-2-episode-5-recap/",
    "hook": "An apology that's been owed for a year finally gets made.",
    "trivia": {
     "q": "Who does Jen apologize to?",
@@ -865,6 +908,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2194541/watch-what-happens-live-18x167-jennie-nguyen-and-dr-wendy-osefo"
    },
+   "fact": {
+    "text": "Jen's first idea for the cast gifts was snake rings. Stuart talked her into six snowflake necklaces, for around $3,000 in total.",
+    "url": "https://www.realitytea.com/2021/10/18/real-housewives-of-salt-lake-city-season-2-episode-6-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "A husband makes a suggestion that is very much of the region.",
    "trivia": {
     "q": "What does Duy suggest to grow the family?",
@@ -883,6 +931,11 @@
    "places": [],
    "viewersM": 0.71,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/slippery-slope-episode-7/bf774962-4560-3da6-9991-8357b276fc43",
+   "fact": {
+    "text": "Seven episodes in, only one event had put the whole cast in the same place. That's why the snow tubing matters.",
+    "url": "https://www.realitytea.com/2021/10/25/real-housewives-of-salt-lake-city-season-2-episode-7-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "Snow tubes go downhill quickly. So does the day.",
    "trivia": {
     "q": "What's the group activity on the hill?",
@@ -908,6 +961,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2208064/watch-what-happens-live-18x177-whitney-rose-casey-wilson"
    },
+   "recap": "https://www.realitytea.com/2021/11/01/real-housewives-of-salt-lake-city-season-2-episode-8-recap/",
    "hook": "A small dinner, a cryptic warning and one friend who wasn't asked.",
    "trivia": {
     "q": "Who gives Meredith a warning about Mary?",
@@ -938,6 +992,18 @@
     "url": "https://www.visitsaltlake.com/blog/stories/post/walk-in-the-fabulous-footsteps-of-the-real-housewives/",
     "by": "Visit Salt Lake"
    },
+   "more": [
+    {
+     "text": "The police arrive 12 minutes after Jen leaves, in her aunt's truck.",
+     "url": "https://www.realitytea.com/2021/11/08/real-housewives-of-salt-lake-city-season-2-episode-9-recap/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "Every apron at Mary's pasta class carried its owner's name in Italian. Whitney's said Whitney.",
+     "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-i-was-driving-carpool/",
+     "by": "Salt Lake Magazine"
+    }
+   ],
    "hook": "A cooking class, a packed van and a phone that rings at the wrong moment.",
    "trivia": {
     "q": "What does Mary make the group attend?",
@@ -966,8 +1032,21 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2215525/watch-what-happens-live-18x187-heather-gay-and-michael-rapaport"
    },
+   "fact": {
+    "text": "The whole episode covers one day, with the time and place on screen. A local critic said it was paced like a thriller.",
+    "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-highway-to-vail/",
+    "by": "Salt Lake Magazine"
+   },
+   "recap": "https://www.realitytea.com/2021/11/15/real-housewives-of-salt-lake-city-season-2-episode-10-recap/",
    "watch": "The seat Jen was sitting in, for the whole drive.",
    "drama": "Agents from Homeland Security come to the Beauty Lab lot looking for Jen, who has already gone. She is stopped by the road and arrested, charged over a telemarketing scheme. The others get back in the van to Vail, because nobody knows what else to do, and the ride becomes a group review of everything she ever told them.",
+   "more": [
+    {
+     "text": "Before the van has even left the parking lot, Jennie is into Jen's snacks: Mint Milanos and Life Savers.",
+     "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-highway-to-vail/",
+     "by": "Salt Lake Magazine"
+    }
+   ],
    "hook": "A girls' trip leaves one short. The reason arrives in unmarked cars.",
    "trivia": {
     "q": "Where are the women when agents arrive?",
@@ -995,6 +1074,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2218668/watch-what-happens-live-18x192-meredith-marks-and-amy-phillips"
    },
+   "recap": "https://www.realitytea.com/2021/11/22/real-housewives-of-salt-lake-city-season-2-episode-11-recap/",
    "hook": "A ski house full of people replaying two years of small talk.",
    "trivia": {
     "q": "What does Mary ask Whitney to make for her?",
@@ -1022,6 +1102,18 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2229535/watch-what-happens-live-18x198-whitney-rose-and-jeremy-o-harris"
    },
+   "fact": {
+    "text": "One recapper added up Mary's gifts from the price tags: $10,310 for four women. Whitney got nothing.",
+    "url": "https://www.realitytea.com/2021/12/06/real-housewives-of-salt-lake-city-season-2-episode-12-recap/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "Heather and Whitney turned down Meredith's private jet and flew home commercial, as a protest.",
+     "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-a-house-divided/",
+     "by": "Salt Lake Magazine"
+    }
+   ],
    "hook": "Late-night gifts, a last breakfast and two empty seats on the ride home.",
    "trivia": {
     "q": "How many of the women stay behind in Vail?",
@@ -1047,6 +1139,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2234549/watch-what-happens-live-18x203-lisa-barlow-and-jeff-lewis"
    },
+   "fact": {
+    "text": "Whitney's $20,000 photo shoot had no product in it. The new branding wasn't ready.",
+    "url": "https://www.realitytea.com/2021/12/13/real-housewives-of-salt-lake-city-season-2-episode-13-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "One friend decides to visit the friend nobody else will call.",
    "trivia": {
     "q": "What has drained Whitney's savings?",
@@ -1065,6 +1162,11 @@
    "places": [],
    "viewersM": 0.68,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/what-the-pho-episode-14/57ac2e7a-24a2-3b75-8785-d16cc98f90fd",
+   "fact": {
+    "text": "Lisa and Whitney's paddleboard yoga is inside the Homestead Crater, where James Franco filmed part of 127 Hours.",
+    "url": "https://www.realitytea.com/2021/12/20/real-housewives-of-salt-lake-city-season-2-episode-14-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "Soup for everyone, and a seating plan that should have been illegal.",
    "trivia": {
     "q": "What does Jennie serve?",
@@ -1083,6 +1185,12 @@
    "places": [],
    "viewersM": 0.69,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/the-miseducation-of-mary-cosby-episode-15/fd2773ad-8946-3952-b0cf-038c93bc9a19",
+   "fact": {
+    "text": "Whitney had spent $300,000 on the new name by the time of this party.",
+    "url": "https://saltlakemagazine.com/real-housewives-of-salt-lake-city-recap-the-miseducation-of-mary-cosby/",
+    "by": "Salt Lake Magazine"
+   },
+   "recap": "https://www.realitytea.com/2022/01/04/real-housewives-of-salt-lake-city-season-2-episode-15-recap/",
    "hook": "A product launch, a confrontation and a theory about a phone call.",
    "trivia": {
     "q": "What is Whitney launching?",
@@ -1110,6 +1218,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2251467/watch-what-happens-live-19x03-jennie-nguyen-and-danielle-schneider"
    },
+   "recap": "https://www.realitytea.com/2022/01/10/real-housewives-of-salt-lake-city-season-2-episode-16-recap/",
    "hook": "A Mother's Day getaway, a gift and a private investigator.",
    "trivia": {
     "q": "Who does it turn out Meredith had hired?",
@@ -1136,6 +1245,11 @@
      "Heather Gay"
     ],
     "url": "https://www.tvmaze.com/episodes/2257961/watch-what-happens-live-19x08-heather-gay-and-lukas-gage"
+   },
+   "fact": {
+    "text": "Mary turned up to Whitney's labyrinth ceremony 34 minutes late, in the middle of the drum circle.",
+    "url": "https://www.realitytea.com/2022/01/17/real-housewives-of-salt-lake-city-season-2-episode-17-recap/",
+    "by": "Reality Tea"
    },
    "hook": "A long drive south, and the question in the title.",
    "trivia": {
@@ -1164,6 +1278,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2261601/watch-what-happens-live-19x13-lisa-barlow-edi-patterson"
    },
+   "recap": "https://www.realitytea.com/2022/01/24/real-housewives-of-salt-lake-city-season-2-episode-18-recap/",
    "hook": "Rock climbing, ATVs and a nightclub that exists for one evening.",
    "trivia": {
     "q": "What does the group turn the house into?",
@@ -1191,6 +1306,12 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2266832/watch-what-happens-live-19x18-meredith-marks-bridget-everett"
    },
+   "fact": {
+    "text": "The necklaces Jen hands out at the Cinco de Mayo dinner are the snowflakes she bought with Stuart, before Vail.",
+    "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-cinco-de-mayhem/",
+    "by": "Salt Lake Magazine"
+   },
+   "recap": "https://www.realitytea.com/2022/01/31/real-housewives-of-salt-lake-city-season-2-episode-19-recap/",
    "drama": "Meredith stands up for Mary one more time, and Lisa has had enough of not getting the same. She goes off to her room, still wearing a microphone, and lets out everything she has kept in about her friend. Meredith isn't there to hear it. She hears it later, with the rest of the country, and their friendship is still answering for it seasons on.",
    "hook": "A party in the desert. Remember, the microphones are always on.",
    "trivia": {
@@ -1219,6 +1340,18 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2270938/watch-what-happens-live-19x23-whitney-rose-julia-garner"
    },
+   "fact": {
+    "text": "A masked producer gets caught in the middle of Lisa's meltdown and ducks into the bathroom to hide from the cameras.",
+    "url": "https://www.realitytea.com/2022/02/07/real-housewives-of-salt-lake-city-season-2-episode-20-recap/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "By the end of the hour, Lisa is at home cooking bacon-wrapped asparagus and planning to become a celebrity chef.",
+     "url": "https://saltlakemagazine.com/the-real-housewives-of-salt-lake-city-recap-memorial-meltdown/",
+     "by": "Salt Lake Magazine"
+    }
+   ],
    "hook": "Everyone wants one date, and nobody will say it.",
    "trivia": {
     "q": "What date do the others press Meredith for?",
@@ -1237,6 +1370,11 @@
    "places": [],
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/why-cant-we-be-friends-episode-21/5eaafbc1-e2e0-3f58-abea-8e7a4e6089af",
+   "fact": {
+    "text": "Jen paid movers $10,000 to downsize. Her new rental was half the size of the old one.",
+    "url": "https://www.realitytea.com/2022/02/21/real-housewives-of-salt-lake-city-season-2-finale-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "Shoulder pads, neon and a season's worth of unfinished business.",
    "trivia": {
     "q": "What decade is Lisa's party?",
@@ -1255,6 +1393,7 @@
    "places": [],
    "viewersM": 0.64,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/reunion-part-1-episode-22/e43e6bc6-d7ae-3a8a-9968-a4f2448f325b",
+   "recap": "https://www.realitytea.com/2022/02/28/real-housewives-of-salt-lake-city-reunion-part-1-recap-how-to-be-a-cool-mean-girl/",
    "hook": "One chair is empty, and Andy starts with why.",
    "trivia": {
     "q": "Who skips the reunion?",
@@ -1273,6 +1412,7 @@
    "places": [],
    "viewersM": 0.71,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/reunion-part-2-episode-23/680fc066-1ee3-3ec9-89b4-6f17a1876da2",
+   "recap": "https://www.realitytea.com/2022/03/07/real-housewives-of-salt-lake-city-reunion-part-2-recap/",
    "hook": "An apology gets reviewed by a tough panel.",
    "trivia": {
     "q": "Whose apology gets picked apart?",
@@ -1291,6 +1431,7 @@
    "places": [],
    "viewersM": 0.81,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/2/episodes/reunion-part-3-episode-24/d9db20f1-49be-3d02-a65e-62127ab1b760",
+   "recap": "https://www.realitytea.com/2022/03/14/real-housewives-of-salt-lake-city-reunion-part-3-recap/",
    "with": [
     "The husbands"
    ],
@@ -1575,6 +1716,7 @@
    ],
    "viewersM": 0.67,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/3/episodes/white-lies-and-black-eyes-episode-12/0ece6cfd-f470-32ab-ac94-7ee849dd34f3",
+   "recap": "https://www.realitytea.com/2022/12/22/top-5-takeaways-from-real-housewives-of-salt-lake-city-season-3-episode-12/",
    "drama": "Heather wakes up in San Diego with a black eye and won't give the group a straight answer about how she got it. The women have theories. At the Greek goddess dinner, Lisa finally corners Meredith about the rumors on her businesses, and it's clear the hot mic from Zion hasn't been forgiven.",
    "hook": "A Greek goddess dinner, and a mystery nobody can keep their eyes off.",
    "trivia": {
@@ -1601,6 +1743,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2457814/watch-what-happens-live-20x02-whitney-rose-julia-fox"
    },
+   "fact": {
+    "text": "Jen told producers she hoped Coach would never learn she'd spent $80,000 on Meredith's party and $13,000 on his.",
+    "url": "https://www.realitytea.com/2023/01/05/real-housewives-of-salt-lake-city-season-3-episode-13-recap-black-eyes-and-black-hearts/",
+    "by": "Reality Tea"
+   },
    "hook": "A fundraiser with real meaning, and a question that won't go away.",
    "trivia": {
     "q": "Who is Meredith's event in honor of?",
@@ -1619,6 +1766,7 @@
    "places": [],
    "viewersM": 0.69,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/3/episodes/trials-and-tribulations-episode-14/dd997316-f885-34dd-afca-36c15e29eb2a",
+   "recap": "https://www.realitytea.com/2023/01/12/real-housewives-of-salt-lake-city-season-3-episode-14-recap-bad-mormons-and-bad-behavior/",
    "hook": "A book party, a big reveal and one last ask.",
    "trivia": {
     "q": "What does Heather reveal at her party?",
@@ -1639,6 +1787,7 @@
    ],
    "viewersM": 0.7,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/3/episodes/reunion-part-1-episode-15/5e74e98d-0d08-38fe-afca-d55b13994554",
+   "recap": "https://www.realitytea.com/2023/01/26/real-housewives-of-salt-lake-city-reunion-season-3-recap-part-1-heather-gay-finally-admits-she-remembers-nothing/",
    "hook": "One chair is empty, two people aren't looking at each other, and somebody's making a call.",
    "trivia": {
     "q": "What does Meredith do to clear her name?",
@@ -1659,6 +1808,7 @@
    ],
    "viewersM": 0.66,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/3/episodes/reunion-part-2-episode-16/6aad5e93-2351-393d-b4ed-48dac881072a",
+   "recap": "https://www.realitytea.com/2023/02/02/real-housewives-of-salt-lake-city-season-3-reunion-recap-part-2-heathers-shame-spirals-and-housewives-regrets/",
    "hook": "The husbands sit down, and the group talks about the one who isn't there.",
    "trivia": {
     "q": "Which cast member's guilty plea do they discuss?",
@@ -1684,6 +1834,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2634636/watch-what-happens-live-20x140-lisa-barlow-taylor-armstrong"
    },
+   "recap": "https://www.realitytea.com/2023/09/06/real-housewives-of-salt-lake-city-season-4-episode-1-recap/",
    "hook": "Fresh snow, fresh faces and a son with a big decision.",
    "trivia": {
     "q": "Who introduces Monica to the group?",
@@ -1710,6 +1861,11 @@
      "Whitney Rose"
     ],
     "url": "https://www.tvmaze.com/episodes/2639986/watch-what-happens-live-20x145-kristin-cavallari-whitney-rose"
+   },
+   "fact": {
+    "text": "Angie met Shawn when she was a salon assistant. Thirty years on, they had 10 salons and a cosmetology school.",
+    "url": "https://www.realitytea.com/2023/09/13/real-housewives-of-salt-lake-city-season-4-episode-2-recap/",
+    "by": "Reality Tea"
    },
    "hook": "A weekend in the desert, with one more guest than the hostess counted.",
    "trivia": {
@@ -1738,6 +1894,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2645276/watch-what-happens-live-20x150-julie-chen-moonves-meredith-marks"
    },
+   "recap": "https://www.realitytea.com/2023/09/19/real-housewives-of-salt-lake-city-season-4-episode-3-recap/",
    "hook": "One long dinner in Palm Springs. Pace yourselves.",
    "trivia": {
     "q": "Which friend does Monica turn on?",
@@ -1765,6 +1922,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2649703/watch-what-happens-live-20x155-jackie-goldschneider-heather-gay"
    },
+   "fact": {
+    "text": "Lisa flew her own makeup artist to Palm Springs. She says her glam costs about $60,000 a year, the price of the ring.",
+    "url": "https://www.realitytea.com/2023/09/26/real-housewives-of-salt-lake-city-season-4-episode-4-recap-dont-be-a-drag/",
+    "by": "Reality Tea"
+   },
    "hook": "Wigs, lashes and a team-building exercise.",
    "trivia": {
     "q": "What does everyone get made up as?",
@@ -1790,6 +1952,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2659699/watch-what-happens-live-20x160-angie-katsanevas-and-bowen-yang"
    },
+   "recap": "https://www.realitytea.com/2023/10/03/real-housewives-of-salt-lake-city-season-4-episode-5-recap-the-nastiness-and-rumors/",
    "hook": "Rumors have a way of arriving before the hors d'oeuvres.",
    "trivia": {
     "q": "Whose marriage are the rumors about?",
@@ -1815,6 +1978,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2659766/watch-what-happens-live-20x165-mary-cosby-ziwe"
    },
+   "recap": "https://www.realitytea.com/2023/10/11/real-housewives-of-salt-lake-city-season-4-episode-6-recap-apres-rumor/",
    "hook": "A close call on a snowy road, and a rumor that keeps rolling.",
    "trivia": {
     "q": "What shakes Meredith up in this episode?",
@@ -1840,6 +2004,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2664116/watch-what-happens-live-20x170-heather-mcmahan-monica-garcia"
    },
+   "recap": "https://www.realitytea.com/2023/10/18/real-housewives-of-salt-lake-city-season-4-episode-7-recap-an-olive-branch-with-thorns/",
    "with": [
     "Linda, Monica's mother"
    ],
@@ -1868,6 +2033,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2674123/watch-what-happens-live-20x180-danny-pellegrino-lisa-barlow"
    },
+   "recap": "https://www.realitytea.com/2023/11/01/real-housewives-of-salt-lake-city-season-4-episode-8-recap-rhoslc/",
    "hook": "An envelope, a map and a mother holding it together.",
    "trivia": {
     "q": "What does Lisa throw a party to reveal?",
@@ -1886,6 +2052,7 @@
    "places": [],
    "viewersM": 0.45,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/dont-come-for-my-sound-bath-episode-9/63e8bb4d-8918-3dbf-9322-b446380fa696",
+   "recap": "https://www.realitytea.com/2023/11/08/real-housewives-of-salt-lake-city-season-4-episode-9-recap-wheres-meredith-marks-when-i-need-her/",
    "hook": "Deep breaths, singing bowls and raised voices.",
    "trivia": {
     "q": "What kind of relaxing event goes wrong?",
@@ -1904,6 +2071,11 @@
    "places": [],
    "viewersM": 0.49,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/mormons-get-a-bad-rap-episode-10/c73fb38e-1bc4-30ee-bd26-8d98d6733c44",
+   "fact": {
+    "text": "Heather says Grandpa Joe gets out of bed for two things: Willy Wonka's factory and a tour of Mary Cosby's house.",
+    "url": "https://www.realitytea.com/2023/11/15/real-housewives-of-salt-lake-city-season-4-episode-10-recap-mormons-get-a-bad-rap/",
+    "by": "Reality Tea"
+   },
    "hook": "A reading, a community and a podcast for two.",
    "trivia": {
     "q": "What do Meredith and Seth do together?",
@@ -1922,6 +2094,7 @@
    "places": [],
    "viewersM": 0.47,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/if-i-could-churn-back-time-episode-11/64cf787a-c33c-3ab7-b22f-24681f8de0ba",
+   "recap": "https://www.realitytea.com/2023/11/22/real-housewives-of-salt-lake-city-season-4-episode-11-recap-if-i-could-churn-back-time/",
    "hook": "Butter churns, bonnets and a trip nobody has agreed to.",
    "trivia": {
     "q": "What's the theme of Heather's lunch?",
@@ -1947,6 +2120,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2691978/watch-what-happens-live-20x189-tom-schwartz-whitney-rose"
    },
+   "recap": "https://www.realitytea.com/2023/11/29/real-housewives-of-salt-lake-city-season-4-episode-12-recap-icy-apologies/",
    "hook": "A group trip is booked, and half the group is looking for the exit.",
    "trivia": {
     "q": "What has Whitney just lost?",
@@ -1967,6 +2141,11 @@
    ],
    "viewersM": 0.51,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/bermuda-views-and-bathtub-blues-episode-13/8df650d0-e9dd-38a2-9301-10de4262cbb3",
+   "fact": {
+    "text": "Heather won the room with the bathtub, and says she only wants it to throw her dirty clothes in.",
+    "url": "https://www.realitytea.com/2023/12/06/real-housewives-of-salt-lake-city-season-4-episode-13-recap-bermuda-views-and-bathtub-blues/",
+    "by": "Reality Tea"
+   },
    "hook": "A pink island, a room list and one missing bathtub.",
    "trivia": {
     "q": "What is Meredith's room missing?",
@@ -1994,6 +2173,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2706633/watch-what-happens-live-20x199-meredith-marks-kory-keefer"
    },
+   "recap": "https://www.realitytea.com/2023/12/13/real-housewives-of-salt-lake-city-season-4-episode-14-recap-bermuda-birthday-blues/",
    "hook": "Happy birthday. There's a phone call for you.",
    "trivia": {
     "q": "Who do the women think started the new rumor?",
@@ -2014,6 +2194,7 @@
    ],
    "viewersM": 0.59,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/swimming-with-the-fishes-episode-15/77a1f17f-b9d2-343e-a75b-3d981f5b7361",
+   "recap": "https://www.realitytea.com/2023/12/20/real-housewives-of-salt-lake-city-season-4-episode-15-recap-swimming-with-the-fishes/",
    "hook": "One day of sun left, and a long list of people to convince.",
    "trivia": {
     "q": "Who does Whitney call a hypocrite?",
@@ -2042,6 +2223,23 @@
    "recap": "https://www.bustle.com/entertainment/real-housewives-of-salt-lake-city-season-4-finale-fans-react",
    "watch": "How calm Heather sounds as she counts off her list.",
    "drama": "On the last day in Bermuda, Heather gets a call: Monica, the newcomer, was part of Reality Von Tease, an account that had been leaking stories about the cast since 2020. At dinner Heather lays out what she knows. Monica denies it, then admits she posted videos of Jen, and says others were involved. Then Heather says it was Jen who gave her the black eye in San Diego. Jen has denied that.",
+   "more": [
+    {
+     "text": "Heather's own clue was at Beauty Lab: three Monicas in the system, with different last names and the same birthday.",
+     "url": "https://www.realitytea.com/2024/01/02/real-housewives-of-salt-lake-city-season-4-finale-recap-mysteries-revealed/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "A congressman borrowed the speech. Robert Garcia of California quoted it in a House committee session within days.",
+     "url": "https://www.realitytea.com/2024/01/11/heather-gay-quoted-by-california-congressman-in-takedown-of-donald-trump/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "Hollywood learned the lines too. Sarah Paulson performed the whole speech on Watch What Happens Live.",
+     "url": "https://www.realitytea.com/2024/10/03/watch-sarah-paulson-reenacts-heather-gay-receipts-monologue/",
+     "by": "Reality Tea"
+    }
+   ],
    "hook": "The last night in Bermuda. Someone at this table isn't who she says she is.",
    "trivia": {
     "q": "How does Heather find out about Monica?",
@@ -2062,6 +2260,7 @@
    ],
    "viewersM": 0.81,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/4/episodes/reunion-part-1-uncensored-and-extended-episode-17/5a04fb9f-8c3d-338a-804c-c5dcfcedca95",
+   "recap": "https://www.realitytea.com/2024/01/10/real-housewives-of-salt-lake-city-season-4-reunion-part-1-recap/",
    "hook": "The most awaited reunion the show has had, and the new girl is in the hot seat.",
    "trivia": {
     "q": "Whose criminal case did Monica help with?",
@@ -2087,6 +2286,7 @@
     "url": "https://allabouttrh.com/2024/01/20/rhoslc-monica-garcia-4-last-names/",
     "by": "All About TRH"
    },
+   "recap": "https://www.realitytea.com/2024/01/17/real-housewives-of-salt-lake-city-season-4-reunion-part-2-recap/",
    "hook": "One guest arrives late and takes a side nobody expected.",
    "trivia": {
     "q": "Who comes out in Monica's defense?",
@@ -2114,6 +2314,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2746818/watch-what-happens-live-21x13-heather-gay-joel-kim-booster"
    },
+   "fact": {
+    "text": "Monica brought a scrapbook to the reunion. The cover said Burn Book RHOSLC.",
+    "url": "https://www.realitytea.com/2024/01/24/real-housewives-of-salt-lake-city-season-4-reunion-part-3-recap/",
+    "by": "Reality Tea"
+   },
    "hook": "Two confessions, and only one gets forgiven.",
    "trivia": {
     "q": "What does Heather face questions about?",
@@ -2138,6 +2343,11 @@
      "Lisa Barlow"
     ],
     "url": "https://www.tvmaze.com/episodes/3004011/watch-what-happens-live-21x146-lisa-barlow-molly-sims"
+   },
+   "fact": {
+    "text": "Britani's first mistake was one word. She called Bronwyn's outfit a costume, and Mary was sitting right there.",
+    "url": "https://www.realitytea.com/2024/09/18/real-housewives-of-salt-lake-city-season-5-episode-1-recap-costume-or-couture/",
+    "by": "Reality Tea"
    },
    "hook": "Valentine's Day, a dress code and a newcomer who read it carefully.",
    "trivia": {
@@ -2164,6 +2374,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3008512/watch-what-happens-live-21x151-lance-bass-angie-katsanevas"
    },
+   "recap": "https://www.realitytea.com/2024/09/26/real-housewives-of-salt-lake-city-season-5-episode-2-recap-walking-a-tightrope/",
    "hook": "Harnesses on. Trust exercises have rarely needed them more.",
    "trivia": {
     "q": "Where does Heather take the group?",
@@ -2191,6 +2402,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3014894/watch-what-happens-live-21x156-heather-gay-sarah-paulson"
    },
+   "recap": "https://www.realitytea.com/2024/10/02/real-housewives-of-salt-lake-city-season-5-episode-3-recap-basketball-bobbleheads-and-the-brow-girl/",
    "hook": "A girls' trip to a city nobody saw coming.",
    "trivia": {
     "q": "Where does Whitney take the women?",
@@ -2218,6 +2430,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3019765/watch-what-happens-live-21x161-elle-king-mary-cosby"
    },
+   "fact": {
+    "text": "Bronwyn went to the drag show dressed as a hot dog, with a mustard cap. Mary's ruling: the heart coat was fashion, the hot dog was a costume.",
+    "url": "https://www.realitytea.com/2024/10/09/real-housewives-of-salt-lake-city-season-5-episode-4-recap-the-epiphany/",
+    "by": "Reality Tea"
+   },
    "hook": "An epiphany in Wisconsin, and it might not last the flight home.",
    "trivia": {
     "q": "What business of Whitney's is the rumor about?",
@@ -2243,6 +2460,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3027379/watch-what-happens-live-21x165-heather-mcmahan-bronwyn-newport"
    },
+   "recap": "https://www.realitytea.com/2024/10/17/real-housewives-of-salt-lake-city-season-5-episode-5-recap-whitney-drew-and-her-clues/",
    "hook": "A detective, a list of suspects and a case with everyone in it.",
    "trivia": {
     "q": "What is Whitney trying to find out?",
@@ -2261,6 +2479,7 @@
    "places": [],
    "viewersM": 0.4,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/5/episodes/mafia-wives-and-bad-vibes-episode-6/57afaf29-51e8-3289-a31a-5b674406f28b",
+   "recap": "https://www.realitytea.com/2024/10/24/real-housewives-of-salt-lake-city-season-5-episode-6-recap-mafia-wives-and-bad-vibes/",
    "hook": "Pinstripes, a wedding anniversary and an accusation over the cannoli.",
    "trivia": {
     "q": "How many years are Angie and Shawn celebrating?",
@@ -2285,6 +2504,11 @@
      "Meredith Marks"
     ],
     "url": "https://www.tvmaze.com/episodes/3035293/watch-what-happens-live-21x170-adam-pally-meredith-marks"
+   },
+   "fact": {
+    "text": "On their first date, Todd got Bronwyn a ride with Mario Andretti. She wanted to meet Arie from The Bachelor.",
+    "url": "https://www.realitytea.com/2024/10/30/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-7-recap/",
+    "by": "Reality Tea"
    },
    "hook": "The wives have had their turn. Now it's the husbands.",
    "trivia": {
@@ -2312,6 +2536,11 @@
      "Whitney Rose"
     ],
     "url": "https://www.tvmaze.com/episodes/3041707/watch-what-happens-live-21x175-joy-bryant-whitney-rose"
+   },
+   "fact": {
+    "text": "The Palm Springs house went for $20,000 a night. Seth checked it for a bathtub for Meredith and didn't find one.",
+    "url": "https://www.realitytea.com/2024/11/06/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-8-recap-the-desert-and-the-deserted/",
+    "by": "Reality Tea"
    },
    "recap": "https://www.thedailybeast.com/rhoslc-recap-bronwyn-unleashes-inner-demon-in-palm-springs",
    "hook": "A couples' trip to the desert, minus one. Or so they think.",
@@ -2341,6 +2570,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3046837/watch-what-happens-live-21x180-brandon-kyle-goodman-angie-katsanevas"
    },
+   "recap": "https://www.realitytea.com/2024/11/14/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-9-recap-revenge-is-best-served-in-coach/",
    "hook": "Fast cars, slow apologies.",
    "trivia": {
     "q": "Where does the group spend the day?",
@@ -2359,6 +2589,11 @@
    "places": [],
    "viewersM": 0.44,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/5/episodes/kiss-kiss-bangs-bangs-episode-10/4fdb05cc-e8b8-3db0-bc58-ff6a7875d07b",
+   "fact": {
+    "text": "The flight Lisa can't forgive lasted 67 minutes.",
+    "url": "https://www.realitytea.com/2024/11/21/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-10-recap-kiss-kiss-bangs-bangs/",
+    "by": "Reality Tea"
+   },
    "hook": "Pearls, little black dresses and very little grace.",
    "trivia": {
     "q": "Which star inspires the brunch?",
@@ -2377,6 +2612,7 @@
    "places": [],
    "viewersM": 0.35,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/5/episodes/troop-salt-lake-city-episode-11/24bd2f02-e266-39fe-b0ee-fd1e7bccb97a",
+   "recap": "https://www.realitytea.com/2024/11/27/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-11-recap-troop-salt-lake-city/",
    "hook": "Sashes, badges and a troop that can't agree on anything.",
    "trivia": {
     "q": "What do Heather and Whitney run for the group?",
@@ -2402,6 +2638,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3068402/watch-what-happens-live-21x194-bridget-everett-mary-cosby"
    },
+   "recap": "https://www.realitytea.com/2024/12/05/real-housewives-of-salt-lake-city-season-5-episode-12-recap-mazel-meredith/",
    "drama": "Meredith, who recommitted to Judaism earlier in the season, becomes a bat mitzvah with her family there. The reception goes differently. Mary comes late. Whitney and Angie want to know why Bronwyn repeated what they told her in private. Then an argument about hair turns into an argument about respect, and Meredith has Angie walked out.",
    "hook": "A ceremony years in the making, and a party that needs security.",
    "trivia": {
@@ -2431,6 +2668,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3077755/watch-what-happens-live-21x199-heather-gay-britani-bateman"
    },
+   "recap": "https://www.realitytea.com/2024/12/12/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-13-recap-rooms-for-improvement/",
    "hook": "Paradise, by the ocean, with a room list.",
    "trivia": {
     "q": "Why does Mary stay in Salt Lake City?",
@@ -2458,6 +2696,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3082543/watch-what-happens-live-21x204-bronwyn-newport-melissa-gorga"
    },
+   "recap": "https://www.realitytea.com/2024/12/19/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-14-recap-la-vida-loca/",
    "hook": "A yacht, a long dinner and a tequila with its own place card.",
    "trivia": {
     "q": "Whose brand gets a dinner in Mexico?",
@@ -2484,6 +2723,11 @@
      "Whitney Rose"
     ],
     "url": "https://www.tvmaze.com/episodes/3103101/watch-what-happens-live-22x03-dorinda-medley-whitney-rose"
+   },
+   "fact": {
+    "text": "Britani said she'd filmed by accident, for a second. The footage ran two minutes.",
+    "url": "https://www.realitytea.com/2025/01/09/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-15-recap-smile-youre-being-recorded/",
+    "by": "Reality Tea"
    },
    "drama": "In the van to the ATVs, the women notice Britani holding her phone up during an argument. She says she was filming the scenery for her daughter. Whitney says she caught her filming earlier too, at the airport. Most of them don't buy the explanation, and Meredith starts to wonder whether her room was bugged. She doesn't find anything.",
    "hook": "One of these women has been recording. It isn't the camera crew.",
@@ -2513,6 +2757,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3107621/watch-what-happens-live-22x08-lisa-barlow-chrishell-stause"
    },
+   "recap": "https://www.realitytea.com/2025/01/16/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-16-recap-when-all-is-said-and-done/",
    "hook": "A Lisa-themed lunch, for Lisa, about Lisa.",
    "trivia": {
     "q": "What's the theme of the last lunch?",
@@ -2538,6 +2783,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3114863/watch-what-happens-live-22x13-julia-fox-bronwyn-newport"
    },
+   "recap": "https://www.realitytea.com/2025/01/23/real-housewives-of-salt-lake-city-rhoslc-season-5-reunion-part-1-recap/",
    "hook": "A dollhouse of a reunion, and Lisa brought paperwork.",
    "trivia": {
     "q": "How did Bravo describe the reunion looks?",
@@ -2570,6 +2816,7 @@
     "url": "https://www.thewrap.com/real-housewives-of-salt-lake-city-season-5-reunion-part-two-recap-takeaways",
     "by": "TheWrap"
    },
+   "recap": "https://www.realitytea.com/2025/01/30/real-housewives-of-salt-lake-city-rhoslc-season-5-reunion-part-2-recap/",
    "hook": "One husband has something to take back.",
    "trivia": {
     "q": "Which husband admits he had Meredith wrong?",
@@ -2590,6 +2837,7 @@
    ],
    "viewersM": 0.48,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/5/episodes/reunion-part-3-uncensored-and-extended-episode-19/0b295158-eba6-3645-aed9-223526aa64df",
+   "recap": "https://www.realitytea.com/2025/02/06/real-housewives-of-salt-lake-city-rhoslc-season-5-reunion-part-3-recap/",
    "hook": "One more chair is pulled up, and its owner has notes for Bronwyn.",
    "trivia": {
     "q": "Who joins the stage in the last part?",
@@ -2622,6 +2870,7 @@
     "url": "https://entertainmentnow.com/real-housewives/rhoslc-season-6-premiere-recap-spoilers/",
     "by": "EntertainmentNow"
    },
+   "recap": "https://www.realitytea.com/2025/09/16/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-1-recap-hot-dogs-and-hearsay/",
    "hook": "The sprinter has been replaced by something much bigger.",
    "trivia": {
     "q": "Who sends in the fake SWAT team?",
@@ -2647,6 +2896,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3369867/watch-what-happens-live-22x150-madelaine-petsch-bronwyn-newport"
    },
+   "recap": "https://www.realitytea.com/2025/09/24/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-2-recap-law-and-out-of-order/",
    "hook": "A party where the main course is somebody's court record.",
    "trivia": {
     "q": "Who is Lisa upset with at the party?",
@@ -2672,6 +2922,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3378089/watch-what-happens-live-22x155-lisa-barlow-sean-avery"
    },
+   "recap": "https://www.realitytea.com/2025/10/01/real-housewives-of-salt-lake-city-rhop-season-6-episode-3-recap-dismissed/",
    "watch": "What each poster board says.",
    "drama": "Lisa wants the talk about her old lawsuits to stop, so she gives a lunch with poster boards showing the cases were dismissed. For a few minutes it works. Then she moves on to what she thinks of the people at the table, and goes nearly all the way around it.",
    "hook": "Lunch is served, with visual aids.",
@@ -2699,6 +2950,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3387166/watch-what-happens-live-22x160-adam-pally-mary-cosby"
    },
+   "recap": "https://www.realitytea.com/2025/10/07/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-4-recap-petty-little-liars/",
    "hook": "The lunch isn't over yet, and there's still time for a twist.",
    "trivia": {
     "q": "Who takes a small step toward peace with Lisa?",
@@ -2724,6 +2976,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3392658/watch-what-happens-live-22x165-lukas-gage-whitney-rose"
    },
+   "recap": "https://www.realitytea.com/2025/10/14/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-5-recap-the-salt-lake-city-soup-man/",
    "hook": "A glass of wine and a reading. The notes are unusually bitter.",
    "trivia": {
     "q": "What does Whitney pair with the wine?",
@@ -2749,6 +3002,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3399739/watch-what-happens-live-22x170-meredith-marks-allison-williams"
    },
+   "recap": "https://www.realitytea.com/2025/10/21/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-6-recap-out-of-gas/",
    "hook": "Everybody's running on empty by the end of this one.",
    "trivia": {
     "q": "Whose communication with John is breaking down?",
@@ -2776,6 +3030,12 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3406698/watch-what-happens-live-22x175-erin-lichy-lisa-barlow"
    },
+   "fact": {
+    "text": "Canouan is small and very rich. It has about 1,700 people, and its nickname is The Billionaire's Island.",
+    "url": "https://en.wikipedia.org/wiki/Canouan",
+    "by": "Wikipedia"
+   },
+   "recap": "https://www.realitytea.com/2025/10/28/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-7-recap-above-deck-and-below-the-belt/",
    "with": [
     "Captain Jason Chambers",
     "Daisy Kelliher and the Below Deck Down Under crew"
@@ -2807,6 +3067,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3427625/watch-what-happens-live-22x180-sarah-paulson-bronwyn-newport"
    },
+   "recap": "https://www.realitytea.com/2025/11/04/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-8-recap-loose-lips-sink-friend-ships/",
    "with": [
     "The Below Deck Down Under crew"
    ],
@@ -2838,6 +3099,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3436561/watch-what-happens-live-22x185-heather-gay-ricki-lake"
    },
+   "recap": "https://www.realitytea.com/2025/11/12/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-9-recap-unicorn-overboard/",
    "with": [
     "The Below Deck Down Under crew"
    ],
@@ -2859,6 +3121,11 @@
    "places": [],
    "viewersM": 0.4,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/the-higher-the-hair-the-closer-to-god-episode-10/93d024d4-5592-355f-90db-b263ce67a7aa",
+   "fact": {
+    "text": "Every guest at Britani's day teased her hair up high, in honor of Angie's insult.",
+    "url": "https://www.realitytea.com/2025/11/19/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-10-recap-the-higher-the-hair-the-closer-to-god/",
+    "by": "Reality Tea"
+   },
    "hook": "A surprise party, a big hairdo and a phone call.",
    "trivia": {
     "q": "Who is the surprise party for?",
@@ -2877,6 +3144,7 @@
    "places": [],
    "viewersM": 0.42,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/ladies-who-lunch-the-sequel-episode-11/99f7cea5-ac4b-32b2-9c56-819b327669a1",
+   "recap": "https://www.realitytea.com/2025/11/26/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-11-recap-ladies-who-lunch-the-sequel/",
    "hook": "Church first, then lunch. The sequel is as good as the original.",
    "trivia": {
     "q": "What comes before Mary's luncheon?",
@@ -2901,6 +3169,11 @@
      "Britani Bateman"
     ],
     "url": "https://www.tvmaze.com/episodes/3452043/watch-what-happens-live-22x190-britani-bateman-marcus-johnson-natalie-maguire"
+   },
+   "fact": {
+    "text": "Bronwyn picked Todd up from the airport as a sloth, even though they'd just been fighting.",
+    "url": "https://www.realitytea.com/2025/12/02/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-12-recap-first-amendment-right-and-wrongs/",
+    "by": "Reality Tea"
    },
    "hook": "A tea party in honor of the First Amendment.",
    "trivia": {
@@ -2929,6 +3202,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3461501/watch-what-happens-live-22x195-matt-rogers-heather-gay"
    },
+   "recap": "https://www.realitytea.com/2025/12/10/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-13-recap-greek-for-the-week/",
    "hook": "The most famous sunset in the world, and someone's still in hair and makeup.",
    "trivia": {
     "q": "What does Lisa miss for glam?",
@@ -2956,6 +3230,11 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3470705/watch-what-happens-live-22x200-meredith-marks-noah-schnapp"
    },
+   "fact": {
+    "text": "Britani had trademarked Angie's insult about her hair. Her defense: all's fair in love and trademarks.",
+    "url": "https://www.realitytea.com/2025/12/17/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-14-recap-my-big-fat-greek-mothers-day/",
+    "by": "Reality Tea"
+   },
    "hook": "Donkeys, dolmades and one very quiet bit of paperwork.",
    "trivia": {
     "q": "What does Britani reveal she has secured?",
@@ -2976,6 +3255,7 @@
    ],
    "viewersM": 0.33,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/opas-and-outbursts-episode-15/99a3fc19-1632-3c24-80a9-d7058cfc7dc8",
+   "recap": "https://www.realitytea.com/2025/12/31/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-15-recap-opas-and-outburts/",
    "hook": "A photo shoot, a spa day and a speech about trees.",
    "trivia": {
     "q": "What does Lisa say she loves?",
@@ -3003,6 +3283,7 @@
     ],
     "url": "https://www.tvmaze.com/episodes/3511120/watch-what-happens-live-23x02-john-oliver-angie-katsanevas"
    },
+   "recap": "https://www.realitytea.com/2026/01/06/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-16-recap-sisters-of-salt-a-greek-tragedy/",
    "hook": "A night at the theater, starring you.",
    "trivia": {
     "q": "What does a local playwright write about?",
@@ -3023,6 +3304,7 @@
    ],
    "viewersM": 0.32,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/reunion-part-1-uncensored-and-extended-episode-17/0ad43b8f-ec91-3957-9511-0f587e0af25f",
+   "recap": "https://www.realitytea.com/2026/01/13/real-housewives-of-salt-lake-city-season-6-episode-17-recap-reunion-part-one/",
    "hook": "One hundred episodes, and somebody brought a scroll.",
    "trivia": {
     "q": "What does Angie bring as evidence?",
@@ -3043,6 +3325,7 @@
    ],
    "viewersM": 0.52,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/reunion-part-2-uncensored-and-extended-episode-18/c3bf5f6d-7c7f-3552-858a-c48e2cc3913f",
+   "recap": "https://www.realitytea.com/2026/01/21/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-18-recap-meredith-and-lisa-deny-all-charges/",
    "hook": "One flight, eight versions.",
    "trivia": {
     "q": "What event do the women still disagree about?",
@@ -3063,6 +3346,7 @@
    ],
    "viewersM": 0.62,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/6/episodes/reunion-part-3-uncensored-and-extended-episode-19/f74827c8-44d2-3528-b388-67129a137245",
+   "recap": "https://www.realitytea.com/2026/01/27/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-19-recap-reunion-part-3/",
    "hook": "The last part of a hard season, with fewer punch lines.",
    "trivia": {
     "q": "Which two cry over their marriages?",
