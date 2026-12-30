@@ -108,7 +108,7 @@ class TheBuiltPage(unittest.TestCase):
     def test_the_data_the_browser_gets_is_the_data_the_week_needs_and_no_more(self):
         box = json.loads(re.search(r'<script type="application/json" id="ct-data">(.*?)</script>', PAGE, re.S).group(1))
         self.assertEqual(sorted(box), ["D", "day", "pages", "sig"])
-        self.assertEqual(sorted(box["D"]), ["AFTERSHOWS", "EPISODES", "FIRST", "FULL", "GRID", "LISTED_THROUGH", "SHOWS", "SKIPS", "UPDATED", "WWHL"])
+        self.assertEqual(sorted(box["D"]), ["AFTERSHOWS", "EPISODES", "FIRST", "FULL", "GRID", "LISTED_THROUGH", "SHOWS", "SKIPS", "WWHL"])
         self.assertEqual(box["day"], "2026-12-08")
 
     def test_headings_step_down_one_level_at_a_time(self):
@@ -400,7 +400,7 @@ class Views(unittest.TestCase):
 class Rollover(unittest.TestCase):
     """The page was built on Dec 8. What a browser shows when it is opened, or left open, into Dec 9."""
 
-    STALE = 'function(){var s=q("#stale");return s.hidden?"":s.textContent}'
+    STALE = 'function(){return q("#upd").textContent}'
 
     def look(self, now):
         got = draw.draw(FOLDER, now, start="/", taps=draw.steps('[["look", function(){}, %s], ["stale", function(){}, %s]]' % (LOOK, self.STALE)), budget=4000)
@@ -414,12 +414,12 @@ class Rollover(unittest.TestCase):
     def test_opened_after_6_am_the_week_starts_on_the_new_day(self):
         seen, stale = self.look("2026-12-09T06:00:30-05:00")
         self.assertEqual((seen["first"], seen["nights"], seen["today"]), ("2026-12-09", 7, "Wed, Dec 9"))
-        self.assertEqual(stale, "", "one day old is not overdue")
+        self.assertEqual(stale, "✓ Updated Dec 8", "at 6 AM the refresh is not late yet (tests/test_late.py)")
 
     def test_a_copy_three_days_old_says_so(self):
         seen, stale = self.look("2026-12-11T15:00:00-05:00")
         self.assertEqual(seen["first"], "2026-12-11")
-        self.assertEqual(stale, "Refresh overdue")
+        self.assertEqual(stale, "Update late · last Dec 8")
 
     def test_offline_says_so_with_the_date_of_the_copy(self):
         off = 'Object.defineProperty(navigator,"onLine",{configurable:true,get:function(){return false}});'
