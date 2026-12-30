@@ -6,7 +6,8 @@
      3. a newer build: /version.txt is read every few minutes and the page reloads once onto it (/?v=<build>)
      4. the service worker (/sw.js) is registered and asked for a newer one; its "ct-build" message loads the page again, once
      5. the menu: hung under its button, and closed when a link in it is followed or the focus leaves it
-   The only requests it makes: /version.txt and /sw.js on this site, and the two analytics scripts on the live hostname. */
+     6. West Coast: a browser on Pacific time also loads /assets/west.js on the homepage and the show pages
+   The only requests it makes: /version.txt, /sw.js and /assets/west.js on this site, and the two analytics scripts on the live hostname. */
 (function () {
   "use strict";
   var d = document, root = d.documentElement, loc = location, BUILD = root.getAttribute("data-build") || "";
@@ -147,5 +148,10 @@
     nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
     // Tab past the last link (or Shift+Tab before the first) closes it, so the open sheet never covers the control in focus (WCAG 2.4.11)
     nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
+  }
+
+  // ---- 6. West Coast viewers: Bravo's Pacific feed (src/ui/west.js). Nobody else downloads it ----
+  if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+    var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
   }
 })();

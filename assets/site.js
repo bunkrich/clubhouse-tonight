@@ -108,4 +108,7 @@ nav.addEventListener("beforetoggle", function (e) { if (e.newState === "open") n
 nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.matches(":popover-open")) nav.hidePopover(); });
 nav.addEventListener("focusout", function (e) { var t = e.relatedTarget; if (t && t !== mb && !nav.contains(t) && nav.matches(":popover-open")) nav.hidePopover(); });
 }
+if (d.querySelector("#days,.showpg") && /Los_Angeles|US\/Pacific/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+var w = d.createElement("script"); w.src = "/assets/west.js?v=" + BUILD; d.head.appendChild(w);
+}
 })();

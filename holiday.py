@@ -242,7 +242,7 @@ def build(c, sp, active, chip, arch=None):
         blocks.append(json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}))
     return {"kind": "holiday", "slug": SLUG, "show": "holiday", "h1": f"Bravo Holiday Schedule {year}", "title": title, "desc": desc, "og": title, "ld": blocks,
-            "ans": lead, "slot": "All times Eastern. New episodes stream on Peacock the next morning at 6 AM.",
+            "ans": lead, "slot": "All times Eastern. New episodes stream on Peacock the next morning at 6 AM ET.",
             "days": cards, "last": [[t, u] for t, u in LAST_YEAR],
             "last_note": "History only." if past else "History only. This year's nights above come from this year's listings.",
             "qa": qa, "nav": [chip(x) for x in active], "updated": c["UPDATED"]}
