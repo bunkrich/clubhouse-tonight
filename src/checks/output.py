@@ -234,7 +234,7 @@ def _noindex(page_html):
 
 
 # ------------------------------------------------------------------------------------------------------ N01 sizes
-HOME_BUDGET = 42_000    # the homepage: its HTML plus the shared CSS and JS it links, counted together (D-13, D-16)
+HOME_BUDGET = 43_000    # the homepage: its HTML plus the shared CSS and JS it links, counted together (D-13, D-16, D-54)
 PAGE_BUDGET = 12_000    # every other page, HTML only
 DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_000,   # D-13 item 6
                "extras/data/watch.json": 4_000,   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
