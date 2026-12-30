@@ -15,7 +15,7 @@ cards.forEach(function (c) { c.hidden = c !== cur; });
 var aired = at(cur, "data-end") <= now, tonight = aired && now < day(cur), on = !aired && at(cur, "data-start") <= now;
 var label = cur.querySelector('[data-fact="label"]');
 var was = built[cards.indexOf(cur)];
-if (label && (aired || on)) label.textContent = on ? "On now" : !tonight ? "Latest episode · aired" : /^Tonight's/.test(was) ? was : "Aired tonight";
+if (label) label.textContent = on ? "On now" : !aired ? was : !tonight ? "Latest episode · aired" : /^Tonight's/.test(was) ? was : "Aired tonight";
 var ans = d.getElementById("ans"), words = cur.getAttribute("data-ans");
 if (ans && words) {
 if (aired && !tonight) ans.textContent = "No new episode listed yet. This page updates every morning.";
@@ -43,6 +43,7 @@ s.hidden = ![].some.call(s.querySelectorAll(".ep[data-key]"), function (r) { ret
 });
 }
 roll();
+window.ctRoll = roll;   // src/ui/west.js asks again once the times are the Pacific feed's
 d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") roll(); });
 setInterval(roll, 60000);
 })();

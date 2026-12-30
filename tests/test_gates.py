@@ -140,6 +140,9 @@ class BuildGates(unittest.TestCase):
         rewatch = read(os.path.join(self.copy, "extras", "rewatch", "rhod", "index.html"))   # the Dallas rewatch companion's (Dec 28, 2026)
         guests = read(os.path.join(self.copy, "extras", "wwhl-guests", "index.html"))   # the WWHL guest archive's (Dec 30, 2026)
         for f in sorted(os.listdir(os.path.join(self.copy, "assets"))):
+            if f == "west.js":   # no page has a tag for it: site.js asks for it by the page's build ID (tests/test_west.py)
+                self.assertIn('"/assets/west.js?v=" + BUILD', read(os.path.join(self.copy, "assets", "site.js")))
+                continue
             # show.js is the show pages' own script; extras.css and trips.js are the Extras pages' own (Phase 4A) and
             # watch.js is the Watch guide's (Phase 4B); showpage.css is the show pages' own (Afterglow step 6). The homepage loads none of them
             # episodes.js is the RHOBH S1 episode guide's own (Dec 16, moved out of the page for its 12,000-byte budget)

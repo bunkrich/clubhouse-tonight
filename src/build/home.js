@@ -61,11 +61,13 @@ function render(o) {
   D.EPISODES = all.EPISODES.filter(e => e[0] >= from);
   if (all.WWHL) D.WWHL = Object.assign({}, all.WWHL, { airings: recent(all.WWHL.airings), guests: recent(all.WWHL.guests),
     off: (all.WWHL.off || []).filter(o => o[1] >= from) });   // a break that ended before the window can never be drawn either
-  /* the browser gets only the shows the week can draw, not every show the site has ever listed */
+  /* the browser gets only the shows the week can draw, not every show the site has ever listed, and only
+     the After Shows that are running */
   const used = new Set(["WWHL", ...D.EPISODES.map(e => e[2]), ...all.GRID.flatMap(g => g[1].map(s => s[1])), ...all.AFTERSHOWS.map(a => a.show)]);
   const only = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => used.has(k)));
   D.SHOWS = only(all.SHOWS); D.FULL = only(all.FULL);
-  D.AFTERSHOWS = all.AFTERSHOWS.map(a => ({ show: a.show, on: a.on, time: a.time, pk: a.pk, url: a.url, pkurl: a.pkurl, st: a.st }));
+  D.SKIPS = (all.SKIPS || []).filter(k => k[0] >= from);
+  D.AFTERSHOWS = all.AFTERSHOWS.filter(a => a.on).map(a => ({ show: a.show, on: a.on, time: a.time, pk: a.pk, url: a.url, pkurl: a.pkurl, st: a.st }));
 
   const S = R.schedule(all, o.pages), day = R.today(now), w = R.words("bravo", false);
   const srcA = page.sourceLink(all.SOURCES);   // names whose page it is (D-23)

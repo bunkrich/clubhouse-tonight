@@ -269,14 +269,14 @@ class ThePeacockLine(unittest.TestCase):
         return got[0].text if got else None
 
     def test_it_counts_the_rows_on_the_card(self):
-        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC")], ww=NO_WWHL), "Lands on Peacock tomorrow at 6 AM")
-        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC"), ep("21:00", "Southern Charm")], ww=NO_WWHL), "Both land on Peacock tomorrow at 6 AM")
-        self.assertEqual(self.line(), "All 3 land on Peacock tomorrow at 6 AM")
+        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC")], ww=NO_WWHL), "Lands on Peacock tomorrow at 6 AM ET")
+        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC"), ep("21:00", "Southern Charm")], ww=NO_WWHL), "Both land on Peacock tomorrow at 6 AM ET")
+        self.assertEqual(self.line(), "All 3 land on Peacock tomorrow at 6 AM ET")
 
     def test_it_says_what_every_rows_own_peacock_pill_says(self):
         c = card(one())
         pills = [p.text for p in c.all('.row [data-fact="pk"]')]
-        self.assertEqual(pills, ["Peacock · Wed 6 AM"] * 3, "the night is Tue Dec 8, so tomorrow is Wed")
+        self.assertEqual(pills, ["Peacock · Wed 6 AM ET"] * 3, "the night is Tue Dec 8, so tomorrow is Wed")
         self.assertEqual(len(c.all(".row")), 3)
 
     def test_one_early_drop_and_the_line_is_left_out(self):
@@ -298,16 +298,16 @@ class ThePeacockLine(unittest.TestCase):
             self.assertIsNone(self.line(eps=[ep("20:00", "RHOSLC"), shaky], ww=NO_WWHL), status)
         listed = ep("21:00", "Southern Charm")
         listed[4] = "li"
-        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC"), listed], ww=NO_WWHL), "Both land on Peacock tomorrow at 6 AM", "a TV listing is a source")
+        self.assertEqual(self.line(eps=[ep("20:00", "RHOSLC"), listed], ww=NO_WWHL), "Both land on Peacock tomorrow at 6 AM ET", "a TV listing is a source")
 
     def test_a_quiet_night_says_when_the_next_episode_lands(self):
         """Step 7: the quiet card's Peacock line is about its next new episode (tests/test_states.py checks the day)."""
-        self.assertRegex(self.line(**QUIET), r"^Lands on Peacock (Mon|Tue|Wed|Thu|Fri|Sat|Sun) at 6 AM$")
+        self.assertRegex(self.line(**QUIET), r"^Lands on Peacock (Mon|Tue|Wed|Thu|Fri|Sat|Sun) at 6 AM ET$")
 
     def test_after_midnight_tomorrow_becomes_this_morning(self):
         got = drawn(at_={"late": at("23:59"), "small": at("00:01", NEXT)})
-        self.assertEqual(card(got["late"]).one(".pkl").text, "All 3 land on Peacock tomorrow at 6 AM")
-        self.assertEqual(card(got["small"]).one(".pkl").text, "All 3 land on Peacock this morning at 6 AM")
+        self.assertEqual(card(got["late"]).one(".pkl").text, "All 3 land on Peacock tomorrow at 6 AM ET")
+        self.assertEqual(card(got["small"]).one(".pkl").text, "All 3 land on Peacock this morning at 6 AM ET")
         self.assertNotEqual(got["late"]["sig"], got["small"]["sig"], "the page redraws the Bravo view when this changes")
 
 

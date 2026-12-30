@@ -13,6 +13,8 @@
   var d = document, R = window.CTRender, box = d.getElementById("ct-data"), $ = function (id) { return d.getElementById(id); };
   if (!R || !box) return;
   var C = JSON.parse(box.textContent), S = R.schedule(C.D, C.pages), track = window.ctTrack || function () { };
+  // the time by the viewer's Bravo feed: 3 hours back on the West Coast (src/ui/west.js)
+  var clock = function () { return Date.now() - R.lag; };
   // drawn: what the page shows right now
   var view = "bravo", past = false, drawn = { day: C.day, view: "bravo", past: false, sig: C.sig };
   try { var q = new URLSearchParams(location.search).get("view"); view = q === "peacock" || q === "bravo" ? q : localStorage.getItem("ctView") === "peacock" ? "peacock" : "bravo"; } catch (e) { }
@@ -33,7 +35,7 @@
     if (ev) ev.hidden = !ev.querySelector(".ep:not([hidden])");
   }
   /* the Tonight card's pill, and the day strip opening with today's tile in the middle */
-  function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(Date.now()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
+  function pill() { var el = $("tp"), s = el && view === "bravo" ? S.soon(clock()) : ""; if (el) { el.textContent = s; el.hidden = !s; el.classList.toggle("live", s.indexOf("On now") === 0); } }
   /* Afterglow step 7: the page's light in tonight's show colours (a quiet night: pink and purple, by CSS) */
   function light() {
     var c = d.querySelector(".day.now.glow"), b = d.body, g = function (k) { return c ? c.style.getPropertyValue(k) : ""; };
@@ -43,7 +45,7 @@
   }
   function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
   function tick() {
-    var now = Date.now();
+    var now = clock();
     pill();
     d.querySelectorAll(".count").forEach(function (el) {
       var t = R.count(el.getAttribute("data-date"), el.getAttribute("data-time"), now), tm = el.getAttribute("data-time");
@@ -54,12 +56,12 @@
   }
   /* stale or offline: say so, with the date of the copy on screen */
   function stale() {
-    var off = navigator.onLine === false, old = R.diff(C.D.UPDATED, R.today(Date.now())) > 2, el = $("stale");
+    var off = navigator.onLine === false, old = R.diff(C.D.UPDATED, R.today(clock())) > 2, el = $("stale");
     el.textContent = off ? "Offline · saved " + R.md(C.D.UPDATED) : old ? "Refresh overdue" : ""; el.hidden = !(off || old);
   }
 
   function draw(keep) {
-    var now = Date.now(), day = R.today(now), pk7 = view === "peacock", w = R.words(view, past), days = $("days");
+    var now = clock(), pk7 = view === "peacock", day = R.today(now, pk7), w = R.words(view, past), days = $("days");
     var open = keep ? [].map.call(days.querySelectorAll('[aria-expanded="true"]'), function (b) { return b.getAttribute("aria-controls"); }) : null;
     days.innerHTML = S.days(now, view, past);
     if (open) days.querySelectorAll("[aria-controls]").forEach(function (b) { b.setAttribute("aria-expanded", String(open.indexOf(b.getAttribute("aria-controls")) >= 0)); });
@@ -75,8 +77,8 @@
   }
   /* keep an open tab current: redraw when the TV day changes, or when "On now" changes in the Bravo view */
   function freshen() {
-    var now = Date.now();
-    if (R.today(now) !== drawn.day) return draw(false);
+    var now = clock();
+    if (R.today(now, view !== "bravo") !== drawn.day) return draw(false);
     if (view !== "bravo" || past || S.sig(now) === drawn.sig) return;
     var f = d.activeElement, key = f && f.closest && f.closest("#days") ? (f.getAttribute("aria-controls") || f.getAttribute("href")) : null;
     draw(true);
@@ -84,18 +86,20 @@
   }
   /* right at the next 6:00 AM, not up to a few minutes late */
   function atSix() {
-    var n = R.ny(Date.now()), next = R.etMs(n.h < 6 ? n.d : R.addDays(n.d, 1), "06:00");
-    setTimeout(function () { freshen(); atSix(); }, Math.max(1000, next - Date.now() + 1500));
+    var n = R.ny(clock()), next = R.etMs(n.h < 6 ? n.d : R.addDays(n.d, 1), "06:00");
+    setTimeout(function () { freshen(); atSix(); }, Math.max(1000, next - clock() + 1500));
   }
 
   window.ctToday = C.day;
-  if (view !== "bravo" || R.today(Date.now()) !== C.day || S.sig(Date.now()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); light(); }
+  if (view !== "bravo" || R.today(clock()) !== C.day || S.sig(clock()) !== C.sig) draw(false); else { tidy(C.day); stale(); centre(); light(); }
   tick(); setInterval(tick, 60000);
   atSix(); setInterval(freshen, 3 * 60000);
   /* back on screen: a phone stops the timers of a tab it is not showing, so the pill and the countdowns are redone too */
   var back = function () { freshen(); tick(); };
   d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") back(); });
   addEventListener("pageshow", function (e) { if (e.persisted) back(); });
+  // src/ui/west.js turns the page to the Pacific feed
+  window.ctFeed = function (ms) { R.lag = ms; draw(false); tick(); };
   addEventListener("offline", stale); addEventListener("online", stale);
 
   d.querySelectorAll(".seg button").forEach(function (b) {
@@ -161,7 +165,7 @@
   /* the calendar card's "Copy link": a failed copy shows the link to select instead (DESIGN 4.9) */
   var cb = $("calCopy"), st = $("calSt"), timer = 0;
   cb.addEventListener("click", function () {
-    var u = "https://clubhousetonight.com/calendar.ics";
+    var u = d.querySelector(".cal a").href.replace("webcal", "https");
     var done = function (ok) {
       clearTimeout(timer);
       if (ok) { cb.textContent = "Link copied ✓"; st.textContent = "Calendar link copied."; timer = setTimeout(function () { cb.textContent = "Copy link"; st.textContent = ""; }, 2500); }

@@ -31,7 +31,7 @@ data.js ──► build.py ─► check.js (freshness + data checks; the build s
                       │     └─ src/render/ is the same render code the browser loads
                       ├─► showpages.py ─► sitemap.xml · schedule.json
                       │     └─► history.py ─► history.json (episode archive, never trimmed)
-                      └─► calendar.ics · tonight.txt · llms.txt · version.txt · sw.js
+                      └─► calendar.ics · calendar-pt.ics · tonight.txt · llms.txt · version.txt · sw.js
 ```
 
 - **One data file.** `data.js` holds every episode, airing, premiere and source. A scheduled job researches Bravo's schedule each morning, edits only `data.js`, runs the build, and pushes. Netlify deploys `main` automatically.

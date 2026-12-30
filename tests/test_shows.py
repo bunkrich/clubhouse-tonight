@@ -631,7 +631,7 @@ class LeftOpen(Site):
         finally:
             shutil.rmtree(folder, ignore_errors=True)
         self.assertEqual(got["on"], "On now")
-        self.assertEqual(got["later"], "Tonight's new episode | New episode aired tonight at 8:00 PM ET on Bravo · streaming on Peacock tomorrow at 6 AM.")
+        self.assertEqual(got["later"], "Tonight's new episode | New episode aired tonight at 8:00 PM ET on Bravo · streaming on Peacock tomorrow at 6 AM ET.")
 
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
@@ -701,13 +701,13 @@ class Rollover(Site):
 
     def test_before_it_airs_the_page_is_as_built(self):
         self.assertEqual(self.get("3:00 PM", r"next\[[^\]]+\]/label"), ["Tonight's new episode"])
-        self.assertEqual(self.get("3:00 PM", "answer"), ["Next new episode: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."])
+        self.assertEqual(self.get("3:00 PM", "answer"), ["Next new episode: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM ET."])
         self.assertEqual(self.get("3:00 PM", r"coming\[1\]/ep\[[^\]]+\]/title"), ["S16 E14"])
 
     def test_while_it_is_on_the_card_and_the_answer_say_on_now(self):
         self.assertEqual(self.get("9:15 PM", r"next\[[^\]]+\]/label"), ["On now"])
         self.assertEqual(self.get("9:15 PM", r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"])
-        self.assertEqual(self.get("9:15 PM", "answer"), ["On now: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."])
+        self.assertEqual(self.get("9:15 PM", "answer"), ["On now: tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM ET."])
 
     def test_once_it_has_aired_it_keeps_the_card_until_its_night_is_over(self):
         """Audit UX-01 and EXP-06 (Dec 23, 2026): the episode that had just aired vanished at the end of the airing (it is on
@@ -717,8 +717,8 @@ class Rollover(Site):
         for when in ("10:00 PM", "4:30 AM"):
             self.assertEqual(self.get(when, r"next\[[^\]]+\]/title"), ["S16 E13 · Good Vibes Only"], when)
             self.assertEqual(self.get(when, r"next\[[^\]]+\]/label"), ["Tonight's new episode"], when)
-            self.assertEqual(self.get(when, r"next\[[^\]]+\]/pk"), ["Wed 6 AM"], when)
-            self.assertEqual(self.get(when, "answer"), ["New episode aired tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM."], when)
+            self.assertEqual(self.get(when, r"next\[[^\]]+\]/pk"), ["Wed 6 AM ET"], when)
+            self.assertEqual(self.get(when, "answer"), ["New episode aired tonight at 8:00 PM on Bravo · streaming on Peacock tomorrow at 6 AM ET."], when)
             self.assertEqual(self.get(when, r"coming\[1\]/ep\[[^\]]+\]/title"), ["S16 E14"], when)
 
     def test_wwhl_keeps_the_night_that_just_aired_until_6_am(self):
@@ -757,7 +757,7 @@ class Rollover(Site):
 
 @unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
 class AiredCard(Site):
-    """Audit UX-07: a card built as "Tonight · 8:00 PM ET" with "Peacock · Wed 6 AM" kept both the next morning, after the
+    """Audit UX-07: a card built as "Tonight · 8:00 PM ET" with "Peacock · Wed 6 AM ET" kept both the next morning, after the
     night and the drop had passed. A page with one card, drawn from a model, opened that night and the next morning."""
     NIGHT, MORNING = "2026-12-15T22:00:00-05:00", "2026-12-16T07:00:00-05:00"
 
@@ -765,9 +765,9 @@ class AiredCard(Site):
     def setUpClass(cls):
         card = {"key": "2026-12-1520:00", "start": "2026-12-15T20:00:00-05:00", "end": "2026-12-15T21:00:00-05:00",
                 "day": "2026-12-16T06:00:00-05:00", "drop": "2026-12-16T06:00:00-05:00",
-                "ans": ["Next new episode: tonight at 8:00 PM ET", " on Bravo · streaming on Peacock tomorrow at 6 AM."],
+                "ans": ["Next new episode: tonight at 8:00 PM ET", " on Bravo · streaming on Peacock tomorrow at 6 AM ET."],
                 "label": "Tonight's new episode", "when": "Tonight · 8:00 PM ET", "title": "S1 E2 · Test",
-                "pk": {"k": "soon", "u": "https://www.peacocktv.com/test", "when": "Wed 6 AM"}}
+                "pk": {"k": "soon", "u": "https://www.peacocktv.com/test", "when": "Wed 6 AM ET"}}
         pages, err = render([model(cards=[card], sections=[])])
         if not pages:
             raise RuntimeError(err)
@@ -789,8 +789,8 @@ class AiredCard(Site):
         c = self.card(self.NIGHT)
         self.assertIn('data-fact="label">Tonight\'s new episode<', c)
         self.assertIn('data-fact="when">Tonight · <span class="tm">8:00 PM ET</span>', c)
-        self.assertRegex(c, r'<a class="pk" [^>]*>Peacock · Wed 6 AM</a>')
-        self.assertEqual(self.answer(self.NIGHT), "<b>New episode aired tonight at 8:00 PM ET</b> on Bravo · streaming on Peacock tomorrow at 6 AM.")
+        self.assertRegex(c, r'<a class="pk" [^>]*>Peacock · Wed 6 AM ET</a>')
+        self.assertEqual(self.answer(self.NIGHT), "<b>New episode aired tonight at 8:00 PM ET</b> on Bravo · streaming on Peacock tomorrow at 6 AM ET.")
 
     def test_the_next_morning_it_names_its_day_and_is_on_peacock(self):
         c = self.card(self.MORNING)

@@ -128,8 +128,9 @@ _write("sitemap.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 sw_pages=["/"]+[f"/{p}" for p in pages]+["/holiday-schedule","/about","/widget","/developers"]
 # SHARED is saved at install and required. Extras is not part of it (PLAN 7.2.6): its pages (LATER) and the files only
 # they load (LAZY) are saved the first time a visitor asks for them, so nobody downloads Trip Atlas to read tonight's schedule.
-sw_lazy=[f"/assets/{f}?v={BUILD}" for f in _extras.ASSETS]
-sw_shared=[f"/assets/{f}?v={BUILD}" for f in sorted(os.listdir("assets")) if f not in _extras.ASSETS]
+# west.js is LAZY too: only a browser on Pacific time asks for it (src/ui/site.js).
+sw_lazy=[f"/assets/{f}?v={BUILD}" for f in _extras.ASSETS+["west.js"]]
+sw_shared=[f"/assets/{f}?v={BUILD}" for f in sorted(os.listdir("assets")) if f not in _extras.ASSETS+["west.js"]]
 sw_later=["/"+p[:-len("index.html")] for p in _extras.PAGES]
 _write("sw.js",_read("src/sw/sw.js").replace("__BUILD__",BUILD).replace("__PAGES__",json.dumps(sw_pages)).replace("__SHARED__",json.dumps(sw_shared)).replace("__LATER__",json.dumps(sw_later)).replace("__LAZY__",json.dumps(sw_lazy)))
 _write("version.txt",BUILD)
