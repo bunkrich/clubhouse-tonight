@@ -79,9 +79,8 @@ def holidays_doc():
 HOLIDAY = lambda page: f"extras/watch/{page}/index.html"
 HOLIDAY_PAGES = [HOLIDAY(h["page"]) for h in holidays_doc()["holidays"] if h["page"]]   # one page per holiday with a page key
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL] + REWATCH_PAGES + WWHL_PAGES
-ASSETS = ["extras.css", "trips.js", "watch.js", "episodes.js", "spots.js", "confessional.js", "rewatch.js", "wwhl.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
-CARDS = os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")
+         "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL] + REWATCH_PAGES + WWHL_PAGES
+ASSETS = ["extras.css", "trips.js", "watch.js", "spots.js", "confessional.js", "rewatch.js", "wwhl.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 
@@ -118,7 +117,7 @@ def hub(data):
         "episodes_fmt": f"{h['episodes']:,}", "hours_fmt": f"{h['hours']:,}", "trips_fmt": f"{h['trips']:,}",
         "franchises": h["franchises"], "trips_confirmed": h["trips_confirmed"], "countries": h["countries"],
         "holiday": h["holiday"], "holiday_franchises": h["holiday_franchises"], "picks": h["picks"],
-        "picks_word": WORDS.get(h["picks"], h["picks"]), "card_label": h["card_label"],
+        "picks_word": WORDS.get(h["picks"], h["picks"]),
         "checked": checked, "checked_long": long_date(checked) if checked else "", "stale_after": bundle.STALE_AFTER_DAYS,
         "spots": len(spots_doc()["spots"]), "spots_places": len({metro(s) for s in spots_doc()["spots"]}),
         "iconic": [{"key": i["fr"]["key"], "short": i["fr"]["short"], "season": i["ep"]["season"], "number": i["ep"]["number"],
@@ -127,12 +126,12 @@ def hub(data):
 
 
 def _iconic_links(data, x):
-    """Where an iconic episode leads: its card when it has one, the Christmas guide when it is on it, and its season in the watch guide."""
+    """Where an iconic episode leads: its place in the franchise's rewatch guide when there is one, the Christmas guide when it is on it, and its season in the watch guide."""
     e = x["ep"]
-    f, s, n = e["franchise"], e["season"], e["number"]
+    f, s = e["franchise"], e["season"]
     out = []
-    if (f, s) in data["cards"]:
-        out.append([f"/extras/episodes/{f}/season-{s}/#e{n}", "Episode card"])
+    if bundle.rewatch_link(x["episodeId"]):
+        out.append([bundle.rewatch_link(x["episodeId"]), "Rewatch guide"])
     if any(r["episodeId"] == x["episodeId"] for r in data["holiday"]["episodes"]):
         out.append(["/extras/watch/christmas/", "Christmas guide"])
     out.append([bundle.watch_link(f, s), f"Season {s} in the watch guide"])
@@ -183,16 +182,6 @@ def holidays(data, today, doc=None):
                         "franchises": len({r["key"] for r in rows})})
     return {"holidays": out, "count": sum(len(h["rows"]) for h in out), "franchises": len({r["key"] for h in out for r in h["rows"]}),
             "christmas": xmas["count"]}
-
-
-def episodes():
-    with open(CARDS, encoding="utf-8") as f:
-        d = json.load(f)
-    d.pop("_about", None)
-    d["season"]["premiere_fmt"] = short_date(d["season"]["premiere"])
-    for e in d["episodes"]:
-        e["aired_fmt"] = short_date(e["aired"])
-    return d
 
 
 def trips(data):
@@ -622,7 +611,7 @@ def wwhl(nights=None):
 
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
-    return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "episodes": episodes(), "trips": trips(data), "spots": spots(),
+    return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "trips": trips(data), "spots": spots(),
             "holidays": holidays(data, today), "rewatch": [rewatch(data, k) for k in rewatch_keys()], "rewatch_index": rewatch_index(data), "wwhl": wwhl(),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 

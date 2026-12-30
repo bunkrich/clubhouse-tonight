@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", wwhl: "/extras/wwhl-guests/",   /* no menu line of its own: /wwhl and the hub lead there */ rewatch: "/extras/watch/", iconic: "/extras/iconic/", episodes: "/extras/episodes/rhobh/season-1/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", wwhl: "/extras/wwhl-guests/",   /* no menu line of its own: /wwhl and the hub lead there */ rewatch: "/extras/rewatch/", iconic: "/extras/iconic/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -70,9 +70,8 @@ function hub(o) {
       tool("/extras/trips/", '<i class="ic" style="--i:10"></i>', `${h.trips_fmt} trips · ${h.countries} countries`, "Trip Atlas", "Every cast trip on one map, from Scary Island to Santorini, each with its source.", "Open the map →") +
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
       tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
-      tool("/extras/rewatch/", '<i class="ic" style="--i:14"></i>', `${o.rewatch.length} ${o.rewatch.length === 1 ? "city" : "cities"} · ${o.rewatch.reduce((a, R) => a + R.episodes.length, 0).toLocaleString("en-US")} episodes`, "Rewatch guides", "Tick off every episode with spoilers hidden, answer the trivia, earn season badges, then play bingo and take the quiz.", "Start a rewatch →") +
-      tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →") +
-      tool("/extras/episodes/rhobh/season-1/", '<i class="ic" style="--i:13"></i>', h.card_label, "Episode cards", "Where they went, the drama in two sentences, and sourced fun facts for every episode.", "Start with Season 1 →"),
+      tool("/extras/rewatch/", '<i class="ic" style="--i:13"></i>', `${o.rewatch.length} ${o.rewatch.length === 1 ? "city" : "cities"} · ${o.rewatch.reduce((a, R) => a + R.episodes.length, 0).toLocaleString("en-US")} episodes`, "Rewatch guides", "Tick off every episode with spoilers hidden, answer the trivia, earn season badges, then play bingo and take the quiz.", "Start a rewatch →") +
+      tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
   }));
@@ -158,51 +157,6 @@ function holidaysIndex(o) {
   }), {
     lede: `${total} holiday episodes across the franchises. Pick a holiday to see every episode it shows up in, the most festive first.`,
     cards, small, cred: holCred,
-  }));
-}
-
-/* ----------------------------------------------------------------------------------- the RHOBH Season 1 episode guide */
-const KIND = { episode: "", reunion: "Reunion", special: "Special" }, KCLS = { reunion: "re", special: "sp" };
-function episodes(o) {
-  /* the page is close to its 12,000 bytes (N01), so words between tags are escaped as text needs (& < >) and no more */
-  const t = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const D = o.episodes, S = D.season, E = D.episodes, key = "rhobh";
-  const top = E.reduce((a, b) => (b.viewersM > a.viewersM ? b : a));
-  const src = ids => (ids || []).map(id => D.sources[id]).filter(Boolean).map(s => `<a href="${esc(s.url)}">${t(s.publisher)}</a>`).join(", ");   // plain links: the site's script counts a tap on one as "outbound"
-  // key=true: the badge in the legend under the list, where its meaning is printed beside it, so a title would say it twice (Phase 4B)
-  const st = (s, key) => (s && s !== "confirmed" ? ` <span class="st${s === "unconfirmed" || s === "conflict" ? " chk" : ""}"${key ? "" : ` title="${esc(D.statusKey[s] || "")}"`}>${esc(s === "cast claim" ? "says" : s)}</span>` : "");
-  const city = e => { const l = e.locations.find(x => ["city", "state", "region"].includes(x.kind)); return l ? l.name.replace(/, [A-Z]{2}( area)?$/, "").replace(" area", "") : (e.type === "special" ? "Archive" : "Studio"); };
-  const tile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-  /* the chart: one bar an episode, each with its number in words. Plain HTML, so it needs no script. The bars are
-     not links: 17 of them on a phone are 14 px wide each, too small to tap (the episode list is right below). */
-  const max = 3;
-  const svg = `<div class="vbars" role="group" aria-label="Viewers per episode in millions, rising from ${E[0].viewersM} to a ${top.viewersM} million peak at episode ${top.e}"><span aria-hidden="true"><span class="gl" style="--h:.333">1M</span><span class="gl" style="--h:.667">2M</span><span class="gl" style="--h:1">3M</span></span>` +
-    E.map(e => `<span role="img" class="b${KCLS[e.type] ? " " + KCLS[e.type] : ""}" style="--h:${(e.viewersM / max).toFixed(2).replace(/^0/, "")}" aria-label="Episode ${e.e}: ${e.viewersM} million viewers">${e === top ? `<b aria-hidden="true">${e.viewersM}M</b>` : ""}<i></i>${e.e}</span>`).join("") + "</div>";
-  const ep = e => {
-    const tags = (KIND[e.type] ? `<span class="tag">${KIND[e.type]}</span>` : "") + (D.iconic[e.e] ? '<span class="star">Iconic</span>' : "");
-    const places = e.locations.length
-      ? `<ul class="places">${e.locations.map(l => `<li><b>${t(l.name)}${st(l.status)}</b><small>${t(l.note)}</small><p class="srcs">${src(l.src)}</p></li>`).join("")}</ul>`
-      : '<p class="k">No filming locations for this one: it is clips and unseen footage.</p>';
-    /* data-facts and data-fact="title": the site's script names the episode in a Peacock tap's event, as on the
-       homepage and the Christmas page, not the button's own words (AN-06) */
-    return `<details class="fold card epc" id="e${e.e}" data-track="section_open" data-facts="episode"><summary><b class="n">${e.e}</b><span class="w"><b data-fact="title">${t(e.title)}</b>${tags}<span>${esc(e.aired_fmt)} · ${esc(city(e))}</span><span class="log">${t(e.logline)}</span></span></summary><div class="in">` +
-      `<div class="full"><p class="k">S${e.s} E${e.e}${KIND[e.type] ? " · " + KIND[e.type] : ""} · aired ${esc(e.aired_fmt)} · ${e.viewersM}M viewers</p>${D.iconic[e.e] ? `<p class="k">${t(D.iconic[e.e])}</p>` : ""}` +
-      `<p class="acts"><a class="pk pko" href="${esc(e.peacock)}" data-track="peacock" aria-label="${e.peacockEpisode ? "Watch on Peacock: episode" : "Season on Peacock: the season of episode"} ${e.e}">${e.peacockEpisode ? PLAY + "Watch on Peacock ↗" : "Season on Peacock ↗"}</a><a class="txt" href="${esc(e.tvmaze)}">TVmaze listing ↗</a></p></div>` +
-      `<div><h3>The drama</h3><p class="drama">${t(e.drama)}</p><p class="srcs">Sources: ${src(e.dramaSrc)}</p><h3>Fun facts</h3><ol class="fl">${e.facts.map(x => `<li>${t(x.text)}${st(x.status)}<p class="srcs">${src(x.src)}</p></li>`).join("")}</ol></div>` +
-      `<div><h3>Where they went</h3>${places}<h3>Featuring</h3><ul class="people">${e.cast.map(c => `<li>${t(c)}</li>`).join("")}</ul>` +
-      (e.guests.length ? `<h3>Also on screen</h3><ul class="people">${e.guests.map(c => `<li>${t(c)}</li>`).join("")}</ul>` : "") + (e.castNote ? `<p class="srcs">${t(e.castNote)}</p>` : "") + "</div></div></details>";
-  };
-  return page.fill(tpl("episodes.html"), Object.assign(shell(o.build, "episodes", {
-    slug: "extras/episodes/rhobh/season-1/", title: "RHOBH Season 1 Episode Guide: Every Episode, Places, Fun Facts",
-    desc: "All 17 episodes of The Real Housewives of Beverly Hills Season 1: where they went, the drama in two sentences, and sourced fun facts for each one.",
-  }), {
-    build: o.build, lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, years: esc(S.years),
-    tiles: tile("Episodes", S.episodes, `${S.regular} + reunion + specials`) + tile("Aired", esc(S.years.replace("-", "–")), `Premiered ${esc(S.premiere_fmt)}`) +
-      tile("Places", S.locations.length, "Sacramento to New York") + tile("Peak audience", `${top.viewersM}M`, `Episode ${top.e}, the finale`),
-    chart_head: `From ${E[0].viewersM}M at the premiere to ${top.viewersM}M for the finale`, chart: svg,   // a heading has no full stop (DES-11)
-    episodes: E.map(ep).join("\n"),
-    badges: Object.keys(D.statusKey).filter(k => k !== "confirmed").map(k => `<span>${st(k, true).trim()} ${esc(D.statusKey[k])}</span>`).join(""),
-    cast: esc(S.cast.join(", ")), friends: esc(S.friends.join(", ")), filmed: esc(S.filmed), peacock: esc(S.peacock),
   }));
 }
 
@@ -505,7 +459,7 @@ function wwhlYear(o, y) {
 
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
-  "extras/episodes/rhobh/season-1/index.html": episodes, "extras/trips/index.html": trips, "extras/watch/index.html": watch,
+  "extras/trips/index.html": trips, "extras/watch/index.html": watch,
   "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
   "extras/confessional/index.html": confessional, "extras/wwhl-guests/index.html": wwhlGuests,
 };

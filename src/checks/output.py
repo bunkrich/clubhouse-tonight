@@ -1013,7 +1013,7 @@ MIGRATED = ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "w
 # a page, and that page is held to every rule here. src/build/extras.py lists the same pages;
 # tests/test_extras_pages.py holds the two lists together.
 EXTRAS_FIVE = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-               "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html"]
+               "extras/trips/index.html"]   # the RHOBH Season 1 guide was the fifth until Dec 30, 2026: it is part of the Beverly Hills rewatch guide now
 EXTRAS_WATCH = "extras/watch/index.html"
 
 
@@ -1043,7 +1043,7 @@ def _rewatch_pages():
 EXTRAS_REWATCH = _rewatch_pages()
 EXTRAS_WWHL = ["extras/wwhl-guests/index.html"] + ["extras/wwhl-guests/%d/index.html" % y for y in range(2027, 2008, -1)]   # the WWHL guest archive (Dec 30, 2026): the search, then a page a year
 EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH + EXTRAS_WWHL
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 WEST = "assets/west.js"   # West Coast times: loaded by site.js for a browser on Pacific time, never by a tag in a page
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS

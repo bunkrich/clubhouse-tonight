@@ -151,7 +151,7 @@ class Starting(Base):
         Phase 3B: /about, /widget and /developers, and three pages kept out of search and out of the stats on purpose
         (/me, the 404 page, the beta page), which the checks hold as v2's too."""
         five = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-                "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html"]   # Phase 4A: five Extras pages
+                "extras/trips/index.html"]   # Phase 4A: five Extras pages, four since the RHOBH Season 1 guide joined the rewatch guides (Dec 30, 2026)
         keys = [f["key"] for f in json.loads(read(os.path.join(ROOT, "data", "extras", "franchises.json")))["franchises"]]
         self.assertEqual(len(keys), 13)
         # Phase 4B: the Watch guide and one guide per franchise in the Extras data, which is every Extras page
@@ -603,7 +603,7 @@ class N11Sitemap(Base):
     def test_the_five_extras_pages_are_already_listed(self):
         """The plan expected these on the day-one list. main's build already lists them, so nothing needs an allowance."""
         listed = read(self.p("sitemap.xml"))
-        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/episodes/rhobh/season-1/"):
+        for u in ("/extras/", "/extras/watch/", "/extras/watch/christmas/", "/extras/trips/", "/extras/rewatch/rhobh/season-1/"):
             self.assertIn(f"<loc>https://clubhousetonight.com{u}</loc>", listed)
         self.assertFalse([k for k in day_one.KNOWN if k[0] == "N11"])
 

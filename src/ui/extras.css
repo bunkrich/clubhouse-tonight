@@ -95,47 +95,15 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .rank .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .rank p{font-size:15px;color:var(--mute);margin-top:2px}
 .fold .em{width:36px;height:36px;border-radius:11px;background:var(--track);display:grid;place-items:center;color:var(--mute)}.fold .em .ic{--s:20px}
-/* ---------- the episode guide ---------- */
+/* ---------- a chart card, its key and a small tag ---------- */
 .chart{padding:var(--pad)}
 .chart .k{font-size:13px;font-weight:600;color:var(--mute)}
 .chart h2{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 10px}
-.vbars{position:relative;display:flex;align-items:flex-end;gap:clamp(2px,1vw,8px);height:220px;padding:22px 0 0 26px}
-.vbars .gl{position:absolute;left:0;right:0;bottom:calc(22px + (100% - 44px)*var(--h));border-top:1px dashed var(--line);font-size:11px;line-height:1;color:var(--faint);padding-top:2px}
-.vbars .b{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;line-height:22px;color:var(--mute)}
-.vbars .b i{display:block;width:100%;height:calc((100% - 22px)*var(--h));border-radius:4px 4px 0 0;background:var(--c1)}
-.vbars .re i{background:var(--accent2)}.vbars .sp i{background:var(--faint)}
-.vbars .b b{font-size:12px;line-height:1.4;color:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--c1)}
 .key .re{background:var(--accent2)}.key .sp{background:var(--faint)}
-.epl{display:grid;gap:var(--gap2)}
-.epc>summary{grid-template-columns:36px minmax(0,1fr) 20px;align-items:start;padding:14px 0}
-.epc>summary .n{font-family:var(--num);font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
-.epc>summary::after{content:"";width:9px;height:9px;margin:8px 4px 0 auto;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s var(--ease)}
-.epc[open]>summary::after{transform:rotate(225deg);margin-top:12px}
-.epc summary span.w{white-space:normal;overflow:visible}
-.epc summary span.w>b{display:inline;margin-right:6px}
-.epc summary .tag,.epc summary .star{display:inline-flex;vertical-align:2px;margin:0 4px 0 0}
-.epc summary .log{font-size:15px;color:var(--ink);white-space:normal;margin-top:2px}
 .tag{display:inline-flex;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--track);color:var(--mute)}
-.epc .in{display:grid;gap:14px;padding:2px 0 16px}
-.epc .in h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
-.epc .in h3:not(:first-child){margin-top:14px}
-.epc .full .k+.k{margin-top:6px}
-.epc .full .acts{margin-top:10px}
-.epc .drama{font-size:17px;line-height:1.5;max-width:66ch}
-.epc .in .k{font-size:13px;color:var(--mute)}
-.fl{display:grid;gap:12px;counter-reset:f}
-.fl li{position:relative;padding-left:36px;counter-increment:f;font-size:16px;max-width:70ch}
-.fl li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--track);color:var(--mute);display:grid;place-items:center;font:700 13px var(--num)}
-.fl .srcs,.places .srcs{margin-top:3px}
-.places li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
-.places li:first-child{border-top:0;padding-top:0}
-.places small{display:block;font-size:14px;color:var(--mute)}
-.people{display:flex;flex-wrap:wrap;gap:6px}
-.people li{font-size:14px;background:var(--track);border-radius:999px;padding:5px 12px}
-@media (min-width:900px){.epc .in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 28px}.epc .in>.full{grid-column:1/-1}}
 /* the season's notes under the list: the badge key in a card of its own, one badge a line, then the cast, the filming
    dates and the two ways to watch (Dec 15 review: they read as loose lines) */
 .badges{display:grid;gap:8px;margin-top:var(--gap);padding:var(--pad2) var(--pad);border:1px solid var(--rline);border-radius:var(--r2);background:var(--card);box-shadow:var(--rsh);font-size:14px;color:var(--mute)}

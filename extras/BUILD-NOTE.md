@@ -1,5 +1,10 @@
 # Clubhouse Extras build note
 
+## 2026-12-30 · The RHOBH Season 1 guide moves into the Beverly Hills rewatch guide
+- **Asked:** Brent (Dec 30): "you can remove that one season one Beverly Hills page".
+- **Shipped:** `/extras/episodes/rhobh/season-1/` is gone and answers with a 301 to `/extras/rewatch/rhobh/season-1/`, which carries what it had: the drama in full, the fun facts, the honesty tags, who else is on screen, when it was filmed and a source per place. The menu's "Season 1 episodes" is now "Rewatch guides" (`/extras/rewatch/`), and an iconic moment's link opens the episode in its rewatch guide once that show has one.
+- **Kept:** `data/extras/editorial/cards/rhobh-s01.json`, as the record of what the old page said and where it came from.
+
 ## 2026-12-30 · WWHL guest archive (/extras/wwhl-guests/)
 - **Shipped:** a search over every WWHL guest since July 16, 2009 (3,262 episodes, 1,959 guests), one page per year with every name in plain HTML (2009 to 2027), and on `/wwhl` a dated list of who is on next, the break with its source, and the same search box. Script: `src/ui/wwhl.js`; data for the search: `extras/data/wwhl-guests.json` (41,780 bytes compressed, loaded on the first search; its budget is 50,000).
 - **Data:** nights before Nov 15, 2026 are in `data/extras/editorial/wwhl-guests.json`, made once by `scripts/extras/wwhl_guests.py` from TVmaze's list (CC BY-SA 4.0). Later nights come from `history.json` on every build, so nobody has to add them.

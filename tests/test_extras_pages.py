@@ -48,16 +48,16 @@ from src.data import loader  # noqa: E402
 DAY = os.path.join(ROOT, "tests", "fixtures", "day-dec08")
 NOW = "2026-12-08T15:00:00-05:00"
 HAVE_CHROME = draw.browser() is not None
-HUB, ICONIC, XMAS, EPISODES, TRIPS = extras.PAGES[:5]
+HUB, ICONIC, XMAS, TRIPS = extras.PAGES[:4]   # the RHOBH Season 1 guide was here until Dec 30, 2026 (now /extras/rewatch/rhobh/season-1/)
 WATCH = extras.WATCH                                   # Phase 4B
 REWATCH = extras.REWATCH_PAGES   # the rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30)
-GUIDES = [p for p in extras.PAGES[6:] if p not in (extras.SPOTS, extras.HOLIDAYS, extras.CONFESSIONAL) and p not in extras.HOLIDAY_PAGES and p not in REWATCH and p not in extras.WWHL_PAGES]   # one per franchise in data/extras/franchises.json
+GUIDES = [p for p in extras.PAGES[5:] if p not in (extras.SPOTS, extras.HOLIDAYS, extras.CONFESSIONAL) and p not in extras.HOLIDAY_PAGES and p not in REWATCH and p not in extras.WWHL_PAGES]   # one per franchise in data/extras/franchises.json
 HOLS = ["extras/watch/christmas/index.html", extras.HOLIDAYS] + extras.HOLIDAY_PAGES   # the holiday guides (Dec 26, 2026): the menu's entry for them is Holiday episodes
 NY = extras.FRANCHISE("rhony")
 DOUBTFUL = ["rhoa-6-061", "rhony-4-027", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins (Dec 26 fact-check: RHONY S9's Tequila stop is confirmed, Morocco's town is still unnamed)
 TITLES = {HUB: "Clubhouse Extras: Real Housewives Watch Guide, Trip Map & More",
           ICONIC: None, XMAS: None,
-          EPISODES: "RHOBH Season 1 Episode Guide: Every Episode, Places, Fun Facts", TRIPS: None,
+          TRIPS: None,
           WATCH: "Real Housewives Watch Order & Binge Planner: Where to Start"}
 PROOF = []
 S = {}
@@ -137,7 +137,7 @@ class Site(unittest.TestCase):
 class AsBuilt(Site):
     def test_the_five_pages_are_v2s(self):
         self.assertEqual(output.EXTRAS, extras.PAGES, "the checks and the builder name the same pages")
-        self.assertEqual((len(extras.PAGES) - len(REWATCH), len(GUIDES)), (48, 13))   # 20 WWHL guest pages since Dec 30, 2026. Before: 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
+        self.assertEqual((len(extras.PAGES) - len(REWATCH), len(GUIDES)), (47, 13))   # the RHOBH Season 1 page joined the rewatch guides on Dec 30, 2026. 20 WWHL guest pages since Dec 30, 2026. Before: 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
         self.assertEqual(sorted(f for f in output.pages(self.site) if f.startswith("extras/")), sorted(extras.PAGES), "an Extras page that v2's builder does not make")
         self.assertEqual(output.EXTRAS_ONLY, ["assets/" + f for f in extras.ASSETS])
         mine = output.migrated(self.site)
@@ -201,7 +201,7 @@ class AsBuilt(Site):
             self.assertIn(dict(areas).get("All Extras"), ("true", "page"), f"{f}: the menu does not mark Extras")
             self.assertEqual([x for x in areas if x[1] and not x[0] == "All Extras" and not x[1] == "page"], [], f"{f}: the menu marks something else")
             marked = [a.get("href") for a in menu.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]
-            here = "/extras/watch/" if f in GUIDES or f in REWATCH else "/extras/watch/holidays/" if f in HOLS else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it
+            here = "/extras/watch/" if f in GUIDES else "/extras/rewatch/" if f in REWATCH else "/extras/watch/holidays/" if f in HOLS else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it, and a rewatch page part of Rewatch guides
             if f == extras.CONFESSIONAL or f in extras.WWHL_PAGES:   # Dec 27 and 30, 2026: no menu line of its own, so only the Extras side is marked
                 self.assertEqual((marked, dict(areas).get("All Extras")), ([], "true"), f)
                 continue
@@ -210,14 +210,11 @@ class AsBuilt(Site):
             self.assertEqual(len([n for n in root.walk(False) if n.tag == "h1"]), 1, f)
         self.assertIn(f'src="/assets/trips.js?v={build}" defer', self.page(TRIPS))
         self.assertIn(f'src="/assets/watch.js?v={build}" defer', self.page(WATCH))
-        self.assertIn(f'src="/assets/episodes.js?v={build}" defer', self.page(EPISODES))   # Dec 16, 2026: out of the page for the 12,000-byte budget
         for f in extras.PAGES:
             if f != TRIPS:
                 self.assertNotIn("/assets/trips.js", self.page(f), f"{f} has no map and must not load its script")
             if f != WATCH:
                 self.assertNotIn("/assets/watch.js", self.page(f), f"{f} has no planner and must not load its script")
-            if f != EPISODES:
-                self.assertNotIn("/assets/episodes.js", self.page(f), f"{f} is not the episode guide and must not load its script")
 
     def test_no_name_or_tool_credit_in_the_footer(self):
         for f in extras.PAGES:
@@ -257,28 +254,23 @@ class AsBuilt(Site):
             self.assertIn((mine[k][1], mine[k][2]), by_code[mine[k][0]], f"{k}: Extras draws {mine[k][0]} in other colours than the schedule")
         self.assertEqual(len({v[0] for v in mine.values()}), len(mine), "each franchise has its own tile code")
 
-    def test_the_episode_guide_holds_every_episode_in_its_html(self):
-        """PLAN Phase 4: the cards are rendered at build, not only by JavaScript."""
-        data = json.loads(read(os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json")))
-        root = dom.parse(self.page(EPISODES))
-        folds = [n for n in root.walk(False) if n.tag == "details" and re.fullmatch(r"e\d+", n.get("id") or "")]
-        self.assertEqual([n.get("id") for n in folds], ["e%d" % e["e"] for e in data["episodes"]])
-        self.assertEqual(len(folds), 17)
-        for n, e in zip(folds, data["episodes"]):
-            text = n.text
-            for need in [e["title"], e["logline"], e["drama"]] + [x["text"] for x in e["facts"]] + [x["name"] for x in e["locations"]] + e["cast"]:
-                self.assertIn(" ".join(need.split()), text, f"episode {e['e']}")
-            self.assertEqual(n.get("data-track"), "section_open")
-        bars = [b for b in root.walk(False) if b.tag == "span" and b.get("role") == "img" and re.fullmatch(r"Episode \d+: [\d.]+ million viewers", b.get("aria-label") or "")]
-        self.assertEqual(len(bars), 17, "the chart: one bar an episode, each with its number in words")
-        self.assertEqual([a for a in root.walk(False) if a.tag == "a" and re.fullmatch(r"#e\d+", a.get("href") or "")], [],
-                         "a bar is not a link: 17 on a phone are too narrow to tap (Lighthouse's target-size audit)")
-        heads = [n.tag for n in root.walk(False) if n.tag in ("h1", "h2", "h3", "h4", "h5")]
-        self.assertEqual(heads[0], "h1")
-        self.assertFalse([b for a, b in zip(heads, heads[1:]) if int(b[1]) > int(a[1]) + 1], "no heading level is skipped")
-        self.assertNotIn('id="data"', self.page(EPISODES), "the data is not shipped to the browser a second time")
-        scripts = [s for s in re.findall(r"<script\b[^>]*>(.*?)</script>", self.page(EPISODES), re.S) if s.strip() and "@context" not in s]
-        self.assertLess(sum(len(s) for s in scripts), 900, "the page's own script only opens the fold an address names")
+    def test_the_old_rhobh_season_1_guide_lives_in_the_rewatch_guide(self):
+        """Brent, Dec 30, 2026: the Beverly Hills Season 1 page went into the Beverly Hills rewatch guide, extras and all.
+        Its old address answers with a 301, no page still links it, and the Season 1 page carries what it had."""
+        old = "/extras/episodes/rhobh/season-1"
+        rules = re.findall(r'from = "([^"]+)"\s+to = "([^"]+)"\s+status = (\d+)', read(os.path.join(ROOT, "netlify.toml")))
+        for a in (old + "/", old):
+            self.assertIn((a, "/extras/rewatch/rhobh/season-1/", "301"), rules)
+        for f in output.migrated(self.site) + ["sitemap.xml", "llms.txt"]:
+            self.assertNotIn(old, self.page(f), f)
+        new, doc = "extras/rewatch/rhobh/season-1/index.html", json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "rewatch-rhobh.json")))
+        s1 = [e for e in doc["episodes"] if e["id"].startswith("rhobh-s01")]
+        self.assertEqual(len(s1), 17)
+        for e in s1:
+            self.assertIn(f'id="e-{e["id"][-6:]}"', self.page(new))
+        self.assertGreaterEqual(sum(1 for e in s1 if e.get("drama")), 8, "the drama in full, as the old page told it")
+        self.assertGreaterEqual(sum(1 + len(e.get("more", [])) for e in s1 if e.get("fact")), 15, "its fun facts")
+        self.assertTrue({f.get("tag") for e in s1 for f in [e.get("fact") or {}] + e.get("more", [])} >= {"says", "inferred", "conflict"}, "its honesty tags")
 
     def test_no_page_skips_a_heading_level_and_a_peacock_button_s_name_starts_with_its_words(self):
         """Two things Lighthouse found on Dec 11, held here so they stay fixed: a heading two levels below the one
@@ -539,10 +531,6 @@ class AuditFixesAsBuilt(Site):
                 self.assertEqual(("txt" in a.classes, a.text.endswith(" schedule: next episode and Peacock")), (True, True), key)
                 linked.append(key)
         self.assertTrue(linked, "the fixture day has show pages for some franchises, so a link is proved")
-        root = dom.parse(self.page(EPISODES))
-        crumb = next(n for n in root.walk(False) if "crumb" in n.classes)
-        self.assertEqual([a.get("href") for a in crumb.walk(False) if a.tag == "a"], ["/extras/", "/extras/watch/rhobh/"])
-        self.assertIn('href="/extras/watch/?f=rhobh"', self.page(EPISODES), "Plan an RHOBH binge keeps its planner link")
 
     def test_a_christmas_pick_says_which_episode_a_peacock_tap_was_for(self):
         """AN-06: the site's script reads data-facts and data-fact="show" as the homepage's rows carry them."""
@@ -554,15 +542,7 @@ class AuditFixesAsBuilt(Site):
             self.assertRegex(said[0], r"^[A-Z][\w .']+ · Season \d+, Episode \d+$")
             self.assertLessEqual(len(said[0]), 60, "the site's script keeps 60 characters")
 
-    def test_an_episode_fold_names_its_episode_for_a_peacock_tap(self):
-        """AN-06, the RHOBH Season 1 guide: each fold is a record whose title the site's script reads."""
-        folds = [n for n in dom.parse(self.page(EPISODES)).walk(False) if n.tag == "details" and "epc" in n.classes]
-        self.assertEqual(len(folds), 17)
-        for f in folds:
-            self.assertEqual(f.get("data-facts"), "episode", f.get("id"))
-            said = [n.text for n in f.walk(False) if n.get("data-fact") in ("show", "title")]
-            self.assertEqual(len(said), 1, f.get("id"))
-            self.assertTrue(said[0] and len(said[0]) <= 60, said)
+
 
     def test_extras_draws_no_emoji(self):
         """DES-07 and D-44: Trip Atlas's script drew a globe, a pin and a suitcase emoji on its fact cards."""
@@ -651,9 +631,9 @@ class EachRuleCanFail(Site):
         self.says("N08", "a source link to Peacock on the Christmas page loses data-track", got, r"goes to Peacock but reports neither peacock \(a button\) nor source")
 
     def test_n08_a_fold_that_cannot_say_which_one_it_is(self):
-        with self.changed(EPISODES, self.swap('id="e9" data-track="section_open"', 'data-track="section_open"')):
+        with self.changed(XMAS, self.swap('id="all-list" data-track="section_open"', 'data-track="section_open"')):
             got = output.events(self.site)
-        self.says("N08", "an episode's fold loses its id", got, r"extras/episodes/rhobh/season-1/index\.html: a section that reports section_open has no id")
+        self.says("N08", "the Christmas list's fold loses its id", got, r"extras/watch/christmas/index\.html: a section that reports section_open has no id")
 
     def test_n08_an_event_name_nobody_reads(self):
         with self.changed(HUB, self.swap("<main", '<main data-track="extras_open"')):
@@ -683,9 +663,9 @@ class EachRuleCanFail(Site):
         import random
         rnd = random.Random(4)
         junk = "<!--" + "".join(rnd.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(900)) + "-->"
-        with self.changed(EPISODES, self.swap("</main>", junk + "</main>")):
+        with self.changed(extras.SPOTS, self.swap("</main>", junk + "</main>")):
             got = output.apply_day_one(output.sizes(self.site))
-        self.says("N01", "the episode guide grows past 12,000 bytes; the day-one list no longer lets it through", got, r"extras/episodes/rhobh/season-1/index\.html: 12,\d{3} bytes compressed, over the 12,000 page budget")
+        self.says("N01", "Bravo Spots grows past 12,000 bytes; the day-one list no longer lets it through", got, r"extras/spots/index\.html: 12,\d{3} bytes compressed, over the 12,000 page budget")
 
     def test_n02_a_title_over_62_characters_is_no_longer_excused(self):
         with self.changed(HUB, self.swap("<title>Clubhouse Extras:", "<title>Clubhouse Extras, all of them:")):
@@ -1168,50 +1148,6 @@ class TripAtlasOnAPhone(Site):
         """A11Y-07, on a phone, where most of the world is off the map at first."""
         s = self.calm["as it opens"]
         self.assertEqual((s["inView"], s["onTop"]), (True, True))
-
-EP_HELP = r"""
-  function ep(){var open=[].map.call(d.querySelectorAll("details.epc[open]"),function(x){return x.id});var a=d.activeElement,t=location.hash&&d.querySelector(location.hash);
-    return JSON.stringify({open:open,focus:a&&a.tagName==="SUMMARY"?a.parentNode.id:(a&&a!==d.body?a.tagName:"body"),
-      gap:t?Math.round(t.getBoundingClientRect().top-q(".bar").getBoundingClientRect().bottom):null})}
-"""
-EP_PLAN = r"""[
-  ["opened at #e9", function(){}, ep],
-  ["the address changes to #e3", function(){location.hash="e3"}, ep],
-  ["a fold opened by hand", function(){got.length=0;q("#e5 summary").click()}, ep],
-  ["its Peacock pill", function(){q("#e5 .pk").click()}, ep]
-]"""
-
-
-@unittest.skipUnless(HAVE_CHROME, "no headless Chrome on this machine")
-class EpisodeGuideInABrowser(Site):
-    @classmethod
-    def setUpClass(cls):
-        cls.v = visit(EPISODES, EP_PLAN, EP_HELP, start="/#e9", real=False)
-
-    def test_an_address_that_names_an_episode_opens_its_fold_and_puts_the_focus_there(self):
-        """Links to one episode (the Iconic page's "Episode card" links go to #e9) land on that episode, open."""
-        s = json.loads(self.v["opened at #e9"]["note"])
-        self.assertEqual(s["open"], ["e9"])
-        self.assertEqual(s["focus"], "e9")
-        s = json.loads(self.v["the address changes to #e3"]["note"])
-        self.assertIn("e3", s["open"])
-        self.assertEqual(s["focus"], "e3")
-
-    def test_a_jump_to_an_episode_lands_just_under_the_bar(self):
-        """PERF-12: the folds added the bar's height to a scroll padding that already counts it: 79 px of gap, not 12."""
-        self.assertAlmostEqual(json.loads(self.v["the address changes to #e3"]["note"])["gap"], 12, delta=1)
-
-    def test_a_peacock_tap_says_which_episode_it_was_for(self):
-        """AN-06: the tap was reported as "Watch on Peacock" in every fold; only the fold's id told them apart."""
-        title = html_lib.unescape(re.search(r'id="e5"[^>]*data-facts="episode"><summary><b class="n">5</b><span class="w"><b data-fact="title">(.*?)</b>', self.page(EPISODES)).group(1))
-        got = [e for e in self.v["its Peacock pill"]["events"] if e[0] != "seen"]
-        self.assertEqual(got, [["peacock", {"show": title, "area": "e5", "night": ""}]])
-
-    def test_opening_a_fold_reports_section_open_with_its_id(self):
-        step = self.v["a fold opened by hand"]
-        self.assertIn("e5", json.loads(step["note"])["open"])
-        self.assertIn(["section_open", {"id": "e5"}], [e for e in step["events"] if e[0] != "seen"])
-
 
 # The Watch guide (Phase 4B). The keyboard walk-through in docs/v2/BUILD-LOG.md, key by key. The keys are sent to the
 # control that has the focus, as a keyboard sends them; Enter on a franchise's name is the button's own click.
