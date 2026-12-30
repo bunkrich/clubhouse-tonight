@@ -1,6 +1,7 @@
 # Schedule pre-fetch: saves Bravo's grid + TVmaze's Bravo listings into prefetch/, so the 6:13 AM ET daily refresh can read
-# them from the repo instead of fetching blocked pages. Read-only for the site: it never edits data.js or rebuilds.
-# Commits use [skip netlify] so they don't trigger a deploy.
+# them from the repo instead of fetching blocked pages. The prefetch job is read-only for the site: it never edits data.js or
+# rebuilds, and its commits use [skip netlify] so they don't trigger a deploy. The same-day job at the end does publish, but only
+# when Bravo changed tonight's or tomorrow's schedule after the morning refresh.
 # It was called "Morning prefetch" until Dec 14, 2026. The morning read is the one the daily refresh asks for (a push to
 # prefetch/request.txt); the timed runs below are backups, and GitHub starts them hours late (see the times below).
 name: Schedule prefetch
@@ -16,12 +17,15 @@ on:
   #   a grid inside the 36-hour rule if a morning read fails.
   # The read the refresh relies on is still the one it starts itself by a push to prefetch/request.txt (below). A night run
   # that can't read the grid alarms like the morning read would (level "stale" in .github/prefetch_alert.py).
+  # - 13:23 UTC is the afternoon read for the same-day job (Dec 30, 2026): at 5-9.5 h late it starts about 1:20 to 5:50 PM EST
+  #   (an hour later in summer), before the evening's shows.
   # Each run takes about a minute and only commits when something changed.
   schedule:
     - cron: "37 0 * * *"   # 7:37 PM EST / 8:37 PM EDT the evening before; at 5-9.5 h late, it starts about 0:30-5:05 AM EST
     - cron: "17 2 * * *"   # 9:17 PM EST / 10:17 PM EDT the evening before; at 5-9.5 h late, about 2:15-6:45 AM EST
     - cron: "47 7 * * *"   # 2:47 AM EST / 3:47 AM EDT
     - cron: "37 10 * * *"  # 5:37 AM EST / 6:37 AM EDT
+    - cron: "23 13 * * *"  # 8:23 AM EST / 9:23 AM EDT; at 5-9.5 h late, about 1:20-5:50 PM EST
   workflow_dispatch: {}
   # Fresh-read request by push (added Dec 8, 2026; Brent approved "fix B"). The daily and weekly routines start a read by
   # committing a new line to prefetch/request.txt. A push needs no GitHub API access, which the scheduled tasks lost
@@ -42,6 +46,8 @@ jobs:
   prefetch:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      near: ${{ steps.near.outputs.near }}
     steps:
       # The newest main, not the commit this run was queued for: a run that waited behind another one would otherwise start
       # from before that run's snapshot, and its own commit could not be rebased onto it.
@@ -87,6 +93,14 @@ jobs:
             sleep 10
           done
           echo "push failed after 3 tries"; exit 1
+
+      # Does Bravo's grid differ from the site for tonight or tomorrow? Then the same-day job below runs. Anything unreadable
+      # counts as 0: the job is an extra, never a reason to fail the prefetch.
+      - name: Count tonight's and tomorrow's differences
+        id: near
+        run: |
+          n=$(python3 -c "import json;print(int(json.load(open('prefetch/diff.json'))['tonight_or_tomorrow']))" 2>/dev/null) || n=0
+          echo "near=$n" | tee -a "$GITHUB_OUTPUT"
 
       # How bad is this run? (added Dec 14, 2026) One tested decision for the three steps below, so an evening re-read that
       # fails while this morning's grid is already saved is "partial", not an alarm. The levels are in .github/prefetch_alert.py.
@@ -154,3 +168,54 @@ jobs:
           } > "$ctx"
           python3 .github/scripts/fire_incident.py --job "Schedule prefetch" --reason "${INCIDENT_REASON:-Schedule prefetch failed}" \
             --run-url "$RUN_URL" --context-file "$ctx" || true
+
+  # Same-day updates (Dec 30, 2026; Brent asked for them): when Bravo changes tonight's or tomorrow's schedule after the morning
+  # refresh, put it on the site now instead of the next morning. .github/same_day.py decides (rules, cap and start date are there;
+  # tests: tests/test_same_day.py). A job of its own, so a problem here never alarms as a failed prefetch.
+  # Never after a push: that is the refresh or the deep dive asking for a read, and it applies the grid itself.
+  same-day:
+    needs: prefetch
+    if: ${{ github.event_name != 'push' && needs.prefetch.outputs.near != '' && needs.prefetch.outputs.near != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # No [skip netlify]: this commit is meant to go live. If main moved meanwhile, start over from the newest main instead of
+      # rebasing: built pages must come from one build, never from a merge of two.
+      - name: Publish the change
+        id: same_day
+        run: |
+          git config user.name "clubhouse-same-day[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          out="$RUNNER_TEMP/same-day.json"
+          echo '{"result":"failed","summary":"The same-day update broke before it finished. Open the run for details.","needs_brent":"yes"}' > "$out"
+          for i in 1 2 3; do
+            git fetch --depth=1 origin main && git reset --hard origin/main
+            python3 .github/same_day.py --out "$out"
+            result=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['result'])" "$out")
+            echo "result=$result" >> "$GITHUB_OUTPUT"
+            if [ "$result" != "ready" ]; then exit 0; fi
+            git add -A
+            git commit -q -m "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "$out")"
+            if git push origin HEAD:main; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after 3 tries"; exit 1
+
+      # Published: a card in #run-logs. Held back (it needs a person, or the build stopped): #alerts too.
+      - name: Post to Discord
+        if: ${{ always() && (steps.same_day.outputs.pushed == 'yes' || steps.same_day.outputs.result == 'held' || steps.same_day.outcome == 'failure') }}
+        env:
+          DISCORD_RUNLOGS_WEBHOOK: ${{ secrets.DISCORD_RUNLOGS_WEBHOOK }}
+          DISCORD_ALERTS_WEBHOOK: ${{ secrets.DISCORD_ALERTS_WEBHOOK }}
+          STATUS: ${{ steps.same_day.outcome == 'failure' && 'failed' || steps.same_day.outputs.result == 'held' && 'partial' || 'ok' }}
+        run: |
+          python3 .github/scripts/discord_notify.py --site "Clubhouse Tonight" --job "Same-day update" \
+            --status "$STATUS" --from-jsonl "$RUNNER_TEMP/same-day.json" --summary "{summary}" --attention-if needs_brent || true

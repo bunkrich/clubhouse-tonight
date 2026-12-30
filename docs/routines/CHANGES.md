@@ -256,3 +256,12 @@ Brent, Dec 30, 2026, picking from the "what I'd build next" list: "do number 2" 
 | check.js | 70 rules | C71 holds RETURNING's shape: a known show, a season number, and a date, status and source on every line | A typo fails loudly |
 
 Nothing else changes: RADAR, PREMIERES and EPISODES keep their rules.
+
+## Same-day updates (D-55, Dec 30, 2026; Brent: "Do 1, 3, 4", 3 being "fixes to tonight's schedule go up that afternoon")
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 2a, new bullet | Only the morning run changed the schedule | The morning run also looks for yesterday's same-day updates, and writes their CHANGES entry and any missing synopsis | Code publishes the fact the same day but writes no wording |
+| `prefetch.yml` (not a routine) | Four timed reads a day, none of which touched the site | A fifth read aimed at the afternoon, and a same-day job after each timed read | See `.github/same_day.py` for the rules |
+
+The scheduled-task prompts don't change.

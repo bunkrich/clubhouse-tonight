@@ -123,7 +123,7 @@ class WorkflowSteps(unittest.TestCase):
 
     def setUp(self):
         with open(os.path.join(ROOT, ".github", "workflows", "prefetch.yml"), encoding="utf-8") as f:
-            self.yml = f.read()
+            self.yml = f.read().split("\n  same-day:\n")[0]  # the prefetch job's steps; tests/test_same_day.py covers the other job
         self.tmp = tempfile.mkdtemp(prefix="ct-alert-")
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         os.makedirs(os.path.join(self.tmp, "bin"))
