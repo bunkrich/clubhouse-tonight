@@ -50,7 +50,7 @@ NOW = "2026-12-08T15:00:00-05:00"
 HAVE_CHROME = draw.browser() is not None
 HUB, ICONIC, XMAS, EPISODES, TRIPS = extras.PAGES[:5]
 WATCH = extras.WATCH                                   # Phase 4B
-REWATCH = [extras.REWATCH, extras.REWATCH_CAST, extras.REWATCH_PARTY, extras.REWATCH_TOUR]   # the Dallas rewatch companion (Dec 28, 2026)
+REWATCH = extras.REWATCH_PAGES   # the rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30)
 GUIDES = [p for p in extras.PAGES[6:] if p not in (extras.SPOTS, extras.HOLIDAYS, extras.CONFESSIONAL) and p not in extras.HOLIDAY_PAGES and p not in REWATCH]   # one per franchise in data/extras/franchises.json
 HOLS = ["extras/watch/christmas/index.html", extras.HOLIDAYS] + extras.HOLIDAY_PAGES   # the holiday guides (Dec 26, 2026): the menu's entry for them is Holiday episodes
 NY = extras.FRANCHISE("rhony")
@@ -137,7 +137,7 @@ class Site(unittest.TestCase):
 class AsBuilt(Site):
     def test_the_five_pages_are_v2s(self):
         self.assertEqual(output.EXTRAS, extras.PAGES, "the checks and the builder name the same pages")
-        self.assertEqual((len(extras.PAGES), len(GUIDES)), (32, 13))   # 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
+        self.assertEqual((len(extras.PAGES) - len(REWATCH), len(GUIDES)), (28, 13))   # 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
         self.assertEqual(sorted(f for f in output.pages(self.site) if f.startswith("extras/")), sorted(extras.PAGES), "an Extras page that v2's builder does not make")
         self.assertEqual(output.EXTRAS_ONLY, ["assets/" + f for f in extras.ASSETS])
         mine = output.migrated(self.site)

@@ -35,7 +35,9 @@ const FEED = /\.(json|txt|md|ics|xml)$/i;
 // The site's published feed files (tests/test_hits.py keeps this list equal to what public_folder.py publishes).
 const FEEDS = new Set(["/schedule.json", "/history.json", "/tonight.txt", "/llms.txt", "/calendar.ics", "/sitemap.xml",
   "/robots.txt", "/indexnow.json", "/extras/data/trips.json", "/extras/data/watch.json", "/extras/data/world.json",
-  "/extras/data/spots.json", "/extras/data/us.json", "/extras/data/rewatch-rhod.json"]);
+  "/extras/data/spots.json", "/extras/data/us.json"]);
+// The rewatch guides' data (Dec 28 and 30, 2026): one file per guide and one per season, so a pattern, not a list.
+const REWATCH = /^\/extras\/data\/rewatch-[a-z]+(?:-s\d{1,2})?\.json$/;
 const KEY_FILE = /^\/[0-9a-f]{32}\.txt$/;        // IndexNow's key file (hex only)
 const WEEKLY = /^\/weekly(?:-[a-z0-9]+){0,8}\.md$/; // weekly.md and one per show: counted only if the site has it
 const PAGE = /^\/(?:[a-z0-9-]{1,40}\/){0,4}[a-z0-9-]{0,40}$/; // "/", "/rhony", "/extras/watch/christmas/"
@@ -88,7 +90,7 @@ export function classify(path, ua) {
   const bot = BOTS_LC.find(([, , name]) => lua.includes(name));
   if (FEED.test(lc)) {
     if (lc.length > MAX) return null;
-    const known = FEEDS.has(lc) || KEY_FILE.test(lc);
+    const known = FEEDS.has(lc) || REWATCH.test(lc) || KEY_FILE.test(lc);
     if (!known && !WEEKLY.test(lc)) return null; // not one of the site's feeds: never counted
     let client = bot ? bot[0] : "unknown";
     if (!bot) for (const [re, name] of CLIENTS) if (re.test(ua)) { client = name; break; }

@@ -139,6 +139,13 @@ class Starting(Base):
         for fn in ("json_ld", "share_tags", "analytics", "events", "contact_form", "widget_code", "sw_handover", "sw_headers", "js_off", "nosnippet"):
             self.assertRegex(src.split("def run(build, root=None):")[1], r"\b%s\b" % fn, f"{fn} is not called by run()")
 
+    @staticmethod
+    def rw_pages(k):
+        """A rewatch guide's pages, read straight from its data: the hub, one per season, cast, party and any tour."""
+        doc = json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")))
+        b = f"extras/rewatch/{k}/"
+        return [b + "index.html"] + [f"{b}season-{s['season']}/index.html" for s in doc["seasons"]] + [b + "cast/index.html", b + "party/index.html"] + ([b + "tour/index.html"] if doc.get("tour") else [])
+
     def test_the_pages_v2_builds_so_far(self):
         """Phase 2: the homepage. Phase 3A: /wwhl, /holiday-schedule and the show pages, whose set follows data.js.
         Phase 3B: /about, /widget and /developers, and three pages kept out of search and out of the stats on purpose
@@ -153,7 +160,7 @@ class Starting(Base):
                          + ["extras/watch/holidays/index.html"]   # the holiday guides (Dec 26, 2026): the index, then one per holiday with a page
                          + [f"extras/watch/{h['page']}/index.html" for h in json.loads(read(os.path.join(ROOT, "data", "extras", "editorial", "holidays.json")))["holidays"] if h["page"]]
                          + ["extras/confessional/index.html"]   # Confessional, the webcam booth (Dec 27, 2026)
-                         + ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"])   # the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)])   # the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])

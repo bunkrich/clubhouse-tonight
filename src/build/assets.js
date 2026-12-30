@@ -15,7 +15,7 @@
      assets/trips.js   Trip Atlas (src/ui/trips.js): the map, the charts and the trip list
      assets/spots.js   Bravo Spots (src/ui/spots.js): the map, the spot card and the filters
      assets/confessional.js Confessional (src/ui/confessional.js): the webcam booth, its canvas, sting and recorder
-     assets/rewatch.js the Dallas rewatch companion's three pages (src/ui/rewatch.js): ticks, stars, charts, map, bingo, quiz
+     assets/rewatch.js the rewatch guides (src/ui/rewatch.js): ticks, trivia, badges, charts, the globe, bingo, quiz
      assets/episodes.js the episode guide's one script (src/ui/episodes.js): opens the episode an address names. Moved
                        out of the page on Dec 16, 2026 so the RHOBH S1 guide stays under its 12,000-byte budget
      assets/watch.js   the Watch guide's planner: its math (src/render/plan.js) and its words (src/render/watch.js),

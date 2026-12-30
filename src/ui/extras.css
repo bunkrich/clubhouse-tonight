@@ -526,3 +526,26 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .rwmore{display:grid;gap:var(--gap)}
 @media (min-width:980px){.rwmore{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rwmore>.tool:nth-child(n){grid-column:auto}   /* the hub's .tool spans (above) are for its own grid */
+/* The rewatch guides for every franchise (Dec 30, 2026): a hub's season cards, a season page's list card and its
+   season-to-season links, and /extras/rewatch/'s one card per guide. Made from the same cards, ems and bars. */
+.rwsg{display:grid;gap:var(--gap2)}
+@media (min-width:760px){.rwsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.rwsg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rwsc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:var(--pad2) var(--pad);text-decoration:none;height:100%}
+.rwsc .em,.rws summary .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card2);border:2px solid var(--line2);color:var(--mute)}
+.rwsc.on .em{background:linear-gradient(135deg,var(--fill1),var(--fill2));color:var(--on-fill);border-color:transparent}
+.rwsc b{display:block;font-size:17px;letter-spacing:-.02em}
+.rwsc .sn{display:block;font-size:14px;color:var(--accent);font-weight:600;margin:2px 0 4px}
+.rwsc small{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:2px}
+.rwsc .go{font-weight:700;color:var(--accent);align-self:center}
+.rwlc{padding:4px var(--pad)}
+.rwsh .k{font-size:14px;margin-top:6px}
+.tag.key{background:color-mix(in srgb,var(--c1) 22%,transparent);color:var(--ink)}
+.rwnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:var(--gap)}
+.rwnav .p{margin-left:auto}
+.rwix{display:grid;gap:var(--gap)}
+@media (min-width:760px){.rwix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.rwix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rwic{height:100%}
+.rwic .badge{margin-bottom:6px}
+.rwic .rwbar{display:block;margin-top:10px}

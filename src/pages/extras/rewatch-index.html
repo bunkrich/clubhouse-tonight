@@ -1,0 +1,19 @@
+<!-- Every rewatch guide (/extras/rewatch/, Dec 30, 2026): one card per franchise with a guide, in the Watch guide's
+     order. /assets/rewatch.js fills in how far along this visitor is in each, from the ticks each guide keeps. -->
+{{head}}
+<body class="lit rw">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><span>Rewatch</span></p>
+<p class="eyebrow">{{n}} franchises · {{eps}} episodes</p><h1 class="title">Rewatch <span class="g">every Housewife</span></h1><p class="lede">Pick a city and tick off every episode: a note on each, trivia that unlocks as you go, a badge for every season, a passport for the trips, and spoilers hidden until you get there.</p></div>
+<section class="band" aria-labelledby="h-all"><div class="wrap"><h2 class="sec" id="h-all">The guides</h2>
+<ul class="rwix">{{cards}}</ul></div></section>
+<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="/extras/watch/">Not sure where to start? The Watch guide</a></p>
+<p class="cred">Your ticks stay on this device, one set per guide. Nothing is sent anywhere.</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/rewatch.js?v={{build}}" defer></script>
+</body>
+</html>
