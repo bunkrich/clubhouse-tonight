@@ -1143,7 +1143,6 @@
     "url": "https://en.wikipedia.org/wiki/Phaedra_Parks",
     "by": "Wikipedia"
    },
-   "recap": "https://www.realitytea.com/2010/10/05/the-real-housewives-of-atlanta-episode-1-recap/",
    "hook": "Kim has news, and the tabloids have it too.",
    "trivia": {
     "q": "What does Phaedra do for a living?",
@@ -1153,7 +1152,15 @@
      "She's a doctor"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "The shop owner in the middle of the NeNe and Dwight fight had already been in one reality show: Basketball Wives.",
+     "url": "https://www.realitytea.com/2010/10/05/the-real-housewives-of-atlanta-episode-1-recap/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Kim says that Dwight has been telling people he lent Gregg $10,000. Gregg says it was a $500 investment. NeNe finds Dwight at an event in a boutique and hands him a check for $500. He tears it up. They're nose to nose, and the owner of the shop would like to be somewhere else. Kim's watching, and says that NeNe has a lot going on at home and that Dwight's getting all of it. In the car NeNe's quieter. She's glad that Kim and Sheree came with her, she says."
   },
   {
    "id": "rhoa-s03e02",
@@ -1305,7 +1312,8 @@
      "Baseball"
     ],
     "c": 0
-   }
+   },
+   "drama": "Sheree's dancing for charity, and she's paid $1,500 for the table. NeNe thinks that $20 is plenty for the collection, and talks Kandi out of giving any more. Sheree comes out, and all the judges give her a nine. Cynthia thinks that nine's a bit high. Kim has seen somebody else. One of the other dancers plays football for the Falcons, and she goes over to tell him that she likes what she sees. He asks her for her number. That was Kroy."
   },
   {
    "id": "rhoa-s03e08",
@@ -1334,7 +1342,8 @@
      "That he's single"
     ],
     "c": 0
-   }
+   },
+   "drama": "Sheree's seeing a doctor, and Kandi and the others would like to know what kind. His degree comes from a university that seems to be a website. At the hospital Phaedra's having her baby, in full makeup. She had told people that he'd be early, and the doctor says that he's 40 weeks. Is she going to die, she wonders. Then he's here, and they show him to her, and the first thing that she says to him is \"Oh, gross.\""
   },
   {
    "id": "rhoa-s03e09",
@@ -1383,7 +1392,8 @@
      "At a wedding"
     ],
     "c": 1
-   }
+   },
+   "drama": "There's a go-kart race, Sheree wins, and Kandi would like it run again. NeNe thinks that Peter was cold with her. She rings Cynthia's phone and asks for him. He'd just rather have been at his restaurant, he had told Cynthia. NeNe shouts, and his accent gets stronger. When it's over Cynthia sticks up for NeNe, who's having a hard time. Peter isn't having it. Cynthia's going to be standing between these two for years."
   },
   {
    "id": "rhoa-s03e11",
@@ -1779,7 +1789,8 @@
      "Apollo"
     ],
     "c": 1
-   }
+   },
+   "drama": "Bob has turned up to court without a lawyer, and he's done better than Sheree has with one. The lawyer's Phaedra. Sheree would like to know how that happened, over lunch. It's a process, says Phaedra. She'd told her to ring the sheriff, she says, and Sheree hadn't. Kandi starts to cry. She had to go to court for child support as well, and she thinks that it's set up against women. Phaedra tells Sheree that they'll win in the end."
   },
   {
    "id": "rhoa-s04e08",
@@ -1823,7 +1834,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/246164/watch-what-happens-live-6x01-questlove-and-kandi-burruss"
    },
-   "recap": "https://www.realitytea.com/2012/01/09/real-housewives-of-atlanta-recap-family-business/",
    "hook": "Kandi goes country. Does it suit her?",
    "trivia": {
     "q": "Why does Kandi go to Nashville?",
@@ -1833,7 +1843,19 @@
      "To open a shop"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "Kandi said that week that she'd rather lose NeNe as a friend than Kim. She was also still waiting for her money from \"Tardy for the Party.\"",
+    "url": "https://www.realitytea.com/2012/01/09/real-housewives-of-atlanta-recap-family-business/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "Kandi went to write songs with the country singer Jo Dee Messina, and Lil Ronnie bought her a first cowgirl hat to celebrate.",
+     "url": "https://www.realitytea.com/2012/01/09/real-housewives-of-atlanta-recap-family-business/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoa-s04e10",
@@ -2154,7 +2176,8 @@
      "Bored"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kim and NeNe go through who has written what about whom online, and each of them seems to know the other's by heart. Kim would like NeNe to stop writing about her children. NeNe would like Kim to get off her timeline. Then it's money. Kim says that Kandi's the only really rich one there, and Kandi takes the compliment. She doesn't mention what Kim owes her for the song. Cynthia's there. She hardly gets a word in."
   },
   {
    "id": "rhoa-s04e22",
@@ -2230,7 +2253,8 @@
      "Miss USA"
     ],
     "c": 2
-   }
+   },
+   "drama": "Cynthia's choosing models, and Kenya Moore, who was Miss USA, is helping. Kenya has brought a bodyguard. Cynthia explains that it's her agency, and that there are some rules. Then the finalists come in. Kenya stands up, starts to clap, and gives them a speech about how brave they are. She hasn't been asked to. Cynthia has to stand up after that and give one of her own."
   },
   {
    "id": "rhoa-s05e02",
@@ -2297,7 +2321,8 @@
      "Miss Atlanta"
     ],
     "c": 0
-   }
+   },
+   "drama": "Porsha's giving a charity event, and she has introduced Kenya as Miss America. It was Miss USA. Kenya can't let it go. Porsha comes over to say that the food's ready, and by the way she'd like them to leave. They were going, says Kenya. Porsha says that the curb's where she puts the trash. She has looked for Kenya's charity on the internet, she adds, and couldn't find it. Kenya goes for a drink with some people who've heard of her."
   },
   {
    "id": "rhoa-s05e04",
@@ -2423,7 +2448,8 @@
      "Gregg"
     ],
     "c": 1
-   }
+   },
+   "drama": "They're in Anguilla, Kenya has decided that Walter's going to propose, and Walter hasn't. She's run off into the dark, and Phaedra has gone after her to say something kind. Apollo comes to look for his wife. At the table they're all asking Walter why he'd come on a romantic trip and talk about getting married if he didn't mean it. He says that he never did. NeNe says that a person could get confused."
   },
   {
    "id": "rhoa-s05e09",
@@ -2455,7 +2481,6 @@
    ],
    "viewersM": 3.67,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-atlanta/6574381223813355112/seasons/5/episodes/off-the-hook-episode-10/6ca0d9f3-b736-3183-b41c-277ef87226bc",
-   "recap": "https://www.realitytea.com/2013/01/07/real-housewives-of-atlanta-recap-how-to-lose-a-guy-in-10-episodes/",
    "hook": "A fishing trip, and there's a catch.",
    "trivia": {
     "q": "Where does Kenya take Walter?",
@@ -2465,7 +2490,13 @@
      "Skydiving"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Kenya's dog Velvet was on the trip, and in the breakup.",
+    "url": "https://www.realitytea.com/2013/01/07/real-housewives-of-atlanta-recap-how-to-lose-a-guy-in-10-episodes/",
+    "by": "Reality Tea"
+   },
+   "drama": "Kenya wants to know if this is going anywhere. Walter doesn't kiss her, she says, and he won't hold her hand. \"So I control what you do?\" he asks. She tells him what happened with the shower. He's tired of being pushed, and she's tired of pushing. \"This is not working,\" he says. She walks off, with her little dog under her arm. He looks like a man who's been let out of something."
   },
   {
    "id": "rhoa-s05e11",
@@ -2494,7 +2525,8 @@
      "Donkey Booty"
     ],
     "c": 2
-   }
+   },
+   "drama": "Kenya was going to produce Phaedra's exercise video, and she wants to be paid properly for it. Phaedra explains that you start with a number and then you talk about it. Kenya says that she quits. She says goodbye to everybody in the room, one at a time, with a kiss, and walks straight past Phaedra. Cynthia tells her that she can come back to the agency any time. The door slams, and Cynthia and Phaedra burst out laughing. Then Kenya makes a video of her own."
   },
   {
    "id": "rhoa-s05e12",
@@ -2544,7 +2576,8 @@
      "A gym"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kenya has made her own booty video, and Phaedra says that it was her idea. Kenya says that she makes films. Which ones, asks Phaedra. When did Phaedra last have a client, asks Kenya. NeNe's keeping an eye on both of them. Then Kenya says that she just didn't think Phaedra had the body to sell it. There isn't a way back from that one."
   },
   {
    "id": "rhoa-s05e14",
@@ -2658,7 +2691,8 @@
      "She's allergic"
     ],
     "c": 0
-   }
+   },
+   "drama": "It's a party for Kandi's bedroom products, and there's a game with whipped cream and a strawberry. Phaedra makes a joke about Kenya and Walter, and laughs at it herself. Then everybody writes down a question about relationships, and they're read out. Kenya's is about a friendship that's gone wrong. It isn't hard to guess whose it is. Kenya wants an apology for the things that Phaedra has called her. Phaedra wants one for the video. Neither thinks that she's done anything."
   },
   {
    "id": "rhoa-s05e18",
@@ -2746,7 +2780,8 @@
      "Donkey Booty"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kenya says that Phaedra told lies about her, and that nobody's buying her video. \"You got a fake boyfriend, a fake house,\" says Phaedra, and she has a third one. They watch the clip of Kenya dressed up as her. It gets to the point where Kenya's ready to come over the sofa, and Phaedra's pregnant. \"Don't come for me unless I send for you,\" says Kenya. NeNe's enjoying it more than she should."
   },
   {
    "id": "rhoa-s05e22",
@@ -2806,7 +2841,8 @@
      "The next season"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2013/04/30/love-hip-hop-atlanta-recap/"
   },
   {
    "id": "rhoa-s06e01",
@@ -2885,7 +2921,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/251725/watch-what-happens-live-10x91-phaedra-parks-ben-jewel-tankard"
    },
-   "recap": "https://www.realitytea.com/2013/11/18/real-housewives-of-atlanta-recap-twirlin-and-twerkin-past-the-police/",
    "hook": "NeNe's home. It's quieter than Hollywood.",
    "trivia": {
     "q": "What happened to The New Normal?",
@@ -2895,7 +2930,13 @@
      "It was canceled"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "The landlady told the police to look for somebody \"tall with a weave.\"",
+    "url": "https://www.realitytea.com/2013/11/18/real-housewives-of-atlanta-recap-twirlin-and-twerkin-past-the-police/",
+    "by": "Reality Tea"
+   },
+   "drama": "Kenya has to be out of the house by three, says the landlady. Five, says Kenya. The landlady had a wedding dress in a box, and Kenya has found it and gone for a twirl. The police are rung. \"Describe Kenya Moore?\" says the landlady, as if she can't believe that they don't know. \"Tall with a weave. And contacts and implants.\" It's one of the great phone calls."
   },
   {
    "id": "rhoa-s06e04",
@@ -2916,7 +2957,8 @@
      "The bill"
     ],
     "c": 0
-   }
+   },
+   "drama": "Apollo has been texting Kenya, and he doesn't see what's wrong with it. Phaedra does. She tells him not to write to her friends, and he says that he's only being polite. Then he starts on the time that he ran into Kenya in California, and it isn't quite the way he told it before. Phaedra tells him, over the seafood, that she's about to use her steak knife. She was pregnant at the time."
   },
   {
    "id": "rhoa-s06e05",
@@ -3023,7 +3065,8 @@
      "Apollo"
     ],
     "c": 0
-   }
+   },
+   "drama": "Mynique's husband went out with Kandi, back in the day, and he went out with Phaedra too. Kenya thinks that she should have all the details. Phaedra won't give any. Porsha thinks that Mynique ought to ask her husband some questions. \"That's my husband, and I'm not about to let you make my husband look crazy, boo!\" says Mynique, and says something about Porsha's marriage. NeNe taps Porsha with a paper fan. \"Bye, Porsha,\" she says. \"In the basement you go.\""
   },
   {
    "id": "rhoa-s06e09",
@@ -3089,7 +3132,8 @@
      "Athens"
     ],
     "c": 2
-   }
+   },
+   "drama": "Peter's bars have closed, and Cynthia's paying for everything, and he'd like an apartment of his own across town to think in. She isn't going to pay for that. Her sister's moving in, and he's angry about that too. She tells him that she's unhappy. \"I moved to Atlanta because you led me to believe in 'The Peter Thomas Dream,'\" she says, \"and none of that ended up coming true.\""
   },
   {
    "id": "rhoa-s06e11",
@@ -3223,7 +3267,8 @@
      "A masquerade ball"
     ],
     "c": 2
-   }
+   },
+   "drama": "Kenya's giving a masquerade party for charity, and at the end she says that it's for NeNe's charity, and calls her up. NeNe hadn't been told. It's amazing how many good friends she has and doesn't know about, she says into the microphone. She works with a lot of charities, and this is one. Then she walks out. \"Let's go!\" she says to Gregg. Kenya can't stop giggling. Peter thinks that it's the charity that loses, and he and NeNe have it out in the parking lot. She tells him to get back in there and bid on some of the gentlemen."
   },
   {
    "id": "rhoa-s06e16",
@@ -3251,7 +3296,8 @@
      "The Peach Olympics"
     ],
     "c": 0
-   }
+   },
+   "drama": "It's the Bailey Bowl, everybody's in teams, and Marlo would like to know why NeNe dropped her. Kenya takes her by the arm and walks her over to ask. NeNe tries to go round them, and shoulders touch, and then there's a bottle of water in the air. Marlo goes after her through the whole park, shouting. They were like sisters, she says. NeNe gets as far as her car and pulls off her microphone."
   },
   {
    "id": "rhoa-s06e17",
@@ -3273,7 +3319,8 @@
      "Jamaica"
     ],
     "c": 0
-   }
+   },
+   "drama": "It's Mexico, and Gregg asks Porsha if she did everything that she could to save her marriage. Porsha starts to answer and says a bit more than she'd planned to, about what the marriage was for. Kenya's on to it before she's finished the sentence. Porsha says no, that's not what she meant. Kandi tries to help, and Kenya talks over her. \"She doesn't want you to finish your point,\" says Porsha."
   },
   {
    "id": "rhoa-s06e18",
@@ -3352,7 +3399,8 @@
      "A musical"
     ],
     "c": 2
-   }
+   },
+   "drama": "NeNe called Peter a b*tch in Mexico, and Cynthia didn't say anything at the time. Peter noticed. The two couples sit down to talk about it, and NeNe says the word again, a lot. She isn't sorry. She thinks that Peter's come between her and her friend. \"Friends don't go around calling friends b*tches,\" says Cynthia. She says it to the camera, though, and not to NeNe."
   },
   {
    "id": "rhoa-s06e21",
@@ -3391,7 +3439,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/251809/watch-what-happens-live-11x64-nene-leakes"
    },
-   "recap": "https://www.realitytea.com/2014/04/14/real-housewives-of-atlanta-finale-recap-all-is-fair-love-war/",
    "hook": "Curtain up. Mama's in the audience.",
    "trivia": {
     "q": "What is Kandi's show about?",
@@ -3401,6 +3448,11 @@
      "A daughter, a mother and a man"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "Asked how things were with Cynthia, NeNe said, \"We're just not cool anymore.\"",
+    "url": "https://www.realitytea.com/2014/04/14/real-housewives-of-atlanta-finale-recap-all-is-fair-love-war/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3484,7 +3536,8 @@
      "$20,000"
     ],
     "c": 2
-   }
+   },
+   "drama": "Todd says that it hurts, what Kandi's mother thinks of him. Her father had said yes, and he's close to his own mother, and he'd just like to be made welcome. Andy brings up what NeNe called Brandon, and she says sorry, in her way. She and Kenya discuss which of them's the fake one. Is she ready to hand over her crown, asks Andy. NeNe isn't."
   },
   {
    "id": "rhoa-s06e26",
@@ -3509,7 +3562,8 @@
      "The pajama party"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2014/05/13/love-hip-hop-atlanta-recap-happy-fathers-day/"
   },
   {
    "id": "rhoa-s06e27",
@@ -3598,7 +3652,8 @@
      "That he sold the car"
     ],
     "c": 1
-   }
+   },
+   "drama": "Apollo has come to say sorry to Kenya. He'd told his wife that she came on to him, in Los Angeles. Kenya only wants it if it's the truth, and he storms off, and tells Kandi and Todd and Cynthia and Peter, as if it's nothing, that he made part of it up. Kandi's furious. So he goes back out and tells Kenya that he made up all of it. Kenya doesn't accept it. She'd like him to go and tell everybody that he told. She'd like something from Phaedra as well, for believing it."
   },
   {
    "id": "rhoa-s07e03",
@@ -3796,7 +3851,8 @@
      "Roger Bobb himself"
     ],
     "c": 0
-   }
+   },
+   "drama": "Everybody's at a party, saying who they're with. Demetria says that she's been with Roger for eight years. A friend of Kandi's says that that's funny, because she was with him all last year, and he'd told her that Demetria was somebody he managed. Demetria's mouth is open. Then it's Kenya's turn, and she can't do it for laughing. Demetria runs outside. That woman's lying, she tells Cynthia. Roger loves her."
   },
   {
    "id": "rhoa-s07e10",
@@ -3854,7 +3910,8 @@
      "A bake sale"
     ],
     "c": 0
-   }
+   },
+   "drama": "They're on a bus in Puerto Rico and somebody says a word that starts with W, and it goes up and down the aisle. Claudia's new, and she's still got something left over for NeNe, who says that she's sorry, which nobody was ready for. Kenya tries to join in, and NeNe tells her that she wasn't talking to her. So Kenya starts on Porsha. The driver has been going round in circles. They were on the way to see Demetria sing, and they're very late. Even Phaedra says that she can sing."
   },
   {
    "id": "rhoa-s07e12",
@@ -4086,7 +4143,8 @@
      "Porsha and Cynthia"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kenya and Phaedra have agreed to talk, just the two of them, in the Philippines. Phaedra says that she did call her Satan. Then they pray together, and hug, and go off to the pajama party holding hands. At lunch the next day everybody's being nice to everybody. Claudia wonders if it would've gone this well with NeNe there. Of course it would, says Porsha, and then she can't keep her face straight."
   },
   {
    "id": "rhoa-s07e21",
@@ -4245,7 +4303,8 @@
      "Skiing in Colorado"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2015/05/19/love-hip-hop-atlanta-recap-thats-got-nice-ring/"
   },
   {
    "id": "rhoa-s07e27",
@@ -4265,7 +4324,8 @@
      "Todd"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2015/06/02/love-hip-hop-atlanta-recap-ready-set-margeaux/"
   },
   {
    "id": "rhoa-s07e28",
@@ -4380,7 +4440,8 @@
      "The music"
     ],
     "c": 1
-   }
+   },
+   "drama": "Cynthia tells Peter that she isn't sure she's still in love with him. She moved her whole life for him, she says, and it's been one letdown after another, and money's been most of them. Peter cries. Cynthia doesn't. They agree to try harder. But there's always divorce, she says, and it sounds as if she's been thinking about it for a while."
   },
   {
    "id": "rhoa-s08e04",
@@ -5056,7 +5117,8 @@
      "A bakery"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kenya gets to Peter's club at the very moment that Matt drives into the parking lot. He'd like to talk. She asks her driver to keep him away, and Matt hits the driver and is gone. Peter and Todd bring her in and ring him, and get his side. It's Cynthia and Peter who sit with her and say that it's time to let it go. They know something about that. He walks Cynthia out at the end of the night, and asks her back to his apartment. She doesn't go."
   },
   {
    "id": "rhoa-s09e10",
@@ -5578,7 +5640,8 @@
      "Phaedra"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kenya got married, and nobody has met him. Marlo says that she ate in his restaurant in Brooklyn and that he's real. Kim says that he isn't. They're at NeNe's, and it's a white party. Kenya tells Kim to look after her own husband's job. Then she says something about Kim's daughter, and that's the end of the talking. Kim's up, and Sheree has got hold of her. Kroy's outside in the car. He's their ride home."
   },
   {
    "id": "rhoa-s10e05",
@@ -5637,7 +5700,8 @@
      "The bride"
     ],
     "c": 0
-   }
+   },
+   "drama": "Marlo has a scarf round her head, and she's telling fortunes. Who thinks that Kenya's marriage is real, she asks. Kenya has gone to catch a plane to a funeral. Nobody says that it isn't, but you can see it. Cynthia gets up and walks out. NeNe brings her back. All right, says Cynthia. She wasn't asked to the wedding, and she hasn't met him, and it hurts, and she thinks that Kenya must have a reason. She'd still rather not hear it from the rest of them."
   },
   {
    "id": "rhoa-s10e07",
@@ -5684,7 +5748,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1384002/watch-what-happens-live-15x01-tyra-banks-and-nene-leakes"
    },
-   "recap": "https://www.realitytea.com/2018/01/08/real-housewives-of-atlanta-recap-peace-psas/",
    "hook": "A tea party, and then something serious.",
    "trivia": {
     "q": "What is Kenya's film about?",
@@ -5694,7 +5757,13 @@
      "Domestic violence"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "Kenya's film was made with the cast's own stories, and Cynthia's mother told hers too.",
+    "url": "https://www.realitytea.com/2018/01/08/real-housewives-of-atlanta-recap-peace-psas/",
+    "by": "Reality Tea"
+   },
+   "drama": "Kenya has asked them all to be in a film about domestic violence, and they've got more to say about it than she expected. Cynthia's mother tells what happened to her. Cynthia hadn't heard some of it. She holds on to her and tells her how proud she is. Sheree has been in a car accident on the way, and they think that she won't come. She does, and can hardly stand, and she tells hers. Nobody argues with anybody all day."
   },
   {
    "id": "rhoa-s10e09",
@@ -5861,7 +5930,8 @@
      "Porsha"
     ],
     "c": 2
-   }
+   },
+   "drama": "In Barcelona Porsha and Marlo have had a fight, and nobody else will let Porsha forget about last year. She's packing. NeNe comes to her room. Everybody was against her once, too, she says, and she thinks that Porsha should stand up in front of them all and say that she got it wrong. Porsha says that she's said sorry to each of them already. She flies home."
   },
   {
    "id": "rhoa-s10e15",
@@ -5923,7 +5993,8 @@
      "The fight over a song"
     ],
     "c": 2
-   }
+   },
+   "drama": "Kandi would like to settle it, and Kim can't stop talking for long enough to be told. Kandi tries again. She's very patient. When Kim starts to swear, Kandi says that she can take that back out to the trailer, where Kroy's waiting. They do agree on one thing. The lawsuit about \"Tardy for the Party\" is over, and they'll leave it there. Kim nearly doesn't."
   },
   {
    "id": "rhoa-s10e17",
@@ -5944,7 +6015,8 @@
      "Big Papa"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kenya's showing the film that they all made, and she has said that Marc couldn't come. Then he walks in. Cynthia hugs him, and hugs him again, and says welcome to the family. He doesn't smile much. Sheree asks about his nose ring. NeNe's watching from across the room and thinks that something isn't right. Porsha's next to her, talking about learning from your mistakes and owning up to them. It takes NeNe a minute to work out that it's advice, and that it's for her."
   },
   {
    "id": "rhoa-s10e18",
@@ -5962,7 +6034,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1439491/watch-what-happens-live-15x58-kenya-moore-michael-rapaport"
    },
-   "recap": "https://www.realitytea.com/2018/04/02/real-housewives-atlanta-finale-recap-roach-patrol/",
    "hook": "Fifty Cynt is in the building.",
    "trivia": {
     "q": "Who does Cynthia dress up as?",
@@ -5972,7 +6043,20 @@
      "50 Cent"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "Cynthia's costume was 50 Cent, for her 50th. She called it 50 Cynt.",
+    "url": "https://www.realitytea.com/2018/04/02/real-housewives-atlanta-finale-recap-roach-patrol/",
+    "by": "Reality Tea"
+   },
+   "drama": "It's a costume party, and Cynthia has come as 50 Cynt. NeNe has decided that tonight Porsha's going to apologize to the whole room. Porsha says no. She's told Kandi that she's sorry, and she meant it. Kandi isn't ready, and that's fine with both of them, so whose business is it? It's not how people usually talk to NeNe. Cynthia wins the prize for the costume.",
+   "more": [
+    {
+     "text": "Cynthia won the costume prize as \"50 Cynt,\" and announced her retirement.",
+     "url": "https://www.realitytea.com/2018/04/02/real-housewives-atlanta-finale-recap-roach-patrol/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoa-s10e19",
@@ -6088,7 +6172,8 @@
      "Insurance"
     ],
     "c": 1
-   }
+   },
+   "drama": "Porsha has been seeing Dennis for a few months, and she's pregnant, and they're in a hotel suite with rose petals on the bed. White ones. She runs into the bathroom to ring her sister and whisper that this is it. She's in there so long that he asks if she's all right. She comes out and sits down, and he brings out a box. It's a very big box for a ring. To be continued."
   },
   {
    "id": "rhoa-s11e02",
@@ -6161,7 +6246,6 @@
    ],
    "viewersM": 1.86,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-atlanta/6574381223813355112/seasons/11/episodes/pass-the-peach-throw-the-shade-episode-4/c1cb0fbc-abf5-3cb1-9409-e9040988dc91",
-   "recap": "https://www.realitytea.com/2018/11/26/real-housewives-of-atlanta-recap-16/",
    "hook": "Don't be left holding the peach.",
    "trivia": {
     "q": "What's Cynthia's party called?",
@@ -6171,7 +6255,20 @@
      "Peach Fest"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "Shamari's husband is Ronnie DeVoe of New Edition and Bell Biv DeVoe, so the numbers didn't surprise anybody.",
+    "url": "https://www.realitytea.com/2018/11/26/real-housewives-of-atlanta-recap-16/",
+    "by": "Reality Tea"
+   },
+   "drama": "They're saying how many people they've slept with, and Cynthia asks, for no reason at all, if anybody's ever had an open marriage. Shamari doesn't put up her hand. She puts up both, and stands. They had rules, she says. She couldn't see other men. He could see other women, and so could she. She thinks that she had two, and that he had about ten. Then she found out that she wanted him to herself.",
+   "more": [
+    {
+     "text": "Shamari's husband is Ronnie DeVoe of New Edition and Bell Biv DeVoe, so it's boy band history as well.",
+     "url": "https://www.realitytea.com/2018/11/26/real-housewives-of-atlanta-recap-16/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoa-s11e05",
@@ -6256,7 +6353,8 @@
      "New Orleans"
     ],
     "c": 1
-   }
+   },
+   "drama": "Somebody's been saying that Shamari needs a makeover, and she thinks that it was Porsha. Everybody else in the room knows that it was Eva. Eva can't remember. Shamari asks what a person in a poncho is doing with an opinion about clothes. So she and Porsha make up, and there's a hug, and that'd be the end of it. Except that Marlo thinks that Shamari does need a makeover, and tells her."
   },
   {
    "id": "rhoa-s11e08",
@@ -6277,7 +6375,8 @@
      "NeNe"
     ],
     "c": 1
-   }
+   },
+   "drama": "\"I was A-list when you was an alias,\" shouts Shamari. Marlo says that she made herself what she is, and has the clothes to prove it. They both run out of breath at the same time. Tanya says that people are more than what they wear. NeNe turns round and tells her that she's the biggest label-lover there. Tanya had thought that they were friends. NeNe has spent the trip talking about her own closet."
   },
   {
    "id": "rhoa-s11e09",
@@ -6326,7 +6425,8 @@
      "Marlo"
     ],
     "c": 0
-   }
+   },
+   "drama": "One of Dennis's old girlfriends was at Todd's birthday party. She came with somebody who works for Kandi, and she gave Dennis a kiss, just as Porsha walked back over. Now they're at dinner, and Kandi thinks that she's owed an apology for the scene. Porsha says that Kandi's a fake friend. Kandi stands up. Porsha can't control herself, she says, and she's leaving. How would she feel, asks Porsha, if it were Todd's ex kissing him on the cheek? NeNe says that these things come from the top."
   },
   {
    "id": "rhoa-s11e11",
@@ -6387,7 +6487,8 @@
      "Marlo's luggage"
     ],
     "c": 2
-   }
+   },
+   "drama": "They've been to a temple in Tokyo, and they've prayed, and now they're having sushi. Porsha has heard from Dennis that Tanya and Paul are married. In their hearts, says Tanya. There isn't a paper. NeNe says that it isn't for life, then. Tanya says that she's being negative, and that a friend wouldn't be. NeNe's on her feet, and shouting that Tanya doesn't know what marriage is. Gregg's ill at home. They all know that it isn't about Tanya."
   },
   {
    "id": "rhoa-s11e13",
@@ -6405,7 +6506,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1595563/watch-what-happens-live-16x16-nene-leakes-and-michael-rapaport"
    },
-   "recap": "https://www.realitytea.com/2019/01/28/real-housewives-of-atlanta-recap-miss-understanding/",
    "hook": "A fight in Tokyo over a pair of flip-flops.",
    "trivia": {
     "q": "What do Marlo and Eva fight about?",
@@ -6415,7 +6515,19 @@
      "A hotel room"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Kandi spent the lunch in Japan looking for a McDonald's.",
+    "url": "https://www.realitytea.com/2019/01/28/real-housewives-of-atlanta-recap-miss-understanding/",
+    "by": "Reality Tea"
+   },
+   "more": [
+    {
+     "text": "The big lunch in Japan ended with everybody eating McDonald's on the bus.",
+     "url": "https://www.realitytea.com/2019/01/28/real-housewives-of-atlanta-recap-miss-understanding/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoa-s11e14",
@@ -6602,7 +6714,8 @@
      "Phaedra"
     ],
     "c": 0
-   }
+   },
+   "drama": "Cynthia had a party for her new wine cooler, and she asked Kenya, and she didn't tell NeNe. Now they're all sitting down to talk about it. NeNe says that she did it on purpose. Cynthia says that she's a grown woman and she can have two friends. Then NeNe cries, and says that nobody knows what she's going through. Outside, just the two of them, Cynthia promises to do better. Inside, Kandi and Tanya roll their eyes. They go home friends. It lasts until the reunion."
   },
   {
    "id": "rhoa-s11e21",
@@ -6839,7 +6952,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1773726/watch-what-happens-live-16x191-nene-leakes-kelly-rowland"
    },
-   "recap": "https://www.realitytea.com/2019/11/25/real-housewives-of-atlanta-recap-relation-pits/",
    "hook": "You can't storm off a moving float.",
    "trivia": {
     "q": "Where do Cynthia and NeNe meet again?",
@@ -6849,7 +6961,13 @@
      "On a plane"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "PJ went to work with her mother on the first day back.",
+    "url": "https://www.realitytea.com/2019/11/25/real-housewives-of-atlanta-recap-relation-pits/",
+    "by": "Reality Tea"
+   },
+   "drama": "Porsha and Dennis have split up, and she has a baby and a job to go back to. Her first day's a comedy of cars, and she gets there with the baby and with her hair done, and it goes well. She'll need a nanny. It'd be somebody to look after PJ, and also somebody to talk to Dennis, so that Porsha doesn't have to yet. She isn't ready to stand in a doorway with him."
   },
   {
    "id": "rhoa-s12e05",
@@ -6882,7 +7000,8 @@
      "A doll"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's a game with prizes: best twerker, shadiest, best read. Marlo gets shadiest. Then it's the one for whoever's thirstiest, and Yovanna, who's a friend of NeNe's, says Tanya. She doesn't say why. Porsha has seen Yovanna's Instagram, and gives it to her. The last one's for the most insecure, and Marlo surprises everybody. They should all just say what theirs is, she says, and she goes first. Kenya's is that nobody's ever loved her without a condition. She won't say any more."
   },
   {
    "id": "rhoa-s12e06",
@@ -6910,7 +7029,8 @@
      "A horse"
     ],
     "c": 1
-   }
+   },
+   "drama": "Marlo's launching her wigs. Kenya sells hair care, and she's come with a marching band. NeNe has only just got there, and it isn't her entrance that anybody's talking about, and she goes. Kenya says that she's a businesswoman. Cynthia says how nice it was to see her. Porsha looks at Cynthia. They all know what that was, she says, and Cynthia knows it too."
   },
   {
    "id": "rhoa-s12e07",
@@ -6959,7 +7079,8 @@
      "At a baseball game"
     ],
     "c": 0
-   }
+   },
+   "drama": "Mike and Todd are at dinner with their women, and so is Marc. He picks at his wife in front of all of them, and Kandi and Cynthia don't know what to do with their faces. Kenya orders him another drink. Then she makes a toast, about how a couple should stick up for each other, and not just the woman. Nobody misses who it's for."
   },
   {
    "id": "rhoa-s12e09",
@@ -7010,7 +7131,8 @@
      "Cook"
     ],
     "c": 1
-   }
+   },
+   "drama": "It's a party for Tanya, everybody thinks, and Porsha, Kandi and Kenya have had some Hennessy and gone to find Yovanna. Somebody recorded Cynthia, and Yovanna knows who. It's one of the group, she says, and that's all that she'll say. Porsha takes her drink back off her. Then Tanya's making a toast about love, and Porsha turns round, and it's Dennis, and he's on one knee."
   },
   {
    "id": "rhoa-s12e11",
@@ -7068,7 +7190,8 @@
      "Cars"
     ],
     "c": 1
-   }
+   },
+   "drama": "Porsha and Dennis have asked both families to sit down with them. She's giving him another chance, and it's going to go very slowly. Dennis says that he was unfaithful, and that he's sorry. Porsha has something to say to his mother, too. She never rang, after it all came out, to ask how Porsha was. By the end everybody's in tears apart from the baby."
   },
   {
    "id": "rhoa-s12e13",
@@ -7489,7 +7612,8 @@
      "Louisville"
     ],
     "c": 2
-   }
+   },
+   "drama": "Porsha's been out protesting the death of Breonna Taylor, and the police have been arresting people all round her, and then they arrest her. Kandi and Cynthia can't believe it. Cynthia's own trouble is a wedding for 250 in a state that's allowing 50. She won't have a smaller one. Mike asks her if it's the wedding that she wants, or the marriage. It's a very good question, and it takes her the rest of the season."
   },
   {
    "id": "rhoa-s13e02",
@@ -7657,7 +7781,8 @@
      "By bus"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kenya has planned the trip, and she's given the worst rooms to the people she likes least. The rest of them are on a bus, and it's boiling. Kandi and Porsha have had to leave their babies at home, and it's been hard on both of them. Drew tells the bus that there was a private jet, and that Kenya kept it quiet. Then Marlo says who else was on it. Kenya has brought her daughter."
   },
   {
    "id": "rhoa-s13e08",
@@ -7685,7 +7810,8 @@
      "A Bible"
     ],
     "c": 1
-   }
+   },
+   "drama": "Drew's assistant has been to look at LaToya's gifts, and there's a wig in one, and it's for Drew. Drew says thank you, she doesn't need any help. She has something for LaToya, too. It's a photograph of herself, from when she was on The Game, and she's signed it. Then Marlo asks Kenya why she's never liked her, and doesn't stay to the end of the answer."
   },
   {
    "id": "rhoa-s13e09",
@@ -9298,7 +9424,8 @@
      "Lobster"
     ],
     "c": 0
-   }
+   },
+   "drama": "Porsha and Shamea have ordered macaroni and cheese, and neither of them's going to eat it. Shamea says that Porsha told her what her mother said, about apples and how far they fall from trees. Porsha asks if she's arguing with her for the show. They ask for boxes. By the time that the boxes come Porsha says that she doesn't want to break up. They hold hands. It's the longest friendship in the place, and it's hanging by a noodle."
   },
   {
    "id": "rhoa-s16e12",
@@ -9326,7 +9453,8 @@
      "Phaedra"
     ],
     "c": 2
-   }
+   },
+   "drama": "With ten minutes to go Porsha rings a doorbell, and it's Phaedra's. She's got an invitation to Grenada, and a picture of the cast, and a peach. Phaedra looks at the picture and has a few words for everybody in it. She does regret how she left, she says, eight years ago. \"But he who is without fault cast the first stone.\" She'll be needing a suitcase."
   },
   {
    "id": "rhoa-s16e13",
@@ -9642,7 +9770,8 @@
      "Stealing a recipe"
     ],
     "c": 0
-   }
+   },
+   "drama": "Pinky has told the cast, and the cameras, and her lawyers. She hasn't told Derrick. She's five million dollars in the hole, she says, and she might have to go bankrupt. He offers to give her the money that she needs. She won't take it. She can't pull him down with her, she says, and she's crying. \"I know that you're mighty and you're tough and all these things, but I'm ten toes down with you,\" says Derrick."
   },
   {
    "id": "rhoa-s17e05",

@@ -2117,7 +2117,8 @@
      "Las Vegas"
     ],
     "c": 1
-   }
+   },
+   "drama": "It's the last night in Cabo, and Vicki asks Tamra how she feels about their friendship vows. Tamra hadn't known that there'd be any. She makes some up. She keeps going, and looks at Vicki, and keeps going, until Vicki seems to have had enough. To be on the safe side she says that if Alexis ever goes for Vicki, she'll slap her. Vicki's happy with that. She has totally forgiven Tamra. \"Bygones be bygones,\" she says."
   },
   {
    "id": "rhoc-s06e05",
@@ -2263,7 +2264,6 @@
    ],
    "viewersM": 1.92,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/6/episodes/its-not-a-competition-episode-10/5adfd6fb-6b94-3b3a-8344-0b2a482acea5",
-   "recap": "https://www.realitytea.com/2011/05/09/real-housewives-of-the-o-c-recap-more-wine-more-whining-and-please-more-mama-liz/",
    "hook": "Wine country, and Vicki runs out of brave faces.",
    "trivia": {
     "q": "Who asks Slade about getting a real job?",
@@ -2273,6 +2273,11 @@
      "Donn"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Bethenny Frankel was on that night's Watch What Happens Live. She'd sold Skinnygirl to Jim Beam, and wouldn't say how much for.",
+    "url": "https://www.realitytea.com/2011/05/09/real-housewives-of-the-o-c-recap-more-wine-more-whining-and-please-more-mama-liz/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2453,7 +2458,6 @@
     "url": "https://en.wikipedia.org/wiki/Heather_Dubrow",
     "by": "Wikipedia"
    },
-   "recap": "https://www.realitytea.com/2012/02/08/real-housewives-of-orange-county-recap-make-new-friends-but-keep-the-old/",
    "hook": "Two sworn enemies book a table for lunch.",
    "trivia": {
     "q": "What's Heather's husband Terry?",
@@ -2463,7 +2467,14 @@
      "A judge"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "Viewers were asked that night if Tamra and Gretchen's friendship would last. 70% said no.",
+     "url": "https://www.realitytea.com/2012/02/08/real-housewives-of-orange-county-recap-make-new-friends-but-keep-the-old/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoc-s07e02",
@@ -2769,7 +2780,8 @@
      "A courthouse in Texas"
     ],
     "c": 0
-   }
+   },
+   "drama": "Briana has some news for her mother. She's married. They went to Las Vegas and did it at a drive-thru, and she didn't tell anybody first. Vicki's mouth stays open. She drinks her martini, all of it. She's never been so angry in her life, she says, and she'd like it annulled, and done again properly. \"You don't take my girl to Vegas and put her through a drive-thru.\" She wonders if it's her fault, for not being much of an advertisement for marriage. Briana says that this is why she didn't tell her."
   },
   {
    "id": "rhoc-s07e13",
@@ -2890,7 +2902,8 @@
      "Alexis"
     ],
     "c": 2
-   }
+   },
+   "drama": "Vicki, Tamra and Gretchen have lunch, and it goes well, which none of them expected. They're being silly. Then Vicki's crying. She misses Donn, she says. He liked her cooking. If he'd wanted it to work, she'd still be there. She was the one who filed. Tamra doesn't like the way that things are going with Brooks. Gretchen says that she should be happy and not have regrets, and she says it kindly. Two years ago they couldn't have shared a table."
   },
   {
    "id": "rhoc-s07e18",
@@ -2911,7 +2924,8 @@
      "Napa"
     ],
     "c": 0
-   }
+   },
+   "drama": "Gretchen has heard that Slade was going to propose, and she'd like him not to. She isn't going to pay for him for the rest of her life. He has three jobs, he says, and one of them turns out to be helping her. It's her company, she says, and if they break up he gets none of it. He only wanted her to know that she's more to him than a girlfriend, he says. She goes quiet. If he'd just said that, she tells him, they wouldn't have had to do this on television."
   },
   {
    "id": "rhoc-s07e19",
@@ -3018,7 +3032,8 @@
      "Michael"
     ],
     "c": 1
-   }
+   },
+   "drama": "Vicki says something about dating while you're separated, and Tamra thinks that it's about her. She has something about Vicki, and she's been keeping it. It's from Cabo. Vicki had rung her the next morning, she says, and she tells them all what she'd rung to say. Vicki just looks at her. That was a secret. \"You're going to hell!\" shouts Tamra. They'd made vows in Cabo, too. It'll be three years before they're holding hands again."
   },
   {
    "id": "rhoc-s07e23",
@@ -3066,7 +3081,8 @@
      "A pool party"
     ],
     "c": 0
-   }
+   },
+   "drama": "Heather's having a clam bake, there are about eight guests, and one's Vicki. Tamra and Gretchen have been talking about it all day. They don't want to sit next to her. Should they say hello? What if she says hello? Vicki's nervous too, and she's got a new face to get used to. She comes in, and everybody looks at the food. Eddie looks out at the ocean, as if he's working out how far down it is."
   },
   {
    "id": "rhoc-s08e02",
@@ -3141,7 +3157,8 @@
      "Her new gym"
     ],
     "c": 2
-   }
+   },
+   "drama": "Alexis would like everybody to stop telling her what to do. Heather puts her fingers in her ears and says la la la. It's a party for Tamra's gym, and Tamra has heard enough. She gets hold of Alexis's chair, with Alexis on it, and moves it away from the table. She's to leave. Alexis picks up her purse and says how rude it is. Vicki's in tears. As Alexis goes out of the door, Tamra puts her own fingers in her ears."
   },
   {
    "id": "rhoc-s08e05",
@@ -3220,7 +3237,8 @@
      "A trampoline park"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's the end of wine country, and there's some tidying up to do. Heather and Terry sit down. He says that he'll stick up for her more and make fewer jokes. It's one of the nicest scenes that they have. Vicki tells Briana that Tamra needs help with her temper. Tamra has got there on her own. She tells Eddie, over dinner, that she keeps it all in until it comes out as shouting, and that it isn't OK. She means it. We'll see."
   },
   {
    "id": "rhoc-s08e08",
@@ -3290,7 +3308,8 @@
      "Jo"
     ],
     "c": 0
-   }
+   },
+   "drama": "Everybody's tired in Mexico, and the limo's outside, and Vicki takes Tamra and Lydia off to one more club. Heather and Gretchen sit in the limo. They wait. They haven't got a thing to say to each other, so Gretchen tells her all about Vicki, and what Lauri said, and how much she's spent on this party. Heather thinks that somebody could have sent a text. The other three are dancing. Lydia's had more than she's ever had. It's the best night that Tamra and Vicki have had in a year."
   },
   {
    "id": "rhoc-s08e11",
@@ -3350,7 +3369,6 @@
    ],
    "viewersM": null,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/8/episodes/chicks-and-salsa-episode-13/adc171e3-27c8-384f-b7e0-461f3a7b4ee0",
-   "recap": "https://www.realitytea.com/2013/07/02/real-housewives-of-orange-county-recap-6/",
    "hook": "A wedding dress, and a very small question about a sitcom.",
    "trivia": {
     "q": "Which show does Gretchen say she was offered a part in?",
@@ -3360,7 +3378,13 @@
      "Hot in Cleveland"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "The sitcom was \"Malibu Country,\" and Heather was working on it at the time, which is how she knew who to ask.",
+    "url": "https://www.realitytea.com/2013/07/02/real-housewives-of-orange-county-recap-6/",
+    "by": "Reality Tea"
+   },
+   "drama": "Tamra has found a wedding dress, and now they're at lunch, and Vicki's outside on the phone. Gretchen had said that she was giving up a part on a sitcom to be there today. It was \"Malibu Country.\" Heather works on \"Malibu Country.\" She asked the producer, she says, and there wasn't any part. \"LiarFace!\" says Vicki. Heather thinks that Gretchen might've mixed up her dates. Tamra doesn't. She was looking for a reason, and here's one."
   },
   {
    "id": "rhoc-s08e14",
@@ -3474,7 +3498,8 @@
      "He proposes to her"
     ],
     "c": 1
-   }
+   },
+   "drama": "They told Gretchen the wrong time, so everybody else has an hour to talk about her, and they use all of it. Alexis tells them about her fight with her. Tamra says that the trust has gone. Heather doesn't think much of the acting. Vicki says that she's back with Brooks, and that he's coming to things from now on, and if Briana doesn't like it, tough. In a car on the way Gretchen's saying that she won't tell them she's engaged. She doesn't want them to spoil it. She walks in, all in white fur."
   },
   {
    "id": "rhoc-s08e18",
@@ -3629,7 +3654,8 @@
      "Lost"
     ],
     "c": 1
-   }
+   },
+   "drama": "Tamra, Vicki and Heather are in Hawaii, and they're having a surfing lesson. Heather says that she only ever goes in up to her waist. She stands up on the board nearly first time. Vicki falls off every way that there is. Then she gets up, and falls again, and cuts her knee, and thinks that she'll need stitches. At dinner the other two have been waiting for her to have a glass or two. How are things with Brooks, asks Tamra. Ummmm, says Vicki."
   },
   {
    "id": "rhoc-s09e02",
@@ -3750,7 +3776,8 @@
      "A hay bale"
     ],
     "c": 1
-   }
+   },
+   "drama": "It's Heather's hoedown, and there's a mechanical bull. Tamra says that she knows all about them, and tells Lizzie and Shannon how it's done. Use your core. Shannon does well. Heather asks for a gentle one. Then it's Tamra, and she's thrown off, and she hurts her arm. It seemed a lot faster than it had for anybody else. Did somebody turn it up, asks Heather. She looks at Terry. The two of them had asked the man to. They don't mention it. It isn't broken, says the doctor."
   },
   {
    "id": "rhoc-s09e07",
@@ -3771,7 +3798,8 @@
      "Texas"
     ],
     "c": 1
-   }
+   },
+   "drama": "Heather rings Shannon, and they agree to have a drink and talk about the chair. There'd been a chair, at a party, and somebody had wanted to move it. Shannon has vodka. Heather's putting words in her mouth, she says. Heather says that perception's everything. She thinks that Shannon has been asking her friends to things without her. By the end they're arguing about how they argued. They'll start again, they say. You wouldn't bet on it."
   },
   {
    "id": "rhoc-s09e08",
@@ -3956,7 +3984,8 @@
      "They're engaged"
     ],
     "c": 2
-   }
+   },
+   "drama": "Tamra's having dinner with Ryan and his girlfriend, Sarah, who carries a gun, and has a wedding date. That's how Tamra finds out. They're engaged, and it's all been planned, and nobody told her. She starts to cry, and she can't stop. \"This is the worst week of my life,\" she says. Eddie takes her outside. He tells her that she needs to go to bed. Sarah's still at the table, getting to know the family."
   },
   {
    "id": "rhoc-s09e15",
@@ -4013,7 +4042,8 @@
      "Fun Shannon"
     ],
     "c": 0
-   }
+   },
+   "drama": "Lizzie and Shannon are by the pool, and it turns out that they've both been told things by Tamra. Lizzie knows about an email that Shannon's husband sent. Tamra had made it sound a lot worse than it was. Then there's the party on Valentine's Day, when they'd all been playing that game about who you'd marry. Eddie said Lizzie, says Lizzie. Tamra says that he said something else. Upstairs she's telling Vicki her side, and it's still about her."
   },
   {
    "id": "rhoc-s09e17",
@@ -4145,7 +4175,8 @@
      "Hockey"
     ],
     "c": 1
-   }
+   },
+   "drama": "Shannon and David have gone on a retreat for couples. In front of the group she tells how she found out about his affair, and how the girls did. She's sobbing. She won't let the marriage fail, she says. Her own parents had this. David had moved out for two weeks. The affair gave him \"new life,\" he says, and he thinks that Shannon's angry all the time. She's sitting next to him when he says it."
   },
   {
    "id": "rhoc-s10e02",
@@ -4173,7 +4204,8 @@
      "Tamra"
     ],
     "c": 0
-   }
+   },
+   "drama": "There's a piñata, and it's in the way of a lot of expensive shoes. Meghan takes hers off, and gives it a few hard whacks, and that's the end of it. Off to the side Tamra and Vicki are holding hands. They go and sit down when everybody has left. They never got over that night at Heather's, says Tamra. Vicki has one rule, and it's that Tamra's not to talk about her man. Shannon can't see how anybody forgives that fast. Heather's seen it before. She's looking for the little bottles of champagne."
   },
   {
    "id": "rhoc-s10e03",
@@ -4360,7 +4392,8 @@
      "Sharks"
     ],
     "c": 2
-   }
+   },
+   "drama": "Heather has gone out for the evening with the sensible ones. She rings to see how the others are, and they're swimming. The lifeguard goes home at nine. She gets back as fast as she can. Tamra, Vicki and Shannon have been at the Fireball. Vicki jumps in, in her clothes, and pulls Tamra in after her. \"Your shoes!\" says Heather. Then Shannon goes in as well. They'll deal with this act of defiance in Orange County, Heather tells them. They think that it's the funniest thing they've ever heard."
   },
   {
    "id": "rhoc-s10e10",
@@ -4962,7 +4995,8 @@
      "A vow renewal"
     ],
     "c": 2
-   }
+   },
+   "drama": "Shannon thinks that she's going to a birthday dinner, and David has planned for them to get married again. They say their vows, and she blows out 52 candles, and he's got her a trip to Cabo as well. Vicki rings to say happy birthday. She doesn't want to be friends, she says, but they should be, and would Shannon like to come to her party? It's a lovely night, and it's hard to watch now. They'd separated within a year and a half."
   },
   {
    "id": "rhoc-s11e09",
@@ -5005,7 +5039,8 @@
      "A quad bike"
     ],
     "c": 0
-   }
+   },
+   "drama": "Vicki and Tamra have been hurt in the dunes, and they're on the way to a hospital in Palm Springs. Briana's ill, and two hours away, with both the boys. Meghan's nearer. Heather rings her, and drops every hint that she's got. Meghan says that she's sorry Vicki's hurt. She isn't going to go. Vicki isn't her friend, she says, and she's always so dramatic. She'd been happy enough to go to Vicki's birthday party."
   },
   {
    "id": "rhoc-s11e11",
@@ -5141,7 +5176,8 @@
      "Wales"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kelly has stayed at the hotel, or been left there, and the others are having the best night of the trip. There's dancing after dinner. Vicki's in the middle of it, and somebody joins in rather closely, and they can't stop laughing. Kelly's on the phone to Michael. They're all being horrible to her, she says, and she wants to come home. He tells her to stay there and stick up for herself. He doesn't think that she should say sorry."
   },
   {
    "id": "rhoc-s11e16",
@@ -5202,7 +5238,8 @@
      "A dance contest"
     ],
     "c": 1
-   }
+   },
+   "drama": "Tamra's in a fitness contest, and she wins. Everybody runs up on to the stage to hug her. Then Kelly comes up, and Vicki, and Shannon gets down. She isn't going to be in a photograph with those two. She'd said that she wouldn't make any trouble on Tamra's day. Heather says hello to everybody, even Kelly, with a kiss on each side. Tamra's holding a trophy, in a bikini, and she's trying to see where everyone went."
   },
   {
    "id": "rhoc-s11e18",
@@ -5483,7 +5520,8 @@
      "Nobleman"
     ],
     "c": 2
-   }
+   },
+   "drama": "Peggy says that Tamra spends an awful lot of time being angry with Vicki, and that it can't be good for her. Tamra tells her to watch it. If Peggy's on Vicki's side then they won't be friends. In the limo Shannon says that Vicki only likes Peggy because she's had cancer. It'd look good. Tamra's rather looking forward to the day that Vicki drops her. Peggy's new, and she's just found out that there are two sides, and that she's on one."
   },
   {
    "id": "rhoc-s12e08",
@@ -5633,7 +5671,8 @@
      "A wedding"
     ],
     "c": 1
-   }
+   },
+   "drama": "Vicki has rung Tamra. They haven't spoken properly for two years, and Lydia's there to see it, with her eyes like saucers. Vicki would like to meet for a coffee. Tamra says yes. Lydia has been praying for this, and working on it a bit as well. It's only a coffee. But it's those two, and it's the end of the episode, and it feels like the end of something bigger."
   },
   {
    "id": "rhoc-s12e14",
@@ -5721,7 +5760,8 @@
      "Snails"
     ],
     "c": 1
-   }
+   },
+   "drama": "They've been up a glacier in Iceland, and now Vicki doesn't feel right. She's faint, and she's being sick, and Peggy thinks that it could be her heart. Kelly goes to get help. There are sirens, and that brings Meghan, who has investigated Vicki's health before. She comes right in and has a look round. The paramedics are very calm about it. It'd been such a nice trip until then."
   },
   {
    "id": "rhoc-s12e17",
@@ -5770,7 +5810,8 @@
      "Pirates"
     ],
     "c": 0
-   }
+   },
+   "drama": "Shannon would like to talk to David. It hasn't been good since she got back, and it wasn't before. They're on the couch, and the dog's between them, and neither of them moves him. It's a year since they said their vows again. Vicki's telling Briana about Iceland, and that she didn't really mean it when she said sorry to Shannon. She got her casserole, though. Briana tells her to stop fighting with old ladies."
   },
   {
    "id": "rhoc-s12e19",
@@ -5898,7 +5939,8 @@
      "Long Island"
     ],
     "c": 2
-   }
+   },
+   "drama": "Eddie accepts Vicki's apology, and says that he'll need some time. Vicki's so happy that she nearly skips. She rings Kelly to ask herself over for dinner. Kelly has just heard who set her ex-husband up with somebody. Vicki says that it was only a barbecue. She'd had no idea that they'd got on, until she and Steve went on a double date with them. Twice. Kelly isn't angry that he's dating. She's angry that nobody told her. He should have, says Vicki."
   },
   {
    "id": "rhoc-s13e03",
@@ -5975,7 +6017,8 @@
      "Bingo"
     ],
     "c": 0
-   }
+   },
+   "drama": "Gina has had a very good time at Emily's, and it's late, and she isn't leaving. She's loud when she's sober. Shane's upstairs, and he's trying to get the children to sleep. In the morning he asks if everybody in New York's like that. Emily says that yes, that's just how they are. At Tamra's nothing's funny. Eddie's heart is out of rhythm again, and he needs another procedure. He's worn out, and he's having to look after how worried she is as well."
   },
   {
    "id": "rhoc-s13e06",
@@ -6127,7 +6170,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/1543670/watch-what-happens-live-15x154-jeff-lewis-shannon-beador"
    },
-   "recap": "https://www.realitytea.com/2018/10/02/real-housewives-of-orange-county-recap-the-emancipation-of-shannon-beador/",
    "hook": "Eight and a half minutes on live TV, with a casserole.",
    "trivia": {
     "q": "How long does Shannon get on QVC?",
@@ -6137,7 +6179,13 @@
      "An hour"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Shannon sold over 1,000 of her meals in the first eight minutes.",
+    "url": "https://www.realitytea.com/2018/10/02/real-housewives-of-orange-county-recap-the-emancipation-of-shannon-beador/",
+    "by": "Reality Tea"
+   },
+   "drama": "Shannon's selling food on QVC, live, for eight minutes, and Tamra, Kelly and Vicki are watching her. She drops her fork. She picks it up, and uses it. Vicki rings in to order, and says who she is, and they hang up. Kelly tries, being Vicki. They hang up on her too. But over a thousand go. Shannon can't believe it. She did that all by herself, in the year that she's having."
   },
   {
    "id": "rhoc-s13e12",
@@ -6194,7 +6242,8 @@
      "Inner tubes"
     ],
     "c": 1
-   }
+   },
+   "drama": "They're on rafts, on a river in Jamaica, and something has gone into Vicki's eye. She's going to be blind, she thinks. Shannon goes with her, and they go to the bar. Vicki tells the bartender about every man that she's ever met. He can't get away. Further up the river the others have found a rope swing, and Tamra's top comes off. When Shannon hears that there was fun, and that she wasn't at it, she goes to sit on the bus."
   },
   {
    "id": "rhoc-s13e14",
@@ -6311,7 +6360,8 @@
      "Nuns"
     ],
     "c": 0
-   }
+   },
+   "drama": "Tamra's meant to be out with the others, and she's with Vicki and Shannon instead, who've both had surgery. She's brought casseroles. It's as good as a treaty. The phone keeps going. It's Kelly and Gina, and they've had a few, and they want to know where she is. Emily gets on. They should be put out to pasture, she says. Shannon doesn't care for that at all. Then Tamra tells her who it is that Emily says she's like. It's Emily's mother, and it isn't a compliment."
   },
   {
    "id": "rhoc-s13e18",
@@ -6742,7 +6792,8 @@
      "A rodeo"
     ],
     "c": 1
-   }
+   },
+   "drama": "In the car Tamra lets it slip that Kelly has already picked out what she'll wear to Vicki's funeral. Vicki's eyes fill up. Then she says that there are plenty of things that she could say about Kelly, and hasn't. There's a story about Kelly and her mother, for one, and some stairs. She has never said it, she says. \"But now you are,\" says Shannon."
   },
   {
    "id": "rhoc-s14e14",
@@ -6845,7 +6896,8 @@
      "She's retiring"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kelly tells Tamra that she's been spreading stories about her, and about Shannon. Tamra says that she's the victim here. She'd said that she wasn't going to talk to Kelly at all, because of the lawsuit. Kelly says that people who lie get sued. Tamra knows somebody who's suing her, and so does everybody else in the room. She walks away. Shannon sticks up for her. She usually does."
   },
   {
    "id": "rhoc-s14e18",
@@ -6979,7 +7031,8 @@
      "Vicki and Kelly"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's the last of the reunion, and Kelly's crying. She'd like Vicki to have a good life, and she means it. Vicki says that hers hasn't been easy, and that she's made a lot of mistakes. She'd like it to stop. In the break they find each other in the hall, and they hug. There'll be no more rumors, they say, and no more pig pictures on the internet. It's Vicki's last reunion for years, and it ends with a hug from the last person you'd think."
   },
   {
    "id": "rhoc-s14e23",
@@ -7029,7 +7082,8 @@
      "Noella"
     ],
     "c": 1
-   }
+   },
+   "drama": "Emily had tried to tell Braunwyn that she drinks too much, and Braunwyn stopped talking to her. Now they've sat down. Braunwyn says that Emily was right. She's had a lot of trouble with it, and she doesn't think that she should drink again. Then she says it. \"I'm Braunwyn and I'm an alcoholic.\" Nobody shouts, and nobody leaves. It just ends there."
   },
   {
    "id": "rhoc-s15e02",
@@ -7210,7 +7264,6 @@
     "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
     "by": "Wikipedia"
    },
-   "recap": "https://www.realitytea.com/2020/12/03/real-housewives-of-orange-county-recap-attack-of-the-coronavirus-panic/",
    "hook": "The date comes up on the screen. You know what's next.",
    "trivia": {
     "q": "When did filming stop?",
@@ -7220,7 +7273,20 @@
      "June 2020"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "Filming stopped on March 14, 2020. The rest of the season was made in lockdown.",
+     "url": "https://www.realitytea.com/2020/12/03/real-housewives-of-orange-county-recap-attack-of-the-coronavirus-panic/",
+     "by": "Reality Tea"
+    },
+    {
+     "text": "Filming stopped on March 14, 2020. The screen went black in the middle of the episode to say so.",
+     "url": "https://www.realitytea.com/2020/12/03/real-housewives-of-orange-county-recap-attack-of-the-coronavirus-panic/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Braunwyn goes round the house and finds every bottle that's left, and pours them all down the sink. There are seven children at home, and nobody can go out, and she's worried that her meetings are going to stop. It's March. Then the screen goes black, and it says that filming has stopped. The producers talk to all of them on a screen. It might be some weeks, they say, or a couple of months. Nobody knows."
   },
   {
    "id": "rhoc-s15e09",
@@ -7289,7 +7355,8 @@
      "A castle"
     ],
     "c": 0
-   }
+   },
+   "drama": "Elizabeth has been hard to follow since the day that she got here. She's alone with Braunwyn, and she says that she doesn't know who she is, or what she believes, and that it's because of how she grew up. It was in a cult, she says. They were beaten, and they were kept away from everybody else. Then it's too much, having said it, and she has a panic attack. It stops there until next week."
   },
   {
    "id": "rhoc-s15e12",
@@ -7504,7 +7571,8 @@
      "Emily"
     ],
     "c": 1
-   }
+   },
+   "drama": "Shannon thinks that Gina broke a confidence, and Gina thinks that Shannon always has to be right. They're at a restaurant, and they'd asked Noella to join them, and she comes in and has to have a drink before she can talk. Her husband has stopped answering her. She hasn't got a savings account, or one thing with her name on it. \"Why is this happening?\" she says. \"I have more questions than answers, and that is not a safe place for me to be in.\" The other two have forgotten what they were cross about."
   },
   {
    "id": "rhoc-s16e04",
@@ -7838,7 +7906,8 @@
      "A ski lesson"
     ],
     "c": 1
-   }
+   },
+   "drama": "The van gets back to the house, and nobody in it's speaking quietly. Noella has called Heather a liar. Shannon's trying to be Switzerland. Heather didn't come here for Switzerland. She wants an old friend to say that it's wrong, and to say it now. Then Noella's back downstairs in her pajamas, and Shannon's telling her how to apologize, one word at a time. It's a good apology. You can see Shannon's lips moving."
   },
   {
    "id": "rhoc-s16e16",
@@ -7896,7 +7965,14 @@
      "Diane Warren"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "The cast's end-of-season single was written by Richard Marx.",
+     "url": "https://www.realitytea.com/2022/04/14/real-housewives-of-orange-county-season-16-finale-recap/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoc-s16e18",
@@ -8070,7 +8146,8 @@
      "Montana"
     ],
     "c": 2
-   }
+   },
+   "drama": "Shannon has dressed up as a saloon girl and brought everybody tequila, and she and Tamra are laughing again as if there hadn't been two years of nothing. At the other end of the table there's an argument about IMDb. Taylor has a part for Heather, in a film, and Heather says that there's a proper way to ask. She's heard that Taylor was laughing at her page. Gina thinks that it's the funniest thing she's ever sat next to. Heather finishes it, with two words, and she does deliver them well."
   },
   {
    "id": "rhoc-s17e05",
@@ -8180,7 +8257,8 @@
      "Gretchen"
     ],
     "c": 1
-   }
+   },
+   "drama": "The three of them are together again. There are hugs, and the tequila's lined up, and Vicki has a new boyfriend and no time for Heather. Things are good with Heather now, says Shannon. Does she trust her with her secrets, asks Tamra. She doesn't say any more than that. She doesn't need to. Shannon's up, and over at the table where the producers are, saying that they're going to talk about her and John, and that it'll ruin them."
   },
   {
    "id": "rhoc-s17e09",
@@ -8318,7 +8396,8 @@
      "$55 million"
     ],
     "c": 2
-   }
+   },
+   "drama": "Heather has sold her house, and she's moved out, and she had them all to a party and didn't mention it. There was an agreement, she says. Emily asks why it bothered her to be told that the paparazzi were staged. It goes downhill from there. There were cookies, and there was a cucumber, and there was sand in the salad. Everybody's crying with laughter except for Heather and Emily. Then Emily gets to what Heather told her about Shannon, and calls her a liar."
   },
   {
    "id": "rhoc-s17e14",
@@ -8672,7 +8751,8 @@
      "Crickets"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's a murder mystery in kilts, and somebody's a traitor, and Teddi Mellencamp's coming down the stairs to run it. \"Welcome Housewives and Vicki,\" she says. She and Vicki have never got on. Halfway through Heather takes Katie to one side. She's got a charity party coming up, she says, and she'd like Katie to be there. Katie starts to say that she's sorry. \"It isn't important,\" says Heather. It's the kindest and the coldest thing that she could've said."
   },
   {
    "id": "rhoc-s18e09",
@@ -8813,7 +8893,8 @@
      "A Union Jack dress"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's a tea party for Shannon's 60th, and everybody's in pastels, and Shannon comes in dressed as if somebody has died. Under the coat it's the Union Jack dress. She's Ginger Spice. It should have been her moment. Then there's a delivery, and it's flowers, and they're from Alexis, and there are a great many of them. The next thing that you see is Alexis in her chair, talking to the camera, and John's sitting next to her."
   },
   {
    "id": "rhoc-s18e14",
@@ -8845,7 +8926,8 @@
      "Dublin"
     ],
     "c": 1
-   }
+   },
+   "drama": "Shannon has been told for weeks that she's the liar. She'd gone to write to Alexis, to tell her that she wasn't invited, and an old message came up. It's from 2018. She shows it to Gina. Alexis had said that she'd had nothing to do with the lawsuit. \"We have engaged a lawyer and will be suing you and Tamra,\" it says. It says \"we.\" Shannon's had it on her phone for six years."
   },
   {
    "id": "rhoc-s18e15",
@@ -9051,7 +9133,8 @@
      "Alexis"
     ],
     "c": 1
-   }
+   },
+   "drama": "Katie has asked everybody to dinner so that she can say sorry, and Gina's got a list. She gets angry, and says more than she meant to. Katie recorded Shannon, she says, and Shannon's sitting there, and nobody had told her. She was in the middle of a court case at the time. Earlier the door had opened and it was Gretchen, after all these years, and Tamra had thought that that was going to be the worst of it."
   },
   {
    "id": "rhoc-s19e03",
@@ -9079,7 +9162,8 @@
      "Her fleet"
     ],
     "c": 1
-   }
+   },
+   "drama": "It's Heather's party, and there are caviar and grilled cheese sandwiches. Katie has said sorry to nearly everybody, and she's saved Shannon for last. She doesn't get far. She's \"worse than Alexis Bellino, worse than Tamra Judge,\" says Shannon, who's thought about it. People have put down their sandwiches to watch. Katie stands there and takes it all, as if it's raining."
   },
   {
    "id": "rhoc-s19e04",
@@ -9231,7 +9315,8 @@
      "A croissant"
     ],
     "c": 2
-   }
+   },
+   "drama": "Gretchen and Tamra leave the table to talk. They haven't done it for years. Does she feel bad, asks Gretchen, about saying that she'd cheated on Jeff, and about what she called Slade? Tamra says that it was in the papers. She'd like to know about what Gretchen said about Eddie. Slade couldn't get work, says Gretchen. They're both quiet. Tamra pulls her chair up, and says sorry, and holds her hands. They go back to the table holding hands and skipping. Nobody had that on their card."
   },
   {
    "id": "rhoc-s19e10",
@@ -9338,7 +9423,8 @@
      "Hats"
     ],
     "c": 1
-   }
+   },
+   "drama": "Tamra has had enough. She's crying, and Heather has come to see if she's all right. \"Heather, you don't like me,\" says Tamra. She's going through the hardest thing in her life, she says, and Heather isn't helping. Heather thinks that they could talk about it another time. \"Sure,\" says Tamra. \"Have a great season. I'm done.\" She's quit before. The others are angry this time, because she says that it's their fault."
   },
   {
    "id": "rhoc-s19e14",
@@ -9396,7 +9482,8 @@
      "A stroopwafel"
     ],
     "c": 1
-   }
+   },
+   "drama": "They're in Amsterdam, and Shannon's enjoying it. She used to shout down the phone at one of the girls about drugs. She loses her barrette under the table, and goes after it, and comes up without it. So Tamra goes down. \"Are you going to f*cking be nice to me after this?\" she calls, from under there. Then they walk round the Red Light District, all of them, and nobody has a fight. Jenn thinks that they might get home alive."
   },
   {
    "id": "rhoc-s19e16",
@@ -9515,7 +9602,6 @@
    ],
    "viewersM": 0.6,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/19/episodes/reunion-part-3-uncensored-and-extended-episode-20/e12121dd-0578-36d7-abff-8a89fd64936f",
-   "recap": "https://www.realitytea.com/2025/11/21/real-housewives-of-orange-county-rhoc-season-19-episode-20-recap-reunion-part-three/",
    "hook": "Everybody looks at the same chair.",
    "trivia": {
     "q": "What do they toast with?",
@@ -9525,6 +9611,11 @@
      "Tequila"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "The reunion toast was with Hurricanes, the New Orleans drink.",
+    "url": "https://www.realitytea.com/2025/11/21/real-housewives-of-orange-county-rhoc-season-19-episode-20-recap-reunion-part-three/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -9852,7 +9943,8 @@
      "Emily and Shane"
     ],
     "c": 1
-   }
+   },
+   "drama": "\"But you're new, too, this year,\" says Carmella to Vicki. Vicki explains that she started this, 21 years ago. \"Everything has an expiration,\" says Carmella. \"Who the f*ck are you?\" says Vicki. She's still upset about La Quinta, and that her boyfriend left early, and she says why it hurts so much to be left. Everybody says sorry to her. Carmella's trying to work out how that happened. Then there's a race with coconuts, and Tamra and Eddie win it."
   },
   {
    "id": "rhoc-s20e13",

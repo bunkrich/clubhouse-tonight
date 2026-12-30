@@ -858,7 +858,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/246074/watch-what-happens-live-3x19-taylor-armstrong-rocco-dispirito"
    },
-   "recap": "https://www.realitytea.com/2010/12/10/the-real-housewives-of-beverly-hills-recap-charity-cases/",
    "hook": "A romantic weekend away, if they can agree on who's invited.",
    "trivia": {
     "q": "What takes Kyle and Mauricio to Napa?",
@@ -868,6 +867,11 @@
      "A wedding"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Kyle and Mauricio were in training for a 69-mile bike ride.",
+    "url": "https://www.realitytea.com/2010/12/10/the-real-housewives-of-beverly-hills-recap-charity-cases/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1060,7 +1064,6 @@
    "places": [],
    "viewersM": 2.55,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-beverly-hills/5893707088515488112/seasons/1/episodes/reunion-part-1-episode-14/f9975e28-7cc8-3da4-bfaa-3234ef543368",
-   "recap": "https://www.realitytea.com/2011/01/28/the-real-housewives-of-beverly-hills-reunion-part-1-recap/",
    "hook": "Six women, one host and a season's worth of notes.",
    "trivia": {
     "q": "Who hosts the reunion?",
@@ -1070,6 +1073,11 @@
      "Joan Rivers"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Lisa's old house was on the market as 15,480 square feet. She said that it was really 17,000.",
+    "url": "https://www.realitytea.com/2011/01/28/the-real-housewives-of-beverly-hills-reunion-part-1-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1405,7 +1413,8 @@
      "Kim"
     ],
     "c": 1
-   }
+   },
+   "drama": "It was supposed to be tea. Taylor has walked out, and the others start to compare what she's told them. Camille says that Taylor sat with her for three hours, said that the marriage was over and that she needed somewhere to stay, and then went on vacation with Russell. Lisa asks if anybody believes it. Then Taylor comes back in. How did a talk about Lisa turn into a talk about her? Camille tells her to be careful about honesty. They've all been protecting her, she says, by not repeating what they've been told."
   },
   {
    "id": "rhobh-s02e12",
@@ -1448,7 +1457,6 @@
    ],
    "viewersM": 2.26,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-beverly-hills/5893707088515488112/seasons/2/episodes/adriennes-fashion-show-episode-13/189904e4-6476-345a-8175-721077b7c811",
-   "recap": "https://www.realitytea.com/2011/11/29/real-housewives-of-beverly-hills-recap-walk-a-mile-in-adriennes-shoes-taylor-wants-a-clean-slate/",
    "hook": "A runway in the garden, and one person to avoid.",
    "trivia": {
     "q": "Where is Adrienne's fashion show?",
@@ -1458,6 +1466,11 @@
      "In her backyard"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "Adrienne's fashion show was in her own backyard, and it was the first time that anybody saw her shoes for Charles Jourdan.",
+    "url": "https://www.realitytea.com/2011/11/29/real-housewives-of-beverly-hills-recap-walk-a-mile-in-adriennes-shoes-taylor-wants-a-clean-slate/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1533,7 +1546,8 @@
      "Taylor"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's the white party, and Kyle's at her own front door asking two of her guests to leave. Camille had talked about Taylor's marriage, and Russell sent her an email about it. If he comes in, she'll have to call her lawyer. Taylor says that she's never read the email. Adrienne asks Russell to explain it to her, and Kyle's husband says that nobody wants to be sued. Kyle runs after their car in her long white dress to say sorry. Taylor isn't having it. In the backyard everybody's still dancing."
   },
   {
    "id": "rhobh-s02e17",
@@ -1639,6 +1653,11 @@
      "text": "The most-watched episode the show has ever had: 3.02 million viewers.",
      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills",
      "by": "Wikipedia"
+    },
+    {
+     "text": "Lisa's new house is 10,000 square feet. She calls that downsizing.",
+     "url": "https://www.realitytea.com/2012/01/24/real-housewives-of-beverly-hills-recap-love-light-and-inappropriate-cocktail-parties/",
+     "by": "Reality Tea"
     }
    ],
    "hook": "A fairy-tale wedding, and a story that isn't one.",
@@ -1650,7 +1669,8 @@
      "Adrienne"
     ],
     "c": 0
-   }
+   },
+   "drama": "Pandora has been married, and Kyle has them all over for cocktails to finish the season. Kim says that she'll come. Lisa has photos of the wedding, and Camille has photos of her new boyfriend. Taylor says that she fights with these women because they're her family. By the end there's only one empty chair. Kyle says that she loves her sister, and that every time she tries to help it goes wrong. The card at the end says that Kim has been to rehab, and that she's finished it."
   },
   {
    "id": "rhobh-s02e21",
@@ -1711,7 +1731,8 @@
      "Camille"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kim's here for the last part, holding on to her bag. She doesn't want to talk about the fight in the limo. She wants to talk about being an alcoholic, and she does. Kyle says that she spent the whole season afraid that somebody would find out. Kim says that there were things she did that made Kyle angry, and that she couldn't remember them the next day. Kyle remembered all of them. This time Kim chose to go, says Kyle, and she'd never seen her leave for treatment happy before."
   },
   {
    "id": "rhobh-s02e24",
@@ -1883,7 +1904,8 @@
      "Yolanda"
     ],
     "c": 1
-   }
+   },
+   "drama": "Adrienne and Paul have come to a party that Brandi's also at, and they've come to talk about what she said. Brandi swears on her children that it's true. Adrienne asks who's looking after them. Now it's about who's the worse mother, and Kyle wants everybody out before something gets thrown. On the way to the car Adrienne and Paul tell Kyle what they think of Brandi. Taylor, who isn't in this one, has her head in her hands."
   },
   {
    "id": "rhobh-s03e07",
@@ -1936,7 +1958,8 @@
      "Vanderpump Rules"
     ],
     "c": 2
-   }
+   },
+   "drama": "Scheana works for Lisa, and she once dated Brandi's husband. Lisa has got them to sit down at a table together. Scheana says that she didn't know he was married. She goes on to say how much she loved him, and cries, and Brandi watches her do it. \"Look at where you are,\" says Brandi. \"I win.\" Then she goes. Scheana tells Lisa that it went well. A second camera crew was waiting: the first episode of Vanderpump Rules starts with this."
   },
   {
    "id": "rhobh-s03e09",
@@ -2146,7 +2169,8 @@
      "The Eiffel Tower"
     ],
     "c": 2
-   }
+   },
+   "drama": "They're up the Eiffel Tower. Kyle takes Lisa to one side to ask what's happened to them. Lisa says that Kyle said some things that hurt, and that she'd like to hear her admit it. Kyle says that Lisa has chosen Brandi over her. On the other side Brandi and Kim are talking about being single, and Kim says that Brandi doesn't judge her. That's going to be a different kind of problem for Kyle."
   },
   {
    "id": "rhobh-s03e17",
@@ -2349,7 +2373,8 @@
      "A rumor"
     ],
     "c": 0
-   }
+   },
+   "drama": "Lisa's on Dancing With the Stars, and in the middle of a rehearsal she faints. Kim and Kyle are watching it in Kyle's movie room. \"She faked it!\" says Kyle, and they act it out for each other, several times. Kim says that you can tell, because Lisa isn't an actress. At home Kim has hired somebody to train her dog, and it's bitten them."
   },
   {
    "id": "rhobh-s04e03",
@@ -2370,7 +2395,8 @@
      "Witchcraft"
     ],
     "c": 2
-   }
+   },
+   "drama": "Dinner's at Carlton's. Kyle asked her once if she was Catholic and hasn't been forgiven. Brandi calls her something far worse, and Carlton laughs. Lisa tells Brandi off for it, and Yolanda says that it's just Brandi being Brandi. Then Brandi asks Kyle about a story in the tabloids that says her husband has cheated. Lisa tells her to ignore it. \"Where there's smoke, there's often fire,\" says Yolanda."
   },
   {
    "id": "rhobh-s04e04",
@@ -3114,7 +3140,8 @@
      "Poker"
     ],
     "c": 2
-   }
+   },
+   "drama": "Eileen has invited them all for poker. Brandi wins, and makes a speech. Kim isn't well, and tells Kyle in the bathroom that she's taken one of her ex-husband's pain pills. Kyle follows her outside and tries to get her to eat some pizza. Brandi gets in between them. Kyle takes hold of her, and Brandi pushes Kyle back, and the pizza's on the ground. In Mexico, Lisa's watching her dog on the beach."
   },
   {
    "id": "rhobh-s05e11",
@@ -3281,7 +3308,8 @@
      "Lisa Vanderpump"
     ],
     "c": 2
-   }
+   },
+   "drama": "On the canal boat in Amsterdam Brandi has shut herself in the bathroom, and Kim gets her out. Lisa tells her to stop being so hard on herself. They're all getting off when Brandi asks Lisa for a kiss, and Lisa says no. They'd been joking about soap opera slaps. Brandi does a real one. \"That's not okay,\" says Lisa, with her hand on her cheek. Brandi tells her that she can hit her back. Lisa tells Kyle about it the next morning, over pancakes."
   },
   {
    "id": "rhobh-s05e18",
@@ -3589,7 +3617,8 @@
      "Lady E"
     ],
     "c": 1
-   }
+   },
+   "drama": "They're in the Hamptons, and Bethenny from New York has come by. Erika teaches her how to dance, and Bethenny's shorts split. Lisa Rinna has told Eileen that she ought to be honest with Lisa Vanderpump about a conversation that she didn't like. So Eileen tries. All that she wanted was a sorry. Lisa says that Eileen should have said something at the time, and she manages to compare her to Brandi. Eileen comes out of it feeling worse than she did when she went in."
   },
   {
    "id": "rhobh-s06e08",
@@ -3646,7 +3675,8 @@
      "A sex shop"
     ],
     "c": 2
-   }
+   },
+   "drama": "At dinner Kyle asks Lisa what people have been saying about Yolanda's illness, and won't drop it. Lisa says that she'll come over there. Erika changes the subject to Playboy, and that's how they get to Faye, who gets up. Kathryn has waited 20 years to talk to her about something that she wrote in a book. She hasn't read it. \"Does it make you feel better?\" asks Faye, who won't discuss it. Then she tells Kathryn how pretty she looks."
   },
   {
    "id": "rhobh-s06e10",
@@ -4121,7 +4151,8 @@
      "A song"
     ],
     "c": 1
-   }
+   },
+   "drama": "Erika sat down next to PK in a short dress, and he looked. Dorit has given her some underwear, as a joke, and Erika isn't laughing. If he saw something, he could have said so, or moved. The others are waiting for an escape room to open. Afterward they go to eat, and Dorit brings it up again. She'd be happy to talk about it privately, she says. Erika thinks that he never saw anything at all, and that the two of them just want her to look bad."
   },
   {
    "id": "rhobh-s07e05",
@@ -4176,7 +4207,8 @@
      "Kyle"
     ],
     "c": 2
-   }
+   },
+   "drama": "It's game night at Kyle's, and Kim's here, and so is Lisa Rinna. They've never got past Amsterdam. Kim says that Lisa has never really said sorry. Lisa brings up the arrests, and then feels bad about it. She stands up as if she's going to go home. Instead she says sorry to Kim for hurting her. Kim doesn't say it back. She'd only wanted to hear it."
   },
   {
    "id": "rhobh-s07e07",
@@ -4236,7 +4268,8 @@
      "A smoothie"
     ],
     "c": 2
-   }
+   },
+   "drama": "Dorit's giving PK a birthday party, in a dress that matches the curtains. Behind the curtains is Boy George. Kim can't believe it, and gets a photo. For a while there isn't a fight. Then Eden goes home, and Kim tells Kyle that Eden has been looking into her. In a corner Dorit starts on a story about a bag of pills that Lisa Rinna carries around in her purse. Lisa Vanderpump says that most of Beverly Hills has a bag of vitamins."
   },
   {
    "id": "rhobh-s07e09",
@@ -4740,7 +4773,8 @@
      "A wine glass"
     ],
     "c": 2
-   }
+   },
+   "drama": "Dorit was an hour late to meet Teddi, and she'd been unhappy about being given her drink in the wrong glass. Teddi mentioned it to people. Now they're face to face, and Dorit says that it isn't true. Teddi says that she doesn't care about the glass. She cares about how Dorit behaved. Dorit points at her and calls her a psycho. Teddi says that they could just leave it there. Dorit says that if she carries on like this, she won't."
   },
   {
    "id": "rhobh-s08e08",
@@ -4881,7 +4915,8 @@
      "Teddi"
     ],
     "c": 0
-   }
+   },
+   "drama": "They're all giving each other presents, and Camille has one for Dorit. It's a ball gag. Everybody laughs except for Dorit. Erika remembers being told to lighten up about some underwear. PK whispers to Dorit to let it go. Then Lisa says some more lovely things about Teddi, and Dorit stands up and says that she's celebrated enough. Lisa goes after her to ask what on earth's the matter."
   },
   {
    "id": "rhobh-s08e13",
@@ -5108,7 +5143,6 @@
    "places": [],
    "viewersM": 1.63,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-beverly-hills/5893707088515488112/seasons/9/episodes/lucy-lucy-apple-juicy-episode-1/f8803685-44aa-3cc0-8b61-fceb7fd5e88f",
-   "recap": "https://www.realitytea.com/2019/02/13/real-housewives-of-beverly-hills-season-9-premiere-recap/",
    "hook": "A film star joins, and there's a story going around about a dog.",
    "trivia": {
     "q": "Who introduces Denise to the group?",
@@ -5118,7 +5152,13 @@
      "Kyle"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "Teddi and Dorit had to be civil at the pool party: their sons are friends.",
+    "url": "https://www.realitytea.com/2019/02/13/real-housewives-of-beverly-hills-season-9-premiere-recap/",
+    "by": "Reality Tea"
+   },
+   "drama": "Everybody at Kyle's pool party knows about the dog, and nobody's going to say so. Dorit adopted one from Lisa's rescue, and it ended up at a shelter. Teddi and Dorit have to stand next to each other, because their little boys want to play. Dorit's waiting for her to mention it, and Teddi doesn't. Denise Richards is new, and gets a joke about winning, and laughs. Ken's asleep in an armchair."
   },
   {
    "id": "rhobh-s09e02",
@@ -5438,7 +5478,8 @@
      "By helicopter"
     ],
     "c": 0
-   }
+   },
+   "drama": "They've rented RVs and gone camping without Lisa, and all they've talked about is Lisa. Around the fire Dorit and Kyle agree to put it behind them. Somebody works out that if Lisa isn't coming back, Lisa Rinna's the one in charge now. In the morning Erika has pumpkin pie with cheese from a can. Camille and Teddi aren't speaking, which Teddi would like to go on for good."
   },
   {
    "id": "rhobh-s09e14",
@@ -5492,7 +5533,8 @@
      "An oath"
     ],
     "c": 1
-   }
+   },
+   "drama": "Camille's getting married in Hawaii. Kyle's dress came just in time and it doesn't fit, so there's a shoelace holding the back together. Her husband isn't quite sure whose wedding it is. Then Camille comes down the aisle with her father, and nobody has a bad word to say. She can't get over having a husband with a nine-to-five. Lisa Rinna says that weddings are when people make up. Somebody's missing, and they all know who."
   },
   {
    "id": "rhobh-s09e16",
@@ -5513,7 +5555,8 @@
      "Kim"
     ],
     "c": 0
-   }
+   },
+   "drama": "Years ago Lisa Rinna gave Kim a present for her grandson, and Kim gave it back on television. Now Kim's at a Halloween party and won't let it go. \"Who cares about some fuzzy f*cking bunny?\" says Denise. So Kim goes and finds Lisa, without Kyle, and they sit on the porch. Lisa says that it was the most hurtful thing that's ever happened to her on the show. Kim hadn't known that she meant it. There's a ghost hanging over their heads the whole time."
   },
   {
    "id": "rhobh-s09e17",
@@ -5593,7 +5636,8 @@
      "Erika and Dorit"
     ],
     "c": 0
-   }
+   },
+   "drama": "Teddi has had a lot to drink, and Kyle has had some too, and everybody else has gone to bed. They wake Dorit up. Teddi has found some potato chips. She walks in on Lisa Rinna, who's in the bath, to say that she's lost Kyle. Kyle gets her upstairs and takes the chips away, and puts her to bed, and she gets out, and she puts her to bed again. Down the hall Erika's still wondering why those two don't like her."
   },
   {
    "id": "rhobh-s09e20",
@@ -5940,7 +5984,8 @@
      "Her kids"
     ],
     "c": 2
-   }
+   },
+   "drama": "At Kyle's barbecue the others bring up something that Denise said in front of all their children, and Denise has heard enough about it. She tells Aaron that they're going. All the way to the car she's telling him not to speak, because they're on camera. Kyle and Dorit come after them. Nobody's allowed to leave Kyle's parties upset, says Kyle. Garcelle has been watching Lisa Rinna, who's supposed to be Denise's oldest friend here."
   },
   {
    "id": "rhobh-s10e09",
@@ -6019,7 +6064,8 @@
      "Camille"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kim has come to Kyle's, and Brandi's outside in the car. She comes in, and she's shaking. Denise has been talking about all of them, she says, and she tells them what was said. Then she cries. She says that she and Denise slept together, that she'd thought Aaron knew, and that he didn't. She'd never want to be that person. Denise says that none of it happened. Kyle says that Brandi can be a lot of things, but she's never known her to lie. The next day Teddi tells Lisa Rinna. They're all about to go to Rome."
   },
   {
    "id": "rhobh-s10e12",
@@ -6139,7 +6185,8 @@
      "20 years"
     ],
     "c": 2
-   }
+   },
+   "drama": "Denise and Lisa Rinna have been friends for 20 years, and they meet to see if they still are. Denise says that she hasn't spoken to Brandi since it came out. Lisa asks about the letter from the lawyers, the one telling them not to show it. Denise says that Lisa's playing dirty. \"You're so angry,\" says Lisa. Neither gives an inch. Then it's New York, and Erika's in Chicago on Broadway. They only just got it filmed before everything closed."
   },
   {
    "id": "rhobh-s10e17",
@@ -6263,7 +6310,8 @@
      "Two Truths and a Lie"
     ],
     "c": 2
-   }
+   },
+   "drama": "Garcelle asks Lisa Rinna if she can trust her, after what happened to Denise. Lisa says that she can't promise. They agree to go on from there anyway. Kyle's still working out why something that she said last year landed the way it did. Crystal starts to tell her and Sutton about stereotypes. Sutton cuts in: she'd rather not talk about that. Crystal says that it's easy for her to say. \"Are you one of those people that doesn't see color?\" she asks."
   },
   {
    "id": "rhobh-s11e03",
@@ -6316,7 +6364,8 @@
      "Kathy's"
     ],
     "c": 1
-   }
+   },
+   "drama": "Crystal disappeared before dinner, and she comes back late to say why. The night before, Sutton walked into her room to give back a coat, and Crystal had nothing on. It was what Sutton said about it that bothered her. She cries, and says that she felt violated. Sutton doesn't follow it at all. Kyle wonders why it took a day. Then it's four days later, election day, and Kyle, Dorit and Lisa all get the same text. Erika's divorcing Tom."
   },
   {
    "id": "rhobh-s11e05",
@@ -6433,7 +6482,8 @@
      "Crystal"
     ],
     "c": 1
-   }
+   },
+   "drama": "Erika comes to see Kyle and starts to cry before she's through the door. She says that she can't tell the real story yet, and that she never saw this coming. She hasn't spoken to Tom since the day that she left. She'd try to hug him, she says, and he wouldn't hug her back. The more people came to see her, the less he liked it. She's finding out who her friends are. Kyle says that she's one of them."
   },
   {
    "id": "rhobh-s11e10",
@@ -6489,7 +6539,8 @@
      "Kyle"
     ],
     "c": 0
-   }
+   },
+   "drama": "Erika tells Garcelle and Crystal that Tom calls her every day. He leaves messages to say that he loves her, and her lawyers have told her not to pick up. A bit later, by the pool, Garcelle says it to everybody. Erika feels betrayed. \"Have your f*cking moment,\" she tells her. Garcelle had no idea that it was a secret, and Crystal says that she never heard Erika ask. Erika can't stop crying, and nobody knows what to do."
   },
   {
    "id": "rhobh-s11e12",
@@ -6828,7 +6879,8 @@
      "Erika"
     ],
     "c": 1
-   }
+   },
+   "drama": "Men broke into Dorit's house while she was asleep, and her children were in the next room. She tells it at Kyle's the next day. She'd begged them not to hurt the children, she says, and she thought that was it. The children never woke up. Then a dog barks outside, and she can't breathe. It's only Garcelle arriving. Sutton has come over as well, and has a problem of her own, about a designer who's stuck at customs. It isn't the day for it."
   },
   {
    "id": "rhobh-s12e02",
@@ -7395,7 +7447,6 @@
     ],
     "url": "https://www.tvmaze.com/episodes/2669201/watch-what-happens-live-20x176-kyle-richards-teddi-mellencamp"
    },
-   "recap": "https://www.realitytea.com/2023/10/26/real-housewives-of-beverly-hills-season-13-episode-1-recap-the-eaglewoman-has-landed/",
    "hook": "Kyle's up early, working out. Everyone's noticed.",
    "trivia": {
     "q": "What is new about Kyle this season?",
@@ -7405,7 +7456,13 @@
      "Her job at a bank"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Kyle's tattoos, by the first episode: five. The number that her husband knew about: three.",
+    "url": "https://www.realitytea.com/2023/10/26/real-housewives-of-beverly-hills-season-13-episode-1-recap-the-eaglewoman-has-landed/",
+    "by": "Reality Tea"
+   },
+   "drama": "Mauricio notices that his wife has a tattoo on her ankle. It turns out to be her fifth, and he only knew about three. \"Well, maybe you should be looking at my body closer,\" says Kyle. He tells her that five's enough. \"You don't have a choice,\" she says. \"I'm at a point in my life I don't have to explain anything to anybody anymore. Including you.\" Dorit and PK are in therapy, and Garcelle's boys tell her that she's away too much. It's going to be a long season for marriages."
   },
   {
    "id": "rhobh-s13e02",
@@ -7586,7 +7643,8 @@
      "Pharmacist"
     ],
     "c": 1
-   }
+   },
+   "drama": "Sutton asks Kyle, in front of everybody, if she's allowed to have a cocktail. Kyle says that she never meant that Sutton has a problem with drinking. She meant one odd night. They both say sorry, and that takes a while. Then Annemarie, who's new and works in hospitals, would like to go through Sutton's medical history. What does she take, and should she be drinking with it? Why isn't she having her throat looked at? \"Why am I having a doctor's appointment right now?\" asks Sutton."
   },
   {
    "id": "rhobh-s13e09",
@@ -7810,7 +7868,8 @@
      "Garcelle's film"
     ],
     "c": 0
-   }
+   },
+   "drama": "It has been in the papers, so Kyle and Mauricio sit their four girls down in the living room. They haven't talked about divorce, says Kyle. They need a bit of space, and they're finding it in the same house. \"We're a very strong family, and we always will be,\" she tells them. On her own she says that there's a big chance that they won't end up together. Something happened that made her lose her trust, and she couldn't get it back. When they tell her that filming's done, she sobs. \"It's over.\""
   },
   {
    "id": "rhobh-s13e18",
@@ -7904,7 +7963,15 @@
      "Surrealism"
     ],
     "c": 2
-   }
+   },
+   "more": [
+    {
+     "text": "Boz's name isn't Boss, and Kathy knew that.",
+     "url": "https://www.realitytea.com/2024/11/19/real-housewives-of-beverly-hills-rhobh-season-14-episode-1-recap-grace-time-is-over/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Kathy arrives in mint green with a crown on, meets Boz, and calls her \"Boss.\" \"No, it's Boz,\" says Boz. \"No, it's Boss,\" says Kathy. It's a compliment. Then Kathy's too hot, and Kyle has to help her take her hair out at the table. After that Kyle would like a word with Dorit, and she gets several. Kyle said on television that Dorit had exaggerated how close they were. \"What's happened to you?\" asks Kyle. \"I'm not going to put up with your sh*t anymore,\" says Dorit."
   },
   {
    "id": "rhobh-s14e02",
@@ -8217,7 +8284,15 @@
      "PK's"
     ],
     "c": 1
-   }
+   },
+   "more": [
+    {
+     "text": "The potato at that dinner starts at $250. The one with everything on it is $1,000.",
+     "url": "https://www.realitytea.com/2025/02/25/real-housewives-of-beverly-hills-rhobh-season-14-episode-13-recap-caviar-catastrophe/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Dorit and Sutton agree that they'd like to be nowhere near each other, and Kyle thinks that they should talk. There's a potato on the menu for $1,000. Then somebody's phone goes. There are photos of Mauricio kissing another woman at an airport in Greece. Sutton has been to that airport, and says that photographers don't just hang around there. Erika calls Kyle to ask if she'd known. \"Not at all,\" says Kyle. A minute later she's making excuses for him."
   },
   {
    "id": "rhobh-s14e14",
@@ -8272,7 +8347,8 @@
      "Barbados"
     ],
     "c": 1
-   }
+   },
+   "drama": "Kyle has it out with Mauricio about the photos, and it's very calm. They're separated, she says, and they can both do what they want. To the camera she says that this makes it permanent. Then it's Saint Lucia, with a steel band on the balcony. Boz has planned everything, down to the rooms. Dorit and Erika get the big house for their birthdays. Sutton has to share a bed with Jennifer Tilly. By the next day there's a boat, and Sutton's on it with both of them."
   },
   {
    "id": "rhobh-s14e16",
@@ -8414,7 +8490,8 @@
      "Law Roach"
     ],
     "c": 0
-   }
+   },
+   "drama": "Garcelle has left, and Sutton says that it's a friendship she thought she'd have for good. Rachel Zoe's new, and says what she thinks. She's getting divorced, and she's in favor of it. Somebody tried to set her up with Kyle's husband, she says, in Aspen. Dorit hasn't told her children that she's filed. She blames Mauricio for giving PK ideas. Erika says that Mauricio's in kindergarten soccer and that PK is winning the Premier League. \"Does anyone else want to have a hot girl summer?\" asks Rachel."
   },
   {
    "id": "rhobh-s15e02",
@@ -8604,7 +8681,8 @@
      "Erika's"
     ],
     "c": 2
-   }
+   },
+   "drama": "Kyle and Amanda go for a hike and talk about Dorit. If Boz says a thing to Dorit it's fine, says Kyle, and if she says it there's a fight. Dorit's at lunch with Rachel and Sutton, talking about Kyle. She tells Sutton that she'd have liked some backup, since Sutton's the one who told her about Amanda. Rachel would like to know who Amanda really is. \"I have protected Kyle for years,\" says Dorit. She doesn't say what from."
   },
   {
    "id": "rhobh-s15e09",
@@ -8651,7 +8729,8 @@
      "Lisa Rinna"
     ],
     "c": 0
-   }
+   },
+   "drama": "Amanda tells Erika about the church that she joined when she was young. It told people who to date and who to be friends with, and one Halloween she got in her car and left. That night Erika and Sutton have dinner with Denise, who's getting divorced. She tells them that she was hurt, more than once. Aaron has said publicly that it isn't true. Erika says that she's sorry, and then she says that it's happened to her as well, lately, with somebody that she won't name. Neither of them had known."
   },
   {
    "id": "rhobh-s15e11",
@@ -8822,7 +8901,8 @@
      "A baby shower"
     ],
     "c": 0
-   }
+   },
+   "drama": "Erika has a trial coming up, and Dorit says that nobody told her. It's all over the news, says Kyle. Dorit says that that's how she knows. \"Do you have to leave now?\" asks Erika. \"Oh, hell, yes,\" says Dorit. Since the separation she doesn't stay for things like this. Kathy goes out to bring her back, and Dorit lights a cigarette and keeps walking. Erika's crying at the table. She doesn't make friends easily, she says, and she'd thought that she had one."
   },
   {
    "id": "rhobh-s15e17",
@@ -8871,7 +8951,15 @@
      "She's retiring"
     ],
     "c": 0
-   }
+   },
+   "more": [
+    {
+     "text": "Kyle and Mauricio walked Alexia down the aisle together.",
+     "url": "https://www.realitytea.com/2026/04/16/real-housewives-of-beverly-hills-rhobh-season-15-episode-18-finale-recap-closing-chapters/",
+     "by": "Reality Tea"
+    }
+   ],
+   "drama": "Sutton would like to clear something up: Dorit said at Rachel's party that she'd hate her forever. It was a joke, says Dorit, and she's sorry. She doesn't sound it, says Sutton. \"Your nine lives are done,\" says Dorit, and has a word about her outfit on the way out. Then it's Alexia's wedding, and Kyle and Mauricio both walk her down the aisle. The cards say that Dorit was a guest, and that she and Kyle haven't spoken since."
   },
   {
    "id": "rhobh-s15e19",
