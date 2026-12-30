@@ -398,7 +398,7 @@ function rewatchSeason(o, R, S, i) {
   return page.fill(tpl("rewatch-season.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}season-${S.season}/`, `${R.abbr} Season ${S.season} Rewatch: Every Episode (${S.year})`,
     `Every episode of ${R.show} Season ${S.season} (${S.aired}): what happens, trivia, the WWHL guests that night, viewers and a Peacock link, with a spoiler shield.`), {
     s: S.season, aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), cast: tx(S.cast.join(", ")), friends: S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : "",
-    trips: S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "", rows: mine.map(row).join(""), fix: rwFix(R, S.season), nav,
+    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small></li>`).join("")}</ul></details>` : ""), rows: mine.map(row).join(""), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }

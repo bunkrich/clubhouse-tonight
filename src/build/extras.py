@@ -408,7 +408,8 @@ OUTLETS = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas 
            "gulfnews.com": "Gulf News", "www.khaleejtimes.com": "Khaleej Times", "www.timeoutdubai.com": "Time Out Dubai",
            "www.washingtoncitypaper.com": "Washington City Paper", "www.deseret.com": "Deseret News", "www.saltlakemagazine.com": "Salt Lake Magazine",
            "www.atlantamagazine.com": "Atlanta Magazine", "www.ocweekly.com": "OC Weekly", "www.newportri.com": "Newport Daily News",
-           "www.peacocktv.com": "Peacock"}
+           "www.peacocktv.com": "Peacock", "voices.washingtonpost.com": "Washington Post", "live.washingtonpost.com": "Washington Post",
+           "wmagazine.com": "W Magazine", "www.nbcnews.com": "NBC News", "www.cbsnews.com": "CBS News", "real-housewives.fandom.com": "Real Housewives Wiki"}
 
 
 def outlet(url):

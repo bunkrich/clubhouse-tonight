@@ -549,3 +549,9 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .rwic{height:100%}
 .rwic .badge{margin-bottom:6px}
 .rwic .rwbar{display:block;margin-top:10px}
+.rwtg{margin-top:10px;border-top:1px solid var(--line)}
+.rwtg summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:650;font-size:15px;cursor:pointer;list-style:none}
+.rwtg summary::-webkit-details-marker{display:none}
+.rwtg .chev{width:18px;height:18px;transition:transform .2s var(--ease)}.rwtg[open] .chev{transform:rotate(180deg)}
+.rwtg li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.rwtg small{display:block;font-size:13px;color:var(--mute)}

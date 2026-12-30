@@ -1,0 +1,941 @@
+{
+ "about": "Hand-owned: the D.C. rewatch guide (/extras/rewatch/rhodc/). Notes, picks, hooks and trivia are our own words from each episode's TVmaze summary and the sources named here. Titles and air dates come from episodes/rhodc.json (TVmaze). Viewers: Wikipedia, where published. Places: towns and public venues only, never a home.",
+ "franchise": "rhodc",
+ "checked": "2026-12-30",
+ "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112",
+ "tvmaze": "https://www.tvmaze.com/shows/15368/the-real-housewives-of-dc",
+ "wiki": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_D.C.",
+ "lede": "One season, five women and the only Housewives finale that Congress held a hearing about.",
+ "card": "One season, a grape stomp and the White House gate-crashers.",
+ "globe": [
+  -77.5,
+  38.5,
+  4
+ ],
+ "city": "D.C.",
+ "airedFix": [],
+ "seasons": [
+  {
+   "season": 1,
+   "aired": "Aug 5 to Oct 21, 2010",
+   "cast": [
+    "Mary Schmidt Amons",
+    "Lynda Erkiletian",
+    "Cat Ommanney",
+    "Stacie Scott Turner",
+    "Michaele Salahi"
+   ],
+   "new": [],
+   "friends": [
+    "Paul Wharton (guest)"
+   ],
+   "trips": "Paris (E3). Also Oasis Winery in Hume, Virginia (E4 to E5).",
+   "badge": "On the List",
+   "taglines": [
+    [
+     "Mary Schmidt Amons",
+     "I don't make money, I spend money."
+    ],
+    [
+     "Lynda Erkiletian",
+     "I give people enough rope to hang themselves, and the smart people don't."
+    ],
+    [
+     "Stacie Scott Turner",
+     "D.C. is my town, and I thrive in it."
+    ],
+    [
+     "Cat Ommanney",
+     "I'm here for a good time, not a long time."
+    ],
+    [
+     "Michaele Salahi",
+     "People have a hard time saying no to me, and that's just been my blessing."
+    ]
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "id": "rhodc-s01e01",
+   "note": "Michaele's polo event sorts the group fast: Lynda skips it, Mary frets over her birthday list, and Cat learns at Stacie's table that D.C. has rules.",
+   "key": true,
+   "places": [],
+   "viewersM": 1.62,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/welcome-to-the-district-episode-1/a5375bcf-e42a-3e39-81ae-a2748403f1dc",
+   "fact": {
+    "text": "The titles were filmed when the show was still called Inside Washington, before Bravo made it a Housewives city. That's why nobody holds a prop.",
+    "url": "https://real-housewives.fandom.com/wiki/The_Real_Housewives_of_D.C.",
+    "by": "Real Housewives Wiki"
+   },
+   "with": [
+    "Edwina Rogers, Republican lobbyist"
+   ],
+   "hook": "A polo match, a birthday list and a dinner party: who gets invited is the whole game.",
+   "trivia": {
+    "q": "What sport is Michaele's big society event built around?",
+    "a": [
+     "Tennis",
+     "Polo",
+     "Golf"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodc-s01e02",
+   "note": "Lolly moves back in with Mary, Stacie's family soul food dinner gets spoiled by a guest, and Lynda confronts Michaele.",
+   "key": false,
+   "places": [],
+   "viewersM": 1.39,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/disloyal-to-the-party-episode-2/f3148539-a24a-357e-8961-168ff923be0e",
+   "recap": "http://voices.washingtonpost.com/reliable-source/2010/08/whose_house_is_that_dc_housewi.html",
+   "hook": "Stacie cooks the food she grew up with. Not every guest brings manners.",
+   "trivia": {
+    "q": "Whose adult daughter, Lolly, moves back home?",
+    "a": [
+     "Mary's",
+     "Stacie's",
+     "Lynda's"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodc-s01e03",
+   "note": "The Salahis tag along on Stacie and Jason's Paris trip and the couples click. Back home, Cat hits a snag with her book cover and Mary's fashion dinner sours.",
+   "key": false,
+   "places": [
+    "paris"
+   ],
+   "viewersM": 1.37,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/foreign-relations-episode-3/dd5f7531-025c-3e12-bb5a-1ceba5d95d11",
+   "fact": {
+    "text": "The celebrity hairstylist is Ted Gibson, and his Chevy Chase salon was one of the show's regular filming spots.",
+    "url": "https://wmagazine.com/story/stars-reality-tv-and-otherwise",
+    "by": "W Magazine"
+   },
+   "hook": "Two couples in Paris, and a dinner back home where old drama gets a seat.",
+   "trivia": {
+    "q": "Which city do the Salahis join Stacie and her husband in?",
+    "a": [
+     "Rome",
+     "Paris",
+     "London"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodc-s01e04",
+   "note": "Lynda trades her Georgetown condo for a suburban mansion, Cat starts doubting the Salahis' story, and Michaele invites everyone to stomp grapes.",
+   "key": true,
+   "places": [
+    "oasis",
+    "ritz"
+   ],
+   "viewersM": 1.42,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/the-grape-stomp-of-wrath-episode-4/47f8dbdb-ad05-3b5d-b712-bb348050e64f",
+   "fact": {
+    "text": "The Post's nightlife column tracked the bar scenes to Fahrenheit and Degrees at the Ritz-Carlton Georgetown, places anyone could walk into.",
+    "url": "http://voices.washingtonpost.com/goingoutgurus/2010/08/housewives_nightlife_ep_4_good.html",
+    "by": "Washington Post"
+   },
+   "recap": "http://voices.washingtonpost.com/reliable-source/2010/08/time-travel_and_old_news_dc_ho.html",
+   "hook": "Michaele wants a fresh start with the group. It involves bare feet and a barrel.",
+   "trivia": {
+    "q": "What peace offering does Michaele host at the winery?",
+    "a": [
+     "A wine auction",
+     "A grape stomp",
+     "A polo match"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodc-s01e05",
+   "note": "The winery day turns when the Salahis make accusations about Mary's daughter. Then Edwina Rogers throws a party and Cat stirs it up.",
+   "key": false,
+   "places": [
+    "oasis"
+   ],
+   "viewersM": 1.23,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/special-interests-episode-5/565ca810-bce5-3b22-a047-e06e97b74e82",
+   "wwhl": {
+    "guests": "Teresa Giudice, Staci Scott",
+    "cast": [
+     "Stacie Scott Turner"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246056/watch-what-happens-live-3x01-teresa-giudice-staci-scott"
+   },
+   "hook": "A quiet day among the vines, and one accusation that ends it.",
+   "trivia": {
+    "q": "Who do Michaele and Tareq make accusations about at the vineyard?",
+    "a": [
+     "Lynda's boyfriend",
+     "Cat's husband",
+     "Mary's daughter"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodc-s01e06",
+   "note": "Stacie helps Michaele house-hunt while searching for her own birth father. Cat grieves a friend alone, and Tareq's family fight wears on Michaele.",
+   "key": false,
+   "places": [],
+   "viewersM": 1.27,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/securing-homeland-episode-6/6c6a0100-656f-32a9-ba39-368604f2522d",
+   "wwhl": {
+    "guests": "Cat Ommanney, Ramona Singer",
+    "cast": [
+     "Cat Ommanney"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246057/watch-what-happens-live-3x02-cat-ommanney-ramona-singer"
+   },
+   "fact": {
+    "text": "Episode 5 ends with Edwina Rogers leaving her own party in an ambulance. The Post noticed that this one barely mentions it again.",
+    "url": "http://voices.washingtonpost.com/reliable-source/2010/09/for_better_or_for_worse_dc_hou.html",
+    "by": "Washington Post"
+   },
+   "hook": "One woman wants a new house. Another is looking for her father.",
+   "trivia": {
+    "q": "Who is Stacie searching for all season?",
+    "a": [
+     "Her old boss",
+     "Her birth father",
+     "Her sister"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodc-s01e07",
+   "note": "Cat finishes her memoir and reads the racy parts to the group. The Salahis chase a book deal too, and a night out leaves Cat in tears.",
+   "key": true,
+   "places": [],
+   "viewersM": 1.31,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/perception-gap-episode-7/6d32c50c-e4b5-364d-ae98-976bf9eec919",
+   "wwhl": {
+    "guests": "Mary Amons, Jeff Lewis",
+    "cast": [
+     "Mary Schmidt Amons"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246058/watch-what-happens-live-3x03-mary-amons-jeff-lewis"
+   },
+   "recap": "https://www.washingtonpost.com/express/wp/2010/09/24/real-housewives-dc-episode-seven-recap-salahi/",
+   "with": [
+    "Erika Martin Hughes, Stacie's friend"
+   ],
+   "hook": "Cat's book is done, and she's ready to read some of it out loud.",
+   "trivia": {
+    "q": "Who else tries to get a book deal after Cat finishes hers?",
+    "a": [
+     "Mary",
+     "Lynda",
+     "The Salahis"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodc-s01e08",
+   "note": "Stacie finds a link to her roots at the Nigerian Embassy, Lynda guards her guest list, and Michaele gets dressed for the White House.",
+   "key": true,
+   "places": [
+    "nig",
+    "wh"
+   ],
+   "viewersM": 1.17,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/nation-building-episode-8/9686774c-3c09-352e-a836-123f5aa2d2c7",
+   "fact": {
+    "text": "Stacie's embassy contact met her at Sova, an espresso and wine bar, according to the Post's fact-check of the episode.",
+    "url": "http://voices.washingtonpost.com/reliable-source/2010/10/i_want_to_see_that_invitation.html",
+    "by": "Washington Post"
+   },
+   "recap": "https://www.washingtonpost.com/express/wp/2010/10/01/real-housewives-dc-episode-eight-recap-white-house-gatecrashers/",
+   "hook": "Stacie gets a lead, Lynda plans a show, and Michaele picks a very special outfit.",
+   "trivia": {
+    "q": "Which embassy gives Stacie a link to her roots?",
+    "a": [
+     "Nigeria",
+     "Ghana",
+     "Kenya"
+    ],
+    "c": 0
+   }
+  },
+  {
+   "id": "rhodc-s01e09",
+   "note": "The one everybody came for. The Salahis go to the State Dinner, the news breaks, and the other women have to answer for knowing them.",
+   "key": true,
+   "places": [
+    "wh",
+    "hay"
+   ],
+   "viewersM": 1.42,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/party-politics-episode-9/27d3ae8d-8402-37db-b7e9-bafed36ef6c4",
+   "wwhl": {
+    "guests": "NeNe Leakes, the Salahis",
+    "cast": [
+     "Michaele Salahi"
+    ],
+    "url": "https://www.tvmaze.com/episodes/246060/watch-what-happens-live-3x05-nene-leakes-the-salahis"
+   },
+   "fact": {
+    "text": "The show's cameras never went inside the White House. Bravo said the crew only filmed the couple getting ready for the dinner.",
+    "url": "https://www.nbcnews.com/id/wbna34165253",
+    "by": "NBC News"
+   },
+   "hook": "Michaele and Tareq have plans at the White House tonight.",
+   "trivia": {
+    "q": "Which White House event do the Salahis attend?",
+    "a": [
+     "An inaugural ball",
+     "A state dinner",
+     "The Easter Egg Roll"
+    ],
+    "c": 1
+   }
+  },
+  {
+   "id": "rhodc-s01e10",
+   "note": "Cat talks about her marriage ending, the group picks at Michaele's story, and Lynda won't share a stage with Tareq unless Ebong comes out too.",
+   "key": false,
+   "places": [],
+   "viewersM": 1.57,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/reunion-part-1-episode-10/67fcbfdc-3180-3bb8-9278-eec223cdef9b",
+   "fact": {
+    "text": "The Redskins cheerleaders' alumni group told the Post in 2009 that it had no record of Michaele ever being on the squad.",
+    "url": "https://www.washingtonpost.com/archive/style/2009/12/03/cheerleaders-get-fired-up-about-salahi/6b63a85b-6965-411a-8dbc-c038f183898c/",
+    "by": "Washington Post"
+   },
+   "hook": "Five women, two sofas and one husband waiting backstage.",
+   "trivia": {
+    "q": "Who does Lynda want on stage if Tareq comes out?",
+    "a": [
+     "Her lawyer",
+     "Paul Wharton",
+     "Ebong, her boyfriend"
+    ],
+    "c": 2
+   }
+  },
+  {
+   "id": "rhodc-s01e11",
+   "note": "The last hour D.C. ever got. Tareq joins the couch, Andy presses for answers about that night, and nobody leaves as friends.",
+   "key": true,
+   "places": [],
+   "viewersM": 1.67,
+   "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-d.c./7520810707648016112/seasons/1/episodes/reunion-part-2-episode-11/81c83a74-1082-34d0-88c5-5e065d789218",
+   "fact": {
+    "text": "Andy Cohen has said he wanted a second season, and that the \"stink\" the Salahis left on the show is why there wasn't one.",
+    "url": "https://real-housewives.fandom.com/wiki/The_Real_Housewives_of_D.C.",
+    "by": "Real Housewives Wiki"
+   },
+   "hook": "Tareq takes a seat, and Andy has questions.",
+   "trivia": {
+    "q": "How many seasons did D.C. run?",
+    "a": [
+     "One",
+     "Two",
+     "Three"
+    ],
+    "c": 0
+   }
+  }
+ ],
+ "places": [
+  {
+   "key": "dc",
+   "name": "Washington, D.C.",
+   "lat": 38.9072,
+   "lng": -77.0369,
+   "area": "home",
+   "note": "Home base, from Georgetown to the suburbs.",
+   "maps": "Washington, DC",
+   "home": true,
+   "left": true
+  },
+  {
+   "key": "wh",
+   "name": "Lafayette Square",
+   "lat": 38.8995,
+   "lng": -77.0365,
+   "area": "home",
+   "note": "The park facing the White House, and the closest public spot to the state dinner of November 24, 2009.",
+   "maps": "Lafayette Square, Washington, DC"
+  },
+  {
+   "key": "hay",
+   "name": "Hay-Adams hotel",
+   "lat": 38.9004,
+   "lng": -77.037,
+   "area": "home",
+   "note": "The hotel bar across Lafayette Square where the Salahis went after the state dinner.",
+   "maps": "The Hay-Adams, Washington, DC"
+  },
+  {
+   "key": "ritz",
+   "name": "Ritz-Carlton Georgetown",
+   "lat": 38.903,
+   "lng": -77.0626,
+   "area": "home",
+   "note": "Its restaurant and bar, Fahrenheit and Degrees, hosted a night out.",
+   "maps": "The Ritz-Carlton Georgetown, Washington, DC"
+  },
+  {
+   "key": "nig",
+   "name": "Embassy of Nigeria",
+   "lat": 38.943,
+   "lng": -77.066,
+   "area": "home",
+   "note": "Where Stacie follows a lead about her birth father's family.",
+   "maps": "Embassy of Nigeria, Washington, DC"
+  },
+  {
+   "key": "oasis",
+   "name": "Oasis Winery, Hume, Virginia",
+   "lat": 38.829,
+   "lng": -78.02,
+   "area": "region",
+   "note": "The Salahi family's winery in Fauquier County, home of the grape stomp.",
+   "maps": "Hume, Virginia"
+  },
+  {
+   "key": "paris",
+   "name": "Paris, France",
+   "lat": 48.8566,
+   "lng": 2.3522,
+   "area": "world",
+   "note": "Stacie and Jason's trip, which the Salahis join on short notice.",
+   "maps": "Paris, France"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Mary Schmidt Amons",
+   "roles": "m"
+  },
+  {
+   "name": "Lynda Erkiletian",
+   "roles": "m"
+  },
+  {
+   "name": "Cat Ommanney",
+   "roles": "m"
+  },
+  {
+   "name": "Stacie Scott Turner",
+   "roles": "m"
+  },
+  {
+   "name": "Michaele Salahi",
+   "roles": "m"
+  },
+  {
+   "name": "Paul Wharton",
+   "roles": "g"
+  },
+  {
+   "name": "Edwina Rogers",
+   "roles": "g"
+  },
+  {
+   "name": "Ted Gibson",
+   "roles": "g"
+  }
+ ],
+ "now": [
+  {
+   "name": "Michaele Salahi",
+   "years": "Season 1",
+   "text": "Now Michaele Schon: she left Tareq in 2011 and married Journey guitarist Neal Schon in 2013. In December 2026 Schon and bandmate Jonathan Cain ended a long feud, and Cain said it was their wives who got them talking.",
+   "source": {
+    "label": "Yahoo, Dec 2026",
+    "url": "https://www.yahoo.com/entertainment/music/articles/journey-neal-schon-jonathan-cain-222732414.html"
+   }
+  },
+  {
+   "name": "Mary Schmidt Amons",
+   "years": "Season 1",
+   "text": "Split from Rich, spent a few years in Texas, and is still close with Lynda and Cat. The three share a WhatsApp chat.",
+   "source": {
+    "label": "Bravo, May 13, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodc-season-1-cast-today"
+   }
+  },
+  {
+   "name": "Lynda Erkiletian",
+   "years": "Season 1",
+   "text": "Still in touch with Mary and Cat. She's the only one of the three Michaele hasn't blocked, though she doesn't think they're on good terms.",
+   "source": {
+    "label": "Bravo, May 13, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodc-season-1-cast-today"
+   }
+  },
+  {
+   "name": "Cat Ommanney",
+   "years": "Season 1",
+   "text": "Left Washington and lives in Spain.",
+   "source": {
+    "label": "Bravo, May 13, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodc-season-1-cast-today"
+   }
+  },
+  {
+   "name": "Stacie Scott Turner",
+   "years": "Season 1",
+   "text": "Keeps a private life and has closed her social media. She and Jason split in 2012. The group last heard from her at a pandemic-era dinner.",
+   "source": {
+    "label": "Bravo, May 13, 2024",
+    "url": "https://www.bravotv.com/the-daily-dish/rhodc-season-1-cast-today"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "lead": "It wasn't meant to be a Housewives show.",
+   "text": "It started filming under the working title Inside Washington. The opening titles were shot before the rebrand, which is why nobody holds a prop."
+  },
+  {
+   "lead": "City number five.",
+   "text": "Bravo announced it in May 2009, after Orange County, New York, Atlanta and New Jersey."
+  },
+  {
+   "lead": "The news broke before the show did.",
+   "text": "The Salahis got into the state dinner on November 24, 2009. The series didn't premiere until August 5, 2010, so viewers watched the whole season knowing how it ended."
+  },
+  {
+   "lead": "Mary's grandfather was a TV star.",
+   "text": "Mary Schmidt Amons is the granddaughter of broadcaster Arthur Godfrey, one of the biggest names in 1950s television."
+  },
+  {
+   "lead": "First one cancelled.",
+   "text": "Bravo ended it on April 7, 2011. No American Housewives city had been cancelled before, and D.C. is still the only one that ended after a single season."
+  },
+  {
+   "lead": "Potomac exists because of it.",
+   "text": "When Bravo came back to the area in 2015 it chose a new name, to keep its distance from this show."
+  },
+  {
+   "lead": "The reunion won the season.",
+   "text": "Part 2 drew 1.67 million viewers, more than the premiere and more than the White House finale."
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_D.C."
+  },
+  {
+   "label": "Real Housewives Wiki",
+   "url": "https://real-housewives.fandom.com/wiki/The_Real_Housewives_of_D.C."
+  },
+  {
+   "label": "Bravo",
+   "url": "https://www.bravotv.com/the-daily-dish/rhodc-season-1-cast-today"
+  }
+ ],
+ "dictionary": [
+  {
+   "term": "The Salahis",
+   "means": "Michaele and Tareq, always as a pair. In D.C. it became shorthand for turning up where you're not on the list.",
+   "eps": [
+    "rhodc-s01e08",
+    "rhodc-s01e09"
+   ]
+  },
+  {
+   "term": "Grape stomp",
+   "means": "Michaele's idea of a peace summit: shoes off, into the barrel, at the family winery.",
+   "eps": [
+    "rhodc-s01e04"
+   ]
+  },
+  {
+   "term": "Inbox Full",
+   "means": "The memoir Cat works on all season and reads aloud to a stunned room.",
+   "eps": [
+    "rhodc-s01e03",
+    "rhodc-s01e07"
+   ]
+  },
+  {
+   "term": "Redskinette",
+   "means": "The cheerleading past Michaele claims and nobody else can remember.",
+   "eps": [
+    "rhodc-s01e07",
+    "rhodc-s01e10"
+   ]
+  },
+  {
+   "term": "Lolly's shopping",
+   "means": "What happens in Mary's closet when her grown daughter moves home.",
+   "eps": [
+    "rhodc-s01e02"
+   ]
+  }
+ ],
+ "web": {
+  "note": "Our reading of each stretch of episodes, from the episode summaries. A line means the two are clearly close or clearly at odds in those episodes; no line means neither.",
+  "chapters": [
+   {
+    "label": "E1–3",
+    "from": "rhodc-s01e01",
+    "close": [
+     [
+      "Mary",
+      "Lynda"
+     ],
+     [
+      "Stacie",
+      "Michaele"
+     ]
+    ],
+    "feud": [
+     [
+      "Lynda",
+      "Michaele"
+     ],
+     [
+      "Cat",
+      "Stacie"
+     ]
+    ]
+   },
+   {
+    "label": "E4–7",
+    "from": "rhodc-s01e04",
+    "close": [
+     [
+      "Mary",
+      "Lynda"
+     ],
+     [
+      "Cat",
+      "Mary"
+     ],
+     [
+      "Stacie",
+      "Michaele"
+     ]
+    ],
+    "feud": [
+     [
+      "Lynda",
+      "Michaele"
+     ],
+     [
+      "Cat",
+      "Michaele"
+     ],
+     [
+      "Mary",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "label": "E8–11",
+    "from": "rhodc-s01e08",
+    "close": [
+     [
+      "Mary",
+      "Lynda"
+     ],
+     [
+      "Cat",
+      "Mary"
+     ],
+     [
+      "Cat",
+      "Lynda"
+     ]
+    ],
+    "feud": [
+     [
+      "Lynda",
+      "Michaele"
+     ],
+     [
+      "Cat",
+      "Michaele"
+     ],
+     [
+      "Mary",
+      "Michaele"
+     ]
+    ]
+   }
+  ]
+ },
+ "bingo": [
+  "Someone name-drops a president",
+  "Tareq talks polo",
+  "A guest list becomes the plot",
+  "Cat says the quiet part out loud",
+  "Lynda raises one eyebrow",
+  "Lolly borrows something",
+  "A toast to charity",
+  "Paul Wharton has notes",
+  "\"Do you know who that is?\"",
+  "A motorcade goes by",
+  "Michaele hugs someone for too long",
+  "A lobbyist at the party",
+  "Champagne in a tent",
+  "Someone's not on the list",
+  "A book gets mentioned",
+  "The Washington Monument, again",
+  "Mary calls it a D.C. rule",
+  "Stacie keeps the peace",
+  "The winery comes up",
+  "An ambassador appears",
+  "Someone leaves before dessert",
+  "Air kisses, no warmth",
+  "A British insult",
+  "\"That's not how it's done here\"",
+  "Someone Googles somebody",
+  "A fashion show or a runway"
+ ],
+ "ballot": [
+  "Best look",
+  "Biggest storm-off",
+  "Who was right",
+  "Most quotable",
+  "Season MVP"
+ ],
+ "quiz": {
+  "people": {
+   "Mary": "Mary: the hostess with the lists. You know every family in town and you remember who RSVPed late.",
+   "Lynda": "Lynda: glamour with a backbone. You give people plenty of rope, then you watch.",
+   "Cat": "Cat: the new girl who says what the room is thinking. Not everyone's cup of tea, never boring.",
+   "Stacie": "Stacie: calm, warm and organized. You host the dinner where everyone else misbehaves.",
+   "Michaele": "Michaele: all sparkle. You hug first, explain later, and somehow end up inside."
+  },
+  "questions": [
+   {
+    "q": "Your ideal Washington night out?",
+    "a": [
+     [
+      "A charity dinner I'm chairing",
+      "Mary"
+     ],
+     [
+      "A fashion launch",
+      "Lynda"
+     ],
+     [
+      "A bar with bad behavior",
+      "Cat"
+     ],
+     [
+      "Soul food at my family's table",
+      "Stacie"
+     ],
+     [
+      "Anywhere with a red carpet",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "q": "Someone isn't on the guest list. You...",
+    "a": [
+     [
+      "Check the list again, politely",
+      "Mary"
+     ],
+     [
+      "Let them stand there",
+      "Lynda"
+     ],
+     [
+      "Make a joke about it, loudly",
+      "Cat"
+     ],
+     [
+      "Find them a chair",
+      "Stacie"
+     ],
+     [
+      "Are the person not on the list",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "q": "Pick a hobby.",
+    "a": [
+     [
+      "Planning the next benefit",
+      "Mary"
+     ],
+     [
+      "Scouting new faces",
+      "Lynda"
+     ],
+     [
+      "Writing a tell-all",
+      "Cat"
+     ],
+     [
+      "Tracing the family tree",
+      "Stacie"
+     ],
+     [
+      "Polo",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "q": "A friend gossips about you. You...",
+    "a": [
+     [
+      "Call the others for advice",
+      "Mary"
+     ],
+     [
+      "Never invite them again",
+      "Lynda"
+     ],
+     [
+      "Say it back to their face",
+      "Cat"
+     ],
+     [
+      "Ask to talk, calmly",
+      "Stacie"
+     ],
+     [
+      "Offer a hug",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "q": "What's on your calendar?",
+    "a": [
+     [
+      "Five kids' schedules",
+      "Mary"
+     ],
+     [
+      "A casting",
+      "Lynda"
+     ],
+     [
+      "A flight to London",
+      "Cat"
+     ],
+     [
+      "A house showing",
+      "Stacie"
+     ],
+     [
+      "A state dinner",
+      "Michaele"
+     ]
+    ]
+   },
+   {
+    "q": "Your reunion strategy?",
+    "a": [
+     [
+      "Tissues",
+      "Mary"
+     ],
+     [
+      "One devastating line",
+      "Lynda"
+     ],
+     [
+      "No filter",
+      "Cat"
+     ],
+     [
+      "The high road",
+      "Stacie"
+     ],
+     [
+      "Smile through it",
+      "Michaele"
+     ]
+    ]
+   }
+  ]
+ },
+ "tour": {
+  "title": "D.C. in a day",
+  "card": "Five places from the show you can visit",
+  "sub": "From Lafayette Square to a Virginia inn.",
+  "lede": "Five public places tied to the season, in an order that works in a car. Hours change, so check each one's own site before you go.",
+  "stops": [
+   {
+    "name": "Lafayette Square",
+    "where": "Washington, DC, north of the White House",
+    "when": "Morning",
+    "what": "The closest most of us get to that state dinner. The park faces the White House, a few minutes' walk from where the season's last night began.",
+    "eps": [
+     "rhodc-s01e09"
+    ],
+    "lat": 38.8995,
+    "lng": -77.0365,
+    "link": "https://www.nps.gov/whho/index.htm",
+    "linkLabel": "National Park Service"
+   },
+   {
+    "name": "The Hay-Adams",
+    "where": "Washington, DC, 800 16th Street NW",
+    "when": "Late morning",
+    "what": "The hotel across the square where the Salahis stopped at the bar after the dinner. The bar downstairs is called Off the Record.",
+    "eps": [
+     "rhodc-s01e09"
+    ],
+    "lat": 38.9004,
+    "lng": -77.037,
+    "link": "https://www.hayadams.com/",
+    "linkLabel": "The Hay-Adams"
+   },
+   {
+    "name": "The Ritz-Carlton Georgetown",
+    "where": "Washington, DC, 3100 South Street NW",
+    "when": "Lunch",
+    "what": "The Post traced a night out in Episode 4 to this hotel's restaurant and bar. It's built into Georgetown's old incinerator, smokestack and all.",
+    "eps": [
+     "rhodc-s01e04"
+    ],
+    "lat": 38.903,
+    "lng": -77.0626,
+    "link": "https://www.ritzcarlton.com/en/hotels/wasgt-the-ritz-carlton-georgetown-washington-dc/overview/",
+    "linkLabel": "The Ritz-Carlton"
+   },
+   {
+    "name": "Embassy of Nigeria",
+    "where": "Washington, DC, International Court NW",
+    "when": "Afternoon",
+    "what": "Stacie's search for her birth father leads here. Look from the street: it's a working embassy among a whole row of them.",
+    "eps": [
+     "rhodc-s01e08"
+    ],
+    "lat": 38.943,
+    "lng": -77.066,
+    "link": "https://www.nigeriaembassyusa.org/",
+    "linkLabel": "Embassy of Nigeria"
+   },
+   {
+    "name": "The Inn at Little Washington",
+    "where": "Washington, Virginia, about 90 minutes west",
+    "when": "Evening",
+    "what": "The famous country restaurant hosted a cast dinner during filming, in the hills not far from the Salahi winery. Book well ahead.",
+    "eps": [],
+    "lat": 38.7135,
+    "lng": -78.1594,
+    "link": "https://theinnatlittlewashington.com/",
+    "linkLabel": "The Inn at Little Washington"
+   }
+  ]
+ }
+}
