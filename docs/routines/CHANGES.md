@@ -269,7 +269,7 @@ Brent, Dec 30, 2026, picking next-season predictions from the "what I'd build ne
 
 Nothing else changes: PREMIERES, RADAR and RETURNING keep their rules, and the guess is worked out by the build, never by a run.
 
-## Same-day updates (D-57, Dec 30, 2026; Brent: "Do 1, 3, 4", 3 being "fixes to tonight's schedule go up that afternoon")
+## Same-day updates (D-58, Dec 30, 2026; Brent: "Do 1, 3, 4", 3 being "fixes to tonight's schedule go up that afternoon")
 
 | Step | Was | Now | Why |
 |---|---|---|---|

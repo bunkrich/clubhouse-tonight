@@ -438,7 +438,7 @@ class N17JsOff(Site):
     def test_no_answer_line_and_no_heading(self):
         with self.changed("rhony.html", lambda s: re.sub(r'<p class="answer" id="ans" data-fact="answer">.*?</p>', '<p class="answer" id="ans" data-fact="answer"></p>', s, count=1)):
             self.says("N17", "/rhony's answer line is empty until a script fills it", output.js_off(self.site), r"^N17 rhony\.html: with JavaScript off the page does not state the answer line$")
-        with self.changed("rhony.html", lambda s: re.sub(r'(<h1 class="title" data-fact="h1">)[^<]*', r"\1", s, count=1)):
+        with self.changed("rhony.html", lambda s: re.sub(r'(<h1 class="title"><span data-fact="h1">)[^<]*', r"\1", s, count=1)):
             self.says("N17", "/rhony's heading is empty", output.js_off(self.site), r"^N17 rhony\.html: with JavaScript off the page does not state the show's name$")
 
 
@@ -485,7 +485,7 @@ class Builder(Site):
         self.assertNotIn("<script>alert(1)</script>", page)
         self.assertIn('<span class="spl">S1 E2</span><span class="sr"> · </span><span>&lt;script&gt;alert(1)&lt;/script&gt;</span>', page)   # the number wears a season pill (Afterglow step 6)
         self.assertIn("<title>Test &lt;title&gt; &amp; more</title>", page)
-        self.assertIn('<h1 class="title" data-fact="h1">Test &lt;Show&gt;</h1>', page)
+        self.assertIn('<h1 class="title"><span data-fact="h1">Test &lt;Show&gt;</span> <span class="full" data-fact="full">The Test &amp; &quot;Show&quot;</span></h1>', page)
         self.assertIn('<p class="answer" id="ans" data-fact="answer"><b>Next: &lt;b&gt;tonight&lt;/b&gt;</b> &amp; more.</p>', page)
         self.assertIn('data-fact="a">Tuesdays &amp; Wednesdays.</p>', page)
         self.assertNotIn("{{", page, "every slot of the template is filled")
