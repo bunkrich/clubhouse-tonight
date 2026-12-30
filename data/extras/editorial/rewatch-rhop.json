@@ -741,7 +741,17 @@
      "$250,000"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Ashley Darby",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-1/blogs/ashley-darby/ashley-the-butt-grab-should-have-stayed"
+    },
+    {
+     "who": "Katie Rost",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-1/blogs/katie-rost/katie-the-butt-grabbing-incident-pushed-me"
+    }
+   ]
   },
   {
    "id": "rhop-s01e10",
@@ -1052,7 +1062,13 @@
      "Ashley and Monique"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Gizelle Bryant",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-2/blogs/gizelle-bryant/gizelle-if-it-were-not-for-sailing"
+    }
+   ]
   },
   {
    "id": "rhop-s02e11",
@@ -1208,7 +1224,17 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Karen's holding a press conference, about herself, for four people. There's water, there's no food, and there are notepads. She's in a camouflage jumpsuit. Gizelle's in a T-shirt that says #freeuncleben. Karen hands out printed copies of Gizelle's tweets, and Gizelle says that she only retweeted it. Karen says that she and Ray are married but that their money isn't. Ashley asks if he'll be indicted, and Karen has a question back about Michael and a photo. A waiter stands there the whole time with the water and tries not to laugh."
+   "drama": "Karen's holding a press conference, about herself, for four people. There's water, there's no food, and there are notepads. She's in a camouflage jumpsuit. Gizelle's in a T-shirt that says #freeuncleben. Karen hands out printed copies of Gizelle's tweets, and Gizelle says that she only retweeted it. Karen says that she and Ray are married but that their money isn't. Ashley asks if he'll be indicted, and Karen has a question back about Michael and a photo. A waiter stands there the whole time with the water and tries not to laugh.",
+   "blogs": [
+    {
+     "who": "Candiace Dillard",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/candiace-dillard/candiace-dillard-karen-find-better"
+    },
+    {
+     "who": "Ashley Darby",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/ashley-darby/ashley-darby-karens-riches-are-as-fake-as"
+    }
+   ]
   },
   {
    "id": "rhop-s03e03",
@@ -1231,7 +1257,13 @@
      "On a T-shirt"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "Karen Huger",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/karen-huger/karen-they-fell-into-the-hole-they-dug-for"
+    }
+   ]
   },
   {
    "id": "rhop-s03e04",
@@ -1433,7 +1465,13 @@
      "Karen's assistant"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Candiace Dillard",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/candiace-dillard/candiace-on-shermans-ex-this-is-tew"
+    }
+   ]
   },
   {
    "id": "rhop-s03e12",
@@ -1590,7 +1628,13 @@
      "A census form"
     ],
     "c": 0
-   }
+   },
+   "blogs": [
+    {
+     "who": "Ashley Darby",
+     "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/ashley-darby/ashley-darby-on-karen-huger-jealousy-is"
+    }
+   ]
   },
   {
    "id": "rhop-s03e18",

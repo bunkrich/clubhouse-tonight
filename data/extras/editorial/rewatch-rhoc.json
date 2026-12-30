@@ -2372,7 +2372,13 @@
      "A cease and desist letter"
     ],
     "c": 2
-   }
+   },
+   "blogs": [
+    {
+     "who": "Vicki Gunvalson",
+     "url": "https://www.bravotv.com/the-real-housewives-of-orange-county/season-6/blogs/vicki-gunvalson/great-sadness"
+    }
+   ]
   },
   {
    "id": "rhoc-s06e14",
@@ -2665,7 +2671,13 @@
      "A bake sale"
     ],
     "c": 1
-   }
+   },
+   "blogs": [
+    {
+     "who": "Vicki Gunvalson",
+     "url": "https://www.bravotv.com/the-real-housewives-of-orange-county/season-7/blogs/vicki-gunvalson/changes"
+    }
+   ]
   },
   {
    "id": "rhoc-s07e09",
