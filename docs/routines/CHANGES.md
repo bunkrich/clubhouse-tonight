@@ -291,3 +291,13 @@ Nothing else changes: PREMIERES, RADAR and RETURNING keep their rules, and the g
 | `prefetch.yml` (not a routine) | Four timed reads a day, none of which touched the site | A fifth read aimed at the afternoon, and a same-day job after each timed read | See `.github/same_day.py` for the rules |
 
 The scheduled-task prompts don't change.
+
+## A heads-up before the homepage is full (Dec 30, 2026; audit P2-02, PR 186)
+
+No routine file changes. The build says one more thing, and the daily run is who reads it.
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| `build.py`, which Daily 7 runs (not a routine) | The first sign of a full homepage was a stopped build | From 500 bytes under the limit (42,500 of 43,000) it also prints a line starting "HEADS UP", which asks for a mention in the run's summary | There is time to trim before a busy week stops the morning refresh |
+
+The scheduled-task prompts don't change.

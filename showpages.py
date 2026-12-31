@@ -66,13 +66,14 @@ def t12(t):
 
 
 from zoneinfo import ZoneInfo  # required: never fall back to the server's own date
+from src.data import clock
 
 NY = ZoneInfo("America/New_York")
 
 
 def today_ny():
     """A TV day: rolls over at 6 AM New York time (same as the homepage and widget)."""
-    return (dt.datetime.now(NY) - dt.timedelta(hours=6)).date()
+    return D(clock.tv_day())   # the one clock, so CT_NOW freezes these pages with the homepage (audit DATA-08)
 
 
 def at_ny(date, hhmm, minutes=0):
@@ -281,7 +282,7 @@ def run():
         return ep[6] if len(ep) > 6 and ep[6] else (D(ep[0]) + dt.timedelta(days=1)).isoformat()
 
     def is_live(drop):
-        now = dt.datetime.now(NY)
+        now = clock.now_ny()
         return drop < tstr or (drop == tstr and now.hour >= 6)
 
     def ep_row(ep, past, quiet=False):
@@ -354,7 +355,7 @@ def run():
         sl = slug(s)
         name = fn(s)
         eps = [x for x in c["EPISODES"] if x[2] == s]
-        now_iso = dt.datetime.now(NY).isoformat()
+        now_iso = clock.now_ny().isoformat()
         is_up = lambda x: dt.datetime.fromisoformat(ep_window(x)[1]) > dt.datetime.fromisoformat(now_iso)
         up = sorted([x for x in eps if is_up(x)], key=lambda x: (x[0], x[1]))
         nowdt_ = dt.datetime.fromisoformat(now_iso)
@@ -395,7 +396,7 @@ def run():
             nights = sorted(set([d for d in w.get("guests", {}) if d >= since] + [d for d in (w.get("airings") or {}) if d >= since]))
             slot = "Bravo moves WWHL around night to night, sometimes past midnight, so every time here is copied from Bravo's own schedule."
             offs = [o for o in w.get("off", []) if o[1] >= tstr]
-            nowdt = dt.datetime.now(NY)
+            nowdt = clock.now_ny()
             upn = [d for d in nights if wwhl_airing(w, d) and dt.datetime.fromisoformat(ww_window(wwhl_airing(w, d))[1]) > nowdt]
 
             def ww_when_txt(d):

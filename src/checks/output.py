@@ -5,8 +5,8 @@ need both sides. Each rule has a test with the same ID that breaks one thing and
 Phase 2 switched on N05 to N08, N13, N17 and N22 for the homepage; Phase 3A extends them to the show pages, /wwhl and
 /holiday-schedule (migrated() lists the pages v2 builds). Phase 3B adds /about, /widget and /developers to them, holds
 /me, the 404 page and the beta page as v2's too (UNLISTED: no share tags and no analytics, on purpose), and switches on
-N15 (the contact form) and N23 (the code on /widget is widget.js). N24 (no link or source runs script) came with the
-audit of Dec 23, 2026.
+N15 (the contact form) and N23 (the code on /widget is widget.js). N24 (no link or source runs script) and N25 (the
+homepage and the feeds name the same night) came with the audit of Dec 23, 2026.
 N10 (calendar IDs match v1's) needs v1 at hand: the parity script compares the two builds, and tests/test_output_rules.py
 compares v2's calendar with the ID lists recorded from v1 for each fixture day. Inside a build this file checks only that
 no ID is listed twice.
@@ -236,6 +236,7 @@ def _noindex(page_html):
 
 # ------------------------------------------------------------------------------------------------------ N01 sizes
 HOME_BUDGET = 43_000    # the homepage: its HTML plus the shared CSS and JS it links, counted together (D-13, D-16, D-54)
+HOME_HEADS_UP = HOME_BUDGET - 500   # from here the build still ships and says how little is left (audit P2-02): the first sign used to be a stopped morning build
 PAGE_BUDGET = 12_000    # every other page, HTML only
 DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_000,   # D-13 item 6
                "extras/data/watch.json": 4_000,   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
@@ -287,6 +288,15 @@ def sizes(base):
         out.append(("N01", "assets/", total, SHARED_BUDGET, "N01 assets/: the CSS and JS every page loads (" + ", ".join(f"{x} {n:,}" for x, n in shared)
                     + f") are {total:,} bytes compressed together, over their {SHARED_BUDGET:,} budget"))
     return out
+
+
+def heads_up(base):
+    """What is about to go wrong but has not: lines validate.py prints during the build. Never a reason to stop."""
+    total, _ = home_weight(base)
+    if total < HOME_HEADS_UP or total > HOME_BUDGET:   # over it, N01 stops the build and says so itself
+        return []
+    return [f"HEADS UP: the homepage is {total:,} of its {HOME_BUDGET:,} bytes, {HOME_BUDGET - total:,} left. This build still ships, but one over "
+            "the limit stops. Tell Brent in today's summary, while there is still room to trim"]
 
 
 # ----------------------------------------------------------------------------------------------------- N02 titles
@@ -1710,6 +1720,26 @@ def safe_links(base):
     return sorted(set(p))
 
 
+# ---------------------------------------------------------------------------------------- N25 one night everywhere
+# Dec 30, 2026 (audit DATA-08): the homepage is drawn in Node and the feeds in Python, each from its own look at the clock,
+# and nothing compared them. V07 to V13 hold what the feeds say to data.js; this holds which night they all call tonight.
+def one_day(base):
+    """N25: the homepage, schedule.json and tonight.txt name the same night as tonight."""
+    m = re.search(r'id="ct-data">\s*(\{.*?)</script>', _read(base, "index.html"), re.S)
+    home = json.loads(m.group(1))["day"] if m else None
+    feed = json.loads(_read(base, "schedule.json"))["days"][1]["date"]   # last night comes first
+    d, p = dt.date.fromisoformat(feed), []
+    if home != feed:
+        p.append(f"N25 the homepage is drawn for {home}, but schedule.json's tonight is {feed}: they come from one build and must be about the same night. Build again")
+    if not os.path.exists(os.path.join(base, "tonight.txt")):
+        return p   # V14 says it is missing
+    line = re.search(r"(?m)^TONIGHT · .*$", _read(base, "tonight.txt"))
+    want = f"TONIGHT · {d:%a}, {d:%b} {d.day}".upper()
+    if line and line.group(0).strip() != want:
+        p.append(f'N25 tonight.txt says "{line.group(0).strip()}", but schedule.json\'s tonight is {feed}: they come from one build and must be about the same night. Build again')
+    return p
+
+
 def run(build, root=None):
     """Every output rule on one build. Empty list = safe to publish."""
     try:
@@ -1720,6 +1750,6 @@ def run(build, root=None):
     for rule in (lambda: private_files_blocked(build, root), js_syntax, feed_formats, calendar_ids, sitemap, v1_addresses_kept,
                  stage_guard, noindex, own_hosts_only, no_cookies, contrast,
                  json_ld, share_tags, analytics, events, contact_form, widget_code, sw_handover, lambda: sw_headers(_read(build, "netlify.toml")), js_off, nosnippet,
-                 safe_links):
+                 safe_links, one_day):
         p += rule() if rule.__name__ == "<lambda>" else rule(build)
     return p

@@ -44,7 +44,9 @@
     b.style.setProperty("--lt1", g("--a1")); b.style.setProperty("--lt2", g("--a2"));
     b.style.setProperty("--dk1", g("--b1")); b.style.setProperty("--dk2", g("--b2"));
   }
-  function centre() { var s = d.querySelector(".strip"), c = s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
+  /* the strip's current tile, or the one the keyboard has just reached, in the middle (a browser leaves a tile alone that is only partly off the screen; audit A11Y-10) */
+  function centre(t) { var s = d.querySelector(".strip"), c = t || s && s.querySelector("[aria-current]"); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2; }
+  d.addEventListener("focusin", function (e) { if (e.target.matches(".dt:focus-visible")) centre(e.target); });
   function tick() {
     var now = clock();
     pill();

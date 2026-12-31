@@ -29,7 +29,7 @@ SKIP = {".git", "node_modules", "__pycache__", ".netlify", "prefetch", ".github"
 PROOF = {}
 IN_PHASE_1 = ["N01", "N02", "N03", "N04", "N09", "N10", "N11", "N12", "N14", "N16", "N18", "N19", "N20"]
 IN_PHASE_2 = ["N05", "N06", "N07", "N08", "N17", "N22"]   # N13's proofs are in tests/test_sw.py, N08's browser proof in tests/test_events.py
-AFTER_CUTOVER = ["N24"]   # the audit of Dec 23, 2026 (SEC-02)
+AFTER_CUTOVER = ["N24", "N25"]   # the audit of Dec 23, 2026 (SEC-02, DATA-08)
 PROVEN = sorted(IN_PHASE_1 + IN_PHASE_2 + AFTER_CUTOVER)
 
 
@@ -211,6 +211,19 @@ class N01Sizes(Base):
             self.assertGreater(found[0][2], 43_000)
             self.says("N01", "the homepage's own script grew until the page, with its shared CSS and JS, passed 43,000 bytes", [found[0][4]],
                       re.compile(r"^N01 index\.html: the homepage is "), row="N01 homepage total")
+
+    def test_the_homepage_says_so_before_it_reaches_its_budget(self):
+        """Audit P2-02: the first sign of a full homepage was a stopped morning build. From HOME_HEADS_UP the build
+        still ships, and says how much room is left."""
+        self.assertLess(output.HOME_HEADS_UP, output.HOME_BUDGET)
+        total = output.home_weight(self.site)[0]
+        with mock.patch.object(output, "HOME_HEADS_UP", total + 1):
+            self.assertEqual(output.heads_up(self.site), [])
+        with mock.patch.object(output, "HOME_HEADS_UP", total):
+            self.assertEqual(output.heads_up(self.site), [f"HEADS UP: the homepage is {total:,} of its 43,000 bytes, {43_000 - total:,} left. This build still ships, but one over "
+                                                          "the limit stops. Tell Brent in today's summary, while there is still room to trim"])
+            self.assertEqual(output.sizes(self.site), [], "a heads-up is not a failure")
+        self.assertIn("heads_up", read(os.path.join(ROOT, "validate.py")), "the build's own gate prints it")
 
     def test_the_shared_css_and_js_have_a_budget_of_their_own(self):
         """D-22 item 2: set in Phase 2, when a real page uses them. site.css and site.js are on every v2 page."""
@@ -828,6 +841,29 @@ class N24SafeLinks(Base):
         self.assertRegex(src.split("def run(build, root=None):")[1], r"\bsafe_links\b")
         with self.add("index.html", '<a href="javascript:alert(1)">TEST FIXTURE</a>'):
             self.assertTrue(any(m.startswith("N24 index.html: <a href>") for m in output.run(self.site, ROOT)))
+
+
+class N25OneDay(Base):
+    """The homepage, schedule.json and tonight.txt are about the same night (audit DATA-08, Dec 23, 2026): nothing compared
+    them, so a build could ship two different "tonights"."""
+
+    def test_the_built_files_agree(self):
+        self.assertEqual(output.one_day(self.site), [])
+
+    def test_a_homepage_drawn_for_another_night(self):
+        with self.changed("index.html", lambda s: re.sub(r'("ct-data">\{"day":")[^"]+', r"\g<1>2001-01-01", s, count=1)):
+            self.says("N25", "the homepage was drawn for a different night than schedule.json", output.one_day(self.site),
+                      re.compile(r"^N25 the homepage is drawn for 2001-01-01, but schedule\.json's tonight is \d{4}-\d\d-\d\d: "))
+
+    def test_a_tonight_txt_for_another_night(self):
+        with self.changed("tonight.txt", lambda s: re.sub(r"(?m)^TONIGHT · .*$", "TONIGHT · MON, JAN 1", s, count=1)):
+            found = output.one_day(self.site)
+            self.assertEqual(len(found), 1, found)
+            self.assertRegex(found[0], r'^N25 tonight\.txt says "TONIGHT · MON, JAN 1", but schedule\.json\'s tonight is ')
+
+    def test_it_is_in_the_run(self):
+        with self.changed("index.html", lambda s: re.sub(r'("ct-data">\{"day":")[^"]+', r"\g<1>2001-01-01", s, count=1)):
+            self.assertTrue(any(m.startswith("N25 ") for m in output.run(self.site, ROOT)))
 
 
 class N19Cookies(Base):
