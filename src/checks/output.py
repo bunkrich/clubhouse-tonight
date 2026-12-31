@@ -1015,7 +1015,7 @@ def contrast(base):
 # ================================================================================================================
 # Phase 2: the checks that hold a page v2's own build makes
 # ================================================================================================================
-MIGRATED = ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"]   # the pages v2 builds whatever the data says. Each phase adds its pages; at cutover it is every page (PLAN 5.4, R-11)
+MIGRATED = ["index.html", "wwhl.html", "holiday-schedule.html", "premieres.html", "about.html", "widget.html", "developers.html"]   # the pages v2 builds whatever the data says. Each phase adds its pages; at cutover it is every page (PLAN 5.4, R-11)
 # Phase 3B: three more pages v2 builds, which are kept out of search and out of the stats on purpose, as they were in v1.
 # N16 holds their robots tag. They carry no share tags (PLAN 2.7.9: "every public page, not /me, 404 or beta") and load
 # no analytics, so N06 does not apply to them and N07 holds the opposite: they must not load either script.
@@ -1062,7 +1062,7 @@ WEST = "assets/west.js"   # West Coast times: loaded by site.js for a browser on
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]
-UTILITY = ["about.html", "widget.html", "developers.html"] + UNLISTED   # v2's pages that are not a schedule (Phase 3B)
+UTILITY = ["premieres.html", "about.html", "widget.html", "developers.html"] + UNLISTED   # v2's pages that are not a schedule (Phase 3B)
 SHOW_KINDS = {"wwhl.html": "wwhl", "holiday-schedule.html": "holiday"}
 
 

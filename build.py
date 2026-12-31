@@ -63,6 +63,7 @@ def _walk(top):
       _p=os.path.join(_dp,_f).replace(os.sep,"/"); _h.update(_p.encode()); _h.update(_read(_p,"rb"))
 for _top in ("src","data/extras","scripts/extras"): _walk(_top)
 _h.update(_read("extras/make.py","rb"))
+_h.update(_read("data/past-seasons.json","rb"))   # the returning shows' past seasons (scripts/past_seasons.py)
 _h.update(_read("data/next-season.json","rb"))   # where each show's next season stands (src/build/next_season.py)
 BUILD=_h.hexdigest()[:12]
 m=re.search(r'UPDATED\s*=\s*"(\d{4}-\d{2}-\d{2})"',d)
@@ -78,7 +79,7 @@ import showpages
 # search engines to ignore the date. The last build's pages and sitemap are the record: nothing extra to keep.
 sys.path.insert(0,"scripts"); import indexnow
 def _seen(slug): return indexnow.fingerprint(_read(slug+".html")) if os.path.exists(slug+".html") else None
-_before={s:_seen(s) for s in set(old)|{"holiday-schedule"}}
+_before={s:_seen(s) for s in set(old)|{"holiday-schedule","premieres"}}
 try: _prev=dict(re.findall(r"<loc>https://clubhousetonight\.com/([^<]*)</loc><lastmod>([^<]+)</lastmod>",_read("sitemap.xml")))
 except OSError: _prev={}
 pages=showpages.run()
@@ -113,20 +114,21 @@ dates=showpages.sitemap_dates(pages+["holiday-schedule"],_before,{s:_seen(s) for
 # src/build/pages.js from the templates in src/pages/. The widget page's code box is widget.js itself, so it never drifts;
 # the developers page lists the per-show weekly Markdown files that exist this build. A page that cannot be drawn stops the build.
 wk=[("weekly.md","All shows")]+[(f"weekly-{p}.md",showpages.SHORT.get(p,p)) for p in pages if os.path.exists(f"weekly-{p}.md")]
-_util=subprocess.run(["node","src/build/pages.js"],input=json.dumps({"root":".","build":BUILD,"weekly":wk}),capture_output=True,text=True)
+_util=subprocess.run(["node","src/build/pages.js"],input=json.dumps({"root":".","build":BUILD,"weekly":wk,"premieres":showpages.PREMIERE}),capture_output=True,text=True)
 if _util.returncode:
   sys.stderr.write(_util.stderr)
-  sys.exit("build stopped: the utility pages (about, me, widget, developers, 404, beta) could not be drawn, so nothing was changed. Fix the cause (the error is above) and rebuild.")
+  sys.exit("build stopped: the utility pages (about, me, widget, developers, 404, beta, premieres) could not be drawn, so nothing was changed. Fix the cause (the error is above) and rebuild.")
+dates.update(showpages.sitemap_dates(["premieres"],_before,{"premieres":_seen("premieres")},_prev,lm))
 # Clubhouse Extras (v2, Phases 4A and 4B): extras/make.py builds every Extras page and data file. Every page is v2's
 # (src/build/extras.py and extras.js, stamped with this build's ID). A page that cannot be drawn stops the build.
 _x=subprocess.run([sys.executable,"extras/make.py"],env={**os.environ,"CT_BUILD":BUILD})
 if _x.returncode: sys.exit("build stopped: the Extras pages could not be built, so nothing was changed. Fix the cause (the error is above) and rebuild.")
 from src.build import extras as _extras
-urls=[("https://clubhousetonight.com/",lm,"daily")]+[(f"https://clubhousetonight.com/{p}",dates[p],"daily") for p in pages]+[("https://clubhousetonight.com/holiday-schedule",dates["holiday-schedule"],"daily"),("https://clubhousetonight.com/about","",""),("https://clubhousetonight.com/widget","",""),("https://clubhousetonight.com/developers","","")]+[(f"https://clubhousetonight.com/extras/{x}","","") for x in ["","watch/","watch/christmas/","trips/","iconic/"]+[f"watch/{f['key']}/" for f in json.loads(_read("data/extras/franchises.json"))["franchises"]]+["spots/","watch/holidays/"]+[p[len("extras/"):-len("index.html")] for p in _extras.REWATCH_PAGES if _extras.guides.in_search(p)]+[f"watch/{h['page']}/" for h in json.loads(_read("data/extras/editorial/holidays.json"))["holidays"] if h["page"]]+["confessional/"]+[p[len("extras/"):-len("index.html")] for p in _extras.WWHL_PAGES]]
+urls=[("https://clubhousetonight.com/",lm,"daily")]+[(f"https://clubhousetonight.com/{p}",dates[p],"daily") for p in pages]+[("https://clubhousetonight.com/holiday-schedule",dates["holiday-schedule"],"daily"),("https://clubhousetonight.com/premieres",dates["premieres"],"daily"),("https://clubhousetonight.com/about","",""),("https://clubhousetonight.com/widget","",""),("https://clubhousetonight.com/developers","","")]+[(f"https://clubhousetonight.com/extras/{x}","","") for x in ["","watch/","watch/christmas/","trips/","iconic/"]+[f"watch/{f['key']}/" for f in json.loads(_read("data/extras/franchises.json"))["franchises"]]+["spots/","watch/holidays/"]+[p[len("extras/"):-len("index.html")] for p in _extras.REWATCH_PAGES if _extras.guides.in_search(p)]+[f"watch/{h['page']}/" for h in json.loads(_read("data/extras/editorial/holidays.json"))["holidays"] if h["page"]]+["confessional/"]+[p[len("extras/"):-len("index.html")] for p in _extras.WWHL_PAGES]]
 body="".join(f"<url><loc>{u}</loc>"+(f"<lastmod>{l}</lastmod>" if l else "")+(f"<changefreq>{c}</changefreq>" if c else "")+"</url>" for u,l,c in urls)
 _write("sitemap.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n')
 # service worker: per-build cache of every page, plus the shared CSS and JS, so taps between pages are instant (see src/sw/sw.js)
-sw_pages=["/"]+[f"/{p}" for p in pages]+["/holiday-schedule","/about","/widget","/developers"]
+sw_pages=["/"]+[f"/{p}" for p in pages]+["/holiday-schedule","/premieres","/about","/widget","/developers"]
 # SHARED is saved at install and required. Extras is not part of it (PLAN 7.2.6): its pages (LATER) and the files only
 # they load (LAZY) are saved the first time a visitor asks for them, so nobody downloads Trip Atlas to read tonight's schedule.
 # west.js is LAZY too: only a browser on Pacific time asks for it (src/ui/site.js).

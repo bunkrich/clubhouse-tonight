@@ -165,7 +165,7 @@ class Starting(Base):
                          # the Dallas rewatch companion (Dec 28, 2026)
                          + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
-        self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
+        self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "premieres.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])
         built = json.loads(read(os.path.join(ROOT, "showpages.json")))
         self.assertGreater(len(built), 3)

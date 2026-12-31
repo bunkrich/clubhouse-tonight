@@ -292,6 +292,16 @@ Nothing else changes: PREMIERES, RADAR and RETURNING keep their rules, and the g
 
 The scheduled-task prompts don't change.
 
+## Premiere dates in one place, and four smaller shows (D-59, Dec 30, 2026; Brent: "Aim at questions Bravo answers badly")
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| Daily 4, RETURNING bullet | Named three pages | Names seven: Married to Medicine, Below Deck Down Under, Top Chef and The Valley: Persian Style joined | Same rules, more shows |
+| Daily 4, new bullet | No such page | `/premieres` follows PREMIERES, RADAR and HISTORY by itself | So a run knows there is nothing to edit, and to keep a RADAR row's "<show> S<number>" form |
+| Weekly Part C | No word for a late season | `"late": true` in `data/next-season.json` leaves our guess out | The guess is made from the show's usual pattern, which is wrong when a season is running late |
+
+The scheduled-task prompts don't change.
+
 ## A heads-up before the homepage is full (Dec 30, 2026; audit P2-02, PR 186)
 
 No routine file changes. The build says one more thing, and the daily run is who reads it.

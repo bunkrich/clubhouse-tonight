@@ -1,0 +1,460 @@
+{
+ "about": "Written by scripts/past_seasons.py from TVmaze (CC BY-SA 4.0): past seasons of the returning shows that are not Real Housewives. Never edit by hand.",
+ "shows": {
+  "Below Deck Down Under": {
+   "tvmaze": 57042,
+   "seasons": [
+    {
+     "season": 1,
+     "premiere": "2022-03-17",
+     "finale": "2022-06-23"
+    },
+    {
+     "season": 2,
+     "premiere": "2023-07-17",
+     "finale": "2023-09-18"
+    },
+    {
+     "season": 3,
+     "premiere": "2025-02-03",
+     "finale": "2025-05-26"
+    },
+    {
+     "season": 4,
+     "premiere": "2026-02-02",
+     "finale": "2026-06-01"
+    }
+   ],
+   "episodes": [
+    {
+     "season": 4,
+     "number": 1,
+     "title": "The Real Housewives of Down Under",
+     "aired": "2026-02-02"
+    },
+    {
+     "season": 4,
+     "number": 2,
+     "title": "Night Of The Living Dread",
+     "aired": "2026-02-09"
+    },
+    {
+     "season": 4,
+     "number": 3,
+     "title": "The Boil Over",
+     "aired": "2026-02-16"
+    },
+    {
+     "season": 4,
+     "number": 4,
+     "title": "The Chef's Assistant",
+     "aired": "2026-02-23"
+    },
+    {
+     "season": 4,
+     "number": 5,
+     "title": "Textual Tension",
+     "aired": "2026-03-02"
+    },
+    {
+     "season": 4,
+     "number": 6,
+     "title": "Gossip Boy",
+     "aired": "2026-03-09"
+    },
+    {
+     "season": 4,
+     "number": 7,
+     "title": "Burnt Bridges",
+     "aired": "2026-03-16"
+    },
+    {
+     "season": 4,
+     "number": 8,
+     "title": "Call Me By My Name",
+     "aired": "2026-03-23"
+    },
+    {
+     "season": 4,
+     "number": 9,
+     "title": "Till Chaos Do Us Part",
+     "aired": "2026-03-30"
+    },
+    {
+     "season": 4,
+     "number": 10,
+     "title": "Making Enemies",
+     "aired": "2026-04-06"
+    },
+    {
+     "season": 4,
+     "number": 11,
+     "title": "Soapy Eggs",
+     "aired": "2026-04-13"
+    },
+    {
+     "season": 4,
+     "number": 12,
+     "title": "Dates and Confused",
+     "aired": "2026-04-20"
+    },
+    {
+     "season": 4,
+     "number": 13,
+     "title": "The Way the Cookie Crumbles",
+     "aired": "2026-04-27"
+    },
+    {
+     "season": 4,
+     "number": 14,
+     "title": "Head of the Deck; Stew Department",
+     "aired": "2026-05-04"
+    },
+    {
+     "season": 4,
+     "number": 15,
+     "title": "It's Not About the Shrimp",
+     "aired": "2026-05-11"
+    },
+    {
+     "season": 4,
+     "number": 16,
+     "title": "The Garden Party",
+     "aired": "2026-05-18"
+    },
+    {
+     "season": 4,
+     "number": 17,
+     "title": "When Egos Collide",
+     "aired": "2026-05-25"
+    },
+    {
+     "season": 4,
+     "number": 18,
+     "title": "Canouan and Done",
+     "aired": "2026-06-01"
+    }
+   ]
+  },
+  "Married to Medicine": {
+   "tvmaze": 2883,
+   "seasons": [
+    {
+     "season": 7,
+     "premiere": "2019-09-08",
+     "finale": "2020-01-05"
+    },
+    {
+     "season": 8,
+     "premiere": "2021-03-07",
+     "finale": "2021-07-18"
+    },
+    {
+     "season": 9,
+     "premiere": "2022-07-10",
+     "finale": "2022-11-06"
+    },
+    {
+     "season": 10,
+     "premiere": "2023-11-05",
+     "finale": "2024-03-17"
+    },
+    {
+     "season": 11,
+     "premiere": "2024-11-24",
+     "finale": "2025-04-06"
+    },
+    {
+     "season": 12,
+     "premiere": "2025-11-30",
+     "finale": "2026-03-29"
+    }
+   ],
+   "episodes": [
+    {
+     "season": 12,
+     "number": 1,
+     "title": "Cocktails and Polo",
+     "aired": "2025-11-30"
+    },
+    {
+     "season": 12,
+     "number": 2,
+     "title": "Makeups And Breakups",
+     "aired": "2025-12-07"
+    },
+    {
+     "season": 12,
+     "number": 3,
+     "title": "The Player's Ball",
+     "aired": "2025-12-14"
+    },
+    {
+     "season": 12,
+     "number": 4,
+     "title": "Trouble at Serenity Villa",
+     "aired": "2025-12-21"
+    },
+    {
+     "season": 12,
+     "number": 5,
+     "title": "Baggage Check",
+     "aired": "2026-01-04"
+    },
+    {
+     "season": 12,
+     "number": 6,
+     "title": "All in the Family",
+     "aired": "2026-01-11"
+    },
+    {
+     "season": 12,
+     "number": 7,
+     "title": "Boots on the Ground",
+     "aired": "2026-01-18"
+    },
+    {
+     "season": 12,
+     "number": 8,
+     "title": "Girls Trip! Minus One",
+     "aired": "2026-01-25"
+    },
+    {
+     "season": 12,
+     "number": 9,
+     "title": "Unexpected Consequences",
+     "aired": "2026-02-01"
+    },
+    {
+     "season": 12,
+     "number": 10,
+     "title": "Med Gala Payback",
+     "aired": "2026-02-15"
+    },
+    {
+     "season": 12,
+     "number": 11,
+     "title": "What Happens In Jamaica Stays In Jamaica",
+     "aired": "2026-02-22"
+    },
+    {
+     "season": 12,
+     "number": 12,
+     "title": "The Five Love Languages",
+     "aired": "2026-03-01"
+    },
+    {
+     "season": 12,
+     "number": 13,
+     "title": "Couples Therapy and Paradise Problems",
+     "aired": "2026-03-08"
+    },
+    {
+     "season": 12,
+     "number": 14,
+     "title": "Med Gala Mishaps",
+     "aired": "2026-03-15"
+    },
+    {
+     "season": 12,
+     "number": 15,
+     "title": "Reunion Part 1",
+     "aired": "2026-03-22"
+    },
+    {
+     "season": 12,
+     "number": 16,
+     "title": "Reunion Part 2",
+     "aired": "2026-03-29"
+    }
+   ]
+  },
+  "Top Chef": {
+   "tvmaze": 295,
+   "seasons": [
+    {
+     "season": 18,
+     "premiere": "2021-04-01",
+     "finale": "2021-07-01"
+    },
+    {
+     "season": 19,
+     "premiere": "2022-03-03",
+     "finale": "2022-06-02"
+    },
+    {
+     "season": 20,
+     "premiere": "2023-03-09",
+     "finale": "2023-06-08"
+    },
+    {
+     "season": 21,
+     "premiere": "2024-03-20",
+     "finale": "2024-06-19"
+    },
+    {
+     "season": 22,
+     "premiere": "2025-03-13",
+     "finale": "2025-06-12"
+    },
+    {
+     "season": 23,
+     "premiere": "2026-03-09",
+     "finale": "2026-06-08"
+    }
+   ],
+   "episodes": [
+    {
+     "season": 23,
+     "number": 1,
+     "title": "Carolina Roots",
+     "aired": "2026-03-09"
+    },
+    {
+     "season": 23,
+     "number": 2,
+     "title": "Puckerbutt",
+     "aired": "2026-03-16"
+    },
+    {
+     "season": 23,
+     "number": 3,
+     "title": "True Colors",
+     "aired": "2026-03-23"
+    },
+    {
+     "season": 23,
+     "number": 4,
+     "title": "Pick A Side",
+     "aired": "2026-03-30"
+    },
+    {
+     "season": 23,
+     "number": 5,
+     "title": "Cut and Dry",
+     "aired": "2026-04-06"
+    },
+    {
+     "season": 23,
+     "number": 6,
+     "title": "Going Whole Hog",
+     "aired": "2026-04-13"
+    },
+    {
+     "season": 23,
+     "number": 7,
+     "title": "Desserts Fit For A Queen",
+     "aired": "2026-04-20"
+    },
+    {
+     "season": 23,
+     "number": 8,
+     "title": "Restaurant Wars",
+     "aired": "2026-04-27"
+    },
+    {
+     "season": 23,
+     "number": 9,
+     "title": "The Ultimate Dinner Party",
+     "aired": "2026-05-04"
+    },
+    {
+     "season": 23,
+     "number": 10,
+     "title": "Hook, Line & Dinner",
+     "aired": "2026-05-11"
+    },
+    {
+     "season": 23,
+     "number": 11,
+     "title": "Down the Rabbit Hole",
+     "aired": "2026-05-18"
+    },
+    {
+     "season": 23,
+     "number": 12,
+     "title": "Appalachian Celebration",
+     "aired": "2026-05-25"
+    },
+    {
+     "season": 23,
+     "number": 13,
+     "title": "Plate Expectations",
+     "aired": "2026-06-01"
+    },
+    {
+     "season": 23,
+     "number": 14,
+     "title": "The Final Toast",
+     "aired": "2026-06-08"
+    }
+   ]
+  },
+  "The Valley: Persian Style": {
+   "tvmaze": 88427,
+   "seasons": [
+    {
+     "season": 1,
+     "premiere": "2026-01-08",
+     "finale": "2026-02-26"
+    }
+   ],
+   "episodes": [
+    {
+     "season": 1,
+     "number": 1,
+     "title": "Valley Days and Persian Nights",
+     "aired": "2026-01-08"
+    },
+    {
+     "season": 1,
+     "number": 2,
+     "title": "Darth Vida",
+     "aired": "2026-01-08"
+    },
+    {
+     "season": 1,
+     "number": 3,
+     "title": "Bartender Blues",
+     "aired": "2026-01-15"
+    },
+    {
+     "season": 1,
+     "number": 4,
+     "title": "Dennis the Menace",
+     "aired": "2026-01-22"
+    },
+    {
+     "season": 1,
+     "number": 5,
+     "title": "Sky's at the Limit",
+     "aired": "2026-01-29"
+    },
+    {
+     "season": 1,
+     "number": 6,
+     "title": "Desert Storm",
+     "aired": "2026-02-05"
+    },
+    {
+     "season": 1,
+     "number": 7,
+     "title": "Reza-lution?",
+     "aired": "2026-02-12"
+    },
+    {
+     "season": 1,
+     "number": 8,
+     "title": "Golnessa in the Sky with (Lab) Diamonds",
+     "aired": "2026-02-19"
+    },
+    {
+     "season": 1,
+     "number": 9,
+     "title": "Handle with (Skin) Care",
+     "aired": "2026-02-26"
+    }
+   ]
+  }
+ }
+}
