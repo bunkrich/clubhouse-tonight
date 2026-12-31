@@ -1,6 +1,6 @@
 {
  "date_et": "2026-12-31",
- "finished_et": "2026-12-31T06:15:19-05:00",
+ "finished_et": "2026-12-31T10:48:56-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
@@ -35,8 +35,8 @@
  "tvmaze": {
   "state": "ok",
   "days_ok": 16,
-  "rows": 13,
-  "wwhl_rows": 0,
+  "rows": 17,
+  "wwhl_rows": 3,
   "file": "prefetch/tvmaze-bravo.json"
  },
  "errors": [],
@@ -46,6 +46,6 @@
   "file": "prefetch/diff.json",
   "items": 2,
   "tonight_or_tomorrow": 1,
-  "grid_read_at": "2026-12-31T11:14:58.360Z"
+  "grid_read_at": "2026-12-31T15:48:31.389Z"
  }
 }
