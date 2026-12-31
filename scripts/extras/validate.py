@@ -418,6 +418,11 @@ def validate(data_dir=None):
         for f in rdoc["airedFix"]:
             for x in f["sources"]:
                 bravo("airedFix " + f["id"], x["url"])
+        # A tagline we checked says what we found, where, and names the outlet: all three or none.
+        for s in rdoc["seasons"]:
+            for t in s.get("taglines", []):
+                if len(t) not in (2, 5) or (len(t) == 5 and OUTLETS.get(t[3].split("/")[2]) != t[4]):
+                    errs.append(f"{rrel}: Season {s['season']} tagline, {t[0]}: a check is [text, link, outlet], and the outlet must match the link")
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
             f = e.get("fact")

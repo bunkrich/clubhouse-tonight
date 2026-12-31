@@ -382,7 +382,7 @@ def _franchise(key):
 
 # The outlets a recap or a fun fact may link to, by host: the name the page gives the link. A link to any other host
 # stops the build (scripts/extras/validate.py says which), so a page never names the wrong outlet.
-OUTLETS = {"www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo",
+OUTLETS = {"www.thelist.com": "The List", "www.metacritic.com": "Metacritic", "www.imdb.com": "IMDb", "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo",
            "www.dallasnews.com": "Dallas Morning News", "people.com": "People", "www.vulture.com": "Vulture",
            "www.washingtonian.com": "Washingtonian", "www.washingtonpost.com": "Washington Post", "www.thenational.ae": "The National",
            "www.nytimes.com": "New York Times", "variety.com": "Variety", "www.hollywoodreporter.com": "Hollywood Reporter",

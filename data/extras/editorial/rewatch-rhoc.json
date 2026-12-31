@@ -74,7 +74,25 @@
    ],
    "friends": [],
    "trips": "Lake Havasu (E3), San Diego (E7), Yellowstone and Puerto Vallarta (E8).",
-   "badge": "The wedding"
+   "badge": "The wedding",
+   "taglines": [
+    [
+     "Vicki Gunvalson",
+     "Everything's got to be huge, large and grand!"
+    ],
+    [
+     "Jeana Keough",
+     "I love money, and now, I'm loving life."
+    ],
+    [
+     "Lauri Peterson",
+     "You know what, I'm living the OC lifestyle again. I feel like royalty."
+    ],
+    [
+     "Tamra Judge",
+     "I'm the hottest Housewife in Orange County."
+    ]
+   ]
   },
   {
    "season": 4,
@@ -99,6 +117,14 @@
     [
      "Vicki Gunvalson",
      "I want the power and the money, and I want them both."
+    ],
+    [
+     "Lauri Peterson",
+     "I still get pampered, I still get treated like a princess, I deserve it."
+    ],
+    [
+     "Tamra Judge",
+     "I'm not the new girl anymore, so watch out!"
     ]
    ]
   },
@@ -120,6 +146,22 @@
    "trips": "Fort Lauderdale (E6), Del Mar (E9), San Francisco (E12 to E13).",
    "badge": "The limo",
    "taglines": [
+    [
+     "Vicki Gunvalson",
+     "I love my family, I love my work, I love my life!"
+    ],
+    [
+     "Jeana Keough",
+     "Money is a girl's best friend, and I love friends."
+    ],
+    [
+     "Tamra Judge",
+     "Housewives come younger, but they don't come hotter."
+    ],
+    [
+     "Lynne Curtin",
+     "It's not about how much money you have, it's about how good you look spending it."
+    ],
     [
      "Gretchen Rossi",
      "I'm smart, I'm sexy, and I'm confident. Of course people are gonna talk about me."
@@ -147,8 +189,24 @@
    "badge": "The wine toss",
    "taglines": [
     [
+     "Vicki Gunvalson",
+     "I make my own money, and I make my own rules."
+    ],
+    [
+     "Tamra Judge",
+     "I'm done being a trophy wife, freedom only makes me hotter."
+    ],
+    [
+     "Gretchen Rossi",
+     "Happiness means never having to apologize for being me."
+    ],
+    [
      "Alexis Bellino",
      "God is my savior, my husband is my king, and my body? It's sinful."
+    ],
+    [
+     "Peggy Tanous",
+     "Soccer moms drive mini-vans, but this girl drives a Bentley."
     ]
    ]
   },
@@ -176,8 +234,19 @@
      "My tank is full and I'm driving into my future."
     ],
     [
+     "Tamra Judge",
+     "I call the shots in my life now, and I have good aim."
+    ],
+    [
+     "Gretchen Rossi",
+     "Don't call me a princess, call me the boss."
+    ],
+    [
      "Heather Dubrow",
-     "I may be married to a plastic surgeon, but I'm 98 percent real."
+     "I may be married to a plastic surgeon, but I'm 98 percent real.",
+     "The surgeon part is true: she married Terry Dubrow in 1999. We have no way to check the 98 percent.",
+     "https://en.wikipedia.org/wiki/Heather_Dubrow",
+     "Wikipedia"
     ]
    ]
   },
@@ -199,7 +268,33 @@
     "Lauri Peterson"
    ],
    "trips": "Malibu (E7), Puerto Vallarta (E10 to E11), Whistler (E14 to E15).",
-   "badge": "Fairy dust"
+   "badge": "Fairy dust",
+   "taglines": [
+    [
+     "Vicki Gunvalson",
+     "I'm my own boss and it's time for a raise."
+    ],
+    [
+     "Tamra Judge",
+     "The best thing about starting over is never looking back."
+    ],
+    [
+     "Gretchen Rossi",
+     "When the going gets tough, I just get stronger and stronger."
+    ],
+    [
+     "Alexis Bellino",
+     "I don't need to prove anything. I know who I am and God does too."
+    ],
+    [
+     "Heather Dubrow",
+     "Whoever said blondes have more fun, hasn't met me."
+    ],
+    [
+     "Lydia McLaughlin",
+     "You only live once, but if you work it right, once is enough."
+    ]
+   ]
   },
   {
    "season": 9,
@@ -221,6 +316,22 @@
    "trips": "Honolulu (E1 to E2), Oklahoma (E7), Puerto Vallarta (E10 to E11), Bali (E16 to E17).",
    "badge": "The chair",
    "taglines": [
+    [
+     "Vicki Gunvalson",
+     "I make my own rules, so don't expect me to follow yours."
+    ],
+    [
+     "Tamra Judge",
+     "I'm not getting older, I'm just getting bolder."
+    ],
+    [
+     "Heather Dubrow",
+     "You may think I have it all, but I am just getting started."
+    ],
+    [
+     "Lizzie Rovsek",
+     "Standing out is much more fun than fitting in."
+    ],
     [
      "Shannon Storms Beador",
      "The O.C. is full of secrets, but I have nothing to hide."
@@ -248,7 +359,26 @@
    "taglines": [
     [
      "Vicki Gunvalson",
-     "I am the OG of the O.C.; everyone else is just a copy."
+     "I am the OG of the O.C.; everyone else is just a copy.",
+     "Fair. By Season 10 she was the only Housewife left from Season 1.",
+     "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+     "Wikipedia"
+    ],
+    [
+     "Tamra Judge",
+     "Boldness comes at a cost, and I'm willing to pay."
+    ],
+    [
+     "Heather Dubrow",
+     "No one's life is perfect, but mine is pretty close."
+    ],
+    [
+     "Shannon Storms Beador",
+     "When life gives you lemons, put nine in a bowl!"
+    ],
+    [
+     "Meghan King Edmonds",
+     "Now that I'm in the O.C., it's a whole new ball game."
     ]
    ]
   },
@@ -268,7 +398,33 @@
    ],
    "friends": [],
    "trips": "Glamis (E10 to E11), Ireland (E15 to E17).",
-   "badge": "The bus"
+   "badge": "The bus",
+   "taglines": [
+    [
+     "Vicki Gunvalson",
+     "Before you judge me, you better be perfect."
+    ],
+    [
+     "Tamra Judge",
+     "My faith is strong… and my a** isn't bad either."
+    ],
+    [
+     "Heather Dubrow",
+     "If at first you don't succeed, try it my way."
+    ],
+    [
+     "Shannon Storms Beador",
+     "Karma's a b*tch, so I don't have to be one."
+    ],
+    [
+     "Meghan King Edmonds",
+     "In the game of life, I choose my team wisely."
+    ],
+    [
+     "Kelly Dodd",
+     "I don't throw parties. I am the party!"
+    ]
+   ]
   },
   {
    "season": 12,
@@ -336,7 +492,33 @@
    ],
    "friends": [],
    "trips": "Puerto Vallarta (E3), Jamaica (E13 to E15).",
-   "badge": "Extra large"
+   "badge": "Extra large",
+   "taglines": [
+    [
+     "Vicki Gunvalson",
+     "The fun bus is leaving, and this time I'm in the driver's seat."
+    ],
+    [
+     "Tamra Judge",
+     "I'm still the hottest Housewife in Orange County, and the toughest, too."
+    ],
+    [
+     "Shannon Storms Beador",
+     "Some people say I'm too much to handle. I say, I'm just getting started."
+    ],
+    [
+     "Kelly Dodd",
+     "Call animal control, 'cause there's a cougar on the loose in the OC."
+    ],
+    [
+     "Gina Kirschenheiter",
+     "I speak the truth… even if it sounds funny when I say it."
+    ],
+    [
+     "Emily Simpson",
+     "When you come from humble beginnings, you count your blessings, one diamond at a time."
+    ]
+   ]
   },
   {
    "season": 14,
@@ -356,7 +538,33 @@
     "Vicki Gunvalson"
    ],
    "trips": "Beverly Hills (E4 to E5), Miraval in Arizona (E7 to E10), Del Mar (E11), Miami and Key West (E17 to E19).",
-   "badge": "The mallet"
+   "badge": "The mallet",
+   "taglines": [
+    [
+     "Tamra Judge",
+     "These days faith, family and fitness are the only 'F's' I give."
+    ],
+    [
+     "Shannon Storms Beador",
+     "The tables have turned. And this time, I'm dancing on them."
+    ],
+    [
+     "Kelly Dodd",
+     "If you don't want me to cross the line, don't draw one!"
+    ],
+    [
+     "Gina Kirschenheiter",
+     "I've made mistakes in Orange County but I'll fix them in a New York minute."
+    ],
+    [
+     "Emily Simpson",
+     "In a town full of blondes, I'm legally brunette."
+    ],
+    [
+     "Braunwyn Windham-Burke",
+     "I manage to wrangle a family of nine and still look like a ten."
+    ]
+   ]
   },
   {
    "season": 15,
@@ -617,7 +825,44 @@
    ],
    "friends": [],
    "trips": "Las Vegas (E6 to E7), La Quinta and Los Olivos (E10 to E11), Tokyo (E14 to E16).",
-   "badge": "Twenty years"
+   "badge": "Twenty years",
+   "taglines": [
+    [
+     "Vicki Gunvalson",
+     "Wives come and go, but legends… we whoop it up forever!"
+    ],
+    [
+     "Tamra Judge",
+     "I'm still the hottest housewife, and that's my opinion."
+    ],
+    [
+     "Heather Dubrow",
+     "My motives are like my tastes: best left unquestioned."
+    ],
+    [
+     "Shannon Storms Beador",
+     "How do I hold it all together? Resilience and shapewear."
+    ],
+    [
+     "Gina Kirschenheiter",
+     "Just because I'm spoken for doesn't mean I won't speak up."
+    ],
+    [
+     "Emily Simpson",
+     "My body may be new, but my mouth is the same as always."
+    ],
+    [
+     "Jennifer Pedranti",
+     "The truth speaks volumes, and I'm about to turn it up."
+    ],
+    [
+     "Carmella Garcia",
+     "I'm the center of attention and the centerfold.",
+     "True. She was Playboy's Miss April 2003, then its Playmate of the Year for 2004.",
+     "https://en.wikipedia.org/wiki/Carmella_DeCesare",
+     "Wikipedia"
+    ]
+   ]
   }
  ],
  "episodes": [
@@ -806,8 +1051,8 @@
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/1/episodes/reunion-episode-8/fde03fb9-ce5f-3ef3-9efe-20b613cb222c",
    "fact": {
     "text": "The critics' average for this first season, on Metacritic, was 59 out of 100.",
-    "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
-    "by": "Wikipedia"
+    "url": "https://www.metacritic.com/tv/the-real-housewives-of-orange-county/season-1/",
+    "by": "Metacritic"
    },
    "hook": "The very first Housewives reunion. Nobody storms off.",
    "trivia": {
@@ -1637,11 +1882,10 @@
    "viewersM": null,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/5/episodes/friends-enemies-and-husbands-episode-2/11b52b96-80b6-3ac4-b9e4-4569ef5952a3",
    "fact": {
-    "text": "Alexis is the new one. In Season 7 she was a presenter on a Fox station in San Diego, and nobody let her forget it.",
-    "url": "https://www.realitytea.com/2012/03/07/real-housewives-of-orange-county-recap-teased-hair-tacky-behavior-and-tarnished-friendships/",
-    "by": "Reality Tea"
+    "text": "Alexis is the new one. By Season 7 she was a morning news correspondent for Fox 5 in San Diego.",
+    "url": "https://www.bustle.com/p/alexis-bellinos-return-to-the-rhoc-couldnt-have-come-at-a-shadier-time-19197165",
+    "by": "Bustle"
    },
-   "recap": "https://www.realitytea.com/2009/11/19/alexis-bellino-makes-her-debut-on-real-housewives-of-oc-plus-recap/",
    "hook": "A cuff sale is interrupted. Meanwhile, Simon sells a car.",
    "trivia": {
     "q": "How do we come to meet Alexis?",
@@ -1684,7 +1928,8 @@
      "To have a baby"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2009/11/19/alexis-bellino-makes-her-debut-on-real-housewives-of-oc-plus-recap/"
   },
   {
    "id": "rhoc-s05e04",
@@ -2016,7 +2261,8 @@
      "The New York cast"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/03/11/the-real-housewives-of-orange-county-reunion-recap-thoughts/"
   },
   {
    "id": "rhoc-s06e01",
@@ -2498,7 +2744,7 @@
     "by": "Wikipedia"
    },
    "recap": "https://www.realitytea.com/2012/02/15/real-housewives-of-orange-county-recap-buddy-buddy-friendsy-friendsy/",
-   "drama": "Vicki has asked for one evening without a fight. Peggy once went out with Jim Bellino, 15 years ago, before Alexis did. Neither she nor Jim ever mentioned it, and Alexis found out in public. She blames Peggy and not Jim. Peggy says that she was embarrassed. They go round it until there's nothing left, and Peggy goes home. She isn't in the show again until the party in Season 20.",
+   "drama": "Vicki has asked for one evening without a fight. Peggy once went out with Jim Bellino, 15 years ago, before Alexis did. Neither she nor Jim ever mentioned it, and Alexis found out in public. She blames Peggy and not Jim. Peggy says that she was embarrassed. They go round it until there's nothing left, and Peggy goes home. She turns up again at a party in Season 20.",
    "hook": "Vicki asks for one night without a fight. She doesn't get it.",
    "trivia": {
     "q": "Who quits the show in this episode?",
@@ -3023,7 +3269,8 @@
      "Bossy"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2012/07/11/real-housewives-of-orange-county-reunion-part-one-dont-get-mad-out-your-friends-dirty-secrets/"
   },
   {
    "id": "rhoc-s07e22",
@@ -3415,7 +3662,7 @@
     "url": "https://www.tvmaze.com/episodes/251646/watch-what-happens-live-10x12-lauri-peterson-mark-feuerstein"
    },
    "recap": "https://www.realitytea.com/2013/07/09/real-housewives-of-orange-county-recap-abominable-snow-blondes/",
-   "drama": "Lauri has a story about Vicki, and there's more than one man in it. She's told Gretchen, and Gretchen has mentioned it, and so has Tamra, up a mountain. Vicki's voice goes up and up. Lauri says that that isn't what she meant. Gretchen says that it's what she said. Then Tamra comes over with a kind face and asks Vicki what's the matter. Alexis holds Vicki's hand. Lydia points out that you can avoid all of this by not gossiping.",
+   "drama": "Lauri has a story about Vicki, and there's more than one other person in it. She's told Gretchen, and Gretchen has mentioned it, and so has Tamra, up a mountain. Vicki's voice goes up and up. Lauri says that that isn't what she meant. Gretchen says that it's what she said. Then Tamra comes over with a kind face and asks Vicki what's the matter. Alexis holds Vicki's hand. Lydia points out that you can avoid all of this by not gossiping.",
    "hook": "A quiet week in the snow. Then somebody repeats the gossip.",
    "trivia": {
     "q": "Where does Lydia take the group?",
@@ -4665,7 +4912,7 @@
   },
   {
    "id": "rhoc-s10e20",
-   "note": "Meghan's first reunion, and Vicki does \"judgy eyes.\" Tamra talks about her daughter. Somebody from the past has a view about her faith. And Vicki tells funny stories about her mother.",
+   "note": "Meghan's first reunion, and she shows everybody Vicki's \"judgy eyes.\" Tamra talks about her daughter. Somebody from the past has a view about her faith. And Vicki tells funny stories about her mother.",
    "key": false,
    "places": [
     "cot"
@@ -4788,6 +5035,12 @@
      "Wine"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "In the leftover scenes the women turn out to be afraid of potatoes. Tamra says that she hasn't had one in 10 years.",
+    "url": "https://www.realitytea.com/2015/11/13/real-housewives-orange-county-secrets-revealed-recap-brooks-butts-everything-nuts/",
+    "by": "Reality Tea",
+    "tag": "says"
    }
   },
   {
@@ -5100,7 +5353,7 @@
     "url": "https://www.tvmaze.com/episodes/933265/watch-what-happens-live-13x149-shannon-beador-bob-harper"
    },
    "recap": "https://www.realitytea.com/2016/09/20/real-housewives-of-orange-county-recap-pushy-business/",
-   "drama": "Shannon's girls are playing a song that they wrote, and their mother couldn't be prouder. David's mother has come without being asked. She talks to Kelly, of all people, and what she says is that Shannon had something to do with the affair. Kelly tells Shannon. Shannon wants David to put his mother right, now, outside the bathrooms. In the limo the girls ask what Grandma said, and that's the part that's hard to watch.",
+   "drama": "Shannon's girls are playing a song that they wrote, and their mother couldn't be prouder. David's mother has come without being asked. She talks to Kelly, of all people, and what she says is that Shannon had something to do with the affair. Kelly pulls Shannon aside, and Tamra says it out loud. Shannon wants David to put his mother right, now, outside the bathrooms. In the limo the girls ask what Grandma said, and that's the part that's hard to watch.",
    "hook": "The girls have a gig. The grown-ups make more noise.",
    "trivia": {
     "q": "What are Shannon's daughters in?",
@@ -5347,7 +5600,8 @@
      "The dune buggy"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2016/11/22/real-housewives-of-orange-county-reunion-part-3-humbled-bumbled/"
   },
   {
    "id": "rhoc-s12e01",
@@ -6805,7 +7059,7 @@
     ],
     "c": 1
    },
-   "drama": "In the car Tamra lets it slip that Kelly has already picked out what she'll wear to Vicki's funeral. Vicki's eyes fill up. Then she says that there are plenty of things that she could say about Kelly, and hasn't. There's a story about Kelly and her mother, for one, and some stairs. She has never said it, she says. \"But now you are,\" says Shannon."
+   "drama": "In the car Tamra lets it slip that Kelly has already picked out what she'll wear to Vicki's funeral. Vicki's eyes fill up. Then she says that there are plenty of things that she could say about Kelly, and hasn't. There's a story about Kelly's family, for one. She has never said it, she says. \"But now you are,\" says Shannon."
   },
   {
    "id": "rhoc-s14e14",
@@ -7044,7 +7298,7 @@
     ],
     "c": 2
    },
-   "drama": "It's the last of the reunion, and Kelly's crying. She'd like Vicki to have a good life, and she means it. Vicki says that hers hasn't been easy, and that she's made a lot of mistakes. She'd like it to stop. In the break they find each other in the hall, and they hug. There'll be no more rumors, they say, and no more pig pictures on the internet. It's Vicki's last reunion for years, and it ends with a hug from the last person you'd think."
+   "drama": "It's the middle part of the reunion, and Kelly's crying. She'd like Vicki to have a good life, and she means it. Vicki says that hers hasn't been easy, and that she's made a lot of mistakes. She'd like it to stop. In the break they find each other in the hall, and they hug. There'll be no more rumors, they say, and no more pig pictures on the internet. It's Vicki's last reunion for years, and it ends with a hug from the last person you'd think."
   },
   {
    "id": "rhoc-s14e23",
@@ -7055,8 +7309,8 @@
    ],
    "viewersM": 1.02,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-orange-county/6358204452082368112/seasons/14/episodes/reunion-part-3-episode-23/6ab11ac6-4587-39a6-b475-9a0f03721e68",
-   "recap": "https://www.realitytea.com/2019/12/26/real-housewives-of-orange-county-reunion-part-2-recap-free-range-rage/",
-   "drama": "Vicki doesn't approve of how Braunwyn lives, and says so, rudely. She says that she's leaving, for good this time. Gina talks, quietly, about the night when the police came to her house, and about how long it took her to call it what it was. Nobody interrupts. In the break, Kelly and Vicki meet in the corridor and hug. It's a good place for this era to stop.",
+   "recap": "https://www.realitytea.com/2019/12/27/real-housewives-of-orange-county-reunion-part-3-moral-compasses/",
+   "drama": "Vicki says that Braunwyn has broken the show's moral compass, and that it's cost her two clients. Andy goes through a few things that Vicki has done at a dinner table. \"Don't forget where you came from,\" she tells him, and she leaves, ranting, and shuts the dressing room door on the cameras. That's how she goes. Then Gina talks about the night when the police came to her house. She's sobbing. Kelly tells Tamra, who's sitting next to her, to give her a hug. There's a pillow in the way, says Tamra.",
    "hook": "Vicki has a farewell. She'd like it to be about her.",
    "trivia": {
     "q": "Who does Andy say goodbye to?",
@@ -11230,6 +11484,10 @@
   {
    "label": "TVmaze",
    "url": "https://www.tvmaze.com/shows/846/the-real-housewives-of-orange-county"
+  },
+  {
+   "label": "Taste of Reality, every Orange County tagline",
+   "url": "https://tasteofreality.com/a-definitive-list-of-every-rhoc-tagline-ever-real-housewives-of-orange-county/"
   }
  ],
  "dictionary": [

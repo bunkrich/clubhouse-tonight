@@ -28,7 +28,29 @@
    "new": [],
    "friends": [],
    "trips": "Lake Lanier (E6).",
-   "badge": "The list"
+   "badge": "The list",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "I don't keep up with the Joneses. I am the Joneses."
+    ],
+    [
+     "DeShawn Snow",
+     "I always knew I was destined for greatness."
+    ],
+    [
+     "Shereé Whitfield",
+     "People are intimidated by my success."
+    ],
+    [
+     "Lisa Wu",
+     "If it doesn't make me money, I don't do it."
+    ],
+    [
+     "Kim Zolciak-Biermann",
+     "In Atlanta, money and class do give you power."
+    ]
+   ]
   },
   {
    "season": 2,
@@ -45,7 +67,29 @@
    ],
    "friends": [],
    "trips": "Los Angeles (E5, E11), Athens (E12).",
-   "badge": "Tardy"
+   "badge": "Tardy",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "I don't keep up with the Joneses. I am the Joneses."
+    ],
+    [
+     "Shereé Whitfield",
+     "People are intimidated by my success."
+    ],
+    [
+     "Lisa Wu",
+     "If it doesn't make me money, I don't do it."
+    ],
+    [
+     "Kim Zolciak-Biermann",
+     "In Atlanta, money and class do give you power."
+    ],
+    [
+     "Kandi Burruss",
+     "I'm an independent woman, doing it for myself."
+    ]
+   ]
   },
   {
    "season": 3,
@@ -65,7 +109,33 @@
    "friends": [],
    "trips": "Palm Springs (E3), Augusta (E8), and the tour bus: Charlotte, Orlando and Miami (E13 to E15).",
    "badge": "The bus",
-   "filmed": "Spring and summer 2010 (our deduction, from the Dogwood Festival and Mother's Day)."
+   "filmed": "Spring and summer 2010 (our deduction, from the Dogwood Festival and Mother's Day).",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "When I walk into the room, I own it."
+    ],
+    [
+     "Shereé Whitfield",
+     "I like things that are elegant and sophisticated, just like me."
+    ],
+    [
+     "Kim Zolciak-Biermann",
+     "People call me a gold digger, but they just want what I have."
+    ],
+    [
+     "Kandi Burruss",
+     "I have fame and fortune, and I've earned it."
+    ],
+    [
+     "Cynthia Bailey",
+     "I know how to work it, and be seen."
+    ],
+    [
+     "Phaedra Parks",
+     "I'm the ultimate Southern belle. I get what I want."
+    ]
+   ]
   },
   {
    "season": 4,
@@ -83,7 +153,33 @@
     "Marlo Hampton"
    ],
    "trips": "Miami (E2), New York (E6), Nashville (E9), South Africa (E12 to E15).",
-   "badge": "Very rich"
+   "badge": "Very rich",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "When I walk into the room, I own it."
+    ],
+    [
+     "Shereé Whitfield",
+     "I like things that are elegant and sophisticated, just like me."
+    ],
+    [
+     "Kim Zolciak-Biermann",
+     "People call me a gold digger, but they just want what I have."
+    ],
+    [
+     "Kandi Burruss",
+     "I have fame and fortune, and I've earned it."
+    ],
+    [
+     "Cynthia Bailey",
+     "I know how to work it, and be seen."
+    ],
+    [
+     "Phaedra Parks",
+     "I'm the ultimate Southern belle. I get what I want."
+    ]
+   ]
   },
   {
    "season": 5,
@@ -103,7 +199,36 @@
    ],
    "friends": [],
    "trips": "Anguilla (E6 to E8), Los Angeles (E16), Las Vegas (E17).",
-   "badge": "The twirl"
+   "badge": "The twirl",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "I have arrived, and the spotlight is on me, honey."
+    ],
+    [
+     "Kim Zolciak-Biermann",
+     "I asked, believed, and I received."
+    ],
+    [
+     "Kandi Burruss",
+     "I may be small, but my empire keeps on growing."
+    ],
+    [
+     "Cynthia Bailey",
+     "Beauty fades, class is forever."
+    ],
+    [
+     "Kenya Moore",
+     "I won Miss USA, not Miss Congeniality.",
+     "True on both counts. She won Miss USA in 1993, and that year's Miss Congeniality was Miss Massachusetts, Stacey Blaine.",
+     "https://en.wikipedia.org/wiki/Miss_USA_1993",
+     "Wikipedia"
+    ],
+    [
+     "Porsha Williams",
+     "People say I have a picture perfect life, and I do."
+    ]
+   ]
   },
   {
    "season": 6,
@@ -119,7 +244,33 @@
    "new": [],
    "friends": [],
    "trips": "Savannah (E8 to E9), Athens (E10), Mexico (E17 to E19).",
-   "badge": "Pajamas"
+   "badge": "Pajamas",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "Success is in my DNA. When one door closes, another one opens."
+    ],
+    [
+     "Kandi Burruss",
+     "Music may be my passion, but family is forever."
+    ],
+    [
+     "Cynthia Bailey",
+     "My business is beauty, and I'm the boss."
+    ],
+    [
+     "Phaedra Parks",
+     "A true southern belle knows her worth, and I am priceless."
+    ],
+    [
+     "Kenya Moore",
+     "People may think they have me figured out, but I am always the wild card."
+    ],
+    [
+     "Porsha Williams",
+     "I am still standing, and I am making my own rules."
+    ]
+   ]
   },
   {
    "season": 7,
@@ -140,7 +291,29 @@
     "Demetria McKinney"
    ],
    "trips": "Puerto Rico (E10 to E11), Charlotte (E12), the Philippines (E19 to E20), Colorado (E26 to E28).",
-   "badge": "The contract"
+   "badge": "The contract",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "Why be so nasty and so rude when I can be so fierce and so successful?"
+    ],
+    [
+     "Cynthia Bailey",
+     "Life is about choices, and I choose Cynthia."
+    ],
+    [
+     "Phaedra Parks",
+     "When it comes to my family, I'm the judge and the jury."
+    ],
+    [
+     "Kenya Moore",
+     "People get exhausted trying to figure me out, and I just let them."
+    ],
+    [
+     "Claudia Jordan",
+     "Don't hate me because I'm beautiful. Hate me because I'm here to stay."
+    ]
+   ]
   },
   {
    "season": 8,
@@ -207,20 +380,28 @@
    "badge": "Phaedra told me",
    "taglines": [
     [
+     "Shereé Whitfield",
+     "Don't call it a comeback…call it a TAKEOVER!"
+    ],
+    [
      "Kandi Burruss",
      "Now that I've got my ace, I have a full house."
     ],
     [
-     "Shereé Whitfield",
-     "Don't call it a comeback…call it a TAKEOVER!"
+     "Cynthia Bailey",
+     "Life is a runway and Cynthia Bailey is ready to walk it alone."
+    ],
+    [
+     "Phaedra Parks",
+     "You can't always get what you want, but I can."
     ],
     [
      "Kenya Moore",
      "I give the people what they want, and they always want more."
     ],
     [
-     "Cynthia Bailey",
-     "Life is a runway and Cynthia Bailey is ready to walk it alone."
+     "Porsha Williams",
+     "I'm too blessed to be stressed and too sexy to be thirsty."
     ]
    ]
   },
@@ -243,7 +424,36 @@
    ],
    "trips": "San Francisco (E5 to E6), Houston (E10), Barcelona (E13 to E15).",
    "badge": "The roach",
-   "filmed": "From summer 2017 (our deduction: the Houston trip follows Hurricane Harvey, in late August)."
+   "filmed": "From summer 2017 (our deduction: the Houston trip follows Hurricane Harvey, in late August).",
+   "taglines": [
+    [
+     "NeNe Leakes",
+     "10 years in the game, and I'm still the tastiest peach in Atlanta!",
+     "Ten seasons, nine years. The show began on October 7, 2008, and this season opened on November 5, 2017.",
+     "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Atlanta",
+     "Wikipedia"
+    ],
+    [
+     "Shereé Whitfield",
+     "Call me a bad server, because I always spill the tea!"
+    ],
+    [
+     "Kandi Burruss",
+     "Don't mess with the boss, 'cuz you might get fired."
+    ],
+    [
+     "Cynthia Bailey",
+     "Age is just a number, but these cheekbones are timeless!"
+    ],
+    [
+     "Kenya Moore",
+     "While some were saying 'I can't,' I was saying 'I do!'"
+    ],
+    [
+     "Porsha Williams",
+     "Friends come and go, but family is forever."
+    ]
+   ]
   },
   {
    "season": 11,
@@ -311,7 +521,25 @@
    ],
    "trips": "New York (E3 to E4), Toronto (E9 to E11), Greece (E17 to E19), Chicago (E20).",
    "badge": "Snakegate",
-   "filmed": "From early summer 2019. The reunion was taped over video on April 23, 2020."
+   "filmed": "From early summer 2019. The reunion was taped over video on April 23, 2020.",
+   "taglines": [
+    [
+     "Kandi Burruss",
+     "Don't check for me unless you got a check for me."
+    ],
+    [
+     "Cynthia Bailey",
+     "The only time that I look back is to see how far I've come."
+    ],
+    [
+     "Kenya Moore",
+     "I was gone with the wind, but now I'm back and twice as fabulous."
+    ],
+    [
+     "Eva Marcille",
+     "I'm living my dreams, not above my means."
+    ]
+   ]
   },
   {
    "season": 13,
@@ -396,7 +624,10 @@
     ],
     [
      "Sanya Richards-Ross",
-     "I may be a rookie, but this isn't my first race."
+     "I may be a rookie, but this isn't my first race.",
+     "Not even close to her first. She has four Olympic gold medals, one for the 400 meters and three for the relay.",
+     "https://en.wikipedia.org/wiki/Sanya_Richards-Ross",
+     "Wikipedia"
     ],
     [
      "Marlo Hampton",
@@ -3139,7 +3370,7 @@
     ],
     "c": 2
    },
-   "drama": "Peter's bars have closed, and Cynthia's paying for everything, and he'd like an apartment of his own across town to think in. She isn't going to pay for that. Her sister's moving in, and he's angry about that too. She tells him that she's unhappy. \"I moved to Atlanta because you led me to believe in 'The Peter Thomas Dream,'\" she says, \"and none of that ended up coming true.\""
+   "drama": "Peter's businesses keep going wrong, and Cynthia's paying for everything, and he'd like an apartment of his own across town to think in. She isn't going to pay for that. Her sister's moving in, and he's angry about that too. She tells him that she's unhappy. \"I moved to Atlanta because you led me to believe in 'The Peter Thomas Dream,'\" she says, \"and none of that ended up coming true.\""
   },
   {
    "id": "rhoa-s06e11",
@@ -4836,7 +5067,8 @@
      "Lisa"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2016/03/21/real-housewives-of-atlanta-reunion-part-1-say-somethin/"
   },
   {
    "id": "rhoa-s08e19",
@@ -5274,7 +5506,7 @@
   },
   {
    "id": "rhoa-s09e15",
-   "note": "Kandi tells the others what Porsha is accusing her of. It's a very serious thing to say about somebody. At a luau, she asks Porsha to say it to her face, and Porsha does. Kandi asks Phaedra to speak up, and Phaedra won't.",
+   "note": "Kandi tells the others what Porsha is accusing her of. It's a very serious thing to say about somebody. At a dinner in Maui, she asks Porsha to say it to her face, and Porsha does. Kandi asks Phaedra to speak up, and Phaedra won't.",
    "key": true,
    "places": [
     "atl"
@@ -5289,14 +5521,14 @@
     "url": "https://www.tvmaze.com/episodes/1073257/watch-what-happens-live-14x42-porsha-williams-charlamagne-tha-god"
    },
    "recap": "https://www.realitytea.com/2017/03/06/real-housewives-atlanta-recap-dont-drink-red-solo-cup/",
-   "drama": "It's a luau, and nobody's in the mood. Porsha has told people that Kandi and her husband wanted to drug her. Kandi has got her phone out, with old messages on it, and wants Porsha to say it to her. She does. Kandi is screaming and crying. She asks Phaedra to tell everybody that she'd never do such a thing. Phaedra says that she's staying out of it. Kandi had never done anything of the kind, and it takes nine more episodes to hear where the story came from.",
-   "hook": "A luau, flowers and the angriest Kandi's ever been.",
+   "drama": "It's dinner in Maui, and nobody's in the mood. Porsha has told people that Kandi and her husband wanted to drug her. Kandi has got her phone out, with old messages on it, and wants Porsha to say it to her. She does. Kandi is screaming and crying. She asks Phaedra to tell everybody that she'd never do such a thing. Phaedra says that she's staying out of it. Kandi had never done anything of the kind, and it takes nine more episodes to hear where the story came from.",
+   "hook": "Maui, flowers and the angriest Kandi's ever been.",
    "trivia": {
-    "q": "What kind of party does it all come out at?",
+    "q": "Where are they when it all comes out?",
     "a": [
-     "A luau",
-     "A tea party",
-     "A pool party"
+     "Maui",
+     "Miami",
+     "Jamaica"
     ],
     "c": 0
    }
@@ -7977,7 +8209,7 @@
     "url": "https://www.tvmaze.com/episodes/2045786/watch-what-happens-live-18x55-drew-sidora-toya-bush-harris"
    },
    "recap": "https://www.realitytea.com/2021/03/22/real-housewives-of-atlanta-recap-mermaid/",
-   "drama": "There aren't any sweets at this Halloween party, and not much to do. LaToya tells Falynn what she thinks about how old her husband is. She tells other people about Kenya's divorce, and Kenya, who was her friend, walks away from her. LaToya decides to go, and says why. Falynn's shouting by the time they get to the door, and then she has a golf club. They're kept apart. It was the last quiet autumn that Falynn's marriage would have, too.",
+   "drama": "There aren't any sweets at this Halloween party, and not much to do. LaToya tells Falynn what she thinks about how old her husband is. She tells other people about Kenya's divorce, and Kenya, who was her friend, walks away from her. LaToya decides to go, and says why. Falynn's shouting by the time they get to the door, and then she has a golf club. They're kept apart.",
    "hook": "It's Halloween, and the scary part isn't the costumes.",
    "trivia": {
     "q": "Who's giving the Halloween party?",
@@ -8243,7 +8475,7 @@
   },
   {
    "id": "rhoa-s14e04",
-   "note": "Kandi's a producer on a Broadway play, so they all go to New York to see it. Her gift bags aren't for the shy. She and Todd argue, in the van, about an apartment he's bought in New Jersey. At dinner, Drew isn't wearing her ring.",
+   "note": "Kandi's a producer on a Broadway play, so they all go to New York to see it. Her gift bags aren't for the shy. She and Todd argue, in the van, about a condo he still has in New Jersey. At dinner, Drew isn't wearing her ring.",
    "key": false,
    "places": [
     "ny",
@@ -8264,7 +8496,7 @@
     "by": "Wikipedia"
    },
    "recap": "https://www.realitytea.com/2022/05/23/real-housewives-of-atlanta-recap-big-apple-bigger-drama/",
-   "drama": "Todd has bought an apartment in New Jersey, and Kandi has some thoughts about it. They have it out in a van, with everybody listening. At dinner, it's Drew's hand they're all looking at, because there's no ring on it. She tells them about a counseling exercise. Ralph would like her to get over the business with his assistant. Kenya tells him that he's putting his wife down in front of people. She knows what it looks like. He laughs.",
+   "drama": "Todd still has a condo in New Jersey from before they met, and Kandi has some thoughts about it. They have it out in a van, with everybody listening. At dinner, it's Drew's hand they're all looking at, because there's no ring on it. She tells them about a counseling exercise. Ralph would like her to get over the business with his assistant. Kenya tells him that he's putting his wife down in front of people. She knows what it looks like. He laughs.",
    "hook": "Kandi goes to Broadway, and everyone comes too.",
    "trivia": {
     "q": "Why is everybody in New York?",
@@ -8415,6 +8647,11 @@
      "A tea party"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Lisa Wu, a Housewife in the first two seasons, comes to the pajama party.",
+    "url": "https://www.realitytea.com/2022/07/12/top-5-takeaways-from-real-housewives-of-atlanta-season-14-episode-9/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -8436,7 +8673,9 @@
      "Destin, Florida"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/07/18/top-5-takeaways-from-real-housewives-of-atlanta-season-14-episode-10/",
+   "drama": "Marlo's trip to the mountains has one rule: everybody sleeps in the same house. Kenya would rather not. Kandi knows that Kenya's coming anyway, and she doesn't mention it. On the way there, Marlo and Sheree eat snacks the whole time, and the others aren't allowed any. Marlo tells the women that she's sent her nephews to her sister for 30 days, and that she isn't ashamed of it. One of them had punched a hole in a wall. Then Kenya walks in. Most of them are pleased."
   },
   {
    "id": "rhoa-s14e11",
@@ -8463,7 +8702,9 @@
      "Sanya"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/07/29/top-5-takeaways-from-real-housewives-of-atlanta-season-14-episode-11/",
+   "drama": "They're supposed to be going to a gem mine. They get as far as the driveway, and they're there for more than an hour. Marlo wants a talk with Kenya, on her own, now, and Kenya keeps walking off. \"I'm an icon, you're an ex-con,\" Kenya says. Sanya thinks it'll help if Marlo knows what Kenya's been saying about her nephews. It doesn't help. By the end of the day Kenya has no time for Sanya either."
   },
   {
    "id": "rhoa-s14e12",
@@ -8570,7 +8811,9 @@
      "A wedding"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/08/22/top-5-takeaways-from-real-housewives-of-atlanta-season-14-episode-15/",
+   "drama": "Drew raced Marlo in the last episode and hurt her good ankle, so she's seeing Jamaica from a bed. Sanya asked everyone to her video shoot, but the bus went without Kenya and Sheree, and she's hearing about it at dinner. Her husband takes her outside. Then she goes to work and leaves Marlo in charge, which nobody likes. At lunch the birds are aiming at the table, and Kandi and Kenya still won't move over to Marlo's. On the river Sheree tells Kenya what Sanya said, one raft away from Sanya, who's telling Marlo what she thinks of Kenya."
   },
   {
    "id": "rhoa-s14e16",
@@ -8590,7 +8833,9 @@
      "Kandi and Drew"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/08/29/top-5-takeaways-from-real-housewives-of-atlanta-season-14-episode-16/",
+   "drama": "Drew and Sheree give Kenya and Marlo a surprise party, together, for both of their birthdays. The friends of each say something kind. Before it starts Drew hands Sheree a bill for her half, and Sheree isn't keen on it. \"Sheree don't pay,\" Drew says, and that's going to stick. Kenya won't make up. Sanya calls Kenya to warn her off her husband, and Kenya, who's just woken up, says that she'll have to call back. And Sheree asks Phaedra's ex, Apollo, to model for her, and gets his advice on Tyrone. It isn't what she was hoping for."
   },
   {
    "id": "rhoa-s14e17",
@@ -8610,6 +8855,11 @@
      "The models"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "More than 200 people turn up to see the clothes. Tyrone brings flowers, and the show puts the price on the screen: $14.99.",
+    "url": "https://www.realitytea.com/2022/09/05/top-5-takeaways-from-real-housewives-of-atlanta-season-14-finale/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -8628,6 +8878,11 @@
      "Sanya"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "The She by Sheree website crashed as soon as it opened. When it came back, there was a hoodie for $150.",
+    "url": "https://www.realitytea.com/2022/09/12/top-5-takeaways-from-real-housewives-of-atlanta-season-14-reunion-part-1/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -8653,7 +8908,8 @@
      "Marlo"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/09/19/top-5-takeaways-from-real-housewives-of-atlanta-season-14-reunion-part-2/"
   },
   {
    "id": "rhoa-s14e20",
@@ -10094,7 +10350,7 @@
     "url": "https://www.tvmaze.com/episodes/3679591/watch-what-happens-live-23x117-fortune-feimster-shamea-morton"
    },
    "fact": {
-    "text": "K. Michelle leads the way to nowhere: while the others are at the graveyard, her half of the group has a \"spa day\" in a lukewarm tub.",
+    "text": "While Phaedra takes one group to the cemetery, Porsha leads the \"spa day\" crowd to a hot tub that turns out to be lukewarm.",
     "url": "https://www.realitytea.com/2026/07/20/real-housewives-of-atlanta-rhoa-season-17-episode-15-recap/",
     "by": "Reality Tea"
    },
@@ -11063,7 +11319,7 @@
   },
   {
    "lead": "Kandi did fourteen in a row.",
-   "text": "Seasons 2 to 15. She was the first Housewife in any city to be in fourteen seasons."
+   "text": "Seasons 2 to 15. She was the first Housewife in any city to be full-time for fourteen seasons."
   },
   {
    "lead": "Shereé has left three times.",
@@ -11098,6 +11354,10 @@
   {
    "label": "TVmaze",
    "url": "https://www.tvmaze.com/shows/597/the-real-housewives-of-atlanta"
+  },
+  {
+   "label": "Taste of Reality, every Atlanta tagline",
+   "url": "https://tasteofreality.com/every-rhoa-real-housewives-of-atlanta-tagline-taglines-ever/"
   }
  ],
  "dictionary": [

@@ -82,7 +82,7 @@
     ],
     [
      "Karen Huger",
-     "Potomac put me on a peddle stool and the view is spectacular."
+     "Potomac put me on a pedestal, and the view is spectacular."
     ],
     [
      "Monique Samuels",
@@ -227,7 +227,10 @@
     ],
     [
      "Robyn Dixon",
-     "I live in a house full of ballers, but I never get played."
+     "I live in a house full of ballers, but I never get played.",
+     "The ballers part is true. Juan Dixon was the Most Outstanding Player when Maryland won the 2002 NCAA title.",
+     "https://en.wikipedia.org/wiki/Juan_Dixon",
+     "Wikipedia"
     ],
     [
      "Ashley Darby",
@@ -533,7 +536,37 @@
    ],
    "trips": "Delaware shore (E5 to E7).",
    "badge": "Karen came home",
-   "filmed": "From April 2026. The beach trip was filmed in early May."
+   "filmed": "From April 2026. The beach trip was filmed in early May.",
+   "taglines": [
+    [
+     "Gizelle Bryant",
+     "I can honor my past and still read you in the present."
+    ],
+    [
+     "Ashley Darby",
+     "I'm no one's sugar mama, but I still make life sweet."
+    ],
+    [
+     "Karen Huger",
+     "I found my higher self, but humbling you? No problem."
+    ],
+    [
+     "Wendy Osefo",
+     "All eyes are on me, so I might as well give them a show."
+    ],
+    [
+     "Stacey Rusch",
+     "Talk about depth. Talk about truth. Talk about Stacey."
+    ],
+    [
+     "Tia Glover",
+     "I may speak the King's English, but I will never entertain a jester."
+    ],
+    [
+     "Courtney Ajinça",
+     "I came to spread the word, and maybe a little gospel."
+    ]
+   ]
   }
  ],
  "episodes": [
@@ -617,7 +650,8 @@
      "Whiskey"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2016/02/01/real-housewives-potomac-recap-little-whiskey-can/"
   },
   {
    "id": "rhop-s01e04",
@@ -698,7 +732,9 @@
      "Ray"
     ],
     "c": 0
-   }
+   },
+   "drama": "They all go to a drag show, and they get teased from the stage. Then a man comes through the crowd. It's Michael, who's come to surprise his wife. Karen won't sleep in a house with a man in it. Ashley says that it's his house, and that they're leaving in the morning. The others ride home without her, and wait on the sofas. Karen's had enough of manners for one night. Gizelle thanks Michael for her small room, where it was 102 degrees.",
+   "recap": "https://www.realitytea.com/2016/03/14/real-housewives-potomac-recap-reading-fundamental/"
   },
   {
    "id": "rhop-s01e08",
@@ -723,7 +759,8 @@
      "A hat line"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2016/03/21/real-housewives-potomac-recap-shades-shade/"
   },
   {
    "id": "rhop-s01e09",
@@ -751,7 +788,13 @@
      "who": "Katie Rost",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-1/blogs/katie-rost/katie-the-butt-grabbing-incident-pushed-me"
     }
-   ]
+   ],
+   "fact": {
+    "text": "Charrisse's birthday party had a budget of $80,000. Her husband wasn't at it.",
+    "url": "https://www.realitytea.com/2016/03/28/real-housewives-potomac-recap-fifty-sense/",
+    "by": "Reality Tea"
+   },
+   "drama": "Robyn and Gizelle see Michael grab Andrew on the dance floor, and they call Ashley over. She says that it's just Michael being fun. Then Robyn wonders if he thinks it's all right because he's white, and Katie, who's biracial, is furious about that. She gets on to what Robyn looks like and who her ancestors were, and it's painful to watch. Ashley asks Michael. He says that it didn't happen, and then that he may have patted him. The party goes on."
   },
   {
    "id": "rhop-s01e10",
@@ -844,7 +887,13 @@
      "A restaurant"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Oz, Ashley and Michael's restaurant, sells emu, kangaroo and camel. He'd put more than $1 million into it.",
+    "url": "https://www.realitytea.com/2017/04/03/real-housewives-potomac-season-2-premiere-recap-humping-cause/",
+    "by": "Reality Tea"
+   },
+   "drama": "Charrisse is getting divorced, and she has a new self called Sha Sha, who's written a rap. She performs it for her daughter, on a hoverboard, in the kitchen. It's about Gizelle, who's also had a letter from her lawyer. Karen and Ray look at a smaller house, and it doesn't have a circular driveway, so that's that. And Ashley would like a baby. Michael points at the restaurant, and at how much it's costing him, and says not yet."
   },
   {
    "id": "rhop-s02e02",
@@ -869,7 +918,8 @@
      "A ballet night"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/"
   },
   {
    "id": "rhop-s02e03",
@@ -992,7 +1042,8 @@
      "Kangaroo"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2017/05/22/real-housewives-potomac-season-2-episode-7-fingers-faces-frost/"
   },
   {
    "id": "rhop-s02e08",
@@ -1129,6 +1180,11 @@
      "Where they stand"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "The champagne room at Charrisse's house cost more than $80,000. Karen's new rental has 14,000 square feet and nine bedrooms.",
+    "url": "https://www.realitytea.com/2017/07/03/real-housewives-potomac-season-2-finale-long-grand-dame/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1147,6 +1203,11 @@
      "Ashley's menu"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Ray's nickname, the Black Bill Gates, came from a hair salon.",
+    "url": "https://www.realitytea.com/2017/07/10/real-housewives-potomac-season-2-reunion-part-1-rapping-rehashing/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1165,7 +1226,8 @@
      "A ballad"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2017/07/17/real-housewives-of-potomac-season-2-reunion-part-2-nots/"
   },
   {
    "id": "rhop-s03e01",
@@ -1661,7 +1723,7 @@
     "c": 2
    },
    "fact": {
-    "text": "Ashley's parents-in-law weren't in the restaurant, but her own family was: she'd put up $35,000 toward her mother's new start, and it still wasn't finished.",
+    "text": "Robyn had put $35,000 into her fixer-upper by now. It still wasn't finished, and she'd fired a contractor.",
     "url": "https://www.realitytea.com/2018/08/06/real-housewives-of-potomac-finale-recap-mind-your-business/",
     "by": "Reality Tea"
    },
@@ -1689,7 +1751,8 @@
      "Gizelle"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2018/08/13/the-real-housewives-of-potomac-reunion-part-1-recap-faux-friends-and-schadenfreude/"
   },
   {
    "id": "rhop-s03e20",
@@ -2381,8 +2444,8 @@
    },
    "fact": {
     "text": "The fight happened on October 16, 2019. Both women filed complaints, and prosecutors dropped both cases after looking at the show's own footage.",
-    "url": "https://www.realitytea.com/2019/12/27/second-degree-assault-charges-against-real-housewives-of-potomac-stars-monique-samuels-candiace-dillard-dismissed/",
-    "by": "Reality Tea"
+    "url": "https://realityblurb.com/2019/12/28/charges-dismissed-against-rhops-monique-samuels-and-candiace-dillard-following-fight-their-attorneys-speak-out/",
+    "by": "Reality Blurb"
    },
    "recap": "https://www.realitytea.com/2020/09/21/real-housewives-of-potomac-recap-drag-me-monique/",
    "drama": "Everyone could see it coming. Monique and Candiace, who had been close friends, get into an argument at Gizelle's wine tasting and it turns physical. Both women filed complaints, both were charged, and both cases were dropped. The group splits over who was at fault, and Monique leaves the show after the season. She has since said it made her look hard at how she reacts.",
@@ -3737,7 +3800,8 @@
      "Her wedding plans"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/02/06/real-housewives-of-potomac-season-7-finale-robyn-finally-gets-married/"
   },
   {
    "id": "rhop-s07e18",
@@ -3774,7 +3838,8 @@
      "Jacqueline"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/02/27/real-housewives-of-potomac-season-7-reunion-part-2-the-ladies-attempt-to-move-forward-after-a-season-of-drama/"
   },
   {
    "id": "rhop-s07e20",
@@ -3799,7 +3864,8 @@
      "Robyn"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/03/06/real-housewives-of-potomac-season-7-reunion-part-3-chris-bassett-and-gizelle-bryant-finally-confront-each-other/"
   },
   {
    "id": "rhop-s08e01",
@@ -5364,7 +5430,8 @@
      "Karen"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2026/03/02/the-real-housewives-of-potomac-rhop-season-10-episode-20-reunion-part-3/"
   },
   {
    "id": "rhop-s11e01",
@@ -5909,7 +5976,7 @@
   },
   {
    "name": "Karen Huger",
-   "roles": "mmmmmmmmm-m"
+   "roles": "mmmmmmmmmgm"
   },
   {
    "name": "Robyn Dixon",
@@ -5917,11 +5984,11 @@
   },
   {
    "name": "Charrisse Jackson-Jordan",
-   "roles": "mmf---ff---"
+   "roles": "mmf-g-ff-g-"
   },
   {
    "name": "Katie Rost",
-   "roles": "m--f-------"
+   "roles": "mg-f--g----"
   },
   {
    "name": "Monique Samuels",
@@ -5937,7 +6004,7 @@
   },
   {
    "name": "Askale Davis",
-   "roles": "-----f-----"
+   "roles": "-----fg----"
   },
   {
    "name": "Mia Thornton",
@@ -5945,7 +6012,7 @@
   },
   {
    "name": "Jacqueline Blake",
-   "roles": "------f-f--"
+   "roles": "------fgf--"
   },
   {
    "name": "Nneka Ihim",
@@ -5953,11 +6020,11 @@
   },
   {
    "name": "Keiarna Stewart",
-   "roles": "-------fmm-"
+   "roles": "----g--fmm-"
   },
   {
    "name": "Stacey Rusch",
-   "roles": "--------mmm"
+   "roles": "------g-mmm"
   },
   {
    "name": "Jassi Rideaux",
@@ -6091,6 +6158,10 @@
   {
    "label": "Washington Post, Nov 2015",
    "url": "https://www.washingtonpost.com/news/reliable-source/wp/2015/11/11/bravo-announces-real-housewives-of-potomac/"
+  },
+  {
+   "label": "Taste of Reality, the Season 11 taglines",
+   "url": "https://tasteofreality.com/rhop-real-housewives-of-potomac-season-11-taglines-bravo-tv-gizelle-stacey-rusch-karen-huger-wendy-osefo/"
   }
  ],
  "dictionary": [

@@ -29,7 +29,29 @@
    "friends": [],
    "trips": "The Hamptons, Martha's Vineyard and St. Barts (E1 to E2).",
    "badge": "Manhattan Moms",
-   "filmed": "From summer 2007. Bravo announced it that September as Manhattan Moms."
+   "filmed": "From summer 2007. Bravo announced it that September as Manhattan Moms.",
+   "taglines": [
+    [
+     "Bethenny Frankel",
+     "New York City is my playground."
+    ],
+    [
+     "LuAnn de Lesseps",
+     "I never feel guilty about being privileged."
+    ],
+    [
+     "Alex McCord",
+     "To a certain group of people in New York, status is everything."
+    ],
+    [
+     "Ramona Singer",
+     "I like making my own money, I find that an aphrodisiac."
+    ],
+    [
+     "Jill Zarin",
+     "I run with a fabulous circle of people."
+    ]
+   ]
   },
   {
    "season": 2,
@@ -89,7 +111,33 @@
    ],
    "friends": [],
    "trips": "The Hamptons (E4), Marrakesh (E8 to E10).",
-   "badge": "The camel"
+   "badge": "The camel",
+   "taglines": [
+    [
+     "LuAnn de Lesseps",
+     "I thought I had it good before, but I am just getting started."
+    ],
+    [
+     "Alex McCord",
+     "I've always had opinions. Now people know it."
+    ],
+    [
+     "Ramona Singer",
+     "If people can't handle the truth, it's really not my problem."
+    ],
+    [
+     "Jill Zarin",
+     "Good or bad, I know who I am and I own it."
+    ],
+    [
+     "Kelly Bensimon",
+     "I'm living the American dream one mistake at a time."
+    ],
+    [
+     "Cindy Barshop",
+     "I have everything that I ever wanted, and it's all on my own terms."
+    ]
+   ]
   },
   {
    "season": 5,
@@ -109,7 +157,39 @@
    ],
    "friends": [],
    "trips": "London (E6 to E7), Miami (E8 to E9), St. Barts (E13 to E15).",
-   "badge": "The pirate"
+   "badge": "The pirate",
+   "taglines": [
+    [
+     "LuAnn de Lesseps",
+     "To some people, living elegantly just comes naturally."
+    ],
+    [
+     "Ramona Singer",
+     "I'm not afraid to say what everyone else is thinking."
+    ],
+    [
+     "Sonja Morgan",
+     "A little Sonja will spice up any party."
+    ],
+    [
+     "Aviva Drescher",
+     "Never underestimate a woman born and raised in New York City.",
+     "True. Born in Manhattan, raised on the Upper West Side.",
+     "https://en.wikipedia.org/wiki/Aviva_Drescher",
+     "Wikipedia"
+    ],
+    [
+     "Carole Radziwill",
+     "I may be a princess, but I'm definitely not a drama queen.",
+     "True. She's the widow of Prince Anthony Radziwiłł, of the old Polish noble family. She also has three Emmys, for news.",
+     "https://en.wikipedia.org/wiki/Carole_Radziwill",
+     "Wikipedia"
+    ],
+    [
+     "Heather Thomson",
+     "My success is built on making women look and feel their best. Holla!"
+    ]
+   ]
   },
   {
    "season": 6,
@@ -130,7 +210,33 @@
    ],
    "trips": "The Hamptons (E4), the Berkshires (E9 to E10), Saratoga (E13), Montana (E15 to E17).",
    "badge": "The leg",
-   "filmed": "From May 2013, after the cast held out for a better deal. It aired almost a year later than planned."
+   "filmed": "From May 2013, after the cast held out for a better deal. It aired almost a year later than planned.",
+   "taglines": [
+    [
+     "Ramona Singer",
+     "Get the Pinot ready, because it's Turtle Time!"
+    ],
+    [
+     "Sonja Morgan",
+     "Sometimes Sonja has to go commando. What can I say?"
+    ],
+    [
+     "Aviva Drescher",
+     "When people tell me I'm fake, I know they're just pulling my leg."
+    ],
+    [
+     "Carole Radziwill",
+     "If you're going to talk about me behind my back, at least check out my great a**."
+    ],
+    [
+     "Heather Thomson",
+     "A true New Yorker never backs down, and I'm no exception. Holla!"
+    ],
+    [
+     "Kristen Taekman",
+     "I may not be the sharpest tool in the shed, but I'm pretty!"
+    ]
+   ]
   },
   {
    "season": 7,
@@ -151,7 +257,41 @@
    "friends": [],
    "trips": "Atlantic City (E6), the Berkshires (E9 to E10), Turks and Caicos (E12 to E15), London (E17).",
    "badge": "Uncool",
-   "filmed": "From fall 2014. Bethenny's return was announced that October."
+   "filmed": "From fall 2014. Bethenny's return was announced that October.",
+   "taglines": [
+    [
+     "Bethenny Frankel",
+     "I'm not a Housewife, but I am real."
+    ],
+    [
+     "LuAnn de Lesseps",
+     "One should know… never count out the Countess."
+    ],
+    [
+     "Ramona Singer",
+     "I know I'm a piece of work, but now I'm a work in progress."
+    ],
+    [
+     "Sonja Morgan",
+     "My yacht may have sailed, but my ship is coming in."
+    ],
+    [
+     "Carole Radziwill",
+     "All play and no work makes me a happy girl."
+    ],
+    [
+     "Heather Thomson",
+     "I'm stronger than anything in my way. Holla!"
+    ],
+    [
+     "Kristen Taekman",
+     "Pretty is smarter than you think."
+    ],
+    [
+     "Dorinda Medley",
+     "I give Uptown a whole new attitude."
+    ]
+   ]
   },
   {
    "season": 8,
@@ -221,7 +361,40 @@
    "friends": [],
    "trips": "The Hamptons (E3 to E4), the Berkshires (E8 to E10), Vermont (E13 to E14), Mexico (E16 to E18).",
    "badge": "Tequila",
-   "filmed": "The 2016 election and the January 2017 Women's March are both on screen (our deduction)."
+   "filmed": "The 2016 election and the January 2017 Women's March are both on screen (our deduction).",
+   "taglines": [
+    [
+     "Bethenny Frankel",
+     "If you're going to take a shot at this B, you better not miss."
+    ],
+    [
+     "LuAnn de Lesseps",
+     "The only title I'd trade Countess for, is Wife.",
+     "She made that exact trade. Marrying Tom D'Agostino on December 31, 2016 ended the courtesy title. They split in August 2017, with the season still on.",
+     "https://en.wikipedia.org/wiki/Luann_de_Lesseps",
+     "Wikipedia"
+    ],
+    [
+     "Ramona Singer",
+     "I'm an acquired taste. If you don't like me? Acquire some taste!"
+    ],
+    [
+     "Sonja Morgan",
+     "There's nothing grey about my gardens."
+    ],
+    [
+     "Carole Radziwill",
+     "In the politics of friendship, I win the popular vote."
+    ],
+    [
+     "Dorinda Medley",
+     "I tell it like it is, but I always make it nice."
+    ],
+    [
+     "Tinsley Mortimer",
+     "A good set of lashes can fix anything, even a mugshot."
+    ]
+   ]
   },
   {
    "season": 10,
@@ -239,7 +412,33 @@
    "friends": [],
    "trips": "The Hamptons (E3 to E4), Puerto Rico (E7), the Berkshires (E8 to E9), a Connecticut spa (E12 to E13), Cartagena (E15 to E17).",
    "badge": "The boat",
-   "filmed": "Fall 2017 to early 2018. The Colombia boat ride was in the news in February 2018."
+   "filmed": "Fall 2017 to early 2018. The Colombia boat ride was in the news in February 2018.",
+   "taglines": [
+    [
+     "Bethenny Frankel",
+     "It's great to be successful. But it's even better to B Strong."
+    ],
+    [
+     "LuAnn de Lesseps",
+     "The most interesting people make the best headlines."
+    ],
+    [
+     "Ramona Singer",
+     "Age is an issue of mind over matter: If you don't mind, it doesn't matter!"
+    ],
+    [
+     "Sonja Morgan",
+     "I'm not just a last name. I'm a legacy."
+    ],
+    [
+     "Carole Radziwill",
+     "In the marathon of life, loyalty is everything."
+    ],
+    [
+     "Tinsley Mortimer",
+     "Come on, why cook when I can order room service?"
+    ]
+   ]
   },
   {
    "season": 11,
@@ -1006,7 +1205,8 @@
      "Three"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2009/05/13/the-mean-housewives-of-new-york-reunion-part-1-gets-heated/"
   },
   {
    "id": "rhony-s02e14",
@@ -1265,7 +1465,9 @@
      "LuAnn"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/04/26/the-real-housewives-of-new-york-city-episode-8-recap/",
+   "drama": "Bethenny's engaged, and the first person she tells is Alex, which would have been a surprise to both of them a year before. Everybody's at Kelly's party for Gotham magazine in very little clothing. Bethenny calls it \"a yard sale of body parts.\" When she comes in, Jill goes to the other side of the room. At the end of the night Jill comes back and congratulates her. Bethenny's polite about it, and tells us later that she's done. LuAnn takes Mario to one side about the word \"Countless,\" and does it in Italian."
   },
   {
    "id": "rhony-s03e09",
@@ -1294,7 +1496,8 @@
      "Alex"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/04/30/real-housewives-of-nyc-episode-9-recap-alex-has-a-message/"
   },
   {
    "id": "rhony-s03e10",
@@ -1314,7 +1517,9 @@
      "Morocco"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/05/08/real-housewives-of-nyc-episode-10-recap-the-jill-zarin-show/",
+   "drama": "Ramona tells Jill that Bethenny's father has died. Jill can't believe that nobody told her, and she blames Ramona. Alex had told her that he was very ill, though, and Jill had said that they weren't close. Now Jill has sent Alex a text asking who's died, and it's the first she's sent her in weeks. Alex walks into Jennifer's party and lets her have it. \"You are in high school, you are a mean girl and you are in high school!\" she says. She'd had two seasons to think about it."
   },
   {
    "id": "rhony-s03e11",
@@ -1373,7 +1578,8 @@
      "A hotel chef"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/05/21/the-real-housewives-of-nyc-episode-12-recap-a-mental-meltdown/"
   },
   {
    "id": "rhony-s03e13",
@@ -1395,7 +1601,8 @@
      "Mario"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/05/28/real-housewives-of-nyc-episode-13-recap-jill-gets-shut-down/"
   },
   {
    "id": "rhony-s03e14",
@@ -1454,7 +1661,8 @@
      "Jill"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2010/06/11/recap-the-real-housewives-of-nyc-reunion-part-1/"
   },
   {
    "id": "rhony-s03e16",
@@ -1549,7 +1757,8 @@
      "Interior design"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/"
   },
   {
    "id": "rhony-s04e02",
@@ -1638,7 +1847,9 @@
      "Pinot grigio"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/04/29/real-housewives-of-nyc-recap-missing-teeth-to-quogue-or-not-to-quogue-and-pinot-pinot-pinot/",
+   "drama": "Ramona has insulted LuAnn the night before, and LuAnn is good about it. On the beach Sonja asks Kelly why she won't make up with Ramona. Kelly lies down and makes sand angels until the question goes away. At Cindy's in Quogue, Ramona doesn't care for the horse, chases Kelly, and has words with Cindy's brother about a cigar in front of their parents. Cindy has to step in. Then Ramona cries. She and Cindy make up over a bowl of dip. LuAnn has a name for what the wine does to her: \"Pinot polar.\""
   },
   {
    "id": "rhony-s04e05",
@@ -1687,7 +1898,13 @@
      "A wine"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "Sonja's party is in the vine vault at Cipriani. Simon's a gladiator and Alex is Cleopatra.",
+    "url": "https://www.realitytea.com/2011/05/13/real-housewives-of-nyc-recap-no-ifs-ands-or-butts/",
+    "by": "Reality Tea"
+   },
+   "drama": "Ramona's launching a pinot grigio, and Jennifer, who's just been married, tells her something. At the wedding Jill had asked her why she'd invited Alex, and why she'd want Ramona for a friend. Ramona thinks that the party is a good time to take this up with Jill. There's a waiter trying to give them pizza. Jill goes outside, has a word with the bride, and comes back to say that it's all sorted out. Ramona doesn't think it is. Jill ends up crying on LuAnn, and the others pick a side."
   },
   {
    "id": "rhony-s04e07",
@@ -1707,7 +1924,9 @@
      "Bullying"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/05/20/real-housewives-of-nyc-recap-more-pinot-more-drama-less-class/",
+   "drama": "Jill's lunch is to raise money against bullying. LuAnn marches in and calls Ramona a name. Ramona has set up a table with her own wine on it, and in the front row she gives her glass a chair. Kelly wasn't going to Morocco, and now she says that Bravo told her it's in her contract. Then Jill's stepdaughter gets up to talk about being bullied for how she looks. Ramona's looking for empty glasses. She says something about her face afterwards that Jill won't forget, and Jill, for once, doesn't say anything back."
   },
   {
    "id": "rhony-s04e08",
@@ -1903,7 +2122,8 @@
      "Burlesque"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/07/08/real-housewives-of-nyc-recap-a-burlesque-bonanza-with-a-side-of-leftovers/"
   },
   {
    "id": "rhony-s04e15",
@@ -6166,6 +6386,11 @@
      "Dorinda and LuAnn"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "Sonja's reunion dress is one of her own, and it cost $105. Her townhouse was out for rent at $36,000 a month.",
+    "url": "https://www.realitytea.com/2019/07/12/real-housewives-of-new-york-reunion-part-1-feelin-jovani/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6666,9 +6891,9 @@
    "viewersM": 1.16,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-new-york-city/8023583101930400112/seasons/12/episodes/back-on-the-hump-episode-17/9575158c-8579-3cd9-9a8a-bd43e0dbee95",
    "fact": {
-    "text": "This was the show's 200th episode, near enough. The live show marked it that same night.",
-    "url": "https://www.tvmaze.com/shows/750/the-real-housewives-of-new-york-city",
-    "by": "TVmaze"
+    "text": "The live show marked New York's 200th episode that same night.",
+    "url": "https://www.imdb.com/title/tt12875256/",
+    "by": "IMDb"
    },
    "recap": "https://www.realitytea.com/2020/08/07/real-housewives-of-new-york-recap-back-on-the-hump/",
    "hook": "LuAnn and a camel. Again.",
@@ -7376,7 +7601,8 @@
      "All six"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/07/17/real-housewives-of-new-york-city-season-14-premiere-recap-rhony/"
   },
   {
    "id": "rhony-s14e02",
@@ -7409,7 +7635,8 @@
      "Candles"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/07/24/real-housewives-of-new-york-season-14-episode-2-recap/"
   },
   {
    "id": "rhony-s14e03",
@@ -7436,7 +7663,8 @@
      "Bakes"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/07/31/real-housewives-of-new-york-season-14-episode-3-recap/"
   },
   {
    "id": "rhony-s14e04",
@@ -7463,7 +7691,9 @@
      "Brynn"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/08/07/real-housewives-of-new-york-season-14-episode-4-recap/",
+   "drama": "Brynn doesn't have a family to go home to, so Sai throws a Thanksgiving for her, and calls it Brynnsgiving. Everybody has to take their shoes off, and Erin minds. She has come from her grandmother's memorial. Sai says that she'd never let anyone go hungry at her house, and coughs Erin's name. Then they ask Brynn how she is, and she tells them. She lived with her parents for the first six months of her life. They were very young and very poor, and nobody came for her when they should have. It stops there, mid-sentence."
   },
   {
    "id": "rhony-s14e05",
@@ -7490,7 +7720,8 @@
      "Jenna"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/08/14/real-housewives-of-new-york-season-14-episode-5-recap/"
   },
   {
    "id": "rhony-s14e06",
@@ -7633,7 +7864,7 @@
     "url": "https://www.tvmaze.com/episodes/2649701/watch-what-happens-live-20x153-brynn-whitfield-tyler-cameron"
    },
    "fact": {
-    "text": "Ubah explained afterward that her family is spread around the world, and her phone is how they reach her.",
+    "text": "Ubah explained afterward that her family escaped a war-torn country, and her phone is her link to her mother and sisters.",
     "url": "https://www.realitytea.com/2023/09/22/ubah-hassan-accuses-erin-lichy-lying-screaming-at-her-during-phone-prank/",
     "by": "Reality Tea",
     "tag": "says"
@@ -7819,7 +8050,8 @@
      "She's a dentist"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/10/01/real-housewives-of-new-york-season-15-episode-1-recap-apple-of-my-lie/"
   },
   {
    "id": "rhony-s15e02",
@@ -9430,6 +9662,10 @@
   {
    "label": "TVmaze",
    "url": "https://www.tvmaze.com/shows/750/the-real-housewives-of-new-york-city"
+  },
+  {
+   "label": "Taste of Reality, every New York tagline",
+   "url": "https://tasteofreality.com/rhony-tagline-compilation-real-housewives-of-new-york-taglines-all-collection-bravo-tv/"
   }
  ],
  "dictionary": [

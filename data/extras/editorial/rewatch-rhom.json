@@ -193,7 +193,10 @@
     ],
     [
      "Julia Lemigova",
-     "Life is like tennis. You can win at singles, but doubles are more fun."
+     "Life is like tennis. You can win at singles, but doubles are more fun.",
+     "She'd know. Her wife, Martina Navratilova, won 31 Grand Slam titles in women's doubles, the most ever.",
+     "https://en.wikipedia.org/wiki/Martina_Navratilova",
+     "Wikipedia"
     ],
     [
      "Lisa Hochstein",
@@ -387,6 +390,11 @@
      "Adriana"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "It wasn't meant to be a Housewives show. Bravo made it as Miami Social Club and changed its mind later.",
+    "url": "https://www.realitytea.com/2011/02/23/the-real-housewives-of-miami-premiere-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -415,7 +423,7 @@
     "Dionne Warwick",
     "Pharrell Williams"
    ],
-   "drama": "Lea's gala raises money for kids in trouble with the law, and she takes the guest list seriously. Cristy comes with two friends and no RSVP. Lea says nobody eats free at a charity dinner. Cristy says she'd told Lea she probably wouldn't make it, had a flat tire, stayed about 20 minutes and brought a check. It should have ended there. Then the bill arrived.",
+   "drama": "Lea's gala raises money for kids in trouble with the law, and she takes the guest list seriously. Cristy comes with two friends and no RSVP. Lea says that's not how it's done. Cristy says she hadn't planned to come, so she hadn't bought a ticket, and she only looked in to say hello. It should have ended there. Lea sends her a bill.",
    "blogs": [
     {
      "who": "Lea",
@@ -435,7 +443,8 @@
      "Cristy"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/03/02/the-real-housewives-of-miami-premiere-recap-party-crashing-101/"
   },
   {
    "id": "rhom-s01e03",
@@ -461,6 +470,11 @@
      "The gallery walls"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Alexia's boys go shopping for a car. They come home with a Toyota FJ Cruiser for $24,800, and nobody tries to haggle.",
+    "url": "https://www.realitytea.com/2011/03/09/the-real-housewives-of-miami-recap-the-galleria/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -494,7 +508,8 @@
      "An invoice"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/03/16/the-real-housewives-of-miami-recap-latin-pig/"
   },
   {
    "id": "rhom-s01e05",
@@ -531,7 +546,8 @@
      "Aspen"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/03/23/the-real-housewives-of-miami-recap-just-another-cooking-party/"
   },
   {
    "id": "rhom-s01e06",
@@ -546,7 +562,7 @@
     "Michelle Bernstein"
    ],
    "watch": "Elsa's face just before she says it.",
-   "drama": "Marysol's mother, Elsa, is a psychic. Larsa says she doesn't believe in it and dares her to prove it. Elsa gives in and says what she sees: a woman who is emotionally immature. Larsa answers by talking about how good her life is, and later calls Elsa a name in front of her daughter. Marysol didn't forget it.",
+   "drama": "Marysol's mother, Elsa, is a psychic. Larsa says she doesn't believe in it and dares her to prove it. Elsa gives in and says what she sees: a woman who is emotionally immature. Larsa answers by talking about how good her life is, and later has a joke with Cristy about Elsa's looks. At Lea's lunch she tells Marysol that the reading was too negative.",
    "blogs": [
     {
      "who": "Marysol",
@@ -570,7 +586,8 @@
      "Emotionally immature"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2011/03/30/the-real-housewives-of-miami-finale-recap-adios/"
   },
   {
    "id": "rhom-s01e07",
@@ -590,6 +607,11 @@
      "Andy Cohen"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "This was Bravo's first live Housewives reunion.",
+    "url": "https://www.realitytea.com/2011/04/06/the-real-housewives-of-miami-reunion-recap-out-with-a-bang/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -624,7 +646,8 @@
      "Joanna"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2012/09/14/real-housewives-of-miami-recap-where-the-boob-gods-are/"
   },
   {
    "id": "rhom-s02e02",
@@ -670,7 +693,8 @@
      "Dentist"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2012/09/21/real-housewives-of-miami-recap-delusion-on-the-rocks/"
   },
   {
    "id": "rhom-s02e03",
@@ -696,7 +720,14 @@
      "Lea's gala"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "Joanna's family came from Poland when she was five. Romain says he arrived from France with $1,000, worked his way through the clubs, and ended up owning one.",
+    "url": "https://www.realitytea.com/2012/09/28/real-housewives-of-miami-recap-house-of-booze-boobs/",
+    "by": "Reality Tea",
+    "tag": "says"
+   },
+   "drama": "Lisa has them all round first, and somebody finally says out loud what's been done to Elsa's face. Lisa saves it by raising her arms. \"This house was built by boobs!\" she says. Then they go to Mynt, Romain's club. He warns Joanna about her drinks, and she has another. Marysol and Elaine argue about a red carpet. Adriana leans on Romain and asks him if he likes brunettes. Joanna sees her sister's ex in the DJ booth and starts screaming, and then she and Marta are screaming at each other. Romain tells her that she's ruined his night, and he walks out."
   },
   {
    "id": "rhom-s02e04",
@@ -733,6 +764,11 @@
      "Warhol"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "The Dalí in the exhibition is Adriana's own. Frederic has to take it down off the wall, and she watches how he holds it.",
+    "url": "https://www.realitytea.com/2012/10/05/real-housewives-of-miami-recap-social-studies/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -753,7 +789,8 @@
      "Black & White"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2012/10/12/real-housewives-of-miami-recap-the-biggest-famewhore-of-them-all/"
   },
   {
    "id": "rhom-s02e06",
@@ -790,7 +827,13 @@
      "Ocean Drive"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Joanna has to go out and buy plates to serve Romain dinner. They didn't have any.",
+    "url": "https://www.realitytea.com/2012/10/19/real-housewives-of-miami-recap/",
+    "by": "Reality Tea"
+   },
+   "drama": "Joanna finds Romain's computer open, and there's a long chain of messages to another woman in it. He's written that he'd like to leave. Her sister says to drop him. Ana says to fight for him, and they plan a risotto. Marta comes to help and gets shouted at all the way through, and there's a call to Ana about the rice. Then Romain walks in, and there's dinner, on new plates. Joanna tells him what she's read. He says it's true, and that he was fed up. They decide to try."
   },
   {
    "id": "rhom-s02e07",
@@ -820,7 +863,8 @@
      "Swimwear"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2012/10/26/real-housewives-of-miami-recap-merkin-me-crazy/"
   },
   {
    "id": "rhom-s02e08",
@@ -867,6 +911,11 @@
      "Ana and Karent"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Lisa's lingerie party cost $20,000, and the money it raised was for breast cancer research.",
+    "url": "https://www.realitytea.com/2012/10/29/real-housewives-of-miami-recap-blurry-edges/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -890,7 +939,13 @@
      "A psychic"
     ],
     "c": 2
-   }
+   },
+   "fact": {
+    "text": "One of the lots at the gala auction is a night at the Playboy Mansion. It goes for $14,000.",
+    "url": "https://www.realitytea.com/2012/11/02/real-housewives-of-miami-recap-psychic-warfare/",
+    "by": "Reality Tea"
+   },
+   "drama": "Lea has hired an energy healer called Norman, in a bow tie, to keep the gala calm. Joanna's there with bandages on her fingers from the night before, and no Romain. Her table's right in front of the one with Adriana and Joe Francis. Alexia goes over to be kind and leaves again when Karent cuts in. Joe would like to say hello, and is waved away. Joanna goes home early. Adriana, watching her go, tells Frederic that the truth will come out."
   },
   {
    "id": "rhom-s02e10",
@@ -910,7 +965,9 @@
      "Polo"
     ],
     "c": 0
-   }
+   },
+   "drama": "Alexia has invited them all to dinner to make peace. Marysol starts with Karent, over an article where she'd said rude things about the rest of them. Karent smiles, which makes it worse. Then Joanna and Adriana begin again, about who hit first and who scratched whom, with Marysol stuck in the seat between them. In the end Joanna says that she'd had so much to drink that she can't remember, and she's sorry if she did. Adriana's sorry too. They shake hands across Marysol, and Lisa stands up and claps. It doesn't last the night.",
+   "recap": "https://www.realitytea.com/2012/11/12/real-housewives-of-miami-recap-2/"
   },
   {
    "id": "rhom-s02e11",
@@ -947,7 +1004,13 @@
      "Joe Francis"
     ],
     "c": 0
-   }
+   },
+   "fact": {
+    "text": "Frederic is restoring a yacht from the 1920s, and he and Adriana mean to live on it.",
+    "url": "https://www.realitytea.com/2012/11/16/real-housewives-of-miami-recap-3/",
+    "by": "Reality Tea"
+   },
+   "drama": "Thomas Kramer has them to dinner at his mansion, with fondue. Adriana asks Marysol to make up with Elaine, and Marysol won't. Thomas tells Ana to be quiet. She isn't, so he tells her to go, and she does. Lea says something, and Elsa, who's known Thomas for years, tries to calm it all down. He tells Elsa that she's near her expiration date and that she can get out as well. She gives him a long look, and she goes. Nobody at the table stands up for either of them. Outside, Elsa points out that there wasn't even a tablecloth."
   },
   {
    "id": "rhom-s02e12",
@@ -974,6 +1037,11 @@
      "Lea and Roy's"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "It's a 50th anniversary party. Adriana changes into a showgirl costume and leads a marching band through it.",
+    "url": "https://www.realitytea.com/2012/11/30/real-housewives-of-miami-recap-bring-your-parents-to-work-day/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1009,7 +1077,9 @@
      "Romain"
     ],
     "c": 1
-   }
+   },
+   "drama": "Alexia has found an article in a Mexican magazine. It says that Karent's Rodolfo has a new girlfriend, who's 24, and there are photos. Karent tells the table that she'd always want to know. So Alexia asks Lisa to come outside, and the others follow, one by one, and nobody wants to be the person who says it. Lisa asks for it to be done in private. It isn't. Karent listens, and smiles, and says that she trusts him and doesn't need to see the pictures. Then she looks round and sees that they all knew.",
+   "recap": "https://www.realitytea.com/2012/12/07/real-housewives-of-miami-recap-will-the-real-ana-please-stand-up/"
   },
   {
    "id": "rhom-s02e14",
@@ -1040,7 +1110,9 @@
      "Lea and Marysol"
     ],
     "c": 2
-   }
+   },
+   "drama": "Lea wants an apology for two years of the gala, and she's brought a list. Marysol did the publicity. Lea says that her staff let their friends in to see Lil Wayne and wouldn't leave Pharrell alone. Marysol says that Lea needed her to be taken seriously at all. In the middle of it Karent comes in to say goodbye, because her father's ill, and for a minute they're all kind to her. Then it starts again. Ana tells them that it isn't important. By the end of the night Lea and Marysol are hugging and crying.",
+   "recap": "https://www.realitytea.com/2012/12/14/real-housewives-of-miami-recap-bimini-blues/"
   },
   {
    "id": "rhom-s02e15",
@@ -1066,6 +1138,11 @@
      "A broken plane"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Ana and Robert sign their divorce papers after 23 years of marriage. She does it in tears, with a SpongeBob pen.",
+    "url": "https://www.realitytea.com/2012/12/21/real-housewives-of-miami-recap-double-trouble/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1084,7 +1161,9 @@
      "Two"
     ],
     "c": 2
-   }
+   },
+   "drama": "Ana has come for Lea. She says that Lea likes to be called self-made, but that she once sold cold cream out of a Pinto in Texas and married well. Lea stands up to answer and keeps walking until Andy asks her to sit down. She tells Ana to work on her own life. Then it's Joanna and Adriana, on who's worse, and on what each has said about the country the other one comes from. Adriana says sorry for part of it. They run the lingerie party again, and the two of them still don't agree on who hit whom.",
+   "recap": "https://www.realitytea.com/2012/12/28/real-housewives-of-miami-recap-fire-up-the-pinto/"
   },
   {
    "id": "rhom-s02e17",
@@ -1102,6 +1181,12 @@
      "Adriana's mom"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Elsa says that one bad facelift did it, and she's been too frightened to let anybody try to fix it.",
+    "url": "https://www.realitytea.com/2013/01/04/real-housewives-of-miami-reunion-part-2-recap-4/",
+    "by": "Reality Tea",
+    "tag": "says"
    }
   },
   {
@@ -1173,7 +1258,7 @@
     "by": "Starcasm"
    },
    "recap": "https://www.realitytea.com/2013/08/20/real-housewives-of-miami-recap-say-goodbye-to-your-little-friend/",
-   "drama": "Adriana had told everyone she was waiting for her wedding. Then the press found a marriage certificate from December 2008. Lea felt lied to by one of her oldest friends. Adriana said a civil ceremony didn't count for her without the church. She also believed Lea had something to do with the story getting out. When they finally meet, neither one came to listen.",
+   "drama": "Adriana had told everyone she was waiting for her wedding. Then the press found a marriage license from 2008. Lea felt lied to by one of her oldest friends. Adriana said a civil ceremony didn't count for her without the church. She also believed Lea had something to do with the story getting out. When they finally meet, neither one came to listen.",
    "hook": "Storm warnings for a friendship ten years old.",
    "trivia": {
     "q": "Who has a showdown with Lea?",
@@ -1505,7 +1590,13 @@
      "Ibiza"
     ],
     "c": 1
-   }
+   },
+   "fact": {
+    "text": "The wedding's on a Thursday. That's why Alexia and Lisa end up as each other's dates.",
+    "url": "https://www.realitytea.com/2013/11/05/real-housewives-of-miami-finale-recap/",
+    "by": "Reality Tea"
+   },
+   "drama": "After everything, it's a lovely day. Joanna's whole family's there, and Adriana says sorry to Joanna's mother for calling her daughter names and for hitting her. She's forgiven. Lisa and Lenny's surrogate isn't pregnant after all, and Lisa's trying to be brave about it. Alexia's sad that she's on her own until her son Peter walks in. Adriana cries about losing Lea. Lea says that she wouldn't mind if she never saw her again. Then Romain sees Joanna, and he's the one in tears."
   },
   {
    "id": "rhom-s03e14",
@@ -2002,7 +2093,8 @@
      "Naples"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/12/16/lisa-hochstein-drops-cheating-bomb-and-4-other-takeaways-from-season-5-episode-5-of-real-housewives-of-miami/"
   },
   {
    "id": "rhom-s05e06",
@@ -2114,7 +2206,8 @@
      "Dentist"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/01/23/real-housewives-of-miami-season-5-episode-10-nicole-martin-finally-earns-her-mojito/"
   },
   {
    "id": "rhom-s05e11",
@@ -2134,7 +2227,8 @@
      "Her black card"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/01/27/real-housewives-of-miami-season-5-episode-11-an-inside-look-at-lisa-hochsteins-nightmare/"
   },
   {
    "id": "rhom-s05e12",
@@ -2154,7 +2248,8 @@
      "Marcus and Steve"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/02/03/real-housewives-of-miami-season-5-episode-12-fat-doctors-and-strip-club-finger-food/"
   },
   {
    "id": "rhom-s05e13",
@@ -2174,7 +2269,8 @@
      "A shoe"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/02/10/real-housewives-of-miami-season-5-episode-13-marysol-pattons-jill-zarin-moment/"
   },
   {
    "id": "rhom-s05e14",
@@ -2199,7 +2295,9 @@
      "Bad luck"
     ],
     "c": 0
-   }
+   },
+   "drama": "Kiki and Guerdy are wrestling on the beach, and they land on Adriana. She's sure that her foot's broken. Julia pushes her to the boat in a wheelchair, and the others think that it's all a bit much. Larsa and Adriana nearly come to blows, and a drink goes into the sea. On a private island Alexia says that she has nothing against Adriana's song, only against Adriana. Adriana wants to say that accidents have consequences, and she uses Alexia's son Frankie as the example. Alexia's in tears. It stops there.",
+   "recap": "https://www.realitytea.com/2023/02/17/real-housewives-of-miami-season-5-episode-14-adriana-de-mouras-bad-analogy-leads-to-a-rageful-alexia-echevarria/"
   },
   {
    "id": "rhom-s05e15",
@@ -2307,6 +2405,11 @@
      "A walkout"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "Adriana brings a letter for Andy to read out. It's signed by Marysol's liver. He thinks it's awful, and keeps it for his collection.",
+    "url": "https://www.realitytea.com/2023/03/24/real-housewives-of-miami-season-5-reunion-part-3-adriana-de-mouras-tears-and-marysol-pattons-liver-letter/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3625,7 +3728,7 @@
   },
   {
    "name": "Lea Black",
-   "roles": "mmm----"
+   "roles": "mmm-g--"
   },
   {
    "name": "Cristy Rice",
@@ -3641,11 +3744,11 @@
   },
   {
    "name": "Ana Quincoces",
-   "roles": "-mf----"
+   "roles": "gmf--g-"
   },
   {
    "name": "Karent Sierra",
-   "roles": "-m-----"
+   "roles": "-mg----"
   },
   {
    "name": "Guerdy Abraira",
@@ -3657,7 +3760,7 @@
   },
   {
    "name": "Nicole Martin",
-   "roles": "---mmm-"
+   "roles": "---mmmg"
   },
   {
    "name": "Kiki Barth",
@@ -3694,6 +3797,42 @@
    "source": {
     "label": "WUSF, Jan 2025",
     "url": "https://www.wusf.org/arts-culture/2025-01-09/former-real-housewife-ana-quincoces-new-cookcook-modern-cuban"
+   }
+  },
+  {
+   "name": "Alexia Nepola",
+   "years": "Seasons 1–7",
+   "text": "Back with Todd. She said so on the live show on September 13, 2026, after their divorce.",
+   "source": {
+    "label": "Reality Blurb, Sept 2026",
+    "url": "https://realityblurb.com/2026/09/14/rhoms-alexia-nepola-confirms-shes-back-with-todd-as-marysol-reacts-plus-marysol-shares-a-surprising-update-on-lisa-and-jody-post-split/"
+   }
+  },
+  {
+   "name": "Julia Lemigova",
+   "years": "Seasons 4–7",
+   "text": "She and Martina adopted two boys in August 2024, and Julia joined the calls to bring the show back.",
+   "source": {
+    "label": "Wikipedia; Sportskeeda, 2026",
+    "url": "https://en.wikipedia.org/wiki/Julia_Lemigova"
+   }
+  },
+  {
+   "name": "Larsa Pippen",
+   "years": "Seasons 1, 4–7",
+   "text": "Did The Traitors and House of Villains between seasons.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Larsa_Pippen"
+   }
+  },
+  {
+   "name": "Joanna Krupa",
+   "years": "Seasons 2–3",
+   "text": "Still the host and head judge of Poland's Top Model, a job she has had since 2010.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joanna_Krupa"
    }
   }
  ],

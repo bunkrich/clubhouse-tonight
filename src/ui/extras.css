@@ -535,6 +535,7 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .rwtg .chev{width:18px;height:18px;transition:transform .2s var(--ease)}.rwtg[open] .chev{transform:rotate(180deg)}
 .rwtg li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
 .rwtg small{display:block;font-size:13px;color:var(--mute)}
+.rwtg .ck{margin:6px 0 0;font-size:13px;color:var(--mute)}.rwtg .ck b{color:var(--ink)}
 .rwdr{margin-top:0}.rwdr>p{font-size:15px;line-height:1.5;padding-bottom:4px;text-wrap:pretty}.rwdr .gx{margin-top:10px}
 .gx .tag{white-space:nowrap}
 .rwfl{display:grid;gap:0 24px;margin-top:4px}
