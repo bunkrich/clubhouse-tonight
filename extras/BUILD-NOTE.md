@@ -1,10 +1,11 @@
 # Clubhouse Extras build note
 
-## 2026-12-31 · Photos and portraits, Dallas Season 3 first
+## 2026-12-31 · Portraits on the Dallas guide
 - **Asked:** Brent (Dec 31): "Still just a wall of text. Can we add photos". Portraits drawn here were turned down, and Brent then made the six used now in ChatGPT: "these are the right direction."
-- **Shipped:** 20 free-licence photos of places and things from Wikimedia Commons (`data/extras/photos.json`, files in `extras/img/rhod/`), each credited where it is shown. Brent's portraits stand for the six Housewives on every Dallas page (`portraits`); the others show two initials.
+- **Shipped:** the six portraits on every Dallas rewatch page (`portraits` in the guide's data, files in `extras/img/rhod/`). Anyone without one shows two initials.
+- **Tried and dropped:** 20 free-licence stock photos on Season 3. Brent: "hate these stock images".
 - **Fixed on the way:** a timeline date with a month and no year is now placed before the season it leads to (Dallas Season 3 had Dec 31, 2017 last).
-- **Not done:** photos for the other seasons and casts. They wait for Brent's yes to this one.
+- **Not done:** portraits for Marie, Tiffany H, Tiffany M, Kary and Mama Dee, and for the other casts.
 
 ## 2026-12-31 · The two guides about one show say different things, and agree on the trips
 - **Asked:** Brent (Dec 31) asked what `/extras/watch/rhod/` and `/extras/rewatch/rhod/` each are for, then "Fix it" to three fixes for every cast.

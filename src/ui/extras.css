@@ -590,17 +590,11 @@ html:has(.rwj){scroll-padding-top:calc(var(--barH,96px) + 68px)}
 @media (min-width:900px){.rwe .bs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .rwe .x{display:flex;flex-wrap:wrap;column-gap:var(--gap2)}.rwe .x>*{flex:1 0 100%;min-width:0}.rwe .x>:is(.ar,.gm,.lk,.fa){flex:1 1 calc(50% - var(--gap2))}
 .rwj{box-shadow:0 0 0 100vmax var(--top);clip-path:inset(0 -100vmax)}}
-/* Dallas first (Dec 31, 2026): a portrait on her colour, two initials for anyone without one; and photos, each with its credit */
+/* Dallas first (Dec 31, 2026): a portrait on her colour, two initials for anyone without one */
 .rwpg .av>b{font-family:inherit;font-size:.84em;letter-spacing:-.06em;font-weight:800}.av img{display:block;width:100%;height:100%;border-radius:50%}.rwpg svg image{clip-path:circle(50%)}
 .rwfc:has(.pt){grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px}.rwfc:has(.pt) .av{width:64px;height:64px}@media (max-width:599.98px){.rwfc:has(.pt){grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:12px 6px}.rwfc:has(.pt) .av{width:56px;height:56px}}
 .bs:has(.pt) li{grid-template-columns:78px minmax(0,1fr)}.bs:has(.pt) .fs{width:78px}.bs:has(.pt) .fs .av{width:52px;height:52px}.bs:has(.pt) .fs.two .av{width:44px;height:44px}.bs:has(.pt) .fs.two .av+.av{margin-left:-18px}
-.rwct:has(.pt) .nm{align-items:end}.rwct .nm .pt{width:72px;height:72px;box-shadow:0 0 0 3px var(--solid)}.rwct .rwpic+.nm:has(.pt){margin-top:-62px;pointer-events:none}.rwct li:has(.pt) .rwpic figcaption{padding-left:82px;min-height:36px}
-.rwpic{margin:0}.rwpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r2);background:var(--line)}
-.rwpic figcaption{font-size:14px;line-height:1.4;margin-top:8px;color:var(--mute)}.rwpg .rwpic small{font-size:12.5px;white-space:normal}.rwpic small a{color:inherit}
-.top .rwpic{margin:var(--gap2) 0}.top .rwpic img{aspect-ratio:2/1}
-.rwct .rwpic{margin:calc(var(--pad2)*-1) calc(var(--pad2)*-1) 4px}.rwct .rwpic img{aspect-ratio:2/1;border-radius:var(--r2) var(--r2) 0 0}.rwct .rwpic figcaption{margin:4px var(--pad2) 0;font-size:12.5px;line-height:1.3}
-@media (min-width:900px){.rwe .x>.rwpic{flex:0 0 calc(50% - var(--gap2)/2)}.rwe .x>.rwpic+.bs{flex:1 1 0;grid-template-columns:1fr;align-content:center;margin:var(--gap2) 0 0;padding-left:8px}
-.top:has(>.rwpic){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--gap)}.top>*{grid-column:1}.top>.rwpic{grid-column:2;grid-row:1/span 6;margin:10px 0 0;align-self:start}}
+.rwct .nm:has(.pt){gap:12px;font-size:18px}.rwct .nm .pt{width:72px;height:72px;box-shadow:0 0 0 3px var(--solid)}
 /* one small graphic an episode, each kind with a colour of its own */
 .ar{--a:var(--h6);padding:var(--pad2);border-radius:var(--r2);background:color-mix(in srgb,var(--a) 17%,transparent)}.ar h4{font-size:17px;line-height:1.25;letter-spacing:-.02em}
 .rwe .ar p{font-size:15px;line-height:1.45}.rwe .ar>*+p{margin-top:8px}

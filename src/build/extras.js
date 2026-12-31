@@ -315,8 +315,6 @@ const hueOf = (R, n) => `--h:var(--h${n in R.hue ? R.hue[n] : "x"})`;
 /* her portrait on her colour, or two initials for anyone in that guide without one, or in a guide with no portraits one initial (DESIGN 4.8) */
 const ini = (R, n) => (R.face[n] || [n[0]])[0];
 const av = (R, n) => { const f = R.face[n]; return `<i class="av${f && f[1] ? " pt" : ""}" style="${hueOf(R, n)}" aria-hidden="true">${f && f[1] ? `<img src="${f[1]}" width="160" height="160" alt="">` : f ? `<b>${tx(f[0])}</b>` : tx(n[0])}</i>`; };
-/* a photo and its credit: the author and the licence, each linked, as the licence asks */
-const pic = p => `<figure class="rwpic"><img src="${p[0]}" width="${p[1]}" height="${p[2]}" alt="${esc(p[3])}"><figcaption>${tx(p[4])} <small>Photo: <a href="${esc(p[6])}">${tx(p[5])}</a>, <a href="${esc(p[8])}">${tx(p[7])}</a></small></figcaption></figure>`;
 const rwShell = (o, R, slug, title, desc) => Object.assign(shell(o.build, "rewatch", Object.assign({ slug, title, desc }, shows.tops(col(R.key), looks.look(R.key).band || RWB))), { band: shows.band(rwIcon(R.key)).replace('class="band"', 'class="hb"'), build: o.build, key: R.key, city: tx(R.city), show: tx(R.show), years: R.years, base: R.base,
   lit: cv(R.key) + `;--bl:${(looks.look(R.key).band || RWB)[0]}%;--bk:${(looks.look(R.key).band || RWB)[1]}%;--mesh1:${col(R.key)[0]};--mesh2:${col(R.key)[1]}` });
 /* The pages that belong to no one city (the list of guides, air order) wear the site's own purple and pink. */
@@ -507,8 +505,8 @@ function rewatchSeason(o, R, S, i) {
     s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), eyebrow: tx(R.show),
     facts: [S.trips ? `<b>Trips</b> ${tx(S.trips.replace(/\.$/, ""))}` : "", S.airing ? "<b>Airing now.</b> Each new episode joins this page the morning after it airs." : ""].filter(Boolean).map(x => `<p>${x}</p>`).join(""),
     faces: S.cast.length ? `<ul class="rwfc" aria-label="The cast">${S.cast.map(n => `<li>${av(R, R.short[n])}${tx(R.short[n])}</li>`).join("")}</ul>` : "",
-    pic: S.pic ? pic(S.pic) : "", jump: (rwBefore(R, S, prev) ? '<a class="chip" href="#h-bf">Before you watch</a>' : "") + '<a class="chip" href="#h-eps">Episodes</a>' + (S.feuds ? '<a class="chip" href="#h-fd">The feuds</a>' : "") + (rwCharts(R, S) ? '<a class="chip" href="#h-ch">In numbers</a>' : ""),
-    filmed: (S.filmed ? ` When it was filmed: ${tx(S.filmed)}` : "") + (S.pic ? " Photos are cropped and show places and things like the ones in the story. None is from the show." : "") + (Object.values(R.face).some(f => f[1]) ? " The portraits are illustrations." : ""), charts: rwCharts(R, S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : ""), before: rwBefore(R, S, prev), fix: rwFix(R, S.season), nav,
+    jump: (rwBefore(R, S, prev) ? '<a class="chip" href="#h-bf">Before you watch</a>' : "") + '<a class="chip" href="#h-eps">Episodes</a>' + (S.feuds ? '<a class="chip" href="#h-fd">The feuds</a>' : "") + (rwCharts(R, S) ? '<a class="chip" href="#h-ch">In numbers</a>' : ""),
+    filmed: (S.filmed ? ` When it was filmed: ${tx(S.filmed)}` : "") + (S.cast.some(n => (R.face[R.short[n]] || [])[1]) ? " The portraits are illustrations." : ""), charts: rwCharts(R, S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : ""), before: rwBefore(R, S, prev), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }

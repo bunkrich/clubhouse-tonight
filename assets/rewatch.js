@@ -149,7 +149,6 @@ return out.map(function (x) { return P(esc(x)); }).join("");
 var P = function (h) { return "<p>" + h + "</p>"; };
 var hue = function (n) { var x = D.n.filter(function (p) { return p[0] === n; })[0]; return "--h:var(--h" + (x ? x[1] : "x") + ")"; };
 var face = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p && p[3]; return '<i class="av' + (f && f[1] ? " pt" : "") + '" style="' + hue(n) + '">' + (f && f[1] ? '<img src="' + esc(f[1]) + '" width="160" height="160" alt="">' : f ? "<b>" + esc(f[0]) + "</b>" : esc(n.charAt(0))) + "</i>"; };
-var pic = function (p) { return '<figure class="rwpic"><img src="' + esc(p[0]) + '" width="' + p[1] + '" height="' + p[2] + '" alt="' + esc(p[3]) + '" loading="lazy" decoding="async"><figcaption>' + esc(p[4]) + ' <small>Photo: <a href="' + esc(p[6]) + '">' + esc(p[5]) + '</a>, <a href="' + esc(p[8]) + '">' + esc(p[7]) + "</a></small></figcaption></figure>"; };
 var MOOD = { fight: ["a fight", '<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'], peace: ["on good terms", '<path d="M12 20S4 14.700 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 14.700 12 20 12 20z"/>'],
 tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
 cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
@@ -182,7 +181,6 @@ var lead = bs.map(function (b) { return b[0][0]; }).filter(Boolean)[0];
 if (lead) li.style.cssText = hue(lead);
 if (own) li.classList.add("bt");
 x.innerHTML = e[11] ? '<p class="hk">' + esc(e[11]) + "</p>" : "";
-if (e[21]) x.insertAdjacentHTML("beforeend", pic(e[21]));
 x.insertAdjacentHTML("beforeend", (bs.length ? '<ol class="bs">' + bs.map(beat).join("") + "</ol>" : "") + (e[20] ? '<div class="ar ar-' + e[20].kind + '"' + (e[20].who ? ' style="' + hue(e[20].who) + '"' : "") + ">" + ART[e[20].kind](e[20]) + "</div>" : ""));
 if (e[18]) game(x, e[18]);
 e[17].forEach(function (w) { h += '<div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500V7.400c0-.7.5-1.100 1-1.500a2 2 0 1 0-3-1.800M12 8.500 2.800 15.600c-1 .8-.5 2.400.8 2.400h16.800c1.300 0 1.800-1.600.8-2.400z"/></svg><h4>' + esc(w[4]) + "</h4><p>" + fact(w) + "</p></div>"; });
@@ -199,9 +197,6 @@ if (e[8]) h += '<a class="txt" href="' + esc(e[8][0]) + '" aria-label="' + esc(e
 if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
 h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
 x.insertAdjacentHTML("beforeend", h);
-});
-(D.p || []).forEach(function (w) {   // a picture on each cast card
-d.querySelectorAll(".rwct>li").forEach(function (li) { if (li.querySelector(".nm").lastChild.textContent.trim() === w[0]) li.insertAdjacentHTML("afterbegin", pic(w[1])); });
 });
 quiz(); paint();
 }

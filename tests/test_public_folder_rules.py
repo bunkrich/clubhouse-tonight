@@ -32,7 +32,7 @@ ALLOWED = [
     r"weekly(?:-[a-z0-9-]+)?\.md",            # the weekly Markdown digests
     r"(?:schedule|history)\.json", r"calendar(?:-pt)?\.ics", r"(?:tonight|llms|robots|version)\.txt", r"sitemap\.xml",
     r"sw\.js", r"widget\.js", r"data\.js",    # the service worker, the embeddable widget and its data
-    r"extras/img/[a-z]+/[a-z-]+\.webp",   # the rewatch guides' free-licence photos and the cast's portraits (Dec 31, 2026)
+    r"extras/img/[a-z]+/[a-z-]+\.webp",   # the rewatch guides' portraits (Dec 31, 2026)
     r"site\.webmanifest", r"icon(?:-\d+)?\.(?:png|svg)", r"apple-touch-icon\.png", r"og\.jpg",
     r"[0-9a-f]{32}\.txt",                     # the IndexNow key
     r"assets/[a-z0-9-]+\.(?:css|js)",

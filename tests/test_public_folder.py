@@ -114,7 +114,7 @@ class Folder(unittest.TestCase):
 
 # What the site serves today. A new kind of file in the published folder fails the test below until someone decides
 # whether it is public (add its ending here) or private (add a 404 rule in netlify.toml).
-SERVED = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".ics", ".png", ".jpg", ".svg", ".webmanifest", ".webp"}   # .webp: the rewatch guides' photos and portraits (Dec 31, 2026)
+SERVED = {".html", ".css", ".js", ".json", ".md", ".txt", ".xml", ".ics", ".png", ".jpg", ".svg", ".webmanifest", ".webp"}   # .webp: the rewatch guides' portraits (Dec 31, 2026)
 # v2 (Phase 2): template.html is retired here (D-02), so the homepage's template is listed at its new place, with
 # the render code and the service worker's source. Phase 3B retired the widget and developers templates the same way.
 # This one list is the only line v2's copy changes.

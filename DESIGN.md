@@ -273,7 +273,7 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
   - "Before you watch" is a who-gets-on-with-whom drawing, a dated line of what happened in between, and a card a person. "Before the reunion" is lines with faces, and the seats when a source gives them.
   - Every season ends with its map and its viewers. A map leaves out a name it has no room for; the list under it has every one.
   - A season page stays within 12,000 bytes compressed. Graphics are drawn at build or by CSS, and colour is never the only sign.
-  - Photos (`.rwpic`, Dallas Season 3 first, Dec 31, 2026; Brent: "Can we add photos") show places and things, never the cast or the show: one at the top, one on a cast card, at most one an episode. Each is on `data/extras/photos.json` with a free licence (CC BY, CC BY-SA, CC0 or public domain), is served from our own `extras/img/` at 90 KB or less, loads only when you reach it (all but the top one), and has its author and licence linked under it.
+  - No stock photos (Brent, Dec 31, 2026: "hate these stock images"). Twenty free-licence ones were tried on Dallas Season 3 and taken out before it went live.
 - The iPhone widget preview is always dark, like the real widget.
 
 ### 4.9 Loading, empty and messages

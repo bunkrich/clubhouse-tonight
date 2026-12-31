@@ -374,15 +374,6 @@ def validate(data_dir=None):
     # home); a corrected air date says why and where from; a link names the outlet it goes to.
     sys.path.insert(0, os.path.join(common.ROOT, "src", "build"))
     from extras import OUTLETS, outlet_of   # the outlets a recap or a fun fact may link to (src/build/extras.py)
-    photos = (load("photos.json") or {"photos": {}})["photos"]   # free-licence photos: the file, its size, who took it, and a licence that lets us
-    for pid, p in photos.items():
-        for k in ("alt", "author", "license", "licenseUrl", "url", "w", "h"):
-            if not p.get(k):
-                errs.append(f"photos.json: {pid}: {k} is missing")
-        if not re.fullmatch(r"(CC BY(-SA)? \d\.\d|CC0|Public domain)", p.get("license", "")) or not p.get("url", "").startswith("https://commons.wikimedia.org/wiki/File:"):
-            errs.append(f"photos.json: {pid}: only a Wikimedia Commons photo that is CC BY, CC BY-SA, CC0 or public domain")
-        if not os.path.exists(os.path.join(common.ROOT, "extras", "img", f"{pid}.webp")):
-            errs.append(f"photos.json: {pid}: extras/img/{pid}.webp is missing")
     for rrel in sorted(r for r in docs if r.startswith("editorial/rewatch-")):
         rdoc = docs[rrel]
         fk = rdoc["franchise"]
@@ -494,11 +485,6 @@ def validate(data_dir=None):
             for t in s.get("taglines", []):
                 if len(t) not in (2, 5) or (len(t) == 5 and outlet_of(t[3]) != t[4]):
                     errs.append(f"{rrel}: Season {s['season']} tagline, {t[0]}: a check is [text, link, outlet], and the outlet must match the link")
-        # A photo is one we have the file, the size and the licence of.
-        for who, p in ([(f"Season {s['season']}", s["photo"]) for s in rdoc["seasons"] if s.get("photo")] + [(e["id"], e["photo"]) for e in rdoc["episodes"] if e.get("photo")]
-                       + [(f"Season {s['season']}, {w['name']}", {"id": w["photo"]}) for s in rdoc["seasons"] for w in (s.get("before") or {}).get("who", []) if w.get("photo")]):
-            if p["id"] not in photos:
-                errs.append(f"{rrel}: {who}: photo {p['id']!r} is not in photos.json")
         for who, pid in rdoc.get("portraits", {}).items():
             if not os.path.exists(os.path.join(common.ROOT, "extras", "img", f"{pid}.webp")):
                 errs.append(f"{rrel}: {who}'s portrait extras/img/{pid}.webp is missing")

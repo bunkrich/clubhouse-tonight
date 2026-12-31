@@ -452,48 +452,42 @@
       "text": "Bruin was born early, on December 31, and the adoption isn't final.",
       "url": "https://www.realitytea.com/2018/05/30/real-housewives-of-dallas-star-brandi-redmond-adopted-a-baby-boy/",
       "by": "Reality Tea",
-      "hook": "A baby nobody knows about",
-      "photo": "rhod/shoes"
+      "hook": "A baby nobody knows about"
      },
      {
       "name": "Stephanie",
       "text": "She used to work days at Head Start, and nights and weekends at a shelter for homeless pregnant women.",
       "url": "https://www.realitytea.com/2018/10/17/stephanie-hollman-life-before-real-housewives-of-dallas-suicide-attempt-helping-pregnant-homeless-women/",
       "by": "Reality Tea",
-      "hook": "A mansion, and she's earned it",
-      "photo": "rhod/crayons"
+      "hook": "A mansion, and she's earned it"
      },
      {
       "name": "LeeAnne",
       "text": "An injury on the job cost Rich his sight and his 30 years as a police officer, she wrote. The wedding had to wait.",
       "url": "https://www.realitytea.com/2018/09/12/leeanne-locken-blasts-dandra-simmons-for-questioning-wedding-plans-new-episode-of-rhod-tonight/",
       "by": "Reality Tea",
-      "hook": "Engaged a year, still no date",
-      "photo": "rhod/ring"
+      "hook": "Engaged a year, still no date"
      },
      {
       "name": "D'Andra",
       "text": "14 years at her mother's firm. She'd like to run something of her own before she's 50.",
       "url": "https://www.realitytea.com/2018/09/21/dandra-simmons-declares-money-does-not-define-me/",
       "by": "Reality Tea",
-      "hook": "Promised a company, still waiting",
-      "photo": "rhod/pen"
+      "hook": "Promised a company, still waiting"
      },
      {
       "name": "Kameron",
       "text": "She rang 30 factories about it, and they all hung up on her. It's her second year.",
       "url": "https://www.dmagazine.com/publications/d-magazine/2018/june/lucky-dogs/",
       "by": "D Magazine",
-      "hook": "Would like to sell you pink dog food",
-      "photo": "rhod/poodle"
+      "hook": "Would like to sell you pink dog food"
      },
      {
       "name": "Cary",
       "text": "Two seasons of it was enough, she said. This year she's going to say what she thinks.",
       "url": "https://www.realitytea.com/2018/10/12/cary-deuber-teases-frustration-with-kameron-westcott-says-dandra-simmons-has-life-goal-to-be-queen-of-dallas/",
       "by": "Reality Tea",
-      "hook": "Done being scared of LeeAnne",
-      "photo": "rhod/rack"
+      "hook": "Done being scared of LeeAnne"
      }
     ],
     "web": {
@@ -830,11 +824,7 @@
      "turn": 7,
      "end": "Still friends, just about."
     }
-   ],
-   "photo": {
-    "id": "rhod/dallas",
-    "text": "Dallas, as the sun goes down."
-   }
+   ]
   },
   {
    "season": 4,
@@ -3172,10 +3162,6 @@
     "text": "By private jet, to Kameron's house. All of its wood came out of an old gold mine, she says.",
     "url": "https://www.dmagazine.com/arts-entertainment/2018/08/real-housewives-of-dallas-season-three-episode-three-recap/",
     "by": "D Magazine"
-   },
-   "photo": {
-    "id": "rhod/snow",
-    "text": "Beaver Creek, Colorado, in deep snow."
    }
   },
   {
@@ -3329,10 +3315,6 @@
     "text": "Everyone thinks I'm this delicate snowflake, but what they don't know is that I'm an avalanche of fun.",
     "url": "https://www.dmagazine.com/frontburner/2018/09/the-real-housewives-of-dallas-season-three-episode-four-recap/",
     "by": "D Magazine"
-   },
-   "photo": {
-    "id": "rhod/sled",
-    "text": "A snowmobile tour. This one is in Yellowstone."
    }
   },
   {
@@ -3480,10 +3462,6 @@
     "text": "The necklace that D'Andra put back in Beaver Creek. Everyone chipped in to buy it, though on the show it looks like Brandi did.",
     "url": "https://www.realitytea.com/2018/09/13/cary-deuber-stephanie-hollman-say-leeanne-locken-dandra-simmons-argued-about-whos-the-star-on-real-housewives-of-dallas/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/stock",
-    "text": "The Fort Worth Stockyards, where the party was."
    }
   },
   {
@@ -3634,10 +3612,6 @@
     "text": "What LeeAnne says D'Andra has in the bank. D'Andra says that there are five accounts, thank you.",
     "url": "https://www.realitytea.com/2018/09/20/leeanne-locken-thinks-brandi-redmond/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/bat",
-    "text": "What to bring to a smash party."
    }
   },
   {
@@ -3888,10 +3862,6 @@
     "text": "What LeeAnne thinks the wedding might cost. There's no date for it yet.",
     "url": "https://www.realitytea.com/2018/10/04/real-housewives-of-dallas-recap-bitches-unleashed/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/violin",
-    "text": "The dogs had four musicians."
    }
   },
   {
@@ -4015,10 +3985,6 @@
     ],
     "c": 0,
     "after": "Real. It's an actual eighties dress, and she was crowned in it."
-   },
-   "photo": {
-    "id": "rhod/tiara",
-    "text": "A tiara by Fabergé. The prom has its own crown."
    }
   },
   {
@@ -4288,10 +4254,6 @@
     "text": "Stephanie's new ring. Travis picked it out with Brandi's baby on his arm.",
     "url": "https://www.realitytea.com/2018/10/25/real-housewives-of-dallas-recap-mama-bears/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/bacon",
-    "text": "It isn't really about this."
    }
   },
   {
@@ -4436,10 +4398,6 @@
     "text": "One dot for every year that D'Andra waited for Mama Dee to hand her the contracts.",
     "url": "https://www.realitytea.com/2018/11/01/real-housewives-of-dallas-recap/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/gown",
-    "text": "A wedding dress. LeeAnne is still looking for hers."
    }
   },
   {
@@ -4567,10 +4525,6 @@
     "text": "Four of them paid $1,200 each to sit nearer the front. LeeAnne and D'Andra didn't.",
     "url": "https://www.realitytea.com/2018/11/01/real-housewives-of-dallas-recap/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/nyhavn",
-    "text": "Nyhavn, Copenhagen's old harbor."
    }
   },
   {
@@ -4678,10 +4632,6 @@
     "text": "52 degrees, and Brandi and Cary went in without a stitch.",
     "url": "https://www.realitytea.com/2018/11/15/real-housewives-of-dallas-recap-2/",
     "by": "Reality Tea"
-   },
-   "photo": {
-    "id": "rhod/spire",
-    "text": "The dragon spire of Børsen, before the fire of 2024."
    }
   },
   {
@@ -4829,10 +4779,6 @@
     "text": "Jezebel looked at 175 of them and thought that 59 were fine.",
     "url": "https://www.jezebel.com/116-ways-to-ruin-a-perfectly-fine-dress-1831176969",
     "by": "Jezebel"
-   },
-   "photo": {
-    "id": "rhod/veil",
-    "text": "LeeAnne's fashion show ends in a veil like this."
    }
   },
   {
@@ -4974,10 +4920,6 @@
      "That's what Stephanie and Cary thought. It ended with Jesus.",
      "You'd have saved everyone an evening. You'd have ruined the finale."
     ]
-   },
-   "photo": {
-    "id": "rhod/foam",
-    "text": "A foam party. This one was in Thailand."
    }
   },
   {
@@ -5204,11 +5146,7 @@
      "mood": "laugh",
      "text": "They finish with a round of Spitfires, the shot from Beaver Creek. Nobody likes it."
     }
-   ],
-   "photo": {
-    "id": "rhod/shots",
-    "text": "Empty, for now. The Spitfires are coming."
-   }
+   ]
   },
   {
    "id": "rhod-s04e01",
