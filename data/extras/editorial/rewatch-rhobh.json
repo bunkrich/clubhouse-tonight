@@ -30,7 +30,33 @@
    "friends": [],
    "trips": "Sacramento (E1), Palm Desert and Las Vegas (E2 to E3), New York (E5 to E6), Napa Valley (E8).",
    "badge": "The limo",
-   "filmed": "Late February to June 2010: an Olympic hockey final and the Tony Awards are on screen (our deduction)."
+   "filmed": "Late February to June 2010: an Olympic hockey final and the Tony Awards are on screen (our deduction).",
+   "taglines": [
+    [
+     "Kyle Richards",
+     "In a town full of phonies, I'm not afraid to be me."
+    ],
+    [
+     "Kim Richards",
+     "I was a child star, but now my most important role is being a mother."
+    ],
+    [
+     "Lisa Vanderpump",
+     "In Beverly Hills, it's who you know, and I know everyone."
+    ],
+    [
+     "Camille Grammer",
+     "It's time for me to come out of my husband's shadow and shine."
+    ],
+    [
+     "Adrienne Maloof",
+     "Money is what I have, not who I am."
+    ],
+    [
+     "Taylor Armstrong",
+     "It may look like I have it all, but I want more."
+    ]
+   ]
   },
   {
    "season": 2,
@@ -49,7 +75,33 @@
     "Dana Wilkey"
    ],
    "trips": "Colorado (E2), Sacramento (E3 to E4), Las Vegas (E15), Lanai (E17 to E18).",
-   "badge": "Game night"
+   "badge": "Game night",
+   "taglines": [
+    [
+     "Kyle Richards",
+     "I'm not the richest girl in Beverly Hills, but I am the luckiest."
+    ],
+    [
+     "Kim Richards",
+     "People try to figure me out, but I'm one of a kind."
+    ],
+    [
+     "Lisa Vanderpump",
+     "Life in Beverly Hills is a game, and I make the rules."
+    ],
+    [
+     "Camille Grammer",
+     "Diamonds aren't a girl's best friend. Freedom is."
+    ],
+    [
+     "Adrienne Maloof",
+     "Having it all is easy if you're willing to work for it."
+    ],
+    [
+     "Taylor Armstrong",
+     "I finally found my voice, and I'm not afraid to use it."
+    ]
+   ]
   },
   {
    "season": 3,
@@ -72,7 +124,37 @@
     "Marisa Zanuck"
    ],
    "trips": "Ojai (E4 to E5), Las Vegas (E11 to E12), Paris (E15 to E17).",
-   "badge": "Top of the tower"
+   "badge": "Top of the tower",
+   "taglines": [
+    [
+     "Kyle Richards",
+     "I'm born and raised in Beverly Hills. This is my town."
+    ],
+    [
+     "Kim Richards",
+     "Life is a journey, and I'm finding myself every day."
+    ],
+    [
+     "Lisa Vanderpump",
+     "Life isn't all diamonds and rosé, but it should be."
+    ],
+    [
+     "Adrienne Maloof",
+     "Know your friends, show your enemies the door."
+    ],
+    [
+     "Taylor Armstrong",
+     "I fought too hard for this zip code to go home now."
+    ],
+    [
+     "Brandi Glanville",
+     "Money doesn't give you class, it just gives you money."
+    ],
+    [
+     "Yolanda Hadid",
+     "I like to have fun, but I don't play games."
+    ]
+   ]
   },
   {
    "season": 4,
@@ -92,7 +174,37 @@
    ],
    "friends": [],
    "trips": "Palm Springs (E6 to E7), Sacramento (E12), Puerto Rico (E17 to E18).",
-   "badge": "The Dream Team"
+   "badge": "The Dream Team",
+   "taglines": [
+    [
+     "Kyle Richards",
+     "I'm from this town. I know what's real and I know what's fake."
+    ],
+    [
+     "Kim Richards",
+     "Everybody loves a comeback story, especially starring me."
+    ],
+    [
+     "Lisa Vanderpump",
+     "Life is a sexy little dance, and I like to take the lead."
+    ],
+    [
+     "Brandi Glanville",
+     "In Beverly Hills, the higher you climb the farther you fall."
+    ],
+    [
+     "Yolanda Hadid",
+     "Don't tell me you're my friend, act like one."
+    ],
+    [
+     "Carlton Gebbia",
+     "In my world, money doesn't talk, it swears."
+    ],
+    [
+     "Joyce Giraud de Ohoven",
+     "You can never be too young, too thin, or too honest."
+    ]
+   ]
   },
   {
    "season": 5,
@@ -113,7 +225,37 @@
    "friends": [],
    "trips": "Lake Tahoe (E2), Mallorca (E4), Santa Barbara (E10), Amsterdam (E15 to E18).",
    "badge": "Broken glass",
-   "filmed": "From June 2014."
+   "filmed": "From June 2014.",
+   "taglines": [
+    [
+     "Kyle Richards",
+     "Planes and yachts are nice, but my happiness starts at home."
+    ],
+    [
+     "Kim Richards",
+     "I've been rich and I've been famous, but happiness beats them both."
+    ],
+    [
+     "Lisa Vanderpump",
+     "Throw me to the wolves and I shall return, leading the pack."
+    ],
+    [
+     "Brandi Glanville",
+     "I'd rather spend my life kicking a** than kissing it."
+    ],
+    [
+     "Yolanda Hadid",
+     "Character isn't what you have, it's who you are."
+    ],
+    [
+     "Lisa Rinna",
+     "You've heard a lot about me, but it's only true when it comes from my lips."
+    ],
+    [
+     "Eileen Davidson",
+     "I'm not a b*tch, but I've played one on TV."
+    ]
+   ]
   },
   {
    "season": 6,
@@ -5729,7 +5871,8 @@
      "Denise"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2019/07/17/real-housewives-of-beverly-hills-reunion-part-1/"
   },
   {
    "id": "rhobh-s09e23",
@@ -5863,8 +6006,9 @@
    },
    "fact": {
     "text": "Sutton was meant to be full-time this season. Her ex-husband wouldn't let their children be filmed, so she became a friend of the show.",
-    "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Beverly_Hills",
-    "by": "Wikipedia"
+    "url": "https://www.thelist.com/212201/the-real-reason-sutton-stracke-was-demoted-on-rhobh/",
+    "by": "The List",
+    "tag": "says"
    },
    "recap": "https://www.realitytea.com/2020/04/30/real-housewives-of-beverly-hills-recap-14/",
    "hook": "Welcome home. Please stay for the whole party game.",
@@ -6819,7 +6963,8 @@
      "Her daughter"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2021/10/21/real-housewives-of-beverly-hills-season-11-reunion-part-2-the-public-roasting-of-erika-jayne/"
   },
   {
    "id": "rhobh-s11e23",
@@ -6837,6 +6982,11 @@
      "Kyle and Dorit"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "The person Kathy calls \"The Lady\" has a name. It's Paula, and she works for her.",
+    "url": "https://www.realitytea.com/2021/10/28/real-housewives-of-beverly-hills-season-11-reunion-part-three-fire-up-the-barbecue-and-watch-her-burn/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -7076,7 +7226,9 @@
      "Quicksand"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/07/07/top-5-takeaways-from-real-housewives-of-beverly-hills-season-12-episode-9/",
+   "drama": "Sutton has told Diana about her own miscarriages. Kyle isn't sure that she believes it, and says so, while Sutton's in tears. She takes it back later. Then it's Garcelle's birthday party, and Erika has had a lot to drink. She flirts with Garcelle's grown-up son Oliver, who's trying to be polite about it. When Garcelle's 14-year-old, Jax, comes to get some flowers, she swears at him and tells him to go away. He's a child, and his mother's going to hear about it."
   },
   {
    "id": "rhobh-s12e10",
@@ -7094,7 +7246,8 @@
      "Diwali"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/07/14/top-5-takeaways-from-real-housewives-of-beverly-hills-season-12-episode-10/"
   },
   {
    "id": "rhobh-s12e11",
@@ -7119,7 +7272,9 @@
      "Kathy Bates"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2022/07/21/real-housewives-of-beverly-hills-season-13-episode-11/",
+   "drama": "Kyle gives a charity lunch with Jamie Lee Curtis, and Dorit can't get over meeting her. Kyle tries to put Sutton next to Diana. It's the first time they've been in a room together since Diana was so cold to her. Sutton says that 95 percent of it was her own fault. Diana cries, and calls a truce. Then Crystal talks about her eating disorder, and why the holidays are hard. Kyle asks her a very direct question about it. Crystal's taken aback, and then she answers it."
   },
   {
    "id": "rhobh-s12e12",
@@ -9768,6 +9923,10 @@
   {
    "label": "Today, 2010",
    "url": "https://www.today.com/popculture/kelsey-grammer-called-bravo-help-seal-housewives-deal-6C9555250"
+  },
+  {
+   "label": "Taste of Reality, every Beverly Hills tagline",
+   "url": "https://tasteofreality.com/a-definitive-list-of-every-rhobh-tagline-ever/"
   }
  ],
  "dictionary": [

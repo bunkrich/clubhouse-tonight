@@ -28,7 +28,29 @@
    "new": [],
    "friends": [],
    "trips": "Atlantic City (E5).",
-   "badge": "The table"
+   "badge": "The table",
+   "taglines": [
+    [
+     "Teresa Giudice",
+     "People make fun of Jersey girls, but I think they're just jealous."
+    ],
+    [
+     "Jacqueline Laurita",
+     "Everyone likes to have nice things, but I'm not one to brag about it."
+    ],
+    [
+     "Caroline Manzo",
+     "If you're gonna mess with my family, you're messing with me."
+    ],
+    [
+     "Dina Manzo",
+     "If you think I'm a b*tch, then bring it on."
+    ],
+    [
+     "Danielle Staub",
+     "You're either going to love me or hate me, there is no in between with me."
+    ]
+   ]
   },
   {
    "season": 2,
@@ -63,7 +85,29 @@
    ],
    "friends": [],
    "trips": "The Catskills (E7), Punta Cana (E17 to E18).",
-   "badge": "The christening"
+   "badge": "The christening",
+   "taglines": [
+    [
+     "Teresa Giudice",
+     "I'm a Jersey girl, no one can knock me down."
+    ],
+    [
+     "Jacqueline Laurita",
+     "I can hold my own. I am my own person."
+    ],
+    [
+     "Caroline Manzo",
+     "Life is about change, sometimes you just have to roll with the punches."
+    ],
+    [
+     "Melissa Gorga",
+     "I live a life that most girls only dream of."
+    ],
+    [
+     "Kathy Wakile",
+     "People say that I'm sweet, but I'm tough, so don't cross me."
+    ]
+   ]
   },
   {
    "season": 4,
@@ -81,7 +125,29 @@
    ],
    "trips": "The Jersey Shore (E1 and E3), Washington (E12), California by RV (E14 to E15), Napa (E16 to E17).",
    "badge": "The phone call",
-   "filmed": "Summer 2011, while Season 3 was on the air. A hurricane, Irene, is on screen (our deduction)."
+   "filmed": "Summer 2011, while Season 3 was on the air. A hurricane, Irene, is on screen (our deduction).",
+   "taglines": [
+    [
+     "Teresa Giudice",
+     "When times get tough, you learn who your real friends are."
+    ],
+    [
+     "Jacqueline Laurita",
+     "I am a Vegas girl, I will call your bluff."
+    ],
+    [
+     "Caroline Manzo",
+     "Life is short, I have no time for drama."
+    ],
+    [
+     "Melissa Gorga",
+     "I never throw the first punch, but I'm always a knockout."
+    ],
+    [
+     "Kathy Wakile",
+     "We're old school, we believe in respect."
+    ]
+   ]
   },
   {
    "season": 5,
@@ -104,6 +170,22 @@
     [
      "Teresa Giudice",
      "Haters are gonna hate, but I just love, love, love."
+    ],
+    [
+     "Jacqueline Laurita",
+     "I've faced my share of challenges, but I'm tougher than I look."
+    ],
+    [
+     "Caroline Manzo",
+     "Love me or hate me, I always speak the truth."
+    ],
+    [
+     "Melissa Gorga",
+     "Sexy life, loyal wife, take a page from my book."
+    ],
+    [
+     "Kathy Wakile",
+     "If you can't take the heat, get out of my kitchen."
     ]
    ]
   },
@@ -131,12 +213,28 @@
    "badge": "First responders",
    "taglines": [
     [
-     "Melissa Gorga",
-     "I've learned to forgive and never regret."
+     "Teresa Giudice",
+     "You never know how strong you are until it's the only choice you have."
     ],
     [
      "Dina Manzo",
      "I'm back to bring the zen. Namaste, b*tches!"
+    ],
+    [
+     "Melissa Gorga",
+     "I've learned to forgive and never regret."
+    ],
+    [
+     "Teresa Aprea",
+     "You're not seeing double, you're seeing trouble!"
+    ],
+    [
+     "Amber Marchese",
+     "I'm a survivor, no one is bringing me down."
+    ],
+    [
+     "Nicole Napolitano",
+     "You're not seeing double, you're seeing trouble!"
     ]
    ]
   },
@@ -163,8 +261,24 @@
    "filmed": "From December 2015, when Teresa came home, into spring 2016.",
    "taglines": [
     [
+     "Teresa Giudice",
+     "I used to flip tables. Now, I'm turning them."
+    ],
+    [
+     "Jacqueline Laurita",
+     "Fool me once, shame on me. Fool me twice, you better run."
+    ],
+    [
      "Melissa Gorga",
      "I always act like a lady, but now I think like a boss."
+    ],
+    [
+     "Siggy Flicker",
+     "Some people think I'm too much. They're absolutely right!"
+    ],
+    [
+     "Dolores Catania",
+     "I was raised Jersey strong. Nothing in this life can shake me."
     ]
    ]
   },
@@ -639,7 +753,8 @@
      "A photo"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2009/06/16/the-real-housewives-of-new-jersey-finale-ends-with-a-bang/"
   },
   {
    "id": "rhonj-s01e07",
@@ -2344,7 +2459,8 @@
      "Sandy"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2013/06/03/real-housewives-of-new-jersey-recap-season-5-premiere-episode/"
   },
   {
    "id": "rhonj-s05e02",
@@ -2364,7 +2480,9 @@
      "Her car"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2013/06/10/real-housewives-of-new-jersey-recap-2/",
+   "drama": "Teresa and Caroline meet at an inn in Ho-Ho-Kus, both in royal blue. Teresa's husband has told her to leave if it turns into a lecture. Caroline asks why she's still friends with Kim D. Teresa asks why Caroline doesn't speak to Dina. She has answers for everything today. Caroline tells her that her parents won't be there forever, and that when they've gone, her brother's all she'll have. Teresa says that she'll meet him halfway. There's some shouting, and no furniture's hurt."
   },
   {
    "id": "rhonj-s05e03",
@@ -2835,7 +2953,8 @@
      "A reunion"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2013/10/14/real-housewives-of-new-jersey-reunion-part-2-recap/"
   },
   {
    "id": "rhonj-s05e22",
@@ -6095,6 +6214,11 @@
      "Bowling"
     ],
     "c": 0
+   },
+   "fact": {
+    "text": "Danielle comes from Staten Island. Her daughter Valentine is four and doesn't care for mornings, school or the camera.",
+    "url": "https://www.realitytea.com/2023/02/08/real-housewives-of-new-jersey-season-13-premiere-is-teresa-giudice-actually-growing-up/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6122,6 +6246,11 @@
      "Mozzarella"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "The invitations are etched glass with fresh flowers. Ramona Singer from New York was so pleased with hers that she posted the wedding's details for all her followers.",
+    "url": "https://www.realitytea.com/2023/02/15/real-housewives-of-new-jersey-season-13-episode-2-melissa-gorga-is-done-with-family-family-family/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6149,7 +6278,9 @@
      "A podcast"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/02/22/real-housewives-of-new-jersey-season-13-episode-3-the-gorgas-vs-giudices-is-back-in-full-force/",
+   "drama": "The Gorgas have done a podcast about looking after Teresa's girls while she was away. The girls have heard it. Gabriella says that you shouldn't take credit you haven't earned. Teresa cries. That night the men go out, and Joe arrives angry, and calls Louie garbage before he's through the door. They hug, and then Joe wants to know why Melissa's family isn't invited to the wedding. He's banging on the table. Louie, who's calmer, says that Joe and Teresa should talk. Joe says that she'll never change."
   },
   {
    "id": "rhonj-s13e04",
@@ -6168,7 +6299,7 @@
     "url": "https://www.tvmaze.com/episodes/2494920/watch-what-happens-live-20x40-jennifer-aydin-cirie-fields"
    },
    "recap": "https://www.realitytea.com/2023/03/01/real-housewives-of-new-jersey-season-13-episode-4-recap-jennifer-aydins-recruitment-gone-wrong/",
-   "drama": "Teresa and Louie have a new house and a lot of new relatives. Joe Gorga isn't there after the fight at guys' night. Teresa goes around telling people that she finally has sisters. In her speech she thanks her \"chosen family\" and says that everybody she cares about is in the room. Melissa has come late and hears enough of it. Margaret can't hide her face. Later, Melissa cries about it, which isn't something she does in front of them.",
+   "drama": "Teresa and Louie have a new house and a lot of new relatives. Joe Gorga isn't there after the fight at guys' night. Teresa goes around telling people that she finally has sisters. In her speech she thanks her \"chosen family\" and says that everybody she cares about is in the room. Melissa has come late, but not too late for the speech. Margaret can't hide her face. Melissa goes off to the bathroom and cries.",
    "hook": "Two words in a toast.",
    "trivia": {
     "q": "Which phrase upsets Melissa?",
@@ -6285,7 +6416,8 @@
      "Pizza ovens"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/03/29/real-housewives-of-new-jersey-season-13-episode-8-luis-ruelas-loses-his-cool-on-the-teresa-giudice-and-joe-gorga-hamster-wheel/"
   },
   {
    "id": "rhonj-s13e09",
@@ -6312,7 +6444,9 @@
      "Adopt her stepson"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/04/05/real-housewives-of-new-jersey-season-13-episode-9-jennifer-aydin-and-dolores-catanias-counterfeit-coffee-chat/",
+   "drama": "Jennifer and Dolores have made up, and they've asked everybody over to have their coffee cups read. The psychic sees an engagement for Dolores. For Margaret, there's a knife in the back and a letter L, and Margaret has fallen out with a friend called Laura. Then she sees the word \"endorsements,\" which is what Margaret and Jennifer have been fighting about. Jackie gets the giggles. Margaret asks if anyone had a chat with the psychic beforehand. They both say no."
   },
   {
    "id": "rhonj-s13e10",
@@ -6340,6 +6474,11 @@
      "Ireland"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "The castle is 400 years old. Melissa's sure that it's haunted.",
+    "url": "https://www.realitytea.com/2023/04/12/real-housewives-of-new-jersey-season-13-episode-10-jennifer-aydin-brought-melissa-gorga-cheating-rumor-to-teresa-giudices-irish-bachelorette-party/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6368,6 +6507,11 @@
      "Rat"
     ],
     "c": 2
+   },
+   "fact": {
+    "text": "Margaret comes to this one in a shirt that says \"endorsed\" in big letters.",
+    "url": "https://www.realitytea.com/2023/04/19/real-housewives-of-new-jersey-season-13-episode-11-jennifer-aydin-is-the-new-merriam-webster/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6396,7 +6540,9 @@
      "Gin"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2023/04/26/real-housewives-of-new-jersey-season-13-episode-12-danielle-cabrals-dramatic-irish-goodbye/",
+   "drama": "Jennifer takes them to a farm, where they look at chickens and get into a pit of mud. Melissa has lost her voice after the whiskey. Teresa and Melissa are both upset about the family, and it's Danielle who falls apart. She isn't speaking to her brother, and they're at least talking. She asks them to fix it. At the last dinner she and Rachel fight again, and she nearly repeats the rumor about Melissa. Jennifer's praying that she won't. In New Jersey the men are high, and too hungry to be mad at anybody."
   },
   {
    "id": "rhonj-s13e13",
@@ -6605,7 +6751,9 @@
      "Evan's"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/05/05/real-housewives-of-new-jersey-season-14-premiere-recap-birthday-bombshell/",
+   "drama": "It's a surprise party for Jen Fessler, and all of them are coming. Somebody has written online about John Fuda's old arrest, and something ruder, and Jennifer tells Teresa on the drive there. Margaret has said that Teresa's dead to her. For about a minute it's a nice party. Then Paulie and John are arguing, and Joe joins in, and Teresa and Rachel are arguing about whose husband's a gentleman. Teresa goes. On her way out she says hello to John, very sweetly, and it isn't his name that she uses."
   },
   {
    "id": "rhonj-s14e02",
@@ -6633,7 +6781,8 @@
      "Valentina"
     ],
     "c": 1
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/05/13/real-housewives-of-new-jersey-season-14-episode-2-recap-the-icing-on-the-brain-cake/"
   },
   {
    "id": "rhonj-s14e03",
@@ -6660,7 +6809,9 @@
      "Bill"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/05/20/real-housewives-of-new-jersey-season-14-episode-3-recap-shore-ing-up-sides/",
+   "drama": "Joe calls Bill Aydin to invite him to his birthday. Bill says no. He's sticking by his wife. So there's a party at the shore with a blow-up doll in it, and the Aydins go to the boardwalk instead. Frank tells Dolores that he's going to propose to Brittany. Margaret can't see how Jen can be friends with Teresa. \"I ain't your soldier,\" Jen tells her. Rachel's in tears. Back at home, Gabriella's leaving for college, and Teresa's family isn't much drier."
   },
   {
    "id": "rhonj-s14e04",
@@ -6680,6 +6831,11 @@
      "Cannoli"
     ],
     "c": 1
+   },
+   "fact": {
+    "text": "The ball game is for cancer charities, and it raises more than $200,000. The Housewives win it, too.",
+    "url": "https://www.realitytea.com/2024/05/27/real-housewives-of-new-jersey-season-14-episode-4-recap-a-league-of-their-own-worst-enemy/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -6700,7 +6856,8 @@
      "Danielle"
     ],
     "c": 2
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/06/03/real-housewives-of-new-jersey-season-14-episode-5-recap-glitz-and-blitz/"
   },
   {
    "id": "rhonj-s14e06",
@@ -6728,7 +6885,9 @@
      "A wedding invitation"
     ],
     "c": 0
-   }
+   },
+   "recap": "https://www.realitytea.com/2024/06/10/real-housewives-of-new-jersey-season-14-episode-6-recap-margs-marriage/",
+   "drama": "John would like an apology from Teresa, so the two couples go out to dinner. She says that she only meant his past. He doesn't think that she means it, and tells her so. Then she wants one too, for what he said about Louie's business. Rachel and John get up. He calls her the poster child for mortgage fraud on his way out, and she says goodbye to \"John Fugazi.\" Earlier, there was a birthday present on the table for her brother. She'd asked John to deliver it."
   },
   {
    "id": "rhonj-s14e07",
@@ -7561,6 +7720,10 @@
   {
    "label": "TVmaze",
    "url": "https://www.tvmaze.com/shows/521/the-real-housewives-of-new-jersey"
+  },
+  {
+   "label": "Real Taglines, New Jersey",
+   "url": "https://www.realtaglines.com/franchise/new-jersey/"
   }
  ],
  "dictionary": [
