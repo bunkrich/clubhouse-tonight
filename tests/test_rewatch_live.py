@@ -2,6 +2,7 @@
 a new season gets its page, and nothing written by hand is touched (scripts/extras/rewatch.py)."""
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -83,12 +84,18 @@ class Sections(unittest.TestCase):
                 self.assertIn(h["url"], page)
         self.assertGreater(n, 0)
 
+    def test_the_charts_leave_the_watch_guides_bars_alone(self):
+        """On Dec 30 the charts reused the class .cb and flattened the Watch guide's bars, live."""
+        with open(os.path.join(ROOT, "src/ui/extras.css"), encoding="utf-8") as f:
+            css = f.read()
+        self.assertEqual(re.findall(r"(?m)(?:^|[},])\.cb\{display:(\w+)", css), ["grid"])
+
     def test_the_charts_and_the_map_are_drawn_from_the_data(self):
         S = [s for s in rewatch.raw("rhod")["seasons"] if s["season"] == 3][0]
         with open(os.path.join(ROOT, "extras/rewatch/rhod/season-3/index.html"), encoding="utf-8") as f:
             page = f.read()
         charts = page[page.index('id="h-ch"'):]
-        self.assertEqual(charts.count('class="cb" role="img" aria-label='), len(S["arcs"]) + 1)   # and the viewers
+        self.assertEqual(charts.count('class="rwcb" role="img" aria-label='), len(S["arcs"]) + 1)   # and the viewers
         for m in S["money"]:
             self.assertIn(f">E{m['ep']} ↗</a>", charts)
         for w in ("Beaver Creek", "Copenhagen", "About 5,050 miles from Dallas"):
