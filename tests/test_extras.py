@@ -137,6 +137,15 @@ class TripsAgree(unittest.TestCase):
         self.assertEqual(len(self.errors("Careyes, Mexico (E3 to E5), Thailand (E13 to E15).", [3, 4, 5])), 1, "a cast trip with no pin")
 
 
+class PremiereDates(unittest.TestCase):
+    def test_a_sneak_peek_is_not_the_premiere(self):
+        """Dallas Season 5: TVmaze has Bravo's Dec 31, 2020 sneak peek; the premiere was Jan 5, 2021, as the rewatch guide says."""
+        s = next(x for x in bundle.load_all()["seasons"] if (x["franchise"], x["season"]) == ("rhod", 5))
+        self.assertEqual((s["premiere"], s["year"]), ("2021-01-05", 2021))
+        with open(os.path.join(ROOT, "extras", "watch", "rhod", "index.html"), encoding="utf-8") as f:
+            self.assertRegex(f.read(), r'(?s)id="season-5".*?<td>2021</td>')
+
+
 class Pages(unittest.TestCase):
     def test_built_pages_up_to_date(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "extras", "make.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
