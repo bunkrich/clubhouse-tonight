@@ -91,11 +91,46 @@
       "url": "https://www.realitytea.com/2024/11/26/andy-cohen-reveals-why-real-housewives-of-dubai-paused/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Caroline Stanbury",
+      "hook": "Back on Bravo, five years later",
+      "text": "Bravo knew Stanbury already. She'd been on Ladies of London until 2017.",
+      "url": "https://www.tvinsider.com/1039034/the-real-housewives-of-dubai-cast-bravo-series-premiere-date/",
+      "by": "TV Insider"
+     },
+     {
+      "name": "Chanel Ayan",
+      "hook": "A model, from Kenya",
+      "text": "Ayan was born in Kenya, and she'd made a career as a model.",
+      "url": "https://www.tvinsider.com/people/chanel-ayan/",
+      "by": "TV Insider"
+     },
+     {
+      "name": "Lesa Milan",
+      "hook": "Makes clothes for pregnant women",
+      "text": "Lesa used to be Miss Jamaica. She has a maternity label called Mina Roe.",
+      "url": "https://www.tvinsider.com/1039034/the-real-housewives-of-dubai-cast-bravo-series-premiere-date/",
+      "by": "TV Insider"
+     },
+     {
+      "name": "Sara Al Madani",
+      "hook": "Started her first business at 15",
+      "text": "Sara was born and brought up in the Emirates. She started her first business when she was 15.",
+      "url": "https://www.tvinsider.com/people/sara-al-madani/",
+      "by": "TV Insider"
+     }
     ]
    },
    "reunion": {
     "walk": "Lesa and Stanbury can't agree about who copied whose clothes. Ayan told them something terrible that was done to her as a child. Nina's been asked whose side she's on. Sara got everybody out to the desert.",
-    "look": "Stanbury has brought a book. It's about Lesa, and it isn't a kind one."
+    "look": "Stanbury has brought a book. It's about Lesa, and it isn't a kind one.",
+    "taped": {
+     "text": "They flew to New York to film the reunion on July 28, 2022. It was their first.",
+     "url": "https://www.eonline.com/news/1340020/how-the-rhodubai-cast-is-preparing-for-their-very-first-reunion",
+     "by": "E! News"
+    }
    }
   },
   {
@@ -157,6 +192,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "The new taglines came out just before the season. Stanbury's is about old money, and Ayan's is about people being jealous.",
+      "url": "https://deadline.com/2024/05/the-real-housewives-of-dubai-season-2-taglines-caroline-stanbury-chanel-ayan-1235942976/",
+      "by": "Deadline",
+      "when": "May 2024"
+     },
+     {
       "text": "Stanbury and Sergio had been trying to work out how to have a baby. Surrogacy had only just become legal there.",
       "url": "https://www.realitytea.com/2024/06/05/caroline-stanbury-sergio-carrallo-baby-challenges-rhodubai/",
       "by": "Reality Tea"
@@ -180,6 +221,29 @@
       "text": "Andy said in November 2024 that the show was on pause.",
       "url": "https://www.realitytea.com/2024/11/26/andy-cohen-reveals-why-real-housewives-of-dubai-paused/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Chanel Ayan",
+      "hook": "Friends with Stanbury now",
+      "text": "Ayan told Parade that she and Stanbury had become close. They'd been fighting in Season 1.",
+      "url": "https://parade.com/tv/chanel-ayan-real-housewives-of-dubai-season-2-interview",
+      "by": "Parade"
+     },
+     {
+      "name": "Caroline Brooks",
+      "hook": "Single, but not planning to be",
+      "text": "Brooks said that she was \"technically single,\" and that she didn't think it would last. She had a salon and spa, The Glass House.",
+      "url": "https://collider.com/real-housewives-of-dubai-caroline-brooks-season-2-interview/",
+      "by": "Collider"
+     },
+     {
+      "name": "Taleen Marie",
+      "hook": "New, and some of them were nice to her",
+      "text": "Taleen told a Dubai paper that the others were \"very warm to begin with, well, some of them, not all of them.\"",
+      "url": "https://www.khaleejtimes.com/entertainment/the-real-housewives-of-dubai-new-season-2-star-all-set-to-show-the-world-what-women-in-the-middle",
+      "by": "Khaleej Times"
      }
     ]
    },

@@ -66,6 +66,12 @@
       "by": "Wikipedia"
      },
      {
+      "text": "TheWrap pointed out that it had the most diverse cast of any Housewives show so far. It's in Utah.",
+      "url": "https://www.thewrap.com/real-housewives-of-salt-lake-city-diversity/",
+      "by": "TheWrap",
+      "when": "September 2020"
+     },
+     {
       "text": "Mary married her step-grandfather, and it was the first thing that anybody knew about the show. She's been with him for more than 20 years.",
       "url": "https://www.realitytea.com/2020/11/09/real-housewives-of-salt-lake-city-lisa-mary-grandpa/",
       "by": "Reality Tea"
@@ -89,6 +95,11 @@
       "text": "Jen was arrested on March 30, 2021, a month after the reunion ended.",
       "url": "https://www.realitytea.com/2021/03/31/jen-shah-tip/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Bravo picked up a second season that February. With viewers under 55, it was their biggest new show in almost five years.",
+      "url": "https://deadline.com/2021/02/the-real-housewives-of-salt-lake-city-renewed-season-2-bravo-1234688302/",
+      "by": "Deadline"
      }
     ]
    },
@@ -106,7 +117,12 @@
      }
     ],
     "walk": "Jen shouted at nearly everybody, and then went around Beauty Lab trying to say sorry. She'd passed on rumors about Meredith's marriage. Mary and Jen still haven't settled what was said about a hospital. And Whitney has told Lisa and Meredith something that they didn't know about.",
-    "look": "Mary, who hasn't been in a room with all of them for a while."
+    "look": "Mary, who hasn't been in a room with all of them for a while.",
+    "taped": {
+     "text": "The reunion was filmed in New York in the first full week of January 2021. The reports don't agree if it was the 7th or the 8th.",
+     "url": "https://www.irealhousewives.com/2021/01/the-real-housewives-of-salt-lake-city.html",
+     "by": "I Real Housewives"
+    }
    }
   },
   {
@@ -199,6 +215,22 @@
       "url": "https://www.realitytea.com/2022/07/14/jen-shah-still-filming-after-guilty/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Jen Shah",
+      "hook": "Saying that she didn't do it",
+      "text": "Jen pleaded not guilty to both charges.",
+      "url": "https://www.bbc.com/news/newsbeat-56588276",
+      "by": "BBC"
+     },
+     {
+      "name": "Mary Cosby",
+      "hook": "Facing a charge of her own",
+      "text": "Mary was charged that May over a runaway teenager. The case was dropped in September 2022, for lack of evidence.",
+      "url": "https://www.ksl.com/article/50475336/mary-martha-crosby-criminal-charges-dropped-against-real-housewives-of-salt-lake-city-star",
+      "by": "KSL"
+     }
     ]
    },
    "reunion": {
@@ -275,6 +307,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "Heather had a book on the way about growing up in the church and leaving it. She'd called it Bad Mormon.",
+      "url": "https://heavy.com/entertainment/real-housewives/heather-gay-memoir-rhoslc/",
+      "by": "Heavy",
+      "when": "2022"
+     },
+     {
       "text": "Jen pleaded guilty to fraud in July 2022. She'd told them for more than a year that she didn't do it, and she went on filming afterward.",
       "url": "https://www.realitytea.com/2022/07/14/jen-shah-still-filming-after-guilty/",
       "by": "Reality Tea"
@@ -297,12 +335,21 @@
       "url": "https://www.realitytea.com/2023/01/06/jen-shah-sentenced-to-6-5-years-in-prison-for-fraud/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Heather Gay",
+      "hook": "Opening a second Beauty Lab",
+      "text": "Heather's company, Beauty Lab, opened a second place, in Riverton.",
+      "url": "https://www.sltrib.com/artsliving/2022/09/27/shes-known-real-housewives-slc/",
+      "by": "Salt Lake Tribune"
+     }
     ]
    },
    "reunion": {
     "since": [
      {
-      "text": "She was sentenced on January 6, 2023. She isn't at the reunion.",
+      "text": "Jen was sentenced on January 6, 2023, three weeks after they filmed the reunion. She wasn't at it.",
       "url": "https://www.realitytea.com/2023/01/06/jen-shah-sentenced-to-6-5-years-in-prison-for-fraud/",
       "by": "Reality Tea"
      },
@@ -310,10 +357,20 @@
       "text": "Meredith said that it wasn't really about the microphone. Her father had died, and she hadn't heard from Lisa.",
       "url": "https://www.realitytea.com/2023/01/26/meredith-marks-says-that-lisa-barlows-hot-mic-moment-isnt-the-real-reason-why-they-still-have-issues/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Jen signed with a talent agency. She'd pleaded guilty four months before, and she still hadn't been sentenced.",
+      "url": "https://deadline.com/2022/11/the-real-housewives-of-salt-lake-city-star-jen-shah-signs-cgem-talent-1235184382/",
+      "by": "Deadline"
      }
     ],
     "walk": "Heather woke up in San Diego with a black eye, and won't say how she got it. Whitney kept asking, and it finished their friendship. Lisa and Meredith had it out dressed for a toga party. Jen ended the season shouting at Heather.",
-    "look": "Heather, whenever anybody says \"eye.\""
+    "look": "Heather, whenever anybody says \"eye.\"",
+    "taped": {
+     "text": "The reunion was filmed three weeks before Jen was sentenced. She'd been told by her lawyers not to go.",
+     "url": "https://variety.com/2022/tv/news/jen-shah-skips-real-housewives-of-salt-lake-city-reunion-show-taping-1235463494/",
+     "by": "Variety"
+    }
    }
   },
   {
@@ -367,18 +424,30 @@
     "left": "Season 3 ended with Jen on her way to prison, and Heather keeping something to herself. Heather and Whitney's friendship was nearly finished. Lisa and Meredith weren't much better.",
     "between": [
      {
+      "text": "Whitney had a jewelry line on the way, Prism. She did a whole episode of her podcast on whether jewelry can be spiritual.",
+      "url": "https://podcasts.apple.com/us/podcast/can-jewelry-be-spiritual/id1645930918?i=1000596243112",
+      "by": "Apple Podcasts",
+      "when": "January 2023"
+     },
+     {
       "text": "Mary said yes to coming back as a friend of the show. It had been a year since she'd skipped the reunion.",
       "url": "https://www.realitytea.com/2023/02/02/mary-m-cosby-is-returning-to-real-housewives-of-salt-lake-city-as-a-friend-for-season-4/",
       "by": "Reality Tea"
      },
      {
-      "text": "Angie Harrington left, to look after her son.",
-      "url": "https://www.realitytea.com/2023/05/10/angie-harrington-leaving-real-housewives-of-salt-lake-city-rhoslc/",
-      "by": "Reality Tea"
+      "text": "Jen went to prison in Texas that February. It's the first season without her.",
+      "url": "https://www.nbcnews.com/news/us-news/real-housewives-salt-lake-city-jen-shah-prison-rcna71168",
+      "by": "NBC News",
+      "when": "February 2023"
      },
      {
       "text": "The word that spring was that Lisa and Whitney's friendship wasn't going to get through it.",
       "url": "https://www.realitytea.com/2023/05/08/whitney-rose-lisa-barlow-feud-real-housewives-salt-lake-city-season-4-rhoslc/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Angie Harrington left, to look after her son.",
+      "url": "https://www.realitytea.com/2023/05/10/angie-harrington-leaving-real-housewives-of-salt-lake-city-rhoslc/",
       "by": "Reality Tea"
      }
     ],
@@ -395,6 +464,29 @@
       "text": "Monica left after one season.",
       "url": "https://www.realitytea.com/2024/01/24/monica-garcia-leaves-real-housewives-of-salt-lake-city/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Whitney Rose",
+      "hook": "Followed by Heather again",
+      "text": "Whitney noticed that Heather had followed her again on Instagram. It was the day after Jen was sentenced.",
+      "url": "https://realityblurb.com/2023/01/09/rhoslcs-whitney-rose-reveals-heather-gay-has-conveniently-refollowed-her-on-instagram-one-day-after-her-ride-or-die-jen-shah-is-sentenced-to-prison/",
+      "by": "Reality Blurb"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "A best-selling author",
+      "text": "Bad Mormon came out, and it went onto The New York Times best seller list.",
+      "url": "https://www.nytimes.com/books/best-sellers/2023/02/26/hardcover-nonfiction/",
+      "by": "New York Times"
+     },
+     {
+      "name": "Angie Katsanevas",
+      "hook": "Owns the salons, with her husband",
+      "text": "Angie and Shawn started Lunatic Fringe in 1999, in 700 square feet in Salt Lake City. It's a chain of salons now.",
+      "url": "https://lunaticfringesalon.com/history/",
+      "by": "Lunatic Fringe"
      }
     ]
    },
@@ -414,6 +506,11 @@
       "text": "Whitney said that it was \"one of the hardest reunions we've had so far.\"",
       "url": "https://www.realitytea.com/2024/01/05/rhoslc-season-4-cast-tease-hardest-reunion-yet-monica-garcia-gonna-be-on-fire/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Angie answered the talk about her and a Greek mafia. She'd been a full Housewife for three months.",
+      "url": "https://realityblurb.com/2023/12/07/rhoslcs-angie-katsanevas-reacts-to-monica-garcias-greek-mafia-rumor-shades-merediths-multiple-personalities-and-reveals-lesson-learned/",
+      "by": "Reality Blurb"
      }
     ],
     "walk": "On the last night in Bermuda Heather told them that Monica had been part of Reality Von Tease, the account that had been picking on them all for years. In the same speech she said that it was Jen who gave her the black eye. There's a rumor about Angie's husband, and Angie thinks that it came from Meredith.",
@@ -480,13 +577,13 @@
       "by": "Reality Tea"
      },
      {
-      "text": "Monica said later that they'd tried to bring her back, and that the others wouldn't film with her.",
-      "url": "https://www.realitytea.com/2024/08/05/monica-garcia-claims-rhoslc-production-tried-bring-her-back-season-5/",
+      "text": "Lisa was being sued by a man who said that he'd lent her more than $400,000.",
+      "url": "https://www.realitytea.com/2024/06/21/monica-garcia-on-lisa-barlow-lawsuit/",
       "by": "Reality Tea"
      },
      {
-      "text": "Lisa was being sued by a man who said that he'd lent her more than $400,000.",
-      "url": "https://www.realitytea.com/2024/06/21/monica-garcia-on-lisa-barlow-lawsuit/",
+      "text": "Monica said later that they'd tried to bring her back, and that the others wouldn't film with her.",
+      "url": "https://www.realitytea.com/2024/08/05/monica-garcia-claims-rhoslc-production-tried-bring-her-back-season-5/",
       "by": "Reality Tea"
      }
     ],
@@ -503,6 +600,15 @@
       "text": "Meredith came back for Season 6, or so the report went that February. People had been saying that she was done.",
       "url": "https://www.realitytea.com/2025/02/12/report-meredith-marks-will-return-rhoslc-season-6/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Bronwyn Newport",
+      "hook": "New, and a friend of Lisa's",
+      "text": "Bravo introduced Bronwyn as a fashion blogger who'd put money into Broadway shows. She came in as a friend of Lisa's.",
+      "url": "https://deadline.com/gallery/the-real-housewives-of-salt-lake-city-season-5-cast-photos-trailer-premiere-date-bravo/",
+      "by": "Deadline"
      }
     ]
    },
@@ -523,6 +629,11 @@
       "text": "Mary's son, Robert Jr., had been to rehab, and had a court case that wasn't over.",
       "url": "https://www.realitytea.com/2024/11/25/mary-cosby-son-robert-jr-must-return-court-failing-provide-treatment-plan-proof-rehab/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Bronwyn went to a rally for transgender kids outside the Supreme Court in Washington.",
+      "url": "https://www.thepinknews.com/2024/12/05/real-housewives-star-joins-trans-rally-outside-us-supreme-court-these-bans-are-cruel/",
+      "by": "PinkNews"
      }
     ],
     "walk": "Britani filmed the others on her phone in Puerto Vallarta. Bronwyn has told them the truth about how her marriage began. Meredith and Whitney have been fighting about bath bombs. Angie and Lisa ended the season in a fight.",
@@ -611,6 +722,22 @@
       "url": "https://www.realitytea.com/2026/01/27/rhoslc-season-6-reunion-part-3-bronwyn-newport-explains-decision-separate-husband-todd-bradley/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Bronwyn Newport",
+      "hook": "Helping run the ballet's big party",
+      "text": "Bronwyn was one of the chairs of Ballet West's spring party.",
+      "url": "https://www.parkcitymag.com/arts-and-culture/2025/06/ballet-west-party-pictures",
+      "by": "Park City Magazine"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "An ambassador for GLAAD",
+      "text": "GLAAD named Meredith as one of its ambassadors.",
+      "url": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/glaad-ambassadors-list-acceptance-lgbtq-community-1236373865/",
+      "by": "Hollywood Reporter"
+     }
     ]
    },
    "reunion": {
@@ -630,6 +757,11 @@
       "text": "Jen got out of prison six days after they filmed it.",
       "url": "https://www.realitytea.com/2025/12/10/rhoslc-jen-shah-released-prison-early-details/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Meredith brought out a line of bath bombs.",
+      "url": "https://fashionista.com/2025/09/meredith-marks-fashion-beauty-products-favorites-interview",
+      "by": "Fashionista"
      }
     ],
     "walk": "They still can't agree about what Meredith did or didn't do on the flight home. In Greece they put on a play about each other. Bronwyn and Lisa made a truce and broke it. Whitney and Justin have had a hard year.",
@@ -695,6 +827,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "Heather had written a novel this time. It's horror, and it's called Eternal Glow.",
+      "url": "https://www.sltrib.com/artsliving/2026/03/22/heather-gay-tries-horror-her-first/",
+      "by": "Salt Lake Tribune",
+      "when": "March 2026"
+     },
+     {
       "text": "Mary came back to it at the end of March.",
       "url": "https://www.realitytea.com/2026/03/27/mary-cosby-returns-filming-rhoslc-season-7-son-robert-jr-death/",
       "by": "Reality Tea"
@@ -703,6 +841,12 @@
       "text": "Angie and Shawn separated after 27 years. It was in the news in July, months after they'd talked about it on camera.",
       "url": "https://www.realitytea.com/2026/08/06/angie-katsanevas-shawn-trujillo-divorce-rhoslc-season-7-trailer/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Lisa told The Hollywood Reporter that a second song was coming, \"Echoes of You.\"",
+      "url": "https://www.hollywoodreporter.com/music/music-features/lisa-barlow-new-song-echoes-of-you-rhoslc-season-7-music-1236673995/",
+      "by": "Hollywood Reporter",
+      "when": "August 2026"
      }
     ],
     "then": [
@@ -723,6 +867,41 @@
       "text": "The reunion was filmed in New York on December 3, 2026.",
       "url": "https://www.realitytea.com/2026/12/03/rhoslc-season-7-reunion-seating-chart/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "After the reunion was filmed Meredith performed a diss track about the others.",
+      "url": "https://realityblurb.com/2026/12/14/whitney-rose-reacts-to-meredith-marks-new-diss-track-calling-out-her-separation-as-big-mer-slams-her-rhoslc-castmates-and-teases-having-more-dirt-in-her-vault/",
+      "by": "Reality Blurb"
+     }
+    ],
+    "who": [
+     {
+      "name": "Lisa Barlow",
+      "hook": "Went on a show for terrible cooks",
+      "text": "Lisa was on Worst Cooks in America. She was the second one to go home.",
+      "url": "https://www.foodnetwork.com/shows/worst-cooks-in-america/lisa-barlow-makes-her-food-network-debut",
+      "by": "Food Network"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Not talking to Meredith",
+      "text": "Heather said that she and Meredith hadn't spoken since the last reunion.",
+      "url": "https://www.nj.com/entertainment/2026/01/real-housewives-star-reveals-where-she-stands-with-cast-mate-after-heated-fight.html",
+      "by": "NJ.com"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "Still arguing about the plane",
+      "text": "Whitney was still saying that Meredith and Lisa had lied about what happened on the plane.",
+      "url": "https://bravoandcocktails.com/2026/02/24/whitney-rose-meredith-lisa-lying-plane/",
+      "by": "Bravo and Cocktails"
+     },
+     {
+      "name": "Bronwyn Newport",
+      "hook": "Judging on Drag Race",
+      "text": "Bronwyn was named as a guest judge on RuPaul's Drag Race All Stars.",
+      "url": "https://deadline.com/gallery/rupauls-drag-race-all-stars-season-11-guest-judges-photos-paramount-plus/rupauls-drag-race-all-stars-guest-stars-christina-ricci/",
+      "by": "Deadline"
      }
     ]
    }

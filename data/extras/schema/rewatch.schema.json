@@ -184,7 +184,7 @@
        "between": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 4,
+        "maxItems": 7,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -277,7 +277,7 @@
        "after": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 3,
+        "maxItems": 5,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -315,7 +315,7 @@
        "who": {
         "description": "Where each Housewife was as the season began, one line each.",
         "type": "array",
-        "minItems": 2,
+        "minItems": 1,
         "maxItems": 10,
         "items": {
          "type": "object",
@@ -451,7 +451,7 @@
        "since": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 4,
+        "maxItems": 6,
         "items": {
          "type": "object",
          "additionalProperties": false,

@@ -562,6 +562,7 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .nm{display:flex;align-items:center;gap:8px;font-weight:700}.rwct .nm{font-size:16px}
 .rwct>li{background:linear-gradient(160deg,color-mix(in srgb,var(--h) 26%,transparent),transparent 62%) var(--card)}
 .rwct h4{font-size:17px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.rwct>.qo q{margin:auto 0;padding:0;font-size:17px;font-weight:600;font-style:normal;letter-spacing:-.01em;color:var(--ink)}@media (max-width:759.98px){.rwct:not(:has(.wd))>li:last-child:nth-child(odd){grid-column:1/-1}}
 .rwct q{margin-top:auto;padding-top:8px;font-size:14px;line-height:1.35;font-style:italic;color:var(--mute)}.rwct .ck{color:var(--mute)}
 @media (min-width:760px){.rwct,.rwct.one{grid-template-columns:repeat(3,minmax(0,1fr))}.rwct .wd{grid-column:auto}}
 @media (min-width:900px){.rwtwo{grid-template-columns:repeat(2,minmax(0,1fr))}.rwtwo>.wd,.rwtwo>:only-child{grid-column:1/-1}.rwbf .rwtwo{align-items:stretch}}

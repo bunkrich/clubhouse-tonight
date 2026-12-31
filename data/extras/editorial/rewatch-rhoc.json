@@ -46,13 +46,33 @@
       "text": "Bravo ordered it in April 2005, and it was going to be called Behind the Gates. The idea was a real version of Desperate Housewives and Peyton Place, set in one gated community.",
       "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
       "by": "Wikipedia"
+     },
+     {
+      "text": "The man who thought of the show, Scott Dunlop, lived in Coto de Caza. He wanted to put his own neighbors' dinner parties on TV.",
+      "url": "https://www.yahoo.com/entertainment/tv/articles/real-housewives-orange-county-five-100000806.html",
+      "by": "Yahoo",
+      "when": "Before it starts"
      }
     ],
-    "watch": "Vicki on the phone. She's working in the first episode, and she's still working in the twentieth season."
+    "watch": "Vicki on the phone. She's working in the first episode, and she's still working in the twentieth season.",
+    "after": [
+     {
+      "text": "Jo said years later that she'd paid to be on the first season.",
+      "url": "https://screenrant.com/real-housewives-orange-county-jo-de-la-rosa-background/",
+      "by": "Screen Rant"
+     }
+    ]
    },
    "reunion": {
     "walk": "Slade and Jo have broken off their engagement, or paused it, depending on who you ask. Two sons have left for college. Kimberly has had a scare with her health, and she's moving away.",
-    "look": "How polite they are. It's the only one of these where nobody knows what it's for."
+    "look": "How polite they are. It's the only one of these where nobody knows what it's for.",
+    "since": [
+     {
+      "text": "Tom Shales of The Washington Post reviewed it on day one. He said that the women looked like they couldn't care less.",
+      "url": "https://www.nbcnews.com/id/wbna11946041",
+      "by": "NBC News"
+     }
+    ]
    }
   },
   {
@@ -128,7 +148,16 @@
       "by": "Wikipedia"
      }
     ],
-    "watch": "Lauri's son, Josh. Her fairy tale has a hard part to it."
+    "watch": "Lauri's son, Josh. Her fairy tale has a hard part to it.",
+    "who": [
+     {
+      "name": "Lauri Peterson",
+      "hook": "Two months married when you meet her again",
+      "text": "Lauri married George Peterson on September 8, 2007. You see the wedding at the end of the season.",
+      "url": "https://www.imdb.com/title/tt1176001/",
+      "by": "IMDb"
+     }
+    ]
    }
   },
   {
@@ -180,6 +209,15 @@
       "url": "https://www.realitytea.com/2009/03/30/real-oc-housewife-vicki-gunvalson-receiving-death-threats/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Gretchen Rossi",
+      "hook": "Engaged on the show, grieving in real life",
+      "text": "Jeff, Gretchen's fiancé, died of leukemia in September 2008, two months before the first episode. On screen he's still alive.",
+      "url": "https://realitychex.wordpress.com/2008/11/12/real-housewives-of-oc-gretchen-rossis-fiancee-passes-away/",
+      "by": "Reality Chex"
+     }
     ]
    }
   },
@@ -226,13 +264,13 @@
     "left": "Season 4 was the one with the dinner. Gretchen's fiancé had died, and Tamra and Vicki said that she'd been seeing somebody else. Lauri left partway through. Jeana was thinking about leaving.",
     "between": [
      {
-      "text": "Lynne and her husband were evicted in September 2009. It's in the show, and her daughters find out before she's told them.",
-      "url": "https://www.realitytea.com/2009/09/03/oc-housewife-lynne-curtin-finally-moves-out-of-evicted-home/",
+      "text": "Jeana was in and out. In June she was reported to be coming back after all.",
+      "url": "https://www.realitytea.com/2009/06/25/the-real-housewives-of-ocs-jeana-keough-returning/",
       "by": "Reality Tea"
      },
      {
-      "text": "Jeana was in and out. In June she was reported to be coming back after all.",
-      "url": "https://www.realitytea.com/2009/06/25/the-real-housewives-of-ocs-jeana-keough-returning/",
+      "text": "Lynne and her husband were evicted in September 2009. It's in the show, and her daughters find out before she's told them.",
+      "url": "https://www.realitytea.com/2009/09/03/oc-housewife-lynne-curtin-finally-moves-out-of-evicted-home/",
       "by": "Reality Tea"
      }
     ],
@@ -249,6 +287,29 @@
       "text": "Simon filed for divorce in December 2009, while the season was on.",
       "url": "https://www.realitytea.com/2010/03/04/preview-the-real-housewives-of-orange-county-season-finale-plus-reunion-news/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Jeana Keough",
+      "hook": "A realtor in trouble with four mortgages",
+      "text": "Jeana had default notices on all four of her properties in 2009. She said that she'd stopped paying on purpose, to get better terms.",
+      "url": "https://www.cbsnews.com/news/real-estate-woes-of-real-housewives/",
+      "by": "CBS News"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Trying to sell before the bank does",
+      "text": "Tamra's Ladera Ranch house went up for sale in the month that the season began. In the end the price was cut by 30 percent, to $1.149 million.",
+      "url": "https://www.ocweekly.com/the-real-housewives-of-orange-countys-real-struggles-to-remain-real-homeowners-in-oc-6474069/",
+      "by": "OC Weekly"
+     },
+     {
+      "name": "Lynne Curtin",
+      "hook": "Behind on the rent in Laguna Beach",
+      "text": "Lynne and Frank's landlord in Laguna Beach said that they owed more than $12,000.",
+      "url": "https://www.foxnews.com/entertainment/real-housewives-real-estate-woes",
+      "by": "Fox News"
      }
     ]
    },
@@ -313,6 +374,12 @@
    "before": {
     "left": "Season 5 ended with Tamra and Simon breaking up in a limo. Vicki walked out of the reunion rather than listen to Slade. Lynne had been evicted. Gretchen and Slade were a couple, and nobody was happy for them.",
     "between": [
+     {
+      "text": "Jeana turned up on another Bravo show, Thintervention, with the trainer Jackie Warner.",
+      "url": "https://www.ocregister.com/articles/keough-264873-warner-lose.html",
+      "by": "OC Register",
+      "when": "2010"
+     },
      {
       "text": "Lynne left in August 2010.",
       "url": "https://www.realitytea.com/2010/08/07/lynne-curtin-confirms-shes-leaving-real-housewives-of-oc-jeana-keough-joins-thintervention/",
@@ -406,13 +473,13 @@
     "left": "Season 6 ended with wine all over Jeana and Vicki getting divorced. Peggy told Alexis that she'd once dated her husband. Vicki had a new boyfriend, Brooks, and a \"love tank.\"",
     "between": [
      {
-      "text": "Peggy left after one season. She and Alexis have it out in the first episode, and then she's gone.",
-      "url": "https://www.realitytea.com/2012/02/07/rhoc-season-7-premieres-tonight-gretchen-rossi-talks-judgemental-vicki-babies-with-slade-newbie-heather-dubrow-talks-costars/",
+      "text": "Vicki spent $7,500 on what one report called a divorce makeover.",
+      "url": "https://www.realitytea.com/2011/10/05/photos-oc-housewife-vicki-gunvalson-treats-herself-to-7500-plastic-surgery-divorce-makeover/",
       "by": "Reality Tea"
      },
      {
-      "text": "Vicki spent $7,500 on what one report called a divorce makeover.",
-      "url": "https://www.realitytea.com/2011/10/05/photos-oc-housewife-vicki-gunvalson-treats-herself-to-7500-plastic-surgery-divorce-makeover/",
+      "text": "Peggy left after one season. She and Alexis have it out in the first episode, and then she's gone.",
+      "url": "https://www.realitytea.com/2012/02/07/rhoc-season-7-premieres-tonight-gretchen-rossi-talks-judgemental-vicki-babies-with-slade-newbie-heather-dubrow-talks-costars/",
       "by": "Reality Tea"
      }
     ],
@@ -429,6 +496,29 @@
       "text": "Tamra said in March 2012 that Eddie had proposed. You don't see it until the end of the season.",
       "url": "https://www.realitytea.com/2012/03/14/photos-tamra-barney-confirms-engagement-shows-off-engagement-ring-plus-slade-smileys-2009-arrest-for-child-support/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Heather Dubrow",
+      "hook": "An actress who gave it up for four children",
+      "text": "Heather was announced in October 2011. She used to act on sitcoms, and her husband was already on TV as a plastic surgeon.",
+      "url": "https://starcasm.net/photos-bio-meet-heather-dubrow-new-cast-member-on-the-real-housewives-of-orange-county/",
+      "by": "Starcasm"
+     },
+     {
+      "name": "Gretchen Rossi",
+      "hook": "Dancing with the Pussycat Dolls, in Vegas",
+      "text": "Gretchen was singing and dancing with the Pussycat Dolls. It's in this season.",
+      "url": "https://www.thefutoncritic.com/news/2011/12/19/bravos-blondetourage-returns-on-the-real-housewives-of-orange-county-season-seven-premiering-on-tuesday-february-7-at-9pm-et-pt-388304/20111219bravo01",
+      "by": "The Futon Critic"
+     },
+     {
+      "name": "Alexis Bellino",
+      "hook": "Has a job in television now",
+      "text": "Alexis became a TV reporter in San Diego. The Chicago Tribune called it a career makeover.",
+      "url": "https://www.chicagotribune.com/redeye/redeye-alexis-bellino-gets-career-makeover-in-new-real-housewives-of-orange-county-20120202-htmlstory.html",
+      "by": "Chicago Tribune"
      }
     ]
    },
@@ -506,6 +596,12 @@
       "text": "Vicki said in December that she and Brooks had broken up.",
       "url": "https://www.realitytea.com/2012/12/04/real-housewives-of-orange-countys-vicki-gunvalson-no-longer-with-brooks-ayers-tamra-barney-shops-for-wedding-gown-number-three/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Heather's hometown paper pointed out that the queen of Newport grew up in Chappaqua, New York.",
+      "url": "https://dailyvoice.com/new-york/chappaqua/lifestyle/real-housewives-star-is-a-real-native-of-chappaqua/511854/",
+      "by": "Daily Voice",
+      "when": "April 2013"
      }
     ],
     "then": [
@@ -526,6 +622,20 @@
       "text": "Gretchen and Alexis were let go that September.",
       "url": "https://www.realitytea.com/2013/09/22/alexis-bellino-and-gretchen-rossi-fired-from-real-housewives-of-orange-county/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Lydia left after one season. She said that she'd known while they were filming that she wouldn't do it again.",
+      "url": "https://www.huffpost.com/entry/lydia-mclaughlin-real-housewives-of-orange-county_n_4217848",
+      "by": "HuffPost"
+     }
+    ],
+    "who": [
+     {
+      "name": "Gretchen Rossi",
+      "hook": "Did the proposing herself",
+      "text": "Gretchen asked Slade to marry her, and In Touch had the story two weeks into the season.",
+      "url": "https://www.intouchweekly.com/posts/exclusive-they-re-engaged-gretchen-rossi-proposes-to-boyfriend-slade-smiley-25910/",
+      "by": "In Touch"
      }
     ]
    },
@@ -545,6 +655,11 @@
       "text": "Tamra said that week that Gretchen had only got engaged to get a show of her own.",
       "url": "https://www.realitytea.com/2013/07/18/tamra-barney-accuses-gretchen-rossi-of-getting-engaged-for-a-spinoff-vicki-gunvalson-wants-gretchen-fired-from-rhoc/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Most of the cast went to Tamra and Eddie's wedding, a month before they filmed the reunion.",
+      "url": "https://www.nydailynews.com/2013/06/16/real-housewives-of-oc-star-tamra-barney-marries-eddie-judge-with-castmates-in-attendance/",
+      "by": "New York Daily News"
      }
     ],
     "walk": "Gretchen proposed to Slade on a roof, and didn't ask the others. Lauri has told a story about Vicki and other men. Briana's husband was horrible to Lydia's mother about a couch. And Brooks is back.",
@@ -596,14 +711,20 @@
     "left": "Season 8 ended with Vicki saying that she was leaving. She didn't. Gretchen, Alexis and Lydia did. Brooks was back, and Briana told him to his face what she thought of him.",
     "between": [
      {
+      "text": "Heather sold her house for $16 million, and started on a bigger one. The groundbreaking was a hoedown, and you'll see it.",
+      "url": "https://www.realitytea.com/2013/12/16/heather-dubrow-groundbreaking-party-new-house-vicki-gunvalson-films-shannon-beador/",
+      "by": "Reality Tea"
+     },
+     {
       "text": "Vicki and Donn's divorce was finally settled in January 2014. She'd filed in 2010.",
       "url": "https://www.realitytea.com/2014/01/29/divorce-finalized-between-real-housewives-of-orange-countys-vicki-and-donn-gunvalson/",
       "by": "Reality Tea"
      },
      {
-      "text": "Heather sold her house for $16 million, and started on a bigger one. The groundbreaking was a hoedown, and you'll see it.",
-      "url": "https://www.realitytea.com/2013/12/16/heather-dubrow-groundbreaking-party-new-house-vicki-gunvalson-films-shannon-beador/",
-      "by": "Reality Tea"
+      "text": "Shannon and Lizzie were announced in March 2014, in place of Gretchen, Alexis and Lydia.",
+      "url": "https://www.usmagazine.com/entertainment/news/real-housewives-of-orange-county-season-9-meet-the-new-housewives-elizabeth-lizzie-rovsek-and-shannon-beador-2014113/",
+      "by": "Us Weekly",
+      "when": "March 2014"
      }
     ],
     "then": [
@@ -633,6 +754,11 @@
       "text": "Vicki's second grandson had been born that month, in Oklahoma.",
       "url": "https://www.realitytea.com/2014/07/09/vicki-gunvalson-is-a-grandma-again-briana-culberson-gives-birth-to-a-baby-boy/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "A paper in Michigan got excited because David Beador had mentioned his hometown, Freeland, on the show.",
+      "url": "https://www.mlive.com/entertainment/saginaw/2014/06/real_housewives_of_orange_coun.html",
+      "by": "MLive"
      }
     ],
     "walk": "In Bali they all worked out that they'd been told things by the same person, and Tamra ran. Terry and David had words, and their wives have had more. Shannon still can't get over being asked to leave Heather's house.",
@@ -694,6 +820,12 @@
       "text": "The news that Brooks had cancer came out online. That's how Tamra found out. She and Vicki weren't speaking.",
       "url": "https://www.realitytea.com/2015/06/11/tamra-judge-excited-grandma-says-vicki-gunvalson-never-told-brooks-cancer/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "The St. Louis paper wrote up Meghan's debut. Her husband, Jim, had been a star there, for the Cardinals.",
+      "url": "https://www.stltoday.com/entertainment/television/gail-pennington/meghan-king-edmonds-tests-life-as-real-housewife/article_c25695fe-c37c-5cd9-8509-e520e02c9a7a.html",
+      "by": "St. Louis Post-Dispatch",
+      "when": "June 2015"
      }
     ],
     "then": [
@@ -709,6 +841,20 @@
       "text": "City of Hope said in November 2015 that Brooks had never been a patient there. The reunion had been filmed, but it wasn't over on TV.",
       "url": "https://www.realitytea.com/2015/11/11/meghan-king-edmonds-tamra-judge-shannon-beador-react-brooks-ayers-wasnt-patient-city-of-hope-cancer-treatments/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Brooks told People how he'd forged the hospital papers, to \"prove\" that he had cancer.",
+      "url": "https://people.com/tv/brooks-ayers-on-faking-cancer-documents-and-real-housewives-controversy/",
+      "by": "People"
+     }
+    ],
+    "who": [
+     {
+      "name": "Meghan King Edmonds",
+      "hook": "Newly married to a baseball star",
+      "text": "Meghan was on Say Yes to the Dress before this. That was her second reality show, not her first.",
+      "url": "https://www.usmagazine.com/celebrity-style/news/rhocs-meghan-king-edmonds-was-on-say-yes-to-the-dress-video-2015118",
+      "by": "Us Weekly"
      }
     ]
    },
@@ -724,6 +870,11 @@
       "text": "Vicki had split up with Brooks by then. \"I am done,\" she said that week. \"100%.\"",
       "url": "https://www.realitytea.com/2015/10/05/photos-vicki-gunvalson-detoxes-opens-rhoc-reunion-friendships-brooks-ayers-spinoff/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "A judge threw out the case against Brooks over Vicki's Vodka that June. Vicki's own claims weren't settled.",
+      "url": "https://starcasm.net/vickis-vodka-lawsuit-brooks-ayers-tossed-judge/",
+      "by": "Starcasm"
      }
     ],
     "walk": "Nobody believes that Brooks is ill. Vicki says that she only knew what he told her, but she's told some of them things that don't fit. Her mother died during the season. And Shannon has told everybody about David's affair.",
@@ -801,6 +952,15 @@
       "url": "https://www.realitytea.com/2017/01/27/heather-dubrow-quits-the-real-housewives-of-orange-county/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Meghan King Edmonds",
+      "hook": "Has been to Congress since you saw her",
+      "text": "Meghan spoke in Washington that March for a colorectal cancer charity. You'll remember why from Season 10.",
+      "url": "https://www.washingtonpost.com/news/reliable-source/wp/2016/03/16/cause-celeb-real-housewives-of-orange-county-lobby-hill-on-colorectal-cancer/",
+      "by": "Washington Post"
+     }
     ]
    },
    "reunion": {
@@ -865,14 +1025,20 @@
     "left": "Season 11 ended after a bus ride in Ireland, with half of them not speaking to Kelly. Vicki had repeated rumors about Tamra's husband and Shannon's. They said that they were done with her for good.",
     "between": [
      {
+      "text": "Meghan had a daughter, Aspen, on Thanksgiving Day. In January it was reported that she wouldn't be back, and by March that she would.",
+      "url": "https://www.realitytea.com/2016/11/27/meghan-king-edmonds-gives-birth-first-child-meet-baby-aspen/",
+      "by": "Reality Tea"
+     },
+     {
       "text": "Heather left in January 2017.",
       "url": "https://www.realitytea.com/2017/01/27/heather-dubrow-quits-the-real-housewives-of-orange-county/",
       "by": "Reality Tea"
      },
      {
-      "text": "Meghan had a daughter, Aspen, on Thanksgiving Day. In January it was reported that she wouldn't be back, and by March that she would.",
-      "url": "https://www.realitytea.com/2016/11/27/meghan-king-edmonds-gives-birth-first-child-meet-baby-aspen/",
-      "by": "Reality Tea"
+      "text": "Heather left after five seasons, and told People first.",
+      "url": "https://people.com/tv/real-housewives-orange-county-heather-dubrow-leaving/",
+      "by": "People",
+      "when": "January 27, 2017"
      }
     ],
     "then": [
@@ -898,7 +1064,14 @@
      "by": "Reality Tea"
     },
     "walk": "Vicki was taken to the hospital in Iceland, and Tamra cried over her. Kelly's getting divorced too. Peggy has said a few things about her health that didn't add up, and doesn't see why they're asking.",
-    "look": "The last five minutes. Nobody had seen it coming, and they'd been on the couch all day."
+    "look": "The last five minutes. Nobody had seen it coming, and they'd been on the couch all day.",
+    "since": [
+     {
+      "text": "E! put together a timeline of Shannon and David's marriage the week that they split.",
+      "url": "https://www.eonline.com/uk/news/889999/real-housewives-shannon-and-david-beador-split-a-timeline-of-their-turbulent-marriage",
+      "by": "E! News"
+     }
+    ]
    }
   },
   {
@@ -972,6 +1145,15 @@
       "text": "Kelly said that she'd leave the show over what Vicki accused her of at the reunion.",
       "url": "https://www.realitytea.com/2018/11/26/kelly-dodd-wants-to-leave-real-housewives-of-orange-county-because-of-vicki-gunvalson-drug-accusations-gina-kirschenheiter-emily-simpson-shade-vicki-on-instagram/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Single, and selling frozen dinners",
+      "text": "Shannon launched a line of frozen food on QVC that April.",
+      "url": "https://www.bustle.com/p/can-you-buy-shannons-qvc-food-line-the-real-housewives-of-orange-county-star-is-serving-up-healthy-meals-10075629",
+      "by": "Bustle"
      }
     ]
    },
@@ -1064,15 +1246,25 @@
    },
    "reunion": {
     "taped": {
-     "text": "It was filmed toward the end of 2019. Vicki said in November, at BravoCon, that she wouldn't come back unless she was made a full Housewife again.",
-     "url": "https://www.realitytea.com/2019/11/19/vicki-gunvalson-claims-she-wont-return-to-real-housewives-of-orange-county-unless-she-comes-back-full-time/",
-     "by": "Reality Tea"
+     "text": "It was filmed on Friday, November 8, 2019, in Los Angeles.",
+     "url": "https://realityblurb.com/2019/11/09/photos-rhoc-cast-films-season-14-reunion-see-photos-and-seating-chart-plus-what-vicki-gunvalson-and-andy-cohen-said-after-the-taping/",
+     "by": "Reality Blurb"
     },
     "since": [
      {
       "text": "Kelly had got engaged in November, to a TV reporter, Rick Leventhal. They'd known each other for a few months.",
       "url": "https://www.realitytea.com/2019/12/23/shannon-beador-shades-kelly-dodd-over-her-fast-engagement-to-rick-leventhal/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Shannon's divorce was settled just before this season. She got $1.4 million, and $10,000 a month.",
+      "url": "https://people.com/tv/shannon-beador-divorce-settlement-david-beador/",
+      "by": "People"
+     },
+     {
+      "text": "Vicki sued Kelly for defamation, then dropped it days before the taping. A report said that she'd have been kept out of the room otherwise.",
+      "url": "https://realityblurb.com/2019/11/11/report-vicki-gunvalson-and-kelly-dodd-involved-in-epic-feud-at-rhoc-reunion-taping-following-vickis-defamation-lawsuit/",
+      "by": "Reality Blurb"
      }
     ],
     "walk": "Vicki, Tamra and Shannon have been telling a story about Kelly that she says is a lie. Kelly hit Shannon on the head with a mallet at a spa, and says that it was a joke. Gina's husband has been arrested. And Vicki has to wait backstage until she's asked for.",
@@ -1135,6 +1327,12 @@
       "text": "Shannon said that without them she could get closer to the others.",
       "url": "https://www.realitytea.com/2020/10/12/shannon-beador-closer/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "The voice at the start of the first episode is Jeana Keough's. She was in the very first season.",
+      "url": "https://www.etonline.com/yes-thats-rhoc-og-jeana-keoughs-voice-on-the-season-15-premiere-exclusive-154810",
+      "by": "ET",
+      "when": "October 2020"
      }
     ],
     "then": [
@@ -1156,13 +1354,29 @@
       "url": "https://www.realitytea.com/2020/12/14/sean-defends-braunwyn-windham-burke-hit/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Just getting over Covid, with her daughters",
+      "text": "Shannon and all three of her daughters caught Covid in July 2020, and they filmed it.",
+      "url": "https://people.com/tv/shannon-beador-daughters-tested-positive-for-coronavirus/",
+      "by": "People"
+     },
+     {
+      "name": "Kelly Dodd",
+      "hook": "Engaged, and planning a wedding",
+      "text": "Kelly was planning her wedding to Rick Leventhal of Fox News when the season began.",
+      "url": "https://www.eonline.com/news/1183973/rhoc-season-15-trailer-has-shannon-beador-with-coronavirus-a-new-housewife-lots-of-drama",
+      "by": "E! News"
+     }
     ]
    },
    "reunion": {
     "taped": {
-     "text": "It was filmed at the end of December 2020. Tamra telephoned in the middle of it.",
-     "url": "https://www.realitytea.com/2020/12/30/tamra-judge-call/",
-     "by": "Reality Tea"
+     "text": "It was filmed in person on December 18, 2020.",
+     "url": "https://hollywoodlife.com/2020/12/28/tamra-judge-rhoc-reunion-appearance-season-15-interview/",
+     "by": "HollywoodLife"
     },
     "since": [
      {
@@ -1243,7 +1457,16 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Noella, whose husband files for divorce from another country, or so she finds out."
+    "watch": "Noella, whose husband files for divorce from another country, or so she finds out.",
+    "who": [
+     {
+      "name": "Heather Dubrow",
+      "hook": "Back, after four seasons away",
+      "text": "Variety broke the news of Heather's return on the same day as Kelly's exit.",
+      "url": "https://variety.com/2021/tv/news/kelly-dodd-heather-dubrow-real-housewives-of-orange-county-1234907794/",
+      "by": "Variety"
+     }
+    ]
    },
    "reunion": {
     "taped": {
@@ -1335,6 +1558,22 @@
       "url": "https://www.realitytea.com/2023/09/18/shannon-beador-arrested-hit-and-run-dui-alcohol-real-housewives-of-orange-county-rhoc/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Tamra Judge",
+      "hook": "Back in the group, with a podcast",
+      "text": "Tamra said that she was coming back on Watch What Happens Live. She'd spent two years away, and had started a podcast about these shows.",
+      "url": "https://people.com/tv/tamra-judge-returning-to-real-housewives-of-orange-county-for-season-17/",
+      "by": "People"
+     },
+     {
+      "name": "Heather Dubrow",
+      "hook": "Sold the big house",
+      "text": "Heather and Terry sold the house in Newport Coast for $55 million, the one that you saw being built.",
+      "url": "https://therealdeal.com/la/2026/03/19/newport-home-once-owned-by-heather-and-terry-dubrow-hits-market/",
+      "by": "The Real Deal"
+     }
     ]
    },
    "reunion": {
@@ -1415,6 +1654,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "Shannon finished her community service a month early, and a month before the premiere.",
+      "url": "https://www.yahoo.com/entertainment/rhoc-star-shannon-beador-wraps-095809221.html",
+      "by": "Yahoo",
+      "when": "June 13, 2024"
+     },
+     {
       "text": "Tamra and Shannon weren't speaking by the time that filming finished.",
       "url": "https://www.realitytea.com/2024/06/17/tamra-judge-shannon-beador-not-speaking-after-rhoc-filming/",
       "by": "Reality Tea"
@@ -1422,7 +1667,7 @@
     ],
     "then": [
      {
-      "text": "So Alexis came back, after ten years, as a friend of the show.",
+      "text": "So Alexis came back, after about eleven years, as a friend of the show.",
       "url": "https://www.realitytea.com/2024/05/17/heather-dubrow-alexis-bellino-return-rhoc/",
       "by": "Reality Tea"
      }
@@ -1433,6 +1678,22 @@
       "text": "John's lawsuit against Shannon was settled in November 2024. He'd wanted $75,000 that he said he'd lent her.",
       "url": "https://www.realitytea.com/2024/11/22/alexis-bellino-relieved-john-janssen-shannon-beador-lawsuit-settled-rhoc/",
       "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "On probation, and starting again",
+      "text": "Shannon pleaded no contest to drunk driving. She got three years' probation, 40 hours of community service and nine months of classes.",
+      "url": "https://www.cbsnews.com/losangeles/news/rhoc-star-shannon-beador-sentenced-to-3-years-probation-for-dui-hit-and-run/",
+      "by": "CBS News"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Straight from The Traitors",
+      "text": "Tamra was on The Traitors that winter, and was feuding with Parvati Shallow by February.",
+      "url": "https://www.usmagazine.com/entertainment/news/the-traitors-costars-tamra-judge-and-parvati-shallow-are-feuding/",
+      "by": "Us Weekly"
      }
     ]
    },
@@ -1506,14 +1767,21 @@
     "left": "Season 18 ended with Shannon and Tamra hugging in a dressing room, after a dreadful year. Alexis and John were engaged. Katie had said that Heather rings the paparazzi herself, and Heather said that she doesn't.",
     "between": [
      {
+      "text": "Variety broke the news that Gretchen was coming back.",
+      "url": "https://variety.com/2025/tv/news/gretchen-rossi-real-housewives-of-orange-country-season-19-1236289922/",
+      "by": "Variety",
+      "when": "January 2025"
+     },
+     {
       "text": "In March 2025 Tamra posted something that looked a lot like quitting.",
       "url": "https://www.realitytea.com/2025/03/10/is-tamra-judge-fired-leaving-rhoc/",
       "by": "Reality Tea"
      },
      {
-      "text": "Katie had such a fight with Gretchen and Emily that she didn't go on the trip.",
+      "text": "An unnamed insider told OK! that Katie wasn't allowed on the trip, after a fight with Gretchen and Emily.",
       "url": "https://www.realitytea.com/2025/05/02/is-katie-ginella-leaving-rhoc-fight-gretchen-rossi-emily-simpson/",
-      "by": "Reality Tea"
+      "by": "Reality Tea",
+      "tag": "unconfirmed"
      }
     ],
     "then": [
@@ -1523,7 +1791,16 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Tamra and Gretchen. You've seen that dinner in Season 4. If you haven't, go back for it."
+    "watch": "Tamra and Gretchen. You've seen that dinner in Season 4. If you haven't, go back for it.",
+    "who": [
+     {
+      "name": "Jennifer Pedranti",
+      "hook": "Planning a beach wedding to Ryan",
+      "text": "Jenn was planning a beach wedding to Ryan.",
+      "url": "https://www.technadu.com/the-real-housewives-of-orange-county-season-19-all-we-know-about-the-cast-drama-surprise-returns-25m-crossover-twist/600891/",
+      "by": "TechNadu"
+     }
+    ]
    },
    "reunion": {
     "taped": {
@@ -1624,7 +1901,30 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Vicki and Tamra. They've done this more times than anybody."
+    "watch": "Vicki and Tamra. They've done this more times than anybody.",
+    "who": [
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Full-time again, after eight years",
+      "text": "Andy offered Vicki the job in front of everybody at BravoCon.",
+      "url": "https://variety.com/2025/tv/news/vicki-gunvalson-returning-rhoc-season-20-andy-cohen-1236575953/",
+      "by": "Variety"
+     },
+     {
+      "name": "Carmella Garcia",
+      "hook": "A Playmate, a wrestler, and the new girl",
+      "text": "Carmella Garcia came in. She'd been a Playboy Playmate, and had been in the WWE.",
+      "url": "https://deadline.com/gallery/the-real-housewives-of-orange-county-season-20-cast-photos-bravo/",
+      "by": "Deadline"
+     },
+     {
+      "name": "Heather Dubrow",
+      "hook": "Living in a penthouse in the city",
+      "text": "Heather and Terry's old house went back on the market in March. The people who bought it from them wanted $62 million.",
+      "url": "https://therealdeal.com/la/2026/03/19/newport-home-once-owned-by-heather-and-terry-dubrow-hits-market/",
+      "by": "The Real Deal"
+     }
+    ]
    },
    "reunion": {
     "taped": {
@@ -1637,6 +1937,11 @@
       "text": "Carmella had said in September that she didn't expect to settle things with Vicki before they filmed it.",
       "url": "https://www.realitytea.com/2026/09/25/rhoc-carmella-garcia-vicki-gunvalson-reunion-standoff/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Vicki was on two Bravo shows at once. The Ultimate Girls Trip for the 20th anniversary was on that month.",
+      "url": "https://decider.com/2026/08/14/real-housewives-ultimate-girls-trip-exclusive-clip-teresa-giudice-vicki-gunvalson/",
+      "by": "Decider"
      }
     ],
     "walk": "Carmella told Vicki that she'd expired, more or less, and Vicki hasn't forgotten. Tamra and Vicki had words in Tokyo, over sushi, about Tamra's daughter. Emily and Gina have told Heather what she's like when the cameras stop.",

@@ -391,17 +391,21 @@ function rwCastTiles(R, S) {
   const tiles = names.map(n => {
     const w = who.find(x => n === x.name || n.startsWith(x.name + " ")), t = T.find(x => x[0] === n || x[0].startsWith(n + " ") || n.startsWith(x[0] + " "));
     const s = R.short[n] || n;
-    return w || t ? `<li class="card${t && t[2] ? " wd" : ""}" style="${hueOf(R, s)}"><p class="nm">${av(R, s)}${tx(w ? w.name : n)}</p>${w ? `${w.hook ? `<h4>${tx(w.hook)}</h4>` : ""}<p>${tx(w.text)} ${src(w.url, w.by)}${w.tag ? ` <span class="tag">${tx(w.tag)}</span>` : ""}</p>` : ""}` +
+    return w || t ? `<li class="card${t && t[2] ? " wd" : w ? "" : " qo"}" style="${hueOf(R, s)}"><p class="nm">${av(R, s)}${tx(w ? w.name : n)}</p>${w ? `${w.hook ? `<h4>${tx(w.hook)}</h4>` : ""}<p>${tx(w.text)} ${src(w.url, w.by)}${w.tag ? ` <span class="tag">${tx(w.tag)}</span>` : ""}</p>` : ""}` +
       (t ? `<q>${tx(t[1])}</q>${t[2] ? `<p class="ck"><b>She said it. We checked.</b> ${tx(t[2])} ${src(t[3], t[4])}</p>` : ""}` : "") + "</li>" : "";
   }).join("");
   return tiles && `<ul class="rwct${who.some(w => w.hook) || !who.length ? "" : " one"}">${tiles}</ul>`;
 }
+/* The timeline's dates, short and in order: an item with no date in it ("Before it starts") comes first. */
+const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], PART = { Early: 1, Spring: 4, Summer: 7, Fall: 10, Autumn: 10 };
+const shortAt = s => String(s || "").replace(/\b(January|February|March|April|June|July|August|September|October|November|December)\b/, m => m.slice(0, 3));
+const atKey = x => { const s = shortAt(x.at), y = /\b(?:19|20)\d\d\b/.exec(s), m = MO.findIndex(k => s.includes(k)) + 1 || PART[s.split(" ")[0]] || 6, d = /(\d+),/.exec(s); return y ? +y[0] * 400 + m * 32 + (d ? +d[1] : 15) : 0; };
 function rwBefore(R, S, prev) {
   const B = S.before, tiles = rwCastTiles(R, S);
   if (!B && !tiles) return "";
-  const b = B || {}, when = (b.between || []).concat(b.then || []), g = S.gap || {};
+  const b = B || {}, when = (b.between || []).concat(b.then || []).sort((x, y) => atKey(x) - atKey(y)), g = S.gap || {};
   const gap = !when.length ? "" : `<div class="card rwtm"><h3>${prev ? "While you were away" : "How it began"}</h3><ol>` + (g.from ? `<li class="z"><b>${esc(g.from)}</b><p>Season ${prev.season} ends.</p></li>` : "") +
-    when.map(x => `<li>${x.at ? `<b>${tx(x.at)}</b>` : ""}${bfItem(x)}</li>`).join("") + (g.to ? `<li class="z"><b>${esc(g.to)}</b><p>Season ${S.season} begins.</p></li>` : "") + "</ol></div>";
+    when.map(x => `<li>${x.at ? `<b>${tx(shortAt(x.at))}</b>` : ""}${bfItem(x)}</li>`).join("") + (g.to ? `<li class="z"><b>${esc(g.to)}</b><p>Season ${S.season} begins.</p></li>` : "") + "</ol></div>";
   return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `It gives away Season ${prev.season}, and nothing from this one.` : "Nothing here gives the season away."}</p>\n` +
     `<div class="rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl"><div class="rwtwo">` + (B ? `<div class="card rwsi"><h3>${S.web ? "Whose side is everyone on?" : prev ? "Where we left off" : "How it starts"}</h3>${bfP(b.left)}${S.web ? rwSides(R, S.web) : ""}${b.watch ? `<p class="eye"><b>Keep an eye on</b> ${tx(b.watch)}</p>` : ""}</div>` : "") + gap + `</div>${tiles}</div>` +
     (b.after && b.after.length ? `<details class="card rwtg rwdr"><summary>Spoilers: what happened next in real life${CHEV}</summary>${bfAll(b.after)}</details>` : "") + `</div></div></section>\n`;

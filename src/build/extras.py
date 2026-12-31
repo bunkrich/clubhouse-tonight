@@ -403,8 +403,21 @@ OUTLETS = {"www.yahoo.com": "Yahoo", "news.yahoo.com": "Yahoo", "prestonhollow.a
            "entertainmentnow.com": "EntertainmentNow", "www.sportskeeda.com": "Sportskeeda", "www.talkingwithtami.com": "Talking With Tami", "screenrant.com": "Screen Rant", "www.hollywoodoutbreak.com": "Hollywood Outbreak", "www.redlioninn.com": "The Red Lion Inn", "allabouttrh.com": "All About TRH", "www.yahoo.com": "Yahoo", "starcasm.net": "Starcasm", "www.huffpost.com": "HuffPost", "www.etonline.com": "ET", "www.realitytea.com": "Reality Tea", "www.royalgazette.com": "Royal Gazette", "www.fame10.com": "Fame10", "bethesdamagazine.com": "Bethesda Magazine", "visitmontgomery.com": "Visit Montgomery", "www.mashed.com": "Mashed", "nia.gov.kn": "Nevis Island Administration", "www.delawarepublic.org": "Delaware Public Media", "realityblurb.com": "Reality Blurb", "www.tvinsider.com": "TV Insider", "www.therealhotels.com": "The Real Hotels", "vineyardgazette.com": "Vineyard Gazette"}
 
 
+with open(os.path.join(ROOT, "data", "extras", "outlets.json"), encoding="utf-8") as _f:
+    OUTLETS.update(json.load(_f))   # the hosts added on Dec 31, 2026, when the guides went well past Reality Tea
+
+
+def outlet_of(url):
+    """Who a link belongs to, or None for a host that isn't listed. An old story kept by the Internet Archive belongs to its outlet."""
+    m = re.match(r"https://web\.archive\.org/web/\d+/https?://([^/]+)", url)
+    return OUTLETS.get(m[1] if m else url.split("/")[2])
+
+
 def outlet(url):
-    return OUTLETS[url.split("/")[2]]
+    n = outlet_of(url)
+    if not n:
+        raise KeyError(url)
+    return n
 
 
 def _span(se, ids):
