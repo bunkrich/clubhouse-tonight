@@ -98,7 +98,55 @@
     },
     "walk": "Cristy came to Lea's gala with two friends and no ticket, and Lea sent her the bill. Elsa told Larsa that she was emotionally immature. Marysol went to Aspen and came home married. That's nearly all of it: there were only six episodes.",
     "look": "Lea and Cristy, and the bill."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Lea",
+      "Cristy"
+     ],
+     "title": "The bill",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Cristy comes to Lea's gala with two friends and no ticket. She only looked in to say hello, she says. Lea sends her a bill."
+      },
+      {
+       "e": 4,
+       "text": "Cristy opens her mail."
+      },
+      {
+       "e": 5,
+       "text": "Larsa's having an Italian cooking lesson, and everybody asks Cristy about the bill."
+      },
+      {
+       "e": 7,
+       "text": "Andy asks about it, too."
+      }
+     ],
+     "turn": 4,
+     "end": "It's the first thing that anybody remembers about Miami."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Marysol"
+     ],
+     "title": "What Elsa sees",
+     "beats": [
+      {
+       "e": 6,
+       "text": "Marysol's mother is a psychic. Prove it, says Larsa. Elsa sees a woman who's emotionally immature. Larsa says how good her life is, and later has a joke about Elsa's looks."
+      },
+      {
+       "e": 7,
+       "text": "They go over it again at the reunion."
+      }
+     ],
+     "turn": 6,
+     "end": "Larsa left after that season. She was gone for ten years."
+    }
+   ]
   },
   {
    "season": 2,
@@ -235,7 +283,86 @@
     ],
     "walk": "Adriana hit Joanna at the lingerie party. Alexia brought a magazine article to Bimini, about Karent's boyfriend and another woman. Marysol did the publicity for Lea's gala, and Lea has a list of what went wrong.",
     "look": "Lea, who gets up and keeps walking."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "title": "She's brought a taser",
+     "beats": [
+      {
+       "e": 3,
+       "text": "They're at Romain's club. He's engaged to Joanna. Adriana leans on him, and asks him if he likes brunettes."
+      },
+      {
+       "e": 5,
+       "text": "She's coming for you, Joanna warns Karent."
+      },
+      {
+       "e": 8,
+       "text": "At Lisa's lingerie party, a guest has been telling stories about Joanna. She goes looking for someone to blame, and finds Adriana. They come to blows."
+      },
+      {
+       "e": 10,
+       "text": "Alexia has them to dinner, to make peace. Who hit first? Joanna can't remember, she says, and she's sorry if she did."
+      },
+      {
+       "e": 17,
+       "text": "At the reunion, nobody has changed their story."
+      }
+     ],
+     "turn": 8,
+     "end": "By the next season Joanna has forgiven her. She keeps mace in her purse, though, and a taser."
+    },
+    {
+     "who": [
+      "Karent",
+      "Alexia"
+     ],
+     "title": "Would you want to know?",
+     "beats": [
+      {
+       "e": 10,
+       "text": "There's an article where Karent said rude things about the rest of them. Marysol asks about it. Karent smiles, which makes it worse."
+      },
+      {
+       "e": 13,
+       "text": "Alexia has an article of her own. It's about Karent's boyfriend, and somebody who's 24. Nobody wants to say it. Karent listens, and says that she trusts him."
+      },
+      {
+       "e": 14,
+       "text": "Alexia tries to explain why she had it. Then Karent's father is ill, and she has to go home."
+      }
+     ],
+     "turn": 13,
+     "end": "That's her last season, apart from a visit."
+    },
+    {
+     "who": [
+      "Lea",
+      "Marysol"
+     ],
+     "title": "Two years of the gala",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Marysol skips Lea's gala, and sits with Ana."
+      },
+      {
+       "e": 11,
+       "text": "Elsa goes to see Lea, to try to end it."
+      },
+      {
+       "e": 14,
+       "text": "In Bimini, Lea has brought a list. It's about the publicity for two years of the gala. Marysol says that Lea needed her to be taken seriously at all."
+      }
+     ],
+     "turn": 14,
+     "end": "The next year it's about Elsa, and it isn't funny any more."
+    }
+   ]
   },
   {
    "season": 3,
@@ -351,7 +478,102 @@
     ],
     "walk": "Lea found out that Adriana had been married to Frederic for five years, and hadn't said. So the wedding was their second. Joanna got married too. Lisa and Lenny are still hoping for a baby. Lisa had a bad night at Joanna's bachelorette party.",
     "look": "Lisa and Joanna. And it's the last time that you'll see any of them for eight years."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "title": "The marriage license",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Adriana's planning a wedding. The papers say that she's been married for years. Lea was the maid of honor, says Adriana."
+      },
+      {
+       "e": 2,
+       "text": "They finally meet. It didn't count without the church, says Adriana. Neither one has come to listen."
+      },
+      {
+       "e": 6,
+       "text": "Adriana has evidence about Lea's wedding, too. It's in a magazine, and it's 20 years old."
+      },
+      {
+       "e": 10,
+       "text": "Adriana gets married in church, very late. Lea wasn't invited."
+      },
+      {
+       "e": 12,
+       "text": "In Lea's new ballroom, the two old friends finally talk."
+      },
+      {
+       "e": 13,
+       "text": "At Joanna's wedding, Adriana cries about losing her. Lea wouldn't mind if she never saw her again."
+      }
+     ],
+     "turn": 2,
+     "end": "The marriage paperwork comes up at the reunion, one more time."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lea"
+     ],
+     "title": "You never asked",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Marysol tells them that her mother has had a stroke."
+      },
+      {
+       "e": 8,
+       "text": "Elsa comes home from the hospital, as sharp as ever."
+      },
+      {
+       "e": 9,
+       "text": "You never asked about my mother, Marysol tells Lea."
+      },
+      {
+       "e": 16,
+       "text": "She has it out with her at the reunion."
+      }
+     ],
+     "turn": 9,
+     "end": "Then the show stops, for eight years."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Lisa"
+     ],
+     "title": "After the wedding",
+     "beats": [
+      {
+       "e": 7,
+       "text": "Lisa flies to Los Angeles, to help Joanna shop for her wedding."
+      },
+      {
+       "e": 12,
+       "text": "Lisa's trying to get two of the others to make up. Joanna's buried in plans, and snaps at her for it."
+      },
+      {
+       "e": 13,
+       "text": "It's a lovely day for Joanna. Lisa has had bad news, and she's trying to be brave about it."
+      },
+      {
+       "e": 15,
+       "text": "At the reunion, Joanna uses it against her in an argument about partying."
+      },
+      {
+       "e": 16,
+       "text": "Lisa answers back."
+      }
+     ],
+     "turn": 15,
+     "end": "It's Joanna's last season."
+    }
+   ]
   },
   {
    "season": 4,
@@ -493,7 +715,51 @@
     ],
     "walk": "Alexia's mother died on the day that Alexia was meant to be married. They all went to her. Larsa and Adriana have been fighting over a man, and over what Larsa does on OnlyFans. Julia had a health scare in the Hamptons. Adriana went on a date with two people at once.",
     "look": "Larsa and Adriana, who both have details."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Marysol",
+      "Nicole"
+     ],
+     "title": "Can Nicole be trusted?",
+     "beats": [
+      {
+       "e": 7,
+       "text": "In the Hamptons, Marysol says something that has everybody wondering about Nicole."
+      },
+      {
+       "e": 8,
+       "text": "The next morning, Nicole has a word for what Marysol did."
+      },
+      {
+       "e": 12,
+       "text": "After Alexia's mother dies, they're all at Nicole's house. She and Marysol might be friends after all, they say."
+      }
+     ],
+     "turn": 7,
+     "end": "They're off again two seasons later, over a lunch."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Guerdy"
+     ],
+     "title": "The wedding planner",
+     "beats": [
+      {
+       "e": 11,
+       "text": "They give Alexia a bachelorette party. Before the night is over, it's a fight."
+      },
+      {
+       "e": 12,
+       "text": "Guerdy has planned the wedding. Alexia's mother dies on the day, and it can't go ahead. Months later, Alexia gets married in St. Barts."
+      }
+     ],
+     "turn": 12,
+     "end": "They're still sore about it a year later, and pick Adriana's video shoot to finish it."
+    }
+   ]
   },
   {
    "season": 5,
@@ -589,7 +855,86 @@
     ],
     "walk": "Lenny left Lisa, and everybody has an opinion about how. Lea turned up to support her. In Nassau there was a ritual to let go of anger, and Adriana got hurt. Alexia's finished with Adriana. And Larsa's going out with Michael Jordan's son.",
     "look": "What Kiki says that she'd heard, and Lisa's face."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "title": "Star Island",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Larsa has a party for a new start. She and Lisa insult each other's real estate."
+      },
+      {
+       "e": 2,
+       "text": "They carry it on at Alexia's wedding party, on a yacht."
+      },
+      {
+       "e": 7,
+       "text": "Larsa's there when Lisa runs into Lenny and his girlfriend. She tells the others about it over lunch."
+      }
+     ],
+     "turn": 2,
+     "end": "It's quiet for a season. Then Lisa's boyfriend has dinner with Larsa's ex."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "title": "Nothing against the song",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Is Adriana's date married, asks Alexia?"
+      },
+      {
+       "e": 6,
+       "text": "Alexia insults Julia over a card game. Adriana answers for her, by bringing up Alexia's ex."
+      },
+      {
+       "e": 7,
+       "text": "Alexia gets out the marriage records at dinner, in front of everybody."
+      },
+      {
+       "e": 11,
+       "text": "Her case falls apart."
+      },
+      {
+       "e": 14,
+       "text": "She has nothing against Adriana's song, says Alexia, only against Adriana."
+      },
+      {
+       "e": 15,
+       "text": "She's done with her."
+      }
+     ],
+     "turn": 14,
+     "end": "The next year, Adriana writes her a poem."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Nicole"
+     ],
+     "title": "The fakest one of all",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Larsa repeats a rumor about Nicole that could cost her at work. Nicole takes back her invitation to the engagement party. It comes as a small mirror."
+      },
+      {
+       "e": 10,
+       "text": "At the party, Nicole has to defend herself against it."
+      }
+     ],
+     "turn": 9,
+     "end": "At least she got to keep the mirror."
+    }
+   ]
   },
   {
    "season": 6,
@@ -717,7 +1062,121 @@
     ],
     "walk": "Larsa told the others about Guerdy's cancer before Guerdy could. Guerdy has shaved her head since. In Mexico City she got so ill that she left in an ambulance. Alexia and Larsa used to be close, and they aren't now.",
     "look": "Guerdy and Larsa. It's what the first hour is waiting for."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "title": "It wasn't hers to tell",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Guerdy's outside a party, crying. \"When I ask for you, come for me,\" she tells Larsa."
+      },
+      {
+       "e": 3,
+       "text": "She has breast cancer, and she asks Larsa to keep it private. Larsa tells people at a party."
+      },
+      {
+       "e": 5,
+       "text": "Guerdy finds out. \"I'm not talking to you,\" she says."
+      },
+      {
+       "e": 6,
+       "text": "She tells Larsa what it felt like."
+      },
+      {
+       "e": 17,
+       "text": "It comes up again at Adriana's party. Guerdy's husband never gets involved. He gets involved."
+      },
+      {
+       "e": 19,
+       "text": "At the reunion, Guerdy asks for the apology that she's owed."
+      }
+     ],
+     "turn": 3,
+     "end": "They try to finish it in the last hour. A year later, Guerdy has a party to celebrate being well."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Nicole"
+     ],
+     "title": "Lunch with a guest from the past",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Nicole has a Mother's Day lunch, and Ana's there. It falls apart at the door."
+      },
+      {
+       "e": 10,
+       "text": "Alexia and Marysol go over it with drinks, and blame Nicole."
+      },
+      {
+       "e": 11,
+       "text": "Marysol has a lunch of her own, and Nicole isn't on the list."
+      },
+      {
+       "e": 12,
+       "text": "Nicole and the husbands look into what happened."
+      }
+     ],
+     "turn": 9,
+     "end": "Nicole's only a guest the season after."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Kiki"
+     ],
+     "title": "The juice box",
+     "beats": [
+      {
+       "e": 7,
+       "text": "Kiki has heard enough about Lenny."
+      },
+      {
+       "e": 14,
+       "text": "They're on a boat near Mexico City. Don't stand up, says Kiki. Lisa stands up, and something flies past her. It's assault, she says. It's a juice box."
+      },
+      {
+       "e": 15,
+       "text": "Lisa's feeding stray dogs, Kiki wants her to stop, and it turns into screaming."
+      },
+      {
+       "e": 20,
+       "text": "They go back over it at the reunion."
+      }
+     ],
+     "turn": 14,
+     "end": "\"Call the police!\" said Marysol. Nobody did."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Larsa"
+     ],
+     "title": "Backstage",
+     "beats": [
+      {
+       "e": 13,
+       "text": "They start badly in Mexico City."
+      },
+      {
+       "e": 18,
+       "text": "At the reunion, their friendship cracks, over lies."
+      },
+      {
+       "e": 19,
+       "text": "They take it backstage."
+      }
+     ],
+     "turn": 18,
+     "end": "The next season starts with Alexia's divorce, and a different fight for Larsa."
+    }
+   ]
   },
   {
    "season": 7,
@@ -863,7 +1322,152 @@
     ],
     "walk": "Alexia told Stephanie that it was Marysol who'd made the trouble in Spain. Kiki told everybody what Marysol had said about Adriana. Lisa and Larsa made up on a cruise. Julia and Adriana are barely speaking.",
     "look": "Julia, in the first hour. Watch Andy."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Larsa",
+      "Lisa"
+     ],
+     "title": "Jody had dinner",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Lisa's boyfriend has had dinner with Larsa's ex. Larsa stayed away from Lenny, she says. Lisa can't tell Jody what to do, she says."
+      },
+      {
+       "e": 6,
+       "text": "They try a talk."
+      },
+      {
+       "e": 11,
+       "text": "Larsa wants Lisa to unfollow her ex. Lisa won't."
+      },
+      {
+       "e": 15,
+       "text": "They make up, on a cruise."
+      },
+      {
+       "e": 20,
+       "text": "Andy asks about a fight in an elevator in Seville. The cameras missed it."
+      }
+     ],
+     "turn": 11,
+     "end": "Everyone gets a last word, for now."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Julia"
+     ],
+     "title": "The messages on the wall",
+     "beats": [
+      {
+       "e": 3,
+       "text": "They fight at a party for Marysol's wedding."
+      },
+      {
+       "e": 7,
+       "text": "Guerdy has a party to celebrate being well. She puts her messages from Julia up on the wall. It's so they can move on, she says."
+      },
+      {
+       "e": 8,
+       "text": "Guerdy takes heat for it."
+      }
+     ],
+     "turn": 7,
+     "end": "It's Adriana that Julia's really worried about by then."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "title": "Best friends",
+     "beats": [
+      {
+       "e": 4,
+       "text": "Adriana gives Julia and Martina a baby shower."
+      },
+      {
+       "e": 8,
+       "text": "Whose side is Adriana on, Julia wonders?"
+      },
+      {
+       "e": 17,
+       "text": "They've been best friends since the show came back, and now they're barely speaking."
+      },
+      {
+       "e": 18,
+       "text": "At the reunion, Julia says that they were once more than friends. Adriana doesn't let that stand."
+      },
+      {
+       "e": 19,
+       "text": "Adriana answers her, on stage and off it."
+      }
+     ],
+     "turn": 18,
+     "end": "Three seasons before, Julia got down on her knees with a ring."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Alexia"
+     ],
+     "title": "Rules for the jet",
+     "beats": [
+      {
+       "e": 7,
+       "text": "Stephanie says that she's staying neutral. There's no such thing, says Alexia."
+      },
+      {
+       "e": 10,
+       "text": "They're in Spain, and fighting by dinner."
+      },
+      {
+       "e": 12,
+       "text": "Stephanie's paying for all of this. It's the third dinner they've ruined, she says."
+      },
+      {
+       "e": 13,
+       "text": "Stephanie has rules for her jet. Alexia won't follow them, and a birthday ends in shouting in the street."
+      },
+      {
+       "e": 15,
+       "text": "Marysol was behind the trouble, Alexia tells her."
+      }
+     ],
+     "turn": 13,
+     "end": "They were on a cruise ship together at the time, on purpose."
+    },
+    {
+     "who": [
+      "Kiki",
+      "Adriana"
+     ],
+     "title": "What Adriana said",
+     "beats": [
+      {
+       "e": 12,
+       "text": "At dinner in Spain, Kiki asks Adriana about a word that she called her. Kiki has mentioned her age, says Adriana."
+      },
+      {
+       "e": 15,
+       "text": "Adriana gets a birthday cake that she didn't want. Her age is on it, as a math problem."
+      },
+      {
+       "e": 16,
+       "text": "It was Kiki's idea. Adriana still has to answer for the word, and the group can't agree on how she does."
+      },
+      {
+       "e": 17,
+       "text": "Kiki tells everybody that Adriana did say it, and that Marysol had helped her to pretend she hadn't."
+      }
+     ],
+     "turn": 12,
+     "end": "\"You're old and miserable,\" Adriana tells Marysol."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -909,7 +1513,23 @@
     "text": "It wasn't meant to be a Housewives show. Bravo made it as Miami Social Club and changed its mind later.",
     "url": "https://www.realitytea.com/2011/02/23/the-real-housewives-of-miami-premiere-recap/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "talk",
+     "text": "Lea has everyone over for dinner, and it starts with catching up."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "tears",
+     "text": "It ends in tears. Adriana talks about how her first marriage fell apart."
+    }
+   ]
   },
   {
    "id": "rhom-s01e02",
@@ -958,7 +1578,40 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2011/03/02/the-real-housewives-of-miami-premiere-recap-party-crashing-101/"
+   "recap": "https://www.realitytea.com/2011/03/02/the-real-housewives-of-miami-premiere-recap-party-crashing-101/",
+   "beats": [
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "crown",
+     "text": "Lea's charity gala is close to raising a million dollars again."
+    },
+    {
+     "who": [
+      "Cristy",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Cristy comes with two friends, and hasn't bought a ticket."
+    },
+    {
+     "who": [
+      "Cristy",
+      "Lea"
+     ],
+     "mood": "talk",
+     "text": "She only looked in to say hello, she says."
+    },
+    {
+     "who": [
+      "Lea",
+      "Cristy"
+     ],
+     "mood": "laugh",
+     "text": "It should have ended there. Lea sends her a bill."
+    }
+   ]
   },
   {
    "id": "rhom-s01e03",
@@ -987,6 +1640,29 @@
    },
    "fact": {
     "text": "Alexia's boys go shopping for a car. They come home with a Toyota FJ Cruiser for $24,800, and nobody tries to haggle.",
+    "url": "https://www.realitytea.com/2011/03/09/the-real-housewives-of-miami-recap-the-galleria/",
+    "by": "Reality Tea"
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Adriana's gallery opens in days, and her artist hasn't finished the paintings."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "She loses her temper on the night. Nobody talks about the art."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$24,800",
+    "text": "The car that Alexia's boys come home with. Nobody haggles.",
     "url": "https://www.realitytea.com/2011/03/09/the-real-housewives-of-miami-recap-the-galleria/",
     "by": "Reality Tea"
    }
@@ -1023,7 +1699,25 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2011/03/16/the-real-housewives-of-miami-recap-latin-pig/"
+   "recap": "https://www.realitytea.com/2011/03/16/the-real-housewives-of-miami-recap-latin-pig/",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Alexia serves a whole pig. Lea's a vegetarian."
+    },
+    {
+     "who": [
+      "Cristy",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Cristy opens her mail, and finds a bill for the gala."
+    }
+   ]
   },
   {
    "id": "rhom-s01e05",
@@ -1061,7 +1755,32 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2011/03/23/the-real-housewives-of-miami-recap-just-another-cooking-party/"
+   "recap": "https://www.realitytea.com/2011/03/23/the-real-housewives-of-miami-recap-just-another-cooking-party/",
+   "beats": [
+    {
+     "who": [
+      "Larsa",
+      "Cristy"
+     ],
+     "mood": "laugh",
+     "text": "Larsa has a cooking lesson, and it turns into questions about the bill."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "crown",
+     "text": "Marysol comes home from Aspen married."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Cristy"
+     ],
+     "mood": "cold",
+     "text": "Alexia has a bad car accident on the way to a fashion show. Cristy walks without her."
+    }
+   ]
   },
   {
    "id": "rhom-s01e06",
@@ -1101,7 +1820,32 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2011/03/30/the-real-housewives-of-miami-finale-recap-adios/"
+   "recap": "https://www.realitytea.com/2011/03/30/the-real-housewives-of-miami-finale-recap-adios/",
+   "beats": [
+    {
+     "who": [
+      "Marysol",
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "Marysol's mother, Elsa, is a psychic. Prove it, says Larsa."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Elsa sees a woman who's emotionally immature. Dinner is over."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Marysol"
+     ],
+     "mood": "cold",
+     "text": "It was too negative, Larsa tells Marysol at Lea's lunch."
+    }
+   ]
   },
   {
    "id": "rhom-s01e07",
@@ -1126,7 +1870,24 @@
     "text": "This was Bravo's first live Housewives reunion.",
     "url": "https://www.realitytea.com/2011/04/06/the-real-housewives-of-miami-reunion-recap-out-with-a-bang/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lea",
+      "Cristy"
+     ],
+     "mood": "cold",
+     "text": "At the reunion, Andy goes back over the bill."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "He goes back over Larsa and Elsa, too."
+    }
+   ]
   },
   {
    "id": "rhom-s02e01",
@@ -1161,7 +1922,31 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2012/09/14/real-housewives-of-miami-recap-where-the-boob-gods-are/"
+   "recap": "https://www.realitytea.com/2012/09/14/real-housewives-of-miami-recap-where-the-boob-gods-are/",
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Four new women arrive. Lisa turns out to be Lea's new neighbor."
+    },
+    {
+     "who": [
+      "Karent"
+     ],
+     "mood": "crown",
+     "text": "Karent shows off her boyfriend, who's a soap star."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "fight",
+     "text": "Joanna introduces herself, temper first."
+    }
+   ]
   },
   {
    "id": "rhom-s02e02",
@@ -1208,7 +1993,31 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2012/09/21/real-housewives-of-miami-recap-delusion-on-the-rocks/"
+   "recap": "https://www.realitytea.com/2012/09/21/real-housewives-of-miami-recap-delusion-on-the-rocks/",
+   "beats": [
+    {
+     "who": [
+      "Karent",
+      "Ana"
+     ],
+     "mood": "cold",
+     "text": "Why has Ana been texting her boyfriend, asks Karent?"
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "talk",
+     "text": "Joanna asks Romain why they've been engaged for five years."
+    },
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Lea's gala meeting gets an earful from a drag queen."
+    }
+   ]
   },
   {
    "id": "rhom-s02e03",
@@ -1241,7 +2050,45 @@
     "by": "Reality Tea",
     "tag": "says"
    },
-   "drama": "Lisa has them all round first, and somebody finally says out loud what's been done to Elsa's face. Lisa saves it by raising her arms. \"This house was built by boobs!\" she says. Then they go to Mynt, Romain's club. He warns Joanna about her drinks, and she has another. Marysol and Elaine argue about a red carpet. Adriana leans on Romain and asks him if he likes brunettes. Joanna sees her sister's ex in the DJ booth and starts screaming, and then she and Marta are screaming at each other. Romain tells her that she's ruined his night, and he walks out."
+   "drama": "Lisa has them all round first, and somebody finally says out loud what's been done to Elsa's face. Lisa saves it by raising her arms. \"This house was built by boobs!\" she says. Then they go to Mynt, Romain's club. He warns Joanna about her drinks, and she has another. Marysol and Elaine argue about a red carpet. Adriana leans on Romain and asks him if he likes brunettes. Joanna sees her sister's ex in the DJ booth and starts screaming, and then she and Marta are screaming at each other. Romain tells her that she's ruined his night, and he walks out.",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "\"This house was built by boobs!\" says Lisa."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "They go on to Romain's club. He warns Joanna about her drinks, and she has another."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Adriana asks Romain if he likes brunettes."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "tears",
+     "text": "Joanna ends the night in tears and shouting."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$1,000",
+    "text": "What Romain says he had when he came from France. Now he owns the club.",
+    "url": "https://www.realitytea.com/2012/09/28/real-housewives-of-miami-recap-house-of-booze-boobs/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhom-s02e04",
@@ -1283,7 +2130,32 @@
     "text": "The Dalí in the exhibition is Adriana's own. Frederic has to take it down off the wall, and she watches how he holds it.",
     "url": "https://www.realitytea.com/2012/10/05/real-housewives-of-miami-recap-social-studies/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Don't do that again, Romain tells Joanna."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Karent"
+     ],
+     "mood": "cold",
+     "text": "Adriana has a Dalí night, and leaves Karent off the list."
+    },
+    {
+     "who": [
+      "Ana",
+      "Joanna"
+     ],
+     "mood": "peace",
+     "text": "Ana gives Joanna a cooking lesson."
+    }
+   ]
   },
   {
    "id": "rhom-s02e05",
@@ -1304,7 +2176,32 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2012/10/12/real-housewives-of-miami-recap-the-biggest-famewhore-of-them-all/"
+   "recap": "https://www.realitytea.com/2012/10/12/real-housewives-of-miami-recap-the-biggest-famewhore-of-them-all/",
+   "beats": [
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "talk",
+     "text": "Joanna's sister and Romain try to clear the air."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Karent"
+     ],
+     "mood": "cold",
+     "text": "Adriana's coming for you, Joanna warns Karent."
+    },
+    {
+     "who": [
+      "Ana",
+      "Alexia"
+     ],
+     "mood": "peace",
+     "text": "Ana visits Alexia and her son Frankie, who's recovering."
+    }
+   ]
   },
   {
    "id": "rhom-s02e06",
@@ -1347,7 +2244,39 @@
     "url": "https://www.realitytea.com/2012/10/19/real-housewives-of-miami-recap/",
     "by": "Reality Tea"
    },
-   "drama": "Joanna finds Romain's computer open, and there's a long chain of messages to another woman in it. He's written that he'd like to leave. Her sister says to drop him. Ana says to fight for him, and they plan a risotto. Marta comes to help and gets shouted at all the way through, and there's a call to Ana about the rice. Then Romain walks in, and there's dinner, on new plates. Joanna tells him what she's read. He says it's true, and that he was fed up. They decide to try."
+   "drama": "Joanna finds Romain's computer open, and there's a long chain of messages to another woman in it. He's written that he'd like to leave. Her sister says to drop him. Ana says to fight for him, and they plan a risotto. Marta comes to help and gets shouted at all the way through, and there's a call to Ana about the rice. Then Romain walks in, and there's dinner, on new plates. Joanna tells him what she's read. He says it's true, and that he was fed up. They decide to try.",
+   "beats": [
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Joanna finds messages on Romain's computer, to a dancer from his club."
+    },
+    {
+     "who": [
+      "Ana",
+      "Joanna"
+     ],
+     "mood": "laugh",
+     "text": "Fight for him, says Ana. They plan a risotto."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "talk",
+     "text": "Romain comes home to dinner, on new plates. Joanna tells him what she's read."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Karent"
+     ],
+     "mood": "fight",
+     "text": "At Alexia's party, Adriana has been waiting for Karent."
+    }
+   ]
   },
   {
    "id": "rhom-s02e07",
@@ -1378,7 +2307,23 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2012/10/26/real-housewives-of-miami-recap-merkin-me-crazy/"
+   "recap": "https://www.realitytea.com/2012/10/26/real-housewives-of-miami-recap-merkin-me-crazy/",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa has a lingerie party, for charity."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "The feathers start an argument about fur."
+    }
+   ]
   },
   {
    "id": "rhom-s02e08",
@@ -1430,6 +2375,38 @@
     "text": "Lisa's lingerie party cost $20,000, and the money it raised was for breast cancer research.",
     "url": "https://www.realitytea.com/2012/10/29/real-housewives-of-miami-recap-blurry-edges/",
     "by": "Reality Tea"
+   },
+   "beats": [
+    {
+     "who": [
+      "Karent",
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Karent tells Joanna what a guest is saying about her. He's standing right there."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "fight",
+     "text": "Joanna goes through the party at full volume."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "She and Adriana have been circling each other for weeks. They come to blows."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$20,000",
+    "text": "The cost of Lisa's lingerie party. The money raised was for charity.",
+    "url": "https://www.realitytea.com/2012/10/29/real-housewives-of-miami-recap-blurry-edges/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1459,7 +2436,39 @@
     "url": "https://www.realitytea.com/2012/11/02/real-housewives-of-miami-recap-psychic-warfare/",
     "by": "Reality Tea"
    },
-   "drama": "Lea has hired an energy healer called Norman, in a bow tie, to keep the gala calm. Joanna's there with bandages on her fingers from the night before, and no Romain. Her table's right in front of the one with Adriana and Joe Francis. Alexia goes over to be kind and leaves again when Karent cuts in. Joe would like to say hello, and is waved away. Joanna goes home early. Adriana, watching her go, tells Frederic that the truth will come out."
+   "drama": "Lea has hired an energy healer called Norman, in a bow tie, to keep the gala calm. Joanna's there with bandages on her fingers from the night before, and no Romain. Her table's right in front of the one with Adriana and Joe Francis. Alexia goes over to be kind and leaves again when Karent cuts in. Joe would like to say hello, and is waved away. Joanna goes home early. Adriana, watching her go, tells Frederic that the truth will come out.",
+   "beats": [
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Lea has hired an energy healer in a bow tie, to keep her gala calm."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Joanna has bandages on her fingers. Adriana's at the next table."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Ana"
+     ],
+     "mood": "talk",
+     "text": "Marysol skips it, and talks to Ana about divorce."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "tears",
+     "text": "Joanna goes home early."
+    }
+   ]
   },
   {
    "id": "rhom-s02e10",
@@ -1481,7 +2490,39 @@
     "c": 0
    },
    "drama": "Alexia has invited them all to dinner to make peace. Marysol starts with Karent, over an article where she'd said rude things about the rest of them. Karent smiles, which makes it worse. Then Joanna and Adriana begin again, about who hit first and who scratched whom, with Marysol stuck in the seat between them. In the end Joanna says that she'd had so much to drink that she can't remember, and she's sorry if she did. Adriana's sorry too. They shake hands across Marysol, and Lisa stands up and claps. It doesn't last the night.",
-   "recap": "https://www.realitytea.com/2012/11/12/real-housewives-of-miami-recap-2/"
+   "recap": "https://www.realitytea.com/2012/11/12/real-housewives-of-miami-recap-2/",
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "peace",
+     "text": "Alexia has everybody to dinner, to make peace."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Karent"
+     ],
+     "mood": "cold",
+     "text": "Marysol starts with Karent, over an article. Karent smiles, which makes it worse."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "Who hit first? Marysol is stuck in the seat between them."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "talk",
+     "text": "She can't remember, says Joanna, and she's sorry if she did."
+    }
+   ]
   },
   {
    "id": "rhom-s02e11",
@@ -1524,7 +2565,31 @@
     "url": "https://www.realitytea.com/2012/11/16/real-housewives-of-miami-recap-3/",
     "by": "Reality Tea"
    },
-   "drama": "Thomas Kramer has them to dinner at his mansion, with fondue. Adriana asks Marysol to make up with Elaine, and Marysol won't. Thomas tells Ana to be quiet. She isn't, so he tells her to go, and she does. Lea says something, and Elsa, who's known Thomas for years, tries to calm it all down. He tells Elsa that she's near her expiration date and that she can get out as well. She gives him a long look, and she goes. Nobody at the table stands up for either of them. Outside, Elsa points out that there wasn't even a tablecloth."
+   "drama": "Thomas Kramer has them to dinner at his mansion, with fondue. Adriana asks Marysol to make up with Elaine, and Marysol won't. Thomas tells Ana to be quiet. She isn't, so he tells her to go, and she does. Lea says something, and Elsa, who's known Thomas for years, tries to calm it all down. He tells Elsa that she's near her expiration date and that she can get out as well. She gives him a long look, and she goes. Nobody at the table stands up for either of them. Outside, Elsa points out that there wasn't even a tablecloth.",
+   "beats": [
+    {
+     "who": [
+      "Marysol",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Adriana asks Marysol to make up with Elaine, and Marysol won't."
+    },
+    {
+     "who": [
+      "Ana"
+     ],
+     "mood": "fight",
+     "text": "At Thomas Kramer's dinner, he tells Ana to be quiet. She isn't, so he tells her to go."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "cold",
+     "text": "He tells Marysol's mother, too. Elsa gives him a long look, and she goes."
+    }
+   ]
   },
   {
    "id": "rhom-s02e12",
@@ -1556,7 +2621,30 @@
     "text": "It's a 50th anniversary party. Adriana changes into a showgirl costume and leads a marching band through it.",
     "url": "https://www.realitytea.com/2012/11/30/real-housewives-of-miami-recap-bring-your-parents-to-work-day/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa's in-laws want a grandchild now."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana gives a 50th anniversary party, and leads a marching band through it."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "peace",
+     "text": "Marysol finally sits down with Elaine."
+    }
+   ]
   },
   {
    "id": "rhom-s02e13",
@@ -1593,7 +2681,32 @@
     "c": 1
    },
    "drama": "Alexia has found an article in a Mexican magazine. It says that Karent's Rodolfo has a new girlfriend, who's 24, and there are photos. Karent tells the table that she'd always want to know. So Alexia asks Lisa to come outside, and the others follow, one by one, and nobody wants to be the person who says it. Lisa asks for it to be done in private. It isn't. Karent listens, and smiles, and says that she trusts him and doesn't need to see the pictures. Then she looks round and sees that they all knew.",
-   "recap": "https://www.realitytea.com/2012/12/07/real-housewives-of-miami-recap-will-the-real-ana-please-stand-up/"
+   "recap": "https://www.realitytea.com/2012/12/07/real-housewives-of-miami-recap-will-the-real-ana-please-stand-up/",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Karent"
+     ],
+     "mood": "cold",
+     "text": "In Bimini, Alexia has a magazine. It says that Karent's boyfriend has someone new."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "They go outside, one by one. Nobody wants to be the person who says it."
+    },
+    {
+     "who": [
+      "Karent"
+     ],
+     "mood": "tears",
+     "text": "Karent listens, and smiles, and says that she trusts him."
+    }
+   ]
   },
   {
    "id": "rhom-s02e14",
@@ -1626,7 +2739,32 @@
     "c": 2
    },
    "drama": "Lea wants an apology for two years of the gala, and she's brought a list. Marysol did the publicity. Lea says that her staff let their friends in to see Lil Wayne and wouldn't leave Pharrell alone. Marysol says that Lea needed her to be taken seriously at all. In the middle of it Karent comes in to say goodbye, because her father's ill, and for a minute they're all kind to her. Then it starts again. Ana tells them that it isn't important. By the end of the night Lea and Marysol are hugging and crying.",
-   "recap": "https://www.realitytea.com/2012/12/14/real-housewives-of-miami-recap-bimini-blues/"
+   "recap": "https://www.realitytea.com/2012/12/14/real-housewives-of-miami-recap-bimini-blues/",
+   "beats": [
+    {
+     "who": [
+      "Lea",
+      "Marysol"
+     ],
+     "mood": "fight",
+     "text": "Lea wants an apology for two years of the gala, and she's brought a list."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "You needed me to be taken seriously at all, says Marysol."
+    },
+    {
+     "who": [
+      "Karent"
+     ],
+     "mood": "peace",
+     "text": "Karent's father is ill. For a minute, they're all kind to her."
+    }
+   ]
   },
   {
    "id": "rhom-s02e15",
@@ -1657,7 +2795,24 @@
     "text": "Ana and Robert sign their divorce papers after 23 years of marriage. She does it in tears, with a SpongeBob pen.",
     "url": "https://www.realitytea.com/2012/12/21/real-housewives-of-miami-recap-double-trouble/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Marysol",
+      "Adriana"
+     ],
+     "mood": "peace",
+     "text": "A storm keeps them there, and they throw flowers into the sea."
+    },
+    {
+     "who": [
+      "Ana"
+     ],
+     "mood": "tears",
+     "text": "Ana signs her divorce papers after 23 years, with a SpongeBob pen."
+    }
+   ]
   },
   {
    "id": "rhom-s02e16",
@@ -1677,7 +2832,32 @@
     "c": 2
    },
    "drama": "Ana has come for Lea. She says that Lea likes to be called self-made, but that she once sold cold cream out of a Pinto in Texas and married well. Lea stands up to answer and keeps walking until Andy asks her to sit down. She tells Ana to work on her own life. Then it's Joanna and Adriana, on who's worse, and on what each has said about the country the other one comes from. Adriana says sorry for part of it. They run the lingerie party again, and the two of them still don't agree on who hit whom.",
-   "recap": "https://www.realitytea.com/2012/12/28/real-housewives-of-miami-recap-fire-up-the-pinto/"
+   "recap": "https://www.realitytea.com/2012/12/28/real-housewives-of-miami-recap-fire-up-the-pinto/",
+   "beats": [
+    {
+     "who": [
+      "Ana",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Lea likes to be called self-made, says Ana. Ana has another version."
+    },
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Lea stands up to answer, and keeps walking until Andy asks her to sit down."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "Joanna and Adriana argue about who's worse. Adriana says sorry for part of it."
+    }
+   ]
   },
   {
    "id": "rhom-s02e17",
@@ -1701,7 +2881,24 @@
     "url": "https://www.realitytea.com/2013/01/04/real-housewives-of-miami-reunion-part-2-recap-4/",
     "by": "Reality Tea",
     "tag": "says"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "They look at the fight again, and nobody has changed their story."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "Alexia and Elsa come out."
+    }
+   ]
   },
   {
    "id": "rhom-s02e18",
@@ -1719,7 +2916,23 @@
      "Lea"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "There's Adriana's acting job, which didn't fit anywhere else."
+    },
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "There's Lea and her housekeeper, too."
+    }
+   ]
   },
   {
    "id": "rhom-s03e01",
@@ -1755,7 +2968,32 @@
     ],
     "c": 2
    },
-   "drama": "Joanna has forgiven Adriana for last season, but she has brought mace in her purse, and a taser too. Lea isn't coming. The rest of them would like to know when Adriana got married, because it turns out that it was years ago. Adriana says that Lea knew: she was the maid of honor. She says that she'll call her, and they'll sit down. Then Marysol tells them that Mama Elsa has had a stroke. It makes the rest of it look small. Adriana and Joanna make up again."
+   "drama": "Joanna has forgiven Adriana for last season, but she has brought mace in her purse, and a taser too. Lea isn't coming. The rest of them would like to know when Adriana got married, because it turns out that it was years ago. Adriana says that Lea knew: she was the maid of honor. She says that she'll call her, and they'll sit down. Then Marysol tells them that Mama Elsa has had a stroke. It makes the rest of it look small. Adriana and Joanna make up again.",
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Joanna has forgiven Adriana. She's brought mace in her purse, and a taser."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Adriana was married all along, it turns out. Lea knew, says Adriana."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "tears",
+     "text": "Marysol tells them that her mother has had a stroke."
+    }
+   ]
   },
   {
    "id": "rhom-s03e02",
@@ -1782,7 +3020,32 @@
      "Marysol"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lea",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Lea feels lied to by one of her oldest friends."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "It didn't count for her, says Adriana, without the church."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "mood": "fight",
+     "text": "They finally meet, and neither one has come to listen."
+    }
+   ]
   },
   {
    "id": "rhom-s03e03",
@@ -1807,7 +3070,24 @@
      "Ana"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Lisa has both sides over. Joanna and Lea say what they know about Adriana's marriage."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "Alexia tells the group something about her past."
+    }
+   ]
   },
   {
    "id": "rhom-s03e04",
@@ -1828,7 +3108,31 @@
      "Lenny"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Romain agrees to therapy, and doesn't show up for it."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "talk",
+     "text": "Marysol's psychic has news about Elsa."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Joanna"
+     ],
+     "mood": "fight",
+     "text": "At Alexia's party, Adriana's fiancé has something to say to Romain."
+    }
+   ]
   },
   {
    "id": "rhom-s03e05",
@@ -1866,7 +3170,30 @@
      "A regatta"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "It's gala time, and not everyone is saying yes."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "laugh",
+     "text": "Alexia tries to be on both sides in one day."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa takes in the news that she'll need a surrogate."
+    }
+   ]
   },
   {
    "id": "rhom-s03e06",
@@ -1891,7 +3218,32 @@
      "RJ's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "mood": "cold",
+     "text": "Their sons are friends, which makes a birthday complicated."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "mood": "laugh",
+     "text": "Adriana has evidence about Lea's wedding. It's a 20-year-old magazine."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa's in-laws are back."
+    }
+   ]
   },
   {
    "id": "rhom-s03e07",
@@ -1918,7 +3270,24 @@
      "A psychic"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Joanna"
+     ],
+     "mood": "peace",
+     "text": "Lisa and Lea fly to Los Angeles, to help Joanna shop for her wedding."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana gives her guests a costume change."
+    }
+   ]
   },
   {
    "id": "rhom-s03e08",
@@ -1952,7 +3321,31 @@
      "Elsa"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "peace",
+     "text": "Elsa comes home from the hospital, as sharp as ever."
+    },
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "peace",
+     "text": "Joanna and Adriana call off their feud."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana's tasteful bachelorette gets some unplanned dancers."
+    }
+   ]
   },
   {
    "id": "rhom-s03e09",
@@ -1977,7 +3370,24 @@
      "Alexia"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana's list of wedding demands grows, and the bridesmaids start plotting."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lea"
+     ],
+     "mood": "fight",
+     "text": "You never asked about my mother, Marysol tells Lea."
+    }
+   ]
   },
   {
    "id": "rhom-s03e10",
@@ -2010,7 +3420,30 @@
     "url": "https://www.realitytea.com/2013/10/15/real-housewives-of-miami-recap-so-i-married-an-axe-murderer/",
     "by": "Reality Tea"
    },
-   "drama": "The reception was due to start at nine. At half past ten the bride's still upstairs getting dressed. There's no dinner either. Alexia gets Marysol and Lisa to talk about Lea, and it goes the way that you'd think. Lenny's in the wedding party, he's worked all week, and he walks out. Lisa finds him waiting for his car and begs him to come back in, and he does. A few blocks away Lea and Joanna, who weren't invited, are watching the hotel through a telescope with some wine."
+   "drama": "The reception was due to start at nine. At half past ten the bride's still upstairs getting dressed. There's no dinner either. Alexia gets Marysol and Lisa to talk about Lea, and it goes the way that you'd think. Lenny's in the wedding party, he's worked all week, and he walks out. Lisa finds him waiting for his car and begs him to come back in, and he does. A few blocks away Lea and Joanna, who weren't invited, are watching the hotel through a telescope with some wine.",
+   "beats": [
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana's an hour and a half late for her own reception. She's still getting dressed."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "There's no dinner, either. Lisa's husband walks out, and she begs him to come back in."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "crown",
+     "text": "She gets married, in church this time."
+    }
+   ]
   },
   {
    "id": "rhom-s03e11",
@@ -2052,7 +3485,24 @@
     "text": "Neither of Romain's parents came to his wedding to Joanna.",
     "url": "https://www.realitytea.com/2013/10/22/real-housewives-of-miami-recap-50-shades-of-black/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lea",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lea takes Lisa home to Texas, to meet a family that she doesn't talk about much."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "crown",
+     "text": "Alexia celebrates ten years with Herman."
+    }
+   ]
   },
   {
    "id": "rhom-s03e12",
@@ -2084,7 +3534,25 @@
      "A skincare line"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Joanna's buried in wedding plans, and snaps at Lisa."
+    },
+    {
+     "who": [
+      "Lea",
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "In Lea's new ballroom, the two old friends finally talk."
+    }
+   ]
   },
   {
    "id": "rhom-s03e13",
@@ -2110,7 +3578,32 @@
     "url": "https://www.realitytea.com/2013/11/05/real-housewives-of-miami-finale-recap/",
     "by": "Reality Tea"
    },
-   "drama": "After everything, it's a lovely day. Joanna's whole family's there, and Adriana says sorry to Joanna's mother for calling her daughter names and for hitting her. She's forgiven. Lisa and Lenny's surrogate isn't pregnant after all, and Lisa's trying to be brave about it. Alexia's sad that she's on her own until her son Peter walks in. Adriana cries about losing Lea. Lea says that she wouldn't mind if she never saw her again. Then Romain sees Joanna, and he's the one in tears."
+   "drama": "After everything, it's a lovely day. Joanna's whole family's there, and Adriana says sorry to Joanna's mother for calling her daughter names and for hitting her. She's forgiven. Lisa and Lenny's surrogate isn't pregnant after all, and Lisa's trying to be brave about it. Alexia's sad that she's on her own until her son Peter walks in. Adriana cries about losing Lea. Lea says that she wouldn't mind if she never saw her again. Then Romain sees Joanna, and he's the one in tears.",
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Adriana"
+     ],
+     "mood": "peace",
+     "text": "Adriana says sorry to Joanna's mother, for hitting her daughter. She's forgiven."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa's surrogate isn't pregnant after all, and she's trying to be brave about it."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Lea"
+     ],
+     "mood": "tears",
+     "text": "Adriana cries about losing Lea. Lea wouldn't mind if she never saw her again."
+    }
+   ]
   },
   {
    "id": "rhom-s03e14",
@@ -2146,6 +3639,30 @@
      "Frederic"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Alexia"
+     ],
+     "mood": "laugh",
+     "text": "They miss their flight, and they've got a wedding to get to."
+    },
+    {
+     "who": [
+      "Joanna"
+     ],
+     "mood": "crown",
+     "text": "Joanna and Romain get married at last."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$1 million",
+    "text": "What reports said Joanna's wedding cost, or about that.",
+    "url": "https://www.huffpost.com/entry/joanna-krupa-married_n_3441201",
+    "by": "HuffPost"
    }
   },
   {
@@ -2171,7 +3688,24 @@
      "Lea and Lisa"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Joanna",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Joanna says the wrong thing to Lisa in an argument, and a friendship ends on camera."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana defends her marriage paperwork, one more time."
+    }
+   ]
   },
   {
    "id": "rhom-s03e16",
@@ -2192,7 +3726,33 @@
      "One year"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Joanna"
+     ],
+     "mood": "cold",
+     "text": "Lisa answers back."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lea"
+     ],
+     "mood": "fight",
+     "text": "Marysol has it out with Lea."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "It's the last we'll see of Miami for eight years."
+    }
+   ]
   },
   {
    "id": "rhom-s04e01",
@@ -2212,7 +3772,24 @@
      "Netflix"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Marysol"
+     ],
+     "mood": "peace",
+     "text": "Miami's back, and so are some old friends."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "Alexia would like to close the door on her marriage to Herman."
+    }
+   ]
   },
   {
    "id": "rhom-s04e02",
@@ -2232,7 +3809,23 @@
      "Pizza"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Alexia's wedding plans keep hitting walls."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "Her fiancé and her son aren't getting along, it comes out over sushi."
+    }
+   ]
   },
   {
    "id": "rhom-s04e03",
@@ -2255,7 +3848,24 @@
      "Martina Navratilova's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "talk",
+     "text": "Alexia meets somebody from Herman's past, looking for answers."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "laugh",
+     "text": "Adriana gives Julia's wife an art show, and brings two dates."
+    }
+   ]
   },
   {
    "id": "rhom-s04e04",
@@ -2275,7 +3885,33 @@
      "Julia's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "It's Julia's birthday. Her wife isn't pleased about Adriana's foot massage."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "Guerdy and Adriana get into it."
+    },
+    {
+     "who": [
+      "Julia",
+      "Guerdy"
+     ],
+     "mood": "tears",
+     "text": "Julia and Guerdy both share something painful."
+    }
+   ]
   },
   {
    "id": "rhom-s04e05",
@@ -2295,7 +3931,23 @@
      "Marysol and Kiki"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "fight",
+     "text": "Todd and Peter fight, and Alexia is in the middle."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "talk",
+     "text": "Nicole thinks about letting her father back in."
+    }
+   ]
   },
   {
    "id": "rhom-s04e06",
@@ -2315,7 +3967,30 @@
      "The Faena"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Alexia finds the perfect place for a wedding, and loses it."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Lisa throws a slumber party."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "tears",
+     "text": "Nicole meets her father, and it isn't what she hoped for."
+    }
+   ]
   },
   {
    "id": "rhom-s04e07",
@@ -2336,7 +4011,24 @@
      "Sharing rooms"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Lisa learns that there are roommates in the Hamptons."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "Can Nicole be trusted? Marysol has them all wondering."
+    }
+   ]
   },
   {
    "id": "rhom-s04e08",
@@ -2358,7 +4050,33 @@
     ],
     "c": 1
    },
-   "drama": "It's the day after the big dinner in the Hamptons. Nicole says that Marysol's a sociopath for what she stirred up, and Alexia tells Guerdy that she's lucky she missed it. Julia has poured the shots. She'd like everybody to have a good time, and it's a long way from her goats. Then she gets down on her knees in front of Adriana with a ring. It's a promise ring, for a friend. Nobody knows where to look."
+   "drama": "It's the day after the big dinner in the Hamptons. Nicole says that Marysol's a sociopath for what she stirred up, and Alexia tells Guerdy that she's lucky she missed it. Julia has poured the shots. She'd like everybody to have a good time, and it's a long way from her goats. Then she gets down on her knees in front of Adriana with a ring. It's a promise ring, for a friend. Nobody knows where to look.",
+   "beats": [
+    {
+     "who": [
+      "Nicole",
+      "Marysol"
+     ],
+     "mood": "cold",
+     "text": "It's the morning after. Nicole has a word for what Marysol did."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Julia gets down on her knees with a ring. Adriana didn't see it coming."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "peace",
+     "text": "It's a promise ring, for a friend. Nobody knows where to look."
+    }
+   ]
   },
   {
    "id": "rhom-s04e09",
@@ -2378,7 +4096,24 @@
      "Swimwear"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "Julia has a medical scare, and the house stops joking."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Larsa has a jewelry party to host, and Adriana is a risk to it."
+    }
+   ]
   },
   {
    "id": "rhom-s04e10",
@@ -2398,7 +4133,23 @@
      "The moms"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "It's a night out for the single women."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "It goes wrong when one of Larsa's famous friends comes up."
+    }
+   ]
   },
   {
    "id": "rhom-s04e11",
@@ -2423,7 +4174,23 @@
      "Kiki's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "crown",
+     "text": "They throw Alexia a bachelorette party."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "fight",
+     "text": "Before the night is over, it's a fight."
+    }
+   ]
   },
   {
    "id": "rhom-s04e12",
@@ -2463,7 +4230,38 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Alexia's mother came home from the hospital, and died on the day that Alexia was going to be married. Guerdy, who'd planned the wedding, can't stay in front of the camera. At Nicole's house they all put on black and say some words about her mother, except for Lisa, who's in bright green. Marysol and Nicole say that they might be friends after all. Four months later Alexia and Todd get married in St. Barts, on their own, with the champagne flutes for her mother."
+   "drama": "Alexia's mother came home from the hospital, and died on the day that Alexia was going to be married. Guerdy, who'd planned the wedding, can't stay in front of the camera. At Nicole's house they all put on black and say some words about her mother, except for Lisa, who's in bright green. Marysol and Nicole say that they might be friends after all. Four months later Alexia and Todd get married in St. Barts, on their own, with the champagne flutes for her mother.",
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "tears",
+     "text": "Alexia's mother dies on the day that Alexia was going to be married."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Nicole"
+     ],
+     "mood": "peace",
+     "text": "Marysol and Nicole might be friends after all."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Everyone's in black, except for Lisa. She's in bright green."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "crown",
+     "text": "Four months later, Alexia and Todd get married in St. Barts."
+    }
+   ]
   },
   {
    "id": "rhom-s04e13",
@@ -2482,7 +4280,23 @@
      "An OnlyFans page"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "talk",
+     "text": "Julia tells the group things that it didn't know."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Larsa answers for how she looks and how she earns."
+    }
+   ]
   },
   {
    "id": "rhom-s04e14",
@@ -2501,7 +4315,25 @@
      "Adriana"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Adriana and Larsa argue about a man, in more detail than anyone asked for."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "That's the end of the comeback season."
+    }
+   ]
   },
   {
    "id": "rhom-s05e01",
@@ -2521,7 +4353,25 @@
      "Old Hollywood"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Lisa and Larsa insult each other's real estate."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Guerdy and Alexia are still sore about the wedding."
+    }
+   ]
   },
   {
    "id": "rhom-s05e02",
@@ -2541,7 +4391,31 @@
      "At a farm"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "crown",
+     "text": "Alexia gets the wedding party that she's waited a year for, on a yacht."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Lisa and Larsa carry on their fight on deck."
+    },
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "tears",
+     "text": "Julia's daughters are grown, and the house is quiet."
+    }
+   ]
   },
   {
    "id": "rhom-s05e03",
@@ -2561,7 +4435,24 @@
      "Tennis"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Is Adriana's date married, asks Alexia?"
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa plans a romantic night, and Lenny isn't in the mood."
+    }
+   ]
   },
   {
    "id": "rhom-s05e04",
@@ -2587,7 +4478,23 @@
      "Lenny"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa's pool party is called Good Vibes."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lenny's still wearing a microphone. He may be single soon, he tells a friend."
+    }
+   ]
   },
   {
    "id": "rhom-s05e05",
@@ -2608,7 +4515,23 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2022/12/16/lisa-hochstein-drops-cheating-bomb-and-4-other-takeaways-from-season-5-episode-5-of-real-housewives-of-miami/"
+   "recap": "https://www.realitytea.com/2022/12/16/lisa-hochstein-drops-cheating-bomb-and-4-other-takeaways-from-season-5-episode-5-of-real-housewives-of-miami/",
+   "beats": [
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "laugh",
+     "text": "Nicole takes everyone out on her boat."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Something's wrong with Lisa, and she isn't saying."
+    }
+   ]
   },
   {
    "id": "rhom-s05e06",
@@ -2630,7 +4553,39 @@
      "A bar tab"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lenny is leaving her, Lisa tells them."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "They play a card game, and Alexia insults Julia with it."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Alexia"
+     ],
+     "mood": "fight",
+     "text": "Adriana answers for Julia, by bringing up Alexia's ex."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa hears that the new girlfriend is at her house, with her children."
+    }
+   ]
   },
   {
    "id": "rhom-s05e07",
@@ -2653,7 +4608,32 @@
     ],
     "c": 0
    },
-   "drama": "Adriana has a new man, and Alexia has looked him up. She gets out the marriage records at dinner, in front of everybody. Adriana had already rung him to ask, and he'd said that he was divorced. Back home Adriana calls a rehearsal for her music video, and only Kiki comes. Alexia, Marysol and Larsa are at lunch. Larsa was at the club when Lenny and Lisa ran into each other, and \"it got ugly.\" She has one more: a friend says that they saw Julia kissing a man."
+   "drama": "Adriana has a new man, and Alexia has looked him up. She gets out the marriage records at dinner, in front of everybody. Adriana had already rung him to ask, and he'd said that he was divorced. Back home Adriana calls a rehearsal for her music video, and only Kiki comes. Alexia, Marysol and Larsa are at lunch. Larsa was at the club when Lenny and Lisa ran into each other, and \"it got ugly.\" She has one more: a friend says that they saw Julia kissing a man.",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Alexia has looked up Adriana's new man. She gets out the marriage records at dinner."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Kiki"
+     ],
+     "mood": "laugh",
+     "text": "Adriana calls a rehearsal for her music video. Only Kiki comes."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "At a party, Lisa comes face to face with Lenny and his girlfriend."
+    }
+   ]
   },
   {
    "id": "rhom-s05e08",
@@ -2674,7 +4654,24 @@
      "Fuego"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "crown",
+     "text": "Adriana shoots the video for \"Fyah.\""
+    },
+    {
+     "who": [
+      "Alexia",
+      "Guerdy"
+     ],
+     "mood": "fight",
+     "text": "Alexia and Guerdy pick that boat to finish their fight."
+    }
+   ]
   },
   {
    "id": "rhom-s05e09",
@@ -2700,6 +4697,40 @@
      "A broom"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa",
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "Larsa repeats a rumor about Nicole, and it could cost her at work."
+    },
+    {
+     "who": [
+      "Nicole",
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "Nicole takes back her invitation, with a small mirror. Who's the fakest one of all?"
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "After their worst phone call, Lenny texts Lisa a grocery list."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Lenny's grocery list",
+    "big": "20",
+    "unit": "minutes",
+    "text": "That's how long he waited to send it.",
+    "url": "https://www.realitytea.com/2023/01/13/real-housewives-of-miami-season-5-episode-9-recap-larsa-pippen-starts-beef-with-nicole-martin/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2721,7 +4752,24 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2023/01/23/real-housewives-of-miami-season-5-episode-10-nicole-martin-finally-earns-her-mojito/"
+   "recap": "https://www.realitytea.com/2023/01/23/real-housewives-of-miami-season-5-episode-10-nicole-martin-finally-earns-her-mojito/",
+   "beats": [
+    {
+     "who": [
+      "Nicole",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Nicole defends herself, at her own engagement party."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "Her father's there, and she keeps her distance."
+    }
+   ]
   },
   {
    "id": "rhom-s05e11",
@@ -2742,7 +4790,32 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2023/01/27/real-housewives-of-miami-season-5-episode-11-an-inside-look-at-lisa-hochsteins-nightmare/"
+   "recap": "https://www.realitytea.com/2023/01/27/real-housewives-of-miami-season-5-episode-11-an-inside-look-at-lisa-hochsteins-nightmare/",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Alexia has lawyers to lunch, mostly for Lisa."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Her case against Adriana's boyfriend falls apart."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "laugh",
+     "text": "Nicole puts her black card on the table."
+    }
+   ]
   },
   {
    "id": "rhom-s05e12",
@@ -2763,7 +4836,25 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2023/02/03/real-housewives-of-miami-season-5-episode-12-fat-doctors-and-strip-club-finger-food/"
+   "recap": "https://www.realitytea.com/2023/02/03/real-housewives-of-miami-season-5-episode-12-fat-doctors-and-strip-club-finger-food/",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Nicole"
+     ],
+     "mood": "peace",
+     "text": "It's a quadruple date, and it starts out pleasant."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "Then Anthony and Todd start in on each other."
+    }
+   ]
   },
   {
    "id": "rhom-s05e13",
@@ -2784,7 +4875,25 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2023/02/10/real-housewives-of-miami-season-5-episode-13-marysol-pattons-jill-zarin-moment/"
+   "recap": "https://www.realitytea.com/2023/02/10/real-housewives-of-miami-season-5-episode-13-marysol-pattons-jill-zarin-moment/",
+   "beats": [
+    {
+     "who": [
+      "Larsa",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "In the Bahamas, Adriana gossips, Larsa calls her on it, and a drink leaves its glass."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "Alexia and Adriana try an honest talk."
+    }
+   ]
   },
   {
    "id": "rhom-s05e14",
@@ -2811,7 +4920,33 @@
     "c": 0
    },
    "drama": "Kiki and Guerdy are wrestling on the beach, and they land on Adriana. She's sure that her foot's broken. Julia pushes her to the boat in a wheelchair, and the others think that it's all a bit much. Larsa and Adriana nearly come to blows, and a drink goes into the sea. On a private island Alexia says that she has nothing against Adriana's song, only against Adriana. Adriana wants to say that accidents have consequences, and she uses Alexia's son Frankie as the example. Alexia's in tears. It stops there.",
-   "recap": "https://www.realitytea.com/2023/02/17/real-housewives-of-miami-season-5-episode-14-adriana-de-mouras-bad-analogy-leads-to-a-rageful-alexia-echevarria/"
+   "recap": "https://www.realitytea.com/2023/02/17/real-housewives-of-miami-season-5-episode-14-adriana-de-mouras-bad-analogy-leads-to-a-rageful-alexia-echevarria/",
+   "beats": [
+    {
+     "who": [
+      "Kiki",
+      "Guerdy"
+     ],
+     "mood": "laugh",
+     "text": "Kiki and Guerdy are wrestling on the beach. They land on Adriana."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Julia pushes Adriana to the boat in a wheelchair. The others think it's a bit much."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "She has nothing against Adriana's song, says Alexia, only against Adriana."
+    }
+   ]
   },
   {
    "id": "rhom-s05e15",
@@ -2836,7 +4971,32 @@
      "Lea Black"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Alexia is done with Adriana."
+    },
+    {
+     "who": [
+      "Lea",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lea Black turns up, to support Lisa."
+    },
+    {
+     "who": [
+      "Kiki"
+     ],
+     "mood": "laugh",
+     "text": "There are two birthday cakes, and Kiki gets the one for a woman turning 50."
+    }
+   ]
   },
   {
    "id": "rhom-s05e16",
@@ -2857,7 +5017,30 @@
      "Everyone's heritage"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "crown",
+     "text": "Guerdy gives a dinner for everywhere that they all come from."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "Adriana asks to be forgiven."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa stands up for herself."
+    }
+   ]
   },
   {
    "id": "rhom-s05e17",
@@ -2878,7 +5061,23 @@
      "New York City"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa has more to say about Lenny. They'd thought that they'd heard everything."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "What she tells them shocks the group."
+    }
+   ]
   },
   {
    "id": "rhom-s05e18",
@@ -2899,7 +5098,24 @@
      "Scottie Pippen"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "Larsa talks about dating Marcus Jordan."
+    },
+    {
+     "who": [
+      "Kiki",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Kiki tells Lisa what she'd heard about Lenny."
+    }
+   ]
   },
   {
    "id": "rhom-s05e19",
@@ -2924,7 +5140,25 @@
     "text": "Adriana brings a letter for Andy to read out. It's signed by Marysol's liver. He thinks it's awful, and keeps it for his collection.",
     "url": "https://www.realitytea.com/2023/03/24/real-housewives-of-miami-season-5-reunion-part-3-adriana-de-mouras-tears-and-marysol-pattons-liver-letter/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Alexia, Marysol and Adriana go over how they fell out."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "There's a letter from nobody in particular, and the couch goes quiet."
+    }
+   ]
   },
   {
    "id": "rhom-s06e01",
@@ -2964,6 +5198,38 @@
      "url": "https://www.realitytea.com/2023/11/02/real-housewives-of-miami-season-6-episode-1-recap-the-dramas-already-started/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Alexia's party is called New Horizons. Her husband hasn't turned up."
+    },
+    {
+     "who": [
+      "Julia",
+      "Marysol"
+     ],
+     "mood": "cold",
+     "text": "Julia's surprised to see Marysol there, she tells her, and calls her selfish."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "tears",
+     "text": "Guerdy's outside, crying. \"When I ask for you, come for me,\" she tells Larsa."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "talk",
+     "text": "Her doctor has called."
+    }
    ]
   },
   {
@@ -2985,7 +5251,30 @@
      "Guerdy"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "tears",
+     "text": "Guerdy has breast cancer. She tells her closest friends."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Marysol hosts a boozy brunch."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "How are Alexia and Todd doing? They all wonder."
+    }
+   ]
   },
   {
    "id": "rhom-s06e03",
@@ -3011,7 +5300,31 @@
      "Alexia"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "talk",
+     "text": "Guerdy asks Larsa to keep her news private."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Larsa tells guests at her own party."
+    },
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Marysol leaves red wine on a very expensive rug."
+    }
+   ]
   },
   {
    "id": "rhom-s06e04",
@@ -3032,7 +5345,23 @@
      "Pickleball"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "There's a charity basketball game. None of the Housewives can play."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana makes the van ride unforgettable."
+    }
+   ]
   },
   {
    "id": "rhom-s06e05",
@@ -3061,7 +5390,31 @@
     ],
     "c": 2
    },
-   "drama": "Larsa told people that Guerdy had cancer before Guerdy could. Now everybody's at Julia's party for Martina, who's come through it twice. Alexia says that she already knew. Nicole says that Larsa rang her to ask if it was real. When Larsa walks in Guerdy says, \"I'm not talking to you.\" Julia's about to sing in front of people for the first time in her life. Lisa hasn't come, so Larsa calls her. The police are at her house."
+   "drama": "Larsa told people that Guerdy had cancer before Guerdy could. Now everybody's at Julia's party for Martina, who's come through it twice. Alexia says that she already knew. Nicole says that Larsa rang her to ask if it was real. When Larsa walks in Guerdy says, \"I'm not talking to you.\" Julia's about to sing in front of people for the first time in her life. Lisa hasn't come, so Larsa calls her. The police are at her house.",
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "crown",
+     "text": "Julia gives an opera party for Martina, who's recovering."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Guerdy has found out. \"I'm not talking to you,\" she tells Larsa."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa's late. The police are at her house."
+    }
+   ]
   },
   {
    "id": "rhom-s06e06",
@@ -3095,7 +5448,40 @@
     ],
     "c": 0
    },
-   "drama": "In the car on the way there Lisa's talking about Lenny again. Marysol tells her that Jody will get tired of it, and Guerdy agrees from the back seat: even Russell wouldn't put up with it. Lisa thinks that it's a very negative conversation. In the other car Alexia tells Julia that they won't be sharing a room, and it's something to do with Todd. Julia turns it over for the rest of the ride. \"Is it because I'm a lesbian?\" she asks Adriana."
+   "drama": "In the car on the way there Lisa's talking about Lenny again. Marysol tells her that Jody will get tired of it, and Guerdy agrees from the back seat: even Russell wouldn't put up with it. Lisa thinks that it's a very negative conversation. In the other car Alexia tells Julia that they won't be sharing a room, and it's something to do with Todd. Julia turns it over for the rest of the ride. \"Is it because I'm a lesbian?\" she asks Adriana.",
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "crown",
+     "text": "Julia has had months of secret lessons. She sings for Martina."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "tears",
+     "text": "Guerdy tells Larsa what it felt like to have her news passed around."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Jody will get tired of hearing about Lenny, Marysol tells Lisa."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "Alexia tells Julia that they won't be sharing a room."
+    }
+   ]
   },
   {
    "id": "rhom-s06e07",
@@ -3123,7 +5509,25 @@
      "Charades"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kiki",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Kiki has heard enough about Lenny."
+    },
+    {
+     "who": [
+      "Julia",
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Julia admits that she's friends with Marysol's ex."
+    }
+   ]
   },
   {
    "id": "rhom-s06e08",
@@ -3148,6 +5552,30 @@
      "Croquet"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "There's croquet, then dinner, and Lisa gets questions that she doesn't like."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Marysol's phone goes at brunch, with a news alert about Lisa's grocery deliveries."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$10,000",
+    "text": "What the news alert says Lisa spent on Instacart. It's over that, in fact.",
+    "url": "https://www.realitytea.com/2023/12/21/real-housewives-of-miami-season-6-episode-8-recap-palm-beach-pandemonium/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3169,7 +5597,31 @@
      "A DNA test"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Alexia has 15 days to leave her house."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "talk",
+     "text": "Nicole takes a DNA test."
+    },
+    {
+     "who": [
+      "Nicole",
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "She has a Mother's Day lunch, with a guest from the past. It falls apart at the door."
+    }
+   ]
   },
   {
    "id": "rhom-s06e10",
@@ -3195,7 +5647,32 @@
     "url": "https://www.realitytea.com/2024/01/03/real-housewives-of-miami-season-6-episode-10-recap-mamacita-madness-part-2/",
     "by": "Reality Tea"
    },
-   "drama": "The lunch is over, and they're all explaining it. Julia tells Adriana that she was wrong to go after Alexia, and Adriana asks whose friend she is, and leaves. Marysol and Alexia, both in black, go over it with drinks. The story has holes in it like Swiss cheese, says Marysol, and they think that Nicole's hiding something. None of it matters at Guerdy's house. She's home five hours after her surgery. Her boys have left her a photo, some snacks and some notes by the bed. \"This is what home is all about,\" she says."
+   "drama": "The lunch is over, and they're all explaining it. Julia tells Adriana that she was wrong to go after Alexia, and Adriana asks whose friend she is, and leaves. Marysol and Alexia, both in black, go over it with drinks. The story has holes in it like Swiss cheese, says Marysol, and they think that Nicole's hiding something. None of it matters at Guerdy's house. She's home five hours after her surgery. Her boys have left her a photo, some snacks and some notes by the bed. \"This is what home is all about,\" she says.",
+   "beats": [
+    {
+     "who": [
+      "Marysol",
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "There are holes in Nicole's story, says Marysol, like Swiss cheese."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Julia tells Adriana that she was wrong. Whose friend are you, asks Adriana?"
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "peace",
+     "text": "Guerdy's home, five hours after her surgery."
+    }
+   ]
   },
   {
    "id": "rhom-s06e11",
@@ -3228,7 +5705,32 @@
     "text": "Julia hadn't modeled in a show for more than 20 years before this one.",
     "url": "https://www.realitytea.com/2024/01/10/real-housewives-of-miami-season-6-episode-11-recap-invite-only/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Marysol",
+      "Nicole"
+     ],
+     "mood": "cold",
+     "text": "Marysol has a shopping lunch, and Nicole isn't on the list."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "Julia makes Adriana own up."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "cold",
+     "text": "Guerdy can't listen to Alexia and Lisa any more."
+    }
+   ]
   },
   {
    "id": "rhom-s06e12",
@@ -3260,6 +5762,38 @@
      "5 years"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "crown",
+     "text": "Julia walks a runway."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "laugh",
+     "text": "Nicole and the husbands look into the Mother's Day disaster."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "tears",
+     "text": "Guerdy has hard news."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Since Julia's last runway",
+    "big": "24",
+    "unit": "years",
+    "text": "She says that she was found the same year as Kate Moss.",
+    "url": "https://www.realitytea.com/2024/01/17/real-housewives-of-miami-season-6-episode-12-recap-sink-or-swim/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3288,7 +5822,24 @@
      "Cancún"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa",
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "It's Mexico City, and Larsa and Alexia start badly."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "cold",
+     "text": "Someone has been talking to the press about her, Guerdy hears."
+    }
+   ]
   },
   {
    "id": "rhom-s06e14",
@@ -3333,7 +5884,41 @@
     ],
     "c": 0
    },
-   "drama": "They're on a boat in the canals near Mexico City. Lisa and Kiki are arguing, and Kiki tells Lisa not to stand up. Lisa stands up. Something flies past her, and she says that it's assault. It was a juice box. \"Call the police!\" says Marysol. Larsa says that Lisa's gone too far and suggests a prayer, and Lisa won't hold hands. Adriana asks God to help some of them more than others. Then the boat goes past the Island of the Dolls, and nobody's laughing."
+   "drama": "They're on a boat in the canals near Mexico City. Lisa and Kiki are arguing, and Kiki tells Lisa not to stand up. Lisa stands up. Something flies past her, and she says that it's assault. It was a juice box. \"Call the police!\" says Marysol. Larsa says that Lisa's gone too far and suggests a prayer, and Lisa won't hold hands. Adriana asks God to help some of them more than others. Then the boat goes past the Island of the Dolls, and nobody's laughing.",
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Marysol"
+     ],
+     "mood": "peace",
+     "text": "A visit to a shrine brings them together, for about an hour."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Kiki"
+     ],
+     "mood": "fight",
+     "text": "Don't stand up in the boat, Kiki tells Lisa. Lisa stands up."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Something flies past Lisa. \"Call the police!\" says Marysol. It's a juice box."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Larsa suggests a prayer. Lisa won't hold hands."
+    }
+   ]
   },
   {
    "id": "rhom-s06e15",
@@ -3367,7 +5952,38 @@
      "Candles"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "They stop at an island of dolls, and it upsets Julia badly."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "tears",
+     "text": "Guerdy gets very sick on the water, and leaves in an ambulance."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "crown",
+     "text": "Adriana sings at Mexico City Pride."
+    },
+    {
+     "who": [
+      "Kiki",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Lisa's feeding stray dogs. Kiki wants her to stop."
+    }
+   ]
   },
   {
    "id": "rhom-s06e16",
@@ -3401,7 +6017,23 @@
      "Todd's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "laugh",
+     "text": "Nicole's father has a girlfriend. She's exactly Nicole's age."
+    },
+    {
+     "who": [
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Larsa hears what Michael Jordan thinks of her and Marcus."
+    }
+   ]
   },
   {
    "id": "rhom-s06e17",
@@ -3432,7 +6064,31 @@
      "Marcus"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "tears",
+     "text": "Guerdy shaves her head before chemotherapy."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "At Adriana's party, the fight with Larsa comes up again."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "talk",
+     "text": "Guerdy's husband never gets involved. He gets involved."
+    }
+   ]
   },
   {
    "id": "rhom-s06e18",
@@ -3453,7 +6109,33 @@
      "A poem"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kiki",
+      "Larsa"
+     ],
+     "mood": "talk",
+     "text": "You've changed, Kiki tells Larsa."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Alexia"
+     ],
+     "mood": "laugh",
+     "text": "Adriana has written Alexia a poem."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Alexia and Larsa's friendship cracks."
+    }
+   ]
   },
   {
    "id": "rhom-s06e19",
@@ -3474,7 +6156,32 @@
      "A refund"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Larsa"
+     ],
+     "mood": "fight",
+     "text": "Alexia and Larsa take it backstage."
+    },
+    {
+     "who": [
+      "Nicole"
+     ],
+     "mood": "tears",
+     "text": "Nicole talks about losing her father."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Guerdy asks Larsa for the apology she's owed."
+    }
+   ]
   },
   {
    "id": "rhom-s06e20",
@@ -3495,7 +6202,32 @@
      "An opera singer"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kiki",
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "They go back to the gondola."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Guerdy"
+     ],
+     "mood": "talk",
+     "text": "Larsa and Guerdy try to finish it."
+    },
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "peace",
+     "text": "Julia has booked a surprise, to sing them out."
+    }
+   ]
   },
   {
    "id": "rhom-s07e01",
@@ -3517,7 +6249,39 @@
     ],
     "c": 2
    },
-   "drama": "Lisa and Jody have had dinner with Marcus, and Larsa minds. She'd stayed away from Lenny, she says, because she was Lisa's friend. Lisa says that she wasn't at the dinner, and that she can't tell Jody what to do. Larsa's answer to that can't go on this page. Lisa asks her to have some manners in her house. Marysol tells Lisa that she's had too much to drink. \"Coming from you?!\" says Lisa. She calls Larsa's first breakup fake, and Larsa's asked to leave."
+   "drama": "Lisa and Jody have had dinner with Marcus, and Larsa minds. She'd stayed away from Lenny, she says, because she was Lisa's friend. Lisa says that she wasn't at the dinner, and that she can't tell Jody what to do. Larsa's answer to that can't go on this page. Lisa asks her to have some manners in her house. Marysol tells Lisa that she's had too much to drink. \"Coming from you?!\" says Lisa. She calls Larsa's first breakup fake, and Larsa's asked to leave.",
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "tears",
+     "text": "Todd has filed for divorce, and Alexia didn't see it coming."
+    },
+    {
+     "who": [
+      "Larsa",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Lisa's boyfriend had dinner with Larsa's ex, and Larsa minds."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "You've had too much to drink, says Marysol. \"Coming from you?!\" says Lisa."
+    },
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "peace",
+     "text": "Julia and Martina are adopting two baby boys."
+    }
+   ]
   },
   {
    "id": "rhom-s07e02",
@@ -3547,7 +6311,30 @@
      "New York"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa walks at Milan Fashion Week."
+    },
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "tears",
+     "text": "Alexia talks about her marriage, and can't finish."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "talk",
+     "text": "Guerdy thinks about reconstruction."
+    }
+   ]
   },
   {
    "id": "rhom-s07e03",
@@ -3576,7 +6363,31 @@
      "Kiki"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Marysol gets married, quietly. Then she gets a party that she didn't ask for."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Julia"
+     ],
+     "mood": "fight",
+     "text": "Guerdy and Julia fight at it."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa flies to Canada, to say goodbye to her father."
+    }
+   ]
   },
   {
    "id": "rhom-s07e04",
@@ -3597,7 +6408,32 @@
      "Alexia"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stephanie",
+      "Larsa"
+     ],
+     "mood": "cold",
+     "text": "Meet Stephanie, a friend of Larsa's. She doesn't do small talk."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "peace",
+     "text": "Adriana gives a shower for Julia and Martina."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa is grieving, and leaves early."
+    }
+   ]
   },
   {
    "id": "rhom-s07e05",
@@ -3629,7 +6465,25 @@
     "text": "Shoma Bazaar, where Stephanie meets Larsa and Kiki, is her own food hall.",
     "url": "https://www.realitytea.com/2025/07/09/real-housewives-of-miami-rhom-season-7-episode-5-recap-miami-goddesses/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Alexia"
+     ],
+     "mood": "laugh",
+     "text": "Lisa makes everybody two hours late for Alexia's party."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Stephanie tells her exactly what she thinks."
+    }
+   ]
   },
   {
    "id": "rhom-s07e06",
@@ -3657,7 +6511,31 @@
      "Horoscopes"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia"
+     ],
+     "mood": "laugh",
+     "text": "There's an exercise about narcissists, and they all look at one woman."
+    },
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "talk",
+     "text": "Guerdy and Russell see a counselor."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "mood": "talk",
+     "text": "Lisa and Larsa try a talk."
+    }
+   ]
   },
   {
    "id": "rhom-s07e07",
@@ -3693,7 +6571,40 @@
     ],
     "c": 1
    },
-   "drama": "At Guerdy's party the messages between her and Julia go up on the wall. Guerdy says that it's so they can move on. They show that Julia had asked her on the cruise, which isn't how Julia had told it. Marysol says that she might as well have tied Julia to a stake. Outside, Stephanie says that she's staying neutral, Alexia says that there's no such thing, and it gets as far as each other's husbands. Julia has messages of her own on her phone. She won't show them."
+   "drama": "At Guerdy's party the messages between her and Julia go up on the wall. Guerdy says that it's so they can move on. They show that Julia had asked her on the cruise, which isn't how Julia had told it. Marysol says that she might as well have tied Julia to a stake. Outside, Stephanie says that she's staying neutral, Alexia says that there's no such thing, and it gets as far as each other's husbands. Julia has messages of her own on her phone. She won't show them.",
+   "beats": [
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "crown",
+     "text": "Guerdy's a year free of cancer, and gives a party. Everyone's in white."
+    },
+    {
+     "who": [
+      "Guerdy",
+      "Julia"
+     ],
+     "mood": "fight",
+     "text": "She puts her messages from Julia up on the wall, for everyone to read."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Guerdy"
+     ],
+     "mood": "laugh",
+     "text": "She might as well have tied Julia to a stake, says Marysol."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "Stephanie's staying neutral. There's no such thing, says Alexia."
+    }
+   ]
   },
   {
    "id": "rhom-s07e08",
@@ -3721,7 +6632,32 @@
      "In tents"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Guerdy"
+     ],
+     "mood": "cold",
+     "text": "Guerdy takes heat for the messages."
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Whose side is Adriana on, Julia wonders?"
+    },
+    {
+     "who": [
+      "Larsa",
+      "Kiki"
+     ],
+     "mood": "crown",
+     "text": "Larsa and Kiki host a night on two yachts."
+    }
+   ]
   },
   {
    "id": "rhom-s07e09",
@@ -3749,7 +6685,23 @@
      "Pirates"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Marysol has a preppy party, and everyone's asked to answer for something."
+    },
+    {
+     "who": [
+      "Julia"
+     ],
+     "mood": "tears",
+     "text": "Julia says that she and her daughters have grown distant."
+    }
+   ]
   },
   {
    "id": "rhom-s07e10",
@@ -3774,7 +6726,24 @@
     "text": "Stephanie's husband had her moved to a presidential suite of her own.",
     "url": "https://www.realitytea.com/2025/08/13/real-housewives-of-miami-rhom-season-7-episode-10-recap-the-thrill-of-seville/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Some of them fly to Spain by private jet. It takes Lisa nearly a day."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Alexia"
+     ],
+     "mood": "fight",
+     "text": "Stephanie and Alexia are fighting by dinner."
+    }
+   ]
   },
   {
    "id": "rhom-s07e11",
@@ -3795,7 +6764,24 @@
      "Leave the trip"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Larsa",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Larsa wants Lisa to unfollow her ex. Lisa won't."
+    },
+    {
+     "who": [
+      "Kiki"
+     ],
+     "mood": "tears",
+     "text": "Kiki has been getting threats."
+    }
+   ]
   },
   {
    "id": "rhom-s07e12",
@@ -3821,7 +6807,31 @@
     ],
     "c": 2
    },
-   "drama": "At dinner in Spain Kiki says that Adriana called her ratchet. Adriana says that Kiki has mentioned her age. Lisa says sorry for the day before, and Adriana talks over it. Stephanie, who's paying, gets up. \"This is the third dinner that all of you guys ruined!\" she says. She's meant to be flying them to Marbella on her jet, and there are two people who can't sit together. Back at the hotel she draws a plan of the seats to see if it can be done. One rule: no zippers."
+   "drama": "At dinner in Spain Kiki says that Adriana called her ratchet. Adriana says that Kiki has mentioned her age. Lisa says sorry for the day before, and Adriana talks over it. Stephanie, who's paying, gets up. \"This is the third dinner that all of you guys ruined!\" she says. She's meant to be flying them to Marbella on her jet, and there are two people who can't sit together. Back at the hotel she draws a plan of the seats to see if it can be done. One rule: no zippers.",
+   "beats": [
+    {
+     "who": [
+      "Kiki",
+      "Adriana"
+     ],
+     "mood": "fight",
+     "text": "Kiki and Adriana have the worst fight of the trip, about what Adriana called her."
+    },
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Stephanie's paying. That's the third dinner they've ruined, she says."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Lisa needs a notary, urgently, and in Spain."
+    }
+   ]
   },
   {
    "id": "rhom-s07e13",
@@ -3843,7 +6853,32 @@
      "She's engaged"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa's divorce is final."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "Stephanie has rules for the jet. Alexia and Marysol won't follow them."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Alexia"
+     ],
+     "mood": "fight",
+     "text": "A birthday ends in shouting, in the middle of Seville."
+    }
+   ]
   },
   {
    "id": "rhom-s07e14",
@@ -3864,7 +6899,31 @@
      "Marysol"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kiki"
+     ],
+     "mood": "talk",
+     "text": "Kiki has it out with her father."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Lisa and Jody talk about what's next."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Then they all get on a cruise ship together, on purpose."
+    }
+   ]
   },
   {
    "id": "rhom-s07e15",
@@ -3894,7 +6953,32 @@
      "Kiki"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "mood": "peace",
+     "text": "Lisa and Larsa make up."
+    },
+    {
+     "who": [
+      "Adriana"
+     ],
+     "mood": "laugh",
+     "text": "Adriana doesn't want a birthday, and gets one anyway."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "Marysol was behind the trouble in Spain, Alexia tells Stephanie."
+    }
+   ]
   },
   {
    "id": "rhom-s07e16",
@@ -3926,7 +7010,25 @@
      "Kiki"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana",
+      "Kiki"
+     ],
+     "mood": "laugh",
+     "text": "The cake was Kiki's idea, Adriana learns."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Kiki"
+     ],
+     "mood": "cold",
+     "text": "Adriana has to answer for what she called Kiki. They can't agree on how she does."
+    }
+   ]
   },
   {
    "id": "rhom-s07e17",
@@ -3971,7 +7073,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Kiki's launching a cocktail to raise money for a health charity in Haiti, and her father's there. Then she tells them what Marysol told her. Adriana did say \"ratchet,\" and it was Marysol who came up with \"wretched\" for her. Nobody says anything for a while. Adriana says that Marysol manipulates people. \"You're old and miserable,\" she tells her. The cards at the end catch up with everybody, and the last one's Alexia's: Todd divorced her, they tried dating, and it didn't last."
+   "drama": "Kiki's launching a cocktail to raise money for a health charity in Haiti, and her father's there. Then she tells them what Marysol told her. Adriana did say \"ratchet,\" and it was Marysol who came up with \"wretched\" for her. Nobody says anything for a while. Adriana says that Marysol manipulates people. \"You're old and miserable,\" she tells her. The cards at the end catch up with everybody, and the last one's Alexia's: Todd divorced her, they tried dating, and it didn't last.",
+   "beats": [
+    {
+     "who": [
+      "Kiki"
+     ],
+     "mood": "crown",
+     "text": "Kiki's launching a cocktail, to raise money for Haiti."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Adriana did say it. It was Marysol who gave her a better word to claim."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Marysol"
+     ],
+     "mood": "fight",
+     "text": "\"You're old and miserable,\" Adriana tells Marysol."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "Adriana and Julia are barely speaking."
+    }
+   ]
   },
   {
    "id": "rhom-s07e18",
@@ -3997,7 +7132,32 @@
      "Lisa"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Why does Lisa have notes, asks Andy?"
+    },
+    {
+     "who": [
+      "Julia",
+      "Adriana"
+     ],
+     "mood": "cold",
+     "text": "Julia says that she and Adriana were once more than friends."
+    },
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "fight",
+     "text": "Adriana doesn't let that stand, and it carries on backstage."
+    }
+   ]
   },
   {
    "id": "rhom-s07e19",
@@ -4016,7 +7176,24 @@
      "Her pilot"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Adriana",
+      "Julia"
+     ],
+     "mood": "cold",
+     "text": "Adriana answers Julia, on stage and off it."
+    },
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "talk",
+     "text": "Stephanie says something about her husband that nobody saw coming."
+    }
+   ]
   },
   {
    "id": "rhom-s07e20",
@@ -4035,7 +7212,25 @@
      "In an elevator"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Larsa"
+     ],
+     "mood": "laugh",
+     "text": "There was a fight in an elevator in Seville. The cameras missed it."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Adriana"
+     ],
+     "mood": "talk",
+     "text": "Everyone gets a last word, for now."
+    }
+   ]
   }
  ],
  "places": [

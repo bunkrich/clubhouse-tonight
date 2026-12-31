@@ -1129,7 +1129,7 @@
        },
        "unit": {
         "type": "string",
-        "minLength": 3,
+        "minLength": 1,
         "maxLength": 24
        },
        "big": {

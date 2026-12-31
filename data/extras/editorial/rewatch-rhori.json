@@ -172,7 +172,136 @@
     ],
     "walk": "They've all seen a video of Rulla's husband with another woman, and Rulla won't watch it. Jo-Ellen's the one who brought it up. Liz and Jo-Ellen fell out in a car on the way to Boston. Billy has asked Alicia to marry him again.",
     "look": "Rulla and Jo-Ellen. And they've all come in blue."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "title": "The house police",
+     "beats": [
+      {
+       "e": 1,
+       "text": "They play Never Have I Ever, and Kelsey's love life comes up. On the Fourth of July, Kelsey asks who's been talking."
+      },
+      {
+       "e": 5,
+       "text": "They go sailing, and finally say what's bugging them."
+      },
+      {
+       "e": 6,
+       "text": "It's the first genuine thing you've ever said, Kelsey tells her. She means it as a compliment."
+      },
+      {
+       "e": 8,
+       "text": "Kelsey comes to Rosie's with a siren, to see if the house is really 8,000 square feet. Rosie says that somebody bought Kelsey her crown. Kelsey is pushed out after her suitcase."
+      },
+      {
+       "e": 13,
+       "text": "They trade new claims at the reunion."
+      }
+     ],
+     "turn": 8,
+     "end": "Rosie had the blueprints out all along, and a tape measure."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Rulla"
+     ],
+     "title": "Rulla won't look",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Jo-Ellen spread a story about her marriage, says Rulla. She isn't there for the rumor box, and Jo-Ellen knocks hers into a bush."
+      },
+      {
+       "e": 5,
+       "text": "Rulla asks for proof. Jo-Ellen shows her some messages, and she says that they're fake."
+      },
+      {
+       "e": 11,
+       "text": "There's a video of Rulla's husband, and everyone else has seen it. It's Rosie who tells her, at Rulla's own party."
+      },
+      {
+       "e": 12,
+       "text": "Jo-Ellen offers to show it to her. Rulla won't look. She'd just like it to be over."
+      },
+      {
+       "e": 13,
+       "text": "At the reunion, Rulla still hasn't watched it."
+      }
+     ],
+     "turn": 11,
+     "end": "\"Rulla, no,\" says Liz, with a hand over her face."
+    },
+    {
+     "who": [
+      "Liz",
+      "Jo-Ellen"
+     ],
+     "title": "Never best friends",
+     "beats": [
+      {
+       "e": 9,
+       "text": "They're in a car on the way to Boston. Liz keeps correcting somebody who's crying, and Jo-Ellen tells her to calm down."
+      },
+      {
+       "e": 10,
+       "text": "Jo-Ellen says that they're best friends. We never were, says Liz. She calls her the devil, finishes her wine, and goes."
+      },
+      {
+       "e": 12,
+       "text": "They're still at odds on Block Island."
+      },
+      {
+       "e": 13,
+       "text": "Liz admits that she pulled Jo-Ellen's hair. Jo-Ellen says that Liz is the nearest thing that she had to a mother."
+      }
+     ],
+     "turn": 10,
+     "end": "\"I'm not your Ma, babe.\""
+    },
+    {
+     "who": [
+      "Liz",
+      "Kelsey"
+     ],
+     "title": "Ongoing WHAT?",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Liz wants to go and sit by the water with her husband, and with Dino. Kelsey says that it's a bad idea, because of \"the ongoing.\" Liz shouts at her through a door, and sends her home."
+      },
+      {
+       "e": 4,
+       "text": "They pick through the wreckage."
+      }
+     ],
+     "turn": 3,
+     "end": "The door had a sign on it, with a cat wearing hair extensions."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Rosie"
+     ],
+     "title": "A cheap bottle of wine",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Rosie brought her a cheap one once, and Jo-Ellen said some things about it. Did she call her evil? She can't remember. On the Fourth of July, Rosie turns up with better champagne."
+      },
+      {
+       "e": 2,
+       "text": "Everybody writes down a rumor and puts it in a box. Rosie's in there, and so is Jo-Ellen."
+      }
+     ],
+     "turn": 1,
+     "end": "By the end they're both telling Rulla the same thing."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -224,7 +353,41 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Rosie brought Jo-Ellen a cheap bottle of wine once, and Jo-Ellen said some things about it. At Rosie's picnic they play Never Have I Ever, and Kelsey's love life comes up. Rosie wants to know more. Jo-Ellen tells her to stop, and Rosie says that Jo-Ellen called her evil. Jo-Ellen can't remember saying it, but it does sound like what she thinks. On the Fourth of July Rosie turns up with better champagne and a bouquet of fireworks. Kelsey asks who's been talking, and Rosie and Jo-Ellen each leave a part out."
+   "drama": "Rosie brought Jo-Ellen a cheap bottle of wine once, and Jo-Ellen said some things about it. At Rosie's picnic they play Never Have I Ever, and Kelsey's love life comes up. Rosie wants to know more. Jo-Ellen tells her to stop, and Rosie says that Jo-Ellen called her evil. Jo-Ellen can't remember saying it, but it does sound like what she thinks. On the Fourth of July Rosie turns up with better champagne and a bouquet of fireworks. Kelsey asks who's been talking, and Rosie and Jo-Ellen each leave a part out.",
+   "beats": [
+    {
+     "who": [
+      "Rosie",
+      "Jo-Ellen"
+     ],
+     "mood": "cold",
+     "text": "Rosie once brought Jo-Ellen a cheap bottle of wine. Jo-Ellen had some things to say about it."
+    },
+    {
+     "who": [
+      "Kelsey",
+      "Rosie"
+     ],
+     "mood": "cold",
+     "text": "They play Never Have I Ever, and Kelsey's love life comes up."
+    },
+    {
+     "who": [
+      "Rosie",
+      "Jo-Ellen"
+     ],
+     "mood": "laugh",
+     "text": "Did Jo-Ellen call Rosie evil? She can't remember, but it does sound like what she thinks."
+    },
+    {
+     "who": [
+      "Kelsey",
+      "Rosie"
+     ],
+     "mood": "cold",
+     "text": "It's the Fourth of July. Who's been talking, asks Kelsey?"
+    }
+   ]
   },
   {
    "id": "rhori-s01e02",
@@ -268,7 +431,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Everybody writes down a rumor and puts it in a box. Jo-Ellen isn't a swinger. Rosie didn't do anything with a basketball coach. Kelsey does have a second boyfriend. Then Alicia asks Liz about Dino. Liz says that he's a friend, that she leaned on him while Gerry was away on boats, and that it went over a line but it wasn't an affair. She can't believe that it was Alicia who asked. Rulla isn't there. She has called in sick, and Jo-Ellen knocks her box into a bush."
+   "drama": "Everybody writes down a rumor and puts it in a box. Jo-Ellen isn't a swinger. Rosie didn't do anything with a basketball coach. Kelsey does have a second boyfriend. Then Alicia asks Liz about Dino. Liz says that he's a friend, that she leaned on him while Gerry was away on boats, and that it went over a line but it wasn't an affair. She can't believe that it was Alicia who asked. Rulla isn't there. She has called in sick, and Jo-Ellen knocks her box into a bush.",
+   "beats": [
+    {
+     "who": [
+      "Jo-Ellen",
+      "Rosie"
+     ],
+     "mood": "laugh",
+     "text": "Everybody writes down a rumor, and puts it in a box."
+    },
+    {
+     "who": [
+      "Alicia",
+      "Liz"
+     ],
+     "mood": "cold",
+     "text": "Alicia asks Liz about Dino. It went over a line, says Liz, but it wasn't an affair."
+    },
+    {
+     "who": [
+      "Rulla",
+      "Jo-Ellen"
+     ],
+     "mood": "laugh",
+     "text": "Rulla has called in sick. Jo-Ellen knocks her box into a bush."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley talks about the strain that the coffee shop puts on her husband."
+    }
+   ]
   },
   {
    "id": "rhori-s01e03",
@@ -312,7 +508,38 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Brian rang Jo-Ellen's work after she said that he was having an affair, and at Liz's party Jo-Ellen's husband asks him about it. Brian says it's over, and isn't very good at it. Rulla notices. Later Liz wants to go and sit by the water with Gerry and Dino. Kelsey says that it's a bad idea, because of \"the ongoing.\" \"Ongoing WHAT?\" says Liz. She goes up to her room and shouts at Kelsey through the door, which has a sign on it with a cat wearing hair extensions. Then she sends her home."
+   "drama": "Brian rang Jo-Ellen's work after she said that he was having an affair, and at Liz's party Jo-Ellen's husband asks him about it. Brian says it's over, and isn't very good at it. Rulla notices. Later Liz wants to go and sit by the water with Gerry and Dino. Kelsey says that it's a bad idea, because of \"the ongoing.\" \"Ongoing WHAT?\" says Liz. She goes up to her room and shouts at Kelsey through the door, which has a sign on it with a cat wearing hair extensions. Then she sends her home.",
+   "beats": [
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "talk",
+     "text": "Rulla gives a Lebanese lunch, and asks for advice."
+    },
+    {
+     "who": [
+      "Liz"
+     ],
+     "mood": "laugh",
+     "text": "Liz gives Gerry a Studio 54 party. He's turning 54."
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "Someone asks Rulla's husband about the other woman, and he isn't very good at it."
+    },
+    {
+     "who": [
+      "Liz",
+      "Kelsey"
+     ],
+     "mood": "fight",
+     "text": "\"Ongoing WHAT?\" says Liz. She shouts at Kelsey through a door, and sends her home."
+    }
+   ]
   },
   {
    "id": "rhori-s01e04",
@@ -354,6 +581,31 @@
      "url": "https://www.realitytea.com/2026/04/19/real-housewives-of-rhode-island-episode-4-recap-de-railed-divas/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Liz",
+      "Kelsey"
+     ],
+     "mood": "talk",
+     "text": "Liz and Kelsey pick through the wreckage."
+    },
+    {
+     "who": [
+      "Rulla",
+      "Alicia"
+     ],
+     "mood": "laugh",
+     "text": "Alicia's aunts tell Rulla what they think."
+    },
+    {
+     "who": [
+      "Alicia"
+     ],
+     "mood": "cold",
+     "text": "A day on rail bikes puts another friendship off the tracks."
+    }
    ]
   },
   {
@@ -389,7 +641,40 @@
     "url": "https://www.realitytea.com/2026/04/26/real-housewives-of-rhode-island-episode-5-recap-schooner-or-later/",
     "by": "Reality Tea"
    },
-   "drama": "Rulla has asked for proof, so Jo-Ellen shows her messages. Rulla says that they're fake. On the way to the polo Brian drops out: his mother's in the hospital. Jo-Ellen gets a text to say that he's at the other woman's. When he does come he isn't wearing his ring, and it's in the car. Then a photo goes up online of two hands being held, in what looks a lot like that car. Liz believes Jo-Ellen now. Brian pulls off his microphone and Rulla leaves with him. Alicia gives Kelsey a Wheat Thin."
+   "drama": "Rulla has asked for proof, so Jo-Ellen shows her messages. Rulla says that they're fake. On the way to the polo Brian drops out: his mother's in the hospital. Jo-Ellen gets a text to say that he's at the other woman's. When he does come he isn't wearing his ring, and it's in the car. Then a photo goes up online of two hands being held, in what looks a lot like that car. Liz believes Jo-Ellen now. Brian pulls off his microphone and Rulla leaves with him. Alicia gives Kelsey a Wheat Thin.",
+   "beats": [
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "mood": "talk",
+     "text": "Out sailing, Rosie and Kelsey finally say what's bugging them."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "Rulla has asked for proof, and Jo-Ellen shows her messages. They're fake, says Rulla."
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "Rulla's husband comes to the polo without his ring. It's in the car, he says."
+    },
+    {
+     "who": [
+      "Alicia",
+      "Kelsey"
+     ],
+     "mood": "laugh",
+     "text": "He pulls off his microphone and goes. Alicia gives Kelsey a Wheat Thin."
+    }
+   ]
   },
   {
    "id": "rhori-s01e06",
@@ -444,7 +729,48 @@
     ],
     "c": 2
    },
-   "drama": "Liz has given everybody a mask, and at dinner they take them off and say what's underneath. Jo-Ellen was sent away as a teenager. Liz lost her mother at 15. Alicia says that her family was homeless, and Liz says that it wasn't. Ashley cries because nothing bad has ever happened to her. Rosie says that she tries to please people and finds it hard to be real. Kelsey tells her that it's the first genuine thing she's ever said. She means it as a compliment, and only Ashley sees how it sounds."
+   "drama": "Liz has given everybody a mask, and at dinner they take them off and say what's underneath. Jo-Ellen was sent away as a teenager. Liz lost her mother at 15. Alicia says that her family was homeless, and Liz says that it wasn't. Ashley cries because nothing bad has ever happened to her. Rosie says that she tries to please people and finds it hard to be real. Kelsey tells her that it's the first genuine thing she's ever said. She means it as a compliment, and only Ashley sees how it sounds.",
+   "beats": [
+    {
+     "who": [
+      "Alicia"
+     ],
+     "mood": "laugh",
+     "text": "They move into a Newport mansion, and Alicia's tea party has some odd guests."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Liz"
+     ],
+     "mood": "tears",
+     "text": "At Liz's masquerade, they take off their masks, and say what's underneath."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley cries because nothing bad has ever happened to her."
+    },
+    {
+     "who": [
+      "Kelsey",
+      "Rosie"
+     ],
+     "mood": "cold",
+     "text": "It's the first genuine thing you've ever said, Kelsey tells Rosie. She means it nicely."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "The mansion in Newport",
+    "big": "29",
+    "unit": "bedrooms",
+    "text": "There are 18 bathrooms too, and two butlers.",
+    "url": "https://www.boston.com/uncategorized/untagged/2026/05/04/real-housewives-of-rhode-island-episode-6/",
+    "by": "Boston.com"
+   }
   },
   {
    "id": "rhori-s01e07",
@@ -483,7 +809,32 @@
      "At a bakery"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "mood": "talk",
+     "text": "Rosie and Kelsey sit down on their own."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Alicia"
+     ],
+     "mood": "peace",
+     "text": "Jo-Ellen and Alicia make friends on a cliffside walk."
+    },
+    {
+     "who": [
+      "Jo-Ellen"
+     ],
+     "mood": "cold",
+     "text": "Jo-Ellen is told something that she can't unhear."
+    }
+   ]
   },
   {
    "id": "rhori-s01e08",
@@ -526,7 +877,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Kelsey has been saying that Rosie's new house can't be 8,000 square feet. She arrives with a siren, as the house police. Rosie isn't laughing. She says that Kelsey hasn't got a house, a husband or a career, and that somebody bought her the Miss Rhode Island crown. Kelsey pushes her away, and Rosie takes her suitcase to the door and pushes Kelsey after it. Kelsey turns round to say that she won it fair and square, and it takes production to hold Rosie back. That's when she says \"slam pig.\""
+   "drama": "Kelsey has been saying that Rosie's new house can't be 8,000 square feet. She arrives with a siren, as the house police. Rosie isn't laughing. She says that Kelsey hasn't got a house, a husband or a career, and that somebody bought her the Miss Rhode Island crown. Kelsey pushes her away, and Rosie takes her suitcase to the door and pushes Kelsey after it. Kelsey turns round to say that she won it fair and square, and it takes production to hold Rosie back. That's when she says \"slam pig.\"",
+   "beats": [
+    {
+     "who": [
+      "Kelsey",
+      "Rosie"
+     ],
+     "mood": "laugh",
+     "text": "Is Rosie's house really 8,000 square feet? Kelsey comes with a siren, as the house police."
+    },
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "mood": "cold",
+     "text": "Rosie isn't laughing. She goes for Kelsey's crown."
+    },
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "mood": "fight",
+     "text": "Kelsey pushes her away. Rosie takes her suitcase to the door, and Kelsey after it."
+    }
+   ]
   },
   {
    "id": "rhori-s01e09",
@@ -567,6 +944,30 @@
      "url": "https://www.realitytea.com/2026/05/24/real-housewives-of-rhode-island-rhori-episode-9-recap-questionable-behavior/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley hosts trivia night, and plays referee."
+    },
+    {
+     "who": [
+      "Alicia"
+     ],
+     "mood": "crown",
+     "text": "Alicia pitches ideas for Pizza Mamma."
+    },
+    {
+     "who": [
+      "Liz",
+      "Alicia"
+     ],
+     "mood": "fight",
+     "text": "The ride to Boston gets loud."
+    }
    ]
   },
   {
@@ -606,7 +1007,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "It began in a car on the way to Rich's show, when Alicia was crying about her childhood and Liz wouldn't stop correcting her. Jo-Ellen told Liz to calm down. Liz has had lunch with Rulla about it since. They meet, just as a storm comes in. Jo-Ellen says that Liz is one of her best friends. Liz says no, they were never best friends. Jo-Ellen says that Liz pulled her hair that night. Liz says that she's the devil, finishes her wine and goes. She smiles the whole time."
+   "drama": "It began in a car on the way to Rich's show, when Alicia was crying about her childhood and Liz wouldn't stop correcting her. Jo-Ellen told Liz to calm down. Liz has had lunch with Rulla about it since. They meet, just as a storm comes in. Jo-Ellen says that Liz is one of her best friends. Liz says no, they were never best friends. Jo-Ellen says that Liz pulled her hair that night. Liz says that she's the devil, finishes her wine and goes. She smiles the whole time.",
+   "beats": [
+    {
+     "who": [
+      "Alicia",
+      "Liz"
+     ],
+     "mood": "cold",
+     "text": "It began in the car. Alicia was crying, and Liz wouldn't stop correcting her."
+    },
+    {
+     "who": [
+      "Liz",
+      "Jo-Ellen"
+     ],
+     "mood": "cold",
+     "text": "We were never best friends, Liz tells Jo-Ellen."
+    },
+    {
+     "who": [
+      "Liz",
+      "Jo-Ellen"
+     ],
+     "mood": "fight",
+     "text": "Liz calls her the devil, finishes her wine, and goes. She smiles the whole time."
+    },
+    {
+     "who": [
+      "Kelsey"
+     ],
+     "mood": "talk",
+     "text": "Kelsey and Bill work out what they are."
+    }
+   ]
   },
   {
    "id": "rhori-s01e11",
@@ -645,7 +1079,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "They've all seen a video of Brian with the other woman except for Rulla. Alicia knows that somebody has to say it, and doesn't want to spoil the party. Rosie tells her. Rulla turns to Alicia first: why didn't you? Then Brian walks up. He says that somebody must have changed the date on it, and that he trusts Jo-Ellen \"as much as gas station sushi.\" Rulla says that she'll find out for herself. Then they all do a shot."
+   "drama": "They've all seen a video of Brian with the other woman except for Rulla. Alicia knows that somebody has to say it, and doesn't want to spoil the party. Rosie tells her. Rulla turns to Alicia first: why didn't you? Then Brian walks up. He says that somebody must have changed the date on it, and that he trusts Jo-Ellen \"as much as gas station sushi.\" Rulla says that she'll find out for herself. Then they all do a shot.",
+   "beats": [
+    {
+     "who": [
+      "Alicia",
+      "Rosie"
+     ],
+     "mood": "cold",
+     "text": "There's a video of Rulla's husband. Everybody has seen it, except for Rulla."
+    },
+    {
+     "who": [
+      "Rosie",
+      "Rulla"
+     ],
+     "mood": "talk",
+     "text": "It's Rulla's Arabian Nights party, and Rosie tells her."
+    },
+    {
+     "who": [
+      "Rulla",
+      "Alicia"
+     ],
+     "mood": "cold",
+     "text": "Why didn't you, Rulla asks Alicia?"
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "laugh",
+     "text": "He trusts Jo-Ellen \"as much as gas station sushi,\" says Brian. Then they all do a shot."
+    }
+   ]
   },
   {
    "id": "rhori-s01e12",
@@ -691,7 +1158,38 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Billy has proposed again, on one knee this time, and while they're all upstairs Jo-Ellen offers to show Rulla the video. Rulla won't look. She'd just like it to be over, and Jo-Ellen promises to stop. On the other side of the door Brian admits to Gary that Jo-Ellen isn't a liar. At the last dinner Rulla cries. A month later the cameras come back: Brian has been arrested for putting a tracker on Rulla's car. He said at the reunion that the case was dropped, and they were still together."
+   "drama": "Billy has proposed again, on one knee this time, and while they're all upstairs Jo-Ellen offers to show Rulla the video. Rulla won't look. She'd just like it to be over, and Jo-Ellen promises to stop. On the other side of the door Brian admits to Gary that Jo-Ellen isn't a liar. At the last dinner Rulla cries. A month later the cameras come back: Brian has been arrested for putting a tracker on Rulla's car. He said at the reunion that the case was dropped, and they were still together.",
+   "beats": [
+    {
+     "who": [
+      "Alicia"
+     ],
+     "mood": "peace",
+     "text": "Billy has proposed to Alicia again, on one knee this time."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "Jo-Ellen offers to show Rulla the video. Rulla won't look."
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "tears",
+     "text": "At the last dinner, Rulla cries."
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "A month later, the cameras come back. Brian has been arrested."
+    }
+   ]
   },
   {
    "id": "rhori-s01e13",
@@ -724,7 +1222,41 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Jo-Ellen says that Rulla was hardly there all season. Rulla says that she has medical records to prove the video is wrong, and that she still hasn't watched it. Liz admits that she did pull Jo-Ellen's hair, and says again that they were never best friends. Jo-Ellen says that Liz is the nearest thing that she had to a mother. \"I'm not your Ma, babe,\" says Liz. By the end Rulla's on her feet, and Liz has a hand over her face, saying, \"Rulla, no.\""
+   "drama": "Jo-Ellen says that Rulla was hardly there all season. Rulla says that she has medical records to prove the video is wrong, and that she still hasn't watched it. Liz admits that she did pull Jo-Ellen's hair, and says again that they were never best friends. Jo-Ellen says that Liz is the nearest thing that she had to a mother. \"I'm not your Ma, babe,\" says Liz. By the end Rulla's on her feet, and Liz has a hand over her face, saying, \"Rulla, no.\"",
+   "beats": [
+    {
+     "who": [
+      "Rulla",
+      "Jo-Ellen"
+     ],
+     "mood": "cold",
+     "text": "Rulla still hasn't watched the video."
+    },
+    {
+     "who": [
+      "Liz",
+      "Jo-Ellen"
+     ],
+     "mood": "laugh",
+     "text": "Did Liz pull Jo-Ellen's hair? Yes, she did."
+    },
+    {
+     "who": [
+      "Jo-Ellen",
+      "Liz"
+     ],
+     "mood": "tears",
+     "text": "Liz is the nearest thing that she had to a mother, says Jo-Ellen. \"I'm not your Ma, babe.\""
+    },
+    {
+     "who": [
+      "Rosie",
+      "Kelsey"
+     ],
+     "mood": "cold",
+     "text": "Rosie and Kelsey trade new claims."
+    }
+   ]
   },
   {
    "id": "rhori-s01e14",
@@ -760,6 +1292,29 @@
      "text": "Jared, on being told that somebody's behind smelled of garlic: \"I would love if my a** smelled like garlic.\"",
      "url": "https://www.realitytea.com/2026/06/29/real-housewives-of-rhode-island-episode-14-recap-reunion-part-2/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Liz"
+     ],
+     "mood": "talk",
+     "text": "Gerry and Liz answer the talk about their marriage."
+    },
+    {
+     "who": [
+      "Rulla"
+     ],
+     "mood": "cold",
+     "text": "Rulla's husband gets the hard questions."
+    },
+    {
+     "who": [
+      "Alicia"
+     ],
+     "mood": "peace",
+     "text": "Billy finds a new way to propose."
     }
    ]
   }

@@ -651,7 +651,7 @@ html:has(.rwj){scroll-padding-top:calc(var(--barH,96px) + 68px)}
 .rwsc .sn{font-size:14px;font-weight:650;color:var(--gc);margin-top:4px}
 .rwsc small{font-size:13.5px;line-height:1.4;margin-top:6px;color:var(--mute)}.rwsc small b{color:var(--ink)}
 .rwsc .ds{gap:4px;margin:6px 0 0}.rwsc .ds .dot{width:11px;height:11px;border:0;margin:0;background:var(--c1)}
-.rwsc::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--done,0)*100%);background:linear-gradient(90deg,var(--fill1),var(--fill2))}
+.rwsc{--done:0}.rwsc::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--done)*100%);background:linear-gradient(90deg,var(--fill1),var(--fill2))}
 .rwsc .bg{display:none;position:absolute;right:10px;top:38px}.rwsc.on .bg{display:block}.rwsc .bg svg{width:34px;height:34px;fill:none;stroke:var(--gc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){.rwsc.new .bg svg{animation:bdp .7s var(--ease)}}
 .rwix{display:grid;gap:var(--gap2)}

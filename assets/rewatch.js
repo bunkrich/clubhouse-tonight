@@ -171,7 +171,7 @@ quote: function (a) { return "<blockquote>" + esc(a.text) + "</blockquote><p>" +
 price: function (a) { return '<p class="tg">' + esc(a.big) + "</p><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
 trip: function (a) { return '<svg viewBox="0 0 320 92" aria-hidden="true"><path class="ln" d="M26 72Q160 -26 294 72"/><circle cx="26" cy="72" r="6"/><circle cx="294" cy="72" r="6"/><path d="M160 12l-3 9-17 8v4l17-3-1 8-5 4v3l9-2 9 2v-3l-5-4-1-8 17 3v-4l-17-8z" transform="rotate(90 160 28)"/></svg><p class="en"><b>' + esc(a.home) + "</b><b>" + esc(a.to.split(",")[0]) + '</b></p><p class="mi">' + a.miles.toLocaleString("en-US") + " miles</p>" + (a.text ? "<p>" + esc(a.text) + link(a.url, a.by) + "</p>" : ""); },
 count: function (a) { return "<h4>" + esc(a.title) + '</h4><div class="ds' + (a.n > 40 ? " sm" : "") + '" aria-hidden="true">' + dots(a.n, a.on) + "</div><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
-num: function (a) { return "<h4>" + esc(a.title) + '</h4><p class="nm"><b>' + esc(a.big) + "</b> " + esc(a.unit) + "</p><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
+num: function (a) { return "<h4>" + esc(a.title) + '</h4><p class="nm"><b>' + esc(a.big) + "</b>" + (a.unit === "%" ? "" : " ") + esc(a.unit) + "</p><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
 temp: function (a) { return "<h4>" + esc(a.title) + '</h4><div class="th" aria-hidden="true"><i style="width:' + (a.f - 32) / .72 + '%"></i><b style="left:' + (a.f - 32) / .72 + '%">' + a.f + "°F</b></div><div class=\"ts\" aria-hidden=\"true\"><span>Freezing</span><span>A hot tub</span></div><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; }
 };
 function fill() {

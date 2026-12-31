@@ -116,7 +116,63 @@
     ],
     "walk": "Michael grabbed Andrew at Charrisse's birthday party, and Ashley said that it was only fun. Karen has handed out a framed list of etiquette rules. Gizelle and Katie each think that the other one started it.",
     "look": "Robyn, when she's asked about Juan. She means it."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "title": "The center of the booth",
+     "beats": [
+      {
+       "e": 1,
+       "text": "It's Karen's birthday dinner, and Gizelle's in the middle seat. She doesn't move. Karen kisses her hello and says nothing, and at the next party there's a framed list of rules."
+      },
+      {
+       "e": 2,
+       "text": "Karen and Charrisse talk over Gizelle's reputation."
+      },
+      {
+       "e": 7,
+       "text": "After a drag show and a very small bedroom, Karen has had enough of manners."
+      },
+      {
+       "e": 11,
+       "text": "At the reunion, Karen has to defend her title from every side of the couch."
+      }
+     ],
+     "turn": 1,
+     "end": "They've been arguing about seats, one way or another, ever since."
+    },
+    {
+     "who": [
+      "Karen",
+      "Ashley"
+     ],
+     "title": "How hosting is done",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Ashley's new, and tries to win everyone over with whiskey. It isn't a whiskey crowd."
+      },
+      {
+       "e": 5,
+       "text": "Karen puts them all on a yacht, to show her how it's done."
+      },
+      {
+       "e": 6,
+       "text": "Ashley has them to the beach. It isn't what they'd pictured, and some of them want to leave before they've unpacked."
+      },
+      {
+       "e": 7,
+       "text": "Ashley's husband turns up, and Karen won't sleep in a house with a man in it. It's his house, says Ashley."
+      }
+     ],
+     "turn": 6,
+     "end": "Ten years later she takes them back to the same shore."
+    }
+   ]
   },
   {
    "season": 2,
@@ -212,7 +268,63 @@
     ],
     "walk": "Karen doesn't live in Potomac any more, and moved as soon as they were back from Bermuda. Charrisse shouted at her on a boat while they were there. Gizelle and Monique have been polite to each other, and that's all.",
     "look": "Ashley, right at the end. Look where her husband's sitting."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Gizelle",
+      "Monique"
+     ],
+     "title": "The hazing is over",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Karen gives a high tea so that everyone will behave. Gizelle meets Monique, and the behaving ends there."
+      },
+      {
+       "e": 4,
+       "text": "Monique tells Gizelle that the hazing is over."
+      },
+      {
+       "e": 5,
+       "text": "It's game night at Monique's. Gizelle's asked to leave. She stays very calm, and picks up her bag."
+      },
+      {
+       "e": 9,
+       "text": "Monique has everybody to her lake house, except Gizelle."
+      }
+     ],
+     "turn": 5,
+     "end": "Monique says sorry at Candiace's wedding. The season after that, there's a binder."
+    },
+    {
+     "who": [
+      "Charrisse",
+      "Karen"
+     ],
+     "title": "Two hostesses, one island",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Karen plans a trip to Bermuda with Charrisse, and drops her as co-host."
+      },
+      {
+       "e": 10,
+       "text": "They get there, and they both think that they're in charge. Karen takes some of them sailing."
+      },
+      {
+       "e": 11,
+       "text": "On a sunset cruise, Charrisse lets her have it."
+      },
+      {
+       "e": 14,
+       "text": "At the reunion, Charrisse says what she knows about Karen."
+      }
+     ],
+     "turn": 10,
+     "end": "Five seasons later, Karen sees Charrisse at a party, and suddenly feels ill."
+    }
+   ]
   },
   {
    "season": 3,
@@ -314,7 +426,67 @@
     ],
     "walk": "Gizelle, Robyn and Ashley put on disguises and took a pizza to Karen's house, to see if she really lived there. Charrisse told people that Ray had once asked Karen for a divorce. Ashley has given Michael an ultimatum about a baby.",
     "look": "Gizelle and Karen, at the start. It's kinder than you'd expect."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "title": "Does Karen live in Great Falls?",
+     "beats": [
+      {
+       "e": 2,
+       "text": "The papers say that Karen's husband owes a lot of tax. She holds a press conference about it, for four people. Gizelle comes in a T-shirt."
+      },
+      {
+       "e": 14,
+       "text": "They argue in the South of France, until somebody brings up Karen's marriage."
+      },
+      {
+       "e": 17,
+       "text": "Karen won't settle where she lives. So Gizelle, Robyn and Ashley put on disguises, and drive to her house with a pizza."
+      },
+      {
+       "e": 18,
+       "text": "Karen hears about the pizza."
+      },
+      {
+       "e": 19,
+       "text": "Karen is grieving. At the reunion, Gizelle's the one who comforts her."
+      }
+     ],
+     "turn": 17,
+     "end": "The next season starts with cookies, and a closed door."
+    },
+    {
+     "who": [
+      "Karen",
+      "Robyn"
+     ],
+     "title": "What's a blog?",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Karen takes Robyn to lunch, to thank her for being kind. Everybody thinks that Karen knew about the taxes, says Robyn, and it's on all the blogs. \"Betrayed!\" shouts Karen."
+      },
+      {
+       "e": 7,
+       "text": "Karen has some champagne, and starts in on her."
+      },
+      {
+       "e": 11,
+       "text": "Karen skips Robyn's event, and Robyn wants to know why."
+      },
+      {
+       "e": 12,
+       "text": "Robyn asks her about it in front of a crowd."
+      }
+     ],
+     "turn": 1,
+     "end": "A few years on, Karen has a question about Juan."
+    }
+   ]
   },
   {
    "season": 4,
@@ -428,7 +600,63 @@
     ],
     "walk": "Karen has a perfume, and Gizelle couldn't find out where it would be sold. Candiace and Monique used to be friends. Ashley's going to have a baby. And they've all got something to ask Michael.",
     "look": "The last hour, when the husbands come out."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "title": "The cookies",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Gizelle bakes cookies, to make peace. Karen's answer is a closed door."
+      },
+      {
+       "e": 2,
+       "text": "At a wedding, Karen walks past the cookies. Gizelle goes up to her later on, and says that she'd like her friend back."
+      },
+      {
+       "e": 3,
+       "text": "They try some sage."
+      },
+      {
+       "e": 15,
+       "text": "They face off in a hotel lobby in the Cayman Islands."
+      },
+      {
+       "e": 18,
+       "text": "Karen has a party for her perfume. Which shop is selling it, asks Gizelle, over and over?"
+      }
+     ],
+     "turn": 1,
+     "end": "It's Bloomingdale's."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "title": "It was a butter knife",
+     "beats": [
+      {
+       "e": 5,
+       "text": "After a long, heavy day in Louisiana, Candiace has questions for Ashley."
+      },
+      {
+       "e": 8,
+       "text": "At Candiace's dinner, Ashley says something about her mother. Candiace jumps up, shouting in her face, with a knife from the table. It's a butter knife."
+      },
+      {
+       "e": 16,
+       "text": "They make up over yoga."
+      }
+     ],
+     "turn": 8,
+     "end": "It doesn't last. The next year, there's a text."
+    }
+   ]
   },
   {
    "season": 5,
@@ -557,7 +785,102 @@
     ],
     "walk": "Monique pulled Candiace down on a table by the hair. Karen has tried to stay friends with both. Ashley wrote a statement for Monique, and told everybody at a party. And Gizelle's back with her ex-husband, or she says so.",
     "look": "A binder. It has tabs."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "title": "What happened at the wine tasting",
+     "beats": [
+      {
+       "e": 2,
+       "text": "They used to be close. Then Monique hears who Candiace has been talking to."
+      },
+      {
+       "e": 8,
+       "text": "At Gizelle's wine tasting, they argue, and it turns physical."
+      },
+      {
+       "e": 10,
+       "text": "Karen sits everybody down so that Monique can explain. Some of the room doesn't think that it's an apology."
+      },
+      {
+       "e": 12,
+       "text": "Candiace takes legal action, and the group sees how serious it is."
+      },
+      {
+       "e": 14,
+       "text": "Monique files a complaint of her own."
+      }
+     ],
+     "turn": 8,
+     "end": "Prosecutors dropped both cases. Monique left after the season, and came back in Season 10."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "title": "The binder",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Gizelle's back with her ex-husband, Jamal, who's a pastor."
+      },
+      {
+       "e": 10,
+       "text": "After the fight, Gizelle won't stay in a room with Monique. She has an image to protect."
+      },
+      {
+       "e": 15,
+       "text": "In Madeira, Karen asks if Gizelle and Jamal are real. Robyn is Gizelle's best friend, and agrees with Karen."
+      },
+      {
+       "e": 20,
+       "text": "Monique brings a binder to the reunion, with a tab for everyone. She opens it at Jamal."
+      },
+      {
+       "e": 21,
+       "text": "Gizelle answers it."
+      }
+     ],
+     "turn": 20,
+     "end": "In Season 10 they sit down for a long, calm talk, and Monique says sorry."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "title": "There's a text",
+     "beats": [
+      {
+       "e": 4,
+       "text": "They end a year of fighting at Karen's housewarming."
+      },
+      {
+       "e": 6,
+       "text": "Candiace gets a text about somebody's husband."
+      },
+      {
+       "e": 7,
+       "text": "It's about Ashley's. Candiace tells her what it says, and that's the end of the night."
+      },
+      {
+       "e": 17,
+       "text": "Ashley has written a statement that supports Monique. She tells everybody at a party with whips."
+      },
+      {
+       "e": 19,
+       "text": "At Karen's wig launch, their husbands square off, and have to be pulled apart."
+      }
+     ],
+     "turn": 7,
+     "end": "The next season, one husband says that he'd let it go. The other one would like an apology first."
+    }
+   ]
   },
   {
    "season": 6,
@@ -658,7 +981,67 @@
     ],
     "walk": "Gizelle repeated a story about Wendy's husband, and Wendy hasn't forgiven her. Candiace and Mia threw salad at each other. Karen and Ray got married again. Gizelle and Jamal are over, or they never started, depending on the week.",
     "look": "The end, when Andy gives up his chair. She's done the reading."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Wendy",
+      "Gizelle"
+     ],
+     "title": "Zen Wen leaves the building",
+     "beats": [
+      {
+       "e": 6,
+       "text": "They ask Wendy why she's changed so much. She hears it as an insult."
+      },
+      {
+       "e": 7,
+       "text": "Ashley tells Wendy about a rumor to do with Eddie. Wendy decides that Gizelle's behind it, and says a lot of things that she can't take back."
+      },
+      {
+       "e": 8,
+       "text": "Mia repeats something that Gizelle never said, and it takes them until dinner to find out."
+      },
+      {
+       "e": 13,
+       "text": "Wendy takes everybody away for a weekend."
+      },
+      {
+       "e": 14,
+       "text": "Gizelle and Robyn get there late, and find that there's no bed for them."
+      }
+     ],
+     "turn": 7,
+     "end": "They're gone by morning. By Season 10 they're giving a family day together, with ponies."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Mia"
+     ],
+     "title": "Don't play with your food",
+     "beats": [
+      {
+       "e": 11,
+       "text": "Mia gets Candiace's mother talking, on the set of Candiace's video."
+      },
+      {
+       "e": 13,
+       "text": "They have a food fight on a trip to the shore. It isn't playful."
+      },
+      {
+       "e": 15,
+       "text": "Out on the bay, they talk like adults."
+      },
+      {
+       "e": 21,
+       "text": "Mia hadn't expected much of Candiace's song, she tells Nicki Minaj. Then Nicki asks Candiace to sing."
+      }
+     ],
+     "turn": 13,
+     "end": "The room goes quiet."
+    }
+   ]
   },
   {
    "season": 7,
@@ -748,7 +1131,94 @@
      "url": "https://realityblurb.com/2023/01/20/photos-rhop-reunion-karen-huger-fight-seating-chart-set/",
      "by": "Reality Blurb"
     }
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "title": "What Gizelle said about Chris",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Gizelle says that Candiace's husband made her uncomfortable."
+      },
+      {
+       "e": 3,
+       "text": "Candiace is furious. Even Robyn isn't sure about Gizelle's timing."
+      },
+      {
+       "e": 6,
+       "text": "Gizelle says sorry, and it doesn't land."
+      },
+      {
+       "e": 19,
+       "text": "At the reunion, she goes through it all, one thing at a time."
+      },
+      {
+       "e": 20,
+       "text": "Then Chris comes out to face her."
+      }
+     ],
+     "turn": 2,
+     "end": "They never get past it."
+    },
+    {
+     "who": [
+      "Mia",
+      "Wendy"
+     ],
+     "title": "Dinner in Miami",
+     "beats": [
+      {
+       "e": 7,
+       "text": "They argue over dinner about Peter Thomas from Atlanta. It turns into a tussle. It was meant to be Karen's birthday."
+      },
+      {
+       "e": 8,
+       "text": "Candiace finds Wendy on her own, and takes her off to meet Trina."
+      },
+      {
+       "e": 15,
+       "text": "Mia has fallen out with her own best friend, so she tries with Wendy."
+      },
+      {
+       "e": 19,
+       "text": "At the reunion, Wendy says what she'd call that dinner."
+      }
+     ],
+     "turn": 7,
+     "end": "There's a moment between the two of them in Mexico, too. Ashley can't wait to tell everybody."
+    },
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "title": "Karen feels ill",
+     "beats": [
+      {
+       "e": 4,
+       "text": "Karen sees Charrisse, and suddenly feels ill."
+      },
+      {
+       "e": 14,
+       "text": "She explains why they stopped being friends. Few people buy it."
+      },
+      {
+       "e": 16,
+       "text": "Charrisse has a story about Karen."
+      },
+      {
+       "e": 17,
+       "text": "They finally have it out, at a party for Candiace's video."
+      }
+     ],
+     "turn": 17,
+     "end": "The next season, Charrisse gives Karen an airplane bottle of Fireball."
+    }
+   ]
   },
   {
    "season": 8,
@@ -868,7 +1338,67 @@
     ],
     "walk": "Two guests had a fight at a fashion show, and Keiarna needed 12 stitches. Nneka and Wendy got off to a bad start and stayed there. Mia has a new boyfriend. Candiace thinks that Robyn has been going behind her back.",
     "look": "Candiace and Robyn. Robyn says when it ended."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "title": "People in common",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Nneka's new. She and Wendy turn out to know some of the same people."
+      },
+      {
+       "e": 3,
+       "text": "Nneka says something about Wendy's family."
+      },
+      {
+       "e": 4,
+       "text": "She asks Wendy about it directly, and Wendy is stunned."
+      },
+      {
+       "e": 13,
+       "text": "They sit down and try to make peace."
+      },
+      {
+       "e": 20,
+       "text": "They go through everything at the reunion."
+      }
+     ],
+     "turn": 3,
+     "end": "It's Nneka's only season."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Robyn"
+     ],
+     "title": "Are they still friends?",
+     "beats": [
+      {
+       "e": 1,
+       "text": "There are rumors about Juan again. Robyn stands by him."
+      },
+      {
+       "e": 10,
+       "text": "Candiace gives a brunch for Mother's Day. She and Robyn try to work out if they're still friends."
+      },
+      {
+       "e": 16,
+       "text": "Robyn went behind her back, says Candiace."
+      },
+      {
+       "e": 20,
+       "text": "At the reunion, Robyn says when it ended."
+      }
+     ],
+     "turn": 16,
+     "end": "They both leave after this season."
+    }
+   ]
   },
   {
    "season": 9,
@@ -984,7 +1514,59 @@
     ],
     "walk": "There was a birthday in Miami that Mia still has to explain. Three divorces are going on at once. Stacey has a boyfriend called TJ, and there are questions about him. And they all have something to say about Karen that they'd rather say to her.",
     "look": "Karen's chair, and who's angry about it."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Mia",
+      "Karen"
+     ],
+     "title": "She's known it for years",
+     "beats": [
+      {
+       "e": 1,
+       "text": "It's Karen's birthday. Karen and Gizelle bring up Mia's children, and Mia walks out."
+      },
+      {
+       "e": 4,
+       "text": "At the lake, Mia tells the table something that she's known about Karen for years."
+      },
+      {
+       "e": 15,
+       "text": "Mia's husband tells Ray something. Ray tells Karen, and Karen uses it."
+      },
+      {
+       "e": 18,
+       "text": "Karen isn't at the reunion. She sends a message."
+      }
+     ],
+     "turn": 4,
+     "end": "Neither is Mia, by the end of it. She gets up and leaves for good."
+    },
+    {
+     "who": [
+      "Stacey",
+      "Gizelle"
+     ],
+     "title": "It's a general consensus",
+     "beats": [
+      {
+       "e": 4,
+       "text": "They all think that Stacey's boring, Karen tells her. It's a general consensus."
+      },
+      {
+       "e": 13,
+       "text": "Gizelle's her roommate in Panama. Stacey keeps trying."
+      },
+      {
+       "e": 20,
+       "text": "Was Stacey's boyfriend paid to be there? She has another version."
+      }
+     ],
+     "turn": 13,
+     "end": "The next year, they check her stories one by one. She answers with one about them."
+    }
+   ]
   },
   {
    "season": 10,
@@ -1114,7 +1696,94 @@
     ],
     "walk": "Colorado was Angel's trip until Gizelle moved everybody to Aspen. Stacey has told too many stories. Monique has been back long enough to have a list. And none of them knows how much to ask Wendy.",
     "look": "Karen, sober, on that couch."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Stacey",
+      "Tia"
+     ],
+     "title": "Off the premises",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Tia joins, and Stacey still has some explaining to do."
+      },
+      {
+       "e": 8,
+       "text": "Stacey brings Thiemo to meet her."
+      },
+      {
+       "e": 10,
+       "text": "Stacey has a launch party for her gummies, and throws Tia out of it."
+      },
+      {
+       "e": 18,
+       "text": "At the reunion, Stacey answers for a season of stories."
+      }
+     ],
+     "turn": 10,
+     "end": "The next year, Tia has Gizelle to worry about."
+    },
+    {
+     "who": [
+      "Angel",
+      "Gizelle"
+     ],
+     "title": "No running water",
+     "beats": [
+      {
+       "e": 4,
+       "text": "In Nevis, Gizelle has questions for Angel."
+      },
+      {
+       "e": 13,
+       "text": "Angel is moving back to Colorado. She'd like everyone to come and visit."
+      },
+      {
+       "e": 14,
+       "text": "She has put them in a rental with no running water, and Gizelle has a twin bed. Gizelle takes over."
+      },
+      {
+       "e": 15,
+       "text": "Now they're in Aspen, with caviar and hot showers. Angel isn't sure that it's still her trip."
+      },
+      {
+       "e": 20,
+       "text": "At the reunion, they go back over Colorado."
+      }
+     ],
+     "turn": 14,
+     "end": "She did offer them fly fishing."
+    },
+    {
+     "who": [
+      "Angel",
+      "Monique"
+     ],
+     "title": "What Monique has been saying",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Someone's been leaking, and Monique gathers the group to work out who."
+      },
+      {
+       "e": 13,
+       "text": "Monique has receipts. They set Angel and Ashley against each other."
+      },
+      {
+       "e": 14,
+       "text": "There's no water, it's 90 degrees, and Angel hears what Monique has been saying about her marriage."
+      },
+      {
+       "e": 19,
+       "text": "Monique has a binder for the reunion again, more or less. This time it's on her phone."
+      }
+     ],
+     "turn": 14,
+     "end": "She's back for Season 11. Angel's address is Colorado."
+    }
+   ]
   },
   {
    "season": 11,
@@ -1206,7 +1875,51 @@
       "by": "The Baltimore Banner"
      }
     ]
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Karen",
+      "Wendy"
+     ],
+     "title": "She's brought her mother",
+     "beats": [
+      {
+       "e": 8,
+       "text": "Wendy has a surprise birthday, and it surprises everybody."
+      },
+      {
+       "e": 9,
+       "text": "Karen and Gizelle remember that party differently. Then somebody unexpected comes to a tea."
+      },
+      {
+       "e": 10,
+       "text": "It's Wendy's mother. She and Karen finally have it out."
+      }
+     ],
+     "turn": 10,
+     "end": "The season isn't finished yet, and neither are they."
+    },
+    {
+     "who": [
+      "Tia",
+      "Gizelle"
+     ],
+     "title": "Better friends",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Gizelle wants Tia's friendship back, and Robyn watches her work."
+      },
+      {
+       "e": 3,
+       "text": "Tia finds out what Gizelle has been saying."
+      }
+     ],
+     "turn": 3,
+     "end": "Tia's still inviting everybody to London."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -1235,7 +1948,39 @@
      "Gizelle's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "It's Karen's birthday dinner, and Gizelle's in the center of the booth. She doesn't move."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen kisses her hello and says nothing, which is worse."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "There's a framed list of etiquette rules. Gizelle has one of her own for every line."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Robyn still lives with her ex-husband."
+    }
+   ]
   },
   {
    "id": "rhop-s01e02",
@@ -1265,7 +2010,31 @@
     "text": "Ashley was 26 and Michael was 55. She wanted a baby, and it had to be a Gemini or a Leo.",
     "url": "https://www.realitytea.com/2016/01/25/real-housewives-potomac-recap-divas-queens-bubalas/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "cold",
+     "text": "Karen and Charrisse talk over Gizelle's reputation."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Meet Ashley, who's 26, and would like to be let in."
+    },
+    {
+     "who": [
+      "Katie"
+     ],
+     "mood": "crown",
+     "text": "Katie plans a naming ceremony for her twins."
+    }
+   ]
   },
   {
    "id": "rhop-s01e03",
@@ -1291,7 +2060,23 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2016/02/01/real-housewives-potomac-recap-little-whiskey-can/"
+   "recap": "https://www.realitytea.com/2016/02/01/real-housewives-potomac-recap-little-whiskey-can/",
+   "beats": [
+    {
+     "who": [
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Katie raises money for charity, and gets questions about marriage instead."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley tries to win everyone over with whiskey. It isn't a whiskey crowd."
+    }
+   ]
   },
   {
    "id": "rhop-s01e04",
@@ -1310,7 +2095,31 @@
      "Fly a plane"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "tears",
+     "text": "Charrisse tells her friends what her 18-year marriage is really like."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Ashley spreads something about Robyn that she found on Google."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen takes a flying lesson."
+    }
+   ]
   },
   {
    "id": "rhop-s01e05",
@@ -1330,7 +2139,25 @@
      "In a ballroom"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Karen puts them all on a yacht, to show Ashley how hosting is done."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Charrisse"
+     ],
+     "mood": "talk",
+     "text": "Robyn learns that Charrisse's marriage may be past saving."
+    }
+   ]
   },
   {
    "id": "rhop-s01e06",
@@ -1352,7 +2179,31 @@
     ],
     "c": 1
    },
-   "drama": "Ashley has put them all up at the beach, and not everybody's happy with the rooms. At dinner Charrisse asks each of them to say something nice about the others. Gizelle tells Katie that she enjoys her, even if she's a bit ditzy. Then Charrisse asks for stories that show who they really are, and gets asked about her marriage. She cries: Eddie's a good father, and he isn't there. Karen says that her mother has dementia. It's Robyn's turn, and she can't get the words out. A friend of Juan's had been taking their money."
+   "drama": "Ashley has put them all up at the beach, and not everybody's happy with the rooms. At dinner Charrisse asks each of them to say something nice about the others. Gizelle tells Katie that she enjoys her, even if she's a bit ditzy. Then Charrisse asks for stories that show who they really are, and gets asked about her marriage. She cries: Eddie's a good father, and he isn't there. Karen says that her mother has dementia. It's Robyn's turn, and she can't get the words out. A friend of Juan's had been taking their money.",
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley has asked everyone to the beach. A few want to leave before they've unpacked."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Katie"
+     ],
+     "mood": "laugh",
+     "text": "Say something nice, asks Charrisse. Gizelle enjoys Katie, even if she's a bit ditzy."
+    },
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "tears",
+     "text": "Charrisse is asked about her marriage, and cries."
+    }
+   ]
   },
   {
    "id": "rhop-s01e07",
@@ -1374,7 +2225,33 @@
     "c": 0
    },
    "drama": "They all go to a drag show, and they get teased from the stage. Then a man comes through the crowd. It's Michael, who's come to surprise his wife. Karen won't sleep in a house with a man in it. Ashley says that it's his house, and that they're leaving in the morning. The others ride home without her, and wait on the sofas. Karen's had enough of manners for one night. Gizelle thanks Michael for her small room, where it was 102 degrees.",
-   "recap": "https://www.realitytea.com/2016/03/14/real-housewives-potomac-recap-reading-fundamental/"
+   "recap": "https://www.realitytea.com/2016/03/14/real-housewives-potomac-recap-reading-fundamental/",
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Katie"
+     ],
+     "mood": "laugh",
+     "text": "The others teach Katie to read Gizelle right back."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Ashley's husband turns up on the girls' trip. Karen won't sleep in a house with a man in it."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Karen's had enough of manners for one night."
+    }
+   ]
   },
   {
    "id": "rhop-s01e08",
@@ -1400,7 +2277,32 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2016/03/21/real-housewives-potomac-recap-shades-shade/"
+   "recap": "https://www.realitytea.com/2016/03/21/real-housewives-potomac-recap-shades-shade/",
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Gizelle tests her makeup line, and Katie blows it off."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "peace",
+     "text": "Robyn and Juan revisit old times."
+    },
+    {
+     "who": [
+      "Karen",
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Karen has a charity event, and Ashley has to earn her way in."
+    }
+   ]
   },
   {
    "id": "rhop-s01e09",
@@ -1434,7 +2336,39 @@
     "url": "https://www.realitytea.com/2016/03/28/real-housewives-potomac-recap-fifty-sense/",
     "by": "Reality Tea"
    },
-   "drama": "Robyn and Gizelle see Michael grab Andrew on the dance floor, and they call Ashley over. She says that it's just Michael being fun. Then Robyn wonders if he thinks it's all right because he's white, and Katie, who's biracial, is furious about that. She gets on to what Robyn looks like and who her ancestors were, and it's painful to watch. Ashley asks Michael. He says that it didn't happen, and then that he may have patted him. The party goes on."
+   "drama": "Robyn and Gizelle see Michael grab Andrew on the dance floor, and they call Ashley over. She says that it's just Michael being fun. Then Robyn wonders if he thinks it's all right because he's white, and Katie, who's biracial, is furious about that. She gets on to what Robyn looks like and who her ancestors were, and it's painful to watch. Ashley asks Michael. He says that it didn't happen, and then that he may have patted him. The party goes on.",
+   "beats": [
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "crown",
+     "text": "Charrisse turns 50 with a big party. The husband who's paying may not come."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Robyn and Gizelle see Michael grab somebody on the dance floor. It's just him being fun, says Ashley."
+    },
+    {
+     "who": [
+      "Katie",
+      "Robyn"
+     ],
+     "mood": "fight",
+     "text": "Robyn says something about race, and Katie is furious."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$80,000",
+    "text": "The budget for Charrisse's 50th.",
+    "url": "https://www.realitytea.com/2016/03/28/real-housewives-potomac-recap-fifty-sense/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhop-s01e10",
@@ -1464,6 +2398,29 @@
      "url": "https://www.realitytea.com/2016/04/04/real-housewives-potomac-finale-recap-rules-enragement/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Katie's boyfriend plans a week in Scotland, without Katie."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley wants a baby sooner than Michael does."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Gizelle calls a \"come to Jesus\" lunch, and it ends in more shouting."
+    }
    ]
   },
   {
@@ -1483,7 +2440,23 @@
      "Queen of Maryland"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen defends her title, from every side of the couch."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Robyn admits how she feels about Juan."
+    }
+   ]
   },
   {
    "id": "rhop-s01e12",
@@ -1509,7 +2482,31 @@
      "The Grand Duke"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Michael answers for the beach and the dance floor."
+    },
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "tears",
+     "text": "Charrisse says how close her marriage is to over."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Gizelle and Katie trade accusations."
+    }
+   ]
   },
   {
    "id": "rhop-s02e01",
@@ -1533,7 +2530,31 @@
     "url": "https://www.realitytea.com/2017/04/03/real-housewives-potomac-season-2-premiere-recap-humping-cause/",
     "by": "Reality Tea"
    },
-   "drama": "Charrisse is getting divorced, and she has a new self called Sha Sha, who's written a rap. She performs it for her daughter, on a hoverboard, in the kitchen. It's about Gizelle, who's also had a letter from her lawyer. Karen and Ray look at a smaller house, and it doesn't have a circular driveway, so that's that. And Ashley would like a baby. Michael points at the restaurant, and at how much it's costing him, and says not yet."
+   "drama": "Charrisse is getting divorced, and she has a new self called Sha Sha, who's written a rap. She performs it for her daughter, on a hoverboard, in the kitchen. It's about Gizelle, who's also had a letter from her lawyer. Karen and Ray look at a smaller house, and it doesn't have a circular driveway, so that's that. And Ashley would like a baby. Michael points at the restaurant, and at how much it's costing him, and says not yet.",
+   "beats": [
+    {
+     "who": [
+      "Charrisse",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle has said that Charrisse is cheating. Charrisse would like a word."
+    },
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "Charrisse has a new self called Sha Sha, who raps, on a hoverboard, in the kitchen."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen looks at a smaller house. It hasn't got a circular driveway, so that's that."
+    }
+   ]
   },
   {
    "id": "rhop-s02e02",
@@ -1559,7 +2580,24 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/"
+   "recap": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen gives a proper high tea, so that everyone will behave."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Gizelle meets Monique, and the behaving ends there."
+    }
+   ]
   },
   {
    "id": "rhop-s02e03",
@@ -1591,6 +2629,29 @@
      "The Preakness"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "It's hats on for the Preakness."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "crown",
+     "text": "Monique's husband goes into a Hall of Fame."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$92,000",
+    "text": "The budget for Charrisse's champagne room. She drew the plan herself.",
+    "url": "https://www.realitytea.com/2017/04/17/real-housewives-potomac-season-2-episode-3-recap-horses-heifers/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1617,7 +2678,24 @@
      "Her mother"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle's mother joins her on a date."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Monique tells Gizelle that the hazing is over."
+    }
+   ]
   },
   {
    "id": "rhop-s02e05",
@@ -1641,7 +2719,32 @@
     ],
     "c": 2
    },
-   "drama": "It's game night at Monique's, with barbecue and spades. Ashley comes in to ask Gizelle about a rumor to do with Juan, and Monique walks out so that she won't have to hear gossip. A friend runs after her to tell her what they're saying. She goes back in and asks Gizelle what her problem is. Gizelle stays very calm, and she's asked to leave, and picks up her bag. Then Charrisse arrives in tears, and the others go to her. She asks why Gizelle was thrown out. Monique hears her name and heads for the driveway."
+   "drama": "It's game night at Monique's, with barbecue and spades. Ashley comes in to ask Gizelle about a rumor to do with Juan, and Monique walks out so that she won't have to hear gossip. A friend runs after her to tell her what they're saying. She goes back in and asks Gizelle what her problem is. Gizelle stays very calm, and she's asked to leave, and picks up her bag. Then Charrisse arrives in tears, and the others go to her. She asks why Gizelle was thrown out. Monique hears her name and heads for the driveway.",
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "At Monique's game night, Ashley brings up a rumor about Juan."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Monique asks Gizelle to leave. Gizelle stays very calm, and picks up her bag."
+    },
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "tears",
+     "text": "Charrisse arrives in tears."
+    }
+   ]
   },
   {
    "id": "rhop-s02e06",
@@ -1662,7 +2765,31 @@
      "Robyn and Juan"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "crown",
+     "text": "Monique buys a $4.7 million house in the middle of Potomac."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen is struggling to sell hers."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Charrisse sit Robyn down for a \"Juantervention.\""
+    }
+   ]
   },
   {
    "id": "rhop-s02e07",
@@ -1683,7 +2810,24 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2017/05/22/real-housewives-potomac-season-2-episode-7-fingers-faces-frost/"
+   "recap": "https://www.realitytea.com/2017/05/22/real-housewives-potomac-season-2-episode-7-fingers-faces-frost/",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen tells the others her most guarded secret."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Gizelle and Robyn drop in at Ashley's restaurant. It isn't for the food."
+    }
+   ]
   },
   {
    "id": "rhop-s02e08",
@@ -1704,7 +2848,23 @@
      "A new menu"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley unveils a new menu, and Michael tries to stop it."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen puts a golf club in everybody's hand, and hopes for peace."
+    }
+   ]
   },
   {
    "id": "rhop-s02e09",
@@ -1727,6 +2887,33 @@
      "Bermuda"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle isn't invited to Monique's lake house."
+    },
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "cold",
+     "text": "Karen plans a trip to Bermuda, and drops Charrisse as co-host."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Monique's lake house",
+    "big": "26",
+    "unit": "acres",
+    "text": "It's one of the family's five homes. There's a petting zoo at the party.",
+    "url": "https://www.realitytea.com/2017/06/05/real-housewives-potomac-season-2-episode-9-recap-pool-party-like-1999/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1758,6 +2945,23 @@
     {
      "who": "Gizelle Bryant",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-2/blogs/gizelle-bryant/gizelle-if-it-were-not-for-sailing"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "Two women in Bermuda each think that they're the hostess."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen takes some of the group sailing, and leaves out the rest."
     }
    ]
   },
@@ -1795,7 +2999,32 @@
     ],
     "c": 0
    },
-   "drama": "Charrisse has turned part of her house into a champagne room, and there's a ribbon with giant gold scissors. It's lovely, and nobody's talking about it. Gizelle has found out that Karen moved house as soon as they were back from Bermuda. Karen says that it's in Great Falls, that she isn't renting it, and that she's test-driving it. Ashley tells her that she can't be the Grande Dame of Potomac if she doesn't live there. Karen calls her an idiot."
+   "drama": "Charrisse has turned part of her house into a champagne room, and there's a ribbon with giant gold scissors. It's lovely, and nobody's talking about it. Gizelle has found out that Karen moved house as soon as they were back from Bermuda. Karen says that it's in Great Falls, that she isn't renting it, and that she's test-driving it. Ashley tells her that she can't be the Grande Dame of Potomac if she doesn't live there. Karen calls her an idiot.",
+   "beats": [
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "crown",
+     "text": "Charrisse cuts the ribbon on her champagne room. Nobody's talking about it."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen has moved, Gizelle finds out. The new house isn't in Potomac."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Can she be the Grande Dame of Potomac if she doesn't live there, asks Ashley?"
+    }
+   ]
   },
   {
    "id": "rhop-s02e12",
@@ -1825,7 +3054,30 @@
     "text": "The champagne room at Charrisse's house cost more than $80,000. Karen's new rental has 14,000 square feet and nine bedrooms.",
     "url": "https://www.realitytea.com/2017/07/03/real-housewives-potomac-season-2-finale-long-grand-dame/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen shows off her new home, wherever it is."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Robyn finally asks Juan what they are to each other."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle knows that she has to end things with Kevin."
+    }
+   ]
   },
   {
    "id": "rhop-s02e13",
@@ -1848,7 +3100,24 @@
     "text": "Ray's nickname, the Black Bill Gates, came from a hair salon.",
     "url": "https://www.realitytea.com/2017/07/10/real-housewives-potomac-season-2-reunion-part-1-rapping-rehashing/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Who's the Grande Dame now?"
+    },
+    {
+     "who": [
+      "Charrisse",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Charrisse says something about Gizelle's first marriage that stops the room."
+    }
+   ]
   },
   {
    "id": "rhop-s02e14",
@@ -1867,7 +3136,30 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2017/07/17/real-housewives-of-potomac-season-2-reunion-part-2-nots/"
+   "recap": "https://www.realitytea.com/2017/07/17/real-housewives-of-potomac-season-2-reunion-part-2-nots/",
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Juan talks about Robyn."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "laugh",
+     "text": "Monique raps for the reunion."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley shares news about her marriage."
+    }
+   ]
   },
   {
    "id": "rhop-s03e01",
@@ -1893,7 +3185,31 @@
     ],
     "c": 0
    },
-   "drama": "Karen's taking Robyn to lunch, to thank her for picking up the phone when the news about the taxes came out. Juan has told Robyn to leave it alone. She asks Karen to admit that she knew. Everybody thinks so, she says. Karen would like to know who everybody is. \"Betrayed!\" she shouts. Robyn says that it's all over the blogs, and Karen asks her what a blog is. It was in the Post, too, and she's quite proud of that. Robyn tells her to go home to Virginia. Karen tells her to go home alone."
+   "drama": "Karen's taking Robyn to lunch, to thank her for picking up the phone when the news about the taxes came out. Juan has told Robyn to leave it alone. She asks Karen to admit that she knew. Everybody thinks so, she says. Karen would like to know who everybody is. \"Betrayed!\" she shouts. Robyn says that it's all over the blogs, and Karen asks her what a blog is. It was in the Post, too, and she's quite proud of that. Robyn tells her to go home to Virginia. Karen tells her to go home alone.",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "The paper says that Karen's husband owes a very large tax bill. All of Potomac reads it."
+    },
+    {
+     "who": [
+      "Karen",
+      "Robyn"
+     ],
+     "mood": "fight",
+     "text": "Karen takes Robyn to lunch, to thank her. It ends with a shout of \"Betrayed!\""
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "It's all over the blogs, says Robyn. Karen asks her what a blog is."
+    }
+   ]
   },
   {
    "id": "rhop-s03e02",
@@ -1936,6 +3252,38 @@
      "who": "Ashley Darby",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/ashley-darby/ashley-darby-karens-riches-are-as-fake-as"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen holds a press conference about herself, for four people. There's no food."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle comes in a T-shirt that says #freeuncleben."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Karen hands out printed copies of Gizelle's tweets."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Meet Candiace, a former Miss United States."
+    }
    ]
   },
   {
@@ -1965,6 +3313,22 @@
      "who": "Karen Huger",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/karen-huger/karen-they-fell-into-the-hole-they-dug-for"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle turns to leave, and the back of her T-shirt does the talking."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Michael pushes Ashley to stop paying her mother's bills."
+    }
    ]
   },
   {
@@ -1991,7 +3355,31 @@
      "Her time as a First Lady of a church"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle starts a novel, based a little too closely on her life."
+    },
+    {
+     "who": [
+      "Monique",
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Monique and Robyn talk it out."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley is told to choose between her husband and her mother."
+    }
+   ]
   },
   {
    "id": "rhop-s03e05",
@@ -2010,7 +3398,23 @@
      "Bubble soccer"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "Candiace puts everyone inside giant bubbles, for soccer."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "The questions about her money are less playful."
+    }
+   ]
   },
   {
    "id": "rhop-s03e06",
@@ -2042,7 +3446,23 @@
      "She has a car accident"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Monique has a car accident, after too many busy days."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "In the mountains, two of the women test Candiace. She tests back."
+    }
+   ]
   },
   {
    "id": "rhop-s03e07",
@@ -2074,7 +3494,24 @@
      "Watch a film"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Karen has some champagne, and starts in on Robyn."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "There's a climbing course, 60 feet up. Karen quits. She's an indoor girl."
+    }
+   ]
   },
   {
    "id": "rhop-s03e08",
@@ -2102,7 +3539,31 @@
      "A wig line"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle hasn't heard from Sherman in days."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen gives a party for her perfume."
+    },
+    {
+     "who": [
+      "Monique",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Monique asks Ashley about a rumor."
+    }
+   ]
   },
   {
    "id": "rhop-s03e09",
@@ -2121,7 +3582,30 @@
      "Katrina"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Candiace tells her mother the full story of Chris's family."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "peace",
+     "text": "Monique collects donations after the hurricane."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "A medium visits Robyn and Juan."
+    }
+   ]
   },
   {
    "id": "rhop-s03e10",
@@ -2144,6 +3628,30 @@
      "Two weddings"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Monique has a gala and Robyn has an event, on the same day."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley and Michael look at their prenup again."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$1,400",
+    "text": "Gizelle's facial. It uses her own blood.",
+    "url": "https://www.realitytea.com/2018/06/04/the-real-housewives-of-potomac-recap-barefoot-in-the-park/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2173,6 +3681,31 @@
      "who": "Candiace Dillard",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/candiace-dillard/candiace-on-shermans-ex-this-is-tew"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Monique has a spare gala ticket. She gives it to Sherman's ex-wife."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Robyn wants to know why Karen skipped her event."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "Candiace wants a wedding for more than 405 people."
+    }
    ]
   },
   {
@@ -2199,7 +3732,24 @@
      "In public"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn",
+      "Karen"
+     ],
+     "mood": "fight",
+     "text": "Robyn calls out Karen in front of a crowd."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley learns why Michael isn't rushing to have a baby."
+    }
+   ]
   },
   {
    "id": "rhop-s03e13",
@@ -2218,7 +3768,24 @@
      "A magician"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Karen and Gizelle's lunch is interrupted by a mime."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Candiace and Chris sign a prenup."
+    }
+   ]
   },
   {
    "id": "rhop-s03e14",
@@ -2243,7 +3810,25 @@
      "A dinner bill"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "On the French Riviera, Gizelle and Robyn fight over rooms."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Karen and Gizelle argue about business, until somebody brings up Karen's marriage."
+    }
+   ]
   },
   {
    "id": "rhop-s03e15",
@@ -2271,7 +3856,31 @@
      "She has a new tattoo"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen isn't wearing her wedding ring, and everyone notices."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "tears",
+     "text": "Candiace feels like an outsider."
+    },
+    {
+     "who": [
+      "Monique",
+      "Charrisse"
+     ],
+     "mood": "cold",
+     "text": "Monique and Charrisse hit a wall."
+    }
+   ]
   },
   {
    "id": "rhop-s03e16",
@@ -2299,7 +3908,25 @@
      "Monique's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Monique has a burlesque birthday, with Candiace on vocals."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Karen"
+     ],
+     "mood": "fight",
+     "text": "Ashley and Karen go at it."
+    }
+   ]
   },
   {
    "id": "rhop-s03e17",
@@ -2335,6 +3962,38 @@
     {
      "who": "Ashley Darby",
      "url": "https://www.bravotv.com/the-real-housewives-of-potomac/season-3/blogs/ashley-darby/ashley-darby-on-karen-huger-jealousy-is"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Does Karen really live where she says she does? She won't settle it."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle, Robyn and Ashley put on disguises, and drive over with a pizza."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen's setting her table at the time, linen napkins and all."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "The pizza doesn't get them the truth."
     }
    ]
   },
@@ -2373,6 +4032,29 @@
      "url": "https://www.realitytea.com/2018/08/06/real-housewives-of-potomac-finale-recap-mind-your-business/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen hears about the pizza."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley gives Michael an ultimatum about a baby."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "peace",
+     "text": "A new member of the family comes to Robyn's son's birthday."
+    }
    ]
   },
   {
@@ -2392,7 +4074,25 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2018/08/13/the-real-housewives-of-potomac-reunion-part-1-recap-faux-friends-and-schadenfreude/"
+   "recap": "https://www.realitytea.com/2018/08/13/the-real-housewives-of-potomac-reunion-part-1-recap-faux-friends-and-schadenfreude/",
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "Karen is grieving. Gizelle, of all people, is the one who comforts her."
+    },
+    {
+     "who": [
+      "Monique",
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Monique and Robyn get to the bottom of things."
+    }
+   ]
   },
   {
    "id": "rhop-s03e20",
@@ -2411,7 +4111,31 @@
      "Ashley"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Ray answers the rumors."
+    },
+    {
+     "who": [
+      "Karen",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Karen takes on Michael."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley's news has everyone in tears."
+    }
+   ]
   },
   {
    "id": "rhop-s04e01",
@@ -2440,7 +4164,39 @@
     ],
     "c": 0
    },
-   "drama": "Candiace would like her brother at her wedding, and her mother wouldn't. Her mother's also paying for it. Karen comes over, and they have a good laugh about the tree that Ashley gave Candiace last year, which is dead, and Candiace can't work the blender. Then she's crying, and Karen's kind about it. So Candiace goes to see her mother and asks. It goes the way that she was afraid it would, and for once she shouts back."
+   "drama": "Candiace would like her brother at her wedding, and her mother wouldn't. Her mother's also paying for it. Karen comes over, and they have a good laugh about the tree that Ashley gave Candiace last year, which is dead, and Candiace can't work the blender. Then she's crying, and Karen's kind about it. So Candiace goes to see her mother and asks. It goes the way that she was afraid it would, and for once she shouts back.",
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle has baked cookies for Karen. Karen's answer is a closed door."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace's wedding is days away. She'd like her brother there, and her mother wouldn't."
+    },
+    {
+     "who": [
+      "Karen",
+      "Candiace"
+     ],
+     "mood": "peace",
+     "text": "Candiace is crying, and Karen's kind about it."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "fight",
+     "text": "It goes the way that she was afraid it would. For once she shouts back."
+    }
+   ]
   },
   {
    "id": "rhop-s04e02",
@@ -2467,7 +4223,32 @@
     ],
     "c": 0
    },
-   "drama": "Candiace is getting married, and most of the guests aren't speaking. Ashley tries to talk to Karen and Monique, and they won't. But it's a wedding. Monique says sorry to Gizelle, and Gizelle takes it. Gizelle has baked cookies for Karen, who walks past her, and by the end of the night she goes up to Karen and says that she'd like her friend back. Candiace sings to Chris. Her brother, who had been the whole argument, sits quietly all night. Right at the end he says something."
+   "drama": "Candiace is getting married, and most of the guests aren't speaking. Ashley tries to talk to Karen and Monique, and they won't. But it's a wedding. Monique says sorry to Gizelle, and Gizelle takes it. Gizelle has baked cookies for Karen, who walks past her, and by the end of the night she goes up to Karen and says that she'd like her friend back. Candiace sings to Chris. Her brother, who had been the whole argument, sits quietly all night. Right at the end he says something.",
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace marries Chris, and sings to him."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "Monique says sorry to Gizelle, and Gizelle takes it."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Gizelle would like her friend back, she tells Karen."
+    }
+   ]
   },
   {
    "id": "rhop-s04e03",
@@ -2493,7 +4274,31 @@
      "Sage"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Karen try some sage."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Candiace has doubts about how much she's drinking."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Michael says something with his microphone on."
+    }
+   ]
   },
   {
    "id": "rhop-s04e04",
@@ -2514,7 +4319,23 @@
      "Monique"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Robyn nearly misses the plane to New Orleans."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen leaves dinner early."
+    }
+   ]
   },
   {
    "id": "rhop-s04e05",
@@ -2535,7 +4356,31 @@
      "Karen's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "tears",
+     "text": "They visit the plantation where Gizelle's ancestors were enslaved."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "Karen is grieving, and finds it hard."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "That night, Candiace has questions for Ashley."
+    }
+   ]
   },
   {
    "id": "rhop-s04e06",
@@ -2567,7 +4412,23 @@
     "text": "The dinner in New Orleans had a guest that nobody could shade: the city's first female mayor.",
     "url": "https://www.realitytea.com/2019/06/10/real-housewives-of-potomac-recap-boundaries-bayous-and-beignets/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen has had enough of being the target."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "Gizelle's father turns 80."
+    }
+   ]
   },
   {
    "id": "rhop-s04e07",
@@ -2586,7 +4447,32 @@
      "Her birthday"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "peace",
+     "text": "Monique is having another baby."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Candiace passes on something that Monique said about Katie."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Ashley and Karen share a quiet moment, in an unusual place."
+    }
+   ]
   },
   {
    "id": "rhop-s04e08",
@@ -2613,7 +4499,33 @@
      "A butter knife"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "At Candiace's dinner, the talk turns to Ashley's marriage."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Ashley says something about Candiace's mother."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "fight",
+     "text": "Candiace jumps up, shouting, with a knife from the table. It's a butter knife."
+    }
+   ]
   },
   {
    "id": "rhop-s04e09",
@@ -2639,7 +4551,30 @@
      "At Oz"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn tells everyone what she says that Michael said."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Candiace and her mother go to therapy together."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Ashley performs at Pride."
+    }
+   ]
   },
   {
    "id": "rhop-s04e10",
@@ -2667,7 +4602,23 @@
      "A hoedown"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Katie"
+     ],
+     "mood": "laugh",
+     "text": "Katie throws a hoedown."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "The news breaks that Michael is facing charges, and nobody's thinking about the party."
+    }
+   ]
   },
   {
    "id": "rhop-s04e11",
@@ -2693,7 +4644,23 @@
      "Her music"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley goes to therapy, and finds that old wounds still hurt."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace's mother runs out of patience with her."
+    }
+   ]
   },
   {
    "id": "rhop-s04e12",
@@ -2712,7 +4679,30 @@
      "Macy Gray"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "Karen and her daughter record a song for Karen's late parents, with Macy Gray."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "The charges against Michael are dropped."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Robyn gives Juan a haunted birthday."
+    }
+   ]
   },
   {
    "id": "rhop-s04e13",
@@ -2731,7 +4721,23 @@
      "Her godmother"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley decides to go and find her father's side of the family."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Monique is close to her due date, and Chris isn't helping enough."
+    }
+   ]
   },
   {
    "id": "rhop-s04e14",
@@ -2757,7 +4763,24 @@
      "A new job"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley reaches a relative, and it doesn't go how she hoped."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Robyn shows off a finished house. She isn't pleased with how Gizelle behaves in it."
+    }
+   ]
   },
   {
    "id": "rhop-s04e15",
@@ -2778,7 +4801,32 @@
      "A hotel lobby"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Robyn is late again, and this time it costs her."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Karen and Gizelle face off in a hotel lobby in the Cayman Islands."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Ashley has something to say to Katie."
+    }
+   ]
   },
   {
    "id": "rhop-s04e16",
@@ -2799,7 +4847,25 @@
      "Over yoga"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "mood": "peace",
+     "text": "Ashley and Candiace make up over yoga."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "You let me down, Robyn tells Gizelle."
+    }
+   ]
   },
   {
    "id": "rhop-s04e17",
@@ -2820,7 +4886,31 @@
      "Robyn"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Katie"
+     ],
+     "mood": "cold",
+     "text": "Everyone looks for Katie. Her room is empty."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen teaches the group a technique of her own."
+    },
+    {
+     "who": [
+      "Karen",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Then she and Ashley fall out."
+    }
+   ]
   },
   {
    "id": "rhop-s04e18",
@@ -2840,7 +4930,39 @@
     ],
     "c": 1
    },
-   "drama": "Karen won't say which shop is going to sell her perfume, and Gizelle can't stop asking. It's Bloomingdale's. Monique has her baby, a boy, and so does Ashley. Candiace and Chris are paying the mortgage on their own, and she isn't speaking to her mother. Robyn sells the house that she's been fixing up since anybody can remember, for a good profit. Gizelle's in hers. It's the first time in a while that they've all got something to be pleased about."
+   "drama": "Karen won't say which shop is going to sell her perfume, and Gizelle can't stop asking. It's Bloomingdale's. Monique has her baby, a boy, and so does Ashley. Candiace and Chris are paying the mortgage on their own, and she isn't speaking to her mother. Robyn sells the house that she's been fixing up since anybody can remember, for a good profit. Gizelle's in hers. It's the first time in a while that they've all got something to be pleased about.",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen finally has a perfume, and a party to prove it."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Which shop is going to sell it? Gizelle can't stop asking."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "crown",
+     "text": "Robyn sells the house that she's been fixing up since anybody can remember."
+    },
+    {
+     "who": [
+      "Monique",
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Monique has a baby boy, and so does Ashley."
+    }
+   ]
   },
   {
    "id": "rhop-s04e19",
@@ -2866,7 +4988,23 @@
      "A Bible"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "Candiace's mother is on the couch, with her purse beside her."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "Gizelle has news about her love life."
+    }
+   ]
   },
   {
    "id": "rhop-s04e20",
@@ -2885,7 +5023,24 @@
      "Monique and Candiace"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "tears",
+     "text": "Monique and Candiace talk about how a friendship ended."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn says out loud who Michael was talking about that night."
+    }
+   ]
   },
   {
    "id": "rhop-s04e21",
@@ -2904,7 +5059,23 @@
      "Two"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "The husbands join them, for a long, tense last hour."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley's marriage is on the table, all of it."
+    }
+   ]
   },
   {
    "id": "rhop-s05e01",
@@ -2936,7 +5107,30 @@
     "text": "The party they were pricing up came to nearly $22,000 for the room.",
     "url": "https://www.realitytea.com/2020/08/03/real-housewives-of-potomac-season-5-premiere-recap/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle is back with Jamal, her ex-husband. He's a pastor."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Ashley is a new mom."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace's anniversary party stops short."
+    }
+   ]
   },
   {
    "id": "rhop-s05e02",
@@ -2955,7 +5149,24 @@
      "I'm sorry"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "Ray can't bring himself to say \"I love you\" to Karen."
+    },
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Monique hears who Candiace has been talking to."
+    }
+   ]
   },
   {
    "id": "rhop-s05e03",
@@ -2981,7 +5192,31 @@
      "Dean"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Ashley's baby meets the group."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "There's an unexpected guest, and Monique leaves."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Meet Wendy. She notices Karen's cold shoulder."
+    }
+   ]
   },
   {
    "id": "rhop-s05e04",
@@ -3002,7 +5237,31 @@
      "Karen"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen gives a housewarming party."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Candiace and Ashley end a year of fighting."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Gizelle's daughters want to know what's going on with their father."
+    }
+   ]
   },
   {
    "id": "rhop-s05e05",
@@ -3021,7 +5280,24 @@
      "A parrot"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "laugh",
+     "text": "There's an extra guest at Monique's lake house. It's her parrot."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley has brought the baby. Wendy thinks that's a mistake, and says so."
+    }
+   ]
   },
   {
    "id": "rhop-s05e06",
@@ -3040,7 +5316,24 @@
      "A séance"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "They put on a pageant to pass the time."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace gets a text about somebody's husband."
+    }
+   ]
   },
   {
    "id": "rhop-s05e07",
@@ -3066,7 +5359,24 @@
      "Karen"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "She tells Ashley what it said about Michael."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "That's the end of the night by the fire."
+    }
+   ]
   },
   {
    "id": "rhop-s05e08",
@@ -3098,7 +5408,33 @@
      "Robyn's engagement"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Monique and Candiace were close friends. At Gizelle's wine tasting, they start to argue."
+    },
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "fight",
+     "text": "It turns physical."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "The group splits over it. The rest of the season is about this night."
+    }
+   ]
   },
   {
    "id": "rhop-s05e09",
@@ -3117,7 +5453,31 @@
      "A plane ticket"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "The women compare what they saw, and can't agree."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley asks Michael for a postnup."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "Ray says something that makes Karen cry."
+    }
+   ]
   },
   {
    "id": "rhop-s05e10",
@@ -3144,7 +5504,32 @@
     ],
     "c": 0
    },
-   "drama": "Karen has sat them all down to talk about the fight. Candiace is with her therapist, and Monique has come to explain herself. Gizelle says that she has an image to protect, that she won't be near Monique, and leaves. Monique's holding her baby. She says that people have talked wildly to her, and wonders if it's time for her to go. Robyn and Wendy listen, and say that they'd like to see it rather than hear it."
+   "drama": "Karen has sat them all down to talk about the fight. Candiace is with her therapist, and Monique has come to explain herself. Gizelle says that she has an image to protect, that she won't be near Monique, and leaves. Monique's holding her baby. She says that people have talked wildly to her, and wonders if it's time for her to go. Robyn and Wendy listen, and say that they'd like to see it rather than hear it.",
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Monique"
+     ],
+     "mood": "talk",
+     "text": "Karen sits them all down so that Monique can explain herself."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle has an image to protect, she says, and leaves."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Robyn and Wendy would like to see it, rather than hear it."
+    }
+   ]
   },
   {
    "id": "rhop-s05e11",
@@ -3172,7 +5557,24 @@
      "A courthouse"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "Karen takes them to the farm where she grew up, and the title comes off for a while."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn's tax trouble is in the news."
+    }
+   ]
   },
   {
    "id": "rhop-s05e12",
@@ -3198,7 +5600,24 @@
      "Her sister"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy invites Eddie's estranged parents to meet their granddaughter."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Candiace takes legal action against Monique."
+    }
+   ]
   },
   {
    "id": "rhop-s05e13",
@@ -3225,7 +5644,30 @@
      "Their blessing"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Hardly anyone comes for Monique's podcast."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "peace",
+     "text": "Juan asks Robyn's parents for their blessing, again."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Wendy hosts a night of wine and politics."
+    }
+   ]
   },
   {
    "id": "rhop-s05e14",
@@ -3244,7 +5686,24 @@
      "Candles"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Monique files a complaint of her own."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "crown",
+     "text": "Robyn holds a photo shoot for her hats."
+    }
+   ]
   },
   {
    "id": "rhop-s05e15",
@@ -3276,7 +5735,25 @@
      "Robyn's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "In Madeira, Karen asks if Gizelle and Jamal are real."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Robyn is Gizelle's best friend, and agrees with Karen."
+    }
+   ]
   },
   {
    "id": "rhop-s05e16",
@@ -3308,7 +5785,23 @@
      "Karen"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "A prank leaves Wendy screaming."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen says more about her marriage than anyone expected."
+    }
+   ]
   },
   {
    "id": "rhop-s05e17",
@@ -3327,7 +5820,31 @@
      "A statement for Monique"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Ashley has written a statement supporting Monique."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "She tells the group about it at a party with whips."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "tears",
+     "text": "Candiace is badly hurt by it."
+    }
+   ]
   },
   {
    "id": "rhop-s05e18",
@@ -3353,7 +5870,31 @@
      "A charity"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen launches a wig line."
+    },
+    {
+     "who": [
+      "Monique",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Monique and Candiace nearly run into each other at it."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "A family photo shoot goes wrong, over Jamal."
+    }
+   ]
   },
   {
    "id": "rhop-s05e19",
@@ -3380,7 +5921,32 @@
     ],
     "c": 1
    },
-   "drama": "Karen's launching her wigs, and she's asked Candiace to come early. If Candiace had, she'd have walked into Monique. She asks Karen about it and they start to argue. Then there's shouting somewhere else. Michael has gone up to Chris, and Chris has put out an arm to move him away. Michael says that he's going to jail. Juan gets pushed when they're pulled apart. Michael goes on shouting, at the producers now, and Ashley can't get him to stop."
+   "drama": "Karen's launching her wigs, and she's asked Candiace to come early. If Candiace had, she'd have walked into Monique. She asks Karen about it and they start to argue. Then there's shouting somewhere else. Michael has gone up to Chris, and Chris has put out an arm to move him away. Michael says that he's going to jail. Juan gets pushed when they're pulled apart. Michael goes on shouting, at the producers now, and Ashley can't get him to stop.",
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "crown",
+     "text": "Juan proposes to Robyn, at last."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Candiace asks Karen why she'd invited her and Monique to one party."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "mood": "fight",
+     "text": "Their husbands square off, and Juan gets pushed when they're pulled apart."
+    }
+   ]
   },
   {
    "id": "rhop-s05e20",
@@ -3400,7 +5966,31 @@
      "A parrot"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "laugh",
+     "text": "Monique has brought a binder, with a tab for everyone."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "She opens it at Jamal, and reads out what she says she knows about him."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen has said all year that it isn't real. Now she has company."
+    }
+   ]
   },
   {
    "id": "rhop-s05e21",
@@ -3426,7 +6016,23 @@
      "Ray"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle answers the binder."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley is asked about Michael and a hotel room."
+    }
+   ]
   },
   {
    "id": "rhop-s05e22",
@@ -3445,7 +6051,31 @@
      "Robyn's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "tears",
+     "text": "Candiace walks off, and comes back."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Monique's husband has words for Gizelle."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Candiace and Karen's friendship may not survive the night."
+    }
+   ]
   },
   {
    "id": "rhop-s06e01",
@@ -3477,7 +6107,31 @@
      "The Nude Interlude"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "crown",
+     "text": "Wendy's in full glow-up, and gives a party called the Nude Interlude."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "talk",
+     "text": "Meet Mia. She's new."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "It's the start of a very bad year between Karen and Gizelle."
+    }
+   ]
   },
   {
    "id": "rhop-s06e02",
@@ -3503,7 +6157,23 @@
      "The Peace Table"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen has a Love Lunch. It's meant to heal, and mostly it reveals."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Ashley's second baby is on the way."
+    }
+   ]
   },
   {
    "id": "rhop-s06e03",
@@ -3529,7 +6199,32 @@
      "Karen"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Gizelle gives Ashley a pamper party."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "talk",
+     "text": "Mia tells the group about her childhood."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Wendy asks Karen for business advice."
+    }
+   ]
   },
   {
    "id": "rhop-s06e04",
@@ -3555,7 +6250,24 @@
      "Ball gowns"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "At a pajama party, Mia gives Gizelle and Robyn an answer that they weren't hoping for."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace is recording."
+    }
+   ]
   },
   {
    "id": "rhop-s06e05",
@@ -3576,7 +6288,23 @@
      "Candles"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Ashley has another baby boy."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Wendy wants to sell candles. Eddie wants to see a plan."
+    }
+   ]
   },
   {
    "id": "rhop-s06e06",
@@ -3604,7 +6332,23 @@
      "Robyn's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace hosts a trip, for the first time."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Why has Wendy changed so much, they ask? She doesn't take it well."
+    }
+   ]
   },
   {
    "id": "rhop-s06e07",
@@ -3626,7 +6370,40 @@
     ],
     "c": 1
    },
-   "drama": "Ashley has driven to Virginia to tell Wendy about a rumor that's going round about Eddie. Wendy goes back into the house to tell everybody, and looks at Gizelle the whole time. Robyn wants to know what's happening, and Wendy tells her what she can do. She says that even God's ashamed of Gizelle. Then she starts on Gizelle's marriage. Ashley says goodnight: she has children to get back to. Candiace follows her into the kitchen to ask why she'd bring something from a blog, and Ashley says that Candiace is the one who talks to them."
+   "drama": "Ashley has driven to Virginia to tell Wendy about a rumor that's going round about Eddie. Wendy goes back into the house to tell everybody, and looks at Gizelle the whole time. Robyn wants to know what's happening, and Wendy tells her what she can do. She says that even God's ashamed of Gizelle. Then she starts on Gizelle's marriage. Ashley says goodnight: she has children to get back to. Candiace follows her into the kitchen to ask why she'd bring something from a blog, and Ashley says that Candiace is the one who talks to them.",
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Ashley has driven to Virginia to tell Wendy about a rumor to do with Eddie."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Wendy tells everybody, and looks at Gizelle the whole time."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Robyn"
+     ],
+     "mood": "fight",
+     "text": "Robyn asks what's happening, and gets some of it too."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley says goodnight. She has children to get back to."
+    }
+   ]
   },
   {
    "id": "rhop-s06e08",
@@ -3649,7 +6426,40 @@
     ],
     "c": 0
    },
-   "drama": "Mia tells Wendy that Gizelle called her a weak b*tch after she'd left the room. She didn't, and it'll take them until dinner to find that out. At the table Robyn asks if Wendy's going to ignore her too, or only Gizelle. Wendy says sorry. Robyn isn't sure that she means it. Then Wendy asks Gizelle about what Mia said, and Mia's in trouble. Wendy makes a speech about needing nothing from Gizelle, and Karen does the faces."
+   "drama": "Mia tells Wendy that Gizelle called her a weak b*tch after she'd left the room. She didn't, and it'll take them until dinner to find that out. At the table Robyn asks if Wendy's going to ignore her too, or only Gizelle. Wendy says sorry. Robyn isn't sure that she means it. Then Wendy asks Gizelle about what Mia said, and Mia's in trouble. Wendy makes a speech about needing nothing from Gizelle, and Karen does the faces.",
+   "beats": [
+    {
+     "who": [
+      "Mia",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Mia tells Wendy something that Gizelle said about her. Gizelle didn't say it."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Wendy says sorry to Robyn. Robyn isn't sure that she means it."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Wendy makes a speech about needing nothing from Gizelle."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen is sworn in as ambassador for Surry County."
+    }
+   ]
   },
   {
    "id": "rhop-s06e09",
@@ -3668,7 +6478,31 @@
      "A house"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy tells Eddie everything, and he gives his side."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "tears",
+     "text": "Gizelle and Robyn talk about being cheated on."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "talk",
+     "text": "Mia asks her mother about growing up in foster care."
+    }
+   ]
   },
   {
    "id": "rhop-s06e10",
@@ -3694,7 +6528,23 @@
      "Wendy"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "peace",
+     "text": "Mia holds a Goddess Picnic, hoping for harmony."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace learns what it's like when your husband is also your manager."
+    }
+   ]
   },
   {
    "id": "rhop-s06e11",
@@ -3724,7 +6574,24 @@
      "A commercial"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace shoots a music video."
+    },
+    {
+     "who": [
+      "Mia",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Mia gets Candiace's mother talking on set."
+    }
+   ]
   },
   {
    "id": "rhop-s06e12",
@@ -3750,7 +6617,25 @@
      "In Gizelle's driveway"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Karen's candles are ready before Wendy's."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Robyn launch a podcast, in a driveway."
+    }
+   ]
   },
   {
    "id": "rhop-s06e13",
@@ -3778,7 +6663,31 @@
      "Good Vibes Only"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy takes the couples to the shore."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Mia"
+     ],
+     "mood": "fight",
+     "text": "Candiace and Mia have a food fight, and it isn't playful."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "laugh",
+     "text": "Mia's husband is having a great time."
+    }
+   ]
   },
   {
    "id": "rhop-s06e14",
@@ -3806,7 +6715,32 @@
      "Karen and Ray"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Two late arrivals find that there's no bed for them."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "peace",
+     "text": "Candiace and Ashley start again, over dinner."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen has an odd moment with Mia's husband."
+    }
+   ]
   },
   {
    "id": "rhop-s06e15",
@@ -3834,7 +6768,25 @@
      "On a boat"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Gizelle and Robyn are gone by morning."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Mia"
+     ],
+     "mood": "talk",
+     "text": "Out on the bay, Candiace and Mia talk like adults."
+    }
+   ]
   },
   {
    "id": "rhop-s06e16",
@@ -3866,7 +6818,24 @@
      "A trial"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Mia"
+     ],
+     "mood": "fight",
+     "text": "There's a crab boil, and Ashley argues with Mia's husband."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen invites everyone to her vow renewal in a way only Karen would."
+    }
+   ]
   },
   {
    "id": "rhop-s06e17",
@@ -3890,7 +6859,31 @@
     "url": "https://www.realitytea.com/2021/11/01/real-housewives-of-potomac-season-6-finale-recap-the-whitest-of-privilege/",
     "by": "Reality Tea"
    },
-   "drama": "Karen and Ray are getting married again after 25 years, and Macy Gray's there to sing. Afterward there's Michael and Chris. Chris says that he'd let it all go. Michael would like an apology first. Candiace says that it's the whitest privilege that she's ever seen, and Michael says that he doesn't know what that means. The two men agree to leave each other's wives alone. Candiace isn't as pleased as you'd think. She'd have liked Chris to be angrier."
+   "drama": "Karen and Ray are getting married again after 25 years, and Macy Gray's there to sing. Afterward there's Michael and Chris. Chris says that he'd let it all go. Michael would like an apology first. Candiace says that it's the whitest privilege that she's ever seen, and Michael says that he doesn't know what that means. The two men agree to leave each other's wives alone. Candiace isn't as pleased as you'd think. She'd have liked Chris to be angrier.",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen and Ray say \"I do\" again, 25 years on, and Macy Gray sings."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Their husbands try to make peace. Michael would like an apology first."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "They agree to leave each other's wives alone. Candiace isn't as pleased as you'd think."
+    }
+   ]
   },
   {
    "id": "rhop-s06e18",
@@ -3909,7 +6902,23 @@
      "Gizelle and Jamal's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Gizelle explains what happened with Jamal."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia is asked to keep her stories straight."
+    }
+   ]
   },
   {
    "id": "rhop-s06e19",
@@ -3928,7 +6937,24 @@
      "Askale"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "Gizelle gets emotional about Karen."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "The others tell Candiace that she goes too far."
+    }
+   ]
   },
   {
    "id": "rhop-s06e20",
@@ -3947,7 +6973,23 @@
      "Juan"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Eddie gives his version of the rumors."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace's husband says that his mother-in-law let him down."
+    }
+   ]
   },
   {
    "id": "rhop-s06e21",
@@ -3978,7 +7020,39 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Nicki Minaj has the chair and the cards. She'd like to know how Wendy went from politics to candles. She asks the others how well they'd thought Candiace's song would do, and Mia says that she hadn't expected much. Candiace has sold about 20,000 copies of the album. Did she use Auto-Tune? A bit. Then Nicki asks her to sing, right there. She won't do that one. She does another, and the room goes quiet, and nobody can say now that she can't sing."
+   "drama": "Nicki Minaj has the chair and the cards. She'd like to know how Wendy went from politics to candles. She asks the others how well they'd thought Candiace's song would do, and Mia says that she hadn't expected much. Candiace has sold about 20,000 copies of the album. Did she use Auto-Tune? A bit. Then Nicki asks her to sing, right there. She won't do that one. She does another, and the room goes quiet, and nobody can say now that she can't sing.",
+   "beats": [
+    {
+     "who": [
+      "Wendy",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Nicki Minaj has Andy's chair. She's watched everything, and she has a list."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "How did Wendy go from politics to candles, she asks?"
+    },
+    {
+     "who": [
+      "Mia",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Mia hadn't expected much of Candiace's song."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Nicki asks Candiace to sing, right there. The room goes quiet."
+    }
+   ]
   },
   {
    "id": "rhop-s06e22",
@@ -3996,7 +7070,23 @@
      "A stylist"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "There's a left-over scene of Gizelle's acting job."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "laugh",
+     "text": "Mia tells her son about the birds and the bees."
+    }
+   ]
   },
   {
    "id": "rhop-s07e01",
@@ -4029,7 +7119,30 @@
      "The Dixons"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley and Michael are splitting up, and the story has holes."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia's posts about her health have people confused."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen gives a spring party."
+    }
+   ]
   },
   {
    "id": "rhop-s07e02",
@@ -4054,7 +7167,24 @@
      "Eddie"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Gizelle says something about Candiace's husband. Nothing is the same after it."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley leads a dance class."
+    }
+   ]
   },
   {
    "id": "rhop-s07e03",
@@ -4079,7 +7209,32 @@
      "A birthday card"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Candiace is furious."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Even Robyn isn't sure about Gizelle's timing."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Robyn asks Juan for a prenup."
+    }
+   ]
   },
   {
    "id": "rhop-s07e04",
@@ -4104,7 +7259,24 @@
      "Charrisse"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn plans a day for the families, and leaves someone out."
+    },
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "Karen sees Charrisse, and suddenly feels ill."
+    }
+   ]
   },
   {
    "id": "rhop-s07e05",
@@ -4136,7 +7308,24 @@
      "Their grudges"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Wendy has everyone write down their grudges, and burn them."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "The grudges don't burn."
+    }
+   ]
   },
   {
    "id": "rhop-s07e06",
@@ -4164,7 +7353,25 @@
      "Atlanta"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Candiace brings up a rumor about Ashley."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Gizelle's apology doesn't land."
+    }
+   ]
   },
   {
    "id": "rhop-s07e07",
@@ -4184,7 +7391,24 @@
      "Trina's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia",
+      "Wendy"
+     ],
+     "mood": "fight",
+     "text": "At dinner in Miami, Mia and Wendy argue about Peter Thomas. It turns into a tussle."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "It's Karen's birthday, and she has to pick a side."
+    }
+   ]
   },
   {
    "id": "rhop-s07e08",
@@ -4204,7 +7428,25 @@
      "Trina"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Wendy"
+     ],
+     "mood": "peace",
+     "text": "Candiace finds Wendy on her own, and takes her to meet Trina."
+    },
+    {
+     "who": [
+      "Karen",
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "You ruined my birthday, Karen tells Mia."
+    }
+   ]
   },
   {
    "id": "rhop-s07e09",
@@ -4231,7 +7473,25 @@
      "Ashley"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Candiace is caught talking about the group, and Robyn wants an explanation."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Ashley brings a rumor about Karen to the last night."
+    }
+   ]
   },
   {
    "id": "rhop-s07e10",
@@ -4258,7 +7518,30 @@
      "A cookbook"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "Gizelle's twins turn 16."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen starts work on a live show."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "talk",
+     "text": "Ray tells Candiace's husband how to say sorry."
+    }
+   ]
   },
   {
    "id": "rhop-s07e11",
@@ -4285,7 +7568,31 @@
      "A duet"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Robyn take their podcast on stage, and Karen takes notes."
+    },
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace films with Trina."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy and Eddie have an emergency."
+    }
+   ]
   },
   {
    "id": "rhop-s07e12",
@@ -4305,7 +7612,40 @@
     ],
     "c": 0
    },
-   "drama": "Karen's having a live show, and Ashley has brought her friend Deborah, who says that Chris was flirting at a party last spring. He stood too close at the bar, she says. That's all of it. Nobody has told Candiace who's sitting there. When Robyn does, she goes over. Deborah holds her ground. Ashley tries to get them to sit down and talk, and Candiace says that she won't be talking to a character from Sesame Street."
+   "drama": "Karen's having a live show, and Ashley has brought her friend Deborah, who says that Chris was flirting at a party last spring. He stood too close at the bar, she says. That's all of it. Nobody has told Candiace who's sitting there. When Robyn does, she goes over. Deborah holds her ground. Ashley tries to get them to sit down and talk, and Candiace says that she won't be talking to a character from Sesame Street.",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen has a stage of her own."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Ashley has brought a friend who says that Chris stood too close at a bar."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Candiace won't be talking, she says, to a character from Sesame Street."
+    },
+    {
+     "who": [
+      "Mia",
+      "Karen"
+     ],
+     "mood": "fight",
+     "text": "Mia hears what Karen's been saying, and gets hold of the microphone."
+    }
+   ]
   },
   {
    "id": "rhop-s07e13",
@@ -4333,7 +7673,31 @@
      "Wendy"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia",
+      "Jacqueline"
+     ],
+     "mood": "cold",
+     "text": "In Cancún, Mia and Jacqueline's friendship is in trouble."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Gizelle gets news from her doctor."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "laugh",
+     "text": "Robyn edits her guest list."
+    }
+   ]
   },
   {
    "id": "rhop-s07e14",
@@ -4361,7 +7725,25 @@
      "Hers and Monique's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "cold",
+     "text": "Karen explains why she and Charrisse stopped being friends. Few people buy it."
+    },
+    {
+     "who": [
+      "Mia",
+      "Jacqueline"
+     ],
+     "mood": "cold",
+     "text": "Mia does something that Jacqueline may not forgive."
+    }
+   ]
   },
   {
    "id": "rhop-s07e15",
@@ -4389,7 +7771,25 @@
      "Mia's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Karen says what she's heard about Juan."
+    },
+    {
+     "who": [
+      "Mia",
+      "Wendy"
+     ],
+     "mood": "peace",
+     "text": "Mia has had enough of Jacqueline, and tries with Wendy instead."
+    }
+   ]
   },
   {
    "id": "rhop-s07e16",
@@ -4415,7 +7815,25 @@
      "Candiace"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Mia"
+     ],
+     "mood": "laugh",
+     "text": "Ashley tells everyone about a moment between Mia and Wendy in Mexico."
+    },
+    {
+     "who": [
+      "Charrisse",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Charrisse has a story about Karen."
+    }
+   ]
   },
   {
    "id": "rhop-s07e17",
@@ -4441,7 +7859,31 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2023/02/06/real-housewives-of-potomac-season-7-finale-robyn-finally-gets-married/"
+   "recap": "https://www.realitytea.com/2023/02/06/real-housewives-of-potomac-season-7-finale-robyn-finally-gets-married/",
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Charrisse"
+     ],
+     "mood": "fight",
+     "text": "At Candiace's video party, Karen and Charrisse finally have it out."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Robyn changes her wedding plans."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Ashley finds a house, with help."
+    }
+   ]
   },
   {
    "id": "rhop-s07e18",
@@ -4460,7 +7902,24 @@
      "Below Deck"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley explains what she'll get in the divorce."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Candiace tells Gizelle exactly what she thinks."
+    }
+   ]
   },
   {
    "id": "rhop-s07e19",
@@ -4479,7 +7938,32 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2023/02/27/real-housewives-of-potomac-season-7-reunion-part-2-the-ladies-attempt-to-move-forward-after-a-season-of-drama/"
+   "recap": "https://www.realitytea.com/2023/02/27/real-housewives-of-potomac-season-7-reunion-part-2-the-ladies-attempt-to-move-forward-after-a-season-of-drama/",
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Gizelle goes through her claims about Chris, one at a time."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "She also talks about her surgery."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Wendy says what she'd call that dinner in Miami."
+    }
+   ]
   },
   {
    "id": "rhop-s07e20",
@@ -4505,7 +7989,24 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2023/03/06/real-housewives-of-potomac-season-7-reunion-part-3-chris-bassett-and-gizelle-bryant-finally-confront-each-other/"
+   "recap": "https://www.realitytea.com/2023/03/06/real-housewives-of-potomac-season-7-reunion-part-3-chris-bassett-and-gizelle-bryant-finally-confront-each-other/",
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace's husband faces Gizelle."
+    },
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Andy sits down with Robyn, alone. Juan had been in touch with another woman."
+    }
+   ]
   },
   {
    "id": "rhop-s08e01",
@@ -4530,7 +8031,31 @@
      "Candiace"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "The rumors about Juan are back. Robyn stands by him."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Gizelle has to say something."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley has a new house, with a name: Seaside in the City."
+    }
+   ]
   },
   {
    "id": "rhop-s08e02",
@@ -4556,7 +8081,25 @@
      "Nneka"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Nneka",
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Meet Nneka, a new friend of Ashley's."
+    },
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "She and Wendy turn out to have people in common."
+    }
+   ]
   },
   {
    "id": "rhop-s08e03",
@@ -4579,7 +8122,24 @@
      "Graduation"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "peace",
+     "text": "Wendy's sons have their first communion."
+    },
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Nneka says something about Wendy's family. They'll argue about it all season."
+    }
+   ]
   },
   {
    "id": "rhop-s08e04",
@@ -4600,7 +8160,24 @@
      "Pickleball"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen hosts pickleball for couples, and Juan turns up."
+    },
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Nneka asks Wendy about it directly. Wendy is stunned."
+    }
+   ]
   },
   {
    "id": "rhop-s08e05",
@@ -4632,7 +8209,31 @@
      "A plant"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley thinks that a trip to Austin will fix the group."
+    },
+    {
+     "who": [
+      "Mia",
+      "Robyn"
+     ],
+     "mood": "peace",
+     "text": "Mia and Robyn find that they have a lot in common."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen explains friendship, using pie."
+    }
+   ]
   },
   {
    "id": "rhop-s08e06",
@@ -4660,7 +8261,23 @@
      "Nashville"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "tears",
+     "text": "The questions about Juan don't stop, and Robyn breaks down."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley tries to keep Austin weird, and everyone happy."
+    }
+   ]
   },
   {
    "id": "rhop-s08e07",
@@ -4688,7 +8305,23 @@
      "Her golf score"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn is still upset on the way to chicken bingo."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "They take to the water for Karen's Triple Twenty."
+    }
+   ]
   },
   {
    "id": "rhop-s08e08",
@@ -4716,7 +8349,23 @@
      "Karen"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Everyone paints a portrait of Karen. Nobody should quit their day job."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "The trip ends at a drag show."
+    }
+   ]
   },
   {
    "id": "rhop-s08e09",
@@ -4742,7 +8391,24 @@
      "Survivors of sexual violence"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Mia has Robyn and Juan over to cook, and asks him about the hotel."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "They all come together for Karen's event for survivors."
+    }
+   ]
   },
   {
    "id": "rhop-s08e10",
@@ -4765,7 +8431,24 @@
      "Mother's Day"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Candiace gives a Mother's Day brunch, and some mothers aren't there."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Robyn"
+     ],
+     "mood": "talk",
+     "text": "Are she and Robyn still friends? They try to work it out."
+    }
+   ]
   },
   {
    "id": "rhop-s08e11",
@@ -4797,6 +8480,31 @@
      "Richmond"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "Karen takes a few of them to her family's farm."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "The way that she sent the invitations causes trouble."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Karen's farm",
+    "big": "100",
+    "unit": "years",
+    "text": "It's been in her family for longer than that.",
+    "url": "https://www.realitytea.com/2024/01/29/real-housewives-of-potomac-season-8-episode-11-recap-first-come-first-served/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -4823,7 +8531,24 @@
      "A cannabis line"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "crown",
+     "text": "Wendy's husband launches a cannabis brand, called Happy Eddie."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Nneka"
+     ],
+     "mood": "laugh",
+     "text": "Not everybody at the party is living up to the name."
+    }
+   ]
   },
   {
    "id": "rhop-s08e13",
@@ -4851,7 +8576,24 @@
      "Aruba"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley admits that the divorce isn't done."
+    },
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Nneka and Wendy sit down, and try to make peace."
+    }
+   ]
   },
   {
    "id": "rhop-s08e14",
@@ -4879,7 +8621,25 @@
      "Nneka"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Nneka",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "They try golf, at night. Nneka's the only one who can hit the ball."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen says that they should all want each other to win. Gizelle remembers it differently."
+    }
+   ]
   },
   {
    "id": "rhop-s08e15",
@@ -4907,7 +8667,24 @@
      "Her publicist"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Gizelle isn't happy with how Wendy and Candiace took her daughter's college news."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "People ask Karen about her trainer."
+    }
+   ]
   },
   {
    "id": "rhop-s08e16",
@@ -4937,7 +8714,31 @@
      "Grace"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Charrisse"
+     ],
+     "mood": "laugh",
+     "text": "Charrisse holds a crab boil. Karen gets an airplane bottle of Fireball."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "tears",
+     "text": "Gizelle takes Grace to college, and comes home sad."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Robyn went behind her back, says Candiace."
+    }
+   ]
   },
   {
    "id": "rhop-s08e17",
@@ -4964,7 +8765,31 @@
      "Gowns and Accessories"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Gizelle and Ashley put on a fashion show."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "fight",
+     "text": "When the cameras stop, a fight breaks out between Keiarna and another guest."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "cold",
+     "text": "Keiarna goes to the hospital. Everyone has a theory about whose words started it."
+    }
+   ]
   },
   {
    "id": "rhop-s08e18",
@@ -4994,7 +8819,23 @@
      "Eartha Kitt"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "talk",
+     "text": "The group is shaken."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "crown",
+     "text": "Mia unveils portraits of the cast as Black icons."
+    }
+   ]
   },
   {
    "id": "rhop-s08e19",
@@ -5013,7 +8854,23 @@
      "Wendy"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn"
+     ],
+     "mood": "cold",
+     "text": "Why does Robyn keep defending Juan?"
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "laugh",
+     "text": "Mia introduces the subject of her new boyfriend."
+    }
+   ]
   },
   {
    "id": "rhop-s08e20",
@@ -5032,7 +8889,32 @@
      "Her father"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "tears",
+     "text": "Gizelle talks about losing her father."
+    },
+    {
+     "who": [
+      "Robyn",
+      "Candiace"
+     ],
+     "mood": "cold",
+     "text": "Robyn says when the friendship with Candiace ended."
+    },
+    {
+     "who": [
+      "Nneka",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Nneka and Wendy go through everything."
+    }
+   ]
   },
   {
    "id": "rhop-s08e21",
@@ -5051,7 +8933,30 @@
      "Her singing"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Is Ashley divorced? They ask again."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "talk",
+     "text": "Keiarna gets to speak."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "talk",
+     "text": "Mia's husband shares a diagnosis."
+    }
+   ]
   },
   {
    "id": "rhop-s09e01",
@@ -5096,7 +9001,39 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "It's Karen's birthday, and there's a drink with no alcohol in it called The Grande Dame. She isn't amused. She arrives in a hat with sparkles on it, asks who her real friends are, and nobody answers. Gizelle hands out hats with names on them. Mia's is \"The King,\" since she has two men. She's laughing about it until Karen and Gizelle bring up her children. Mia says that they're thriving, and walks out. It's the first walkout of the season, and it's the first episode."
+   "drama": "It's Karen's birthday, and there's a drink with no alcohol in it called The Grande Dame. She isn't amused. She arrives in a hat with sparkles on it, asks who her real friends are, and nobody answers. Gizelle hands out hats with names on them. Mia's is \"The King,\" since she has two men. She's laughing about it until Karen and Gizelle bring up her children. Mia says that they're thriving, and walks out. It's the first walkout of the season, and it's the first episode.",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen has crashed her car, and been charged."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "It's her birthday. There's a drink with no alcohol in it called The Grande Dame."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Mia"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle hands out hats. Mia's is \"The King,\" since she has two men."
+    },
+    {
+     "who": [
+      "Mia",
+      "Karen"
+     ],
+     "mood": "fight",
+     "text": "Karen and Gizelle bring up Mia's children, and Mia walks out."
+    }
+   ]
   },
   {
    "id": "rhop-s09e02",
@@ -5115,7 +9052,23 @@
      "A game show"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "talk",
+     "text": "Meet Stacey, who used to be a QVC host."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen makes people choose between two events."
+    }
+   ]
   },
   {
    "id": "rhop-s09e03",
@@ -5134,7 +9087,31 @@
      "TJ"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "People were thrown out of a party, and want to know why."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "peace",
+     "text": "Keiarna moves in with her boyfriend."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey's friend TJ comes to town."
+    }
+   ]
   },
   {
    "id": "rhop-s09e04",
@@ -5160,7 +9137,41 @@
     "url": "https://www.realitytea.com/2024/10/27/real-housewives-of-potomac-rhop-season-9-episode-4-recap-bunking-beds-and-butting-heads/",
     "by": "Reality Tea"
    },
-   "drama": "Karen has some bad news for Stacey: they think that she's boring. Not anybody in particular, she says. It's a general consensus. Stacey says that they've just never met anybody so positive. On the boat she asks who said it, everybody looks at the lake, and Wendy points at Mia. It ends in a laugh. At dinner Gizelle and Karen make up. Then Mia says that Karen once rang her by accident, and that she could hear her talking to a man who wasn't Ray."
+   "drama": "Karen has some bad news for Stacey: they think that she's boring. Not anybody in particular, she says. It's a general consensus. Stacey says that they've just never met anybody so positive. On the boat she asks who said it, everybody looks at the lake, and Wendy points at Mia. It ends in a laugh. At dinner Gizelle and Karen make up. Then Mia says that Karen once rang her by accident, and that she could hear her talking to a man who wasn't Ray.",
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "They think that Stacey is boring, Karen tells her. It's a general consensus."
+    },
+    {
+     "who": [
+      "Stacey",
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Who said it, asks Stacey? They look at the lake. Wendy points at Mia."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "Gizelle and Karen make up."
+    },
+    {
+     "who": [
+      "Mia",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Mia says something that she's known about Karen for years."
+    }
+   ]
   },
   {
    "id": "rhop-s09e05",
@@ -5188,7 +9199,24 @@
      "Her 50th"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "crown",
+     "text": "Wendy turns 40."
+    },
+    {
+     "who": [
+      "Mia",
+      "Ashley"
+     ],
+     "mood": "fight",
+     "text": "Breakfast turns into a brawl of words between Mia and Ashley."
+    }
+   ]
   },
   {
    "id": "rhop-s09e06",
@@ -5216,7 +9244,23 @@
      "Stacey's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle comes back to a very different house."
+    },
+    {
+     "who": [
+      "Jassi"
+     ],
+     "mood": "cold",
+     "text": "Jassi talks about her relationship, and people start checking the dates."
+    }
+   ]
   },
   {
    "id": "rhop-s09e07",
@@ -5242,7 +9286,23 @@
      "Greg"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen thinks about what led to the crash."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia's husband has some questions for Mia's boyfriend."
+    }
+   ]
   },
   {
    "id": "rhop-s09e08",
@@ -5261,7 +9321,31 @@
      "Her new single"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen goes to court."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Ashley sings her new single."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Gizelle and Mia fall out."
+    }
+   ]
   },
   {
    "id": "rhop-s09e09",
@@ -5288,7 +9372,24 @@
      "Keiarna"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Stacey"
+     ],
+     "mood": "talk",
+     "text": "Two divorces go to mediation, and both women come out surprised."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia feels judged."
+    }
+   ]
   },
   {
    "id": "rhop-s09e10",
@@ -5314,7 +9415,31 @@
      "A matchmaker"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Ashley go speed dating."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "tears",
+     "text": "Mia and Gordon talk about ending their marriage."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Wendy has a hard talk with her mother, who then resigns."
+    }
+   ]
   },
   {
    "id": "rhop-s09e11",
@@ -5347,7 +9472,32 @@
      "Eight"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "crown",
+     "text": "Karen's Love Lagoon is a hit, and Ray is telling stories."
+    },
+    {
+     "who": [
+      "Jacqueline",
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Jacqueline wasn't invited. She comes out of the bushes with eight balloons."
+    },
+    {
+     "who": [
+      "Karen",
+      "Jacqueline"
+     ],
+     "mood": "cold",
+     "text": "It's a peace offering. \"No, ma'am!\" says Karen."
+    }
+   ]
   },
   {
    "id": "rhop-s09e12",
@@ -5368,7 +9518,23 @@
      "Panama"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jacqueline"
+     ],
+     "mood": "cold",
+     "text": "The balloons go over badly."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Wendy takes them to Panama, and pairs up the rooms herself. That's asking for it."
+    }
+   ]
   },
   {
    "id": "rhop-s09e13",
@@ -5389,7 +9555,24 @@
      "Wendy"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Stacey keeps trying with Gizelle, her roommate."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Several people tell Mia what they've been holding in."
+    }
+   ]
   },
   {
    "id": "rhop-s09e14",
@@ -5417,7 +9600,23 @@
      "Keiarna"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "tears",
+     "text": "Stacey is sad about her divorce."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "talk",
+     "text": "On a yacht, Keiarna tells a story about Greg."
+    }
+   ]
   },
   {
    "id": "rhop-s09e15",
@@ -5447,7 +9646,24 @@
      "Ashton"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley trains to be a drag king."
+    },
+    {
+     "who": [
+      "Karen",
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia's husband tells Ray something, Ray tells Karen, and Karen uses it."
+    }
+   ]
   },
   {
    "id": "rhop-s09e16",
@@ -5473,7 +9689,24 @@
      "Wendy's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "Karen feels betrayed, and won't come to Stacey's event."
+    },
+    {
+     "who": [
+      "Keiarna"
+     ],
+     "mood": "talk",
+     "text": "Keiarna and Greg try to sort themselves out."
+    }
+   ]
   },
   {
    "id": "rhop-s09e17",
@@ -5502,7 +9735,30 @@
      "The Pentagon"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "crown",
+     "text": "Wendy visits the White House."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey's charity event with dogs goes off the leash."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "tears",
+     "text": "Gizelle honors her father."
+    }
+   ]
   },
   {
    "id": "rhop-s09e18",
@@ -5521,7 +9777,31 @@
      "Ashley"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen isn't at the reunion, but she sends a message."
+    },
+    {
+     "who": [
+      "Ashley",
+      "Stacey"
+     ],
+     "mood": "talk",
+     "text": "Three divorces get updates."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia is asked about a birthday in Miami."
+    }
+   ]
   },
   {
    "id": "rhop-s09e19",
@@ -5540,7 +9820,31 @@
      "Jassi's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "tears",
+     "text": "Mia comes apart backstage."
+    },
+    {
+     "who": [
+      "Stacey",
+      "Keiarna"
+     ],
+     "mood": "cold",
+     "text": "Greg and TJ get picked over."
+    },
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Then Mia has had enough."
+    }
+   ]
   },
   {
    "id": "rhop-s09e20",
@@ -5567,7 +9871,31 @@
     ],
     "c": 1
    },
-   "drama": "Karen isn't there. She was found guilty in December, and Andy asks why it ever went to a trial. Gizelle has heard that she was offered a deal, and thinks that Karen believed that she'd win. Ashley says that a journalist told her there was somebody else in the car. They all watch some film of Karen and Ray talking about that night, and Gizelle says that it isn't the same as owning it. Stacey finishes with \"still I rise.\" \"Leave Maya Angelou alone!\" says Gizelle."
+   "drama": "Karen isn't there. She was found guilty in December, and Andy asks why it ever went to a trial. Gizelle has heard that she was offered a deal, and thinks that Karen believed that she'd win. Ashley says that a journalist told her there was somebody else in the car. They all watch some film of Karen and Ray talking about that night, and Gizelle says that it isn't the same as owning it. Stacey finishes with \"still I rise.\" \"Leave Maya Angelou alone!\" says Gizelle.",
+   "beats": [
+    {
+     "who": [
+      "Mia"
+     ],
+     "mood": "cold",
+     "text": "Mia leaves for good."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Was TJ paid to play Stacey's boyfriend? She has another version."
+    },
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "They watch some film of Karen and Ray. It isn't the same as owning it, says Gizelle."
+    }
+   ]
   },
   {
    "id": "rhop-s10e01",
@@ -5595,7 +9923,31 @@
      "The Second Bloom Ball"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "Karen has been sentenced, and the group is in shock."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Ashley is newly divorced, and gives a ball."
+    },
+    {
+     "who": [
+      "Tia",
+      "Angel"
+     ],
+     "mood": "talk",
+     "text": "Meet Tia and Angel."
+    }
+   ]
   },
   {
    "id": "rhop-s10e02",
@@ -5625,7 +9977,30 @@
      "Angel"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "They check Stacey's stories, one by one."
+    },
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "peace",
+     "text": "Angel plans a retreat for peace."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "talk",
+     "text": "A rumor brings Monique's name back up."
+    }
+   ]
   },
   {
    "id": "rhop-s10e03",
@@ -5653,7 +10028,24 @@
      "Pride"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy",
+      "Keiarna"
+     ],
+     "mood": "cold",
+     "text": "Wendy and Keiarna plan events for the same time."
+    },
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "cold",
+     "text": "Everyone wants to know whose side Angel is on."
+    }
+   ]
   },
   {
    "id": "rhop-s10e04",
@@ -5686,7 +10078,24 @@
      "Antigua"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "In Nevis, Gizelle has questions for Angel and Stacey."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "Stacey answers with a rumor of her own."
+    }
+   ]
   },
   {
    "id": "rhop-s10e05",
@@ -5714,7 +10123,23 @@
      "You have the wrong number"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "laugh",
+     "text": "Angel sends her husband a flirty text."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey tries it with Thiemo. The reply isn't what she hoped for."
+    }
+   ]
   },
   {
    "id": "rhop-s10e06",
@@ -5735,7 +10160,23 @@
      "Jassi"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle tries being the peacemaker."
+    },
+    {
+     "who": [
+      "Jassi"
+     ],
+     "mood": "crown",
+     "text": "They give Jassi a bachelorette party, and an old rumor comes along."
+    }
+   ]
   },
   {
    "id": "rhop-s10e07",
@@ -5759,7 +10200,40 @@
     "url": "https://www.realitytea.com/2025/11/17/the-real-housewives-of-potomac-rhop-season-10-episode-7-recap-guess-whos-back/",
     "by": "Reality Tea"
    },
-   "drama": "Jassi's getting married in Texas, and three of them have flown in for it. They have two hours. Then it's back on a plane for World Pride, because Ashley and Gizelle have a float. Everybody gets an airbrushed T-shirt with a name on it that they can't wear home. In comes Monique, dancing. She and Gizelle are fine. Keiarna, who's only just met her, thinks that Monique ought to know something about Stacey and Chris."
+   "drama": "Jassi's getting married in Texas, and three of them have flown in for it. They have two hours. Then it's back on a plane for World Pride, because Ashley and Gizelle have a float. Everybody gets an airbrushed T-shirt with a name on it that they can't wear home. In comes Monique, dancing. She and Gizelle are fine. Keiarna, who's only just met her, thinks that Monique ought to know something about Stacey and Chris.",
+   "beats": [
+    {
+     "who": [
+      "Jassi",
+      "Ashley"
+     ],
+     "mood": "crown",
+     "text": "Jassi's getting married in Texas. Three of them have two hours for it."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "In comes Monique, dancing. She and Gizelle are fine."
+    },
+    {
+     "who": [
+      "Keiarna",
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "Keiarna thinks that Monique ought to know something about Stacey and Chris."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey has a line of gummies, with a name that raises an eyebrow."
+    }
+   ]
   },
   {
    "id": "rhop-s10e08",
@@ -5780,7 +10254,32 @@
      "Angel's lawyer"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley",
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "It's WorldPride in Washington."
+    },
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "laugh",
+     "text": "Some of the women have changed, Monique learns, and some haven't."
+    },
+    {
+     "who": [
+      "Stacey",
+      "Tia"
+     ],
+     "mood": "talk",
+     "text": "Stacey brings Thiemo to meet Tia."
+    }
+   ]
   },
   {
    "id": "rhop-s10e09",
@@ -5799,7 +10298,24 @@
      "A lost ring"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Someone has been leaking. Monique gathers the group to work out who."
+    },
+    {
+     "who": [
+      "Angel",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Angel and Wendy have a strained talk."
+    }
+   ]
   },
   {
    "id": "rhop-s10e10",
@@ -5825,7 +10341,32 @@
      "Gizelle"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey",
+      "Tia"
+     ],
+     "mood": "fight",
+     "text": "Stacey launches her gummies, and throws Tia out."
+    },
+    {
+     "who": [
+      "Monique",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "Monique apologizes to Gizelle, in a long, calm talk."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley ends things with Josh."
+    }
+   ]
   },
   {
    "id": "rhop-s10e11",
@@ -5851,7 +10392,24 @@
      "Sailing"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Tia"
+     ],
+     "mood": "crown",
+     "text": "Tia hosts a polo day."
+    },
+    {
+     "who": [
+      "Angel",
+      "Wendy"
+     ],
+     "mood": "cold",
+     "text": "Angel's move to Potomac falls through. Wendy has a theory about the rent."
+    }
+   ]
   },
   {
    "id": "rhop-s10e12",
@@ -5883,6 +10441,32 @@
      "A tug of war"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle and Wendy put on a family day, with ponies."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey brings Thiemo, who doesn't stay long."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Thiemo at the family day",
+    "big": "32",
+    "unit": "minutes",
+    "text": "He misses the tug of war.",
+    "url": "https://www.realitytea.com/2025/12/22/the-real-housewives-of-potomac-rhop-season-10-episode-12-recap-potomac-and-ponies-and-problems/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -5902,7 +10486,24 @@
      "London"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angel",
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Monique's receipts set Angel and Ashley against each other."
+    },
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "talk",
+     "text": "Angel is moving back to Colorado, and would like everyone to visit."
+    }
+   ]
   },
   {
    "id": "rhop-s10e14",
@@ -5929,7 +10530,32 @@
     ],
     "c": 0
    },
-   "drama": "It's a girls' trip to Colorado, and the water has stopped. Some of the bedrooms are at 90 degrees, and Gizelle has a twin bed. Wendy says that it's the worst trip of all time. On the second day Gizelle takes over. \"We need amenities! We need water,\" she says, and starts to look for somewhere else. Angel booked it. She's already nervous when Jassi tells her what Monique has been saying about her marriage. \"I will crash out,\" says Angel."
+   "drama": "It's a girls' trip to Colorado, and the water has stopped. Some of the bedrooms are at 90 degrees, and Gizelle has a twin bed. Wendy says that it's the worst trip of all time. On the second day Gizelle takes over. \"We need amenities! We need water,\" she says, and starts to look for somewhere else. Angel booked it. She's already nervous when Jassi tells her what Monique has been saying about her marriage. \"I will crash out,\" says Angel.",
+   "beats": [
+    {
+     "who": [
+      "Angel",
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "There's no water in Colorado. It's the worst trip of all time, says Wendy."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Gizelle has a twin bed. She takes over."
+    },
+    {
+     "who": [
+      "Angel",
+      "Monique"
+     ],
+     "mood": "cold",
+     "text": "Angel hears what Monique has been saying about her marriage."
+    }
+   ]
   },
   {
    "id": "rhop-s10e15",
@@ -5957,7 +10583,23 @@
      "Denver"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "Gizelle moves the trip to Aspen, where there are hats, caviar and hot showers."
+    },
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "cold",
+     "text": "Angel isn't sure that it's still her trip."
+    }
+   ]
   },
   {
    "id": "rhop-s10e16",
@@ -5985,7 +10627,23 @@
      "Fly fishing"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angel"
+     ],
+     "mood": "laugh",
+     "text": "Angel offers fly fishing. The cars go up the wrong side of the mountain."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "They give up on the fish, and drive to the airport."
+    }
+   ]
   },
   {
    "id": "rhop-s10e17",
@@ -6014,7 +10672,30 @@
      "Andy Cohen"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen comes out of jail after nearly six months, and sees her family."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "tears",
+     "text": "She talks to Andy about the crash, and what led to it."
+    },
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "She's sober now, and says so plainly."
+    }
+   ]
   },
   {
    "id": "rhop-s10e18",
@@ -6033,7 +10714,23 @@
      "Her mother"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy talks about her arrest, as far as she can."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "cold",
+     "text": "Stacey answers for a season of stories."
+    }
+   ]
   },
   {
    "id": "rhop-s10e19",
@@ -6052,7 +10749,23 @@
      "A binder"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monique"
+     ],
+     "mood": "laugh",
+     "text": "There's a binder, though Monique reads from her phone."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "cold",
+     "text": "Ashley is told that she stirs too much."
+    }
+   ]
   },
   {
    "id": "rhop-s10e20",
@@ -6071,7 +10784,24 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2026/03/02/the-real-housewives-of-potomac-rhop-season-10-episode-20-reunion-part-3/"
+   "recap": "https://www.realitytea.com/2026/03/02/the-real-housewives-of-potomac-rhop-season-10-episode-20-reunion-part-3/",
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "peace",
+     "text": "Karen joins them, sober and steady."
+    },
+    {
+     "who": [
+      "Angel",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "They go back over Colorado."
+    }
+   ]
   },
   {
    "id": "rhop-s11e01",
@@ -6103,7 +10833,30 @@
      "The Washington Wizards"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen is home, and working out who she is now."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy and Eddie adjust to life with a court case."
+    },
+    {
+     "who": [
+      "Courtney"
+     ],
+     "mood": "laugh",
+     "text": "Courtney has the group to a basketball game."
+    }
+   ]
   },
   {
    "id": "rhop-s11e02",
@@ -6130,7 +10883,24 @@
      "The address"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "laugh",
+     "text": "Karen celebrates coming home, with a theme that nobody understands."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Tia"
+     ],
+     "mood": "cold",
+     "text": "Gizelle wants Tia's friendship back, and Robyn watches her work."
+    }
+   ]
   },
   {
    "id": "rhop-s11e03",
@@ -6148,7 +10918,25 @@
      "Alexis's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Robyn",
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Be better friends, Robyn asks Ashley and Gizelle."
+    },
+    {
+     "who": [
+      "Tia",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Tia finds out what Gizelle has been saying."
+    }
+   ]
   },
   {
    "id": "rhop-s11e04",
@@ -6175,7 +10963,31 @@
      "City Hall"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen"
+     ],
+     "mood": "talk",
+     "text": "Karen and Ray talk honestly."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "Gizelle goes to Capitol Hill for a cause."
+    },
+    {
+     "who": [
+      "Wendy",
+      "Tia"
+     ],
+     "mood": "laugh",
+     "text": "Wendy and Tia have a double date, and it takes a turn."
+    }
+   ]
   },
   {
    "id": "rhop-s11e05",
@@ -6207,7 +11019,24 @@
      "Oz"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ten years after the first trip, Ashley takes them back to the Delaware shore."
+    },
+    {
+     "who": [
+      "Monique",
+      "Karen"
+     ],
+     "mood": "cold",
+     "text": "Karen wasn't there for her divorce, says Monique."
+    }
+   ]
   },
   {
    "id": "rhop-s11e06",
@@ -6234,7 +11063,23 @@
      "Brazil"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Did Wendy pay for her magazine cover? It came out in Bulgaria."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Ashley looks at houses to invest in."
+    }
+   ]
   },
   {
    "id": "rhop-s11e07",
@@ -6254,7 +11099,23 @@
      "Tia's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "laugh",
+     "text": "Ashley's uncle has questions about Josh."
+    },
+    {
+     "who": [
+      "Wendy"
+     ],
+     "mood": "talk",
+     "text": "Wendy and Eddie get ready for a hearing."
+    }
+   ]
   },
   {
    "id": "rhop-s11e08",
@@ -6279,7 +11140,24 @@
      "Wendy"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stacey",
+      "Wendy"
+     ],
+     "mood": "laugh",
+     "text": "Stacey gives Wendy a surprise birthday. It surprises everybody, in bad ways."
+    },
+    {
+     "who": [
+      "Ashley"
+     ],
+     "mood": "tears",
+     "text": "Ashley deals with some old family pain."
+    }
+   ]
   },
   {
    "id": "rhop-s11e09",
@@ -6304,7 +11182,24 @@
      "Her mother"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Gizelle"
+     ],
+     "mood": "cold",
+     "text": "Karen and Gizelle remember Wendy's party differently."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "crown",
+     "text": "Gizelle gives a tea for her daughters. Somebody unexpected comes through the door."
+    }
+   ]
   },
   {
    "id": "rhop-s11e10",
@@ -6324,7 +11219,24 @@
      "Tia's mother"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Karen",
+      "Wendy"
+     ],
+     "mood": "fight",
+     "text": "Karen and Wendy's mother finally have it out, at the tea."
+    },
+    {
+     "who": [
+      "Tia"
+     ],
+     "mood": "talk",
+     "text": "Tia is honest with her mom."
+    }
+   ]
   },
   {
    "id": "rhop-s11e11",
@@ -6350,7 +11262,23 @@
      "Lagos"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Tia"
+     ],
+     "mood": "crown",
+     "text": "Tia invites everyone to London."
+    },
+    {
+     "who": [
+      "Stacey"
+     ],
+     "mood": "laugh",
+     "text": "Stacey's about to marry Thiemo again. Somebody asks a strange question."
+    }
+   ]
   }
  ],
  "places": [

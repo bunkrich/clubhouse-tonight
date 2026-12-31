@@ -132,7 +132,132 @@
      "url": "https://www.eonline.com/news/1340020/how-the-rhodubai-cast-is-preparing-for-their-very-first-reunion",
      "by": "E! News"
     }
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Brooks",
+      "Ayan"
+     ],
+     "title": "She wasn't invited",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Stanbury has a party on a yacht. Brooks lets slip that Ayan wasn't invited, and it all boils over at Nina's dinner."
+      },
+      {
+       "e": 3,
+       "text": "Ayan and Brooks pick over it during Fashion Week."
+      },
+      {
+       "e": 9,
+       "text": "Brooks is arguing with somebody else by now. Ayan tries to referee, and makes it worse."
+      }
+     ],
+     "turn": 1,
+     "end": "By the second season, there's somebody new for Brooks to argue with."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Nina"
+     ],
+     "title": "Whose side is Nina on?",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Ayan isn't sure how loyal Nina is."
+      },
+      {
+       "e": 6,
+       "text": "She goes after her at a pool party."
+      },
+      {
+       "e": 11,
+       "text": "Lesa would like to know where Nina stands, too."
+      }
+     ],
+     "turn": 6,
+     "end": "Nina's only a guest the next season."
+    },
+    {
+     "who": [
+      "Stanbury",
+      "Lesa"
+     ],
+     "title": "The Book of Lies",
+     "beats": [
+      {
+       "e": 5,
+       "text": "Stanbury makes a joke about Lesa that Lesa won't be repeating at home. Brooks takes them both skiing, to help. It's indoors, in a mall."
+      },
+      {
+       "e": 6,
+       "text": "They clear the air over high tea, for now."
+      },
+      {
+       "e": 13,
+       "text": "At the reunion, Stanbury says that Lesa copied her designs. She's brought a Book of Lies to prove it."
+      },
+      {
+       "e": 14,
+       "text": "They keep swinging, and then everybody swaps gifts."
+      }
+     ],
+     "turn": 13,
+     "end": "Two years later Lesa brings a book of her own. It's Stanbury's."
+    },
+    {
+     "who": [
+      "Stanbury",
+      "Ayan"
+     ],
+     "title": "White lace and a veil",
+     "beats": [
+      {
+       "e": 5,
+       "text": "It's Ayan's birthday dinner, and Stanbury talks about her own wedding."
+      },
+      {
+       "e": 7,
+       "text": "At Stanbury's engagement party, Ayan comes in white lace, with a train and a veil."
+      },
+      {
+       "e": 11,
+       "text": "They've been away on an island together, and it's strained."
+      }
+     ],
+     "turn": 7,
+     "end": "They make up on a 16-hour flight, over drinks. By the next season they're sitting on two thrones."
+    },
+    {
+     "who": [
+      "Brooks",
+      "Sara"
+     ],
+     "title": "Which word was it?",
+     "beats": [
+      {
+       "e": 6,
+       "text": "Sara gives some advice that nobody asked for."
+      },
+      {
+       "e": 7,
+       "text": "Brooks thinks that Sara has criticized her mothering. Sara only meant that Brooks could break a cycle. They scream about which word it was."
+      },
+      {
+       "e": 8,
+       "text": "They blow up a party in the desert."
+      },
+      {
+       "e": 9,
+       "text": "Brooks still feels judged."
+      }
+     ],
+     "turn": 7,
+     "end": "The next year Sara's on a voice note, and Brooks thinks that it's about her. It isn't."
+    }
+   ]
   },
   {
    "season": 2,
@@ -263,7 +388,67 @@
     ],
     "walk": "Ayan and Lesa's friendship ended over something that Stanbury had said, and over who told whom. Sara isn't sure about Akin. Taleen and Brooks don't like each other. Ayan has found out how old she is.",
     "look": "Everybody, when Andy says that he's asked the producer."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Brooks",
+      "Taleen"
+     ],
+     "title": "It lasted until lunch",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Taleen's an old friend of Brooks. She gives a dinner, and Brooks holds nothing back."
+      },
+      {
+       "e": 4,
+       "text": "Choose a queen at the table, says Ayan. Taleen chooses Stanbury. Brooks rolls her eyes."
+      },
+      {
+       "e": 7,
+       "text": "They say sorry to each other, and the room claps. By lunch, Brooks says that Taleen begged to be on television."
+      },
+      {
+       "e": 9,
+       "text": "At a waterfall in Bali, they finally say it."
+      },
+      {
+       "e": 14,
+       "text": "They go at it again at the reunion."
+      }
+     ],
+     "turn": 7,
+     "end": "\"I am not the problem,\" says Brooks."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Lesa"
+     ],
+     "title": "The voice note",
+     "beats": [
+      {
+       "e": 8,
+       "text": "Sara says on a voice note that she's not \"her\" biggest fan. Lesa had sent it to Ayan, and Ayan let it out. She can't trust her now, says Lesa."
+      },
+      {
+       "e": 9,
+       "text": "Ayan says that she'd warned Lesa before dinner. Lesa goes in to see how she is, and comes out sobbing."
+      },
+      {
+       "e": 13,
+       "text": "Did Ayan ever say \"bragging\"? Lesa swears that she did, on her children's lives. Neither of them lets go of it."
+      },
+      {
+       "e": 15,
+       "text": "Andy has asked a producer. Ayan did warn her, on the way in to dinner. They both say sorry."
+      }
+     ],
+     "turn": 8,
+     "end": "Lesa cries, leaves, and comes back. They agree not to close the door."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -294,6 +479,31 @@
      "text": "Andy Cohen, two episodes in: \"I've never in 16 years of producing this show seen anyone like Chanel Ayan.\" He mentioned a ball gown at the mall.",
      "url": "https://www.realitytea.com/2022/06/14/andy-cohen-anyone-like-chanel-ayan/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "crown",
+     "text": "Stanbury celebrates her engagement, on a yacht."
+    },
+    {
+     "who": [
+      "Brooks",
+      "Ayan"
+     ],
+     "mood": "cold",
+     "text": "Brooks lets slip that Ayan wasn't invited."
+    },
+    {
+     "who": [
+      "Nina",
+      "Ayan"
+     ],
+     "mood": "fight",
+     "text": "It all boils over at Nina's dinner."
     }
    ]
   },
@@ -332,6 +542,32 @@
      "url": "https://www.realitytea.com/2022/06/06/caroline-stanbury-lindsay-lohan-real-housewives/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Lesa",
+      "Nina"
+     ],
+     "mood": "laugh",
+     "text": "Lesa and Nina put on an American Thanksgiving, in the desert."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Lesa"
+     ],
+     "mood": "laugh",
+     "text": "Ayan comes with a gift that walks in by itself."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Nina"
+     ],
+     "mood": "cold",
+     "text": "Whose side is Nina on, asks Ayan?"
+    }
    ]
   },
   {
@@ -355,7 +591,31 @@
      "A charity gala"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lesa"
+     ],
+     "mood": "crown",
+     "text": "It's Fashion Week, and the biggest night of Lesa's career."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Brooks"
+     ],
+     "mood": "cold",
+     "text": "Ayan and Brooks pick over their fight."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "Stanbury frets that Sergio wants a baby."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e04",
@@ -380,7 +640,23 @@
      "Having children"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "tears",
+     "text": "Stanbury and Sergio hit a wall over having children."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "Sergio laughs with the wrong people."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e05",
@@ -416,7 +692,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Stanbury makes a joke at Lesa's expense about Lesa and Sergio, and it isn't one that Lesa will be repeating at home. So Brooks invites both of them skiing. There's an indoor slope in the mall, and matching suits. Stanbury has brought her own, and won't ski. At Ayan's birthday dinner Stanbury talks about her own wedding instead. She doesn't want to sit with the family at the engagement party, and Sergio's hurt."
+   "drama": "Stanbury makes a joke at Lesa's expense about Lesa and Sergio, and it isn't one that Lesa will be repeating at home. So Brooks invites both of them skiing. There's an indoor slope in the mall, and matching suits. Stanbury has brought her own, and won't ski. At Ayan's birthday dinner Stanbury talks about her own wedding instead. She doesn't want to sit with the family at the engagement party, and Sergio's hurt.",
+   "beats": [
+    {
+     "who": [
+      "Stanbury",
+      "Lesa"
+     ],
+     "mood": "cold",
+     "text": "Stanbury makes a joke about Lesa, and Lesa won't be repeating it at home."
+    },
+    {
+     "who": [
+      "Brooks",
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Brooks takes them skiing in a mall. Stanbury has brought her own suit, and won't ski."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "It's Ayan's birthday dinner. Stanbury talks about her own wedding."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e06",
@@ -454,6 +756,32 @@
      "url": "https://www.realitytea.com/2022/07/18/top-5-takeaways-from-real-housewives-of-dubai-season-1-episode-6/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stanbury",
+      "Lesa"
+     ],
+     "mood": "peace",
+     "text": "There's high tea, and Stanbury and Lesa clear the air, for now."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Nina"
+     ],
+     "mood": "fight",
+     "text": "At Brooks's pool party, Ayan goes after Nina."
+    },
+    {
+     "who": [
+      "Sara",
+      "Brooks"
+     ],
+     "mood": "laugh",
+     "text": "Sara gives advice that nobody ordered."
+    }
    ]
   },
   {
@@ -485,7 +813,32 @@
     "url": "https://www.realitytea.com/2022/07/21/real-housewives-of-dubai-season-1-episode-7/",
     "by": "Reality Tea"
    },
-   "drama": "Stanbury's mother asks if Sergio's parents speak good English. It doesn't get much warmer. Then Ayan arrives in lace, with a train and a veil, at somebody else's engagement party. That isn't the fight, though. Brooks thinks that Sara has criticized her mothering, that Nina passed it on, and that both of them need to hear about it tonight. Sara says that she only meant that Brooks could break a cycle. They're screaming about which word it was when the episode stops."
+   "drama": "Stanbury's mother asks if Sergio's parents speak good English. It doesn't get much warmer. Then Ayan arrives in lace, with a train and a veil, at somebody else's engagement party. That isn't the fight, though. Brooks thinks that Sara has criticized her mothering, that Nina passed it on, and that both of them need to hear about it tonight. Sara says that she only meant that Brooks could break a cycle. They're screaming about which word it was when the episode stops.",
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Do Sergio's parents speak good English, asks Stanbury's mother? It doesn't get much warmer."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "It's Stanbury's engagement party. Ayan comes in white lace, with a train and a veil."
+    },
+    {
+     "who": [
+      "Brooks",
+      "Sara"
+     ],
+     "mood": "fight",
+     "text": "Did Sara criticize her mothering? Brooks needs to hear about it tonight."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e08",
@@ -517,7 +870,31 @@
      "Sara and Akin"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Sara",
+      "Brooks"
+     ],
+     "mood": "fight",
+     "text": "Sara and Brooks blow up a party in the desert."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "crown",
+     "text": "Stanbury and Sergio get their wedding. There are three gowns."
+    },
+    {
+     "who": [
+      "Brooks"
+     ],
+     "mood": "talk",
+     "text": "Brooks's mother visits, and old family history comes with her."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e09",
@@ -541,7 +918,32 @@
     "url": "https://www.realitytea.com/2022/08/03/caroline-brooks-date-jason-cameron/",
     "by": "Reality Tea",
     "tag": "says"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Brooks",
+      "Sara"
+     ],
+     "mood": "cold",
+     "text": "Brooks feels judged by Sara."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Nina"
+     ],
+     "mood": "laugh",
+     "text": "Ayan and Nina try to referee, and make it worse."
+    },
+    {
+     "who": [
+      "Lesa"
+     ],
+     "mood": "laugh",
+     "text": "Lesa settles things with a dancehall battle."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e10",
@@ -561,7 +963,24 @@
      "Nurai Island"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Stanbury leaves her new husband at home, and takes them to a private island."
+    },
+    {
+     "who": [
+      "Stanbury",
+      "Ayan"
+     ],
+     "mood": "cold",
+     "text": "They play Never Have I Ever, and it does its work."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e11",
@@ -581,7 +1000,32 @@
      "Ayan"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lesa",
+      "Nina"
+     ],
+     "mood": "cold",
+     "text": "Where does Nina stand, asks Lesa?"
+    },
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "The weekend ends with Ayan and Stanbury strained."
+    },
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "tears",
+     "text": "Ayan tells the group about her childhood."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e12",
@@ -609,7 +1053,24 @@
      "Stanbury"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lesa",
+      "Ayan"
+     ],
+     "mood": "tears",
+     "text": "Lesa and Ayan hold a send-off, for a loved one with four legs."
+    },
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "talk",
+     "text": "Sara takes everyone north, for the desert and one more round."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e13",
@@ -629,7 +1090,24 @@
      "A goat"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury",
+      "Lesa"
+     ],
+     "mood": "cold",
+     "text": "Lesa copied her designs, says Stanbury."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "She's brought a Book of Lies to prove it."
+    }
+   ]
   },
   {
    "id": "rhodubai-s01e14",
@@ -649,7 +1127,32 @@
      "Letters"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury",
+      "Lesa"
+     ],
+     "mood": "fight",
+     "text": "Stanbury and Lesa keep swinging."
+    },
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "tears",
+     "text": "Ayan talks more about her childhood."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Brooks"
+     ],
+     "mood": "laugh",
+     "text": "They swap gifts that say what they really think."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e01",
@@ -685,7 +1188,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Ayan comes to lunch with Stanbury carrying a pineapple, because it's prickly outside and sweet inside, and that goes well. Taleen's news doesn't. Stanbury has been telling people that Taleen fell over at the Beyoncé concert. By the pool the next day Sara talks about her healing, and Ayan cries. Sara had said something about her in the press, and it felt like a knife. They go inside to have it out, so that Stanbury can enjoy her bread."
+   "drama": "Ayan comes to lunch with Stanbury carrying a pineapple, because it's prickly outside and sweet inside, and that goes well. Taleen's news doesn't. Stanbury has been telling people that Taleen fell over at the Beyoncé concert. By the pool the next day Sara talks about her healing, and Ayan cries. Sara had said something about her in the press, and it felt like a knife. They go inside to have it out, so that Stanbury can enjoy her bread.",
+   "beats": [
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Ayan brings Stanbury a pineapple. It's prickly outside, and sweet inside."
+    },
+    {
+     "who": [
+      "Taleen",
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "Taleen's new. Stanbury has been telling people that she fell over at a concert."
+    },
+    {
+     "who": [
+      "Sara",
+      "Ayan"
+     ],
+     "mood": "tears",
+     "text": "Sara said something about Ayan in the press. It felt like a knife, says Ayan."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e02",
@@ -721,6 +1250,31 @@
      "text": "Ayan says that nobody helped her to start the business. The show cuts to her husband helping.",
      "url": "https://www.realitytea.com/2024/06/12/real-housewives-of-dubai-season-2-episode-2-recap-friendship-on-the-rocks/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brooks",
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "Brooks can't let go of what Stanbury said about her."
+    },
+    {
+     "who": [
+      "Taleen",
+      "Brooks"
+     ],
+     "mood": "fight",
+     "text": "Taleen gives a dinner, and Brooks holds nothing back."
+    },
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "crown",
+     "text": "Ayan starts a new business."
     }
    ]
   },
@@ -758,6 +1312,29 @@
      "text": "Brooks was 26 minutes late, and Stanbury had counted.",
      "url": "https://www.realitytea.com/2024/06/18/real-housewives-of-dubai-season-2-episode-3-recap-dont-cross-the-caro-line/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Stanbury tries hypnotherapy."
+    },
+    {
+     "who": [
+      "Lesa"
+     ],
+     "mood": "talk",
+     "text": "Lesa works on getting her mother to move."
+    },
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "laugh",
+     "text": "Sara goes on a double date."
     }
    ]
   },
@@ -797,7 +1374,32 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Everybody's late, and Ayan sits alone in her crown. She asks each of them to choose a queen at the table and say why. It's going well until Taleen chooses Stanbury, and Brooks rolls her eyes. Then Taleen takes Stanbury away to ask if she and Sergio are all right. When they come back Lesa wants to know what that was about. \"Move on,\" says Taleen, and Lesa tells her that she's being b*tchy."
+   "drama": "Everybody's late, and Ayan sits alone in her crown. She asks each of them to choose a queen at the table and say why. It's going well until Taleen chooses Stanbury, and Brooks rolls her eyes. Then Taleen takes Stanbury away to ask if she and Sergio are all right. When they come back Lesa wants to know what that was about. \"Move on,\" says Taleen, and Lesa tells her that she's being b*tchy.",
+   "beats": [
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "crown",
+     "text": "Ayan gives a dinner for queens. Everybody's late, and she sits alone in her crown."
+    },
+    {
+     "who": [
+      "Taleen",
+      "Brooks"
+     ],
+     "mood": "cold",
+     "text": "Choose a queen at the table, says Ayan. Taleen chooses Stanbury, and Brooks rolls her eyes."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Taleen"
+     ],
+     "mood": "fight",
+     "text": "What was that about, asks Lesa? \"Move on,\" says Taleen. Lesa doesn't."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e05",
@@ -820,7 +1422,31 @@
      "Akin"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "peace",
+     "text": "Sara's boyfriend arrives, and meets her son."
+    },
+    {
+     "who": [
+      "Taleen",
+      "Brooks"
+     ],
+     "mood": "cold",
+     "text": "Taleen takes Brooks to task over some comments."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Stanbury plans a calm night in the desert. It isn't calm."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e06",
@@ -843,7 +1469,30 @@
     "text": "Stanbury asks if Sara is the Brooks whisperer. Sara has an answer, and it's about where she's had her hand.",
     "url": "https://www.realitytea.com/2024/07/10/real-housewives-of-dubai-season-2-episode-6-recap-deserted-friendships/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "fight",
+     "text": "The desert fight finishes itself off."
+    },
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "peace",
+     "text": "Sara and Akin give it a name, before he flies out."
+    },
+    {
+     "who": [
+      "Brooks"
+     ],
+     "mood": "cold",
+     "text": "Brooks notices who missed her son's birthday."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e07",
@@ -877,7 +1526,39 @@
     "url": "https://www.realitytea.com/2024/07/16/real-housewives-of-dubai-season-2-episode-7-recap-the-beauty-and-the-beggar/",
     "by": "Reality Tea"
    },
-   "drama": "At Ayan's launch Brooks and Taleen say sorry to each other, and the room claps. It lasts until lunch. Brooks says that Taleen begged to be on television, and Lesa makes sure that Taleen hears it. At Stanbury's housewarming Brooks arrives with burning sage and an extra guest. Taleen's husband steps in, Brooks tells him that it's women's business, and Taleen asks her where her husband is. Stanbury throws everybody out. They finish it in the driveway."
+   "drama": "At Ayan's launch Brooks and Taleen say sorry to each other, and the room claps. It lasts until lunch. Brooks says that Taleen begged to be on television, and Lesa makes sure that Taleen hears it. At Stanbury's housewarming Brooks arrives with burning sage and an extra guest. Taleen's husband steps in, Brooks tells him that it's women's business, and Taleen asks her where her husband is. Stanbury throws everybody out. They finish it in the driveway.",
+   "beats": [
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "crown",
+     "text": "Ayan launches a beauty line."
+    },
+    {
+     "who": [
+      "Brooks",
+      "Taleen"
+     ],
+     "mood": "peace",
+     "text": "Brooks and Taleen say sorry to each other there, and the room claps. It lasts until lunch."
+    },
+    {
+     "who": [
+      "Brooks"
+     ],
+     "mood": "laugh",
+     "text": "Brooks arrives at Stanbury's housewarming, with burning sage and an extra guest."
+    },
+    {
+     "who": [
+      "Stanbury",
+      "Taleen"
+     ],
+     "mood": "fight",
+     "text": "Stanbury throws everybody out, and they finish it in the driveway."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e08",
@@ -922,7 +1603,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Ayan has a voice note. In it, Sara says that she's not \"her\" biggest fan, and they all think that they know who \"her\" is. Stanbury brings it up at dinner in front of Brooks. Sara looks at Ayan and Lesa and says that it's a terrible thing to do. Lesa, who'd sent it to Ayan in the first place, tells Ayan that she can't trust her now. Brooks looks at Sara and can't speak."
+   "drama": "Ayan has a voice note. In it, Sara says that she's not \"her\" biggest fan, and they all think that they know who \"her\" is. Stanbury brings it up at dinner in front of Brooks. Sara looks at Ayan and Lesa and says that it's a terrible thing to do. Lesa, who'd sent it to Ayan in the first place, tells Ayan that she can't trust her now. Brooks looks at Sara and can't speak.",
+   "beats": [
+    {
+     "who": [
+      "Ayan",
+      "Sara"
+     ],
+     "mood": "cold",
+     "text": "In Bali, Ayan has a voice note. In it, Sara says that she's not \"her\" biggest fan."
+    },
+    {
+     "who": [
+      "Stanbury",
+      "Brooks"
+     ],
+     "mood": "cold",
+     "text": "Stanbury brings it up in front of Brooks. They all think that they know who \"her\" is."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Ayan"
+     ],
+     "mood": "fight",
+     "text": "Lesa had sent it to Ayan. She can't trust her now, she says."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e09",
@@ -962,7 +1669,32 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "It wasn't about Brooks at all. Sara had meant Taleen, on the night when Taleen asked a divorced woman where her husband was. Stanbury says sorry for bringing it up, and Ayan's finished with her. Lesa goes to see how Ayan is, and 20 minutes later comes out sobbing. Ayan says that she'd warned Lesa about the note before dinner, and that Lesa pretended to be shocked. In the hallway Brooks is thrilled. The house of cards is falling, she says."
+   "drama": "It wasn't about Brooks at all. Sara had meant Taleen, on the night when Taleen asked a divorced woman where her husband was. Stanbury says sorry for bringing it up, and Ayan's finished with her. Lesa goes to see how Ayan is, and 20 minutes later comes out sobbing. Ayan says that she'd warned Lesa about the note before dinner, and that Lesa pretended to be shocked. In the hallway Brooks is thrilled. The house of cards is falling, she says.",
+   "beats": [
+    {
+     "who": [
+      "Sara",
+      "Taleen"
+     ],
+     "mood": "laugh",
+     "text": "It was never about Brooks. Sara had meant Taleen."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Lesa"
+     ],
+     "mood": "tears",
+     "text": "Lesa goes to see how Ayan is. Twenty minutes later she comes out sobbing."
+    },
+    {
+     "who": [
+      "Brooks"
+     ],
+     "mood": "laugh",
+     "text": "In the hallway, Brooks is thrilled. The house of cards is falling, she says."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e10",
@@ -1006,7 +1738,37 @@
      "url": "https://www.realitytea.com/2024/08/13/real-housewives-of-dubai-season-2-episode-10-recap-dressed-to-the-whines/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "Three women skip dinner, and pay for it. Stanbury tries to make peace."
+    },
+    {
+     "who": [
+      "Ayan"
+     ],
+     "mood": "laugh",
+     "text": "Ayan finds out how old she really is."
+    },
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "cold",
+     "text": "Sara's boyfriend puts her on the spot."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$45,000",
+    "text": "What a podcast offered Sara. She turned it down.",
+    "url": "https://www.realitytea.com/2024/08/13/real-housewives-of-dubai-season-2-episode-10-recap-dressed-to-the-whines/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhodubai-s02e11",
@@ -1032,7 +1794,31 @@
     "text": "Sara found out that the woman looking after her son had been switching off the cameras and bringing men in.",
     "url": "https://www.realitytea.com/2024/08/20/real-housewives-of-dubai-season-2-episode-11-recap-hold-your-horses/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stanbury",
+      "Ayan"
+     ],
+     "mood": "peace",
+     "text": "At Brooks's polo day, Stanbury and Ayan settle up."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "cold",
+     "text": "It's Stanbury's birthday, and Sergio gives her an ultimatum."
+    },
+    {
+     "who": [
+      "Sara"
+     ],
+     "mood": "cold",
+     "text": "Sara comes home to something upsetting."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e12",
@@ -1055,7 +1841,31 @@
      "A cookbook"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lesa"
+     ],
+     "mood": "crown",
+     "text": "Lesa launches a skincare line."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Brooks"
+     ],
+     "mood": "fight",
+     "text": "There's golf, and Lesa has something to ask Brooks."
+    },
+    {
+     "who": [
+      "Taleen"
+     ],
+     "mood": "laugh",
+     "text": "Taleen feeds the fire."
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e13",
@@ -1083,7 +1893,32 @@
     "url": "https://www.realitytea.com/2024/09/03/real-housewives-of-dubai-season-2-finale-recap-best-friends-for-never/",
     "by": "Reality Tea"
    },
-   "drama": "Ayan and Stanbury greet their guests from two thrones, and everybody's supposed to kiss their hands. Lesa won't. Then there's a video about their friendship. Ayan wants to talk, and it comes out: did she tell Lesa that Stanbury had said Lesa was bragging about a house in the Cotswolds? Ayan says that she never used the word. Lesa swears on her children's lives that she did. Neither of them lets go of it. \"Ladies and gentlemen,\" says Brooks, \"I am not the problem.\""
+   "drama": "Ayan and Stanbury greet their guests from two thrones, and everybody's supposed to kiss their hands. Lesa won't. Then there's a video about their friendship. Ayan wants to talk, and it comes out: did she tell Lesa that Stanbury had said Lesa was bragging about a house in the Cotswolds? Ayan says that she never used the word. Lesa swears on her children's lives that she did. Neither of them lets go of it. \"Ladies and gentlemen,\" says Brooks, \"I am not the problem.\"",
+   "beats": [
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "crown",
+     "text": "Ayan and Stanbury sit on two thrones, and everybody's supposed to kiss their hands."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Ayan"
+     ],
+     "mood": "fight",
+     "text": "Did Ayan use the word \"bragging\"? Lesa swears that she did, and Ayan says never."
+    },
+    {
+     "who": [
+      "Brooks"
+     ],
+     "mood": "laugh",
+     "text": "\"Ladies and gentlemen,\" says Brooks, \"I am not the problem.\""
+    }
+   ]
   },
   {
    "id": "rhodubai-s02e14",
@@ -1114,6 +1949,31 @@
      "text": "Brooks tried a healing course this season. She asked for her money back, and Stanbury says that she wanted to sue.",
      "url": "https://www.realitytea.com/2024/09/10/real-housewives-of-dubai-season-2-reunion-part-1-recap/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Ayan",
+      "Stanbury"
+     ],
+     "mood": "peace",
+     "text": "Ayan and Stanbury arrive as allies. They made up on a very long flight."
+    },
+    {
+     "who": [
+      "Taleen",
+      "Brooks"
+     ],
+     "mood": "fight",
+     "text": "Taleen and Brooks go at it."
+    },
+    {
+     "who": [
+      "Stanbury"
+     ],
+     "mood": "talk",
+     "text": "Stanbury clears up some talk about her past."
     }
    ]
   },
@@ -1153,7 +2013,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Lesa has brought a journal that Stanbury sells, to show where it came from. Stanbury says that she never claimed to have written it. Then it's the voice note. Ayan says that Lesa knew. Andy has asked the producer, who says that Ayan did tell her. Lesa says yes, on the way in to dinner, and she didn't know that it was hers. They both apologize. Then Lesa says that Ayan wished her dead, cries, and leaves. When she comes back they agree not to close the door."
+   "drama": "Lesa has brought a journal that Stanbury sells, to show where it came from. Stanbury says that she never claimed to have written it. Then it's the voice note. Ayan says that Lesa knew. Andy has asked the producer, who says that Ayan did tell her. Lesa says yes, on the way in to dinner, and she didn't know that it was hers. They both apologize. Then Lesa says that Ayan wished her dead, cries, and leaves. When she comes back they agree not to close the door.",
+   "beats": [
+    {
+     "who": [
+      "Lesa",
+      "Stanbury"
+     ],
+     "mood": "laugh",
+     "text": "Lesa has brought a journal that Stanbury sells, to show where it came from."
+    },
+    {
+     "who": [
+      "Ayan",
+      "Lesa"
+     ],
+     "mood": "cold",
+     "text": "Andy has asked a producer about the voice note. Ayan did warn her."
+    },
+    {
+     "who": [
+      "Lesa",
+      "Ayan"
+     ],
+     "mood": "tears",
+     "text": "Lesa cries, and leaves. When she comes back, they agree not to close the door."
+    }
+   ]
   }
  ],
  "places": [

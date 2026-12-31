@@ -114,7 +114,63 @@
     ],
     "walk": "Austin went wrong. Marie had told somebody a story from LeeAnne's past, and there was a crystal bowl. Brandi and Stephanie think that LeeAnne's frightening. Cary and Mark have been talked about all season.",
     "look": "Cary, who doesn't stay in her seat."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "title": "The impression",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Brandi does an impression of LeeAnne, and LeeAnne has heard about it. Brandi won't do it for her. She thinks that LeeAnne needs help, she says instead."
+      },
+      {
+       "e": 2,
+       "text": "It's a Mad Hatter's party, and Brandi's hat is a dig at LeeAnne."
+      },
+      {
+       "e": 4,
+       "text": "Tiffany gets them to talk it out. Should I be calling you \"Miss,\" asks Brandi? LeeAnne's glass goes down and shatters."
+      },
+      {
+       "e": 9,
+       "text": "In the car, Brandi lets slip that they all know an old story about LeeAnne."
+      }
+     ],
+     "turn": 4,
+     "end": "The next season, they arrive at a party together."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Marie"
+     ],
+     "title": "Who told them?",
+     "beats": [
+      {
+       "e": 4,
+       "text": "At Marie's party, somebody tells an embarrassing story about LeeAnne."
+      },
+      {
+       "e": 6,
+       "text": "LeeAnne and Tiffany ask Marie about it."
+      },
+      {
+       "e": 9,
+       "text": "It came from Marie, LeeAnne finds out. They have it out late at night. By morning Marie's in tears, and would like a hug."
+      },
+      {
+       "e": 11,
+       "text": "LeeAnne threw a bowl, says Marie. It was only flipped over, says LeeAnne. Afterward there was a text, which ended \"or else.\""
+      }
+     ],
+     "turn": 9,
+     "end": "It isn't a threat, says LeeAnne. Andy thinks that it is."
+    }
+   ]
   },
   {
    "season": 2,
@@ -217,7 +273,94 @@
     ],
     "walk": "LeeAnne broke a glass at Brandi's holiday party, and Brandi let out a secret about Cary and Mark. Brandi worked out at the engagement party that LeeAnne had been keeping her and Stephanie apart. There's a tape of LeeAnne that says \"just hands.\"",
     "look": "LeeAnne, when she hears who's coming out next. She'd thought that husbands weren't invited."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Brandi",
+      "Stephanie"
+     ],
+     "title": "Five months",
+     "beats": [
+      {
+       "e": 1,
+       "text": "They were best friends, and they haven't spoken for five months. Stephanie comes over and rubs Brandi's arm. LeeAnne answers for her."
+      },
+      {
+       "e": 2,
+       "text": "They're face to face again, at a costume contest for dogs."
+      },
+      {
+       "e": 3,
+       "text": "They sit down, and cry, and make up. Then LeeAnne comes to Stephanie's Halloween party as Two-Face, and Brandi agrees with her."
+      },
+      {
+       "e": 10,
+       "text": "Brandi says something cruel about Cary. It didn't sound like Brandi, thinks Stephanie. It sounded like LeeAnne."
+      },
+      {
+       "e": 12,
+       "text": "LeeAnne told me not to be friends with Stephanie, says Brandi. She walks out of LeeAnne's party, and Stephanie goes too."
+      }
+     ],
+     "turn": 3,
+     "end": "LeeAnne's left at the table, crying."
+    },
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "title": "Just hands",
+     "beats": [
+      {
+       "e": 7,
+       "text": "Cary has been saying that LeeAnne's surgeon isn't a plastic surgeon. LeeAnne says what she'd like to do to her, and her mic is on."
+      },
+      {
+       "e": 8,
+       "text": "At dinner in a cave, Cary asks her about it. LeeAnne wishes that Cary were the only person she'd threatened."
+      },
+      {
+       "e": 10,
+       "text": "We'll never be friends, says Cary. LeeAnne screams that she's fake, and a glass hits the floor."
+      },
+      {
+       "e": 13,
+       "text": "Everybody has seen the tape by the reunion. I was frightened, says Cary. LeeAnne only hurts people with words, she says."
+      }
+     ],
+     "turn": 8,
+     "end": "The last that we see of LeeAnne, she's walking around a parking lot in a gown."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Cary"
+     ],
+     "title": "What Brandi blurted out",
+     "beats": [
+      {
+       "e": 5,
+       "text": "Brandi takes Cary and Stephanie away with her family."
+      },
+      {
+       "e": 8,
+       "text": "Cary said that LeeAnne's doctor had killed people, says Brandi. Cary says that she never did."
+      },
+      {
+       "e": 10,
+       "text": "Brandi has had enough of being called a liar. In front of everybody, she says that Cary was the nanny for Mark's children. She babysat, says Cary, and walks out."
+      },
+      {
+       "e": 11,
+       "text": "Cary and her husband each go to see the people who've been talking."
+      }
+     ],
+     "turn": 10,
+     "end": "Two episodes later, Cary follows Brandi out of LeeAnne's party."
+    }
+   ]
   },
   {
    "season": 3,
@@ -780,7 +923,90 @@
     ],
     "walk": "In Thailand LeeAnne kept bringing up that Kary's Mexican, and nobody told Kary until it was about to be on. D'Andra wore LeeAnne's own dress design as a joke. LeeAnne thinks that Kameron left her behind on a night out. Kameron and Stephanie aren't getting on.",
     "look": "Where everybody sits, and who'll sit near LeeAnne."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Kameron",
+      "Brandi"
+     ],
+     "title": "Trash",
+     "beats": [
+      {
+       "e": 4,
+       "text": "A napkin goes in somebody's face, and Kameron calls Brandi trash. Brandi grew up in a trailer. Kameron only meant how she'd behaved, she says, and she's the one who's owed an apology."
+      },
+      {
+       "e": 5,
+       "text": "There's another fight on the last night."
+      },
+      {
+       "e": 6,
+       "text": "Back home, Stephanie takes it up with Kameron. They've been sharing a room."
+      },
+      {
+       "e": 16,
+       "text": "They go back over it at the reunion."
+      }
+     ],
+     "turn": 4,
+     "end": "A year later, it's chicken feet."
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "title": "Nobody told Kary",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Kary's new, and has them all to her villa in Mexico. She and LeeAnne start badly."
+      },
+      {
+       "e": 7,
+       "text": "Kary asks LeeAnne about D'Andra."
+      },
+      {
+       "e": 10,
+       "text": "Kary goes to LeeAnne's wedding. There isn't much to eat."
+      },
+      {
+       "e": 13,
+       "text": "In Thailand, LeeAnne says a lot about Kary, in a taxi."
+      },
+      {
+       "e": 14,
+       "text": "Kary asks LeeAnne whether she pushes Kameron around. LeeAnne snaps her fingers at her, and it all goes up."
+      },
+      {
+       "e": 17,
+       "text": "Kary has seen the tape. LeeAnne kept bringing up that she's Mexican, and nobody told her. LeeAnne cries, and says sorry. Kary doesn't accept it."
+      }
+     ],
+     "turn": 14,
+     "end": "LeeAnne left the show the next month."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Kameron"
+     ],
+     "title": "Waiting behind the door",
+     "beats": [
+      {
+       "e": 13,
+       "text": "LeeAnne wants to go home, with Kameron. Kameron's in the bathroom. She gets back 20 minutes later, and LeeAnne is waiting behind the door."
+      },
+      {
+       "e": 14,
+       "text": "Kameron left her, says LeeAnne, and then she runs to her room. Kameron finishes everybody's dinner. Then she sits on the floor outside LeeAnne's door, and says sorry."
+      }
+     ],
+     "turn": 14,
+     "end": "\"If you're gonna retreat, I'm gonna eat!\""
+    }
+   ]
   },
   {
    "season": 5,
@@ -888,7 +1114,125 @@
     ],
     "walk": "Kary said something cruel about the man who took them to look for Bigfoot. Kary and Brandi pulled J.R.'s bedroom apart at Southfork. Tiffany and Kameron have been falling out over chicken feet, and everything else. Nobody knows if Brandi's staying.",
     "look": "Kameron has brought a suitcase. It's evidence."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Tiffany M",
+      "Kameron"
+     ],
+     "title": "Chicken feet",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Tiffany has them to brunch. There are chicken feet, and Kameron doesn't want one. Tiffany keeps offering."
+      },
+      {
+       "e": 3,
+       "text": "You should loosen up, Tiffany tells her, at Kary's birthday."
+      },
+      {
+       "e": 17,
+       "text": "At the reunion, Kameron has a suitcase full of evidence."
+      },
+      {
+       "e": 18,
+       "text": "They go through it all again, and it's the last hour of the show."
+      }
+     ],
+     "turn": 2,
+     "end": "They never did agree about lunch."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Tiffany M"
+     ],
+     "title": "The question",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Brandi cries about an old video, where she made fun of the way that Asian people look. Tiffany is the newest person at the table. She tells them what it was like for her."
+      },
+      {
+       "e": 6,
+       "text": "Tiffany puts crickets on the pizza, without saying. Brandi's sick."
+      },
+      {
+       "e": 8,
+       "text": "Do I make you uncomfortable, Brandi asks her, in front of everybody? She can't leave it alone, and nobody helps."
+      },
+      {
+       "e": 9,
+       "text": "Tiffany has left Austin, and hasn't told anyone."
+      },
+      {
+       "e": 18,
+       "text": "At the reunion, they all tell Tiffany that they should have said something."
+      }
+     ],
+     "turn": 8,
+     "end": "Brandi isn't a racist, says Tiffany, but she wasn't made welcome."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Kary"
+     ],
+     "title": "Out on the water",
+     "beats": [
+      {
+       "e": 2,
+       "text": "D'Andra makes too much of being careful, says Kary, across a room. D'Andra had been very sick once."
+      },
+      {
+       "e": 4,
+       "text": "They nearly come to blows, at a winery."
+      },
+      {
+       "e": 7,
+       "text": "On the bus to Austin, Kary hears D'Andra talking about her."
+      },
+      {
+       "e": 8,
+       "text": "They make peace, out on the water."
+      },
+      {
+       "e": 16,
+       "text": "D'Andra goes to Kary's door, to see if she's all right. I've been drinking too much, says Kary."
+      }
+     ],
+     "turn": 8,
+     "end": "Then they dress as the cast of Dallas, and go down to dinner."
+    },
+    {
+     "who": [
+      "Brandi",
+      "D'Andra"
+     ],
+     "title": "It isn't Christian",
+     "beats": [
+      {
+       "e": 9,
+       "text": "D'Andra has an evening with a shaman."
+      },
+      {
+       "e": 10,
+       "text": "Brandi has been thinking about it. It isn't Christian, she tells D'Andra, at somebody else's birthday party."
+      },
+      {
+       "e": 11,
+       "text": "They clash over it again."
+      },
+      {
+       "e": 12,
+       "text": "There's a story in the press, and that splits them."
+      }
+     ],
+     "turn": 10,
+     "end": "Three years earlier, D'Andra gave them all an \"Honestea,\" with a gavel."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -931,7 +1275,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Brandi does an impression of LeeAnne, and LeeAnne has heard about it. At Marie's party Tiffany comes over first to ask, with LeeAnne just behind Tiffany's shoulder, waiting. Brandi won't perform it. LeeAnne walks off, then comes back to say that they've been warned. So Brandi takes LeeAnne to a sofa and says it: she thinks LeeAnne needs help, and uses charity events to get attention. LeeAnne asks if that means pathetic. Brandi doesn't take it back, and LeeAnne ends the night in the kitchen, washing dishes."
+   "drama": "Brandi does an impression of LeeAnne, and LeeAnne has heard about it. At Marie's party Tiffany comes over first to ask, with LeeAnne just behind Tiffany's shoulder, waiting. Brandi won't perform it. LeeAnne walks off, then comes back to say that they've been warned. So Brandi takes LeeAnne to a sofa and says it: she thinks LeeAnne needs help, and uses charity events to get attention. LeeAnne asks if that means pathetic. Brandi doesn't take it back, and LeeAnne ends the night in the kitchen, washing dishes.",
+   "beats": [
+    {
+     "who": [
+      "LeeAnne",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Brandi does an impression of LeeAnne, and LeeAnne has heard about it."
+    },
+    {
+     "who": [
+      "Tiffany",
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany asks about it first, with LeeAnne waiting just behind her shoulder."
+    },
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "fight",
+     "text": "I think you need help, Brandi tells LeeAnne, on a sofa."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "tears",
+     "text": "LeeAnne ends the night in the kitchen, washing dishes."
+    }
+   ]
   },
   {
    "id": "rhod-s01e02",
@@ -969,6 +1346,23 @@
      "text": "LeeAnne had won \"Most Botanical\" the year before. Brandi and Stephanie made theirs at home, with a hot glue gun.",
      "url": "https://www.realitytea.com/2016/04/19/real-housewives-dallas-recap-youre-st/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "It's the Mad Hatter's Tea Party. Brandi's hat is a dig at LeeAnne."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne doesn't miss it."
     }
    ]
   },
@@ -1009,6 +1403,30 @@
      "url": "https://www.realitytea.com/2016/04/26/real-housewives-dallas-recap-bow-bow-bow/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Tiffany",
+      "Cary"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany gets a tour of Cary's closet."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Brandi has a night at a strip club, and it causes trouble at home."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "talk",
+     "text": "There's a family secret, about her grandfather."
+    }
    ]
   },
   {
@@ -1045,7 +1463,41 @@
     ],
     "c": 0
    },
-   "drama": "Tiffany wants LeeAnne and Brandi to talk it out, and it goes badly fast. Brandi wonders if she should be calling LeeAnne \"Miss,\" because of the age gap. LeeAnne talks to Cary and Stephanie instead, about what happens to people in the charity world who pick the wrong side. Then the glass goes down on the ground and shatters. When Stephanie says that it isn't classy, LeeAnne gets close and promises to finish Stephanie in charity if that friendship goes on. Stephanie cries, and Brandi holds on to her."
+   "drama": "Tiffany wants LeeAnne and Brandi to talk it out, and it goes badly fast. Brandi wonders if she should be calling LeeAnne \"Miss,\" because of the age gap. LeeAnne talks to Cary and Stephanie instead, about what happens to people in the charity world who pick the wrong side. Then the glass goes down on the ground and shatters. When Stephanie says that it isn't classy, LeeAnne gets close and promises to finish Stephanie in charity if that friendship goes on. Stephanie cries, and Brandi holds on to her.",
+   "beats": [
+    {
+     "who": [
+      "Tiffany",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Tiffany wants LeeAnne and Brandi to talk it out. It goes badly, fast."
+    },
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "Should I be calling you \"Miss,\" asks Brandi?"
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Stephanie"
+     ],
+     "mood": "fight",
+     "text": "LeeAnne's glass goes down, and shatters. It isn't classy, says Stephanie."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "Stephanie cries, and Brandi holds on to her."
+    }
+   ]
   },
   {
    "id": "rhod-s01e05",
@@ -1071,7 +1523,38 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2016/05/10/real-housewives-dallas-recap-friendship-offfriendship/"
+   "recap": "https://www.realitytea.com/2016/05/10/real-housewives-dallas-recap-friendship-offfriendship/",
+   "beats": [
+    {
+     "who": [
+      "Tiffany",
+      "LeeAnne"
+     ],
+     "mood": "fight",
+     "text": "Tiffany and LeeAnne clash."
+    },
+    {
+     "who": [
+      "Cary"
+     ],
+     "mood": "laugh",
+     "text": "Cary gets a champagne shower."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Brandi has a barbecue, and her husband skips it."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$75,000",
+    "text": "Stephanie's anniversary bracelet, says the screen.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-5-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s01e06",
@@ -1096,7 +1579,24 @@
      "Stephanie"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "LeeAnne",
+      "Marie"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne and Tiffany ask Marie about the gossip."
+    },
+    {
+     "who": [
+      "Cary"
+     ],
+     "mood": "laugh",
+     "text": "Cary's husband has a racy photo shoot, for her business."
+    }
+   ]
   },
   {
    "id": "rhod-s01e07",
@@ -1132,6 +1632,22 @@
      "text": "Heidi's kitchen serves a dish called B*tches in a Birkin. It's pigs in a blanket.",
      "url": "https://www.realitytea.com/2016/05/24/real-housewives-dallas-recap-vampira/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Tiffany"
+     ],
+     "mood": "crown",
+     "text": "Tiffany and Aaron play a charity show."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "There's hard news about Brandi's brother."
     }
    ]
   },
@@ -1169,6 +1685,29 @@
      "url": "https://www.realitytea.com/2016/05/31/real-housewives-of-dallas-recap-happy-birthday/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Stephanie's husband tries to run his own birthday party."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "crown",
+     "text": "LeeAnne gives a speech."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "Brandi's tipsy, and invites everybody away."
+    }
    ]
   },
   {
@@ -1200,7 +1739,39 @@
     ],
     "c": 1
    },
-   "drama": "On the drive Brandi lets slip that she and Stephanie already know an embarrassing story from LeeAnne's past, and that it came from Marie. LeeAnne is livid, and that night has it out with Marie. By morning Marie is in tears, asking for a hug. At dinner Tiffany says that she didn't hear a thing. Nobody believes it. She tells Brandi that she has to talk down to her, Brandi leaves the table, and Cary ends the meal."
+   "drama": "On the drive Brandi lets slip that she and Stephanie already know an embarrassing story from LeeAnne's past, and that it came from Marie. LeeAnne is livid, and that night has it out with Marie. By morning Marie is in tears, asking for a hug. At dinner Tiffany says that she didn't hear a thing. Nobody believes it. She tells Brandi that she has to talk down to her, Brandi leaves the table, and Cary ends the meal.",
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "In the car, Brandi lets slip a story about LeeAnne. It came from Marie."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Marie"
+     ],
+     "mood": "fight",
+     "text": "LeeAnne has it out with Marie, late at night."
+    },
+    {
+     "who": [
+      "Marie"
+     ],
+     "mood": "tears",
+     "text": "By morning Marie's in tears, and would like a hug."
+    },
+    {
+     "who": [
+      "Tiffany"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany didn't hear a thing, she says. Nobody believes it."
+    }
+   ]
   },
   {
    "id": "rhod-s01e10",
@@ -1231,7 +1802,31 @@
      "url": "https://www.realitytea.com/2016/06/14/real-housewives-dallas-finale-recap-glitter-farts-golf-balls/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Stephanie has a party at the golf, and it starts early."
+    },
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Cary and LeeAnne split the group."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$50,000",
+    "text": "What LeeAnne's told that she could make for one speech.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2016/06/the-real-housewives-of-dallas-episode-10-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s01e11",
@@ -1264,7 +1859,32 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Andy goes back to Austin. Marie says that LeeAnne threw a crystal bowl, and LeeAnne says that it was only flipped over. Then there's the text that came afterward, telling Marie to stop talking \"or else.\" LeeAnne says it isn't a threat. Andy says that it is. Marie says that she went to the police about it, and that she'd still like to be friends, possibly. She has also paid people to go after LeeAnne online, and Cary told her at the time that it was too much."
+   "drama": "Andy goes back to Austin. Marie says that LeeAnne threw a crystal bowl, and LeeAnne says that it was only flipped over. Then there's the text that came afterward, telling Marie to stop talking \"or else.\" LeeAnne says it isn't a threat. Andy says that it is. Marie says that she went to the police about it, and that she'd still like to be friends, possibly. She has also paid people to go after LeeAnne online, and Cary told her at the time that it was too much.",
+   "beats": [
+    {
+     "who": [
+      "Marie",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne threw a bowl, says Marie. It was only flipped over, says LeeAnne."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "There's a text that ends \"or else.\" It isn't a threat, says LeeAnne. It is, says Andy."
+    },
+    {
+     "who": [
+      "Marie",
+      "LeeAnne"
+     ],
+     "mood": "talk",
+     "text": "Marie would still like to be friends, possibly."
+    }
+   ]
   },
   {
    "id": "rhod-s02e01",
@@ -1296,7 +1916,41 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "They haven't spoken for five months, and it's at Mark's birthday party that they have to. Brandi arrives with LeeAnne, who tells her where to stand. Stephanie comes over and rubs Brandi's arm, and Brandi looks away. When Stephanie tries again LeeAnne answers for her: why not just send a text? Brandi leaves in tears with LeeAnne beside her. A year before, LeeAnne was the one that they were both afraid of."
+   "drama": "They haven't spoken for five months, and it's at Mark's birthday party that they have to. Brandi arrives with LeeAnne, who tells her where to stand. Stephanie comes over and rubs Brandi's arm, and Brandi looks away. When Stephanie tries again LeeAnne answers for her: why not just send a text? Brandi leaves in tears with LeeAnne beside her. A year before, LeeAnne was the one that they were both afraid of.",
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "Brandi and Stephanie haven't spoken for five months."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "Brandi arrives with LeeAnne, who tells her where to stand."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "Stephanie rubs Brandi's arm. LeeAnne answers for her: why not just send a text?"
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Kameron"
+     ],
+     "mood": "talk",
+     "text": "Meet D'Andra and Kameron."
+    }
+   ]
   },
   {
    "id": "rhod-s02e02",
@@ -1327,7 +1981,31 @@
      "url": "https://www.realitytea.com/2017/08/22/real-housewives-dallas-recap-real-hot-dog-fashionistas-dallas/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "There's a costume contest for dogs, and Brandi and Stephanie are face to face."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "crown",
+     "text": "D'Andra has her eye on her mother's company."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$5.1 million",
+    "text": "What Travis spent on a house, before he told Stephanie.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-2-mutts-mansions-and-so-much-crying/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e03",
@@ -1366,7 +2044,41 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "LeeAnne has come to Stephanie's Halloween party as Two-Face, with a rhinestone bracelet like Stephanie's, and it isn't hard to work out who she's meant to be. Travis wants her thrown out. Stephanie says no, ignore it. She tells LeeAnne that she makes her nervous, and LeeAnne says that what Stephanie says about her goes all round Dallas. Outside, Brandi agrees with LeeAnne that Stephanie has been two-faced. It's a bad night to say it: she and Stephanie have only just made up."
+   "drama": "LeeAnne has come to Stephanie's Halloween party as Two-Face, with a rhinestone bracelet like Stephanie's, and it isn't hard to work out who she's meant to be. Travis wants her thrown out. Stephanie says no, ignore it. She tells LeeAnne that she makes her nervous, and LeeAnne says that what Stephanie says about her goes all round Dallas. Outside, Brandi agrees with LeeAnne that Stephanie has been two-faced. It's a bad night to say it: she and Stephanie have only just made up.",
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "Stephanie"
+     ],
+     "mood": "peace",
+     "text": "Brandi and Stephanie sit down at last, and cry."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne comes to Stephanie's Halloween party as Two-Face, in a bracelet like Stephanie's."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "You make me nervous, Stephanie tells her."
+    },
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Outside, Brandi agrees with LeeAnne about her."
+    }
+   ]
   },
   {
    "id": "rhod-s02e04",
@@ -1402,6 +2114,23 @@
      "text": "Stephanie gave Kameron first prize for her pink princess costume: \"You're everything I wish I was tonight.\"",
      "url": "https://www.realitytea.com/2017/09/05/real-housewives-dallas-recap-social-grace-zip-codes/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Kameron",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "There's an invitation to Memphis, and Kameron isn't on it. She minds how it's done."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "talk",
+     "text": "D'Andra learns why her mother won't hand over the business."
     }
    ]
   },
@@ -1445,7 +2174,38 @@
      "url": "https://www.realitytea.com/2017/09/12/real-housewives-dallas-recap-memphis-fishin-dallas-bitchin/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "Stephanie"
+     ],
+     "mood": "peace",
+     "text": "Brandi goes away with Cary and Stephanie."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne is left behind."
+    },
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Kameron pitches dog food. It's called Sparkle Dog, and it's pink."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$28",
+    "text": "A bag of Sparkle Dog. It really did reach the shops.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-5-catfishin-and-cardboard-posters-and-did-we-hear-the-c-word/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e06",
@@ -1478,7 +2238,23 @@
     "text": "Kameron got a pink gift bag before the Honestea started. There was Jack Daniel's in it.",
     "url": "https://www.realitytea.com/2017/09/19/real-housewives-dallas-recap-gavels-grievances/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne has a surprise at the State Fair."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "D'Andra gives an \"Honestea,\" with a gavel. It goes sideways."
+    }
+   ]
   },
   {
    "id": "rhod-s02e07",
@@ -1504,7 +2280,32 @@
     "url": "https://www.realitytea.com/2017/09/26/real-housewives-of-dallas-recap-triple-board-certifiable/",
     "by": "Reality Tea"
    },
-   "drama": "Cary has been telling people that LeeAnne's surgeon isn't a plastic surgeon. On the day of the operation LeeAnne, who has had something to relax her, says what she'd like to do to Cary, and her mic is on. In Mexico Brandi repeats it in the hot tub, with actions. There's a lot of laughing about LeeAnne's doctor. Kameron, who's new, doesn't know what to do with it."
+   "drama": "Cary has been telling people that LeeAnne's surgeon isn't a plastic surgeon. On the day of the operation LeeAnne, who has had something to relax her, says what she'd like to do to Cary, and her mic is on. In Mexico Brandi repeats it in the hot tub, with actions. There's a lot of laughing about LeeAnne's doctor. Kameron, who's new, doesn't know what to do with it.",
+   "beats": [
+    {
+     "who": [
+      "LeeAnne",
+      "Cary"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne's waiting for surgery. She says what she'd like to do to Cary, and her mic is on."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Cary"
+     ],
+     "mood": "laugh",
+     "text": "In Mexico, Brandi repeats it in the hot tub, with actions."
+    },
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Kameron's new, and doesn't know what to do with it."
+    }
+   ]
   },
   {
    "id": "rhod-s02e08",
@@ -1534,7 +2335,39 @@
      "url": "https://www.bravotv.com/the-real-housewives-of-dallas/season-2/blogs/brandi-redmond/brandi-this-made-me-doubt-cary-for-the"
     }
    ],
-   "drama": "Dinner's in a cave, and Brandi suggests Two Truths and a Lie. Cary uses her turn to ask LeeAnne about wanting to strangle her. LeeAnne doesn't deny it: she wishes that Cary were the only person she'd threatened. So how did it start? Brandi says that Cary told her LeeAnne's doctor had killed people. Cary says that she never did. Stephanie says that she heard about it from Brandi at the time. Cary came for a fight with LeeAnne and has ended up in one with Brandi, and LeeAnne hasn't had to raise her voice."
+   "drama": "Dinner's in a cave, and Brandi suggests Two Truths and a Lie. Cary uses her turn to ask LeeAnne about wanting to strangle her. LeeAnne doesn't deny it: she wishes that Cary were the only person she'd threatened. So how did it start? Brandi says that Cary told her LeeAnne's doctor had killed people. Cary says that she never did. Stephanie says that she heard about it from Brandi at the time. Cary came for a fight with LeeAnne and has ended up in one with Brandi, and LeeAnne hasn't had to raise her voice.",
+   "beats": [
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Dinner's in a cave. Cary asks LeeAnne about wanting to strangle her."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne wishes that Cary were the only person she'd threatened."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Cary"
+     ],
+     "mood": "fight",
+     "text": "Brandi and Cary argue about who said what about LeeAnne's doctor."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "crown",
+     "text": "LeeAnne hasn't had to raise her voice."
+    }
+   ]
   },
   {
    "id": "rhod-s02e09",
@@ -1567,7 +2400,25 @@
     "text": "The hotel had set up an obstacle course on the beach. Brandi's name for Kameron, not to her face, was \"Big Bird.\"",
     "url": "https://www.realitytea.com/2017/10/10/real-housewives-dallas-recap-wiener-hunting-sesame-street/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Stephanie",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "There's a heist, for a room key."
+    },
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "On a yacht, out come the rumors about each other's men."
+    }
+   ]
   },
   {
    "id": "rhod-s02e10",
@@ -1606,7 +2457,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Cary tells LeeAnne that they'll never be friends. LeeAnne screams that she's fake, Cary makes a remark about her breath, and a glass hits the floor. LeeAnne's belt flies off too. Kameron, quietly: this is why you have plastic. It isn't over. Brandi has had enough of being called a liar, and says in front of everybody that Cary was the nanny for Mark's children. Cary says yes, she babysat, and walks out. Stephanie's worried. That didn't sound like Brandi, it sounded like LeeAnne."
+   "drama": "Cary tells LeeAnne that they'll never be friends. LeeAnne screams that she's fake, Cary makes a remark about her breath, and a glass hits the floor. LeeAnne's belt flies off too. Kameron, quietly: this is why you have plastic. It isn't over. Brandi has had enough of being called a liar, and says in front of everybody that Cary was the nanny for Mark's children. Cary says yes, she babysat, and walks out. Stephanie's worried. That didn't sound like Brandi, it sounded like LeeAnne.",
+   "beats": [
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "mood": "fight",
+     "text": "LeeAnne screams that Cary's fake. A glass hits the floor, and her belt flies off."
+    },
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "This is why you have plastic, says Kameron."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Cary"
+     ],
+     "mood": "fight",
+     "text": "Brandi says something in front of everybody about how Cary met Mark. Cary walks out."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "That didn't sound like Brandi, thinks Stephanie. It sounded like LeeAnne."
+    }
+   ]
   },
   {
    "id": "rhod-s02e11",
@@ -1650,6 +2534,23 @@
      "url": "https://www.realitytea.com/2017/10/24/real-housewives-dallas-recap-nanny-confessor/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "crown",
+     "text": "Kameron launches Sparkle Dog, with a very pink party."
+    },
+    {
+     "who": [
+      "Cary",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Cary and her husband each go to see the people who've been talking."
+    }
    ]
   },
   {
@@ -1682,7 +2583,46 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "It's LeeAnne and Rich's engagement party, and Brandi has been adding things up. She says that LeeAnne told her not to be friends with Stephanie. LeeAnne swears on her grandmother's Bible that she didn't. Brandi lists the threats, swears at her, wishes her luck with the wedding, and goes. Stephanie, D'Andra and Cary follow. LeeAnne sits at the table and cries, and Kameron's still trying to establish whether anybody was really going to be killed."
+   "drama": "It's LeeAnne and Rich's engagement party, and Brandi has been adding things up. She says that LeeAnne told her not to be friends with Stephanie. LeeAnne swears on her grandmother's Bible that she didn't. Brandi lists the threats, swears at her, wishes her luck with the wedding, and goes. Stephanie, D'Andra and Cary follow. LeeAnne sits at the table and cries, and Kameron's still trying to establish whether anybody was really going to be killed.",
+   "beats": [
+    {
+     "who": [
+      "LeeAnne",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "It's LeeAnne's engagement party, and Brandi has been adding things up."
+    },
+    {
+     "who": [
+      "Brandi",
+      "LeeAnne"
+     ],
+     "mood": "fight",
+     "text": "Brandi goes through the threats, wishes her luck with the wedding, and leaves."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "tears",
+     "text": "LeeAnne sits at the table, and cries."
+    },
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Was anybody really going to be killed, asks Kameron?"
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$8,000",
+    "text": "A wallet that Mark gives Cary. There's a Birkin too.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-episode-12-the-finale/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s02e13",
@@ -1726,7 +2666,32 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Everybody has seen the tape now: \"just hands.\" Cary says that she was frightened. LeeAnne says that she's only ever hurt people with words, and Stephanie brings up the glass. Then Andy mentions that Mark's coming out. LeeAnne thought that husbands weren't invited, and says that it's one-sided. She gets up in her gown and goes, and the last that we see of her she's walking around a parking lot."
+   "drama": "Everybody has seen the tape now: \"just hands.\" Cary says that she was frightened. LeeAnne says that she's only ever hurt people with words, and Stephanie brings up the glass. Then Andy mentions that Mark's coming out. LeeAnne thought that husbands weren't invited, and says that it's one-sided. She gets up in her gown and goes, and the last that we see of her she's walking around a parking lot.",
+   "beats": [
+    {
+     "who": [
+      "Cary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Everybody has seen the tape now. I was frightened, says Cary."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne only hurts people with words, she says. Stephanie brings up the glass."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne walks out in her gown, and goes around a parking lot."
+    }
+   ]
   },
   {
    "id": "rhod-s02e14",
@@ -1756,7 +2721,31 @@
     "text": "They each had to name a rose and a thorn from the season. LeeAnne's thorn was herself.",
     "url": "https://www.realitytea.com/2017/11/14/real-housewives-dallas-recap-falling-apart-like-cheap-pantyhose/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Cary"
+     ],
+     "mood": "talk",
+     "text": "Cary and Mark talk about the rumors."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Kameron"
+     ],
+     "mood": "talk",
+     "text": "D'Andra and Kameron have a few regrets."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "Who's coming to LeeAnne's wedding?"
+    }
+   ]
   },
   {
    "id": "rhod-s03e01",
@@ -4182,7 +5171,31 @@
     "text": "Travis's lockers bring in $70 million a year, so Stephanie sends D'Andra to him for advice.",
     "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "talk",
+     "text": "Meet Kary. She's new."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne has a wedding to plan, and it's getting to her."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "Stephanie holds a \"Friendtervention.\""
+    }
+   ]
   },
   {
    "id": "rhod-s04e02",
@@ -4212,6 +5225,22 @@
      "text": "Brandi spent $729 on her ten-year-old to be liked again.",
      "url": "https://www.realitytea.com/2019/09/12/real-housewives-of-dallas-recap-roasted-nuts/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "D'Andra turns 50, and gets a roast."
+    },
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "crown",
+     "text": "Kary invites everyone to Mexico."
     }
    ]
   },
@@ -4261,7 +5290,31 @@
      "url": "https://www.realitytea.com/2019/09/19/real-housewives-of-dallas-recap-who-careyes/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "D'Andra has a \"hair emergency.\""
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "They get to Kary's villa, and Kary and LeeAnne start badly."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$25,000",
+    "text": "What LeeAnne's wedding dress is worth. The designer does it as a favor.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-three/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s04e04",
@@ -4296,7 +5349,41 @@
     "url": "https://www.realitytea.com/2019/09/26/real-housewives-of-dallas-recap-3/",
     "by": "Reality Tea"
    },
-   "drama": "A bad word is said across a restaurant, a napkin goes in somebody's face, and Kameron calls Brandi trash. On the bus she apologizes, more or less. At the pool Brandi tells Kary why it stings: she grew up in a trailer, and other children weren't allowed to come over. Kary fetches Kameron to hear it. Kameron says that she only meant the behavior, that she's the one who's owed an apology, and leaves. She's sharing a room with Stephanie, who's now furious."
+   "drama": "A bad word is said across a restaurant, a napkin goes in somebody's face, and Kameron calls Brandi trash. On the bus she apologizes, more or less. At the pool Brandi tells Kary why it stings: she grew up in a trailer, and other children weren't allowed to come over. Kary fetches Kameron to hear it. Kameron says that she only meant the behavior, that she's the one who's owed an apology, and leaves. She's sharing a room with Stephanie, who's now furious.",
+   "beats": [
+    {
+     "who": [
+      "Kameron",
+      "Brandi"
+     ],
+     "mood": "fight",
+     "text": "A napkin goes in somebody's face, and Kameron calls Brandi trash."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Kary"
+     ],
+     "mood": "tears",
+     "text": "Brandi tells Kary why it stings. She grew up in a trailer."
+    },
+    {
+     "who": [
+      "Kameron",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Kameron thinks that she's the one who's owed an apology."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Kameron's sharing a room with Stephanie, who's furious."
+    }
+   ]
   },
   {
    "id": "rhod-s04e05",
@@ -4323,7 +5410,24 @@
     "text": "LeeAnne on Brandi: \"At the end of the day one of us is gonna be eaten by a dinosaur.\" It won't be LeeAnne.",
     "url": "https://www.realitytea.com/2019/10/03/real-housewives-of-dallas-recap-friendship-extinction/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "laugh",
+     "text": "They try a sweat lodge."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Kameron"
+     ],
+     "mood": "fight",
+     "text": "There's one more fight, on the last night."
+    }
+   ]
   },
   {
    "id": "rhod-s04e06",
@@ -4366,7 +5470,31 @@
      "url": "https://www.realitytea.com/2019/10/10/real-housewives-of-dallas-recap-4/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "crown",
+     "text": "LeeAnne has a lingerie shower."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Kameron"
+     ],
+     "mood": "cold",
+     "text": "Stephanie has something to say to Kameron about Mexico."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$8,000",
+    "text": "What D'Andra will save each month by running the business from home.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-six-recap/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s04e07",
@@ -4399,6 +5527,24 @@
      "text": "LeeAnne's bachelorette had a veil with Rich's face on it, many times.",
      "url": "https://www.realitytea.com/2019/10/17/real-housewives-of-dallas-recap-undead-dramas/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "D'Andra",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "They go ghost hunting."
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Kary asks LeeAnne about D'Andra."
     }
    ]
   },
@@ -4439,6 +5585,23 @@
      "url": "https://www.realitytea.com/2019/10/24/real-housewives-of-dallas-recap-crash-boom-bash/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "There's a funeral in Brandi's family."
+    },
+    {
+     "who": [
+      "Kary",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Kary has a girls' night, and Kameron crashes it."
+    }
    ]
   },
   {
@@ -4478,6 +5641,23 @@
      "url": "https://www.realitytea.com/2019/10/31/real-housewives-of-dallas-recap-i-doozy/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "talk",
+     "text": "Kary decides to go to the wedding."
+    },
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "talk",
+     "text": "Brandi hears about another baby."
+    }
    ]
   },
   {
@@ -4503,7 +5683,38 @@
     "url": "https://www.realitytea.com/2019/11/07/real-housewives-of-dallas-recap-hot-diggity-dog/",
     "by": "Reality Tea"
    },
-   "drama": "The ceremony's in the afternoon and the reception's hours later, so the guests are left to themselves. LeeAnne and Rich go to a drive-through for a chili dog. When everybody comes back there isn't much to eat. Stephanie, Kameron and Kary are the only Housewives who came, and they'll be talking about the food for a long time. LeeAnne also has a few things to say to her mother, and puts them in her vows."
+   "drama": "The ceremony's in the afternoon and the reception's hours later, so the guests are left to themselves. LeeAnne and Rich go to a drive-through for a chili dog. When everybody comes back there isn't much to eat. Stephanie, Kameron and Kary are the only Housewives who came, and they'll be talking about the food for a long time. LeeAnne also has a few things to say to her mother, and puts them in her vows.",
+   "beats": [
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "crown",
+     "text": "LeeAnne marries Rich."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "They go to a drive-through afterward, for a chili dog."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "There isn't much to eat at the reception. They'll be talking about it for a long time."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne has a few things to say to her mother, and puts them in her vows."
+    }
+   ]
   },
   {
    "id": "rhod-s04e11",
@@ -4540,7 +5751,30 @@
      "url": "https://www.realitytea.com/2019/11/14/real-housewives-of-dallas-recap-mid-evil-times/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Travis turns 50, and the theme is a midlife crisis."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "D'Andra's mother crashes it."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$75,000",
+    "text": "The band in Travis's backyard.",
+    "url": "https://www.dmagazine.com/arts-entertainment/2019/11/the-real-housewives-of-dallas-season-four-episode-11/",
+    "by": "D Magazine"
+   }
   },
   {
    "id": "rhod-s04e12",
@@ -4572,6 +5806,24 @@
      "text": "The trip out took more than 20 hours. Kameron gave out gold face masks for it.",
      "url": "https://www.realitytea.com/2019/11/21/real-housewives-of-dallas-the-edge-of-reason/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "D'Andra",
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "D'Andra wears LeeAnne's own dress, as a joke."
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "It's only day one in Thailand."
     }
    ]
   },
@@ -4607,7 +5859,41 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Dinner's silly and safe. Then they go to see the red light district, and LeeAnne doesn't want to be there. She wants a taxi, and she wants Kameron in it. But Kameron has gone to the bathroom with D'Andra, so she goes with Stephanie instead and says a lot about Kary on the way. Kameron's back 20 minutes later. LeeAnne is waiting behind the door."
+   "drama": "Dinner's silly and safe. Then they go to see the red light district, and LeeAnne doesn't want to be there. She wants a taxi, and she wants Kameron in it. But Kameron has gone to the bathroom with D'Andra, so she goes with Stephanie instead and says a lot about Kary on the way. Kameron's back 20 minutes later. LeeAnne is waiting behind the door.",
+   "beats": [
+    {
+     "who": [
+      "Kary",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "There are elephants, and a very silly dinner."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Kameron"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne wants a taxi, and she wants Kameron in it. Kameron's in the bathroom."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "She goes with Stephanie, and says a lot about Kary on the way."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Kameron's back 20 minutes later. LeeAnne is waiting behind the door."
+    }
+   ]
   },
   {
    "id": "rhod-s04e14",
@@ -4635,7 +5921,40 @@
     "url": "https://www.realitytea.com/2019/12/12/real-housewives-of-dallas-recap-5/",
     "by": "Reality Tea"
    },
-   "drama": "LeeAnne tells the table that Kameron left her. Kary asks whether LeeAnne pushes Kameron around, and LeeAnne snaps her fingers and tells her to answer the question. D'Andra joins in, everybody does, and LeeAnne runs to her room. D'Andra does an impression of it. Kameron laughs, stays, and finishes the dinners that nobody touched: \"If you're gonna retreat, I'm gonna eat!\" Twenty minutes later she's on the floor outside LeeAnne's door, asking to be forgiven."
+   "drama": "LeeAnne tells the table that Kameron left her. Kary asks whether LeeAnne pushes Kameron around, and LeeAnne snaps her fingers and tells her to answer the question. D'Andra joins in, everybody does, and LeeAnne runs to her room. D'Andra does an impression of it. Kameron laughs, stays, and finishes the dinners that nobody touched: \"If you're gonna retreat, I'm gonna eat!\" Twenty minutes later she's on the floor outside LeeAnne's door, asking to be forgiven.",
+   "beats": [
+    {
+     "who": [
+      "LeeAnne",
+      "Kameron"
+     ],
+     "mood": "cold",
+     "text": "You left me, LeeAnne tells Kameron, in front of everybody."
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "fight",
+     "text": "Kary asks if she pushes Kameron around, and it all goes up."
+    },
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne has run off. \"If you're gonna retreat, I'm gonna eat!\" says Kameron."
+    },
+    {
+     "who": [
+      "Kameron",
+      "LeeAnne"
+     ],
+     "mood": "tears",
+     "text": "Twenty minutes later, Kameron's on the floor outside her door, saying sorry."
+    }
+   ]
   },
   {
    "id": "rhod-s04e15",
@@ -4678,6 +5997,23 @@
      "url": "https://www.realitytea.com/2019/12/19/real-housewives-of-dallas-season-4-finale-recap-remember-the-alamo/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "peace",
+     "text": "Brandi has a party, for a year since her son's adoption."
+    },
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "Kary learns what LeeAnne said about her."
+    }
    ]
   },
   {
@@ -4710,7 +6046,33 @@
      "url": "https://www.realitytea.com/2020/01/02/real-housewives-of-dallas-reunion-part-1-recap-2/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Kameron",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "They go back over Mexico."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "laugh",
+     "text": "LeeAnne says that the wedding invitations got lost."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Lost in the mail",
+    "big": "30",
+    "unit": "%",
+    "text": "That's how much of it goes missing, says LeeAnne.",
+    "url": "https://www.realitytea.com/2020/01/02/real-housewives-of-dallas-reunion-part-1-recap-2/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhod-s04e17",
@@ -4743,7 +6105,40 @@
     "url": "https://www.realitytea.com/2020/01/09/real-housewives-of-dallas-reunion-part-2-recap-the-reckoning/",
     "by": "Reality Tea"
    },
-   "drama": "In Thailand LeeAnne kept bringing up that Kary is Mexican, and it was never kind. Kary didn't know until it was about to air, and nobody had told her. Stephanie and Kameron say that they're sorry about that. Brandi had told LeeAnne to stop at the time. D'Andra says that it's racist. LeeAnne cries and apologizes, and Kary hears it and doesn't accept it. LeeAnne left the show the next month. Andy had a stuffed elephant for each of them."
+   "drama": "In Thailand LeeAnne kept bringing up that Kary is Mexican, and it was never kind. Kary didn't know until it was about to air, and nobody had told her. Stephanie and Kameron say that they're sorry about that. Brandi had told LeeAnne to stop at the time. D'Andra says that it's racist. LeeAnne cries and apologizes, and Kary hears it and doesn't accept it. LeeAnne left the show the next month. Andy had a stuffed elephant for each of them.",
+   "beats": [
+    {
+     "who": [
+      "Kary",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "LeeAnne kept bringing up that Kary is Mexican. Nobody had told Kary."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "LeeAnne"
+     ],
+     "mood": "cold",
+     "text": "It's racist, says D'Andra."
+    },
+    {
+     "who": [
+      "LeeAnne",
+      "Kary"
+     ],
+     "mood": "tears",
+     "text": "LeeAnne cries, and apologizes. Kary doesn't accept it."
+    },
+    {
+     "who": [
+      "LeeAnne"
+     ],
+     "mood": "talk",
+     "text": "LeeAnne leaves the show the next month."
+    }
+   ]
   },
   {
    "id": "rhod-s05e01",
@@ -4776,7 +6171,31 @@
     "c": 0
    },
    "drama": "Stephanie has everybody to lunch at her pool party, and Kary asks for the good and the bad of the pandemic. Brandi has said almost nothing. Then she brings up the video, the one where she made fun of the way that Asian people look, and starts to cry. Tiffany is the newest person at the table. She says that it's like a child who hits another child and then cries about it, and that when she first came to America people used to pull at their eyes when they saw her. Kary asks how this is different from LeeAnne.",
-   "recap": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/"
+   "recap": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "Brandi brings up an old video, where she made fun of the way that Asian people look."
+    },
+    {
+     "who": [
+      "Tiffany M",
+      "Brandi"
+     ],
+     "mood": "talk",
+     "text": "Tiffany Moon is new. She tells them what people used to do when they saw her."
+    },
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "cold",
+     "text": "How's this different from LeeAnne, asks Kary?"
+    }
+   ]
   },
   {
    "id": "rhod-s05e02",
@@ -4810,7 +6229,33 @@
     "url": "https://www.realitytea.com/2021/01/13/real-housewives-of-dallas-recap-foot/",
     "by": "Reality Tea"
    },
-   "drama": "Tiffany puts chicken feet on the table and explains about the bones. Kameron doesn't want one. Tiffany keeps offering, and it stops being about lunch. Kary has other business: she thinks that D'Andra makes too much of being careful about the virus, and shouts it across the room. D'Andra had been very sick with SARS. In a round of questions she says that she'd like to be more tender, and Kary doubts it."
+   "drama": "Tiffany puts chicken feet on the table and explains about the bones. Kameron doesn't want one. Tiffany keeps offering, and it stops being about lunch. Kary has other business: she thinks that D'Andra makes too much of being careful about the virus, and shouts it across the room. D'Andra had been very sick with SARS. In a round of questions she says that she'd like to be more tender, and Kary doubts it.",
+   "beats": [
+    {
+     "who": [
+      "Tiffany M",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany gives them chicken feet. Kameron doesn't want one."
+    },
+    {
+     "who": [
+      "Tiffany M",
+      "Kameron"
+     ],
+     "mood": "cold",
+     "text": "Tiffany keeps offering. It stops being about lunch."
+    },
+    {
+     "who": [
+      "Kary",
+      "D'Andra"
+     ],
+     "mood": "fight",
+     "text": "Kary thinks that D'Andra is too careful about the virus, and shouts it across the room."
+    }
+   ]
   },
   {
    "id": "rhod-s05e03",
@@ -4834,7 +6279,33 @@
     "url": "https://www.realitytea.com/2021/01/20/real-housewives-of-dallas-recap-how-to-party-like-its-1999/",
     "by": "Reality Tea"
    },
-   "drama": "It's Kary's birthday, and Kameron and Tiffany are still on the chicken feet. Tiffany says that Kameron should loosen up. Kary breaks it up with tequila, which she pours into people. Tiffany said that she'd have one. Then Kary puts her in the pool with all her clothes on, and Tiffany can't swim. Kary only wanted to have fun with her."
+   "drama": "It's Kary's birthday, and Kameron and Tiffany are still on the chicken feet. Tiffany says that Kameron should loosen up. Kary breaks it up with tequila, which she pours into people. Tiffany said that she'd have one. Then Kary puts her in the pool with all her clothes on, and Tiffany can't swim. Kary only wanted to have fun with her.",
+   "beats": [
+    {
+     "who": [
+      "Tiffany M",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "It's Kary's 50th, and they're still on the chicken feet."
+    },
+    {
+     "who": [
+      "Kary",
+      "Tiffany M"
+     ],
+     "mood": "laugh",
+     "text": "Kary breaks it up with tequila."
+    },
+    {
+     "who": [
+      "Kary",
+      "Tiffany M"
+     ],
+     "mood": "cold",
+     "text": "Kary puts Tiffany in the pool with all her clothes on. Tiffany can't swim."
+    }
+   ]
   },
   {
    "id": "rhod-s05e04",
@@ -4866,7 +6337,24 @@
     "text": "D'Andra brought a dummy in a red wig, called Captain Brandi. Brandi brought her son's potty.",
     "url": "https://www.realitytea.com/2021/01/27/real-housewives-of-dallas-recap-the-whiniest-birthday-of-all-time/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "Brandi has a birthday trip, to a winery."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Kary"
+     ],
+     "mood": "fight",
+     "text": "D'Andra and Kary nearly come to blows."
+    }
+   ]
   },
   {
    "id": "rhod-s05e05",
@@ -4899,7 +6387,23 @@
     "text": "Tiffany says in this one that she isn't sure she wants to be an anesthesiologist as many hours as she is.",
     "url": "https://www.realitytea.com/2021/02/03/real-housewives-of-dallas-recap-dueling/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "There are pickle shots, and Brandi dances."
+    },
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "laugh",
+     "text": "Stephanie goes around spanking people."
+    }
+   ]
   },
   {
    "id": "rhod-s05e06",
@@ -4919,7 +6423,32 @@
     "c": 1
    },
    "drama": "Tiffany has a $15,000 pizza oven and a jar of crickets. She offers them as a topping, and everybody says no. So she puts them on without saying. When she tells them, Brandi is sick, and Tiffany can't stop apologizing. She'd been nervous about having them all in her home. D'Andra's the only one who sticks up for her.",
-   "recap": "https://www.realitytea.com/2021/02/10/real-housewives-of-dallas-recap-pizza/"
+   "recap": "https://www.realitytea.com/2021/02/10/real-housewives-of-dallas-recap-pizza/",
+   "beats": [
+    {
+     "who": [
+      "Tiffany M"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany has a pizza party, a very nice oven, and a jar of crickets."
+    },
+    {
+     "who": [
+      "Tiffany M",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "She puts them on the pizza without saying. Brandi's sick."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Tiffany M"
+     ],
+     "mood": "peace",
+     "text": "Tiffany can't stop apologizing. Only D'Andra sticks up for her."
+    }
+   ]
   },
   {
    "id": "rhod-s05e07",
@@ -4944,7 +6473,24 @@
     "text": "Brandi brought a blow-up doll on the bus. The rental was up a hill, and it was nearly 100 degrees.",
     "url": "https://www.realitytea.com/2021/02/17/real-housewives-of-dallas-recap-curiosity/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "They take a tour bus to Austin. Brandi has brought a blow-up doll."
+    },
+    {
+     "who": [
+      "Kary",
+      "D'Andra"
+     ],
+     "mood": "cold",
+     "text": "Kary overhears D'Andra, talking about her."
+    }
+   ]
   },
   {
    "id": "rhod-s05e08",
@@ -4977,7 +6523,33 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Months before, Brandi was in the news for an old video in which she mocked Asian people. She has apologized for it, and she can't leave it alone. At dinner she asks Tiffany, the only Asian woman at the table, whether she feels uncomfortable around her. Tiffany says that she never thought it was meant. Brandi says that she's been holding back. The others watch, and nobody helps. Tiffany's gone in the morning, and D'Andra said at the reunion that she wished she'd spoken up."
+   "drama": "Months before, Brandi was in the news for an old video in which she mocked Asian people. She has apologized for it, and she can't leave it alone. At dinner she asks Tiffany, the only Asian woman at the table, whether she feels uncomfortable around her. Tiffany says that she never thought it was meant. Brandi says that she's been holding back. The others watch, and nobody helps. Tiffany's gone in the morning, and D'Andra said at the reunion that she wished she'd spoken up.",
+   "beats": [
+    {
+     "who": [
+      "D'Andra",
+      "Kary"
+     ],
+     "mood": "peace",
+     "text": "D'Andra and Kary make peace, out on the water."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Tiffany M"
+     ],
+     "mood": "cold",
+     "text": "Do I make you uncomfortable, Brandi asks Tiffany, in front of everyone?"
+    },
+    {
+     "who": [
+      "Brandi",
+      "Tiffany M"
+     ],
+     "mood": "tears",
+     "text": "She can't leave it alone. The others watch, and nobody helps."
+    }
+   ]
   },
   {
    "id": "rhod-s05e09",
@@ -5021,6 +6593,22 @@
      "url": "https://www.realitytea.com/2021/03/10/real-housewives-of-dallas-recap-mon/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Tiffany M"
+     ],
+     "mood": "cold",
+     "text": "Tiffany has left Austin, and hasn't told anyone."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "laugh",
+     "text": "Back home, D'Andra has an evening with a shaman."
+    }
    ]
   },
   {
@@ -5049,7 +6637,31 @@
     "url": "https://www.realitytea.com/2021/03/17/real-housewives-of-dallas-recap-moroccan/",
     "by": "Reality Tea"
    },
-   "drama": "Brandi went to D'Andra's evening with the shaman and has been thinking. At Tiffany's birthday party she tells D'Andra that it isn't Christian. Mama Dee breaks it up. Later, and several drinks later, somebody asks D'Andra why she took the name Simmons. Mama Dee answers for her: D'Andra said that it would take her further. D'Andra screams at her, and Mama Dee asks to have her microphone taken off."
+   "drama": "Brandi went to D'Andra's evening with the shaman and has been thinking. At Tiffany's birthday party she tells D'Andra that it isn't Christian. Mama Dee breaks it up. Later, and several drinks later, somebody asks D'Andra why she took the name Simmons. Mama Dee answers for her: D'Andra said that it would take her further. D'Andra screams at her, and Mama Dee asks to have her microphone taken off.",
+   "beats": [
+    {
+     "who": [
+      "Brandi",
+      "D'Andra"
+     ],
+     "mood": "cold",
+     "text": "It isn't Christian, Brandi tells D'Andra, at Tiffany's birthday."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "talk",
+     "text": "Why did D'Andra change her name? Her mother answers for her."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "fight",
+     "text": "D'Andra screams at her. Mama Dee would like her microphone taken off."
+    }
+   ]
   },
   {
    "id": "rhod-s05e11",
@@ -5072,7 +6684,24 @@
     "text": "Tiffany had dreaded telling her mother that she wanted to work less. Her mother was for it.",
     "url": "https://www.realitytea.com/2021/03/24/real-housewives-of-dallas-recap-mommy-dearests/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Tiffany M"
+     ],
+     "mood": "laugh",
+     "text": "Tiffany gives the pizza party another go. It's a luau this time."
+    },
+    {
+     "who": [
+      "Brandi",
+      "D'Andra"
+     ],
+     "mood": "fight",
+     "text": "Brandi and D'Andra clash over faith."
+    }
+   ]
   },
   {
    "id": "rhod-s05e12",
@@ -5102,7 +6731,31 @@
      "url": "https://www.realitytea.com/2021/03/31/real-housewives-of-dallas-recap-alerts/",
      "by": "Reality Tea"
     }
-   ]
+   ],
+   "beats": [
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "crown",
+     "text": "Court has a surprise for Kameron."
+    },
+    {
+     "who": [
+      "Brandi",
+      "D'Andra"
+     ],
+     "mood": "cold",
+     "text": "A story in the press splits Brandi and D'Andra."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$7.5 million",
+    "text": "Court's surprise. It's a house.",
+    "url": "https://www.realitytea.com/2021/03/31/real-housewives-of-dallas-recap-alerts/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhod-s05e13",
@@ -5131,7 +6784,31 @@
     "url": "https://www.realitytea.com/2021/04/07/real-housewives-of-dallas-recap-bigfoot/",
     "by": "Reality Tea"
    },
-   "drama": "Charles hunts Bigfoot, and he has come to the campsite to tell them about it. Kary has been drinking, and says something about him in front of everybody that nobody would want said. Stephanie's so upset for him that she cries. The next day Brandi tells Kary, on the riverbank with a fishing rod. Kary apologizes to D'Andra for a remark about her eggs, and then finds Stephanie and cries too."
+   "drama": "Charles hunts Bigfoot, and he has come to the campsite to tell them about it. Kary has been drinking, and says something about him in front of everybody that nobody would want said. Stephanie's so upset for him that she cries. The next day Brandi tells Kary, on the riverbank with a fishing rod. Kary apologizes to D'Andra for a remark about her eggs, and then finds Stephanie and cries too.",
+   "beats": [
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "cold",
+     "text": "A man has come to tell them about Bigfoot. Kary says something about him that she shouldn't."
+    },
+    {
+     "who": [
+      "Stephanie"
+     ],
+     "mood": "tears",
+     "text": "Stephanie's so upset for him that she cries."
+    },
+    {
+     "who": [
+      "Kary",
+      "Stephanie"
+     ],
+     "mood": "peace",
+     "text": "Kary finds Stephanie the next day, and cries too."
+    }
+   ]
   },
   {
    "id": "rhod-s05e14",
@@ -5165,7 +6842,23 @@
     "text": "Court walked in on a séance for his own dog. The dog was said to be doing well.",
     "url": "https://www.realitytea.com/2021/04/14/real-housewives-of-dallas-recap-jungle-barbie-and-the-scorpion-king/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "There's a séance, for Kameron's dog."
+    },
+    {
+     "who": [
+      "Tiffany M"
+     ],
+     "mood": "talk",
+     "text": "Tiffany talks to her mother."
+    }
+   ]
   },
   {
    "id": "rhod-s05e15",
@@ -5190,7 +6883,24 @@
     "text": "D'Andra talked to her stepmother for more than two hours, and it wasn't filmed. Her stepmother had asked.",
     "url": "https://www.realitytea.com/2021/04/21/real-housewives-of-dallas-recap-80s-murder-mystery-dance-party/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "talk",
+     "text": "D'Andra meets her stepmother."
+    },
+    {
+     "who": [
+      "Kary",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "There's an '80s night at Southfork Ranch, and it turns strange."
+    }
+   ]
   },
   {
    "id": "rhod-s05e16",
@@ -5224,7 +6934,40 @@
     "url": "https://www.realitytea.com/2021/04/28/real-housewives-of-dallas-season-5-finale-recap-who-destroyed-j-r-s-bedroom/",
     "by": "Reality Tea"
    },
-   "drama": "They wake up at Southfork, the ranch from Dallas, and J.R.'s bedroom has been taken apart. There are cameras in the house, so it's no mystery for long. It was Kary and Brandi. The night before, D'Andra also went into the pool, in vintage clothes that can't be replaced. Tiffany says that it isn't only this trip. D'Andra goes to Kary's door afterward to see if she's all right, and Kary says that she's been drinking too much. Then they dress as the cast of Dallas and go down to dinner."
+   "drama": "They wake up at Southfork, the ranch from Dallas, and J.R.'s bedroom has been taken apart. There are cameras in the house, so it's no mystery for long. It was Kary and Brandi. The night before, D'Andra also went into the pool, in vintage clothes that can't be replaced. Tiffany says that it isn't only this trip. D'Andra goes to Kary's door afterward to see if she's all right, and Kary says that she's been drinking too much. Then they dress as the cast of Dallas and go down to dinner.",
+   "beats": [
+    {
+     "who": [
+      "Kary",
+      "Brandi"
+     ],
+     "mood": "laugh",
+     "text": "Somebody has taken J.R.'s bedroom apart. The house has cameras, so it isn't a mystery for long."
+    },
+    {
+     "who": [
+      "D'Andra"
+     ],
+     "mood": "cold",
+     "text": "D'Andra went in the pool, in vintage clothes that can't be replaced."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Kary"
+     ],
+     "mood": "talk",
+     "text": "D'Andra goes to see if Kary is all right."
+    },
+    {
+     "who": [
+      "Stephanie",
+      "Kameron"
+     ],
+     "mood": "laugh",
+     "text": "They dress as the cast of Dallas, and go down to dinner."
+    }
+   ]
   },
   {
    "id": "rhod-s05e17",
@@ -5247,7 +6990,24 @@
     "text": "Kary and Brandi weren't in the room. Kary tested positive for COVID, and Brandi had sat next to Kary on the plane.",
     "url": "https://www.realitytea.com/2021/05/05/real-housewives-of-dallas-season-5-reunion-part-1/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kary"
+     ],
+     "mood": "talk",
+     "text": "Kary has news about her marriage."
+    },
+    {
+     "who": [
+      "Kameron",
+      "Tiffany M"
+     ],
+     "mood": "laugh",
+     "text": "Kameron has a suitcase, and it's full of evidence."
+    }
+   ]
   },
   {
    "id": "rhod-s05e18",
@@ -5272,7 +7032,40 @@
     "c": 1
    },
    "drama": "Two of them are on a screen, so there's nobody to pull a chair up to. Somebody had sent a video of Bryan to Brandi's daughter. Brandi cries, and tells Andy why she's staying. Then it's her own video. Tiffany says again that she doesn't think Brandi is a racist, and that she still wasn't made welcome. One after another they tell her that they should have said something in Austin. Tiffany gets a nosebleed. The show never came back.",
-   "recap": "https://www.realitytea.com/2021/05/12/real-housewives-of-dallas-honey/"
+   "recap": "https://www.realitytea.com/2021/05/12/real-housewives-of-dallas-honey/",
+   "beats": [
+    {
+     "who": [
+      "Brandi"
+     ],
+     "mood": "tears",
+     "text": "Brandi cries, and tells Andy why she's staying with Bryan."
+    },
+    {
+     "who": [
+      "Tiffany M",
+      "Brandi"
+     ],
+     "mood": "talk",
+     "text": "Brandi isn't a racist, says Tiffany, but she still wasn't made welcome."
+    },
+    {
+     "who": [
+      "D'Andra",
+      "Tiffany M"
+     ],
+     "mood": "peace",
+     "text": "We should have said something in Austin, they tell her."
+    },
+    {
+     "who": [
+      "Tiffany M",
+      "Stephanie"
+     ],
+     "mood": "cold",
+     "text": "The show never came back."
+    }
+   ]
   }
  ],
  "places": [
