@@ -191,3 +191,7 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-30,reunion,RHONY,,"Parts 1 and 2: Jan 5 and Jan 12 at 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2026-12-30,aftershow,RHONY,,"Off the nightly schedule: regular season ended Dec 29 with E16; no reunion After Show listed",bravo_schedule,"https://www.bravotv.com/schedule",chk
 2026-12-30,radar_item,,,"Holiday weeks: past Dec 29 part dropped",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2026-12-31,episode_removed,RHOSLC,2026-12-30,"No new episode: Peacock's Season 7 list ends at E15 (Dec 23)",peacock,"https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7",ok
+2026-12-31,episode_removed,RHOSLC,2026-12-30,"No new episode: E15 on Dec 23, then E16 on Jan 6",wikipedia,"https://en.wikipedia.org/wiki/The_Real_Housewives_of_Salt_Lake_City_season_7",ok
+2026-12-31,peacock_link,Wife Swap: RH Edition,2026-12-30,"https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112/seasons/2/episodes/mommy-cheerest-episode-2/269594af-f337-334b-8100-e56def3882eb",peacock,"https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112",ok
+2026-12-31,radar_item,,,"Holiday weeks: past Dec 30 part dropped; no new WWHL through Jan 3, new episodes return with RHOP on Jan 3",bravo_schedule,"https://www.bravotv.com/schedule",ok

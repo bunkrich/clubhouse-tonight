@@ -76,3 +76,4 @@ date,run,source,error,impact,resolved
 2026-12-30,daily,deadline,"WebFetch getaddrinfo ENOTFOUND deadline.com (host outside the session's allowed network domains)","RHONJ premiere story not read",no
 2026-12-30,daily,peacock,"WebFetch getaddrinfo ENOTFOUND www.a.peacocktv.com (host outside the session's allowed network domains)","none: www.peacocktv.com opened",no
 2026-12-30,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
+2026-12-31,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
