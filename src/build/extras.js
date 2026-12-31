@@ -371,17 +371,52 @@ function rwReunion(S) {
    drawn at build, one colour, sizes in the style attribute. Heights and labels carry it, never colour alone. */
 const LV = ["quiet", "tense", "an argument", "a blow-up"];
 const usd = n => "$" + (n >= 1e6 ? n / 1e6 + " million" : n.toLocaleString("en-US"));
+/* Where they went: home and the season's trips on a piece of the globe, with the coastlines of extras/data/world.json
+   simplified until the whole drawing is about 1 KB. Distances are great circles, worked out here. */
+const RADN = Math.PI / 180, vec3 = (lng, lat) => [Math.cos(lat * RADN) * Math.cos(lng * RADN), Math.cos(lat * RADN) * Math.sin(lng * RADN), Math.sin(lat * RADN)];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const thin = (p, d) => {   // Douglas-Peucker: drop what a small drawing can't show
+  if (p.length < 3) return p;
+  const [a, b] = [p[0], p[p.length - 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9;
+  let far = 0, at = 0;
+  for (let i = 1; i < p.length - 1; i++) { const x = L < 1e-6 ? Math.hypot(p[i][0] - a[0], p[i][1] - a[1]) : Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / L; if (x > far) { far = x; at = i; } }
+  return far <= d ? [a, b] : thin(p.slice(0, at + 1), d).slice(0, -1).concat(thin(p.slice(at), d));
+};
+function rwMap(S) {
+  const [home, ...go] = S.map, W = 360, H = 190, all = S.map.map(p => vec3(p.lng, p.lat));
+  let c = all.reduce((a, v) => a.map((x, i) => x + v[i]), [0, 0, 0]); const n = Math.hypot(...c); c = c.map(x => x / n);
+  const lng = Math.atan2(c[1], c[0]), sl = Math.sin(lng), cl = Math.cos(lng), sp = c[2], cp = Math.sqrt(1 - sp * sp), M = [[-sl, cl, 0], [-sp * cl, -sp * sl, cp]];
+  const flat = v => [dot3(v, M[0]), dot3(v, M[1])], P = all.map(flat), xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  const k = Math.min((W - 130) / Math.max(Math.max(...xs) - Math.min(...xs), .12), (H - 70) / Math.max(Math.max(...ys) - Math.min(...ys), .06)), ox = W / 2 - k * (Math.max(...xs) + Math.min(...xs)) / 2 - 12, oy = H / 2 + 14 + k * (Math.max(...ys) + Math.min(...ys)) / 2;
+  const at = v => { const p = flat(v); return [ox + k * p[0], oy - k * p[1]]; }, r = Math.round;
+  let land = "";
+  for (const f of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "extras", "data", "world.json"), "utf8")).features)
+    for (const poly of f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) {
+      const v = poly[0].map(q => vec3(q[0], q[1])).filter(q => dot3(q, c) > .02); if (v.length < 4) continue;
+      const q = v.map(at), m = q.length >> 1, s = thin(q.slice(0, m + 1), 2.4).slice(0, -1).concat(thin(q.slice(m), 2.4)).map(x => [r(x[0]), r(x[1])]).filter((x, i, a) => !i || x[0] !== a[i - 1][0] || x[1] !== a[i - 1][1]);
+      const X = s.map(x => x[0]), Y = s.map(x => x[1]);
+      if (s.length < 4 || Math.max(...X) < 0 || Math.min(...X) > W || Math.max(...Y) < 0 || Math.min(...Y) > H || (Math.max(...X) - Math.min(...X)) * (Math.max(...Y) - Math.min(...Y)) < 160) continue;
+      land += "M" + s[0] + s.slice(1).map((x, i) => "l" + (x[0] - s[i][0]) + (x[1] - s[i][1] < 0 ? "" : ",") + (x[1] - s[i][1])).join("") + "z";
+    }
+  const miles = p => r(Math.acos(Math.min(1, dot3(all[0], vec3(p.lng, p.lat)))) * 3958.8 / 50) * 50, h = at(all[0]).map(r);
+  const pins = go.map(p => {
+    const e = at(vec3(p.lng, p.lat)).map(r), up = [r((h[0] + e[0]) / 2), r((h[1] + e[1]) / 2 - Math.max(14, Math.abs(e[0] - h[0]) / 4))];
+    return `<path class="t" d="M${h}Q${up} ${e}"/><circle cx="${e[0]}" cy="${e[1]}" r="4"/><text x="${e[0]}" y="${e[1] - 9}">${tx(p.name.split(",")[0])}</text>`;
+  }).join("");
+  return `<div><h3>Where they went</h3><svg class="mp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`A map from ${home.name} to ${go.map(p => p.name).join(" and ")}`)}"><path class="l" d="${land}"/>${pins}<circle cx="${h[0]}" cy="${h[1]}" r="4"/><text x="${h[0]}" y="${h[1] + 18}">${tx(home.name)}</text></svg>` +
+    `<ul>${go.map(p => `<li><b>${tx(p.name)}</b><small>${tx(p.label)}. About ${miles(p).toLocaleString("en-US")} miles from ${tx(home.name)}, as the crow flies.</small></li>`).join("")}</ul></div>`;
+}
 function rwCharts(S) {
   if (!S.arcs) return "";
   const M = S.mine, ep = e => (e.reunion ? "the reunion, E" : "E") + e.e, axis = `<div class="cx" aria-hidden="true">${M.map(e => `<i>${e.e}</i>`).join("")}</div>`;
-  const cols = (v, h, t) => `<div class="cb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e} ${M[i].title}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
+  const cols = (v, h, t) => `<div class="cb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
   const arcs = S.arcs.map(a => {
     const at = l => a.v.map((x, i) => x === l ? ep(M[i]) : 0).filter(Boolean).join(", ");
     return `<li><b>${tx(a.who)}</b><small>${tx(a.text)}</small>${cols(a.v, x => [[6, 34, 67, 100][x], LV[x]], `${a.who}. Blow-ups: ${at(3) || "none"}. Arguments: ${at(2) || "none"}. Tense: ${at(1) || "none"}.`)}${axis}</li>`;
   }).join("");
   const top = Math.max(...S.views, 0), hi = M[S.views.indexOf(top)], lo = Math.min(...S.views), li = M[S.views.indexOf(lo)];
   const money = S.money && S.money.slice().sort((a, b) => a.usd - b.usd), lg = n => Math.log10(n) - 2, far = money && lg(money[money.length - 1].usd);
-  return `<section class="band" aria-labelledby="h-ch"><div class="wrap"><h2 class="sec" id="h-ch">The season in charts</h2>\n<p class="sub">They give the season away, so they're best at the end.</p>\n<div class="card rwbf rwch"><div class="bl">` +
+  return `<section class="band" aria-labelledby="h-ch"><div class="wrap"><h2 class="sec" id="h-ch">The season in charts</h2>\n<p class="sub">They give the season away, so they're best at the end.</p>\n<div class="card rwbf rwch"><div class="bl">` + (S.map ? rwMap(S) : "") +
     `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="ca">${arcs}</ul></div>` +
     (money ? `<div><h3>The season in dollars</h3><p class="k">The bars can't be to scale, from ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}. Each step of the same length is ten times the money.</p><ul class="cm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") +
     (S.views.length ? `<div><h3>Who was watching</h3><p class="k">Viewers on the night, in millions. The most was ${top}M for ${ep(hi)}, and the fewest ${lo}M for ${ep(li)}.</p>${cols(S.views, x => [Math.round(x / top * 100), x + "M"], "Viewers per episode, in millions: " + S.views.map((x, i) => `E${M[i].e} ${x}`).join(", ") + ".")}${axis}</div>` : "") + `</div></div></div></section>\n`;

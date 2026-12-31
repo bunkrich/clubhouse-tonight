@@ -426,18 +426,20 @@ def validate(data_dir=None):
                 bravo(f"Season {s['season']}", g["url"])
                 if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
                     errs.append(f"{rrel}: Season {s['season']}: {g['text'][:40]!r} says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
+            # These four set the hand-written sections beside TVmaze's list: warnings here, so a change at TVmaze never stops the
+            # weekly refresh, and failures on the data we ship (tests/test_rewatch_live.py).
             if r and not any(e["type"] == "reunion" for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
-                errs.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
+                warns.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
             n = sum(1 for e in episodes.values() if e["franchise"] == fk and e["type"] in ("episode", "reunion") and int(e["id"][-5:-3]) == s["season"])
             for a in s.get("arcs", []):
                 if len(a["v"]) != n:
-                    errs.append(f"{rrel}: Season {s['season']}: {a['who']} has {len(a['v'])} episodes in its chart, and the season has {n}")
+                    warns.append(f"{rrel}: Season {s['season']}: {a['who']} has {len(a['v'])} episodes in its chart, and the season has {n}")
             for m in s.get("money", []):
                 if m["ep"] > n:
-                    errs.append(f"{rrel}: Season {s['season']}: {m['text']!r} is from episode {m['ep']}, and the season has {n}")
+                    warns.append(f"{rrel}: Season {s['season']}: {m['text']!r} is from episode {m['ep']}, and the season has {n}")
             on = (r.get("taped") or {}).get("on")
             if on and on >= max((e["aired"] or "9999") for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
-                errs.append(f"{rrel}: Season {s['season']}: the reunion can't be filmed on {on}, after it aired")
+                warns.append(f"{rrel}: Season {s['season']}: the reunion can't be filmed on {on}, after it aired")
         # A tagline we checked says what we found, where, and names the outlet: all three or none.
         for s in rdoc["seasons"]:
             for t in s.get("taglines", []):

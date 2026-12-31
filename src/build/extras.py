@@ -466,6 +466,10 @@ def rewatch(data, key="rhod", doc=None):
         if s.get("arcs"):   # the season in charts: viewers go in only when every episode has a number
             v = [byid[e["id"]].get("viewersM") for e in mine]
             seasons[-1]["views"] = v if all(v) else []
+            home = next((p for p in doc["places"] if p.get("home")), None)
+            went = [(p, [x["id"] for x in doc["episodes"] if p["key"] in x["places"] and x["id"] in {e["id"] for e in mine if not e["reunion"]}]) for p in doc["places"] if p["area"] != "home"]
+            if home and any(i for _, i in went):   # home first, then each trip with its episodes
+                seasons[-1]["map"] = [{k: home[k] for k in ("name", "lat", "lng")}] + [dict({k: p[k] for k in ("name", "lat", "lng")}, label="; ".join(_span({e["id"]: (e["s"], e["e"], e["reunion"]) for e in eps}, i))) for p, i in went if i]
             seasons[-1]["mine"] = [{"code": e["code"], "e": e["e"], "title": e["title"], "reunion": e["reunion"]} for e in mine]
         t = (s.get("reunion") or {}).get("taped")
         if t and t.get("on"):   # what the cast could have watched by the day the reunion was filmed, worked out from the air dates
