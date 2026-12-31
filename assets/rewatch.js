@@ -152,7 +152,7 @@ var face = function (n) { var p = D.n.filter(function (p) { return p[0] === n; }
 var MOOD = { fight: ["a fight", '<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'], peace: ["on good terms", '<path d="M12 20S4 14.700 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 14.700 12 20 12 20z"/>'],
 tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
 cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
-var comic = function () { return !!(D.n[0] && D.n[0][3]); };   // a guide with portraits tells a scene as a comic panel (Brent, Dec 31, 2026)
+var comic = function () { return !!(D.n[0] && D.n[0][3]); };   // a guide with portraits tells a scene as a comic panel (Dec 31, 2026)
 var half = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p ? p[3] : [n.charAt(0)]; return '<i style="' + hue(n) + '">' + (f[1] ? '<img src="' + esc(f[1].replace(".webp", "-l.webp")) + '" alt="" loading="lazy" decoding="async">' : "<b>" + esc(f[0]) + "</b>") + "</i>"; };
 var beat = function (b) {
 var m = MOOD[b[1]];
