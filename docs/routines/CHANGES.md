@@ -315,3 +315,7 @@ The scheduled-task prompts don't change.
 ## Rewatch guides are told in scenes (Dec 31, 2026; Brent, about the guides: "It's just like a wall of text. Can you like make this more engaging and fun?")
 
 - `weekly.md` Part E: each new episode also gets `beats` (short scenes with who and what mood) and, only with a source, one `art` graphic. A new outlet goes in `data/extras/outlets.json`. Nothing else in the routine changed.
+
+## A finished season's trips go in Trip Atlas too (Dec 31, 2026; Brent said "Fix it" to the two guides naming different trips)
+
+- `weekly.md` Part E: a season's `trips` line and `data/extras/editorial/trips.json` are written in the same run, with the same places and episodes. The validator now stops the build when they differ. Nothing else in the routine changed.
