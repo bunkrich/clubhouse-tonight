@@ -449,8 +449,15 @@ def code(eid):
 
 def _same(short, full):
     """Does a short name in the friendship web ("Lisa V.", "Rinna", "Boz") mean this Housewife?"""
-    s, f = [x.replace(".", "").lower().split() for x in (short, full)]
+    s, f = [x.replace("Dr. ", "").replace(".", "").lower().split() for x in (short, full)]
     return s == f or (len(s) == 1 and (s[0] in (f[0], f[-1]) or len(s[0]) > 2 and f[0].startswith(s[0]))) or (len(s) == 2 and len(f) > 1 and s[0] == f[0] and f[1].startswith(s[1]))
+
+
+def _short(names, full):
+    """The short name that fits this Housewife best: "Teresa A." before "Teresa", and "Jennie" before "Jen", so two people never share one."""
+    f = full.lower().split()
+    fit = [x for x in dict.fromkeys(names) if _same(x, full)]
+    return min(fit, key=lambda x: (0 if x.lower() == full.lower() else 1 if " " in x.replace("Dr. ", "") else 2 if x.replace("Dr. ", "").lower() in (f[0], f[-1]) else 3), default=None)
 
 
 HUES = 10   # --h0 to --h9 in src/ui/extras.css
@@ -465,7 +472,7 @@ def rewatch_people(doc):
         web = [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == n for p in c["close"] + c["feud"] for x in p]
         told = [x for f in s.get("feuds", []) for x in f["who"]] + [x for e in doc["episodes"] if int(e["id"][-5:-3]) == n for b in e.get("beats", []) for x in b["who"]]
         for full in s["cast"]:
-            short = next((x for x in web + told + list(seen) if _same(x, full)), full.split()[0])
+            short = _short(web + told, full) or _short(seen, full) or full.split()[0]
             seen.setdefault(short, set()).add(n)
         for x in web + told:
             seen.setdefault(x, set()).add(n)
@@ -475,7 +482,7 @@ def rewatch_people(doc):
             continue
         used = [sum(1 for y, h in hue.items() if h == k and seen.get(y, set()) & at) for k in range(HUES)]
         hue[x] = min(range(HUES), key=lambda k: (used[k], sum(1 for h in hue.values() if h == k), k))
-    return hue, {full: next(x for x in seen if _same(x, full)) for s in doc["seasons"] for full in s["cast"]}
+    return hue, {full: _short(seen, full) for s in doc["seasons"] for full in s["cast"]}
 
 
 def _miles(a, b):

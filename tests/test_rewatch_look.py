@@ -17,6 +17,20 @@ def read(p):
 
 
 class Look(unittest.TestCase):
+    def test_nobody_shares_a_name_with_a_castmate(self):
+        """New Jersey's two Teresas had one colour, and so did Jen and Jennie: the short name must fit one Housewife a season."""
+        sys.path.insert(0, ROOT)
+        from src.build import extras
+        for k in rewatch.keys():
+            doc = extras.rewatch_doc(k)
+            hue, short = extras.rewatch_people(doc)
+            for s in doc["seasons"]:
+                names = [short[c] for c in s["cast"]]
+                self.assertEqual(len(names), len(set(names)), (k, s["season"], names))
+                told = {w for e in doc["episodes"] if int(e["id"][-5:-3]) == s["season"] for b in e.get("beats", []) for w in b["who"]}
+                for c in s["cast"]:   # and she is called the same thing in every scene
+                    self.assertEqual([w for w in told if extras._same(w, c) and w != short[c] and w not in names], [], (k, s["season"], c))
+
     def test_an_episode_with_a_long_story_gets_at_least_three_scenes(self):
         """Two scenes are for an episode we know little about. One whose story is written out in full has more to show."""
         for k in rewatch.keys():
