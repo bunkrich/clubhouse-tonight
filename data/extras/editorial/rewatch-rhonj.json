@@ -8305,6 +8305,26 @@
    }
   }
  ],
+ "homes": [
+  {
+   "name": "Melissa Gorga",
+   "place": "Montville, New Jersey",
+   "year": 2020,
+   "price": "$2.5 million",
+   "text": "The custom-built house from the show. It took more than three years and several price cuts, down from $3.5 million.",
+   "url": "https://realityblurb.com/2020/12/15/rhonj-stars-joe-and-melissa-gorga-have-finally-sold-their-nj-mansion-final-sale-price-is-revealed/",
+   "by": "Reality Blurb"
+  },
+  {
+   "name": "Teresa Giudice",
+   "place": "Montville, New Jersey",
+   "year": 2022,
+   "price": "About $2 million",
+   "text": "It was listed at $2.5 million in 2020, and an earlier deal fell through.",
+   "url": "https://allabouttrh.com/2022/02/22/teresa-giudice-finally-sells-montville-home-for-2-million/",
+   "by": "All About TRH"
+  }
+ ],
  "facts": [
   {
    "lead": "It was the first Housewives show about a family.",

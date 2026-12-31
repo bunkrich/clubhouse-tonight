@@ -12215,6 +12215,26 @@
    }
   }
  ],
+ "homes": [
+  {
+   "name": "Phaedra Parks",
+   "place": "Chastain Park, Atlanta",
+   "year": 2018,
+   "price": "$950,000",
+   "text": "She paid $845,000 for it in 2013.",
+   "url": "https://www.ajc.com/blog/radiotvtalk/exclusive-phaedra-parks-sells-her-chastain-park-home-for-950-000/Bgdxt85zpMCnXEd3oer3DK/",
+   "by": "Atlanta Journal-Constitution"
+  },
+  {
+   "name": "NeNe Leakes",
+   "place": "Duluth, Georgia",
+   "year": 2022,
+   "price": "$2.65 million",
+   "text": "She first asked $4 million, in September 2021.",
+   "url": "https://www.sfgate.com/realestate/article/Real-Housewives-of-Atlanta-Star-NeNe-Leakes-16828673.php",
+   "by": "SFGate"
+  }
+ ],
  "facts": [
   {
    "lead": "It was Bravo's biggest show.",

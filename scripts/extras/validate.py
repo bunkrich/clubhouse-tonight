@@ -440,6 +440,13 @@ def validate(data_dir=None):
             on = (r.get("taped") or {}).get("on")
             if on and on >= max((e["aired"] or "9999") for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
                 warns.append(f"{rrel}: Season {s['season']}: the reunion can't be filmed on {on}, after it aired")
+        # A sold home names its area and its news story: never an address, never a listing site.
+        for h in rdoc.get("homes", []):
+            bravo(h["name"], h["url"])
+            if OUTLETS.get(h["url"].split("/")[2]) != h["by"]:
+                errs.append(f"{rrel}: {h['name']}'s sold home says it is from {h['by']}, but its link goes to {h['url'].split('/')[2]}")
+            if re.search(r"\d", h["place"]) or re.search(r"\b\d+ [A-Z]\w+( \w+)? (St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Way|Blvd|Ct|Pl)\b", h["text"]) or re.search(r"zillow|redfin|trulia|/www\.realtor\.com", h["url"]):
+                errs.append(f"{rrel}: {h['name']}'s sold home gives an address or a listing site; name the area and link a news story")
         # A tagline we checked says what we found, where, and names the outlet: all three or none.
         for s in rdoc["seasons"]:
             for t in s.get("taglines", []):

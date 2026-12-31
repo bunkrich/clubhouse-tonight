@@ -10599,6 +10599,53 @@
    }
   }
  ],
+ "homes": [
+  {
+   "name": "Lisa Vanderpump",
+   "place": "Beverly Park, Los Angeles",
+   "year": 2011,
+   "price": "$18.8 million",
+   "text": "The 17,000-square-foot house from Season 1, first listed at $29 million. Next came Villa Rosa.",
+   "url": "https://en.wikipedia.org/wiki/Lisa_Vanderpump",
+   "by": "Wikipedia"
+  },
+  {
+   "name": "Yolanda Hadid",
+   "place": "Malibu, California",
+   "year": 2015,
+   "price": "About $19.5 million",
+   "text": "She sold it with David Foster. It burned in the January 2025 Palisades Fire, years after they'd left.",
+   "url": "https://www.yahoo.com/entertainment/malibu-mansion-once-owned-bucks-144746384.html",
+   "by": "Yahoo"
+  },
+  {
+   "name": "Kyle Richards",
+   "place": "Bel Air, Los Angeles",
+   "year": 2022,
+   "price": "$6.1 million",
+   "text": "It was a luxury rental for a couple of years before it sold.",
+   "url": "https://www.mysanantonio.com/realestate/article/Real-Housewives-of-Beverly-Hills-Star-Kyle-16808816.php",
+   "by": "San Antonio Express-News"
+  },
+  {
+   "name": "Kyle Richards",
+   "place": "Aspen, Colorado",
+   "year": 2022,
+   "price": "$7.75 million",
+   "text": "The townhome from the cast's Aspen trip. She and Mauricio paid $4.2 million for it in 2016.",
+   "url": "https://www.chron.com/realestate/article/Real-Housewives-of-Beverly-Hills-Star-Kyle-17438181.php",
+   "by": "Houston Chronicle"
+  },
+  {
+   "name": "Erika Girardi",
+   "place": "Pasadena, California",
+   "year": 2022,
+   "price": "$7.5 million",
+   "text": "Tom Girardi's bankruptcy trustee sold the house to help pay his creditors. It was first listed at $13 million.",
+   "url": "https://www.realitytea.com/2022/09/29/erika-jayne-and-tom-girardis-pasadena-home-sold-for-7-5-million-to-pay-toms-victims/",
+   "by": "Reality Tea"
+  }
+ ],
  "facts": [
   {
    "lead": "Only one woman has held on since day one.",

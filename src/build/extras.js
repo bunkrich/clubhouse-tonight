@@ -441,12 +441,14 @@ function rewatchCast(o, R) {
   const RL = { m: '<i class="m" aria-hidden="true"></i>', f: '<i class="f" aria-hidden="true"></i>', g: '<i class="g" aria-hidden="true"></i>', "-": "" };   // drawn by CSS: a glyph like ◐ is missing from many fonts
   const tl = R.timeline.map(t => `<tr><th scope="row">${tx(t.name)}</th>${[...t.roles].map(r => `<td>${RL[r]}<span class="sr">${{ m: "Housewife", f: "Friend", g: "Guest", "-": "Not in it" }[r]}</span></td>`).join("")}</tr>`).join("");
   const now = R.now.map(n => `<div class="card box"><p class="lab">${tx(n.years)}</p><h3>${tx(n.name)}</h3><p>${tx(n.text)}</p><p class="srcs"><a href="${esc(n.source.url)}">${tx(n.source.label)}</a></p></div>`).join("");
+  /* Homes a news story says were sold (Brent, Dec 30, 2026): the area only, never an address, never a home for sale or one they live in. */
+  const homes = !(R.homes || []).length ? "" : `<section class="band" aria-labelledby="h-ho"><div class="wrap"><h2 class="sec" id="h-ho">Homes they've sold</h2><div class="rwgrid">${R.homes.map(h => `<div class="card box"><p class="lab">Sold in ${h.year}</p><h3>${tx(h.name)}</h3><p><b>${tx(h.place)}${h.price ? ` · ${tx(h.price)}` : ""}</b></p><p>${tx(h.text)}</p><p class="srcs"><a href="${esc(h.url)}">${tx(h.by)}</a></p></div>`).join("")}</div></div></section>`;
   const facts = R.facts.map(f => `<li><b>${tx(f.lead)}</b> ${tx(f.text)}</li>`).join("");
   const dict = R.dictionary.map(d => `<div><dt>${tx(d.term)}</dt><dd>${tx(d.means)} <span class="k">${epLinks(d.links)}</span></dd></div>`).join("");
   const srcs = R.sources.filter(s => !/tvmaze/i.test(s.label)).map(s => `<a href="${esc(s.url)}">${tx(s.label.split(":")[0])}</a>`);
   return page.fill(tpl("rewatch-cast.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}cast/`, `${R.abbr} Cast: Where Are They Now, Fun Facts and Lingo`,
     `Every ${R.show} Housewife and friend, season by season, where each one is now with a dated source, fun facts about the show and the ${R.city} dictionary of nicknames.`), {
-    season_heads: sh, timeline: tl, now, facts, dictionary: dict, checked: esc(R.checked_fmt),
+    season_heads: sh, timeline: tl, now, homes, facts, dictionary: dict, checked: esc(R.checked_fmt),
     fact_sources: srcs.length > 1 ? srcs.slice(0, -1).join(", ") + " and " + srcs[srcs.length - 1] : srcs.join("") || "the sources named",
   }));
 }
