@@ -78,7 +78,23 @@
       "by": "Wikipedia"
      }
     ],
-    "watch": "How new they all are at this. Nobody knows what a Housewife is supposed to do, so they mostly do what they'd have done anyway."
+    "watch": "How new they all are at this. Nobody knows what a Housewife is supposed to do, so they mostly do what they'd have done anyway.",
+    "who": [
+     {
+      "name": "Bethenny Frankel",
+      "hook": "She nearly won The Apprentice",
+      "text": "It was Martha Stewart's version, and she came second. This paid $7,250.",
+      "url": "https://en.wikipedia.org/wiki/Bethenny_Frankel",
+      "by": "Wikipedia"
+     },
+     {
+      "name": "Jill Zarin",
+      "hook": "There's a fabric store to think of",
+      "text": "She said yes partly to get it some attention.",
+      "url": "https://en.wikipedia.org/wiki/Jill_Zarin",
+      "by": "Wikipedia"
+     }
+    ]
    },
    "reunion": {
     "walk": "Alex brought Simon to Jill's girls' dinner, and Ramona left the table over it. Nobody has settled that one. There are the tennis and the seating plans to go back over too.",
@@ -180,6 +196,13 @@
       "text": "New York magazine followed Alex into the summer of 2008, getting ready for a second season.",
       "url": "https://nymag.com/guides/summer/2008/47967/",
       "by": "New York Magazine"
+     },
+     {
+      "name": "Kelly Bensimon",
+      "hook": "The new one",
+      "text": "She's the only new face this year.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City",
+      "by": "Wikipedia"
      }
     ]
    },
@@ -308,6 +331,34 @@
       "text": "Ramona sold two jewelry collections on HSN that winter.",
       "url": "https://people.com/style/real-housewife-ramona-singer-celebrates-her-second-hsn-jewelry-collection/",
       "by": "People"
+     },
+     {
+      "name": "Jill Zarin",
+      "hook": "Falling out with Bethenny",
+      "text": "She had 40 people to dinner. Bethenny was the one Housewife she didn't ask.",
+      "url": "https://www.realitytea.com/2009/09/28/bethenny-frankel-feuding-with-nyc-housewives-co-stars/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "New, and a friend of LuAnn's",
+      "text": "She goes to Ramona's party for the season. LuAnn doesn't.",
+      "url": "https://www.realitytea.com/2010/03/03/the-feud-rages-on-for-the-real-housewives-of-new-york-city/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Alex McCord",
+      "hook": "On Bethenny's side of the room",
+      "text": "There are two sides now. You can tell by who came to Ramona's party.",
+      "url": "https://www.realitytea.com/2010/03/03/the-feud-rages-on-for-the-real-housewives-of-new-york-city/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kelly Bensimon",
+      "hook": "On Jill's side of the room",
+      "text": "She didn't go to Ramona's party for the new season. Nor did LuAnn.",
+      "url": "https://www.realitytea.com/2010/03/03/the-feud-rages-on-for-the-real-housewives-of-new-york-city/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -491,6 +542,50 @@
       "url": "https://www.hollywoodreporter.com/live-feed/bethenny-frankel-taping-talk-show-202136",
       "by": "Hollywood Reporter"
      }
+    ],
+    "who": [
+     {
+      "name": "Ramona Singer",
+      "hook": "Selling her own wine",
+      "text": "She throws a party for the end of summer, and there's plenty of the pinot.",
+      "url": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jill Zarin",
+      "hook": "The first season without Bethenny",
+      "text": "She has a new friend this year, and it's Kelly.",
+      "url": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Alex McCord",
+      "hook": "Done with carrying messages",
+      "text": "She's going to speak for herself. She starts with Jill, over a wedding.",
+      "url": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Dating Jacques, who sells wine",
+      "text": "He and she put on an evening of speed dating for the others.",
+      "url": "https://www.realitytea.com/2011/04/22/the-real-housewives-of-new-york-recap-hairy-mess/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Newly divorced, and going slowly",
+      "text": "There's a very handsome man called Brian. She isn't sure about rushing.",
+      "url": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Cindy Barshop",
+      "hook": "New, with twins and a waxing company",
+      "text": "Her business is called Completely Bare. She'll tell you about it.",
+      "url": "https://www.realitytea.com/2011/04/08/the-real-housewives-of-nyc-premiere-recap-same-ol-jill/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -653,6 +748,41 @@
       "text": "Carole was in the video for her boyfriend's song, \"Manhattan.\"",
       "url": "https://www.youtube.com/watch?v=ucCj1VZzxo8",
       "by": "YouTube"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "On the cover of a magazine",
+      "text": "It's one of the free ones, from the box by the trash can. Heather knows.",
+      "url": "https://www.realitytea.com/2012/06/05/real-housewives-of-new-york-recap-and-the-pinot-keeps-flowing/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Shouting about French homework",
+      "text": "Her son's failing French, and she's supposed to be a countess.",
+      "url": "https://www.realitytea.com/2012/06/12/real-housewives-of-new-york-recap-pinot-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Still in the townhouse",
+      "text": "It's grand, and a little behind on repairs.",
+      "url": "https://www.realitytea.com/2012/06/05/real-housewives-of-new-york-recap-and-the-pinot-keeps-flowing/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Thomson",
+      "hook": "New, and not easily impressed",
+      "text": "LuAnn asks her straight away whether she speaks French.",
+      "url": "https://www.realitytea.com/2012/06/05/real-housewives-of-new-york-recap-and-the-pinot-keeps-flowing/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Aviva Drescher",
+      "hook": "New, and trying to keep the peace",
+      "text": "She's good at it. The others don't make it easy.",
+      "url": "https://www.realitytea.com/2012/06/12/real-housewives-of-new-york-recap-pinot-lationships/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -837,6 +967,34 @@
       "text": "Sonja got an award from the New York State Senate for her work for charity.",
       "url": "https://www.charitybuzz.com/catalog_items/meet-sonja-morgan-of-real-housewives-of-new-york-while-1239204",
       "by": "Charitybuzz"
+     },
+     {
+      "name": "Aviva Drescher",
+      "hook": "A new apartment, on two floors",
+      "text": "Harry comes by with their son.",
+      "url": "https://www.realitytea.com/2014/03/19/real-housewives-of-new-york-recap-ghosts-stories/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "Aviva would like to start again",
+      "text": "She's offered a hug. She's also told that she has \"a few years\" on Aviva.",
+      "url": "https://www.realitytea.com/2014/03/12/real-housewives-of-new-york-recap-3/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Carole Radziwill",
+      "hook": "Told that somebody else wrote her book",
+      "text": "She's been at it for 20 years, she says, and nobody helped.",
+      "url": "https://www.realitytea.com/2014/03/19/real-housewives-of-new-york-recap-ghosts-stories/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kristen Taekman",
+      "hook": "New, and she loves Elvis",
+      "text": "She used to be a model, and she already knows Heather.",
+      "url": "https://www.realitytea.com/2014/03/12/real-housewives-of-new-york-recap-3/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1038,6 +1196,27 @@
       "text": "Bethenny was back that April. She'd missed three seasons.",
       "url": "https://www.thewrap.com/bethenny-frankels-back-as-real-housewives-of-new-york-returns-with-a-bang-video/",
       "by": "TheWrap"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "She's stopped being The Countess",
+      "text": "She's going to be herself instead, and she's enjoying it.",
+      "url": "https://www.realitytea.com/2015/04/08/real-housewives-new-york-recap-homeless-oscar-de-la-renta/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Carole Radziwill",
+      "hook": "Missing her deadlines",
+      "text": "Her editor tells her to get a babysitter.",
+      "url": "https://www.realitytea.com/2015/04/08/real-housewives-new-york-recap-homeless-oscar-de-la-renta/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Owing a great deal of money",
+      "text": "Her ex-husband would like $6.2 million of it, on top of the bankruptcy.",
+      "url": "https://www.realitytea.com/2014/12/18/sonja-morgans-bankruptcy-takes-bizarre-turn-sued-ex-husband-6-2-million/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1066,7 +1245,25 @@
      }
     ],
     "walk": "There was a naked man in the house in Turks and Caicos. Carole is going out with Adam, who used to go out with LuAnn's niece. Heather is still cross about being left in Sonja's foyer. And Bethenny has had something to say about all of Sonja's businesses.",
-    "look": "Ramona. She has an apology for Andy about last year."
+    "look": "Ramona. She has an apology for Andy about last year.",
+    "seats": {
+     "sides": [
+      [
+       "Bethenny",
+       "Carole",
+       "Heather",
+       "Kristen"
+      ],
+      [
+       "Ramona",
+       "LuAnn",
+       "Dorinda",
+       "Sonja"
+      ]
+     ],
+     "url": "https://allaboutthetea.com/2015/07/09/rhony-reunion-tea-seating-photos-surprising-moments-revealed/",
+     "by": "All About the Tea"
+    }
    },
    "feuds": [
     {
@@ -1231,6 +1428,57 @@
       "url": "https://www.realitytea.com/2016/07/20/jules-wainstein-hires-bethenny-frankels-divorce-attorney-michael-serves-divorce-papers/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Bethenny Frankel",
+      "hook": "Giving Skinnygirl a new look",
+      "text": "She'd like some ideas from the staff, and quickly. She's also paying for an apartment that Jason's in.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "Single, and out looking",
+      "text": "She has an image to think of now, she says.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Her daughter's away at school",
+      "text": "The house is very quiet, so LuAnn is moving in.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Carole Radziwill",
+      "hook": "She has a baby. It's a puppy",
+      "text": "She got the urge to nest, and she's called it Baby.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Dorinda Medley",
+      "hook": "Should John move in?",
+      "text": "Hannah's moving out, so there's room.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jules Wainstein",
+      "hook": "New, at home with the children",
+      "text": "There's also a nanny who lives in, and a housekeeper.",
+      "url": "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Engaged to Tom, with eight carats",
+      "text": "Dorinda introduced them. Ramona had dated him.",
+      "url": "https://www.realitytea.com/2016/02/09/bethenny-frankel-dorinda-medley-ramona-singer-react-luann-de-lesseps-engagement/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -1247,7 +1495,24 @@
      }
     ],
     "walk": "Bethenny had photos of LuAnn's fiancé kissing somebody else, and showed most of the others before she told LuAnn. LuAnn is marrying him anyway, and has told Bethenny to stay out of it. Dorinda has been defending John since the spring. Jules has had a hard first year.",
-    "look": "Ramona and Sonja, whenever Tom's name comes up."
+    "look": "Ramona and Sonja, whenever Tom's name comes up.",
+    "seats": {
+     "sides": [
+      [
+       "Bethenny",
+       "Ramona",
+       "Carole"
+      ],
+      [
+       "LuAnn",
+       "Dorinda",
+       "Sonja",
+       "Jules"
+      ]
+     ],
+     "url": "https://www.inquisitr.com/3310914/rhony-casts-photos-and-reactions-from-season-8-reunion-filming",
+     "by": "Inquisitr"
+    }
    },
    "feuds": [
     {
@@ -1444,6 +1709,34 @@
       "text": "Forbes had Bethenny as the sixth highest-paid reality star of the year.",
       "url": "https://www.forbes.com/sites/maddieberg/2016/11/16/skinnygirl-fat-wallet-how-bethenny-frankel-earns-more-than-any-other-housewife/",
       "by": "Forbes"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Getting married",
+      "text": "It's to Tom. Dorinda's the only one here who's been invited.",
+      "url": "https://www.realitytea.com/2017/04/06/real-housewives-of-new-york-season-premiere-recap-talk-town/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Carole Radziwill",
+      "hook": "Up all night with the election",
+      "text": "It's 2016. Even Bethenny would like her to change the subject. Adam has moved in.",
+      "url": "https://www.realitytea.com/2017/04/06/real-housewives-of-new-york-season-premiere-recap-talk-town/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Dorinda Medley",
+      "hook": "Still cross with Sonja",
+      "text": "It began at the reunion, or before it.",
+      "url": "https://www.realitytea.com/2017/04/06/real-housewives-of-new-york-season-premiere-recap-talk-town/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tinsley Mortimer",
+      "hook": "Living in Sonja's spare room",
+      "text": "She was an \"It girl\" once. She's been divorced for three years.",
+      "url": "https://www.realitytea.com/2017/04/13/real-housewives-new-york-recap-girl-interrupted/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1632,6 +1925,27 @@
       "text": "LuAnn's cabaret opened in February, two months after her arrest. The New York Times was there.",
       "url": "https://www.nytimes.com/2018/02/23/style/real-housewives-luann-de-lesseps-arrest-cabaret.html",
       "by": "New York Times"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Back from all over Europe",
+      "text": "Her daughter's at boarding school, and nobody has seen her all summer.",
+      "url": "https://www.realitytea.com/2018/04/05/real-housewives-new-york-recap-first-afraid-petrified/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Carole Radziwill",
+      "hook": "Running, at 54",
+      "text": "She'd never exercised in her life, she says.",
+      "url": "https://www.realitytea.com/2018/04/05/real-housewives-new-york-recap-first-afraid-petrified/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tinsley Mortimer",
+      "hook": "Missing a man in Chicago",
+      "text": "She and Scott broke up over the distance. She'd like him back.",
+      "url": "https://www.realitytea.com/2018/04/05/real-housewives-new-york-recap-first-afraid-petrified/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1815,6 +2129,41 @@
       "text": "LuAnn's show, Countess and Friends, was still selling tickets that winter.",
       "url": "https://54below.com/events/luann-de-lesseps-countess-friends/",
       "by": "54 Below"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "Learning to swim",
+      "text": "She's having lessons.",
+      "url": "https://www.realitytea.com/2019/03/07/real-housewives-of-new-york-season-11-premiere-recap-barely-staying-afloat/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Sonja Morgan",
+      "hook": "Out of the townhouse at last",
+      "text": "She's rented it out.",
+      "url": "https://www.realitytea.com/2019/03/28/real-housewives-of-new-york-recap-14/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tinsley Mortimer",
+      "hook": "Hasn't driven for five years",
+      "text": "She's about to, though. Hold on.",
+      "url": "https://www.realitytea.com/2019/03/07/real-housewives-of-new-york-season-11-premiere-recap-barely-staying-afloat/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Bethenny Frankel",
+      "hook": "Grieving",
+      "text": "Dennis, who she'd been with on and off, died in August.",
+      "url": "https://www.realitytea.com/2018/08/10/bethenny-frankel-ex-boyfriend-dennis-shields-found-dead-in-nyc-apartment/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Dorinda Medley",
+      "hook": "She'd rather not discuss \"Jovani\"",
+      "text": "Bethenny would like her to admit that she was heckling.",
+      "url": "https://www.realitytea.com/2019/01/30/real-housewives-of-new-york-returns-season-11-march-6/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1842,7 +2191,23 @@
      }
     ],
     "walk": "In Miami Bethenny went round and round the dinner table until she couldn't breathe, about LuAnn and what friends owe each other. Dorinda and LuAnn had been friends for years, and now they aren't. Tinsley hasn't been straight about Scott. And half of them skipped LuAnn's show for Ramona's party.",
-    "look": "Bethenny. It turned out to be her last one."
+    "look": "Bethenny. It turned out to be her last one.",
+    "seats": {
+     "sides": [
+      [
+       "Bethenny",
+       "Dorinda",
+       "Sonja"
+      ],
+      [
+       "LuAnn",
+       "Tinsley",
+       "Ramona"
+      ]
+     ],
+     "url": "https://champagneandshade.com/2019/05/22/real-housewives-of-new-york-reunion-seating/",
+     "by": "Champagne and Shade"
+    }
    },
    "feuds": [
     {
@@ -2007,6 +2372,27 @@
       "text": "Scott proposed to Tinsley in Chicago in November 2019, and the Chicago Tribune had it.",
       "url": "https://www.chicagotribune.com/entertainment/tv/ct-ent-tinsley-mortimer-scott-kluth-engaged-20191126-tqedjekfozd3fpeov4za2jrknm-story.html",
       "by": "Chicago Tribune"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "A new apartment",
+      "text": "She's sold the old one, and stayed on the Upper East Side.",
+      "url": "https://www.realitytea.com/2020/04/03/real-housewives-of-new-york-season-12-season-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Dorinda Medley",
+      "hook": "A broken rib",
+      "text": "She was dancing with Carson Kressley after dinner.",
+      "url": "https://www.realitytea.com/2020/04/03/real-housewives-of-new-york-season-12-season-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Off probation",
+      "text": "So Sonja has a few things to tell her.",
+      "url": "https://www.realitytea.com/2020/04/03/real-housewives-of-new-york-season-12-season-premiere-recap/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2203,6 +2589,27 @@
       "text": "Eboni was announced in October 2020.",
       "url": "https://people.com/tv/eboni-k-williams-joins-real-housewives-of-new-york-city-as-first-black-cast-member/",
       "by": "People"
+     },
+     {
+      "name": "LuAnn de Lesseps",
+      "hook": "Back in the old neighborhood",
+      "text": "That makes her and Ramona neighbors.",
+      "url": "https://www.realitytea.com/2021/05/05/real-housewives-of-new-york-season-13-premiere/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "The one who's been here longest",
+      "text": "She's never missed a season.",
+      "url": "https://www.realitytea.com/2021/05/05/real-housewives-of-new-york-season-13-premiere/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Leah McSweeney",
+      "hook": "Her second year",
+      "text": "Her father calls, and she tells him that she's sorry for some things.",
+      "url": "https://www.realitytea.com/2021/05/05/real-housewives-of-new-york-season-13-premiere/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2368,6 +2775,27 @@
       "text": "The New York Times called Jenna an \"Unlikely Housewife\" three weeks before the premiere. She'd just said who she was seeing.",
       "url": "https://www.nytimes.com/2023/06/25/style/rhony-jenna-lyons.html",
       "by": "New York Times"
+     },
+     {
+      "name": "Brynn Whitfield",
+      "hook": "\"The fun girl,\" says Jenna",
+      "text": "She works in marketing, and she'll flirt with anything.",
+      "url": "https://www.realitytea.com/2023/07/17/real-housewives-of-new-york-city-season-14-premiere-recap-rhony/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Erin Lichy",
+      "hook": "A house in the Hamptons",
+      "text": "She and Abe both went there as children, so when they got married they bought one.",
+      "url": "https://www.realitytea.com/2023/07/24/real-housewives-of-new-york-season-14-episode-2-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jessel Taank",
+      "hook": "Twins, after seven years of marriage",
+      "text": "She and Pavit were married all that time before the boys came along.",
+      "url": "https://www.realitytea.com/2023/07/24/real-housewives-of-new-york-season-14-episode-2-recap/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2385,7 +2813,23 @@
      }
     ],
     "walk": "Erin let Ubah go on looking for a phone that Erin had hidden, and Ubah wasn't laughing. Sai let Ubah's secret out, and Brynn said it at her own birthday party: Connecticut. Jessel is tired of hearing about her marriage.",
-    "look": "Ubah and Jenna. They don't see this year the same way at all."
+    "look": "Ubah and Jenna. They don't see this year the same way at all.",
+    "seats": {
+     "sides": [
+      [
+       "Jessel",
+       "Brynn",
+       "Ubah"
+      ],
+      [
+       "Erin",
+       "Jenna",
+       "Sai"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2023/09/14/jessel-taank-erin-lichy-get-seats-next-to-andy-cohen-at-rhony-reunion/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -2518,6 +2962,43 @@
       "url": "https://www.realitytea.com/2025/05/09/rhony-on-pause-again-details-bravo/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Brynn Whitfield",
+      "hook": "A new apartment and a puppy",
+      "text": "It's in Gramercy Park. The puppy's called Sugar.",
+      "url": "https://www.realitytea.com/2024/10/01/real-housewives-of-new-york-season-15-episode-1-recap-apple-of-my-lie/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jessel Taank",
+      "hook": "Married to a food influencer",
+      "text": "She thought that she'd married a banker. She'd like to talk about another child, too.",
+      "url": "https://www.realitytea.com/2024/10/01/real-housewives-of-new-york-season-15-episode-1-recap-apple-of-my-lie/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ubah Hassan",
+      "hook": "Thinking about a family",
+      "text": "She and Oliver have been talking about it.",
+      "url": "https://www.realitytea.com/2024/10/01/real-housewives-of-new-york-season-15-episode-1-recap-apple-of-my-lie/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Racquel Chevremont",
+      "hook": "New, and engaged",
+      "text": "Jenna already knows her well. Her mother isn't sure about the wedding.",
+      "url": "https://www.realitytea.com/2024/10/01/real-housewives-of-new-york-season-15-episode-1-recap-apple-of-my-lie/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jenna Lyons",
+      "hook": "Asked to fake a fight",
+      "text": "It was Rebecca Minkoff's idea. Jenna said no.",
+      "url": "https://www.realitytea.com/2024/09/24/rhony-rebecca-minkoff-suggested-fake-fighting-with-jenna-lyons-season-15/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -2535,7 +3016,25 @@
      }
     ],
     "walk": "On the last night in Puerto Rico Brynn told the others that she'd once been assaulted, and that Ubah had known it when she made a cruel joke. Ubah swears that she had no idea. And Brynn said something about Pavit that Jessel took home.",
-    "look": "Jenna, who hardly ever shouts. (This reunion talks about sexual assault.)"
+    "look": "Jenna, who hardly ever shouts. (This reunion talks about sexual assault.)",
+    "seats": {
+     "sides": [
+      [
+       "Brynn",
+       "Jenna",
+       "Jessel",
+       "Rebecca"
+      ],
+      [
+       "Ubah",
+       "Erin",
+       "Sai",
+       "Racquel"
+      ]
+     ],
+     "url": "https://www.yahoo.com/entertainment/see-rhony-season-15-reunion-170648695.html",
+     "by": "Yahoo"
+    }
    },
    "feuds": [
     {
@@ -4991,6 +5490,14 @@
      "mood": "peace",
      "text": "Ramona cries, and she and Cindy make up."
     }
+   ],
+   "wore": [
+    {
+     "name": "The designer's own dress",
+     "text": "Sonja tries on what the designer is wearing. On her it's a mini.",
+     "url": "https://www.realitytea.com/2011/04/29/real-housewives-of-nyc-recap-missing-teeth-to-quogue-or-not-to-quogue-and-pinot-pinot-pinot/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -5449,6 +5956,14 @@
      ],
      "mood": "laugh",
      "text": "Simon tries hypnosis."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Powder blue, with feathers",
+     "text": "LuAnn comes down the stairs in the whole thing, headdress included, and then sings.",
+     "url": "https://www.realitytea.com/2011/06/24/real-housewives-of-new-york-recap-its-turtle-i-mean-party-time/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -6856,6 +7371,14 @@
      "mood": "talk",
      "text": "Meet Kristen, a model and mother of two, who has known Heather for years."
     }
+   ],
+   "wore": [
+    {
+     "name": "The price is still on",
+     "text": "They're earrings, and they're from Kristen's husband. He was late, too.",
+     "url": "https://www.realitytea.com/2014/03/12/real-housewives-of-new-york-recap-3/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -6970,6 +7493,14 @@
      ],
      "mood": "cold",
      "text": "He doesn't wait for her."
+    }
+   ],
+   "wore": [
+    {
+     "name": "The same shoes",
+     "text": "Aviva's wearing the pair from the night that her leg ended up on the floor. The recapper got her hopes up.",
+     "url": "https://www.realitytea.com/2014/03/26/real-housewives-of-new-york-recap-4/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -8234,6 +8765,14 @@
      "mood": "cold",
      "text": "Bethenny and Heather have too many opinions for one lunch."
     }
+   ],
+   "wore": [
+    {
+     "name": "The dress that never came back",
+     "text": "Bethenny once lent Ramona a Hervé Léger. It fell out of the car, says Ramona. Then there was a photo of her in it.",
+     "url": "https://www.realitytea.com/2015/04/22/real-housewives-of-new-york-recap-brunch-lunch-everything-skinnygirl-kitchen-sink/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -9066,6 +9605,14 @@
      "mood": "peace",
      "text": "It's Ramona who jumps up and cheers."
     }
+   ],
+   "wore": [
+    {
+     "name": "Two stolen dresses",
+     "text": "Ramona thought that one of them was a present, she says. She can't find the other.",
+     "url": "https://www.realitytea.com/2015/08/05/real-housewives-of-new-york-recap-sonja-morgan-luxury-lifestyle-brands/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -9117,6 +9664,14 @@
      ],
      "mood": "cold",
      "text": "LuAnn and Carole aren't finished either."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Dressed for a funeral",
+     "text": "Sonja wore this for her dog's. Today it's a party for Ramona.",
+     "url": "https://www.realitytea.com/2015/08/12/real-housewives-new-york-finale-recap-starting-dummies/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -11815,6 +12370,14 @@
      "mood": "laugh",
      "text": "Bethenny has bought a house in the Hamptons, near the highway. Ramona says that isn't the Hamptons."
     }
+   ],
+   "wore": [
+    {
+     "name": "Amelia Earhart, in a negligee",
+     "text": "It's Carole, and it's red, and it's under the flying suit.",
+     "url": "https://www.realitytea.com/2018/04/05/real-housewives-new-york-recap-first-afraid-petrified/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -13526,6 +14089,14 @@
      ],
      "mood": "laugh",
      "text": "Ramona's charity night has three women, one microphone and no plan."
+    }
+   ],
+   "wore": [
+    {
+     "name": "A nurse and a guardian angel",
+     "text": "LuAnn's singing on Halloween, dressed as a nurse. Bethenny has come as the angel who saved her.",
+     "url": "https://www.realitytea.com/2019/05/09/real-housewives-of-new-york-recap-the-devils-in-the-countess/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -19451,6 +20022,42 @@
    "text": "She bought it in 2021 for $4.25 million and redesigned it.",
    "url": "https://www.realitytea.com/2025/06/12/bethenny-frankel-sells-greenwich-home-millions/",
    "by": "Reality Tea"
+  },
+  {
+   "name": "LuAnn de Lesseps",
+   "place": "Bridgehampton, New York",
+   "year": 2014,
+   "price": "$8 million",
+   "text": "She held a yard sale first, with some of Ramona's things in it. Her ex-husband and children later sued over the money.",
+   "url": "https://www.yahoo.com/entertainment/luann-lesseps-sued-her-two-001538451.html",
+   "by": "Yahoo"
+  },
+  {
+   "name": "Bethenny Frankel",
+   "place": "Tribeca, Manhattan",
+   "year": 2016,
+   "price": "$6.95 million",
+   "text": "She and Jason had fought over it for years. It sold in one day, for what she asked.",
+   "url": "https://www.6sqft.com/bethenny-frankel-sells-7m-tribeca-loft-in-just-one-day/",
+   "by": "6sqft"
+  },
+  {
+   "name": "Ramona Singer",
+   "place": "Upper East Side, Manhattan",
+   "year": 2019,
+   "price": "$4.025 million",
+   "text": "She'd been there for more than 20 years. She first asked for $4.995 million.",
+   "url": "https://therealdeal.com/new-york/2019/07/11/real-housewife-ramona-singer-parts-with-ues-home-for-4m/",
+   "by": "The Real Deal"
+  },
+  {
+   "name": "Dorinda Medley",
+   "place": "Upper East Side, Manhattan",
+   "year": 2022,
+   "price": "$2.498 million",
+   "text": "She'd bought it in 2007 for $1.2 million.",
+   "url": "https://www.tmz.com/2022/06/30/rhony-alum-dorinda-medley-sells-new-york-city-apartment-20-years/",
+   "by": "TMZ"
   }
  ],
  "facts": [

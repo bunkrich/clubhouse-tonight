@@ -387,7 +387,23 @@
      }
     ],
     "walk": "Ayan and Lesa's friendship ended over something that Stanbury had said, and over who told whom. Sara isn't sure about Akin. Taleen and Brooks don't like each other. Ayan has found out how old she is.",
-    "look": "Everybody, when Andy says that he's asked the producer."
+    "look": "Everybody, when Andy says that he's asked the producer.",
+    "seats": {
+     "sides": [
+      [
+       "Lesa",
+       "Brooks",
+       "Sara"
+      ],
+      [
+       "Ayan",
+       "Stanbury",
+       "Taleen"
+      ]
+     ],
+     "url": "https://www.distractify.com/p/rhodubai-season-2-reunion-seating-chart",
+     "by": "Distractify"
+    }
    },
    "feuds": [
     {

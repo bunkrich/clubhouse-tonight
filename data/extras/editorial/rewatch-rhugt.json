@@ -97,6 +97,43 @@
       "url": "https://www.realitytea.com/2022/03/04/cynthia-bailey-kenya-friendship-not-same/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Cynthia Bailey",
+      "hook": "She has a few questions",
+      "text": "They're for Teresa, about prison. She asks them.",
+      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Teresa Giudice",
+      "hook": "About to be asked about prison",
+      "text": "Cynthia would like to know how it was. LuAnn thinks that Teresa will be trouble.",
+      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Luann de Lesseps",
+      "hook": "Has a list of who'll be trouble",
+      "text": "It's Kenya, Teresa and Ramona.",
+      "url": "https://www.realitytea.com/2021/05/20/luann-ramona-singer-ken-tre-drama/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "Straight from a hard season",
+      "text": "There'd been a complaint about her in New York.",
+      "url": "https://www.realitytea.com/2021/11/16/kenya-moore-ramona-singer-not-racist/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kyle Richards",
+      "hook": "She found the villa",
+      "text": "Her husband sells houses, and he helped them get it.",
+      "url": "https://popculture.com/reality-tv/news/real-housewives-ultimate-girls-trip-peek-inside-turks-and-caicos-mansion/",
+      "by": "PopCulture"
+     }
     ]
    },
    "feuds": [
@@ -231,6 +268,27 @@
       "text": "Dorinda had just put Blue Stone Manor on Airbnb, for two nights at $100. The Housewives came a few weeks later.",
       "url": "https://www.rmh-newyork.org/our-story/press/dorinda-medley-is-listing-her-berkshires-mansion-on-airbnb-the-disneyland-of-housewives/",
       "by": "RMH New York"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Cross with Dorinda",
+      "text": "It began with the COVID vaccine. Dorinda was a horrible host, she says.",
+      "url": "https://www.realitytea.com/2022/03/30/dorinda-medley-explains-her-side-of-the-covid-19-fight-she-had-with-vicki-gunvalson-during-filming-of-real-housewives-ultimate-girls-trip/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "A little afraid of Brandi",
+      "text": "She said so herself, before anybody had seen it.",
+      "url": "https://www.realitytea.com/2022/01/12/tamra-judge-afraid-brandi/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jill Zarin",
+      "hook": "She's back. She quit, you know",
+      "text": "That's how she tells it.",
+      "url": "https://www.realitytea.com/2022/07/19/jill-zarin-quit-before-fired/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -341,6 +399,20 @@
       "text": "People had heard that Leah was banned from Thailand for throwing elephant poop. She said that it never happened.",
       "url": "https://hollywoodlife.com/2022/10/12/rhony-leah-mcsweeney-rhugt-season-3-interview/",
       "by": "HollywoodLife"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Still talking about Jen",
+      "text": "Jen had pleaded guilty just before they left.",
+      "url": "https://www.realitytea.com/2023/02/25/real-housewives-ultimate-girls-trip-season-3-trailer-drops-candiace-dillard-accuses-porsha-williams-of-stealing-her-friends-husband/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Marysol Patton",
+      "hook": "Here with her best friend",
+      "text": "It was \"not easy,\" she said.",
+      "url": "https://www.realitytea.com/2022/12/19/marysol-patton-says-filming-season-3-of-real-housewives-ultimate-girls-trip-with-alexia-echevarria-was-not-easy/",
+      "by": "Reality Tea"
      }
     ],
     "after": [
@@ -475,7 +547,23 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Kelly, who has waited more than ten years to explain Scary Island."
+    "watch": "Kelly, who has waited more than ten years to explain Scary Island.",
+    "who": [
+     {
+      "name": "Ramona Singer",
+      "hook": "Who's Kristen?",
+      "text": "She'd forgotten, she said.",
+      "url": "https://www.realitytea.com/2023/05/19/ramona-singer-genuinely-forgot-who-kristen-taekman-was-before-rhony-legacy-cast-announcement/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kristen Taekman",
+      "hook": "She's been to Ramona's house",
+      "text": "Ramona seemed to know her then, she said. It was 2019.",
+      "url": "https://www.realitytea.com/2023/05/22/kristen-taekman-hits-back-ramona-singer-igniting-rhony-legacy-feud/",
+      "by": "Reality Tea"
+     }
+    ]
    },
    "feuds": [
     {
@@ -577,7 +665,16 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Teresa and Melissa, near the end. Andy sits them down himself."
+    "watch": "Teresa and Melissa, near the end. Andy sits them down himself.",
+    "who": [
+     {
+      "name": "Luann de Lesseps",
+      "hook": "She comes in on a zip line",
+      "text": "It's Kyle's white party.",
+      "url": "https://www.realitytea.com/2026/01/23/luann-de-lesseps-ziplines-kyle-richards-white-party-rhugt-roaring-20th/",
+      "by": "Reality Tea"
+     }
+    ]
    },
    "feuds": [
     {

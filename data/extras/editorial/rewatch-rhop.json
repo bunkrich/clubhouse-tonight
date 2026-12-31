@@ -84,6 +84,50 @@
       "url": "https://www.realitytea.com/2016/07/01/katie-rost-not-returning-real-housewives-of-potomac-was-she-fired/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Robyn Dixon",
+      "hook": "Divorced, in the same house",
+      "text": "She and Juan share a home, the children and a bed.",
+      "url": "https://www.realitytea.com/2016/01/18/real-housewives-potomac-premiere-recap-mind-manners/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "She moved up, and she's staying up",
+      "text": "She grew up on a farm in Germantown.",
+      "url": "https://www.realitytea.com/2016/01/18/real-housewives-potomac-premiere-recap-mind-manners/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Charrisse Jackson-Jordan",
+      "hook": "Married to a coach",
+      "text": "Eddie Jordan used to run the Washington Wizards. Robyn's ex played for him.",
+      "url": "https://www.realitytea.com/2016/01/18/real-housewives-potomac-premiere-recap-mind-manners/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ashley Darby",
+      "hook": "A former Miss DC",
+      "text": "She's married to a real estate developer. Karen has heard.",
+      "url": "https://www.realitytea.com/2016/02/01/real-housewives-potomac-recap-little-whiskey-can/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Katie Rost",
+      "hook": "A model, with a boyfriend",
+      "text": "He's Andrew. She'd like a ring.",
+      "url": "https://www.realitytea.com/2016/01/18/real-housewives-potomac-premiere-recap-mind-manners/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gizelle Bryant",
+      "hook": "She used to be a first lady",
+      "text": "Jamal has a church in Baltimore, with about 10,000 people in it. They were married for seven years.",
+      "url": "https://www.realitytea.com/2016/01/19/real-housewives-potomacs-gizelle-bryant-explains-divorce-cheating-pastor-husband/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -115,7 +159,23 @@
      }
     ],
     "walk": "Michael grabbed Andrew at Charrisse's birthday party, and Ashley said that it was only fun. Karen has handed out a framed list of etiquette rules. Gizelle and Katie each think that the other one started it.",
-    "look": "Robyn, when she's asked about Juan. She means it."
+    "look": "Robyn, when she's asked about Juan. She means it.",
+    "seats": {
+     "sides": [
+      [
+       "Charrisse",
+       "Katie",
+       "Karen"
+      ],
+      [
+       "Gizelle",
+       "Robyn",
+       "Ashley"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2016/04/11/real-housewives-potomac-reunion-part-1-recap/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -246,6 +306,50 @@
       "url": "https://www.realitytea.com/2017/07/21/monique-samuels-wasnt-shocked-news-ashley-darbys-separation/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Gizelle Bryant",
+      "hook": "A new man, and an old friend",
+      "text": "He's Kevin, and she says that he's perfect.",
+      "url": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ashley Darby",
+      "hook": "Forgot her own anniversary",
+      "text": "She makes it up to Michael with a smoothie.",
+      "url": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "The children have gone",
+      "text": "It's a big house, and she's in it by herself.",
+      "url": "https://www.realitytea.com/2017/04/10/real-housewives-potomac-season-2-episode-2-tea-spot-shade/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Charrisse Jackson-Jordan",
+      "hook": "A champagne room and a sweet sixteen",
+      "text": "She's building one, and stopping to plan the other.",
+      "url": "https://www.realitytea.com/2017/04/24/real-housewives-potomac-recap-season-2-episode-4-smoke/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Monique Samuels",
+      "hook": "New, and she has several houses",
+      "text": "Gizelle isn't impressed.",
+      "url": "https://www.realitytea.com/2017/04/24/real-housewives-potomac-recap-season-2-episode-4-smoke/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Robyn Dixon",
+      "hook": "Arguing with Karen on Twitter",
+      "text": "It started in February, weeks before the season did.",
+      "url": "https://www.realitytea.com/2017/02/28/real-housewives-potomac-stars-karen-huger-robyn-dixon-feuding-twitter/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -267,7 +371,23 @@
      }
     ],
     "walk": "Karen doesn't live in Potomac any more, and moved as soon as they were back from Bermuda. Charrisse shouted at her on a boat while they were there. Gizelle and Monique have been polite to each other, and that's all.",
-    "look": "Ashley, right at the end. Look where her husband's sitting."
+    "look": "Ashley, right at the end. Look where her husband's sitting.",
+    "seats": {
+     "sides": [
+      [
+       "Gizelle",
+       "Charrisse",
+       "Robyn"
+      ],
+      [
+       "Karen",
+       "Ashley",
+       "Monique"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2017/06/16/real-housewives-of-potomac-reunion-seating-chart-revealed/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -408,6 +528,34 @@
       "text": "The Washington Post found that Ray owed about $1.5 million in back taxes. His company owed another $3 million. He told them that it was a private matter.",
       "url": "https://eurweb.com/2017/real-housewives-of-potomac-star-karen-huger-husband-owe-millions-in-back-taxes/",
       "by": "EURweb"
+     },
+     {
+      "name": "Ashley Darby",
+      "hook": "Seeing a therapist",
+      "text": "She's learning to mind her own business.",
+      "url": "https://www.realitytea.com/2018/04/23/real-housewives-potomac-recap-real-reality/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Monique Samuels",
+      "hook": "Moving again",
+      "text": "The new house is keeping her busy.",
+      "url": "https://www.realitytea.com/2018/04/23/real-housewives-potomac-recap-real-reality/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Candiace Dillard Bassett",
+      "hook": "New, engaged, and half a homeowner",
+      "text": "Her mother owns the other half, and drops in to see how it's going.",
+      "url": "https://www.realitytea.com/2018/04/23/real-housewives-potomac-recap-real-reality/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gizelle Bryant",
+      "hook": "Is she friends with Monique?",
+      "text": "They're still working it out.",
+      "url": "https://www.realitytea.com/2017/07/24/monique-samuels-shares-update-relationship-gizelle-bryant-surprised-see-michael-ashley-darby-fighting-restaurant-parking-lot/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -425,7 +573,23 @@
      }
     ],
     "walk": "Gizelle, Robyn and Ashley put on disguises and took a pizza to Karen's house, to see if she really lived there. Charrisse told people that Ray had once asked Karen for a divorce. Ashley has given Michael an ultimatum about a baby.",
-    "look": "Gizelle and Karen, at the start. It's kinder than you'd expect."
+    "look": "Gizelle and Karen, at the start. It's kinder than you'd expect.",
+    "seats": {
+     "sides": [
+      [
+       "Karen",
+       "Monique",
+       "Candiace"
+      ],
+      [
+       "Gizelle",
+       "Ashley",
+       "Robyn"
+      ]
+     ],
+     "url": "https://urbanbellemag.com/2018/07/10/rhop-reunion-season-3-seating-chart/2/",
+     "by": "Urban Belle"
+    }
    },
    "feuds": [
     {
@@ -572,6 +736,27 @@
       "text": "Candiace married Chris in Washington, a week before the Season 3 reunion finished.",
       "url": "https://www.yahoo.com/entertainment/candiace-dillard-married-real-housewives-221923698.html",
       "by": "Yahoo"
+     },
+     {
+      "name": "Robyn Dixon",
+      "hook": "Still doing up that house",
+      "text": "It's the one from last year.",
+      "url": "https://www.realitytea.com/2019/05/20/real-housewives-of-potomac-recap-hot-mike/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "Grieving for both her parents",
+      "text": "It's been a very hard year.",
+      "url": "https://www.realitytea.com/2019/05/20/real-housewives-of-potomac-recap-hot-mike/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Monique Samuels",
+      "hook": "A new baby",
+      "text": "Chase was born in November.",
+      "url": "https://www.realitytea.com/2018/11/27/monique-samuels-gives-birth-to-third-child-real-housewives-react-to-the-news/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -757,6 +942,41 @@
       "text": "Gizelle was talking about getting back with Jamal, the ex-husband that she'd told everybody about in Season 1.",
       "url": "https://thegrio.com/2019/09/20/rhop-star-gizelle-bryant-talks-ex-husband-reunion-tea-and-building-business/",
       "by": "TheGrio"
+     },
+     {
+      "name": "Robyn Dixon",
+      "hook": "Juan has something to ask Gizelle",
+      "text": "He takes her to lunch without Robyn. He'd like to marry her again. Robyn, that is.",
+      "url": "https://www.realitytea.com/2020/08/10/real-housewives-of-potomac-recap-rumor-meal/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "Ray hasn't said it for a while",
+      "text": "She'd like to hear that he loves her.",
+      "url": "https://www.realitytea.com/2020/08/10/real-housewives-of-potomac-recap-rumor-meal/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Monique Samuels",
+      "hook": "There's been a fight",
+      "text": "It was in the news months before the season. You'll see it in the middle.",
+      "url": "https://www.realitytea.com/2019/11/10/real-housewives-of-potomac-star-monique-samuels-allegedly-attacks-candiace-dillard-monique-charged-with-second-degree-assault/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Candiace Dillard Bassett",
+      "hook": "There's been a fight",
+      "text": "It's with Monique, who used to be a friend.",
+      "url": "https://www.realitytea.com/2019/11/10/real-housewives-of-potomac-star-monique-samuels-allegedly-attacks-candiace-dillard-monique-charged-with-second-degree-assault/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Wendy Osefo",
+      "hook": "New, and a professor",
+      "text": "She talks about politics on TV, so she's had practice.",
+      "url": "https://www.realitytea.com/2020/03/30/wendy-osefo-opens-up-about-joining-real-housewives-of-potomac/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -954,7 +1174,51 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Wendy, and a rumor that Gizelle repeats."
+    "watch": "Wendy, and a rumor that Gizelle repeats.",
+    "who": [
+     {
+      "name": "Gizelle Bryant",
+      "hook": "Two years of builders",
+      "text": "The house still isn't finished.",
+      "url": "https://www.realitytea.com/2021/07/19/real-housewives-of-potomac-recap-love-potions-waffle-house-bathrooms/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Robyn Dixon",
+      "hook": "More hats than she can manage",
+      "text": "The orders are coming in faster than she can pack them.",
+      "url": "https://www.realitytea.com/2021/07/26/real-housewives-of-potomac-recap-what-happens-when-a-professor-and-a-stripper-walk-into-a-spa/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "She and Ray are doing better",
+      "text": "Last season they weren't.",
+      "url": "https://www.realitytea.com/2021/07/19/real-housewives-of-potomac-recap-love-potions-waffle-house-bathrooms/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Candiace Dillard Bassett",
+      "hook": "A new house, and a guest",
+      "text": "She's asked Karen over to see it.",
+      "url": "https://www.realitytea.com/2021/07/19/real-housewives-of-potomac-recap-love-potions-waffle-house-bathrooms/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Wendy Osefo",
+      "hook": "From professor to candles",
+      "text": "She has a line of things for the home. Her mother isn't sure.",
+      "url": "https://www.realitytea.com/2021/07/19/real-housewives-of-potomac-recap-love-potions-waffle-house-bathrooms/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Mia Thornton",
+      "hook": "New, and she'll tell you anything",
+      "text": "She's had some work done, and thinks that everyone else should own up.",
+      "url": "https://www.realitytea.com/2021/07/19/real-housewives-of-potomac-recap-love-potions-waffle-house-bathrooms/",
+      "by": "Reality Tea"
+     }
+    ]
    },
    "reunion": {
     "taped": {
@@ -1112,6 +1376,15 @@
      {
       "text": "Robyn and Juan got married in August 2022. She told people about it later.",
       "url": "https://www.realitytea.com/2023/02/09/robyn-dixon-shares-details-of-second-wedding-to-juan-dixon-amid-cheating-scandal/",
+      "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Ashley Darby",
+      "hook": "She and Michael have separated",
+      "text": "They'd been married for nearly eight years.",
+      "url": "https://www.realitytea.com/2022/04/20/real-housewives-of-potomacs-ashley-darby-confirms-separation-from-michael-darby/",
       "by": "Reality Tea"
      }
     ]
@@ -1320,6 +1593,34 @@
       "text": "Mia and Gordon had separated, after 11 years of marriage.",
       "url": "https://collider.com/real-housewives-of-potomac-season-8-premiere-info/",
       "by": "Collider"
+     },
+     {
+      "name": "Ashley Darby",
+      "hook": "A housewarming",
+      "text": "She asks everybody. Well, not Candiace.",
+      "url": "https://www.realitytea.com/2023/11/13/real-housewives-of-potomac-season-8-episode-2-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Candiace Dillard Bassett",
+      "hook": "All about the music",
+      "text": "She'd like a major label.",
+      "url": "https://www.realitytea.com/2023/11/13/real-housewives-of-potomac-season-8-episode-2-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Robyn Dixon",
+      "hook": "Explaining Juan",
+      "text": "There's a lot to explain.",
+      "url": "https://www.realitytea.com/2023/11/27/real-housewives-of-potomac-season-8-episode-4-recap-in-a-pickle/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Nneka Ihim",
+      "hook": "New, and not Wendy's friend",
+      "text": "They fall out almost at once.",
+      "url": "https://www.realitytea.com/2023/06/14/keiana-stewart-joins-real-housewives-of-potomac-season-8-as-friend-of-wendy-osefo/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1337,7 +1638,25 @@
      }
     ],
     "walk": "Two guests had a fight at a fashion show, and Keiarna needed 12 stitches. Nneka and Wendy got off to a bad start and stayed there. Mia has a new boyfriend. Candiace thinks that Robyn has been going behind her back.",
-    "look": "Candiace and Robyn. Robyn says when it ended."
+    "look": "Candiace and Robyn. Robyn says when it ended.",
+    "seats": {
+     "sides": [
+      [
+       "Mia",
+       "Candiace",
+       "Wendy",
+       "Ashley"
+      ],
+      [
+       "Karen",
+       "Gizelle",
+       "Robyn",
+       "Nneka"
+      ]
+     ],
+     "url": "https://www.yahoo.com/entertainment/see-rhop-season-8-reunion-211437690.html",
+     "by": "Yahoo"
+    }
    },
    "feuds": [
     {
@@ -1492,6 +1811,36 @@
       "url": "https://www.realitytea.com/2025/02/26/karen-huger-sentencing-dui-conviction-rhop/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Karen Huger",
+      "hook": "A new best friend",
+      "text": "It's Keiarna. They had a bad night at the same event.",
+      "url": "https://www.realitytea.com/2024/10/13/real-housewives-of-potomac-rhop-season-9-episode-2-recap-double-trouble/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Stacey Rusch",
+      "hook": "New, and separated in one house",
+      "text": "She and her husband haven't told their daughter yet.",
+      "url": "https://www.realitytea.com/2024/10/13/real-housewives-of-potomac-rhop-season-9-episode-2-recap-double-trouble/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Wendy Osefo",
+      "hook": "Trying again with Gizelle",
+      "text": "They've agreed to repair it.",
+      "url": "https://www.realitytea.com/2024/10/13/real-housewives-of-potomac-rhop-season-9-episode-2-recap-double-trouble/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Keiarna Stewart",
+      "hook": "Not invited to the hat party",
+      "text": "It's Gizelle's party. There wasn't room, says Gizelle.",
+      "url": "https://www.realitytea.com/2024/10/13/real-housewives-of-potomac-rhop-season-9-episode-2-recap-double-trouble/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -1513,7 +1862,23 @@
      }
     ],
     "walk": "There was a birthday in Miami that Mia still has to explain. Three divorces are going on at once. Stacey has a boyfriend called TJ, and there are questions about him. And they all have something to say about Karen that they'd rather say to her.",
-    "look": "Karen's chair, and who's angry about it."
+    "look": "Karen's chair, and who's angry about it.",
+    "seats": {
+     "sides": [
+      [
+       "Mia",
+       "Wendy",
+       "Stacey"
+      ],
+      [
+       "Gizelle",
+       "Ashley",
+       "Keiarna"
+      ]
+     ],
+     "url": "https://www.yahoo.com/entertainment/see-real-housewives-potomac-season-210130347.html",
+     "by": "Yahoo"
+    }
    },
    "feuds": [
     {
@@ -1662,6 +2027,27 @@
       "text": "Gizelle and Ashley were on Love Hotel, a Bravo dating show, with Shannon from Orange County and Luann from New York.",
       "url": "https://www.hollywoodreporter.com/tv/tv-news/bravos-love-hotel-shannon-storms-beador-premiere-date-1236172267/",
       "by": "Hollywood Reporter"
+     },
+     {
+      "name": "Stacey Rusch",
+      "hook": "Divorced. \"Absolutely\"",
+      "text": "Ashley would like to be sure.",
+      "url": "https://www.realitytea.com/2025/10/05/the-real-housewives-of-potomac-rhop-season-10-episode-1-recap-second-bloom/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tia Glover",
+      "hook": "New, and royal, she says",
+      "text": "Her family's Nigerian. She calls herself \"prim and proper.\"",
+      "url": "https://www.realitytea.com/2025/10/05/the-real-housewives-of-potomac-rhop-season-10-episode-1-recap-second-bloom/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Angel Massie",
+      "hook": "New, and Keiarna's friend",
+      "text": "She has her first invitation, and it's to Ashley's ball.",
+      "url": "https://www.realitytea.com/2025/10/05/the-real-housewives-of-potomac-rhop-season-10-episode-1-recap-second-bloom/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1695,7 +2081,27 @@
      }
     ],
     "walk": "Colorado was Angel's trip until Gizelle moved everybody to Aspen. Stacey has told too many stories. Monique has been back long enough to have a list. And none of them knows how much to ask Wendy.",
-    "look": "Karen, sober, on that couch."
+    "look": "Karen, sober, on that couch.",
+    "seats": {
+     "sides": [
+      [
+       "Karen",
+       "Stacey",
+       "Ashley",
+       "Keiarna",
+       "Angel",
+       "Jassi"
+      ],
+      [
+       "Wendy",
+       "Gizelle",
+       "Tia",
+       "Monique"
+      ]
+     ],
+     "url": "https://hot1009.com/4423176/karen-huger-rhop-season-10-reunion/",
+     "by": "Hot 100.9"
+    }
    },
    "feuds": [
     {
@@ -1873,6 +2279,27 @@
       "text": "Gizelle was named in the cast of The Traitors. It begins on Peacock in January 2027.",
       "url": "https://www.thebanner.com/culture/film-tv/gizelle-bryant-traitors-real-housewives-of-potomac-EZWRY5JG7JEBBJ7BGA362MPZI4/",
       "by": "The Baltimore Banner"
+     },
+     {
+      "name": "Ashley Darby",
+      "hook": "Divorced, and seeing someone",
+      "text": "She met him at a speed dating event two seasons ago.",
+      "url": "https://www.realitytea.com/2026/08/10/ashley-darby-romance-update-josh-relationship/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Wendy Osefo",
+      "hook": "Waiting for a day in court",
+      "text": "So is Eddie. It's about insurance claims.",
+      "url": "https://www.realitytea.com/2026/08/06/rhop-wendy-osefo-life-update-court-case/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Karen Huger",
+      "hook": "She's back",
+      "text": "So is Robyn, as a friend of the show.",
+      "url": "https://www.realitytea.com/2026/04/10/real-housewives-of-potomac-rhop-cast-season-11/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -8099,6 +8526,14 @@
      "mood": "cold",
      "text": "She and Wendy turn out to have people in common."
     }
+   ],
+   "wore": [
+    {
+     "name": "Twins, by accident, again",
+     "text": "Karen and Charrisse arrive in nearly the same outfit. It has happened before, and Karen won't talk about it.",
+     "url": "https://www.realitytea.com/2023/11/13/real-housewives-of-potomac-season-8-episode-2-recap/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -9843,6 +10278,14 @@
      ],
      "mood": "cold",
      "text": "Then Mia has had enough."
+    }
+   ],
+   "wore": [
+    {
+     "name": "The stylist is dead to her",
+     "text": "Stacey and Ashley were put in the same outfit. Stacey blames Vivien.",
+     "url": "https://www.realitytea.com/2025/02/24/real-housewives-of-potomac-rhop-season-9-episode-19-recap-reunion-part-2/",
+     "by": "Reality Tea"
     }
    ]
   },

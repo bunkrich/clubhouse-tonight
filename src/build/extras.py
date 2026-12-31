@@ -470,7 +470,7 @@ def rewatch_people(doc):
     for s in doc["seasons"]:
         n = s["season"]
         web = [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == n for p in c["close"] + c["feud"] for x in p]
-        told = [x for f in s.get("feuds", []) for x in f["who"]] + [x for e in doc["episodes"] if int(e["id"][-5:-3]) == n for b in e.get("beats", []) for x in b["who"]]
+        told = [x for f in s.get("feuds", []) for x in f["who"]] + [x for e in doc["episodes"] if int(e["id"][-5:-3]) == n for b in e.get("beats", []) for x in b["who"]] + [x for side in (s.get("reunion") or {}).get("seats", {}).get("sides", []) for x in side]
         for full in s["cast"]:
             short = _short(web + told, full) or _short(seen, full) or full.split()[0]
             seen.setdefault(short, set()).add(n)

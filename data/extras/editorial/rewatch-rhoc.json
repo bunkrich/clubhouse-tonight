@@ -128,7 +128,16 @@
       "by": "Wikipedia"
      }
     ],
-    "watch": "Lauri. She spends the season going from a townhouse to a man called George."
+    "watch": "Lauri. She spends the season going from a townhouse to a man called George.",
+    "who": [
+     {
+      "name": "Tammy Knickerbocker",
+      "hook": "New, with two daughters",
+      "text": "They don't miss much.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
+     }
+    ]
    },
    "feuds": [
     {
@@ -209,6 +218,20 @@
       "text": "Lauri married George Peterson on September 8, 2007. You see the wedding at the end of the season.",
       "url": "https://www.imdb.com/title/tt1176001/",
       "by": "IMDb"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "New, and she'll be here a while",
+      "text": "She came in with Quinn. She's in most of the rest of this.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
+     },
+     {
+      "name": "Quinn Fry",
+      "hook": "New, in her only season",
+      "text": "She came in with Tamra.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
      }
     ]
    },
@@ -425,6 +448,20 @@
       "text": "Lynne and Frank's landlord in Laguna Beach said that they owed more than $12,000.",
       "url": "https://www.foxnews.com/entertainment/real-housewives-real-estate-woes",
       "by": "Fox News"
+     },
+     {
+      "name": "Alexis Bellino",
+      "hook": "New, with three small children",
+      "text": "She's 32, and very happily married to Jim.",
+      "url": "https://www.realitytea.com/2009/11/19/alexis-bellino-makes-her-debut-on-real-housewives-of-oc-plus-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gretchen Rossi",
+      "hook": "With somebody you've met before",
+      "text": "It's Slade, from the first season.",
+      "url": "https://www.realitytea.com/2009/08/10/oc-housewives-gretchen-slade-fake-relationship-real-pregnancy/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -599,6 +636,43 @@
       "url": "https://www.realitytea.com/2011/03/06/the-real-housewives-of-oc-return-tonight-with-season-6-plus-jim-bellino-quits-show/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Divorcing Donn",
+      "text": "She's just as busy as ever.",
+      "url": "https://www.realitytea.com/2011/03/07/the-real-housewives-of-orange-county-recap-gretchen-vs-tamra/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "A new man already",
+      "text": "She's with Eddie. Gretchen would like to know how that happened so quickly.",
+      "url": "https://www.realitytea.com/2011/03/07/the-real-housewives-of-orange-county-recap-gretchen-vs-tamra/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gretchen Rossi",
+      "hook": "Building an empire",
+      "text": "She has handbags to sell.",
+      "url": "https://www.realitytea.com/2011/03/07/the-real-housewives-of-orange-county-recap-gretchen-vs-tamra/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Alexis Bellino",
+      "hook": "Back at work after six years",
+      "text": "She took those off to be a wife and mother, she says.",
+      "url": "https://www.realitytea.com/2011/03/28/the-real-housewives-of-orange-county-recap-what-happens-in-cabo/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Peggy Tanous",
+      "hook": "New, and a friend of Alexis's",
+      "text": "You meet the two of them on a walk in the park.",
+      "url": "https://www.realitytea.com/2011/03/14/the-real-housewives-of-orange-county-recap-cut-from-the-same-cloth/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -761,6 +835,20 @@
       "text": "Alexis became a TV reporter in San Diego. The Chicago Tribune called it a career makeover.",
       "url": "https://www.chicagotribune.com/redeye/redeye-alexis-bellino-gets-career-makeover-in-new-real-housewives-of-orange-county-20120202-htmlstory.html",
       "by": "Chicago Tribune"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Divorcing by e-mail",
+      "text": "She and Donn still live in the same house.",
+      "url": "https://www.realitytea.com/2012/02/15/real-housewives-of-orange-county-recap-buddy-buddy-friendsy-friendsy/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Friends with Gretchen, of all people",
+      "text": "They have to tell the others.",
+      "url": "https://www.realitytea.com/2012/02/22/real-housewives-of-orange-county-recap-paint-it-green/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -965,6 +1053,41 @@
       "text": "Gretchen asked Slade to marry her, and In Touch had the story two weeks into the season.",
       "url": "https://www.intouchweekly.com/posts/exclusive-they-re-engaged-gretchen-rossi-proposes-to-boyfriend-slade-smiley-25910/",
       "by": "In Touch"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "About to be a grandmother",
+      "text": "Briana and Ryan have moved in, and she's having the house done up.",
+      "url": "https://www.realitytea.com/2013/04/02/real-housewives-of-orange-county-recap-new-nose-same-frienemies/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Living with Eddie",
+      "text": "It isn't going very smoothly.",
+      "url": "https://www.realitytea.com/2013/04/02/real-housewives-of-orange-county-recap-new-nose-same-frienemies/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Alexis Bellino",
+      "hook": "Learning to dance",
+      "text": "She and Jim have had a hard year with money.",
+      "url": "https://www.realitytea.com/2013/04/09/real-housewives-of-orange-county-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Dubrow",
+      "hook": "A clambake, with waiters",
+      "text": "Everybody sits down for it.",
+      "url": "https://www.realitytea.com/2013/04/02/real-housewives-of-orange-county-recap-new-nose-same-frienemies/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Lydia McLaughlin",
+      "hook": "New, and curious",
+      "text": "She'd like to know if Gretchen's married. Gretchen has an amazing boyfriend.",
+      "url": "https://www.realitytea.com/2013/04/23/real-housewives-of-orange-county-recap-its-my-party-ill-be-a-bitch-if-i-want-to/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1156,6 +1279,36 @@
       "url": "https://www.realitytea.com/2015/06/09/tamra-judge-knew-david-beador-cheating-shannon-last-year/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Briana's moving to Oklahoma",
+      "text": "Nobody asked Vicki, and she tells her therapist so.",
+      "url": "https://www.realitytea.com/2014/04/22/real-housewives-of-orange-county-recap-8/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Married, and thinking about a baby",
+      "text": "It'd be her first with Eddie.",
+      "url": "https://www.realitytea.com/2014/04/22/real-housewives-of-orange-county-recap-8/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "A house with no toxins in it",
+      "text": "She's new, and she's had every one of them taken out.",
+      "url": "https://www.realitytea.com/2014/04/22/real-housewives-of-orange-county-recap-8/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Lizzie Rovsek",
+      "hook": "New, along with Shannon",
+      "text": "They were announced together, as three of the others went.",
+      "url": "https://www.realitytea.com/2014/03/11/real-housewives-of-orange-county-trailer-and-cast-photos-meet-newbies-shannon-beador-lizzie-rovsek-danielle-gregorio/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -1334,6 +1487,34 @@
       "text": "Meghan was on Say Yes to the Dress before this. That was her second reality show, not her first.",
       "url": "https://www.usmagazine.com/celebrity-style/news/rhocs-meghan-king-edmonds-was-on-say-yes-to-the-dress-video-2015118",
       "by": "Us Weekly"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Brooks has moved in",
+      "text": "He's ill, he says, and she's looking after him.",
+      "url": "https://www.realitytea.com/2015/06/09/real-housewives-of-orange-county-recap-boobs-betrayals-brand-new-blondes/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Not many friends left to invite",
+      "text": "She ends up calling Lynne from Season 5.",
+      "url": "https://www.realitytea.com/2015/06/09/real-housewives-of-orange-county-recap-boobs-betrayals-brand-new-blondes/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "She found out about an affair",
+      "text": "David moved out for a while. They're in counseling, and she's talking about all of it.",
+      "url": "https://www.realitytea.com/2015/06/09/real-housewives-of-orange-county-recap-boobs-betrayals-brand-new-blondes/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Dubrow",
+      "hook": "Nearly didn't come back",
+      "text": "Terry said that he'd had enough of the show, and that she might have too.",
+      "url": "https://www.realitytea.com/2014/09/09/terry-dubrow-quitting-real-housewives-orange-county-says-heather-might-leave/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1503,6 +1684,41 @@
       "text": "Meghan spoke in Washington that March for a colorectal cancer charity. You'll remember why from Season 10.",
       "url": "https://www.washingtonpost.com/news/reliable-source/wp/2016/03/16/cause-celeb-real-housewives-of-orange-county-lobby-hill-on-colorectal-cancer/",
       "by": "Washington Post"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "A grandmother",
+      "text": "She hasn't seen her eldest daughter for two years, and it still makes her cry.",
+      "url": "https://www.realitytea.com/2016/06/28/real-housewives-orange-county-recap-hold-onto-heart/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Dubrow",
+      "hook": "Still building",
+      "text": "It's been more than two years.",
+      "url": "https://www.realitytea.com/2016/07/12/real-housewives-orange-county-recap-non-believers/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Leaving the big house",
+      "text": "It's 13,000 square feet, and she thinks it's bad luck.",
+      "url": "https://www.realitytea.com/2016/07/12/real-housewives-orange-county-recap-non-believers/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kelly Dodd",
+      "hook": "New, and back with her husband",
+      "text": "They were apart for two years. She got engaged to someone else in the middle.",
+      "url": "https://www.realitytea.com/2016/06/28/real-housewives-orange-county-recap-hold-onto-heart/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Nearly didn't come back",
+      "text": "She says so herself. She likes Kelly at once.",
+      "url": "https://www.realitytea.com/2016/06/20/vicki-gunvalson-says-almost-didnt-return-real-housewives-trashes-cast-mates-holding-last-years-drama/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -1513,7 +1729,23 @@
      "by": "Reality Tea"
     },
     "walk": "There was a bus in Ireland, and the things that Kelly said on it. There was a crash in the dunes, and Vicki left it by helicopter. Vicki has also been telling people things about Eddie and about David.",
-    "look": "Heather. She doesn't say so, but she's leaving."
+    "look": "Heather. She doesn't say so, but she's leaving.",
+    "seats": {
+     "sides": [
+      [
+       "Shannon",
+       "Tamra",
+       "Heather"
+      ],
+      [
+       "Vicki",
+       "Kelly",
+       "Meghan"
+      ]
+     ],
+     "url": "https://www.inquisitr.com/3623924/vicki-gunvalson-tamra-judge-shannon-beador-heather-dubrow-meghan-king-edmonds-and-kelly-dodd-film-rhoc-reunion-photos/",
+     "by": "Inquisitr"
+    }
    },
    "feuds": [
     {
@@ -1675,6 +1907,43 @@
      {
       "text": "Meghan left in January 2018.",
       "url": "https://www.realitytea.com/2018/01/25/vicki-gunvalson-andy-cohen-jim-edmonds-react-meghan-edmonds-leaving-real-housewives-orange-county/",
+      "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "All on her own",
+      "text": "She's still being asked what she knew about Brooks.",
+      "url": "https://www.realitytea.com/2017/07/10/real-housewives-orange-county-season-11-recap-catch-drama-ahead-tonights-premiere/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Lydia McLaughlin",
+      "hook": "She's back",
+      "text": "She brings Peggy with her. Their husbands know each other.",
+      "url": "https://www.realitytea.com/2017/07/18/real-housewives-orange-county-recap-flushed/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Her daughters have a band",
+      "text": "She finds them a place to play. It's a bar.",
+      "url": "https://www.realitytea.com/2017/07/10/real-housewives-orange-county-season-11-recap-catch-drama-ahead-tonights-premiere/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meghan King Edmonds",
+      "hook": "All about the baby",
+      "text": "She talks of nothing else.",
+      "url": "https://www.realitytea.com/2017/07/18/real-housewives-orange-county-recap-flushed/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Peggy Sulahian",
+      "hook": "New, after 21 years of marriage",
+      "text": "Diko started a wheel business with $500.",
+      "url": "https://www.realitytea.com/2017/07/18/real-housewives-orange-county-recap-flushed/",
       "by": "Reality Tea"
      }
     ]
@@ -1855,6 +2124,34 @@
       "text": "Shannon launched a line of frozen food on QVC that April.",
       "url": "https://www.bustle.com/p/can-you-buy-shannons-qvc-food-line-the-real-housewives-of-orange-county-star-is-serving-up-healthy-meals-10075629",
       "by": "Bustle"
+     },
+     {
+      "name": "Kelly Dodd",
+      "hook": "Newly single, and very fit",
+      "text": "She and Michael are getting divorced.",
+      "url": "https://www.realitytea.com/2018/07/24/real-housewives-of-orange-county-recap-vicki-blunderson/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Emily Simpson",
+      "hook": "New. She's a lawyer",
+      "text": "She'll mention it. There are three small children, two older ones, and she'd like another.",
+      "url": "https://www.realitytea.com/2018/07/24/real-housewives-of-orange-county-recap-vicki-blunderson/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Not missing Meghan",
+      "text": "Meghan has left the show. It's \"fine with me,\" says Vicki.",
+      "url": "https://www.realitytea.com/2018/01/25/vicki-gunvalson-andy-cohen-jim-edmonds-react-meghan-edmonds-leaving-real-housewives-orange-county/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gina Kirschenheiter",
+      "hook": "New, with a secret",
+      "text": "She's filed for divorce, and hasn't told everybody.",
+      "url": "https://www.realitytea.com/2018/07/10/new-real-housewives-of-orange-county-star-gina-kirschenheiter-files-for-divorce/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2008,6 +2305,43 @@
      {
       "text": "Tamra and Vicki both left in January 2020.",
       "url": "https://www.realitytea.com/2020/01/26/tamra-judge-seemingly-unfollows-all-real-housewives-of-orange-county-stars-following-exit-from-show/",
+      "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Tamra Judge",
+      "hook": "Vicki's new neighbor",
+      "text": "She's moved to Coto de Caza, and joined the country club.",
+      "url": "https://www.realitytea.com/2019/08/07/real-housewives-of-orange-county-season-14-premiere-recap-shannon-gets-her-groove-back/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Having a very good time",
+      "text": "She's out most nights.",
+      "url": "https://www.realitytea.com/2019/08/07/real-housewives-of-orange-county-season-14-premiere-recap-shannon-gets-her-groove-back/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kelly Dodd",
+      "hook": "Not speaking to Vicki",
+      "text": "It's because of something Vicki said at the reunion.",
+      "url": "https://www.realitytea.com/2019/08/07/real-housewives-of-orange-county-season-14-premiere-recap-shannon-gets-her-groove-back/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Emily Simpson",
+      "hook": "Shane's studying for the bar again",
+      "text": "He does it at his parents' house. She's at home with the kids.",
+      "url": "https://www.realitytea.com/2019/08/07/real-housewives-of-orange-county-season-14-premiere-recap-shannon-gets-her-groove-back/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Braunwyn Windham-Burke",
+      "hook": "New, with seven children",
+      "text": "She was born in a trailer park, and then found out that she had a rich grandfather.",
+      "url": "https://www.realitytea.com/2019/08/07/real-housewives-of-orange-county-season-14-premiere-recap-shannon-gets-her-groove-back/",
       "by": "Reality Tea"
      }
     ]
@@ -2224,6 +2558,27 @@
       "text": "Kelly was planning her wedding to Rick Leventhal of Fox News when the season began.",
       "url": "https://www.eonline.com/news/1183973/rhoc-season-15-trailer-has-shannon-beador-with-coronavirus-a-new-housewife-lots-of-drama",
       "by": "E! News"
+     },
+     {
+      "name": "Gina Kirschenheiter",
+      "hook": "A smaller house",
+      "text": "Somebody has been rude about it. Who was it?",
+      "url": "https://www.realitytea.com/2020/10/22/real-housewives-of-orange-county-recap-mother-daughter-blackmail/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Emily Simpson",
+      "hook": "A new hip",
+      "text": "She and Shane are still together.",
+      "url": "https://www.realitytea.com/2020/10/15/real-housewives-of-orange-county-season-15-premiere/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Elizabeth Lyn Vargas",
+      "hook": "New, and a bit of a mystery",
+      "text": "She grew up \"garbage can poor,\" she says.",
+      "url": "https://www.realitytea.com/2020/10/15/real-housewives-of-orange-county-season-15-premiere/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2376,6 +2731,34 @@
       "text": "Variety broke the news of Heather's return on the same day as Kelly's exit.",
       "url": "https://variety.com/2021/tv/news/kelly-dodd-heather-dubrow-real-housewives-of-orange-county-1234907794/",
       "by": "Variety"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Taking the girls shopping",
+      "text": "They're teenagers now, and everything's too short.",
+      "url": "https://www.realitytea.com/2021/12/02/real-housewives-of-orange-county-season-16-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Emily Simpson",
+      "hook": "Looking after her skin",
+      "text": "She and Gina go to see a new doctor. It's Dr. Jen.",
+      "url": "https://www.realitytea.com/2021/12/02/real-housewives-of-orange-county-season-16-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jen Armstrong",
+      "hook": "New, and she does faces",
+      "text": "She was at Braunwyn's vow renewal last season.",
+      "url": "https://www.realitytea.com/2021/12/02/real-housewives-of-orange-county-season-16-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Noella Bergener",
+      "hook": "New, in a lot of pink tulle",
+      "text": "She used to be friends with Braunwyn. Not any more.",
+      "url": "https://www.realitytea.com/2021/12/02/real-housewives-of-orange-county-season-16-premiere-recap/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2540,6 +2923,20 @@
       "text": "Heather and Terry sold the house in Newport Coast for $55 million, the one that you saw being built.",
       "url": "https://therealdeal.com/la/2026/03/19/newport-home-once-owned-by-heather-and-terry-dubrow-hits-market/",
       "by": "The Real Deal"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Bracing herself for Tamra",
+      "text": "She and Emily talk it over at the dog park.",
+      "url": "https://www.realitytea.com/2023/06/08/real-housewives-of-orange-county-season-17-episode-1-recap-here-comes-the-judge/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gina Kirschenheiter",
+      "hook": "Happy at home",
+      "text": "Her daughter's braces are off.",
+      "url": "https://www.realitytea.com/2023/06/08/real-housewives-of-orange-county-season-17-episode-1-recap-here-comes-the-judge/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2558,7 +2955,23 @@
      }
     ],
     "walk": "Heather sold her house for $55 million and didn't tell them until it was in the news. She's been told that she called them all losers. Tamra has been looking into Ryan. And Shannon and John have broken up since.",
-    "look": "Shannon. Watch it knowing what happened the week after."
+    "look": "Shannon. Watch it knowing what happened the week after.",
+    "seats": {
+     "sides": [
+      [
+       "Tamra",
+       "Shannon",
+       "Emily"
+      ],
+      [
+       "Heather",
+       "Gina",
+       "Jennifer"
+      ]
+     ],
+     "url": "https://www.yahoo.com/entertainment/real-housewives-orange-county-season-191644355.html",
+     "by": "Yahoo"
+    }
    },
    "feuds": [
     {
@@ -2767,6 +3180,20 @@
       "text": "Tamra was on The Traitors that winter, and was feuding with Parvati Shallow by February.",
       "url": "https://www.usmagazine.com/entertainment/news/the-traitors-costars-tamra-judge-and-parvati-shallow-are-feuding/",
       "by": "Us Weekly"
+     },
+     {
+      "name": "Emily Simpson",
+      "hook": "In the gym a great deal",
+      "text": "She loves it. Is it too much?",
+      "url": "https://www.realitytea.com/2024/07/25/real-housewives-of-orange-county-season-18-episode-3-recap-red-flags-and-flag-football/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gina Kirschenheiter",
+      "hook": "Would like two houses",
+      "text": "She thinks that she and Travis might be better off living apart.",
+      "url": "https://www.realitytea.com/2024/07/11/real-housewives-of-orange-county-season-18-episode-1-recap-exes-and-ocs/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -2784,7 +3211,25 @@
      }
     ],
     "walk": "Alexis and John are engaged, and have been telling people about a video of the night of the crash. Shannon asked for one dinner in London without hearing about it. Jenn's boyfriend, Ryan, has been named in a federal gambling case. And nobody can get a straight answer out of Katie.",
-    "look": "Backstage, in Shannon's dressing room."
+    "look": "Backstage, in Shannon's dressing room.",
+    "seats": {
+     "sides": [
+      [
+       "Shannon",
+       "Gina",
+       "Jennifer",
+       "Katie"
+      ],
+      [
+       "Tamra",
+       "Emily",
+       "Heather",
+       "Alexis"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2024/10/07/rhoc-season-18-reunion-seating-chart-revealed-real-housewives-of-orange-county/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -2982,6 +3427,27 @@
       "text": "Jenn was planning a beach wedding to Ryan.",
       "url": "https://www.technadu.com/the-real-housewives-of-orange-county-season-19-all-we-know-about-the-cast-drama-surprise-returns-25m-crossover-twist/600891/",
       "by": "TechNadu"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "Single, with paperwork",
+      "text": "Last season John and Alexis said that they had videos of her.",
+      "url": "https://www.realitytea.com/2025/07/17/the-real-housewives-of-orange-county-rhoc-season-19-episode-2-recap-old-faces-new-places/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Katie Ginella",
+      "hook": "Would rather not show her messages",
+      "text": "Everybody else would like to see them.",
+      "url": "https://www.realitytea.com/2025/07/17/the-real-housewives-of-orange-county-rhoc-season-19-episode-2-recap-old-faces-new-places/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Did she quit?",
+      "text": "In March she posted something that looked a lot like it. She's here.",
+      "url": "https://www.realitytea.com/2025/03/10/is-tamra-judge-fired-leaving-rhoc/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -3004,7 +3470,25 @@
      }
     ],
     "walk": "Katie took a lie detector test. Gretchen liked some posts online that made Heather furious. Somebody has been giving stories to the papers, and they all have the same person in mind. Tamra walked out, and then she came back.",
-    "look": "Gretchen on that couch again. The last time was 2013."
+    "look": "Gretchen on that couch again. The last time was 2013.",
+    "seats": {
+     "sides": [
+      [
+       "Tamra",
+       "Gina",
+       "Heather",
+       "Katie"
+      ],
+      [
+       "Jennifer",
+       "Emily",
+       "Shannon",
+       "Gretchen"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2025/10/10/rhoc-reunion-chart-season-19-reactions/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -3205,6 +3689,34 @@
       "text": "Heather and Terry's old house went back on the market in March. The people who bought it from them wanted $62 million.",
       "url": "https://therealdeal.com/la/2026/03/19/newport-home-once-owned-by-heather-and-terry-dubrow-hits-market/",
       "by": "The Real Deal"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "Sophia's moving out",
+      "text": "It's only an apartment nearby, and she's taking it hard.",
+      "url": "https://www.realitytea.com/2026/07/09/real-housewives-of-orange-county-rhoc-season-20-episode-1-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Shannon Storms Beador",
+      "hook": "One daughter in Paris",
+      "text": "Stella likes it there, and would like to stay.",
+      "url": "https://www.realitytea.com/2026/07/09/real-housewives-of-orange-county-rhoc-season-20-episode-1-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Gina Kirschenheiter",
+      "hook": "Engaged",
+      "text": "It surprised her as well.",
+      "url": "https://www.realitytea.com/2026/07/09/real-housewives-of-orange-county-rhoc-season-20-episode-1-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jennifer Pedranti",
+      "hook": "She's brought a friend",
+      "text": "It's Carmella, and Vicki will be meeting her soon.",
+      "url": "https://www.realitytea.com/2026/07/09/real-housewives-of-orange-county-rhoc-season-20-episode-1-recap/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -3227,7 +3739,25 @@
      }
     ],
     "walk": "Carmella told Vicki that she'd expired, more or less, and Vicki hasn't forgotten. Tamra and Vicki had words in Tokyo, over sushi, about Tamra's daughter. Emily and Gina have told Heather what she's like when the cameras stop.",
-    "look": "The papers. At the end they put them down."
+    "look": "The papers. At the end they put them down.",
+    "seats": {
+     "sides": [
+      [
+       "Vicki",
+       "Shannon",
+       "Gina",
+       "Emily"
+      ],
+      [
+       "Tamra",
+       "Heather",
+       "Jennifer",
+       "Carmella"
+      ]
+     ],
+     "url": "https://entertainmentnow.com/real-housewives/rhoc-season-20-reunion-looks-seating-chart/",
+     "by": "EntertainmentNow"
+    }
    },
    "feuds": [
     {
@@ -7649,6 +8179,14 @@
      "mood": "talk",
      "text": "Slade has asked Gretchen's father a question."
     }
+   ],
+   "wore": [
+    {
+     "name": "Briana and Tamra match",
+     "text": "They're in the same dress, and nobody says a word about it.",
+     "url": "https://www.realitytea.com/2012/05/09/real-housewives-of-orange-county-recap-who-is-this-person/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -7952,6 +8490,14 @@
      "mood": "cold",
      "text": "Heather asks her to go and collect herself, and finds her an Oreo."
     }
+   ],
+   "wore": [
+    {
+     "name": "Briana's $20 dress",
+     "text": "Everybody else is in fur.",
+     "url": "https://www.realitytea.com/2012/06/20/real-housewives-of-orange-county-recap-pour-some-sugar-on-me/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -8210,6 +8756,14 @@
      ],
      "mood": "laugh",
      "text": "Eddie looks at the ocean, as if he's working out how far down it is."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Twins again",
+     "text": "Tamra picks up Gretchen, and they're wearing the same outfit.",
+     "url": "https://www.realitytea.com/2013/04/02/real-housewives-of-orange-county-recap-new-nose-same-frienemies/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -8526,6 +9080,14 @@
      ],
      "mood": "talk",
      "text": "Tamra tells Eddie that she keeps it all in until it comes out as shouting."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Lydia and Tamra, side by side",
+     "text": "It's nearly the same look. The recapper thought that Lydia's was the expensive one.",
+     "url": "https://www.realitytea.com/2013/05/14/real-housewives-of-orange-county-recap-whining-by-wives/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -12136,6 +12698,14 @@
      "mood": "tears",
      "text": "Shannon wants David to put his mother right, now, outside the bathrooms."
     }
+   ],
+   "wore": [
+    {
+     "name": "$4,000 leather jackets",
+     "text": "Shannon's daughters are performing in a bar. The grown-ups dress up, because they think that this is what rockers wear.",
+     "url": "https://www.realitytea.com/2016/09/20/real-housewives-of-orange-county-recap-pushy-business/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -12644,6 +13214,14 @@
      "mood": "talk",
      "text": "Shannon doesn't think that her marriage is all right."
     }
+   ],
+   "wore": [
+    {
+     "name": "Mrs. Roper",
+     "text": "It's Shannon's 1970s party, and she's come as the landlady from Three's Company. She didn't mean to, says the recapper.",
+     "url": "https://www.realitytea.com/2017/07/10/real-housewives-orange-county-season-11-recap-catch-drama-ahead-tonights-premiere/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -12934,6 +13512,14 @@
      ],
      "mood": "cold",
      "text": "In the limo, Shannon says why she thinks Vicki likes Peggy. It isn't kind."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Dolly Parton hair",
+     "text": "It's Tamra's wig, and it's only for sushi. She's also dressed the same as Vicki, whom she isn't speaking to.",
+     "url": "https://www.realitytea.com/2017/08/22/real-housewives-orange-county-recap-shes-cheese-im-macaroni/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -13285,6 +13871,14 @@
      ],
      "mood": "cold",
      "text": "There's a party, with a word or two for Shannon."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Three of the same",
+     "text": "Kelly, Tamra and Shannon all come to Peggy's party in more or less one dress.",
+     "url": "https://www.realitytea.com/2017/10/10/real-housewives-orange-county-recap-peanut-butter-jelly/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -14008,6 +14602,14 @@
      ],
      "mood": "cold",
      "text": "Neither of those two was in the story to begin with. Shannon walks out."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Dressed for golf",
+     "text": "Tamra has the full costume. Kelly's the only one who has ever played.",
+     "url": "https://www.realitytea.com/2018/08/28/real-housewives-of-orange-county-recap-teetotalers/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -14870,6 +15472,14 @@
      "mood": "cold",
      "text": "While Kelly's in Aspen, a nasty rumor starts at home."
     }
+   ],
+   "wore": [
+    {
+     "name": "$1,000 shoes, for Jolie",
+     "text": "They're Gucci, and Kelly's daughter gets them on her birthday trip to Aspen.",
+     "url": "https://www.realitytea.com/2019/08/21/real-housewives-of-orange-county-recap-all-aboard-the-oc-express/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -14922,6 +15532,14 @@
      ],
      "mood": "laugh",
      "text": "Braunwyn hides behind her napkin."
+    }
+   ],
+   "wore": [
+    {
+     "name": "An $800 outfit, on David's card",
+     "text": "Shannon takes Gina shopping. It's her ex-husband's American Express.",
+     "url": "https://www.realitytea.com/2019/08/28/real-housewives-of-orange-county-recap-petty-woman/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -17002,6 +17620,14 @@
      "mood": "talk",
      "text": "Shannon goes to Nashville to see her mother."
     }
+   ],
+   "wore": [
+    {
+     "name": "Nicole's $15,000 handbag",
+     "text": "Emily's had a few drinks, and has a lot to say about it.",
+     "url": "https://www.realitytea.com/2022/01/13/real-housewives-of-orange-county-season-16-episode-6-recap/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -18544,6 +19170,14 @@
      "mood": "fight",
      "text": "Heather can't handle the truth, says Tamra. Tamra spins it, says Heather."
     }
+   ],
+   "wore": [
+    {
+     "name": "Roll up",
+     "text": "It's Gina's circus party. She's the ringmaster, Emily's popcorn, and Jennifer's the Cowardly Lion.",
+     "url": "https://www.realitytea.com/2023/09/28/real-housewives-of-orange-county-season-17-episode-16-recap-welcome-to-the-freak-show/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -19132,6 +19766,14 @@
      ],
      "mood": "tears",
      "text": "She tells Heather about waking up in the hospital, and who hadn't come to look."
+    }
+   ],
+   "wore": [
+    {
+     "name": "The $400 shoes",
+     "text": "Tamra asks down the row of seats whether John's wearing them. He is.",
+     "url": "https://www.realitytea.com/2024/09/05/real-housewives-of-orange-county-season-18-episode-9-recap-a-picture-worth-a-thousand-words/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -21546,6 +22188,14 @@
      "mood": "peace",
      "text": "She wishes that she could take it back, she says, and Tamra crosses the room."
     }
+   ],
+   "wore": [
+    {
+     "name": "A lobster in a go-kart",
+     "text": "They drive through Tokyo in costume. Heather's a lobster, Emily's a cat, and Tamra's a pig.",
+     "url": "https://www.realitytea.com/2026/10/15/real-housewives-of-orange-county-rhoc-season-20-episode-15-recap/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -22826,6 +23476,15 @@
    "price": "$16.5 million",
    "text": "Listed at $25 million. Terry said on a podcast that they lost $5.8 million on it.",
    "url": "https://www.realitytea.com/2025/08/12/heather-terry-dubrow-beverly-hills-mansion-sells-way-under-asking-25-million/",
+   "by": "Reality Tea"
+  },
+  {
+   "name": "Shannon Beador",
+   "place": "Crystal Cove, Newport Beach",
+   "year": 2016,
+   "price": "$9.05 million",
+   "text": "She and David first asked for $16 million. It took them three years and two price cuts.",
+   "url": "https://www.realitytea.com/2016/04/29/shannon-beador-sells-orange-county-mansion-9-million/",
    "by": "Reality Tea"
   }
  ],

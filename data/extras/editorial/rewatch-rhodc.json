@@ -1544,5 +1544,25 @@
     "linkLabel": "The Inn at Little Washington"
    }
   ]
- }
+ },
+ "homes": [
+  {
+   "name": "Lynda Erkiletian",
+   "place": "Washington, D.C.",
+   "year": 2009,
+   "price": "$5.3 million",
+   "text": "It was a condo at the Ritz-Carlton. She'd moved out before the show began, to a $2 million place in McLean.",
+   "url": "https://voices.washingtonpost.com/reliable-source/2010/08/whose_house_is_that_dc_housewi.html",
+   "by": "Washington Post"
+  },
+  {
+   "name": "Mary Amons",
+   "place": "McLean, Virginia",
+   "year": 2012,
+   "price": "$1.6 million",
+   "text": "It had been for sale since 2010, the year that the show was on.",
+   "url": "https://patch.com/virginia/mclean/the-mclean-ear-real-housewife-departs-mclean",
+   "by": "Patch"
+  }
+ ]
 }

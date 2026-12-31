@@ -406,7 +406,7 @@ function rwBefore(R, S, prev) {
   const b = B || {}, when = (b.between || []).concat(b.then || []).sort((x, y) => atKey(x) - atKey(y)), g = S.gap || {};
   const gap = !when.length ? "" : `<div class="card rwtm"><h3>${prev ? "While you were away" : "How it began"}</h3><ol>` + (g.from ? `<li class="z"><b>${esc(g.from)}</b><p>Season ${prev.season} ends.</p></li>` : "") +
     when.map(x => `<li>${x.at ? `<b>${tx(shortAt(x.at))}</b>` : ""}${bfItem(x)}</li>`).join("") + (g.to ? `<li class="z"><b>${esc(g.to)}</b><p>Season ${S.season} begins.</p></li>` : "") + "</ol></div>";
-  return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `It gives away Season ${prev.season}, and nothing from this one.` : "Nothing here gives the season away."}</p>\n` +
+  return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `It gives away Season ${prev.season}. From this one, only how everybody begins.` : "It only says how everybody begins."}</p>\n` +
     `<div class="rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl"><div class="rwtwo">` + (B ? `<div class="card rwsi"><h3>${S.web ? "Whose side is everyone on?" : prev ? "Where we left off" : "How it starts"}</h3>${bfP(b.left)}${S.web ? rwSides(R, S.web) : ""}${b.watch ? `<p class="eye"><b>Keep an eye on</b> ${tx(b.watch)}</p>` : ""}</div>` : "") + gap + `</div>${tiles}</div>` +
     (b.after && b.after.length ? `<details class="card rwtg rwdr"><summary>Spoilers: what happened next in real life${CHEV}</summary>${bfAll(b.after)}</details>` : "") + `</div></div></section>\n`;
 }
