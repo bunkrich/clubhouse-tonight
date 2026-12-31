@@ -57,6 +57,18 @@ var rv = d.createElement("button"); rv.type = "button"; rv.className = "txt rv";
 rv.addEventListener("click", function () { li.classList.remove("sh"); li.classList.add("seen"); rv.hidden = true; });
 li.querySelector(".w>p").before(rv);
 });
+var bf = [].slice.call(d.querySelectorAll(".rwbf")).map(function (el) {
+var b = d.createElement("button"), p = el.getAttribute("data-p"), ol = el.nextElementSibling, first = ol && ol.querySelector("li") ? rows.indexOf(ol.querySelector("li")) : rows.length;
+b.type = "button"; b.className = "txt rv"; b.hidden = true;
+b.textContent = p ? "Spoilers for Season " + p + " hidden: show where we left off" : "Spoiler hidden: show what led to the reunion";
+b.addEventListener("click", function () { el.classList.remove("sh"); el.classList.add("seen"); b.hidden = true; });
+el.querySelector(".bl").before(b);
+return { el: el, b: b, hide: function (n) {
+if (el.classList.contains("rwrn")) return n >= 0 && n < first;
+var pre = "s" + ("0" + p).slice(-2) + "e";
+return !!p && n === 0 && st.w.filter(function (c) { return c.indexOf(pre) === 0; }).length < +el.getAttribute("data-n");
+} };
+});
 $("opts").hidden = false;
 var sh = $("shield");
 sh.addEventListener("click", function () { st.sh = !st.sh; save(); paint(); });
@@ -79,6 +91,7 @@ li.classList.toggle("sh", hide); li.querySelector(".rv").hidden = !hide;
 var c = codeOf(li); if (D && st.q[c] !== undefined) { if (D.e[i][12]) { asked++; if (st.q[c] === D.e[i][12][2]) right++; } }
 if (D && D.e[i]) quiz(i);
 });
+bf.forEach(function (x) { var h = st.sh && !x.el.classList.contains("seen") && x.hide(n); x.el.classList.toggle("sh", h); x.b.hidden = !h; });
 $("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? (AIR ? ". All caught up." : ". Season " + S + " done: badge earned.") : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
 $("meBar").style.width = (done / rows.length * 100).toFixed(1) + "%";
 sh.setAttribute("aria-pressed", st.sh ? "true" : "false");

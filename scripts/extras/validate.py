@@ -418,6 +418,19 @@ def validate(data_dir=None):
         for f in rdoc["airedFix"]:
             for x in f["sources"]:
                 bravo("airedFix " + f["id"], x["url"])
+        # What to know before a season and before its reunion: each item names the outlet its link goes to, and a reunion
+        # section needs a reunion to sit above.
+        for s in rdoc["seasons"]:
+            b, r = s.get("before") or {}, s.get("reunion") or {}
+            for g in b.get("between", []) + b.get("then", []) + b.get("after", []) + r.get("since", []) + ([r["taped"]] if r.get("taped") else []):
+                bravo(f"Season {s['season']}", g["url"])
+                if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
+                    errs.append(f"{rrel}: Season {s['season']}: {g['text'][:40]!r} says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
+            if r and not any(e["type"] == "reunion" for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
+                errs.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
+            on = (r.get("taped") or {}).get("on")
+            if on and on >= max((e["aired"] or "9999") for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
+                errs.append(f"{rrel}: Season {s['season']}: the reunion can't be filmed on {on}, after it aired")
         # A tagline we checked says what we found, where, and names the outlet: all three or none.
         for s in rdoc["seasons"]:
             for t in s.get("taglines", []):

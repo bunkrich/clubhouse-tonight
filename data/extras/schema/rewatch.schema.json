@@ -166,6 +166,237 @@
       "type": "string",
       "minLength": 4,
       "maxLength": 200
+     },
+     "before": {
+      "description": "What to know before watching the season (Dec 31, 2026). left: where the season before ended (Season 1: how the show began), from our own episode notes. between: the cast's real lives while nothing aired. then: news of the show and Bravo. watch: a tip that gives nothing away. after: spoilers for this season, shown closed. Each item names its source.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "left",
+       "watch"
+      ],
+      "properties": {
+       "left": {
+        "type": "string",
+        "minLength": 40,
+        "maxLength": 600
+       },
+       "between": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "url",
+          "by"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 320
+          },
+          "url": {
+           "type": "string",
+           "pattern": "^https://"
+          },
+          "by": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tag": {
+           "type": "string",
+           "enum": [
+            "inferred",
+            "says",
+            "conflict",
+            "unconfirmed"
+           ]
+          }
+         }
+        }
+       },
+       "then": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "url",
+          "by"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 320
+          },
+          "url": {
+           "type": "string",
+           "pattern": "^https://"
+          },
+          "by": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tag": {
+           "type": "string",
+           "enum": [
+            "inferred",
+            "says",
+            "conflict",
+            "unconfirmed"
+           ]
+          }
+         }
+        }
+       },
+       "watch": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 280
+       },
+       "after": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "url",
+          "by"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 320
+          },
+          "url": {
+           "type": "string",
+           "pattern": "^https://"
+          },
+          "by": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tag": {
+           "type": "string",
+           "enum": [
+            "inferred",
+            "says",
+            "conflict",
+            "unconfirmed"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "reunion": {
+      "description": "What to know before the season's reunion (Brent, Dec 30, 2026). taped: when it was filmed. since: what happened between filming the season and the reunion. walk: who came in upset about what, from our own episode notes. look: a tip that gives nothing away.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "walk"
+      ],
+      "properties": {
+       "taped": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "text",
+         "url",
+         "by"
+        ],
+        "properties": {
+         "text": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 320
+         },
+         "url": {
+          "type": "string",
+          "pattern": "^https://"
+         },
+         "by": {
+          "type": "string",
+          "minLength": 1
+         },
+         "tag": {
+          "type": "string",
+          "enum": [
+           "inferred",
+           "says",
+           "conflict",
+           "unconfirmed"
+          ]
+         },
+         "on": {
+          "description": "The day it was filmed, when a source gives it; the page works out how many episodes had aired by then.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         }
+        }
+       },
+       "since": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text",
+          "url",
+          "by"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 320
+          },
+          "url": {
+           "type": "string",
+           "pattern": "^https://"
+          },
+          "by": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tag": {
+           "type": "string",
+           "enum": [
+            "inferred",
+            "says",
+            "conflict",
+            "unconfirmed"
+           ]
+          }
+         }
+        }
+       },
+       "walk": {
+        "type": "string",
+        "minLength": 40,
+        "maxLength": 600
+       },
+       "look": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 280
+       }
+      }
      }
     }
    }

@@ -51,7 +51,39 @@
      "Jill Zarin",
      "I run with a fabulous circle of people."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Orange County had the format to itself for two years, and this was the first try at a second city. Four of the five women, Jill, Ramona, LuAnn and Alex, have husbands and children. The fifth, Bethenny, has a boyfriend, a health food business and no filter. LuAnn is married to a count and doesn't let anyone forget it.",
+    "between": [
+     {
+      "text": "Bethenny wasn't new to reality TV. In 2005 she came second on The Apprentice: Martha Stewart. Her baking company closed the year after.",
+      "url": "https://en.wikipedia.org/wiki/Bethenny_Frankel",
+      "by": "Wikipedia"
+     },
+     {
+      "text": "Jill said yes partly to get some attention for the family's fabric store.",
+      "url": "https://en.wikipedia.org/wiki/Jill_Zarin",
+      "by": "Wikipedia"
+     }
+    ],
+    "then": [
+     {
+      "text": "The show was going to be called Manhattan Moms. It was renamed to match Orange County, and that's how the franchise began.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City",
+      "by": "Wikipedia"
+     },
+     {
+      "text": "Nobody was getting rich from it yet. Bethenny was paid $7,250 for the whole season.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "How new they all are at this. Nobody knows what a Housewife is supposed to do, so they mostly do what they'd have done anyway."
+   },
+   "reunion": {
+    "walk": "Alex brought Simon to Jill's girls' dinner, and Ramona left the table over it. Nobody has settled that one. There are the tennis and the seating plans to go back over too.",
+    "look": "How short it is. This is New York's first reunion, and all of it fits in one episode."
+   }
   },
   {
    "season": 2,
@@ -70,7 +102,46 @@
    "friends": [],
    "trips": "The Hamptons (E1 to E3), St. Barts (E4).",
    "badge": "The bar",
-   "filmed": "From July 2008."
+   "filmed": "From July 2008.",
+   "before": {
+    "left": "Season 1 ended at Jill's holiday table with an empty chair. Before that, Alex took Simon to a dinner that was meant for women only, and Ramona walked out to have her own night somewhere else. Jill and Bethenny are the best of friends. LuAnn is still married to the Count.",
+    "then": [
+     {
+      "text": "There's one new face, Kelly Bensimon.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_New_York_City",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Jill and Bethenny. Remember how close they are this year.",
+    "after": [
+     {
+      "text": "Kelly was arrested on March 5, 2009, three weeks into the season, and charged with assaulting her boyfriend.",
+      "url": "https://www.realitytea.com/2009/03/10/real-housewives-of-new-york-kelly-bensimon-arrested-for-punching-boyfriend/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "That June she was given two days of community service.",
+      "url": "https://www.realitytea.com/2009/06/08/ny-housewives-kelly-bensimon-sentenced-to-community-service/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "since": [
+     {
+      "text": "LuAnn's marriage was over by April. She told People that she found out by email: the Count had met somebody else, and it was serious.",
+      "url": "https://www.realitytea.com/2009/04/09/ny-housewive-luann-de-lesseps-split-has-been-really-difficult/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Kelly was in court on March 31 on the assault charge, while her first season was on TV.",
+      "url": "https://www.realitytea.com/2009/04/01/real-ny-housewives-kelly-bensimon-goes-to-court-to-face-assault-charges/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Jill and Ramona got on each other's nerves over the arthritis benefit, and on the night two people on the same side fell out. Kelly gave Bethenny a list of complaints in a bar downtown. All four of them have something to say.",
+    "look": "How LuAnn talks, now that everybody knows about the Count."
+   }
   },
   {
    "season": 3,
@@ -92,7 +163,74 @@
    ],
    "trips": "The Hamptons (E1 to E2), St. John (E11 to E13).",
    "badge": "Scary Island",
-   "filmed": "From late summer 2009 (our deduction, from the Labor Day parties)."
+   "filmed": "From late summer 2009 (our deduction, from the Labor Day parties).",
+   "before": {
+    "left": "Season 2 ended with Jill's arthritis benefit, where two old allies turned on each other. By the end of the reunion nobody was pretending to get along. LuAnn's marriage to the Count was over. Jill and Bethenny were still friends.",
+    "between": [
+     {
+      "text": "By September 2009 that friendship was in trouble. Jill had 40 people to dinner, and Bethenny was the one Housewife who hadn't been asked.",
+      "url": "https://www.realitytea.com/2009/09/28/bethenny-frankel-feuding-with-nyc-housewives-co-stars/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Bethenny got engaged. Jason Hoppy asked on October 8, with more than a hundred candles lit in the hallway.",
+      "url": "https://www.realitytea.com/2009/10/18/real-housewives-of-nycs-bethenny-frankel-is-engaged/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Twelve days later she told People that she was two months pregnant. She'd wanted to wait, but a blogger had already printed it.",
+      "url": "https://www.realitytea.com/2009/10/20/real-housewives-of-nycs-bethenny-frankel-i-am-pregnant/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Bravo gave Bethenny a show of her own, and a new Housewife was on the way: Sonja Morgan, a friend of LuAnn's.",
+      "url": "https://www.realitytea.com/2009/10/03/bethenny-frankel-leaving-nyc-housewives-replacement-announced/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "At Ramona's party for the new season, Alex, Bethenny and Sonja came. Jill, Kelly and LuAnn didn't. You could tell the two sides by the guest list.",
+      "url": "https://www.realitytea.com/2010/03/03/the-feud-rages-on-for-the-real-housewives-of-new-york-city/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Who's speaking to whom. The sides are drawn before the season starts, and one person tries to cross over.",
+    "after": [
+     {
+      "text": "Bethenny got married on March 28, 2010, while the season was on TV. Alex and Ramona were there.",
+      "url": "https://www.realitytea.com/2010/03/29/nyc-housewives-bethenny-frankel-is-married-wedding-details/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "About the island, Alex said that it was \"much more crazy\" in real life, and that the editing had been kind to Kelly.",
+      "url": "https://www.realitytea.com/2010/05/26/nyc-housewives-alex-mccord-kelly-acted-much-crazier-in-real-life-plus-reunion-filming-today/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on May 26, 2010. A report said that Jill and Bethenny hadn't been face to face in nine months.",
+     "url": "https://www.realitytea.com/2010/06/01/real-housewives-of-nycs-jill-and-bethenny-bffs-again-reunion-details/",
+     "by": "Reality Tea",
+     "on": "2010-05-26"
+    },
+    "since": [
+     {
+      "text": "Bethenny had her baby, a girl, in early May. She was on that couch less than three weeks later.",
+      "url": "https://www.realitytea.com/2010/05/08/nyc-housewives-bethenny-frankel-delivers-a-baby-girl/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Five days after the taping, Sonja was arrested for drunk driving in Southampton. The reunion had already been filmed by then.",
+      "url": "https://www.realitytea.com/2010/06/02/real-nyc-housewife-sonja-morgan-arrested-for-dwi/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Bethenny hasn't forgiven Jill, and Jill has come to say sorry. Kelly has her own account of the island. Jill turned up in St. John uninvited, and there are several versions of why.",
+    "look": "Bethenny, while Jill is talking."
+   }
   },
   {
    "season": 4,
@@ -137,7 +275,59 @@
      "Cindy Barshop",
      "I have everything that I ever wanted, and it's all on my own terms."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 3 is the one with the island. Kelly left it in the night, and Jill turned up uninvited and went home the same day. Ramona and Mario said their vows again. At the reunion Jill said sorry to Bethenny, several times, and Bethenny listened.",
+    "between": [
+     {
+      "text": "Bethenny left the show. She said that her last season had been \"scary and painful.\" She'd had her daughter, Bryn, in May.",
+      "url": "https://www.realitytea.com/2010/09/01/bethenny-frankel-officially-quits-real-housewives-of-nyc-explains-why/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Sonja filed for bankruptcy in November 2010. She owed $19.8 million, and blamed a failed business deal and a long, bitter divorce.",
+      "url": "https://www.realitytea.com/2010/11/17/nyc-housewives-sonja-morgan-files-bankruptcy-owes-19-8-million/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Bethenny and Jill still weren't speaking. \"That is so 2009,\" said Bethenny about the fight.",
+      "url": "https://www.realitytea.com/2010/10/15/bethenny-frankel-talks-nyc-housewives-jill-ramona-singer-to-launch-pinot-grigio-line/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "The season was meant to start in February 2011. Two weeks before, Bravo pushed it to April and ran Miami's first season instead. New York was still filming.",
+      "url": "https://www.realitytea.com/2011/03/08/real-housewives-of-nyc-season-4-to-premiere-april-7-watch-new-trailer/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Where people sit. It's blondes against brunettes this year, and nobody has to say it out loud.",
+    "after": [
+     {
+      "text": "It was the last season for four of the seven. That September Bravo dropped Jill, Kelly, Alex and Cindy, all at once.",
+      "url": "https://www.realitytea.com/2011/09/18/bravo-confirms-rhonys-jill-zarin-kelly-bensimon-alex-mccord-have-been-fired-housewives-respond/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "They filmed for 12 hours on June 22, 2011, five weeks before the end of the season. The cast had been shown the last episodes first.",
+     "url": "https://www.realitytea.com/2011/06/23/real-housewives-of-new-york-reunion-photos-details-plus-preview-new-episode/",
+     "by": "Reality Tea",
+     "on": "2011-06-22"
+    },
+    "since": [
+     {
+      "text": "In May an appeals court upheld a $7 million judgment against Sonja over a film that she'd agreed to pay for and then didn't.",
+      "url": "https://www.realitytea.com/2011/05/23/court-upholds-7-million-judgment-against-nyc-housewife-sonja-morgan/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Alex marched in on LuAnn in Marrakesh to speak up for Ramona, and it didn't go as she'd practiced. Simon's tweets about Jill are still going around. Kelly told Alex that she was about to be iced out.",
+    "look": "The couches. The blondes have one and the brunettes have the other."
+   }
   },
   {
    "season": 5,
@@ -189,7 +379,45 @@
      "Heather Thomson",
      "My success is built on making women look and feel their best. Holla!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 4 was the blondes against the brunettes, all the way to Marrakesh and back. LuAnn celebrated a year with Jacques. Ramona wondered about another baby. The reunion had one couch for each side, and it settled nothing.",
+    "between": [
+     {
+      "text": "Jill filmed Barbra Streisand singing at a charity gala and put it on YouTube. Streisand's lawyers got in touch, and down it came.",
+      "url": "https://www.realitytea.com/2011/12/12/barbara-streisand-threatens-to-sue-jill-zarin-plus-photos-of-kelly-bensimons-home/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "In September 2011 Bravo dropped more than half the cast: Jill, Kelly, Alex and Cindy. Alex's husband said that it was all the network's decision.",
+      "url": "https://www.realitytea.com/2011/09/18/bravo-confirms-rhonys-jill-zarin-kelly-bensimon-alex-mccord-have-been-fired-housewives-respond/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Three new women came in: Aviva Drescher, Carole Radziwill and Heather Thomson. Ramona, LuAnn and Sonja stayed.",
+      "url": "https://www.realitytea.com/2012/04/06/photos-video-%e2%80%93-the-real-housewives-of-new-york-season-5-official-cast-photos-plus-meet-the-new-housewives/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Carole had won three Emmys at ABC News before this, and written a best-selling memoir about her marriage and losing her husband.",
+      "url": "https://en.wikipedia.org/wiki/Carole_Radziwill",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Three newcomers and three veterans. See who tries to cross over first."
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on September 20, 2012. Heather had promised that it would be a \"bloodbath.\"",
+     "url": "https://www.realitytea.com/2012/09/24/photos-the-real-housewives-of-new-york-film-the-season-5-reunion/",
+     "by": "Reality Tea",
+     "on": "2012-09-20"
+    },
+    "walk": "In St. Barts Aviva called Ramona and Sonja some terrible things, and she has come to say sorry. Her father was shown out of Ramona's charity party. And LuAnn has a phone call in French to explain.",
+    "look": "Ramona, when somebody apologizes to her."
+   }
   },
   {
    "season": 6,
@@ -236,7 +464,74 @@
      "Kristen Taekman",
      "I may not be the sharpest tool in the shed, but I'm pretty!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 5 fell apart in St. Barts. Aviva flew in with her husband, and she and Ramona and Sonja went at each other. LuAnn made a call in French with her microphone on. At the reunion Ramona wished Aviva the best, and a different therapist.",
+    "between": [
+     {
+      "text": "Carole and her musician boyfriend, Russ, broke up in February 2013.",
+      "url": "https://www.realitytea.com/2013/02/08/real-housewives-of-new-yorks-carole-radziwill-splits-from-boyfriend-russ-irwin/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Aviva wrote a memoir about her accident, her childhood and her marriages. She called it Leggy Blonde.",
+      "url": "https://www.realitytea.com/2013/09/20/real-housewives-of-new-york-aviva-drescher-book-deal-pens-a-memoir/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Carole's novel, The Widow's Guide to Sex and Dating, came out weeks before the season started.",
+      "url": "https://www.realitytea.com/2014/02/11/real-housewives-of-new-yorks-carole-radziwill-promotes-new-novel-was-surprised-by-ramona-singers-divorce-filing/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In January 2014 Ramona filed for divorce from Mario, and then they made up.",
+      "url": "https://www.realitytea.com/2014/08/13/ramona-singer-opens-divorce-mario-singer/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "It took more than a year to come back. A report said Ramona had asked for a big raise, and had been turned down.",
+      "url": "https://www.realitytea.com/2013/04/19/did-ramona-singer-demand-her-salary-be-double-for-season-6-of-real-housewives-of-new-york-plus-aviva-drescher-probably-not-returning/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "LuAnn was the last to sign, and she's a friend of the show this year instead of a full Housewife. She isn't in it until the third episode.",
+      "url": "https://www.realitytea.com/2014/01/08/luann-de-lesseps-not-a-full-time-housewife-on-new-season-of-new-york-kristen-taekman/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Aviva and Carole, from the first time that books come up.",
+    "after": [
+     {
+      "text": "Aviva was gone by September 2014. She said that the leg toss hadn't been planned.",
+      "url": "https://www.realitytea.com/2014/09/08/aviva-drescher-admits-leaving-real-housewives-of-new-york-claims-shes-anti-drama-screen/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on June 13, 2014.",
+     "url": "https://www.realitytea.com/2014/06/13/real-housewives-of-new-york-reunion-films-today/",
+     "by": "Reality Tea",
+     "on": "2014-06-13"
+    },
+    "since": [
+     {
+      "text": "When they filmed this, Ramona was standing up for Mario. A few weeks later she found out that he was still seeing somebody else, and she ended it.",
+      "url": "https://www.realitytea.com/2014/08/13/ramona-singer-opens-divorce-mario-singer/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Mario was seen out with the other woman the day after a part of this was on TV, and the split was in the papers. So you're watching her defend a marriage that had weeks left.",
+      "url": "https://www.realitytea.com/2014/08/07/ramona-singers-husband-mario-spotted-date-mistress-kasey-dexter-ramona-announces-split/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Aviva threw her leg at Le Cirque because nobody would look at her X-rays. She and Carole still disagree about a book. Ramona threw a glass at Kristen from a canoe. And LuAnn has something to tell Sonja about a rumor.",
+    "look": "Ramona, when Andy asks about her marriage."
+   }
   },
   {
    "season": 7,
@@ -291,7 +586,64 @@
      "Dorinda Medley",
      "I give Uptown a whole new attitude."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 6 ended with a leg on the floor of Le Cirque. LuAnn and Jacques broke up. Harry gave Sonja a ring at a party, and by the end of the night he and LuAnn had both gone. At the reunion Andy asked Ramona about her marriage, and by the time you saw it, it was over.",
+    "between": [
+     {
+      "text": "Aviva was sued by an artist for $620,500. He said that she wouldn't give back work he'd lent her.",
+      "url": "https://www.realitytea.com/2014/09/16/aviva-drescher-sued-620500-allegedly-refusing-return-borrowed-art/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Sonja's ex-husband wanted $6.2 million from her, on top of the bankruptcy.",
+      "url": "https://www.realitytea.com/2014/12/18/sonja-morgans-bankruptcy-takes-bizarre-turn-sued-ex-husband-6-2-million/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Bethenny came back. Her talk show had ended, and she'd had doubts about ever doing television again.",
+      "url": "https://www.realitytea.com/2014/10/20/bethenny-frankel-confirms-her-return-to-the-real-housewives-of-new-york-jill-zarin-next/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Aviva left. She said that the drama had taken over her life.",
+      "url": "https://www.realitytea.com/2014/09/08/aviva-drescher-admits-leaving-real-housewives-of-new-york-claims-shes-anti-drama-screen/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Dorinda Medley joined. She was a friend of Ramona's, had once run a cashmere company, and had lost her husband in 2011.",
+      "url": "https://www.realitytea.com/2015/03/06/dorinda-medley-talks-joining-real-housewives-new-york/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Bethenny's first few weeks. She's living in hotels and in the middle of a divorce, and she says more about it than she means to.",
+    "after": [
+     {
+      "text": "Sonja's bankruptcy was finally worked out while the season was on. She sold a chateau in France toward it.",
+      "url": "https://www.realitytea.com/2015/06/18/sonja-morgan-settles-7-million-bankruptcy-judgement-andy-cohen-denies-talking-bethenny-frankel-wedding/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on July 7, 2015, from the morning until after nine at night. Andy raced straight from there to a taping of his own show.",
+     "url": "https://www.realitytea.com/2015/07/08/photos-major-drama-real-housewives-of-new-york-reunion-filming-goes-long-ladies-explode/",
+     "by": "Reality Tea",
+     "on": "2015-07-07"
+    },
+    "since": [
+     {
+      "text": "Word got out that LuAnn had lunged at Carole during the taping.",
+      "url": "https://www.realitytea.com/2015/07/14/carole-radziwill-heather-thomson-dish-co-stars-luann-lunged-carole-rhony-reunion-taping/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "There was a naked man in the house in Turks and Caicos. Carole is going out with Adam, who used to go out with LuAnn's niece. Heather is still cross about being left in Sonja's foyer. And Bethenny has had something to say about all of Sonja's businesses.",
+    "look": "Ramona. She has an apology for Andy about last year."
+   }
   },
   {
    "season": 8,
@@ -341,7 +693,63 @@
      "Jules Wainstein",
      "A Jew and an Asian walked into a bar..and then they had me!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 7 brought Bethenny back, and ended at Ramona's New Beginnings party, where every old argument came along. LuAnn and Carole couldn't agree about girl code. At the reunion people looked hard at Sonja's businesses, and Ramona talked about her marriage.",
+    "between": [
+     {
+      "text": "Sonja put her name to a drink called Tipsy Girl. Bethenny had made her fortune with Skinnygirl.",
+      "url": "https://www.realitytea.com/2015/11/30/sonja-morgan-launches-tipsy-girl-liquor-sound-similar-bethenny-frankels-skinnygirl/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "LuAnn got engaged to Tom D'Agostino in February 2016, with a ring of eight carats. Dorinda had introduced them. Ramona had dated him.",
+      "url": "https://www.realitytea.com/2016/02/09/bethenny-frankel-dorinda-medley-ramona-singer-react-luann-de-lesseps-engagement/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Bethenny said that she'd been dealing with some small health problems.",
+      "url": "https://www.realitytea.com/2016/02/17/bethenny-frankel-confirms-real-housewives-new-york-return-plus-battling-health-issue-never-ending-divorce/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Ramona, LuAnn and Sonja held out for more money while filming began. A report said they'd be cut to friends of the show, but all three were back as Housewives.",
+      "url": "https://www.realitytea.com/2015/11/16/ramona-singer-luann-de-lesseps-sonja-morgan-demoted-friends-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Heather and Kristen left, and Jules Wainstein came in.",
+      "url": "https://www.realitytea.com/2016/03/03/real-housewives-of-new-york-news-ramona-singer-new-man-sonja-morgan-toaster-oven-new-girl-julianne-wainstein/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "The weekend in the Berkshires. Dorinda has decorated, she's cooked, and she would like everybody to have a nice time.",
+    "after": [
+     {
+      "text": "Jules and her husband split up that summer, while the season was on. She hired the lawyer that Bethenny had used.",
+      "url": "https://www.realitytea.com/2016/07/20/jules-wainstein-hires-bethenny-frankels-divorce-attorney-michael-serves-divorce-papers/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "They filmed it in the middle of July 2016. There was more than a month of the season still to be shown.",
+     "url": "https://www.realitytea.com/2016/07/18/real-housewives-new-york-reunion-photos/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Jules had just been served with divorce papers.",
+      "url": "https://www.realitytea.com/2016/07/20/jules-wainstein-hires-bethenny-frankels-divorce-attorney-michael-serves-divorce-papers/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Bethenny had photos of LuAnn's fiancé kissing somebody else, and showed most of the others before she told LuAnn. LuAnn is marrying him anyway, and has told Bethenny to stay out of it. Dorinda has been defending John since the spring. Jules has had a hard first year.",
+    "look": "Ramona and Sonja, whenever Tom's name comes up."
+   }
   },
   {
    "season": 9,
@@ -394,7 +802,73 @@
      "Tinsley Mortimer",
      "A good set of lashes can fix anything, even a mugshot."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 8 ended with LuAnn asking Bethenny to stay out of her life. Bethenny had photos of LuAnn's fiancé with another woman, and LuAnn was going to marry him all the same. Sonja wanted it noted that she'd been treated badly.",
+    "between": [
+     {
+      "text": "LuAnn married Tom in Florida on New Year's Eve 2016. Guests said that there wasn't a Bravo camera in sight.",
+      "url": "https://www.realitytea.com/2017/01/03/luann-de-lesseps-wedding-not-filmed-rhony-plus-tacky-gift-requests/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "By marrying again she gave up being called countess.",
+      "url": "https://en.wikipedia.org/wiki/Luann_de_Lesseps",
+      "by": "Wikipedia"
+     },
+     {
+      "text": "Tinsley said that she'd come back to the city after a relationship that had been abusive.",
+      "url": "https://www.realitytea.com/2017/03/30/tinsley-mortimer-opens-former-abusive-relationship-admits-joined-rhony-hitting-rock-bottom/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Tinsley Mortimer joined. She'd been a famous New York socialite ten years earlier, and wanted a fresh start.",
+      "url": "https://www.realitytea.com/2016/12/13/tinsley-mortimer-wants-use-real-housewives-rebrand-dorinda-medley-uses-rhony-exposure-charity/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Jules was in and out in a year. Her divorce was in the news before her first reunion had finished airing.",
+      "url": "https://www.realitytea.com/2016/09/14/dorinda-medley-speaks-jules-wainsteins-divorce-rhony-reunion-part-3-airs-tonight/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "LuAnn the newlywed. Listen to what she says about marriage, and then watch the room.",
+    "after": [
+     {
+      "text": "LuAnn and Tom announced their divorce in August 2017, before the reunion was on TV.",
+      "url": "https://www.realitytea.com/2017/08/10/ramona-singer-reacts-luann-de-lessepss-divorce-announcement-rhony-reunion-will-not-refilmed/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "She'd spent two seasons defending him. The marriage lasted seven months.",
+      "url": "https://www.realitytea.com/2017/08/28/luann-de-lesseps-reveals-moment-led-divorce-tom-dagostino/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in the second week of July 2017.",
+     "url": "https://www.realitytea.com/2017/07/19/photos-real-housewives-new-york-film-season-9-reunion-ramona-singer-finds-hottest-seat/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "A few weeks after the taping, LuAnn and Tom announced that they were getting divorced. It wasn't filmed again, so you're watching her defend a marriage that she was about to leave.",
+      "url": "https://www.realitytea.com/2017/08/10/ramona-singer-reacts-luann-de-lessepss-divorce-announcement-rhony-reunion-will-not-refilmed/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "LuAnn's daughter had been arrested for drunk driving that spring.",
+      "url": "https://www.realitytea.com/2017/04/18/luann-de-lesseps-daughter-victoria-arrested-dui-hamptons-released-bail/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Everybody has a theory about LuAnn's marriage. Ramona and Bethenny haven't been right since the Berkshires. Tinsley has moved out of Sonja's. And there's a fall in the bushes in Mexico to go over.",
+    "look": "LuAnn's jokes about Tom. She doesn't sound as if she's joking."
+   }
   },
   {
    "season": 10,
@@ -438,7 +912,79 @@
      "Tinsley Mortimer",
      "Come on, why cook when I can order room service?"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 9 ended in Mexico, with LuAnn in the bushes and Ramona screaming that she was happy. At the reunion LuAnn defended Tom for an hour. By the time it was shown they had announced their divorce.",
+    "between": [
+     {
+      "text": "By the end of August 2017 Tom was dating again.",
+      "url": "https://www.realitytea.com/2017/08/31/tom-dagostino-back-dating-luann-de-lesseps-announced-divorce/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "On Christmas Eve LuAnn was arrested, and she went to rehab.",
+      "url": "https://www.realitytea.com/2018/10/17/luann-de-lesseps-is-90-days-sober/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Bobby Zarin, Jill's husband, died of cancer in January 2018. Bravo filmed the women at his memorial.",
+      "url": "https://www.realitytea.com/2018/01/22/jill-zarin-names-real-housewives-reached-bobby-zarins-death/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Carole and Adam had broken up, and Carole and Bethenny weren't the friends they'd been.",
+      "url": "https://www.realitytea.com/2018/04/04/carole-radziwill-admits-friendship-bethenny-frankel-rocks-dishes-break-adam-kenworthy/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "The cast trip was put off because of LuAnn's arrest. In the end they went to Colombia.",
+      "url": "https://www.realitytea.com/2018/01/11/bethenny-frankel-defends-luann-de-lesseps-arrest-says-luann-good-place/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Bethenny and Carole. It's over before either one of them says so.",
+    "after": [
+     {
+      "text": "The trouble on the boat was real. The story got out in February, before the season had even begun.",
+      "url": "https://www.realitytea.com/2018/02/20/real-housewives-new-york-nearly-drowned-sea-cast-trip-hell/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Carole announced that she was leaving in July 2018, while it was all still on TV.",
+      "url": "https://www.realitytea.com/2018/07/26/ramona-singer-reacts-to-carole-radziwill-quitting-real-housewives-of-new-york-says-bethenny-frankel-pushes-the-cast-away/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on July 17, 2018. Andy said the next night that they'd gone \"deep.\"",
+     "url": "https://www.realitytea.com/2018/07/19/tinsley-mortimer-luann-de-lesseps-return-to-rehab-confirms-back-with-scott-kluth/",
+     "by": "Reality Tea",
+     "on": "2018-07-17"
+    },
+    "since": [
+     {
+      "text": "LuAnn isn't on the couch. Days before the taping she went back into rehab. Friends said that a lawsuit from her ex-husband and their children had set it off.",
+      "url": "https://www.realitytea.com/2018/07/16/luann-de-lesseps-returns-to-rehab-friends-say-lawsuit-from-family-was-the-catalyst/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "A week after this was filmed, Carole said that she was leaving the show.",
+      "url": "https://www.realitytea.com/2018/07/26/ramona-singer-reacts-to-carole-radziwill-quitting-real-housewives-of-new-york-says-bethenny-frankel-pushes-the-cast-away/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "On August 10 Dennis Shields, Bethenny's boyfriend on and off, was found dead at home. He was still alive when they filmed this.",
+      "url": "https://www.realitytea.com/2018/08/10/bethenny-frankel-ex-boyfriend-dennis-shields-found-dead-in-nyc-apartment/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Carole and Bethenny have been at it in blogs and tweets for months. Dorinda shouted all through LuAnn's first cabaret, and people are asking about her drinking. And Bethenny went to Bobby's funeral, which some of them have opinions about.",
+    "look": "Carole and Andy. It isn't only the women that she's finished with."
+   }
   },
   {
    "season": 11,
@@ -482,7 +1028,63 @@
      "Tinsley Mortimer",
      "Game, set, now, I need a match."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 10 ended at LuAnn's cabaret, with Dorinda shouting the name of the designer. Carole and Bethenny were done, and it was Carole's last season. LuAnn missed the reunion because she was back in rehab.",
+    "between": [
+     {
+      "text": "Dennis Shields, Bethenny's boyfriend on and off, died in August 2018.",
+      "url": "https://www.realitytea.com/2018/08/10/bethenny-frankel-ex-boyfriend-dennis-shields-found-dead-in-nyc-apartment/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "By October LuAnn had been sober for 90 days.",
+      "url": "https://www.realitytea.com/2018/10/17/luann-de-lesseps-is-90-days-sober/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In December Bethenny had an allergic reaction to some soup and passed out. Her new boyfriend saved her life.",
+      "url": "https://www.realitytea.com/2018/12/20/bethenny-frankel-boyfriend-saved-her-life/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Carole was gone. She said that Ramona was the only one who kept in touch.",
+      "url": "https://www.realitytea.com/2018/10/01/carole-radziwill-is-only-in-touch-with-one-real-housewives-of-new-york-cast-member/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In the trailer Bethenny tries to get Dorinda to admit that she was heckling LuAnn with \"Jovani!\" Dorinda won't.",
+      "url": "https://www.realitytea.com/2019/01/30/real-housewives-of-new-york-returns-season-11-march-6/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "How often LuAnn brings the conversation back to her show. Then watch the others start to notice.",
+    "after": [
+     {
+      "text": "Bethenny quit in August 2019, hours before the next season began filming. Ramona said that she'd told none of them.",
+      "url": "https://www.realitytea.com/2019/08/22/ramona-singer-says-bethenny-frankel-didnt-tell-real-housewives-of-new-york-cast-that-she-quit/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in May 2019, with weeks of the season left to show on TV.",
+     "url": "https://www.realitytea.com/2019/05/30/real-housewives-of-new-york-season-11-reunion-photos/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Right after the taping LuAnn was taken into custody.",
+      "url": "https://www.realitytea.com/2019/05/30/real-housewives-of-new-york-season-11-reunion-photos/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "In Miami Bethenny went round and round the dinner table until she couldn't breathe, about LuAnn and what friends owe each other. Dorinda and LuAnn had been friends for years, and now they aren't. Tinsley hasn't been straight about Scott. And half of them skipped LuAnn's show for Ramona's party.",
+    "look": "Bethenny. It turned out to be her last one."
+   }
   },
   {
    "season": 12,
@@ -528,7 +1130,73 @@
      "Leah McSweeney",
      "I may float like a butterfly, but I sting like a b*tch."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 11 had Bethenny's speech in Miami: life is not a cabaret. LuAnn and Dorinda tried to work out where they stood. Tinsley was asked about Scott and didn't quite answer. It ended with a toast in Fresca, and nobody knew that Bethenny was on her way out.",
+    "between": [
+     {
+      "text": "She quit in August 2019, hours before filming began. Ramona said that they read about it like everybody else.",
+      "url": "https://www.realitytea.com/2019/08/22/ramona-singer-says-bethenny-frankel-didnt-tell-real-housewives-of-new-york-cast-that-she-quit/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Dorinda and John, after seven years, broke up in September 2019.",
+      "url": "https://en.wikipedia.org/wiki/Dorinda_Medley",
+      "by": "Wikipedia"
+     }
+    ],
+    "then": [
+     {
+      "text": "Leah McSweeney came in. She's 36, and she's a friend of Tinsley's.",
+      "url": "https://www.realitytea.com/2019/08/23/report-leah-mcsweeney-replacing-bethenny-frankel-on-real-housewives-of-york/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Leah started her own streetwear line, Married to the Mob, in 2004.",
+      "url": "https://en.wikipedia.org/wiki/Leah_McSweeney",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Dorinda and Tinsley. Everybody can see that something else is wrong, and nobody knows how to say it.",
+    "after": [
+     {
+      "text": "Tinsley stopped filming partway through. She'd gotten engaged to Scott.",
+      "url": "https://www.realitytea.com/2019/12/10/luann-de-lesseps-confirms-tinsley-mortimer-has-stopped-filming-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Dorinda left in August 2020, before the season had finished on TV.",
+      "url": "https://www.realitytea.com/2020/08/25/dorinda-medley-is-leaving-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was planned for early August 2020 on Long Island, in person. Beverly Hills had just done theirs over video.",
+     "url": "https://www.realitytea.com/2020/07/29/real-housewives-of-new-york-reunion-will-be-filmed-in-person-amidst-coronavirus-pandemic/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Ramona started the pandemic in Florida with her daughter and her ex-husband, who did the cooking. She'd been told that she had Lyme disease.",
+      "url": "https://www.realitytea.com/2020/04/01/ramona-singer-says-leah-mcsweeney-gets-out-of-control-she-ends-up-being-leahs-mother-figure-in-real-housewives-of-new-york-cast/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Tinsley flew in a week early, to follow the quarantine rules.",
+      "url": "https://www.realitytea.com/2020/07/30/tinsley-mortimer-is-back-in-new-york-following-quarantine-rules-to-film-real-housewives-of-new-york-reunion/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "On August 25, before this was on TV, Dorinda announced that she was leaving.",
+      "url": "https://www.realitytea.com/2020/08/25/dorinda-medley-is-leaving-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Dorinda went after Tinsley all year, and didn't stop when Tinsley left. She says that Ramona wasn't there for her. Ramona says that Leah ruined her birthday, and there's the matter of the tiki torches in her yard.",
+    "look": "Dorinda near the end, on what she wishes she'd done with the year."
+   }
   },
   {
    "season": 13,
@@ -571,7 +1239,47 @@
      "Sonja Morgan",
      "Just like New York City, Sonja Morgan never goes out of style."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 12 ended with drag queen bingo, and with Dorinda furious because somebody said Tinsley's name. Leah had thrown Ramona's tiki torches around in the Hamptons. At the reunion Dorinda wished that she'd taken the year off.",
+    "between": [
+     {
+      "text": "Dorinda was out in August 2020. \"All things must come to an end,\" she wrote.",
+      "url": "https://www.realitytea.com/2020/08/25/dorinda-medley-is-leaving-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "She wrote a memoir about making it nice.",
+      "url": "https://www.realitytea.com/2021/03/31/dorinda-medley-book/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Eboni K. Williams, a lawyer and TV host, joined. After 12 years, she's the first Black Housewife in New York.",
+      "url": "https://www.realitytea.com/2020/10/08/eboni-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "It was filmed in the pandemic. Covid had stopped the cameras twice by February 2021.",
+      "url": "https://www.realitytea.com/2021/02/09/ramona-singer-mask/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Eboni at the table. She brings up things that this show had gotten through 12 seasons without.",
+    "after": [
+     {
+      "text": "There's no reunion. It was called off, and that November a report tied that to complaints about racism that were being looked into.",
+      "url": "https://www.realitytea.com/2021/11/02/rhony-reunion-cancelled-racism-complaint-ramona-singer/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In March 2022 Bravo announced that it would start over with a new cast.",
+      "url": "https://www.realitytea.com/2022/03/23/andy-cohen-reveals-real-housewives-of-new-york-will-reboot-with-new-cast-and-launch-a-new-series-with-former-rhony-stars/",
+      "by": "Reality Tea"
+     }
+    ]
+   }
   },
   {
    "season": 14,
@@ -621,7 +1329,53 @@
      "Brynn Whitfield",
      "I like to laugh, but if you make me mad, I'll date your dad."
     ]
-   ]
+   ],
+   "before": {
+    "left": "You can start here. Season 13 was the end of the first New York cast: costumes at Ramona's, a long dinner in New Jersey and no reunion at all. None of those women are in this season, and you don't need to know any of them.",
+    "between": [
+     {
+      "text": "LuAnn and Sonja got a series anyway. They were sent to Benton, Illinois, for Welcome to Crappie Lake.",
+      "url": "https://www.realitytea.com/2023/05/09/sonja-morgan-luann-de-lesseps-crappie-lake-spinoff-debut-july-rhony/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "You may know one of the new women already. Jenna Lyons ran J.Crew, and she'd been called the \"Woman Who Dresses America.\"",
+      "url": "https://en.wikipedia.org/wiki/Jenna_Lyons",
+      "by": "Wikipedia"
+     }
+    ],
+    "then": [
+     {
+      "text": "In March 2022 Andy Cohen announced a new cast for this show, and a second show for the women who used to be on it.",
+      "url": "https://www.realitytea.com/2022/03/23/andy-cohen-reveals-real-housewives-of-new-york-will-reboot-with-new-cast-and-launch-a-new-series-with-former-rhony-stars/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "The second show never happened, because the talks over contracts stalled. Nobody from the first cast was invited to the new one's premiere party either.",
+      "url": "https://www.realitytea.com/2023/07/17/rhony-originals-not-invited-to-reboot-premiere/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Food. This cast can fall out over cheese.",
+    "after": [
+     {
+      "text": "The first episode drew 672,000 viewers. That was fewer than Bravo had hoped.",
+      "url": "https://www.realitytea.com/2023/07/19/real-housewives-of-new-york-reboot-debuts-to-mild-672000-viewers/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "since": [
+     {
+      "text": "By September people were already asking whether Jenna would come back for another season.",
+      "url": "https://www.realitytea.com/2023/09/11/is-jenna-lyons-hinting-she-could-quit-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Erin let Ubah go on looking for a phone that Erin had hidden, and Ubah wasn't laughing. Sai let Ubah's secret out, and Brynn said it at her own birthday party: Connecticut. Jessel is tired of hearing about her marriage.",
+    "look": "Ubah and Jenna. They don't see this year the same way at all."
+   }
   },
   {
    "season": 15,
@@ -673,7 +1427,57 @@
      "Racquel Chevremont",
      "Just like a painting, you'll need a couple of looks to figure me out."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 14 was about a missing phone, a man in Connecticut and Jessel's marriage. At the reunion Ubah called Jenna two-faced, and Sai talked about her mother. Everybody came back.",
+    "then": [
+     {
+      "text": "Racquel Chevremont, an art curator and model, joined. She was surprised to be asked, because the show already had a gay Housewife.",
+      "url": "https://www.realitytea.com/2024/06/27/racquel-chevremont-joins-real-housewives-of-new-york-season-15/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Rebecca Minkoff, the designer, is a friend of the show. She once suggested to Jenna that they fake a fight. Jenna said no.",
+      "url": "https://www.realitytea.com/2024/09/24/rhony-rebecca-minkoff-suggested-fake-fighting-with-jenna-lyons-season-15/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "When filming finished in the summer of 2024, Erin would only say that \"a lot happened.\"",
+      "url": "https://www.realitytea.com/2024/07/05/erin-lichy-teases-rhony-season-15-after-filming-wraps/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Brynn and Ubah, from the first weekend in the Hamptons.",
+    "after": [
+     {
+      "text": "Ubah was dealing with a painful health problem while the season was on TV.",
+      "url": "https://www.realitytea.com/2024/11/18/ubah-hassan-losing-sleep-over-health-issue-rhony/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In May 2025 the show was put on pause, with no word on when it would be back.",
+      "url": "https://www.realitytea.com/2025/05/09/rhony-on-pause-again-details-bravo/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on December 12, 2024.",
+     "url": "https://www.realitytea.com/2024/12/17/andy-cohen-teases-rhony-season-15-reunion/",
+     "by": "Reality Tea",
+     "on": "2024-12-12"
+    },
+    "since": [
+     {
+      "text": "In November Erin said that she was pregnant with her fourth child.",
+      "url": "https://www.realitytea.com/2024/11/12/rhony-erin-lichy-expecting-fourth-baby-with-abe-real-housewives-of-new-york/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "On the last night in Puerto Rico Brynn told the others that she'd once been assaulted, and that Ubah had known it when she made a cruel joke. Ubah swears that she had no idea. And Brynn said something about Pavit that Jessel took home.",
+    "look": "Jenna, who hardly ever shouts. (This reunion talks about sexual assault.)"
+   }
   },
   {
    "season": 16,
@@ -727,7 +1531,68 @@
      "Carole Radziwill",
      "I may be a boomer, but I still got a great ass."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 15 ended badly in Puerto Rico. Brynn said that Ubah had joked about something terrible that had happened to her, and Ubah said she'd never been told about it. At the reunion they both cried, and Ubah crossed the stage to hug her.",
+    "between": [
+     {
+      "text": "Brynn left. She said that making her second season hadn't been a great experience.",
+      "url": "https://www.realitytea.com/2026/05/26/brynn-whitfield-reveals-why-she-left-rhony/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Others from the first cast went off to make a series of their own, The Golden Life.",
+      "url": "https://www.realitytea.com/2026/02/02/rhony-og-real-housewives-leave-bravo-new-series/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "The show was off the air for a year and a half. In 2025 it was \"on pause,\" with no date to come back.",
+      "url": "https://www.realitytea.com/2025/05/09/rhony-on-pause-again-details-bravo/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Jessel, Erin and Sai came back, with three new women.",
+      "url": "https://www.realitytea.com/2026/03/03/rhony-season-16-cast-new-ladies-returnees/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "So did Carole Radziwill, eight years after she left the old cast.",
+      "url": "https://www.realitytea.com/2026/03/03/rhony-carole-radziwill-jfk-jr-carolyn-bessette-kennedy/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Carole. She's the only one here who was on the old show.",
+    "after": [
+     {
+      "text": "Sai's husband filed for divorce on April 2, 2026.",
+      "url": "https://www.realitytea.com/2026/09/30/sai-de-silva-birthday-dinner-david-craig-marriage/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "In November Erika said that she and her husband had lost a baby. Their surrogate had miscarried.",
+      "url": "https://www.realitytea.com/2026/11/12/erika-hammond-rhony-surrogacy-loss/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "since": [
+     {
+      "text": "Sai thinks that Erin leaked the news of her separation, before the divorce was filed.",
+      "url": "https://www.realitytea.com/2026/12/30/rhony-season-16-reunion-trailer-sai-carole-erin-feud/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Carole has said that her name is one of many in the Epstein files, and that it's important to talk about it. Sai has asked her about it more than once on the show.",
+      "url": "https://www.realitytea.com/2026/11/30/carole-radziwill-rhony-reunion-epstein-files/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Carole wrote an essay, and Sai found herself in it. Erika said that Daisy gossips, and drinks were thrown at a party for good vibes only. In Martha's Vineyard, some of them were left behind.",
+    "look": "Erin and Sai. They used to be friends."
+   }
   }
  ],
  "episodes": [

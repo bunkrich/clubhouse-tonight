@@ -457,6 +457,16 @@ def rewatch(data, key="rhod", doc=None):
         seasons.append(dict(s, episodes=len(mine), hours=round(len(mine) * 43 / 60, 1), year=mine[0]["aired"][:4], first=mine[0]["code"],
                             href=f"{base}season-{s['season']}/", ids=[e["code"] for e in mine], keys=sum(1 for e in mine if e["key"]),
                             iconic=sum(1 for e in mine if e["iconic"]), airing=s["season"] in live))
+        tagged = lambda xs: [dict(x, tag=TAGS[x["tag"]]) if x.get("tag") else x for x in xs]
+        for k in ("before", "reunion"):
+            if s.get(k):
+                seasons[-1][k] = {a: tagged(v) if isinstance(v, list) else tagged([v])[0] if isinstance(v, dict) else v for a, v in s[k].items()}
+        t = (s.get("reunion") or {}).get("taped")
+        if t and t.get("on"):   # what the cast could have watched by the day the reunion was filmed, worked out from the air dates
+            reg = [e for e in mine if not e["reunion"]]
+            n = sum(1 for e in reg if e["aired"] < t["on"])
+            seasons[-1]["taped_seen"] = ("No episode had aired yet." if not n else f"All {len(reg)} episodes before the reunion had aired by then." if n == len(reg)
+                                         else f"By then {n} of the season's {len(reg)} episodes before the reunion had aired.")
     known = [(e["viewersM"], i) for i, e in enumerate(doc["episodes"]) if e.get("viewersM") is not None]
     top = max(known)[1] if known else None
     at = {p["key"]: [x["id"] for x in doc["episodes"] if p["key"] in x["places"]] for p in doc["places"]}

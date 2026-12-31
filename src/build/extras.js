@@ -346,6 +346,27 @@ function rewatch(o, R) {
     pod: R.podcast ? `<a class="btn" href="${esc(R.podcast.url)}">${tx(R.podcast.label || "After-show podcast")} ↗</a>` : "", web: "",
   })).replace("{{pod_note}}", "") + "";
 }
+/* What to know before a season, and before its reunion (Brent, Dec 30, 2026): written into the page. The script hides
+   either one behind the spoiler shield until what it gives away has been watched (.rwbf, src/ui/rewatch.js). */
+const bfItem = f => `<p>${tx(f.text)} <a href="${esc(f.url)}">${tx(f.by)} ↗</a>${f.tag ? ` <span class="tag">${tx(f.tag)}</span>` : ""}</p>`;
+const bfBlock = (g, lead, html) => html ? `<div class="gx"><svg aria-hidden="true"><use href="#gi-${g}"/></svg><div><b>${lead}</b>${html}</div></div>` : "";
+const bfP = t => t ? `<p>${tx(t)}</p>` : "";
+const bfAll = xs => (xs || []).map(bfItem).join("");
+function rwBefore(S, prev) {
+  const B = S.before;
+  if (!B) return "";
+  return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `What to know going into Season ${S.season}. It gives away Season ${prev.season}, never this one.` : "What to know going in. Nothing here gives the season away."}</p>\n` +
+    `<div class="card rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl">` +
+    bfBlock("w", prev ? "Where we left off" : "How it began", bfP(B.left)) + bfBlock("p", "While the cameras were off", bfAll(B.between)) + bfBlock("s", "Meanwhile at Bravo", bfAll(B.then)) + `</div>` +
+    bfBlock("h", "Keep an eye on", bfP(B.watch)) +
+    (B.after && B.after.length ? `<details class="rwtg rwdr"><summary>Spoilers: the real story behind it${CHEV}</summary>${bfAll(B.after)}</details>` : "") + `</div></div></section>\n`;
+}
+function rwReunion(S) {
+  const B = S.reunion, T = B && B.taped;
+  if (!B) return "";
+  return `<div class="rwbf rwrn"><h3>Before the reunion</h3><div class="bl">` +
+    bfBlock("b", "When they filmed it", T ? bfItem(T) + (S.taped_seen ? `<p class="k">${tx(S.taped_seen)}</p>` : "") : "") + bfBlock("p", "Since the cameras stopped", bfAll(B.since)) + bfBlock("s", "Walking in", bfP(B.walk)) + `</div>` + bfBlock("h", "Keep an eye on", bfP(B.look)) + `</div>`;
+}
 function rewatchSeason(o, R, S, i) {
   const mine = R.episodes.filter(e => e.s === S.season);
   /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
@@ -357,7 +378,7 @@ function rewatchSeason(o, R, S, i) {
   return page.fill(tpl("rewatch-season.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}season-${S.season}/`, `${R.abbr} Season ${S.season} Rewatch: Every Episode (${S.year})`,
     `Every episode of ${R.show} Season ${S.season} (${S.aired}): what happens, trivia, the WWHL guests that night, viewers and a Peacock link, with a spoiler shield.`), {
     s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), cast: tx(S.cast.join(", ") || "to come"), friends: S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : "",
-    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.filmed ? `<p class="k">Filmed: ${tx(S.filmed)}</p>` : "") + (S.airing ? `<p class="k">Airing now: each new episode joins this page the morning after it airs.</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small>${t[2] ? `<p class="ck"><b>She said it. We checked.</b> ${tx(t[2])} <a href="${esc(t[3])}">${tx(t[4])}</a></p>` : ""}</li>`).join("")}</ul></details>` : ""), rows: mine.map(row).join(""), fix: rwFix(R, S.season), nav,
+    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.filmed ? `<p class="k">Filmed: ${tx(S.filmed)}</p>` : "") + (S.airing ? `<p class="k">Airing now: each new episode joins this page the morning after it airs.</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small>${t[2] ? `<p class="ck"><b>She said it. We checked.</b> ${tx(t[2])} <a href="${esc(t[3])}">${tx(t[4])}</a></p>` : ""}</li>`).join("")}</ul></details>` : ""), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(S)}<ol class="rwl">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(S)}<ol class="rwl">` : ""), before: rwBefore(S, prev), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }
