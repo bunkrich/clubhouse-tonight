@@ -20,7 +20,7 @@ CHEVRON = '<a class="back" href="/" data-track="nav"><svg viewBox="0 0 24 24" ar
 
 class TheBackLink(unittest.TestCase):
     def test_every_page_with_a_way_back_uses_the_one_back_link(self):
-        pages = ["about.html", "widget.html", "developers.html", "holiday-schedule.html"] + [s + ".html" for s in json.loads(read("showpages.json"))]
+        pages = ["premieres.html", "about.html", "widget.html", "developers.html", "holiday-schedule.html"] + [s + ".html" for s in json.loads(read("showpages.json"))]
         for f in pages:
             with self.subTest(page=f):
                 html = read(f)

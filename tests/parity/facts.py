@@ -352,7 +352,7 @@ def _v2_label(k):
     return False
 
 
-V2_LABELS = {"·", "When", "Where", "Next", "WWHL", "late night", "online", "Online only · BravoTV.com + YouTube",
+V2_LABELS = {"·", "All premiere dates", "When", "Where", "Next", "WWHL", "late night", "online", "Online only · BravoTV.com + YouTube",
              "What this page covers, and where every fact comes from."}
 V2_LABEL_RX = re.compile(r"^On Peacock the morning after .+$")
 

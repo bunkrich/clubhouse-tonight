@@ -102,7 +102,7 @@ const band = name => `<div class="band" aria-hidden="true"><svg class="spr"><sym
 const iconOf = n => icons[n[1]] || "tv";
 const more = (title, nav) => `<section class="more" data-nosnippet data-indexnow="skip" data-facts="more"><svg class="spr" aria-hidden="true">${[...new Set(nav.map(iconOf))].map(i => `<symbol id="i-${i}" viewBox="0 0 24 24"><path d="${looks.icon(i)}"/></symbol>`).join("")}</svg><h2 class="sec">${title}</h2><div class="chips">` +
   nav.map(n => `<a class="chip" href="/${esc(n[0])}" data-fact="show" data-track="show_page_nav" style="${vars(n[2], n[3])}"><svg aria-hidden="true"><use href="#i-${iconOf(n)}"/></svg>${esc(n[1])}</a>`).join("") +
-  `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a></p></section>`;
+  `</div><p><a class="btn" href="/" data-track="nav">Tonight's full Bravo lineup</a> <a class="btn" href="/premieres" data-track="nav">All premiere dates</a></p></section>`;
 const updated = m => `<span class="st ok" data-fact="updated" data-upd="${esc(m.updated)}" role="status">✓ Updated ${md(m.updated)}</span>`;
 /** The colour of the very top of a page (--top in showpage.css), for its theme-color tags: the page colour with this much of the
     show's colour in it. A browser mixes it the same way (color-mix in srgb); tests/test_show_tiles.py holds the two together. */

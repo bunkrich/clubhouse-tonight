@@ -1,11 +1,11 @@
 "use strict";
-/* Builds the utility pages (PLAN 8, Phase 3B): /about, /me, /widget, /developers, the 404 page and the unlisted
-   beta page /beta/slc-receipts/. Each is a template in src/pages/ filled in here, with the shared bar and footer
+/* Builds the utility pages (PLAN 8, Phase 3B): /about, /me, /widget, /developers, /premieres, the 404 page and the
+   unlisted beta page /beta/slc-receipts/. Each is a template in src/pages/ filled in here, with the shared bar and footer
    (src/build/page.js) and the shared stylesheet. The words are v1's, unchanged. No browser is needed and no clock is
    read. If anything here throws, the build stops and nothing is published.
 
    From a shell:  node src/build/pages.js   with {"root": ..., "build": ..., "weekly": [[file, name], ...]} on stdin
-                  writes the six pages into root and prints how many it wrote.
+                  writes the seven pages into root and prints how many it wrote.
 
    What only one page needs (the contact form's look, the code boxes, the timeline) is in src/pages/<name>.css and
    <name>.js and goes into that page itself, so the stylesheet every page loads stays small (check N01). It counts
@@ -123,7 +123,29 @@ function beta(o) {
   });
 }
 
-const PAGES = { "about.html": about, "me.html": me, "widget.html": widget, "developers.html": developers, "404.html": notFound, "beta/slc-receipts/index.html": beta };
+const MON = iso => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}`;
+/** /premieres (D-59). o.premieres is src/build/premieres.py's model: what has a date, what doesn't yet, what already started. */
+function premieres(o) {
+  const m = o.premieres, src = page.sourceLink(require("../data/loader.js").data(o.root || ".").SOURCES), pill = require("../render/schedule.js").pill;
+  const name = r => '<span class="nm">' + (r.slug ? `<a href="/${esc(r.slug)}" data-track="nav">${esc(r.name)}</a>` : `<b>${esc(r.name)}</b>`) + "</span>";
+  const sub = r => [r.short, r.season, r.when ? `${r.when} on Bravo` : ""].filter(Boolean).map(esc).join(" · ");
+  const line = r => sub(r) ? `<span class="pl">${sub(r)}</span>` : "";
+  const box = (h, cls, rows, note) => rows.length ? `<section class="pad card prose"><h2>${h}</h2>${note ? `<p class="soft">${note}</p>` : ""}<ul class="kv dated pd${cls}">${rows.join("")}</ul></section>` : "";
+  const next = m.dated[0], full = r => esc(r.name) + (r.season ? ` ${r.season}` : "");
+  const lede = next ? `Next up: ${full(next)}, ${esc(next.date)}${next.when ? ` at ${next.when}` : ""} on Bravo${next.st === "ok" ? "" : ", per press reports"}.` : "No new season has a date right now. The ones on the way are below.";
+  return page.fill(tpl("premieres.html"), Object.assign(shell("/premieres"), {
+    head: head({ build: o.build, slug: "premieres", title: `Bravo Premiere Dates ${m.year}: Every New Season`, og: "Bravo premiere dates", css: [CARDS, "premieres.css"],
+      desc: "When does each Bravo show come back? Every premiere date that's out, the seasons still waiting for one, and what already started. Checked every morning.",
+      ogdesc: "Every Bravo premiere date that's out, and the seasons still waiting for one." }),
+    updated: `<span class="st ok" data-upd="${esc(m.updated)}" role="status">✓ Updated ${MON(m.updated)}</span>`, lede,
+    main: box("Dates that are out", "", m.dated.map(r => `<li><b>${longDate(r.iso)}</b><div>${name(r)}${line({ ...r, when: r.when ? r.date.slice(0, 3) + " " + r.when : "" })}${pill(r.st)}</div></li>`)) +
+      box("Coming, no date yet", " w", m.waiting.map(r => `<li><div>${name(r)}${line(r)}<span class="nm">${esc(r.text)}</span>${pill(r.st)}<span class="so">${src(r.src)}</span></div></li>`), "Bravo hasn't announced a premiere date for these.") +
+      box("Already started", "", m.recent.map(r => `<li><b>${longDate(r.iso)}</b><div>${name(r)}${line(r)}</div></li>`)) +
+      '<section class="pad card prose"><h2>When do premieres reach Peacock?</h2><p>New Bravo episodes stream on Peacock the next morning at 6:00 AM ET, premieres included. A show\'s own page has the exact morning.</p></section>',
+  }));
+}
+
+const PAGES = { "about.html": about, "me.html": me, "widget.html": widget, "developers.html": developers, "404.html": notFound, "beta/slc-receipts/index.html": beta, "premieres.html": premieres };
 
 /** Every page, as {"<file>": text}. o: {root, build, weekly} */
 function render(o) {

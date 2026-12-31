@@ -220,6 +220,7 @@ Last updated: {upd}.
 - [Weekly Markdown]({SITE}/weekly.md): this week (Sun–Sat) as a Markdown table, one file per show too (e.g. {SITE}/weekly-wwhl.md)
 - [Developer docs]({SITE}/developers): field meanings, status codes and terms for the free feeds (CORS enabled, no key)
 - [Homepage]({SITE}/): tonight, the next 7 nights, premieres, WWHL guests and Peacock drops
+- [Premiere dates]({SITE}/premieres): every new season with a date, the ones still waiting for one, and what already started
 - [Holiday schedule]({SITE}/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3: every new episode, skipped night and WWHL break
 
 ## Show pages
