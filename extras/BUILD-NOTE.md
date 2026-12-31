@@ -1,5 +1,9 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · A look for each Dallas season
+- **Asked:** Brent (Dec 31): "I made photos for each season. Based off reunion looks". His ChatGPT screenshots say which sheet is which season and who is where.
+- **Shipped:** 23 more portraits. Seasons 1, 2, 4 and 5 show their own; Season 3 keeps the first set. Kary, Tiffany Hendra and Tiffany Moon have portraits now, so every full-time Dallas Housewife does.
+
 ## 2026-12-31 · Dallas scenes become comic panels
 - **Asked:** Brent (Dec 31), about the two overlapping faces: "could be way better with the ICON between them, think a better way to change these". He picked panels from three mock-ups.
 - **Shipped:** on the Dallas pages each scene is a panel split between the two women's colours, with the mood icon on the split. A second, larger cut of each portrait (`-l.webp`) loads only when a panel is reached. Guides without portraits keep the round faces.

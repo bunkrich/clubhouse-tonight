@@ -170,7 +170,14 @@
      "turn": 9,
      "end": "It isn't a threat, says LeeAnne. Andy thinks that it is."
     }
-   ]
+   ],
+   "portraits": {
+    "Brandi": "rhod/brandi-s1",
+    "Stephanie": "rhod/stephanie-s1",
+    "LeeAnne": "rhod/leeanne-s1",
+    "Tiffany H": "rhod/tiffanyh-s1",
+    "Cary": "rhod/cary-s1"
+   }
   },
   {
    "season": 2,
@@ -360,7 +367,15 @@
      "turn": 10,
      "end": "Two episodes later, Cary follows Brandi out of LeeAnne's party."
     }
-   ]
+   ],
+   "portraits": {
+    "Brandi": "rhod/brandi-s2",
+    "Stephanie": "rhod/stephanie-s2",
+    "LeeAnne": "rhod/leeanne-s2",
+    "D'Andra": "rhod/dandra-s2",
+    "Kameron": "rhod/kameron-s2",
+    "Cary": "rhod/cary-s2"
+   }
   },
   {
    "season": 3,
@@ -1006,7 +1021,15 @@
      "turn": 14,
      "end": "\"If you're gonna retreat, I'm gonna eat!\""
     }
-   ]
+   ],
+   "portraits": {
+    "Brandi": "rhod/brandi-s4",
+    "Stephanie": "rhod/stephanie-s4",
+    "LeeAnne": "rhod/leeanne-s4",
+    "D'Andra": "rhod/dandra-s4",
+    "Kameron": "rhod/kameron-s4",
+    "Kary": "rhod/kary-s4"
+   }
   },
   {
    "season": 5,
@@ -1232,7 +1255,15 @@
      "turn": 10,
      "end": "Three years earlier, D'Andra gave them all an \"Honestea,\" with a gavel."
     }
-   ]
+   ],
+   "portraits": {
+    "Brandi": "rhod/brandi-s5",
+    "Stephanie": "rhod/stephanie-s5",
+    "Tiffany M": "rhod/tiffanym-s5",
+    "D'Andra": "rhod/dandra-s5",
+    "Kameron": "rhod/kameron-s5",
+    "Kary": "rhod/kary-s5"
+   }
   }
  ],
  "episodes": [
@@ -8230,6 +8261,9 @@
   "LeeAnne": "rhod/leeanne",
   "D'Andra": "rhod/dandra",
   "Kameron": "rhod/kameron",
-  "Cary": "rhod/cary"
+  "Cary": "rhod/cary",
+  "Kary": "rhod/kary-s4",
+  "Tiffany H": "rhod/tiffanyh-s1",
+  "Tiffany M": "rhod/tiffanym-s5"
  }
 }

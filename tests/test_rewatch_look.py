@@ -92,13 +92,18 @@ class Look(unittest.TestCase):
         from src.build import extras
         doc = extras.rewatch_doc("rhod")
         face = extras.rewatch_faces(doc, *extras.rewatch_people(doc))
-        self.assertEqual({n for n, f in face.items() if f[1]}, {"Brandi", "Stephanie", "LeeAnne", "D'Andra", "Kameron", "Cary"})
+        self.assertEqual({n for n, f in face.items() if f[1]}, {"Brandi", "Stephanie", "LeeAnne", "D'Andra", "Kameron", "Cary", "Kary", "Tiffany H", "Tiffany M"})
         self.assertTrue(all(len(f[0]) == len(n.split()[:1]) + 1 for n, f in face.items() if n != "Marie"), face)
         for n, f in face.items():
             if f[1]:
                 for x in (f[1], f[1].replace(".webp", "-l.webp")):   # round, and large for the comic panels
                     self.assertLessEqual(os.path.getsize(os.path.join(ROOT, x[1:])), 15000, x)
-                self.assertIn(f[1], read("extras/rewatch/rhod/season-3/index.html"))
+
+    def test_each_dallas_season_has_its_own_looks(self):
+        """Brent, Dec 31, 2026: "I made photos for each season. Based off reunion looks"."""
+        for n, look in ((1, "-s1"), (2, "-s2"), (3, ""), (4, "-s4"), (5, "-s5")):
+            page = read(f"extras/rewatch/rhod/season-{n}/index.html")
+            self.assertEqual({m for m in re.findall(r"/extras/img/rhod/brandi(-s\d)?\.webp", page)}, {look}, n)
 
     def test_a_month_with_no_year_comes_before_the_season(self):
         """Dallas Season 3 listed Dec 31, 2017 after the spring of 2018."""
