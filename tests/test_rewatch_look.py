@@ -92,13 +92,36 @@ class Look(unittest.TestCase):
         from src.build import extras
         doc = extras.rewatch_doc("rhod")
         face = extras.rewatch_faces(doc, *extras.rewatch_people(doc))
-        self.assertEqual({n for n, f in face.items() if f[1]}, {"Brandi", "Stephanie", "LeeAnne", "D'Andra", "Kameron", "Cary"})
+        self.assertEqual({n for n, f in face.items() if f[1]}, {"Brandi", "Stephanie", "LeeAnne", "D'Andra", "Kameron", "Cary", "Kary", "Tiffany H", "Tiffany M"})
         self.assertTrue(all(len(f[0]) == len(n.split()[:1]) + 1 for n, f in face.items() if n != "Marie"), face)
         for n, f in face.items():
             if f[1]:
                 for x in (f[1], f[1].replace(".webp", "-l.webp")):   # round, and large for the comic panels
                     self.assertLessEqual(os.path.getsize(os.path.join(ROOT, x[1:])), 15000, x)
-                self.assertIn(f[1], read("extras/rewatch/rhod/season-3/index.html"))
+
+    def test_each_dallas_season_has_its_own_looks(self):
+        """Brent, Dec 31, 2026: "I made photos for each season. Based off reunion looks"."""
+        for n, look in ((1, "-s1"), (2, "-s2"), (3, ""), (4, "-s4"), (5, "-s5")):
+            page = read(f"extras/rewatch/rhod/season-{n}/index.html")
+            self.assertEqual({m for m in re.findall(r"/extras/img/rhod/brandi(-s\d)?\.webp", page)}, {look}, n)
+
+    def test_a_seasons_looks_are_the_same_on_every_page(self):
+        """Brent, Dec 31, 2026: "make it feel more cohesive": the guide's front page and the cast page show each season's looks."""
+        hub, cast = read("extras/rewatch/rhod/index.html"), read("extras/rewatch/rhod/cast/index.html")
+        for n, look in ((1, "-s1"), (2, "-s2"), (3, ""), (4, "-s4"), (5, "-s5")):
+            card = re.search(rf'data-s="{n}".*?</li>', hub, re.S).group(0)
+            self.assertEqual(re.findall(r"/rhod/brandi(-s\d)?\.webp", card), [look])
+        row = re.search(r'<th scope="row">Brandi Redmond</th>.*?</tr>', cast, re.S).group(0)
+        self.assertEqual(re.findall(r"/rhod/brandi(-s\d)?\.webp", row), ["-s1", "-s2", "", "-s4", "-s5"])
+
+    def test_every_dallas_season_has_the_same_parts(self):
+        doc = json.loads(read("data/extras/editorial/rewatch-rhod.json"))
+        for s in doc["seasons"]:
+            n = f"s{s['season']:02d}e"
+            self.assertEqual(len(s["before"]["who"]), len(s["cast"]), n)
+            self.assertTrue(all(w.get("hook") for w in s["before"]["who"]) and s.get("money") and s.get("feuds"), n)
+            for part in ("wore", "game"):
+                self.assertTrue(any(part in e for e in doc["episodes"] if n in e["id"]), (n, part))
 
     def test_a_month_with_no_year_comes_before_the_season(self):
         """Dallas Season 3 listed Dec 31, 2017 after the spring of 2018."""

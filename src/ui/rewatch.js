@@ -176,7 +176,7 @@
       tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
       cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
     var comic = function () { return !!(D.n[0] && D.n[0][3]); };   // a guide with portraits tells a scene as a comic panel (Dec 31, 2026)
-    var half = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p ? p[3] : [n.charAt(0)]; return '<i style="' + hue(n) + '">' + (f[1] ? '<img src="' + esc(f[1].replace(".webp", "-l.webp")) + '" alt="" loading="lazy" decoding="async">' : "<b>" + esc(f[0]) + "</b>") + "</i>"; };
+    var half = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p ? p[3] : [n.charAt(0)]; return '<i style="' + hue(n) + '">' + (f[1] ? '<img src="' + esc(f[1].replace(".webp", "-l.webp")) + '" alt="" loading="lazy" decoding="async">' : "<b>" + esc(n) + "</b>") + "</i>"; };
     var beat = function (b) {
       var m = MOOD[b[1]];
       if (comic()) return "<li>" + (b[0].length ? '<span class="pn' + (b[0].length > 1 ? " two" : "") + '" aria-hidden="true">' + b[0].map(half).join("") + (m ? '<svg class="pi p-' + b[1] + '" viewBox="0 0 24 24">' + m[1] + "</svg>" : "") + "</span>" : "") + "<p>" + (b[0].length ? '<span class="sr">' + esc(b[0].join(" and ")) + (m ? ", " + m[0] : "") + ". </span>" : "") + esc(b[2]) + "</p></li>";
@@ -446,12 +446,13 @@
       names = names.filter(function (x) { return here[x]; });   // only who is in it, each in her own colour
       var nw = $("web").clientWidth < 600, n = names.length, W = nw ? 380 : 640, H = nw ? 380 : 400, cx = W / 2, cy = H / 2, R = H / 2 - 46, wide = nw ? 1 : 1.5, r = n > 18 ? 11 : n > 12 ? 15 : 20, pos = {};
       hue = hue || JSON.parse($("web").getAttribute("data-hue") || "{}");
-      var fc = JSON.parse($("web").getAttribute("data-face") || "{}");
+      var fc = JSON.parse($("web").getAttribute("data-face") || "{}"), lk = every ? {} : (JSON.parse($("web").getAttribute("data-looks") || "{}")[+ch[1].slice(1, 3)] || {});   // the looks of that season
+      if (Object.keys(fc).length && n < 10) { r = 27; R = H / 2 - 53; }
       names.forEach(function (x, k) { var a = -Math.PI / 2 + 2 * Math.PI * k / names.length; pos[x] = [cx + R * wide * Math.cos(a), cy + R * Math.sin(a)]; });
       var line = function (p, cls, w) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"' + (w ? ' style="stroke-width:' + w.toFixed(1) + '"' : "") + "/>"; };
       var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + (every ? webAll(line) : ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join(""));
       if (!every) $("webF").innerHTML = "";
-      names.forEach(function (x) { var p = pos[x], X = p[0].toFixed(1); h += '<g class="nd" style="--h:var(--h' + (x in hue ? hue[x] : "x") + ')"><circle cx="' + X + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>' + (r > 11 && fc[x] && fc[x][1] ? '<image href="' + esc(fc[x][1]) + '" x="' + (p[0] - r).toFixed(1) + '" y="' + (p[1] - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '"/>' : r > 11 ? '<text class="i" x="' + X + '" y="' + (p[1] + 6).toFixed(1) + '">' + esc(fc[x] ? fc[x][0] : x.charAt(0)) + "</text>" : "") + '<text x="' + Math.min(W - 6 - x.length * 3.9, Math.max(6 + x.length * 3.9, p[0])).toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? r + 17 : -r - 8)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
+      names.forEach(function (x) { var p = pos[x], X = p[0].toFixed(1); h += '<g class="nd" style="--h:var(--h' + (x in hue ? hue[x] : "x") + ')"><circle cx="' + X + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>' + (r > 11 && fc[x] && fc[x][1] ? '<image href="' + esc(lk[x] || fc[x][1]) + '" x="' + (p[0] - r).toFixed(1) + '" y="' + (p[1] - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '"/>' : r > 11 ? '<text class="i" x="' + X + '" y="' + (p[1] + 6).toFixed(1) + '">' + esc(fc[x] ? fc[x][0] : x.charAt(0)) + "</text>" : "") + '<text x="' + Math.min(W - 6 - x.length * 3.9, Math.max(6 + x.length * 3.9, p[0])).toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? r + 17 : -r - 8)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
       $("web").innerHTML = h + "</svg>";
       var say = function (ps) { return ps.map(function (p) { return p[0] + " and " + p[1]; }).join(", "); };
       $("web").setAttribute("aria-label", ch[0] + (every ? "" : ". Close: " + (say(ch[2]) || "nobody")) + ". Feuding: " + (say(ch[3]) || "nobody") + ".");
@@ -782,7 +783,8 @@
       var out = $("quizR");
       if (!all) { out.innerHTML = '<p class="k">Answer all ' + qs.length + " questions first.</p>"; return; }
       var best = score.indexOf(Math.max.apply(null, score)), t = PEOPLE[best >= 0 ? best : last], cut = t.indexOf(": ");
-      out.innerHTML = '<div class="card box start"><p class="lab">You are</p><h3>' + esc(t.slice(0, cut)) + "</h3><p>" + esc(t.charAt(cut + 2).toUpperCase() + t.slice(cut + 3)) + "</p></div>";
+      var pic = (JSON.parse(quiz.getAttribute("data-pics") || "[]")[best >= 0 ? best : last]) || [];
+      out.innerHTML = '<div class="card box start">' + (pic[1] ? '<span class="pn" aria-hidden="true"><i style="--h:var(--h' + pic[0] + ')"><img src="' + esc(pic[1].replace(".webp", "-l.webp")) + '" alt=""></i></span>' : "") + '<p class="lab">You are</p><h3>' + esc(t.slice(0, cut)) + "</h3><p>" + esc(t.charAt(cut + 2).toUpperCase() + t.slice(cut + 3)) + "</p></div>";
       out.scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
     });
   }
