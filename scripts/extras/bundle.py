@@ -54,6 +54,15 @@ def load_all(data_dir=None):
         doc = j("editorial", "cards", name)
         data["cards"][(doc["season"]["franchise"], doc["season"]["number"])] = doc
     data["fr"] = {f["key"]: f for f in data["franchises"]}
+    # a premiere the rewatch guide dates differently from TVmaze (a sneak peek is not the premiere: RHOD Season 5) has the
+    # guide's date everywhere. seasons.json stays as TVmaze has it, because the weekly refresh writes it again
+    for name in sorted(n for n in os.listdir(os.path.join(d, "editorial")) if n.startswith("rewatch-")):
+        doc = j("editorial", name)
+        first = {f["id"]: f["aired"] for f in doc["airedFix"]}
+        for s in data["seasons"]:
+            on = first.get(f"{s['franchise']}-s{s['season']:02}e01")
+            if on:
+                s.update(premiere=on, year=int(on[:4]))
     return data
 
 

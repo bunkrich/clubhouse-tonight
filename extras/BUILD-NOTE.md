@@ -17,7 +17,7 @@
 - **Held by:** `trips_agree()` in `scripts/extras/validate.py`: a trip in one and not the other, or with other episodes, stops the build. A guide's season line names cast trips first and one woman's own trips after "Also".
 - **Start guides (`/extras/watch/<key>/`):** "New to Dallas? Start here." The trips and iconic episodes came off. **Rewatch guides:** "Rewatching Dallas?". Each has a big card that opens the other.
 - **Data:** `extras/data/trips.json` got smaller (10,598 bytes compressed, budget 16,000): an open card's sentence and source moved to `extras/data/trip-notes.json` (12,559 bytes), loaded once a visitor reaches for the map. Its 16,000 budget is Claude's number.
-- **Known:** the start guide dates Dallas Season 5 to 2020 (TVmaze's sneak peek) and the rewatch guide to 2021.
+- **Season dates:** the start guide now takes a premiere the rewatch guide has corrected (`airedFix`): Dallas Season 5 is 2021 on both, not the Dec 31, 2020 sneak peek; Ultimate Girls Trip Season 1 is Nov 16, 2021 on both (`load_all()` in `bundle.py`).
 
 ## 2026-12-31 · Wider rewatch pages
 - **Asked:** Brent (Dec 31): "I still feel like these need to go wider somehow ... it's just too narrow. Like, we're kind of wasting space."
