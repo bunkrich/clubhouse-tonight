@@ -257,20 +257,6 @@ Brent, Dec 30, 2026, picking from the "what I'd build next" list: "do number 2" 
 
 Nothing else changes: RADAR, PREMIERES and EPISODES keep their rules.
 
-## The rewatch guides keep up with the seasons (RW, Dec 30, 2026)
-
-Brent, Dec 30, 2026: "This also needs to update like at the end of each season or something, or even as the episodes air or
-something." The build does the daily half with no routine change: `scripts/extras/rewatch.py` adds each aired episode to its
-guide from history.json, so it shows up with the morning refresh.
-
-| Step | Was | Now | Why |
-|---|---|---|---|
-| Weekly 1 (files it may edit) | data.js, history.json, checked.json and its logs | also data/extras/editorial/rewatch-<key>.json, for Part E only | The notes, hooks and trivia live there |
-| Weekly Part E | (none) | Writes up each new episode, and finishes a season once it is over; `python3 scripts/extras/rewatch.py due` lists what is missing | A script can't write a note, a trivia question or a season's taglines |
-| Weekly report | (none) | One line on the guides, only when something was due | So Brent sees it |
-
-The daily routine and the scheduled-task prompts don't change.
-
 ## Where each show's next season stands (Dec 30, 2026)
 
 Brent, Dec 30, 2026, picking next-season predictions from the "what I'd build next" list: "build it into the show pages, and keep everything very organized".

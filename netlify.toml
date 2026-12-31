@@ -390,16 +390,6 @@
   to = "/404.html"
   status = 404
   force = true
-# The RHOBH Season 1 episode guide moved into the Beverly Hills rewatch guide (Brent, Dec 30, 2026). Its
-# address leads to the guide's front page, the one search engines list (IN_SEARCH in scripts/extras/rewatch.py)
-[[redirects]]
-  from = "/extras/episodes/rhobh/season-1/"
-  to = "/extras/rewatch/rhobh/"
-  status = 301
-[[redirects]]
-  from = "/extras/episodes/rhobh/season-1"
-  to = "/extras/rewatch/rhobh/"
-  status = 301
 [[redirects]]
   from = "/real-housewives-christmas-episodes"
   to = "/extras/watch/christmas/"

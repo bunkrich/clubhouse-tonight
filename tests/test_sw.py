@@ -91,7 +91,7 @@ class Handover(unittest.TestCase):
         self.assertFalse(set(json.loads(later)) & set(json.loads(pages)), "an Extras page is saved at install")
         for page in extras.PAGES:   # every Extras page loads the Extras stylesheet; Trip Atlas and the Watch guide each load their script
             self.assertIn(f'"/assets/extras.css?v={build}"', read(os.path.join(ROOT, page)), page)
-            for name, owner in (("trips.js", "extras/trips/index.html"), ("watch.js", extras.WATCH)):
+            for name, owner in (("trips.js", extras.PAGES[4]), ("watch.js", extras.WATCH)):
                 self.assertEqual(f'"/assets/{name}?v={build}"' in read(os.path.join(ROOT, page)), page == owner, f"{page} and {name}")
         home, show = read(os.path.join(ROOT, "index.html")), read(os.path.join(ROOT, "wwhl.html"))
         for u in want:   # show.js and showpage.css are the show pages' own (Phase 3A, Afterglow step 6); everything else the homepage loads

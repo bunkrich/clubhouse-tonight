@@ -6,350 +6,190 @@ var load = function (k, dflt) { try { return JSON.parse(localStorage.getItem(k) 
 var keep = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full or private */ } };
 var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
 var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-var K = d.body.getAttribute("data-rw"), KS = K === "rhod" ? "" : "." + K;   // Dallas keeps the names it had on Dec 28
-var SKEY = function (k) { return "ctRw." + k; };
-function state(k) { var s = load(SKEY(k), null) || { w: [], q: {}, sh: false }; if (!s.q) s.q = {}; return s; }
-function legacy(k, codes) {
-var old = k === "rhod" && load("ctRwRhod", null);
-if (!old || load(SKEY(k), null)) return false;
-var q = {}; Object.keys(old.q || {}).forEach(function (i) { if (codes[i]) q[codes[i]] = old.q[i]; });
-keep(SKEY(k), { w: (old.w || []).map(function (i) { return codes[i]; }).filter(Boolean), q: q, sh: !!old.sh });
-try { localStorage.removeItem("ctRwRhod"); } catch (e) { /* private */ }
-return true;
-}
-var lbl = function (c, r) { var s = +c.slice(1, 3), e = +c.slice(4); return "S" + s + " E" + e; };
-var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
-w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>',
-s: '<path d="M4 5h16v11H11l-5 4v-4H4z"/>', n: '<path d="M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3"/>',
-q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>',
-h: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
-b: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.8 7 22l5-2.8 5 2.8-1.6-8.2M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>' };
-var ORDER = d.body.getAttribute("data-order");
-if (K || ORDER) {
-var sprite = d.createElement("div"); sprite.hidden = true;
-sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
-d.body.appendChild(sprite);
-}
-var CV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var gi = function (k, lead, html) { return '<p class="gx gx-' + k + '"><svg aria-hidden="true"><use href="#gi-' + k + '"/></svg><span><b>' + lead + "</b> " + html + "</span></p>"; };
-d.querySelectorAll(".rwic").forEach(function (a) {
-var s = state(a.getAttribute("data-rw")), n = +a.getAttribute("data-n"), c = s.w.length;
-if (!c) return;
-a.querySelector(".rwbar i").style.width = Math.min(100, c / n * 100).toFixed(1) + "%";
-a.querySelector(".go").textContent = c >= n ? "Every episode watched ✓" : c + " of " + n + " watched · keep going →";
-});
+var OUT = { "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo" };
 var rows = [].slice.call(d.querySelectorAll(".rwl>li"));
-if (rows.length && K) season();
-function season() {
-var S = d.body.getAttribute("data-s"), AIR = d.body.hasAttribute("data-air"), st = state(K), D = null;
-var codeOf = function (li) { return li.id.slice(2); };   // e-s01e04 -> s01e04
+if (rows.length) companion();
+function companion() {
+var KEY = "ctRwRhod", st = load(KEY, { w: [], sh: false }), D = null;
+if (!st.q) st.q = {};   // trivia answers, episode index -> the answer picked
+var w = {}; st.w.forEach(function (i) { w[i] = 1; });
+var save = function () { delete st.r; st.w = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }); keep(KEY, st); };
+var idOf = function (li) { return "rhod-" + li.id.slice(2); };   // e-s01e04 -> rhod-s01e04
+var idx = {}; rows.forEach(function (li, i) { idx[idOf(li)] = i; });
 var label = function (li) { return li.querySelector(".w>small").textContent.split(" · ")[0]; };   // "S1 E4"
-var on = function (li) { return st.w.indexOf(codeOf(li)) >= 0; };
-var save = function () { st.w.sort(); keep(SKEY(K), st); };
-var nextI = function () { for (var i = 0; i < rows.length; i++) if (!on(rows[i])) return i; return -1; };
+var nextI = function () { for (var i = 0; i < rows.length; i++) if (!w[i]) return i; return -1; };
 rows.forEach(function (li, i) {
 var t = li.querySelector(".tk"); t.type = "button"; t.setAttribute("aria-label", label(li) + " watched");
 var x = d.createElement("div"); x.className = "x"; li.querySelector(".w").appendChild(x);
-t.addEventListener("click", function () { var c = codeOf(li), k = st.w.indexOf(c); if (k >= 0) st.w.splice(k, 1); else st.w.push(c); save(); paint(); });
+t.addEventListener("click", function () { if (w[i]) delete w[i]; else w[i] = 1; save(); paint(); });
 var b = li.querySelector(".w>b"); b.setAttribute("data-fact", "title"); li.setAttribute("data-facts", "episode");
 var rv = d.createElement("button"); rv.type = "button"; rv.className = "txt rv"; rv.textContent = "Spoiler hidden: show the notes"; rv.hidden = true;
 rv.addEventListener("click", function () { li.classList.remove("sh"); li.classList.add("seen"); rv.hidden = true; });
 li.querySelector(".w>p").before(rv);
 });
-$("opts").hidden = false;
+$("opts").hidden = false; $("nextDone").hidden = false;
+$("nextDone").addEventListener("click", function () { var n = nextI(); if (n >= 0) { w[n] = 1; save(); paint(); } });
 var sh = $("shield");
 sh.addEventListener("click", function () { st.sh = !st.sh; save(); paint(); });
-var reset = $("reset"), armed = false, word = reset.textContent;
+var reset = $("reset"), armed = false;
 reset.addEventListener("click", function () {
-if (!armed) { armed = true; reset.textContent = "Tap again to clear this season's ticks"; return; }
-armed = false; reset.textContent = word;
-rows.forEach(function (li) { var c = codeOf(li), k = st.w.indexOf(c); if (k >= 0) st.w.splice(k, 1); delete st.q[c]; });
-save(); paint();
+if (!armed) { armed = true; reset.textContent = "Tap again to clear every tick"; return; }
+armed = false; reset.textContent = "Start over"; w = {}; st.q = {}; save(); paint();
 });
-reset.addEventListener("blur", function () { armed = false; reset.textContent = word; });
+reset.addEventListener("blur", function () { armed = false; reset.textContent = "Start over"; });
 function paint() {
-var n = nextI(), done = 0, asked = 0, right = 0;
+var n = nextI(), done = Object.keys(w).length;
 rows.forEach(function (li, i) {
-var w = on(li); if (w) done++;
-li.querySelector(".tk").setAttribute("aria-pressed", w ? "true" : "false");
-li.classList.toggle("on", w); li.classList.toggle("nx", i === n);
-var hide = st.sh && !w && n >= 0 && i > n && !li.classList.contains("seen");
+var t = li.querySelector(".tk"); t.setAttribute("aria-pressed", w[i] ? "true" : "false");
+li.classList.toggle("on", !!w[i]); li.classList.toggle("nx", i === n);
+var hide = st.sh && !w[i] && i !== n && (n < 0 ? false : i > n) && !li.classList.contains("seen");
 li.classList.toggle("sh", hide); li.querySelector(".rv").hidden = !hide;
-var c = codeOf(li); if (D && st.q[c] !== undefined) { if (D.e[i][12]) { asked++; if (st.q[c] === D.e[i][12][2]) right++; } }
-if (D && D.e[i]) quiz(i);
 });
-$("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? (AIR ? ". All caught up." : ". Season " + S + " done: badge earned.") : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
+d.querySelectorAll(".rws").forEach(function (f) {
+var mine = f.querySelectorAll(".rwl>li"), c = 0; mine.forEach(function (li) { if (w[rows.indexOf(li)]) c++; });
+var s = f.querySelector(".sn"); s.textContent = mine.length + " episodes" + (c ? " · " + (c === mine.length ? "all watched" : c + " watched") : "");
+});
+var asked = 0, right = 0;
+Object.keys(st.q).forEach(function (i) { if (D && D.e[i]) { asked++; if (st.q[i] === D.e[i][12][2]) right++; } });
+$("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? ". That's every episode." : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
+badges();
+if (D) rows.forEach(function (li, i) { quiz(i); });
 $("meBar").style.width = (done / rows.length * 100).toFixed(1) + "%";
 sh.setAttribute("aria-pressed", st.sh ? "true" : "false");
+if (n >= 0) {
+var li = rows[n], a = $("nextT").querySelector("a");
+a.textContent = li.querySelector(".w>b").textContent; a.href = "#" + li.id;
+$("nextS").textContent = li.querySelector(".w>small").textContent;
+if (D) { $("nextA").querySelector(".pk").href = D.e[n][0]; $("nextH").innerHTML = gi("h", "The setup", esc(D.e[n][11])); }
+$("nextDone").hidden = false;
+} else {
+$("nextT").querySelector("a").textContent = "You've watched it all"; $("nextS").textContent = "Fill in the reunion ballot or take the quiz next.";
+$("nextDone").hidden = true; $("nextH").innerHTML = "";
 }
+d.querySelectorAll(".rwst>li").forEach(function (s) {
+var all = s.getAttribute("data-eps").split(" ").every(function (id) { return w[idx[id]]; });
+s.classList.toggle("on", all);
+});
+web(chapterFor(n));
+}
+var GI = { f: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+w: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+p: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/>',
+q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6M12 17h.01"/>',
+h: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+b: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.8 7 22l5-2.8 5 2.8-1.6-8.2M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>' };
+var sprite = d.createElement("div"); sprite.hidden = true;
+sprite.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.keys(GI).map(function (k) { return '<symbol id="gi-' + k + '" viewBox="0 0 24 24">' + GI[k] + "</symbol>"; }).join("") + "</svg>";
+d.body.appendChild(sprite);
+var gi = function (k, lead, html) { return '<p class="gx gx-' + k + '"><svg aria-hidden="true"><use href="#gi-' + k + '"/></svg><span><b>' + lead + "</b> " + html + "</span></p>"; };
 function quiz(i) {
-var el = $("q" + i), t = D.e[i][12], c = codeOf(rows[i]), a = st.q[c], w = on(rows[i]), h = "";
-if (!el || !t) return;
-var key = (w ? 1 : 0) + "|" + (a === undefined ? "" : a);
+var el = $("q" + i), t = D.e[i][12], a = st.q[i], h = "";
+if (!el) return;
+var key = (w[i] ? 1 : 0) + "|" + (a === undefined ? "" : a);
 if (el.getAttribute("data-k") === key) return;   // unchanged: keep the buttons (and the focus) as they are
 el.setAttribute("data-k", key);
-if (!w) h = "Tick this episode off to unlock its question.";
+if (!w[i]) h = "Tick this episode off to unlock its question.";
 else {
 h = esc(t[0]) + '<span class="rqa">' + t[1].map(function (o, k) {
-var cl = a === undefined ? "" : k === t[2] ? " ok" : k === a ? " no" : "";
-return '<button class="chip' + cl + '" type="button" data-a="' + k + '"' + (a === undefined ? "" : " disabled") + ">" + esc(o) + "</button>";
+var c = a === undefined ? "" : k === t[2] ? " ok" : k === a ? " no" : "";
+return '<button class="chip' + c + '" type="button" data-a="' + k + '"' + (a === undefined ? "" : " disabled") + ">" + esc(o) + "</button>";
 }).join("") + "</span>";
 if (a !== undefined) h += '<span class="rqr" role="status">' + (a === t[2] ? "Right!" : "Not quite. It's " + esc(t[1][t[2]]) + ".") + "</span>";
 }
 el.innerHTML = '<svg aria-hidden="true"><use href="#gi-q"/></svg><span><b>Trivia</b> ' + h + "</span>";
 el.querySelectorAll("button").forEach(function (b) {
-b.addEventListener("click", function () { st.q[c] = +b.getAttribute("data-a"); save(); paint(); var r = el.querySelector(".rqr"); if (r) { r.setAttribute("tabindex", "-1"); r.focus(); } });
+b.addEventListener("click", function () { st.q[i] = +b.getAttribute("data-a"); save(); paint(); var r = el.querySelector(".rqr"); if (r) { r.setAttribute("tabindex", "-1"); r.focus(); } });
 });
 }
-var fact = function (f) { return esc(f[0]) + ' <a href="' + esc(f[1]) + '">' + esc(f[2]) + " ↗</a>" + (f[3] ? ' <span class="tag">' + esc(f[3]) + "</span>" : ""); };
+var BADGE = ["Mad Hatter", "Two-Face", "Queen", "L'Infinity", "Who Shot Brandi?"], had = null;
+function badges() {
+var box = $("bd"), now = [];
+if (!box) { box = d.createElement("ul"); box.className = "rwbd"; box.id = "bd"; box.setAttribute("aria-label", "Season badges"); d.querySelector(".rwp").appendChild(box); }
+var h = "";
+d.querySelectorAll(".rws").forEach(function (f, j) {
+var mine = f.querySelectorAll(".rwl>li"), c = 0; mine.forEach(function (li) { if (w[rows.indexOf(li)]) c++; });
+var on = c === mine.length; now.push(on);
+h += '<li class="' + (on ? "on" : "") + (on && had && !had[j] ? " new" : "") + '"><svg aria-hidden="true"><use href="#gi-b"/></svg><b>Season ' + (j + 1) + "</b><small>" +
+(on ? esc(BADGE[j] || "Done") : c + " of " + mine.length) + "</small></li>";
+});
+box.innerHTML = h; had = now;
+}
 function fill() {
 rows.forEach(function (li, i) {
-var e = D.e[i]; if (!e) return; var x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
+var e = D.e[i], x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
 if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
-if (e[8]) h += '<a class="txt" href="' + esc(e[8][0]) + '" aria-label="' + esc(e[8][1]) + " recap of " + esc(name) + '">Recap ↗</a>';
-var k = [e[2] != null ? e[2] + "M viewers" + (e[6] ? ", " + esc(e[6]) : "") : ""].filter(Boolean);
-if (e[3]) k.push('WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>");
-h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
-var more = (e[11] ? gi("h", "The setup", esc(e[11])) : "") + (e[7].length ? gi("f", "Fun fact", fact(e[7][0])) : "") +
-(e[10] ? gi("w", "Watch for", esc(e[10])) : "") +
-e[15].map(function (q) { return gi("s", esc(q[0]), esc(q[1]) + ' <a href="' + esc(q[2]) + '">' + esc(q[3]) + " ↗</a>"); }).join("") +
-(e[14].length ? gi("n", "Cast blogs from the time", e[14].map(function (b) { return '<a href="' + esc(b[1]) + '">' + esc(b[0]) + " ↗</a>"; }).join(", ")) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
-(e[13] || e[7].length > 1 ? '<details class="rwtg rwdr"><summary>' + (e[13] ? "The drama, in full" : "More fun facts") + CV + "</summary>" + (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join("") + "</details>" : "");
-if (more || e[12]) h += '<div class="rwx">' + more + (e[12] ? '<div class="gx gx-q" id="q' + i + '"></div>' : "") + "</div>";
+if (e[8]) h += '<a class="txt" href="' + esc(e[8]) + '" aria-label="' + esc(OUT[e[8].split("/")[2]]) + ' recap of ' + esc(name) + '">Recap ↗</a>';
+h += "</p><p class=\"k\">" + e[2] + "M viewers, " + esc(e[6]) + (e[3] ? ' · WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>" : "") + "</p>";
+var more = (e[7] ? gi("f", "Fun fact", esc(e[7][0]) + ' <a href="' + esc(e[7][1]) + '">' + esc(e[7][2]) + " ↗</a>") : "") +
+(e[10] ? gi("w", "Watch for", esc(e[10])) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "");
+h += '<div class="rwx">' + more + '<div class="gx gx-q" id="q' + i + '"></div></div>';
 x.innerHTML = h;
 });
 paint();
 }
-function go() {   // an address that names an episode (#e-s02e07, from the hub, the dictionary or the tour)
+function go() {
 var el = location.hash && d.getElementById(location.hash.slice(1));
-if (el) el.scrollIntoView({ block: "start" });
+if (!el || !el.closest) return;
+var f = el.closest("details"); if (f) f.open = true;
+el.scrollIntoView({ block: "start" });
 }
 addEventListener("hashchange", go);
-var start = function () {
+var n0 = nextI(); if (n0 > 0) { var f0 = rows[n0].closest("details"); if (f0) f0.open = true; }
 paint(); go();
-get("/extras/data/rewatch-" + K + "-s" + S + ".json").then(function (data) { D = data; fill(); }).catch(function () { /* the notes are in the page already */ });
-};
-if (K === "rhod" && load("ctRwRhod", null) && !load(SKEY(K), null))
-get("/extras/data/rewatch-rhod.json").then(function (h) { legacy(K, h.c); st = state(K); start(); }, start);
-else start();
-}
-if (ORDER) order();
-function order() {
-var O = load("ctRwOrder", {}), ST = {}; O.off = O.off || [];
-var of = function (k) { return ST[k] || (ST[k] = state(k)); };
-var on = function (k, c) { return of(k).w.indexOf(c) >= 0; };
-var set = function (k, c, yes) {
-var s = ST[k] = state(k), i = s.w.indexOf(c);   // read again first: a guide may be open in another tab
-if (yes && i < 0) s.w.push(c); else if (!yes && i >= 0) s.w.splice(i, 1);
-s.w.sort(); keep(SKEY(k), s);
-};
-var go = ORDER === "hub" ? all : year;
-addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });   // back from a guide: its ticks may have changed
-if (load("ctRwRhod", null) && !load(SKEY("rhod"), null)) get("/extras/data/rewatch-rhod.json").then(function (h) { legacy("rhod", h.c); go(); }, go);
-else go();
-function year() {
-var mine = rows.filter(function (li) {
-var p = li.id.split("-"), t = li.querySelector(".tk"), k = p[0], c = p[1];
-li.hidden = O.off.indexOf(k) >= 0;
-t.type = "button"; t.setAttribute("aria-label", li.querySelector("small").textContent.split(" · ").slice(0, 2).join(" ") + " watched");
-t.addEventListener("click", function () { set(k, c, !on(k, c)); paint(); });
-li.is = function () { return on(k, c); };
-return !li.hidden;
-});
-d.querySelectorAll(".rwom").forEach(function (s) { s.hidden = !s.querySelector(".rwl>li:not([hidden])"); });
-if (mine.length < rows.length) { $("less").hidden = false; $("less").innerHTML = (rows.length - mine.length) + ' episodes left out by <a href="/extras/rewatch/air-order/">your list</a>.'; }
-function paint() {
-var n = 0, first = true;
-mine.forEach(function (li) { var w = li.is(); if (w) n++; li.querySelector(".tk").setAttribute("aria-pressed", w ? "true" : "false"); li.classList.toggle("on", w); li.classList.toggle("nx", !w && first); if (!w) first = false; });
-$("meN").textContent = n + " of " + mine.length + " watched" + (mine.length && n === mine.length ? ". That's the whole year." : "");
-$("meBar").style.width = (mine.length ? n / mine.length * 100 : 0).toFixed(1) + "%";
-}
-paint();
-var at = location.hash && d.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView({ block: "center" });
-}
-function all() {
-get("/extras/data/rewatch-order.json").then(function (D) {
-var E = [], Y = Object.keys(D.y).sort(), PG = {}, cur = null, pk = $("nextA").querySelector(".pk"), a = $("nextT").querySelector("a");
-Y.forEach(function (y) { D.y[y].split(" ").forEach(function (x) { var i = x.indexOf("s"); E.push({ y: y, i: +x.slice(0, i), k: D.k[+x.slice(0, i)], c: x.slice(i) }); }); });
-var mine = function (e) { return O.off.indexOf(e.k) < 0; };
-var save = function () { keep("ctRwOrder", O); paint(); };
-$("opts").hidden = false; $("from").value = O.from && D.y[O.from] ? O.from : Y[0];
-$("from").addEventListener("change", function () { O.from = this.value; save(); });
-$("cities").querySelectorAll("button").forEach(function (b) {
-var k = b.getAttribute("data-k"); b.setAttribute("aria-pressed", O.off.indexOf(k) < 0 ? "true" : "false");
-b.addEventListener("click", function () {
-var i = O.off.indexOf(k); if (i >= 0) O.off.splice(i, 1); else if (O.off.length < D.k.length - 1) O.off.push(k);   // one city always stays
-b.setAttribute("aria-pressed", O.off.indexOf(k) < 0 ? "true" : "false"); save();
-});
-});
-$("nextDone").addEventListener("click", function () { if (cur) { set(cur.k, cur.c, true); paint(); } });
-function show(e) {
-var s = +e.c.slice(1, 3), url = e.y + "/#" + e.k + "-" + e.c;
-a.textContent = D.n[e.i] + ", Season " + s + " Episode " + (+e.c.slice(4)); a.href = url;
-$("nextS").textContent = e.y; $("nextH").innerHTML = ""; pk.hidden = true; $("nextY").href = url; $("nextY").hidden = false;
-(PG[e.y] = PG[e.y] || fetch(e.y + "/").then(function (r) { if (!r.ok) throw new Error(e.y); return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); })).then(function (doc) {
-var li = doc.getElementById(e.k + "-" + e.c); if (cur !== e || !li) return;
-$("me").setAttribute("style", li.getAttribute("style"));   // the card takes that show's colours
-var l = li.querySelector(".w>b>a"); a.textContent = li.querySelector(".w>b").textContent; if (l) a.href = l.getAttribute("href");
-$("nextS").textContent = li.querySelector("small").textContent + ", " + e.y;
-}).catch(function () { delete PG[e.y]; });
-if (!D.g[e.i]) return;
-var nth = E.filter(function (x) { return x.k === e.k && +x.c.slice(1, 3) === s; }).map(function (x) { return x.c; }).sort().indexOf(e.c);
-get("/extras/data/rewatch-" + e.k + "-s" + s + ".json").then(function (f) {
-var x = f.e[nth]; if (cur !== e || !x) return;
-pk.href = x[0]; pk.hidden = false; $("nextH").innerHTML = x[11] ? gi("h", "The setup", esc(x[11])) : "";
-}).catch(function () { /* the title still links to the guide */ });
-}
-function paint() {
-var from = $("from").value, L = E.filter(function (e) { return mine(e) && e.y >= from; }), n = L.filter(function (e) { return on(e.k, e.c); }).length;
-var next = L.filter(function (e) { return !on(e.k, e.c); })[0];
-$("meN").textContent = n.toLocaleString("en-US") + " of " + L.length.toLocaleString("en-US") + " watched" + (from > Y[0] ? " since " + from : "");
-$("meBar").style.width = (L.length ? n / L.length * 100 : 0).toFixed(1) + "%";
-d.querySelectorAll("[data-y]").forEach(function (c) {
-var y = c.getAttribute("data-y"), m = E.filter(function (e) { return e.y === y && mine(e); }), w = m.filter(function (e) { return on(e.k, e.c); }).length;
-c.querySelector(".sn").textContent = !m.length ? "Nothing from your list" : m.length + (m.length === 1 ? " episode" : " episodes") + (w ? " · " + (w === m.length ? "all watched" : w + " watched") : "");
-c.classList.toggle("on", !!w && w === m.length);
-});
-$("nextDone").hidden = !next;
-if (!next) { cur = null; a.textContent = "You're all caught up"; a.href = "/"; $("nextS").textContent = "See what airs next on the schedule."; $("nextH").innerHTML = ""; pk.hidden = true; $("nextY").hidden = true; }
-else if (next !== cur) { cur = next; show(next); }
-}
-paint();
-}).catch(function () { /* the years are in the page already */ });
-}
-}
-var me = $("me");
-if (me && !rows.length && K) hub();
-function hub() {
-var m = /^#e-s(\d\d)e\d\d$/.exec(location.hash);
-if (m) { location.replace("season-" + (+m[1]) + "/" + location.hash); return; }
-var st = state(K), D = null, seasons = [].slice.call(d.querySelectorAll(".rwsc"));
-var on = function (c) { return st.w.indexOf(c) >= 0; };
-var labelOf = function (i) { return lbl(D.c[i]) + (/^R/.test(D.c[i]) ? "" : ""); };
-var nextI = function () { for (var i = 0; i < D.c.length; i++) if (!on(D.c[i])) return i; return -1; };
-$("nextDone").addEventListener("click", function () { var n = nextI(); if (n >= 0) { st.w.push(D.c[n]); st.w.sort(); keep(SKEY(K), st); paint(); } });
-var SF = {}, want = "";
-function setup(c, s) {
-var i = D.c.filter(function (x) { return +x.slice(1, 3) === s; }).indexOf(c), pk = $("nextA").querySelector(".pk");
-if (want === c) return;
-want = c;
-(SF[s] = SF[s] || get("/extras/data/rewatch-" + K + "-s" + s + ".json")).then(function (f) {
-if (want !== c) return;
-pk.href = f.e[i][0]; $("nextH").innerHTML = f.e[i][11] ? gi("h", "The setup", esc(f.e[i][11])) : "";
-}).catch(function () { delete SF[s]; if (want === c) { want = ""; pk.href = "season-" + s + "/#e-" + c; $("nextH").innerHTML = ""; } });
-}
-var had = null;
-function paint() {
-var n = nextI(), done = D.c.filter(on).length, box = $("bd"), now = [], h = "";
-$("meN").textContent = done + " of " + D.c.length + " watched" + (done === D.c.length ? ". That's every episode." : "");
-$("meBar").style.width = (done / D.c.length * 100).toFixed(1) + "%";
-if (!box) { box = d.createElement("ul"); box.className = "rwbd"; box.id = "bd"; box.setAttribute("aria-label", "Season badges"); d.querySelector(".rwp").appendChild(box); }
-seasons.forEach(function (a, j) {
-var ids = a.getAttribute("data-eps").split(" "), c = ids.filter(on).length, all = c === ids.length;
-a.querySelector(".sn").textContent = ids.length + " episodes" + (c ? " · " + (all ? "all watched" : c + " watched") : "");
-a.classList.toggle("on", all); now.push(all);
-h += '<li class="' + (all ? "on" : "") + (all && had && !had[j] ? " new" : "") + '"><svg aria-hidden="true"><use href="#gi-b"/></svg><b>Season ' + D.s[j][0] + "</b><small>" +
-(all ? esc(D.s[j][3] ? "All caught up" : D.s[j][2] || "Done") : c + " of " + ids.length) + "</small></li>";
-});
-box.innerHTML = h; had = now;
-if (n >= 0) {
-var c = D.c[n], s = +c.slice(1, 3), a = $("nextT").querySelector("a");
-a.textContent = D.t[n]; a.href = "season-" + s + "/#e-" + c;
-$("nextS").textContent = lbl(c) + (D.r[n] ? " · Reunion" : "");
-setup(c, s);
-$("nextDone").hidden = false;
-} else {
-$("nextT").querySelector("a").textContent = "You've watched it all"; $("nextS").textContent = "Fill in the reunion ballot or take the quiz next.";
-$("nextDone").hidden = true; $("nextH").innerHTML = ""; want = "";
-}
-d.querySelectorAll(".rwst>li").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-eps").split(" ").every(on)); });
-web(chapterFor(n));
-}
-get("/extras/data/rewatch-" + K + ".json").then(function (data) {
-D = data; if (legacy(K, D.c)) st = state(K);
-paint(); views(); webSetup(); maps();
-}).catch(function () { var r = $("viewR"); if (r) r.textContent = "The chart could not load. Try again later."; });
-var chapters = [], pick = -1;
+get("/extras/data/rewatch-rhod.json").then(function (data) { D = data; fill(); views(); webSetup(); maps(); })
+.catch(function () { $("viewR").textContent = "The chart could not load. Try again later."; });
+var NS = "http://www.w3.org/2000/svg", chapters = [], pick = -1;
 function chapterFor(n) {
-var at = n < 0 ? D.c.length : n, c = 0;
-D.w.forEach(function (ch, j) { if (D.c.indexOf(ch[1]) <= at) c = j; });
+if (!D) return -1;
+var at = n < 0 ? rows.length : n, c = 0;
+D.w.forEach(function (ch, j) { if (idx[ch[1]] <= at) c = j; });
 return c;
 }
 function webSetup() {
 chapters = [].slice.call($("webC").querySelectorAll("button"));
 chapters.forEach(function (b, j) { b.addEventListener("click", function () { pick = j; web(j); }); });
-all = allSeasons(); web(chapterFor(nextI()));
-}
-var all = null;
-function allSeasons() {
-var P = {}, L = {};
-D.w.forEach(function (c) {
-[2, 3].forEach(function (t) { c[t].forEach(function (p) {
-var k = p.slice().sort().join("|"), x = P[k] || (P[k] = { p: p, n: [0, 0], first: t });
-x.n[t - 2]++; if (t === 3) L[k] = 1;
-}); });
-});
-var fs = Object.keys(L).map(function (k) { return P[k]; }).sort(function (a, b) { return b.n[1] - a.n[1] || b.n[0] - a.n[0]; });
-return { f: fs, max: fs.length ? fs[0].n[1] : 1, turned: fs.filter(function (x) { return x.n[0]; }) };
-}
-function webAll(line) {
-var N = D.w.length, st = function (n) { return n + " of " + N + " stretches"; };
-var h = all.f.slice().reverse().map(function (x) { return line(x.p, "fd", 1.5 + 5 * x.n[1] / all.max); }).join("");
-var li = function (x) { return "<li><b>" + esc(x.p[0]) + " and " + esc(x.p[1]) + "</b> <small>" + st(x.n[1]) + (x.n[0] ? ", close in " + x.n[0] : "") + "</small></li>"; };
-$("webF").innerHTML = all.f.length ? '<h3 class="k">The longest feuds</h3><ol class="rwfl">' + all.f.slice(0, 6).map(li).join("") + "</ol>" +
-(all.turned.length ? '<p class="k">Close at one point and feuding at another: ' + all.turned.slice(0, 8).map(function (x) { return esc(x.p[0]) + " and " + esc(x.p[1]); }).join("; ") + "." + "</p>" : "") : "";
-return h;
+web(chapterFor(nextI()));
 }
 function web(auto) {
 if (!D || !chapters.length) return;
-var j = pick >= 0 ? pick : auto, every = j === D.w.length, ch = every ? ["All seasons", "", [], all.f.map(function (x) { return x.p; })] : D.w[j], names = [];
+var j = pick >= 0 ? pick : auto, ch = D.w[j], names = [];
 D.w.forEach(function (c) { c[2].concat(c[3]).forEach(function (p) { p.forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); }); });
 chapters.forEach(function (b, k) { b.setAttribute("aria-pressed", k === j ? "true" : "false"); });
 var here = {}; ch[2].concat(ch[3]).forEach(function (p) { here[p[0]] = here[p[1]] = 1; });
 var W = 600, H = 400, cx = W / 2, cy = H / 2, R = 150, pos = {};
 names.forEach(function (x, k) { var a = -Math.PI / 2 + 2 * Math.PI * k / names.length; pos[x] = [cx + R * 1.45 * Math.cos(a), cy + R * Math.sin(a)]; });
-var line = function (p, cls, w) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"' + (w ? ' style="stroke-width:' + w.toFixed(1) + '"' : "") + "/>"; };
-var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + (every ? webAll(line) : ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join(""));
-if (!every) $("webF").innerHTML = "";
-names.forEach(function (x) { var p = pos[x], o = here[x]; h += '<g class="nd' + (o ? "" : " off") + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? 26 : -16)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
+var line = function (p, cls) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; };
+var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join("");
+names.forEach(function (x) { var p = pos[x], on = here[x]; h += '<g class="nd' + (on ? "" : " off") + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? 26 : -16)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
 $("web").innerHTML = h + "</svg>";
 var say = function (ps) { return ps.map(function (p) { return p[0] + " and " + p[1]; }).join(", "); };
-$("web").setAttribute("aria-label", ch[0] + (every ? "" : ". Close: " + (say(ch[2]) || "nobody")) + ". Feuding: " + (say(ch[3]) || "nobody") + ".");
+$("web").setAttribute("aria-label", ch[0] + ". Close: " + (say(ch[2]) || "nobody") + ". Feuding: " + (say(ch[3]) || "nobody") + ".");
 }
 function views() {
-var box = $("views"); if (!box) return;
-var n = D.c.length, L = 34, W = 780, H = 220, mx = Math.max.apply(null, D.v.filter(function (v) { return v != null; })), top = Math.max(1, Math.ceil(mx * 5) / 5);
-var bw = (W - L) / n, base = H - 24, h = '<svg viewBox="0 0 ' + W + " " + H + '" tabindex="0" aria-label="Viewers per episode. Use the arrow keys to move between episodes.">';
-var grid = top > 2.4 ? [1, 2, 3, 4].filter(function (g) { return g < top; }) : [.5, 1, 1.5, 2].filter(function (g) { return g < top; });
-grid.forEach(function (g) { var y = base - g / top * (base - 10); h += '<line class="gl" x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="gt" x="0" y="' + (y + 4) + '">' + g + "M</text>"; });
-var lastS = "", every = n > 120 ? 2 : 1, sc = 0;
-D.c.forEach(function (c, i) {
-var v = D.v[i], s = c.slice(1, 3);
-if (s !== lastS) { if (sc++ % every === 0 || n <= 120) h += '<text class="gt" x="' + (L + i * bw + 1) + '" y="' + (H - 6) + '">S' + (+s) + "</text>"; if (i) h += '<line class="sep" x1="' + (L + i * bw) + '" x2="' + (L + i * bw) + '" y1="10" y2="' + base + '"/>'; lastS = s; }
-if (v == null) return;
-var bh = v / top * (base - 10);
-h += '<rect class="b' + (D.r[i] ? " re" : "") + '" data-i="' + i + '" x="' + (L + i * bw + (bw > 3 ? 1 : 0)).toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + Math.max(bw - (bw > 3 ? 2 : 0.4), 0.6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + (bw > 3 ? 2 : 0) + '"/>';
+var n = D.e.length, L = 34, W = 780, H = 220, top = 1.2, bw = (W - L) / n, base = H - 24, h = '<svg viewBox="0 0 ' + W + " " + H + '" tabindex="0" aria-label="Viewers per episode. Use the arrow keys to move between episodes.">';
+[.5, 1].forEach(function (g) { var y = base - g / top * (base - 10); h += '<line class="gl" x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="gt" x="0" y="' + (y + 4) + '">' + g + "M</text>"; });
+var lastS = "";
+rows.forEach(function (li, i) {
+var v = D.e[i][2], bh = v / top * (base - 10), s = li.id.slice(3, 5);
+if (s !== lastS) { h += '<text class="gt" x="' + (L + i * bw + 1) + '" y="' + (H - 6) + '">S' + (+s) + "</text>"; if (i) h += '<line class="sep" x1="' + (L + i * bw) + '" x2="' + (L + i * bw) + '" y1="10" y2="' + base + '"/>'; lastS = s; }
+h += '<rect class="b' + (/^R/.test(li.querySelector(".tk").textContent) ? " re" : "") + '" data-i="' + i + '" x="' + (L + i * bw + 1).toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2"/>';
 });
 h += '<line class="axis" x1="' + L + '" x2="' + W + '" y1="' + base + '" y2="' + base + '"/></svg>';
-box.innerHTML = h;
-var svg = box.firstChild, cur = -1, bars = {};
-svg.querySelectorAll(".b").forEach(function (b) { bars[b.getAttribute("data-i")] = b; });
+var box = $("views"); box.innerHTML = h;
+var svg = box.firstChild, cur = -1, bars = svg.querySelectorAll(".b");
 var show = function (i) {
 if (i < 0 || i >= n) return; cur = i;
-Object.keys(bars).forEach(function (k) { bars[k].classList.toggle("hi", +k === i); });
-$("viewR").textContent = labelOf(i) + ", " + D.t[i] + ": " + (D.v[i] != null ? D.v[i] + "M viewers" : "no viewer figure published");
+bars.forEach(function (b, k) { b.classList.toggle("hi", k === i); });
+$("viewR").textContent = label(rows[i]) + ", " + rows[i].querySelector(".w>b").textContent + ": " + D.e[i][2] + "M viewers";
 };
-var at = function (ev) { var r = svg.getBoundingClientRect(); show(Math.floor(((ev.clientX - r.left) / r.width * W - L) / bw)); };
-svg.addEventListener("pointermove", at); svg.addEventListener("click", at);
+svg.addEventListener("pointermove", function (ev) { var r = svg.getBoundingClientRect(); show(Math.floor(((ev.clientX - r.left) / r.width * W - L) / bw)); });
+svg.addEventListener("click", function (ev) { var r = svg.getBoundingClientRect(); show(Math.floor(((ev.clientX - r.left) / r.width * W - L) / bw)); });
 svg.addEventListener("keydown", function (ev) {
 if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); show(cur < 0 ? 0 : cur + (ev.key === "ArrowRight" ? 1 : -1)); }
 });
 }
 var RAD = Math.PI / 180, VIEWS = { na: [-95, 29, 3.1], w: [-45, 28, 1] };
 function maps() {
-VIEWS.na = D.g; VIEWS.w = [D.g[0] + 50, 28, 1];
-var H0 = Object.keys(D.p).filter(function (k) { return D.p[k][6]; })[0];   // the home pin: the place the data marks home
 var cv = $("map"), box = cv.parentNode, ctx = cv.getContext("2d"), seg = box.closest(".rwmap").querySelectorAll(".seg button");
 var layer = d.createElement("div"); layer.className = "gpins"; box.appendChild(layer);
 var zoom = d.createElement("div"); zoom.className = "zoom";
@@ -460,7 +300,7 @@ if (x < 4 || x + w > W - 4 || y < 4 || y + 24 > H - 4) return false;
 for (var j = 0; j < taken.length; j++) { var t = taken[j]; if (x < t[0] + t[2] + 4 && x + w + 4 > t[0] && y < t[1] + 24 && y + 24 > t[1]) return false; }
 return true;
 };
-pins.slice().sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (b.g === H0) - (a.g === H0); }).forEach(function (pn) {
+pins.slice().sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (b.g === "dal") - (a.g === "dal"); }).forEach(function (pn) {
 var r = rot(pn.v), q = scr(r), hid = r[2] < 0.02 || q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20;
 pn.b.hidden = hid; pn.b.tabIndex = hid ? -1 : 0;
 if (hid) return;
@@ -512,18 +352,18 @@ seg.forEach(function (s) { s.addEventListener("click", function () { setV(s.getA
 zoom.children[0].addEventListener("click", function () { spin = false; flyTo(st.l, st.p, Math.min(st.k * 1.6, 9)); });
 zoom.children[1].addEventListener("click", function () { spin = false; flyTo(st.l, st.p, Math.max(st.k / 1.6, 0.8)); });
 var groups = {};
-Object.keys(D.p).forEach(function (k) { var p = D.p[k], g = p[3] === "home" ? H0 : k; (groups[g] = groups[g] || []).push(k); });
-var epsOf = function (k) { var out = []; D.l.forEach(function (l, i) { if (l.indexOf(k) >= 0) out.push(labelOf(i)); }); return out; };
-var home = vec(D.p[H0][2], D.p[H0][1]);
+Object.keys(D.p).forEach(function (k) { var p = D.p[k], g = p[3] === "dfw" ? "dal" : k; (groups[g] = groups[g] || []).push(k); });
+var epsOf = function (k) { var out = []; D.e.forEach(function (e, i) { if (e[5].indexOf(k) >= 0) out.push(label(rows[i])); }); return out; };
+var home = vec(D.p.dal[2], D.p.dal[1]);
 Object.keys(groups).forEach(function (g) {
-var p = D.p[g], ks = groups[g], name = g === H0 ? p[0] + " and around" : p[0], short = p[0].split(",")[0];
-var b = d.createElement("button"); b.type = "button"; b.className = "gp" + (g === H0 ? " home" : "");
+var p = D.p[g], ks = groups[g], name = g === "dal" ? "Dallas and around" : p[0], short = g === "dal" ? "Dallas" : p[0].split(",")[0];
+var b = d.createElement("button"); b.type = "button"; b.className = "gp" + (g === "dal" ? " home" : "");
 b.setAttribute("aria-label", name + (ks.length > 1 ? ", " + ks.length + " places" : ""));
 b.innerHTML = "<i></i><span>" + esc(short) + "</span>";
 b.addEventListener("click", function () { tell(g); });
 layer.appendChild(b);
 var v = vec(p[2], p[1]);
-pins.push({ g: g, v: v, b: b, near: p[3] !== "world", left: !!p[7], lw: short.length * 6.7 + 18, arc: g === H0 ? null : arcPts(home, v), lng: p[2], lat: p[1] });
+pins.push({ g: g, v: v, b: b, near: p[3] !== "world", left: g === "dal" || g === "car" || g === "cow", lw: short.length * 6.7 + 18, arc: g === "dal" ? null : arcPts(home, v), lng: p[2], lat: p[1] });
 });
 function tell(g) {
 sel = g; spin = false;
@@ -568,7 +408,7 @@ new IntersectionObserver(function (es) { shown = es[es.length - 1].isIntersectin
 var bingo = $("bingo");
 if (bingo) {
 var ALL = JSON.parse(bingo.getAttribute("data-all")), sq = [].slice.call(bingo.querySelectorAll("button:not(.fr)"));
-var BK = "ctRwBingo" + KS, bs = load(BK, null);
+var BK = "ctRwBingo", bs = load(BK, null);
 var deal = function () {
 var pool = ALL.map(function (_, i) { return i; });
 for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
@@ -593,7 +433,7 @@ keep(BK, bs); b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); check()
 });
 $("deal").hidden = false; $("deal").addEventListener("click", deal);
 if (bs && bs.c && bs.c.length === sq.length && Math.max.apply(null, bs.c) < ALL.length) lay(); else deal();
-var ballot = $("ballot"), VK = "ctRwBallot" + KS, bv = load(VK, {});
+var ballot = $("ballot"), VK = "ctRwBallot", bv = load(VK, {});
 [].slice.call(ballot.elements).forEach(function (el) {
 if (el.name && bv[el.name]) el.value = bv[el.name];
 el.addEventListener("change", function () { bv[el.name] = el.value; keep(VK, bv); });
@@ -601,7 +441,7 @@ el.addEventListener("change", function () { bv[el.name] = el.value; keep(VK, bv)
 ballot.addEventListener("submit", function (e) { e.preventDefault(); });
 $("copyB").hidden = false;
 $("copyB").addEventListener("click", function () {
-var lines = ["My " + ballot.getAttribute("data-show") + " " + ballot.elements.season.value + " reunion ballot"];
+var lines = ["My Real Housewives of Dallas " + ballot.elements.season.value + " reunion ballot"];
 ballot.querySelectorAll("label.rwq").forEach(function (l, i) { if (!i) return; var s = l.querySelector("select"); lines.push(l.firstChild.textContent + ": " + (s.value || "–")); });
 var t = lines.join("\n"), r = $("ballotR");
 (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { r.textContent = "Copied. Paste it in the group chat."; }, function () { r.textContent = t; });

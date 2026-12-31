@@ -160,6 +160,21 @@ class Pages(unittest.TestCase):
         self.assertTrue(all(x["episodeId"] for x in shown))
         self.assertEqual(len(shown), len([x for x in data["iconic"] if x["confidence"] in common.PUBLIC]))
 
+    def test_cards_page_matches_card_data(self):
+        """The episode guide's own data and editorial/cards must agree. On v2 (Phase 4A) that data is
+        src/pages/extras/rhobh-s01.json: the JSON v1 kept inside extras/src/cards.html, moved as it was."""
+        page = json.load(open(os.path.join(ROOT, "src", "pages", "extras", "rhobh-s01.json"), encoding="utf-8"))
+        cards = json.load(open(os.path.join(common.DATA, "editorial", "cards", "rhobh-s01.json"), encoding="utf-8"))
+        eps = {e["id"]: e for e in json.load(open(os.path.join(common.DATA, "episodes", "rhobh.json"), encoding="utf-8"))["episodes"]}
+        status = {"cast claim": "cast_claim"}
+        self.assertEqual([e["id"] for e in page["episodes"]], [c["episodeId"] for c in cards["episodes"]])
+        for pe, c in zip(page["episodes"], cards["episodes"]):
+            norm = lambda t: re.sub(r"[^a-z0-9]", "", t.casefold())   # TVmaze re-cases and re-punctuates titles
+            self.assertEqual(norm(pe["title"]), norm(eps[c["episodeId"]]["title"]))
+            self.assertEqual((pe["logline"], pe["drama"]), (c["logline"], c["drama"]), pe["id"])   # Dec 14, 2026: main rewrote three, and v2's copy kept the old ones
+            self.assertEqual([(f["text"], status.get(f["status"], f["status"])) for f in pe["facts"]],
+                             [(f["text"], f["confidence"]) for f in c["facts"]], pe["id"])
+
     def test_migration_maps_everything(self):
         for rev in ("65feae5", "8a386fc"):
             if subprocess.run(["git", "cat-file", "-e", rev], cwd=ROOT, capture_output=True).returncode:
@@ -290,7 +305,7 @@ class WatchPages(unittest.TestCase):
         for x in self.data["iconic"]:
             if x["confidence"] not in common.PUBLIC:
                 self.assertNotIn(x.get("label", "§"), page)
-        self.assertIn('href="/extras/rewatch/rhobh/season-1/#e-s01e09">Rewatch guide', page)
+        self.assertIn('href="/extras/episodes/rhobh/season-1/#e9">Episode card', page)
         self.assertIn('href="/extras/watch/rhobh/#season-1">Season 1 in the watch guide', page)
 
     def test_watch_page_is_prerendered(self):

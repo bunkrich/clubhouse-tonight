@@ -1,21 +1,22 @@
-<!-- A guide's cast page (/extras/rewatch/<key>/cast/; Dallas Dec 28, 2026): who was in which season, where they are now (each
-     with a dated source), fun facts and the dictionary. Plain HTML, no script of its own. From data/extras/editorial/rewatch-<key>.json. -->
+<!-- The Dallas cast (/extras/rewatch/rhod/cast/, Dec 28, 2026): who was in which season, where they are now (each
+     with a dated source), fun facts and the Dallas dictionary. Plain HTML, no script of its own: the companion's
+     page would pass its 12,000 bytes (N01) with these on it. From data/extras/editorial/rewatch-rhod.json. -->
 {{head}}
 <body class="lit rw" style="{{lit}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
 {{header}}
 <main id="main">
-<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="{{base}}">{{city}} rewatch</a><span aria-hidden="true">›</span><span>The cast</span></p>
-<p class="eyebrow">{{show}} · {{years}}</p><h1 class="title">The {{city}} cast, <span class="g">then and now</span></h1><p class="lede">Who was in which season, what everyone is up to now, and the words you'll hear on the show.</p></div>
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/rhod/">Dallas rewatch</a><span aria-hidden="true">›</span><span>The cast</span></p>
+<p class="eyebrow">The Real Housewives of Dallas · 2016–2021</p><h1 class="title">The Dallas cast, <span class="g">then and now</span></h1><p class="lede">Who was in which season, what everyone is up to now, and the words you'll hear on the show.</p></div>
 <section class="band" aria-labelledby="h-cast"><div class="wrap"><h2 class="sec" id="h-cast">Who was in which season</h2>
-<div class="card tblc rwtc"><div class="scroll-x" tabindex="0" role="region" aria-labelledby="h-cast"><table class="data rwtl"><thead><tr><th scope="col">Name</th>{{season_heads}}</tr></thead><tbody>{{timeline}}</tbody></table></div></div>
+<div class="card tblc"><table class="data rwtl"><thead><tr><th scope="col">Name</th>{{season_heads}}</tr></thead><tbody>{{timeline}}</tbody></table></div>
 <p class="rwkey"><span><i class="m"></i>Housewife</span><span><i class="f"></i>Friend</span><span><i class="g"></i>Guest</span></p></div></section>
 <section class="band" aria-labelledby="h-now"><div class="wrap"><h2 class="sec" id="h-now">Where are they now</h2><div class="rwgrid">{{now}}</div></div></section>
 <section class="band" aria-labelledby="h-ff"><div class="wrap"><h2 class="sec" id="h-ff">Fun facts</h2><ol class="rwff">{{facts}}</ol></div></section>
-<section class="band" aria-labelledby="h-dict"><div class="wrap"><h2 class="sec" id="h-dict">The {{city}} dictionary</h2><dl class="rwdl">{{dictionary}}</dl></div></section>
-<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="{{base}}">Back to the rewatch</a><a class="btn" href="{{base}}party/">Watch party kit</a></p>
-<p class="cred">Where-are-they-now lines are from the source linked under each one, as of {{checked}}. Fun facts from {{fact_sources}}, in our own words. The nicknames and the dictionary are our own.</p></div></section>
+<section class="band" aria-labelledby="h-dict"><div class="wrap"><h2 class="sec" id="h-dict">The Dallas dictionary</h2><dl class="rwdl">{{dictionary}}</dl></div></section>
+<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="/extras/rewatch/rhod/">Back to the rewatch</a><a class="btn" href="/extras/rewatch/rhod/party/">Watch party kit</a></p>
+<p class="cred">Where-are-they-now lines are from the source linked under each one, as of {{checked}}. Fun facts from <a href="https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas">Wikipedia</a>, Bravo and Deadline, in our own words. The nicknames and the dictionary are our own.</p></div></section>
 </main>
 {{footer}}
 </body>

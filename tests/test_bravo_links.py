@@ -66,28 +66,6 @@ class ExtrasRule(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_a_guide_never_rests_on_a_bravo_page(self):
-        """No AI run opens bravotv.com (hard rule 3), so a rewatch guide links Bravo's cast blogs and cites something else."""
-        tmp = tempfile.mkdtemp(prefix="ct-links-")
-        try:
-            data = os.path.join(tmp, "extras")
-            shutil.copytree(os.path.join(ROOT, "data", "extras"), data)
-            path = os.path.join(data, "editorial", "rewatch-rhod.json")
-            with open(path, encoding="utf-8") as f:
-                doc = json.load(f)
-            url = "https://www.bravotv.com/the-daily-dish/a-story"
-            eps = [e for e in doc["episodes"] if e.get("fact")]
-            self.assertTrue(any(e.get("blogs") for e in doc["episodes"]), "a blog link is allowed, so the real data has some")
-            eps[0]["fact"] = {"text": "Something only Bravo's page says.", "url": url, "by": "Bravo"}
-            doc["now"][0]["source"]["url"] = url
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(doc, f)
-            errs, _, _ = validate.validate(data)
-            hit = [e for e in errs if "no AI run may read it" in e]
-            self.assertEqual(len(hit), 2, errs)
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-
     def test_the_real_data_passes(self):
         errs, _, _ = validate.validate()
         self.assertEqual([e for e in errs if "index.php" in e], [])

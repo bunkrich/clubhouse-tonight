@@ -3,7 +3,7 @@ Run by showpages.run() on every build, so they refresh with the daily update:
   /tonight.txt  the next 7 TV nights in plain text (new Bravo episodes, WWHL guests, Peacock drops, premieres)
   /llms.txt     a short guide to the site for AI tools (llmstxt.org format)
 Everything comes from data.js; nothing here is typed by hand."""
-import datetime as dt, json, os, re
+import datetime as dt, json, re
 
 SITE = "https://clubhousetonight.com"
 ABOUT = ("Free, fan-made schedule of new Bravo TV episodes: the next 7 nights with Eastern air times, "
@@ -172,13 +172,7 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
             guides = [(x["abbr"], x["key"]) for x in json.load(f)["franchises"]]
     except (OSError, ValueError, KeyError):
         guides = []
-    try:   # the rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30)
-        rewatch = [(a, k) for a, k in guides if os.path.exists(f"data/extras/editorial/rewatch-{k}.json")]
-    except OSError:
-        rewatch = []
     from src.build import extras
-    # a guide's inner pages are listed once search engines may list them (IN_SEARCH in scripts/extras/rewatch.py)
-    inner = [(a, [p for p in extras.rewatch_pages(k)[1:] if extras.guides.in_search(p)]) for a, k in rewatch]
     wwhl_years = range(extras.WWHL_LAST, extras.WWHL_FIRST - 1, -1)   # the WWHL guest archive: a page a year
     try:   # the holiday guides with a page of their own (Dec 26, 2026)
         with open("data/extras/editorial/holidays.json", encoding="utf-8") as f:
@@ -191,14 +185,17 @@ def write(c, days, pages, page_names, today, fn, nice, t12):
 - [Watch guide]({SITE}/extras/watch/): where to start each Real Housewives franchise, how many hours each takes, and a binge planner
 - [Christmas episodes]({SITE}/extras/watch/christmas/): the best Real Housewives Christmas episodes, with links to watch them on Peacock
 - [Holiday episodes]({SITE}/extras/watch/holidays/): every other Real Housewives holiday episode, from Halloween, Thanksgiving and the Fourth of July to Valentine's Day, Easter and Mother's Day, each with sources
-- [Rewatch guides]({SITE}/extras/rewatch/): season-by-season rewatch checklists for Real Housewives franchises, with a note, a spoiler shield and trivia for every episode, WWHL guests and viewers, every trip on a globe, the cast then and now, and a watch party kit
-- [Air order]({SITE}/extras/rewatch/air-order/): every Real Housewives episode from every city in one list, by the date it first aired
+- [Dallas rewatch companion]({SITE}/extras/rewatch/rhod/): all 78 episodes of The Real Housewives of Dallas as a checklist with a spoiler shield, the iconic episodes, WWHL guests and viewers for each, and every trip on a map
+- [Dallas cast, then and now]({SITE}/extras/rewatch/rhod/cast/): who was in which season of The Real Housewives of Dallas, where each Housewife is now with a dated source, fun facts and the Dallas dictionary
+- [Dallas watch party kit]({SITE}/extras/rewatch/rhod/party/): Real Housewives of Dallas bingo, a reunion ballot and the quiz "Which Dallas Housewife are you?"
+- [Dallas in a day]({SITE}/extras/rewatch/rhod/tour/): six public places from The Real Housewives of Dallas to visit in one day, in driving order
 - [WWHL guest archive]({SITE}/extras/wwhl-guests/): every Watch What Happens Live guest since July 2009, searchable by name
 - [Confessional]({SITE}/extras/confessional/): a webcam booth that turns a 20-second rant into a reality-show confessional, made and kept in the browser
 - [Trip Atlas]({SITE}/extras/trips/): every Real Housewives cast trip we could pin, on one map, with sources
 - [Bravo Spots]({SITE}/extras/spots/): real places from Bravo shows on one map, from cast-owned restaurants, bars and shops to where scenes were filmed, each with sources
 - [Iconic episodes]({SITE}/extras/iconic/): the episodes fans still quote, by franchise
-""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One rewatch guide per franchise: " + ", ".join(f"[{a} rewatch]({SITE}/extras/rewatch/{k}/)" for a, k in rewatch) + "\n" + "".join(f"  - {a}: " + ", ".join(f"[{p.split('/')[-2].replace('-', ' ')}]({SITE}/{p[:-len('index.html')]})" for p in ps) + "\n" for a, ps in inner if ps)) if rewatch else "") + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
+- [RHOBH Season 1 episodes]({SITE}/extras/episodes/rhobh/season-1/): every episode of The Real Housewives of Beverly Hills Season 1, with sourced fun facts
+""" + "- WWHL guests by year: " + ", ".join(f"[{y}]({SITE}/extras/wwhl-guests/{y}/)" for y in wwhl_years) + "\n" + (("- One guide per holiday: " + ", ".join(f"[{n}]({SITE}/extras/watch/{k}/)" for n, k in hols) + "\n") if hols else "") + (("- Where to start, one guide per franchise: " + ", ".join(f"[{a}]({SITE}/extras/watch/{k}/)" for a, k in guides) + "\n") if guides else "")
     llms = f"""# Clubhouse Tonight
 
 > {ABOUT}
