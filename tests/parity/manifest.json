@@ -156,7 +156,7 @@
     },
     {
       "class": "facts",
-      "match": ["about.html", "me.html", "widget.html", "developers.html", "404.html"],
+      "match": ["premieres.html", "about.html", "me.html", "widget.html", "developers.html", "404.html"],
       "reader": "utility",
       "why": "The utility pages, migrated in Phase 3B: drawn in Node by src/build/pages.js from src/pages/, on the shared bar, footer and stylesheet. They hold no schedule, so they are compared as what they say: every block of words, every link (with its rel and target), every anchor, the contact form and its thank-you note byte for byte, the code box on /widget, and the <head> tag for tag (tests/parity/facts.py; UTILITY lists each difference made on purpose). /me draws its words in the browser, so it is also opened in headless Chrome on both sides, in both its states"
     },

@@ -270,6 +270,8 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - Messages: a quiet inline bar. Failures say so: a failed copy shows a selectable link, and, as in v1, offline shows "Offline · saved <date>" and an unsaved page offline gets the offline page, never the homepage under another address.
 
 ### 4.10 Footer
+**`/premieres`** (D-59) is a utility page: three cards of the shared date list (`.kv.dated`), the show's full name as the link, its season and time under it, then the status pill. No show colours and no guesses. Its few rules are `src/pages/premieres.css`.
+
 The same footer on every page: three short lines (D-42; the list of links above them went in D-44, since the menu holds every one): who we are not (fan-made, not affiliated, whose trademarks), how to read it (Eastern times, updated every morning, Bravo first, the rest tagged), and where it comes from (our own words, official links, TVmaze under CC BY-SA 4.0). It is the one place that says these: no page repeats them above it. No personal credit: that lives on `/about`. 
 
 ---

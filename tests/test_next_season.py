@@ -81,6 +81,10 @@ class TheSection(unittest.TestCase):
             self.assertIsNone(N.answer(s, "RHOP"))
         self.assertTrue(all(on for _, on in sec(entry(), dated=True)["steps"]))
 
+    def test_a_season_running_late_gets_no_guess(self):
+        self.assertTrue(sec(entry()).get("guess"))
+        self.assertFalse(sec(entry(late=True)).get("guess"), "the guess is made from the usual pattern, which a late season breaks")
+
     def test_an_ended_show_gets_no_guess(self):
         s = sec(entry(step="ended", **NEWS))
         self.assertTrue(s["ended"])

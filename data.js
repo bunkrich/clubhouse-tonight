@@ -39,6 +39,8 @@ const SHOWS = { /* code, colour pair [bright, deep] taken from each show's curre
   "Small Town Trouble: Texas":["STT","#ff7a3d","#8c2a12","star","https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4841643441022334112/seasons/1"],
   "Married at First Sight":["MAF","#ff6b8b","#a10f40","star","https://www.peacocktv.com/watch-online/tv/married-at-first-sight/6006834051739908112/seasons/20"],
   "Summer House":["SUM","#7be38f","#1c7a34","house","https://www.peacocktv.com/watch-online/tv/summer-house/7133794868863897112"],
+  "Married to Medicine":["M2M","#ff8fb1","#a3214f","tv","https://www.peacocktv.com/watch-online/tv/married-to-medicine/7623413358148078112"],
+  "Top Chef":["TC","#e5c698","#7c5a1e","tv","https://www.peacocktv.com/watch-online/tv/top-chef/5172289448907967112"],
   "Wife Swap: RH Edition":["WS","#ffe14a","#ff8a00","house","https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112"]
 };
 const FULL = { /* official full show names, used on the page for search. Every show used anywhere needs one (check.js enforces it). */
@@ -52,6 +54,8 @@ const FULL = { /* official full show names, used on the page for search. Every s
   "RHUGT: Roaring 20th":"The Real Housewives Ultimate Girls Trip: Roaring 20th",
   "Wife Swap: RH Edition":"Wife Swap: The Real Housewives Edition",
   "WWHL":"Watch What Happens Live with Andy Cohen",
+  "Married to Medicine":"Married to Medicine",
+  "Top Chef":"Top Chef",
   "Married at First Sight":"Married at First Sight",
   "Summer House":"Summer House",
   "Below Deck":"Below Deck",
@@ -179,7 +183,7 @@ const RADAR = [ /* item, detail, status, source URL, last verified (YYYY-MM-DD).
   ["Top Chef S24","Renewed at May upfronts; no date yet","ok","https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside","2026-12-30"],
   ["Holiday weeks","No new WWHL Dec 22\u2013Jan 3 (back Mon Jan 4); New Year's week: new RHOSLC and the Wife Swap S2 premiere Wed Dec 30, movies on New Year's Eve (no new Southern Charm Thu Dec 31)","ok","https://www.bravotv.com/schedule","2026-12-30"]
 ];
-const RETURNING = { /* shows on their way back that get a page before a premiere date is out (/rhobh, /rhoa, /rhori). season: the one to come.
+const RETURNING = { /* shows on their way back that get a page before a premiere date is out (/rhobh, /rhoa, /rhori, and since Dec 30, 2026 four smaller shows). season: the one to come.
    The timing comes from the show's RADAR row, so keep that row current. news: [date reported, text, status, source URL, last day to show it (optional)].
    Once PREMIERES or EPISODES has the season, the page follows those rows by itself; delete the entry after the season premieres. */
   "RHOBH":{season:16, news:[
@@ -189,7 +193,13 @@ const RETURNING = { /* shows on their way back that get a page before a premiere
   "RHOA":{season:18, news:[]},
   "RHORI":{season:2, news:[
     ["2026-07-01","Liz McGraw is leaving after one season.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Rhode_Island"],
-    ["2026-05-11","Renewed for Season 2.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Rhode_Island"]]}
+    ["2026-05-11","Renewed for Season 2.","rep","https://en.wikipedia.org/wiki/The_Real_Housewives_of_Rhode_Island"]]},
+  "Married to Medicine":{season:13, news:[
+    ["2026-12-30","Many TV listings show a premiere on Sun, Jan 3 at 9:00 PM. Bravo's own schedule for that hour has Nelly & Ashanti: We Belong Together, and no new Married to Medicine through Jan 12.","ok","https://www.bravotv.com/schedule","2027-01-04"]]},
+  "Below Deck Down Under":{season:5, news:[]},
+  "Top Chef":{season:24, news:[
+    ["2026-12-30","Kristen Kish, Tom Colicchio and Gail Simmons are back, and the season is reported to film later than usual.","rep","https://www.hollywoodreporter.com/tv/tv-news/top-chef-renewed-season-24-1236592138/"]]},
+  "The Valley: Persian Style":{season:2, news:[]}
 };
 const SOURCES = [
   ["Bravo: Winter 2026 schedule","https://www.bravotv.com/the-daily-dish/bravo-winter-2026-schedule-full-lineup"],

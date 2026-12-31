@@ -1,0 +1,9 @@
+/* /premieres: one line per show, its date in the rail. The list, the pills and the cards are the shared ones. */
+.prose .pd{padding:0;list-style:none}
+.pd li{margin:0}
+.pd li>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.pd a:first-child{font-weight:600}
+.pd :is(.nm,.pl){flex-basis:100%}
+.pd .pl{font-size:14px;color:var(--mute)}
+.pd .so{font-size:13px}
+.pd.w li{grid-template-columns:minmax(0,1fr)}

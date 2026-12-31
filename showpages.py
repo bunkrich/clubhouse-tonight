@@ -48,7 +48,13 @@ def last_seasons():
                     out[abbr] = {"seasons": mine, "episodes": json.load(f)["episodes"],
                                  "starts": [x for x in seasons if x["franchise"] == key and x.get("premiere")]}   # the season on now too, for next_season.py
     except FileNotFoundError:   # a build without Extras data: those pages say less
-        return {}
+        out = {}
+    try:   # the returning shows that are not Real Housewives (scripts/past_seasons.py)
+        with open("data/past-seasons.json", encoding="utf-8") as f:
+            for show, x in json.load(f)["shows"].items():
+                out[show] = {"seasons": x["seasons"], "episodes": x["episodes"], "starts": x["seasons"]}
+    except FileNotFoundError:
+        pass
     return out
 
 
@@ -177,6 +183,12 @@ def premiere_title(label, season):
                       f"{label} Season {season} Premiere Date & Peacock", f"{label} Season {season} Premiere Date", f"{label} – Episodes & Peacock"])
 
 
+def next_day(d):
+    """'Wednesday' from 'Tue'."""
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    return names[(next(i for i, n in enumerate(names) if n.startswith(d)) + 1) % 7]
+
+
 def expected(row):
     """'February, after RHOSLC' from a RADAR row's text ("Expected February, after RHOSLC; ..."), or ''."""
     m = re.search(r"\bexpected ([^;.]+)", row[1], re.I) if row else None
@@ -217,6 +229,7 @@ def ld_episodes(rows):
 
 
 SHORT = {}   # page slug -> data.js show name ("RHOP", "Below Deck"); filled by run(), used by weekly.py and build.py
+PREMIERE = {}   # what /premieres says (src/build/premieres.py); filled by run(), drawn by src/build/pages.js
 MODELS = []  # what each page says, one per page (the show pages, /wwhl, /holiday-schedule); filled by run(), drawn by src/build/shows.js
 
 
@@ -591,7 +604,7 @@ def run():
                 n_ = int(coming or (opening.group(1) if opening else int(season) + 1))
                 timing = next((r for r in c.get("RADAR", []) if r[0] in (f"{s} S{n_}", f"{name} S{n_}")), None)
                 starts = next_season.premieres(NEXT, s, n_, today, fr["starts"] if fr else [], arch["episodes"]) if NEXT else []
-                nxt = next_season.section(NEXT, s, n_, today, starts, dated=bool(dated or opening), timing=timing)
+                nxt = next_season.section(NEXT, s, n_, today, starts, dated=bool(dated or opening), timing=timing if expected(timing) else None)   # "no date yet" is not press timing
             if nxt:
                 sections.append(dict(nxt, side=not (coming or off_air)))
             if off_air and (dated or not coming):  # what's known about the next season, from RADAR in data.js (same source tags as the homepage)
@@ -668,42 +681,48 @@ def run():
                 desc += next(t for t in tails if len(desc + t) <= 158 or not t)
             qa = []
             cap = lambda t: t[0].upper() + t[1:]
+            # "new or a rerun?" is what people ask, and Bravo's own schedule doesn't say (search audit, D-59)
+            RERUN = f"Any {label} on Bravo tonight is a rerun."
             if tonight:
                 t0 = tonight[0]
                 ph = ep_phrase(t0)
                 aired_ = not is_up(t0)
                 pk_t = "already streaming on Peacock." if streaming(t0) else f"it streams on Peacock {nice(drop_of(t0))} at 6 AM ET."
-                qa.append((f"Is there a new {label} tonight?",
-                           f"Yes. {cap(ph)} {'aired' if aired_ else 'airs'} tonight{at_time(t0[1])} on Bravo, and {pk_t}"))
+                qa.append((f"Is {label} new tonight or a rerun?",
+                           f"Yes, it's new, not a rerun. {cap(ph)} {'aired' if aired_ else 'airs'} tonight{at_time(t0[1])} on Bravo, and {pk_t}"))
             elif up:
                 n0 = up[0]
                 why = next((k[2] for k in (c.get("SKIPS") or []) if k[0] == tstr and k[1] == s), "")
-                qa.append((f"Is there a new {label} tonight?",
-                           f"Not tonight{' (' + why + ')' if why else ''}. Next up is {ep_phrase(n0)}, {nice(n0[0])}{at_time(n0[1])} on Bravo."))
+                qa.append((f"Is {label} new tonight or a rerun?",
+                           f"Not tonight{' (' + why + ')' if why else ''}. {RERUN} Next up is {ep_phrase(n0)}, {nice(n0[0])}{at_time(n0[1])} on Bravo."))
             elif coming:
                 if dated:
                     per = "" if dated["st"] == "ok" else ", per press reports. It isn't on Bravo's own schedule yet"
                     when_ = f"{nice(dated['date'], True)}{at_time(dated.get('time'))} on Bravo{per}."
                     qa.append((f"When does {label} Season {coming} premiere?", when_))
-                    qa.append((f"Is there a new {label} tonight?", f"No. Season {coming} hasn't started yet; it premieres {nice(dated['date'])}."))
+                    qa.append((f"Is {label} new tonight or a rerun?", f"No. {RERUN} Season {coming} hasn't started yet; it premieres {nice(dated['date'])}."))
                 else:
                     exp = expected(radar)
-                    qa.append((f"When does {label} Season {coming} premiere?", "Bravo hasn't announced a date." + (f" Press reports expect {exp}." if exp else "")
+                    ours = "" if exp or not (nxt and nxt.get("guess")) else f" Our guess is {nxt['guess']['when']}. {nxt['guess']['why']} That is a pattern, not a date from Bravo."
+                    qa.append((f"When does {label} Season {coming} premiere?", "Bravo hasn't announced a date." + (f" Press reports expect {exp}." if exp else "") + ours
                                + " This page is checked every morning and changes when a date is out."))
                     end = f"Season {season} ended {nice(fr['seasons'][-1]['finale'], True)}, and " if fr else ""
-                    qa.append((f"Is there a new {label} tonight?", f"No. {end}Season {coming} has no premiere date yet."))
+                    qa.append((f"Is {label} new tonight or a rerun?", f"No. {RERUN} {end}Season {coming} has no premiere date yet."))
                     if fr:
                         nights_ = [D(e["aired"]).strftime("%a") for e in fr["episodes"] if str(e["season"]) == season and e.get("aired")]
                         top = max(sorted(set(nights_)), key=nights_.count)
                         qa.append((f"What night is {label} on?", f"Season {coming} has no night yet. " + ("" if nights_.count(top) == len(nights_) else "Most of ")
                                    + f"Season {season} aired on {days_full[top]}."))
+            elif season:
+                qa.append((f"Is {label} new tonight or a rerun?", f"No new episode. {RERUN} Nothing new is on the schedule right now."))
             if not coming and next_season.answer(nxt, label):
                 qa.append(next_season.answer(nxt, label))
             if slot_txt:
                 qa.append((f"What night and time is {label} on?", f"{slot_txt}, on Bravo. Holidays and specials sometimes shift it, so this page follows Bravo's own schedule."))
             pk_next = drops[0] if drops else None
             qa.append((f"When does {label} come out on Peacock?",
-                       "New episodes stream on Peacock the next morning at 6:00 AM ET."
+                       "New episodes stream on Peacock the next morning at 6:00 AM ET"
+                       + (f": {days_full[slots[0][0]][:-1]}'s episode lands on {next_day(slots[0][0])}." if len(slots) == 1 else ".")
                        + (f" The next one, {ep_phrase(pk_next)}, lands {nice(drop_of(pk_next))} at 6 AM ET." if pk_next else "")))
             if cast:
                 qa.append((f"Who's in the {label} Season {season} cast?", f"{cast[0]}, per Bravo's official cast announcement."))
@@ -802,6 +821,8 @@ def run():
                "text": f"{SITE}/tonight.txt", "days": days}, open("schedule.json", "w"), separators=(",", ":"))
     import holiday, sys as _sys
     MODELS.append(holiday.build(c, _sys.modules[__name__], onair, chip, arch))
+    from src.build import premieres
+    PREMIERE.update(premieres.model(c, today, {n: s for s, n in SHORT.items()}, t12))
     import aifiles
     aifiles.write(c, days, pages, page_names, today, fn, nice, t12)
     import weekly
