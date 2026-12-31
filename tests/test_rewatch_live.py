@@ -57,6 +57,31 @@ class Live(unittest.TestCase):
         self.assertEqual(rewatch.aired(KEY)["rhori-s02e01"][:2], ("2027-04-04", "A"))
 
 
+class Sections(unittest.TestCase):
+    """What to know before a season and its reunion, and the season in charts (Brent, Dec 30, 2026)."""
+    def test_the_hand_written_sections_fit_their_season(self):
+        import validate
+        errs, warns, _ = validate.validate(os.path.join(ROOT, "data", "extras"))
+        self.assertEqual(errs, [])
+        self.assertEqual([w for w in warns if w.startswith("editorial/rewatch-")], [])
+
+    def test_every_season_has_its_before_section(self):
+        for k in rewatch.keys():
+            for s in rewatch.raw(k)["seasons"]:
+                self.assertTrue(s.get("before"), f"{k} Season {s['season']} has nothing under Before you watch")
+
+    def test_the_charts_and_the_map_are_drawn_from_the_data(self):
+        S = [s for s in rewatch.raw("rhod")["seasons"] if s["season"] == 3][0]
+        with open(os.path.join(ROOT, "extras/rewatch/rhod/season-3/index.html"), encoding="utf-8") as f:
+            page = f.read()
+        charts = page[page.index('id="h-ch"'):]
+        self.assertEqual(charts.count('class="cb" role="img" aria-label='), len(S["arcs"]) + 1)   # and the viewers
+        for m in S["money"]:
+            self.assertIn(f">E{m['ep']} ↗</a>", charts)
+        for w in ("Beaver Creek", "Copenhagen", "About 5,050 miles from Dallas"):
+            self.assertIn(w, charts)
+
+
 class Drawn(unittest.TestCase):
     def test_the_pages_draw_with_an_episode_nobody_has_written_up(self):
         """The whole path, model to HTML and data file: a missing note, hook and trivia must never stop the build."""
