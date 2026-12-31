@@ -121,7 +121,7 @@
      "beats": [
       {
        "e": 6,
-       "text": "Jill's dinner is for the girls, and Alex has brought her husband. Ramona explains what a girls' night is, louder and louder, and leaves to have a real one somewhere else."
+       "text": "Jill's dinner is for the girls. Alex has brought her husband anyway. Ramona explains what a girls' night is, and leaves to have one."
       },
       {
        "e": 8,
@@ -360,7 +360,7 @@
       },
       {
        "e": 9,
-       "text": "Jill sends a text about the pregnancy. Bethenny is done, and Alex delivers the message in front of a whole party."
+       "text": "Jill sends an email about the pregnancy. Bethenny is done, and Alex delivers the message in front of a whole party."
       },
       {
        "e": 14,
@@ -552,7 +552,7 @@
      "beats": [
       {
        "e": 2,
-       "text": "They're both at a march for marriage equality. Sonja thought she'd be the only one speaking, and Alex has a speech too. That evening Sonja has her shown out of her party."
+       "text": "At a march for marriage equality, Sonja thought she'd be the only one speaking. Alex has a speech too. That evening, Sonja has her shown out of a party."
       },
       {
        "e": 3,
@@ -1105,7 +1105,7 @@
      "beats": [
       {
        "e": 15,
-       "text": "Heather wakes up to find a naked stranger in the next room, and everybody blames somebody else. LuAnn wishes nobody would make a thing of it. She tells Heather to be cool."
+       "text": "Heather wakes up to find a naked stranger in the next room. Everybody blames somebody else. LuAnn tells Heather to be cool."
       },
       {
        "e": 22,
@@ -2216,7 +2216,7 @@
      "beats": [
       {
        "e": 5,
-       "text": "LuAnn takes something Eboni said as an insult, and calls her angry. Eboni tells her what it means to say that to a Black woman who hasn't raised her voice. LuAnn asks her to leave."
+       "text": "LuAnn calls Eboni angry. Eboni explains what it means to say that to a Black woman who hasn't raised her voice. LuAnn asks her to leave."
       },
       {
        "e": 6,
@@ -3257,7 +3257,7 @@
       "Bethenny"
      ],
      "mood": "peace",
-     "text": "She likes Bethenny, though."
+     "text": "Jill's mother likes Bethenny, though."
     }
    ]
   },
@@ -4250,7 +4250,7 @@
   },
   {
    "id": "rhony-s03e09",
-   "note": "Bethenny's pregnancy leaks to a gossip site, and Jill sends her a text. Bethenny is done, and Alex offers to tell Jill so. She does it at a party, in front of everyone.",
+   "note": "Bethenny's pregnancy leaks to a gossip site, and Jill sends her an email. Bethenny is done, and Alex offers to tell Jill so. She does it at a party, in front of everyone.",
    "key": true,
    "places": [
     "ny"
@@ -4265,7 +4265,7 @@
     "url": "https://www.tvmaze.com/episodes/246042/watch-what-happens-live-2x17-alex-mccord-simon-van-kempen-kim-zolciak"
    },
    "watch": "Alex's neck. You'll know it when you see it.",
-   "drama": "Bethenny hasn't told people that she's pregnant, and then a gossip site does it for her. Jill calls round to find out who knew, and sends Bethenny a text. For Bethenny, that's the end of it. She asks Alex to pass on the message that she's done with Jill. Alex, who has a few things of her own to say to Jill, walks into Jill's holiday planning party and delivers it, shaking a little, in front of everyone.",
+   "drama": "Bethenny hasn't told people that she's pregnant, and then a gossip site does it for her. Jill calls round to find out who knew, and sends Bethenny an email. For Bethenny, that's the end of it. She asks Alex to pass on the message that she's done with Jill. Alex, who has a few things of her own to say to Jill, walks into Jill's holiday planning party and delivers it, shaking a little, in front of everyone.",
    "hook": "Alex has been given a message to deliver.",
    "trivia": {
     "q": "Who delivers Bethenny's message to Jill?",
@@ -4291,7 +4291,7 @@
       "Bethenny"
      ],
      "mood": "cold",
-     "text": "Jill sends a text. For Bethenny, that's the end of it."
+     "text": "Jill sends an email. For Bethenny, that's the end of it."
     },
     {
      "who": [
@@ -6279,7 +6279,7 @@
       "Ramona"
      ],
      "mood": "fight",
-     "text": "Heather says that Ramona's being unkind. Ramona is right behind her, and screams."
+     "text": "Heather says that Ramona's always complaining. Ramona is right behind her, and screams."
     },
     {
      "who": [
@@ -9477,7 +9477,7 @@
       "Ramona"
      ],
      "mood": "peace",
-     "text": "A few days later, she has dinner with Bethenny and Ramona, and all three say sorry."
+     "text": "A few days later, over dinner in the Hamptons, Dorinda and Ramona both say sorry."
     }
    ]
   },
@@ -17485,10 +17485,11 @@
     },
     {
      "who": [
-      "Ubah"
+      "Brynn",
+      "Jenna"
      ],
-     "mood": "laugh",
-     "text": "Ubah gives a picnic about pigeons."
+     "mood": "talk",
+     "text": "At a picnic in the park, Brynn tells Jenna that she knew about the prank."
     }
    ]
   },

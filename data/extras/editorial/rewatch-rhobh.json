@@ -1649,6 +1649,25 @@
      ],
      "turn": 8,
      "end": "Lisa leaves the show."
+    },
+    {
+     "who": [
+      "Rinna",
+      "Kim"
+     ],
+     "title": "The bunny",
+     "beats": [
+      {
+       "e": 16,
+       "text": "Rinna once gave Kim a present for her grandson, and Kim gave it back on television. At a costume party, they sit on the porch. Nothing on the show ever hurt her more, says Rinna."
+      },
+      {
+       "e": 17,
+       "text": "Rinna tells Erika over lunch that she's always liked Kim."
+      }
+     ],
+     "turn": 16,
+     "end": "It took a long time, and a porch."
     }
    ]
   },
@@ -7770,7 +7789,7 @@
       "Kyle"
      ],
      "mood": "tears",
-     "text": "Kyle does the same."
+     "text": "Kyle takes a daughter to college, too."
     },
     {
      "who": [
@@ -12478,10 +12497,10 @@
     },
     {
      "who": [
-      "Dorit"
+      "Erika"
      ],
      "mood": "laugh",
-     "text": "She's back in time for a Culture Club concert."
+     "text": "Erika's back in town for a Culture Club concert."
     }
    ]
   },
@@ -14639,10 +14658,11 @@
     },
     {
      "who": [
-      "Garcelle"
+      "Garcelle",
+      "Kyle"
      ],
-     "mood": "cold",
-     "text": "Garcelle starts to have doubts."
+     "mood": "talk",
+     "text": "Garcelle and Kyle both think that Erika didn't know."
     }
    ]
   },
@@ -17029,7 +17049,7 @@
       "Kim"
      ],
      "mood": "peace",
-     "text": "Kyle calls her sister Kim."
+     "text": "Kyle meets up with her sister Kim."
     }
    ]
   },

@@ -17,6 +17,12 @@ def read(p):
 
 
 class Look(unittest.TestCase):
+    def test_a_recap_link_is_for_this_show(self):
+        """Five Atlanta episodes linked to recaps of Love & Hip Hop Atlanta: the address said so, and nobody looked."""
+        for k in rewatch.keys():
+            for e in rewatch.raw(k)["episodes"]:
+                self.assertIsNone(re.search(r"hip-hop|married-to-medicine|vanderpump-rules|shahs-of|below-deck|southern-charm|teen-mom|kardashian", e.get("recap", "").lower()), (e["id"], e.get("recap")))
+
     def test_nobody_shares_a_name_with_a_castmate(self):
         """New Jersey's two Teresas had one colour, and so did Jen and Jennie: the short name must fit one Housewife a season."""
         sys.path.insert(0, ROOT)

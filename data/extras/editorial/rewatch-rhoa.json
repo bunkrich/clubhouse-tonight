@@ -245,7 +245,7 @@
      "beats": [
       {
        "e": 3,
-       "text": "They meet to clear the air. It ends in the street, with Shereé's hand near Kim's wig. There are several versions."
+       "text": "They meet to clear the air. It ends in the street, with a hand near Kim's wig. There are several versions."
       },
       {
        "e": 5,
@@ -1275,7 +1275,7 @@
      "beats": [
       {
        "e": 5,
-       "text": "They haven't spoken for months, and Kandi has them both to dinner. NeNe says that she was a good friend, over and over, and Cynthia can't finish a sentence."
+       "text": "They haven't spoken for months, and Kandi gets them both to a restaurant. NeNe says that she was a good friend, over and over, and Cynthia can't finish a sentence."
       },
       {
        "e": 8,
@@ -1306,7 +1306,7 @@
       },
       {
        "e": 11,
-       "text": "On a bus the next day NeNe says that she's sorry, which nobody was ready for."
+       "text": "On a bus to hear Demetria sing, NeNe says that she's sorry, which nobody was ready for."
       },
       {
        "e": 21,
@@ -1329,7 +1329,7 @@
       },
       {
        "e": 5,
-       "text": "Kandi has cooked for peace. They agree to start again, and neither of them says sorry."
+       "text": "Kandi gets everybody together for peace. They agree to start again, and neither of them says sorry."
       },
       {
        "e": 15,
@@ -1493,7 +1493,7 @@
       },
       {
        "e": 5,
-       "text": "Cynthia kicks. Everybody remembers it differently. Then Porsha takes her aside at dinner, and in five minutes they've both said sorry and meant it."
+       "text": "Cynthia kicks. Everybody remembers it differently. Then Porsha takes her aside at lunch, and in five minutes they've both said sorry and meant it."
       }
      ],
      "turn": 5,
@@ -2421,11 +2421,11 @@
       },
       {
        "e": 9,
-       "text": "Kandi turns the beach house into a dungeon for Cynthia's bachelorette, and sends for a dancer."
+       "text": "Kandi plans a dungeon party for Cynthia's bachelorette, and sends for a dancer."
       },
       {
        "e": 10,
-       "text": "The cameras are covered. Kenya hears something, and opens an investigation at breakfast. Porsha won't say who was there."
+       "text": "The cameras are covered. Kenya hears something, and opens an investigation in the morning. Porsha won't say who was there."
       },
       {
        "e": 12,
@@ -2702,7 +2702,7 @@
       },
       {
        "e": 3,
-       "text": "They have words about it at a three-year-old's tea party."
+       "text": "They have words at a three-year-old's tea party."
       },
       {
        "e": 16,
@@ -7878,7 +7878,6 @@
     ],
     "c": 1
    },
-   "recap": "https://www.realitytea.com/2013/04/30/love-hip-hop-atlanta-recap/",
    "beats": [
     {
      "who": [
@@ -9280,7 +9279,6 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2014/05/13/love-hip-hop-atlanta-recap-happy-fathers-day/",
    "beats": [
     {
      "who": [
@@ -9439,7 +9437,7 @@
       "Kandi"
      ],
      "mood": "cold",
-     "text": "He tells the others as if it's nothing. Kandi's furious."
+     "text": "Apollo tells the others as if it's nothing. Kandi's furious."
     },
     {
      "who": [
@@ -9568,7 +9566,7 @@
   },
   {
    "id": "rhoa-s07e05",
-   "note": "Kandi has everybody to dinner so that they can sort things out. Phaedra and Kenya sort out nothing. NeNe and Cynthia, best friends with a contract, haven't spoken for months, and here they are at the same table.",
+   "note": "Kandi gets everybody to a restaurant to sort things out. Phaedra and Kenya sort out nothing. NeNe and Cynthia, best friends with a contract, haven't spoken for months, and here they are at the same table.",
    "key": true,
    "places": [
     "atl"
@@ -9583,8 +9581,8 @@
     "url": "https://www.tvmaze.com/episodes/251943/watch-what-happens-live-11x198-nene-leakes-kim-biermann"
    },
    "recap": "https://www.realitytea.com/2014/12/08/real-housewives-of-atlanta-recap-jezebelles/",
-   "drama": "Kandi has cooked for peace. Phaedra and Kenya get as far as agreeing to start again, although neither of them says sorry. Then it's NeNe and Cynthia. Cynthia keeps saying that there are things she could tell people. NeNe says to go on, then. She was a good friend, she says, when Cynthia had none. She says it over and over, louder and louder, and Cynthia can't get to the end of a sentence.",
-   "hook": "Two best friends, no longer speaking, one dinner table.",
+   "drama": "Kandi has asked them all to a place called Einstein's, to make peace. Phaedra and Kenya get as far as agreeing to start again, although neither of them says sorry. Then it's NeNe and Cynthia. Cynthia keeps saying that there are things she could tell people. NeNe says to go on, then. She was a good friend, she says, when Cynthia had none. She says it over and over, louder and louder, and Cynthia can't get to the end of a sentence.",
+   "hook": "Two best friends, no longer speaking, one table.",
    "trivia": {
     "q": "Which friendship is in trouble?",
     "a": [
@@ -9600,7 +9598,7 @@
       "Kandi"
      ],
      "mood": "peace",
-     "text": "Kandi has cooked, so that everybody can sort things out."
+     "text": "Kandi gets everybody to a restaurant, to sort things out."
     },
     {
      "who": [
@@ -10690,7 +10688,6 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2015/05/19/love-hip-hop-atlanta-recap-thats-got-nice-ring/",
    "beats": [
     {
      "who": [
@@ -10727,7 +10724,6 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2015/06/02/love-hip-hop-atlanta-recap-ready-set-margeaux/",
    "beats": [
     {
      "who": [
@@ -10754,7 +10750,6 @@
    ],
    "viewersM": null,
    "peacock": "https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-atlanta/6574381223813355112",
-   "recap": "https://www.realitytea.com/2015/06/09/love-hip-hop-atlanta-recap-going-going-twice-sold/",
    "hook": "The teenagers are the sensible ones.",
    "trivia": {
     "q": "Who teaches the families about forgiveness?",
@@ -11006,7 +11001,7 @@
   },
   {
    "id": "rhoa-s08e05",
-   "note": "The boat. Cynthia kicks out at Porsha, and everybody remembers it differently. Back on land it takes a dinner to end it, and by dessert Porsha and Cynthia have made up. Kandi tells Kenya a home truth, and nobody dares to breathe.",
+   "note": "The boat. Cynthia kicks out at Porsha, and everybody remembers it differently. Back on land it takes a lunch to end it, and Porsha and Cynthia have made up. Kandi tells Kenya a home truth, and nobody dares to breathe.",
    "key": true,
    "places": [
     "lan",
@@ -11022,10 +11017,10 @@
     "url": "https://www.tvmaze.com/episodes/515005/watch-what-happens-live-12x197-nene-leakes"
    },
    "recap": "https://www.realitytea.com/2015/12/07/real-housewives-atlanta-recap-sink-float-swim/",
-   "drama": "They were all stuck on a boat, and Cynthia and Porsha got too close. Cynthia kicked. She says that she was defending herself. Everybody has a theory for a few days. Then at dinner, Porsha asks Cynthia to come and talk, just the two of them, and in about five minutes they've both said sorry and meant it. Back at the table, Kandi tells Kenya that she's no better at owning up than Porsha is. Phaedra asks Jesus to take the wheel.",
+   "drama": "They were all stuck on a boat, and Cynthia and Porsha got too close. Cynthia kicked. She says that she was defending herself. Everybody has a theory for a few days. Then at lunch, Porsha asks Cynthia to come and talk, just the two of them, and in about five minutes they've both said sorry and meant it. Back at the table, Kandi tells Kenya that she's no better at owning up than Porsha is. Phaedra asks Jesus to take the wheel.",
    "hook": "Everybody was there. Nobody agrees.",
    "trivia": {
-    "q": "Which two make up at dinner?",
+    "q": "Which two make up at lunch?",
     "a": [
      "Shereé and Kim",
      "Cynthia and Porsha",
@@ -11048,7 +11043,7 @@
       "Cynthia"
      ],
      "mood": "peace",
-     "text": "Porsha takes her aside at dinner. In five minutes, they've both said sorry and meant it."
+     "text": "Porsha takes her aside at lunch. In five minutes, they've both said sorry and meant it."
     },
     {
      "who": [
@@ -12650,10 +12645,11 @@
     },
     {
      "who": [
+      "Kandi",
       "Phaedra"
      ],
      "mood": "cold",
-     "text": "She asks Phaedra to speak up. Phaedra says that she's staying out of it."
+     "text": "Kandi asks Phaedra to speak up. Phaedra says that she's staying out of it."
     }
    ]
   },
@@ -12854,7 +12850,7 @@
       "Phaedra"
      ],
      "mood": "cold",
-     "text": "She has a different story about that divorce, and Phaedra isn't there to hear it."
+     "text": "His fiancée has a different story about that divorce, and Phaedra isn't there to hear it."
     }
    ]
   },
@@ -13680,7 +13676,7 @@
    ],
    "art": {
     "kind": "num",
-    "title": "In line in Houston",
+    "title": "Come for help in Houston",
     "big": "2,000",
     "unit": "people",
     "text": "They'd planned for 400 or 500. Local restaurants sent extra food.",
@@ -17565,7 +17561,7 @@
       "Cynthia"
      ],
      "mood": "laugh",
-     "text": "Kandi turns the house into a dungeon for Cynthia's bachelorette, and sends for a dancer."
+     "text": "Kandi's planning a dungeon party for Cynthia's bachelorette. There'll be a stripper."
     }
    ]
   },
@@ -17603,7 +17599,7 @@
       "Kenya"
      ],
      "mood": "laugh",
-     "text": "The cameras are covered, and Kenya hears something. At breakfast, she opens an investigation."
+     "text": "The cameras are covered, and Kenya hears something. In the morning, she opens an investigation."
     },
     {
      "who": [
@@ -20196,7 +20192,7 @@
       "Kelli"
      ],
      "mood": "talk",
-     "text": "Kelli's trying to open a restaurant."
+     "text": "Kelli's working on a restaurant."
     }
    ]
   },
@@ -20574,10 +20570,11 @@
     },
     {
      "who": [
+      "Angela",
       "Shamea"
      ],
      "mood": "cold",
-     "text": "She tries it again with Shamea, and it doesn't."
+     "text": "Angela tries it again with Shamea, and it doesn't."
     }
    ]
   },
@@ -21841,18 +21838,18 @@
     },
     {
      "who": [
-      "Drew",
-      "Kelli"
+      "Drew"
      ],
      "mood": "tears",
-     "text": "Drew cries about her divorce, and Kelli says sorry."
+     "text": "Drew cries about her divorce."
     },
     {
      "who": [
-      "Kelli"
+      "Kelli",
+      "Porsha"
      ],
      "mood": "peace",
-     "text": "For one night, they're friends."
+     "text": "Kelli tells Porsha that she's sorry. For one night, they're friends."
     }
    ]
   },

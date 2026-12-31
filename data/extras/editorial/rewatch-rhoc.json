@@ -2060,7 +2060,7 @@
       },
       {
        "e": 18,
-       "text": "In Key West, Shannon tells Kelly what Vicki's been up to, and everybody's by the pool, shouting."
+       "text": "In Key West, Shannon tells Kelly what Vicki's been up to, and everybody's in a bar, shouting."
       },
       {
        "e": 22,
@@ -7147,7 +7147,7 @@
       "Tamra"
      ],
      "mood": "laugh",
-     "text": "He does them all."
+     "text": "Slade does them all."
     },
     {
      "who": [
@@ -11089,7 +11089,7 @@
       "Tamra"
      ],
      "mood": "fight",
-     "text": "He says something nasty to Tamra, and she's off too."
+     "text": "Brooks says something nasty to Tamra, and she's off too."
     }
    ]
   },
@@ -15583,7 +15583,7 @@
   },
   {
    "id": "rhoc-s14e18",
-   "note": "They drive to Key West in two cars, by friendship. There's a drag show. Then Shannon tells Kelly what Vicki's been up to, and there's a shouting match by the pool. Somebody runs, somebody slips, and somebody calls an ambulance.",
+   "note": "They drive to Key West in two cars, by friendship. There's a drag show. Shannon tells Kelly what Vicki's been up to, and there's a shouting match in a bar. Somebody runs, somebody slips, and somebody calls an ambulance.",
    "key": true,
    "places": [
     "kw"
@@ -15598,7 +15598,7 @@
     "url": "https://www.tvmaze.com/episodes/1773731/watch-what-happens-live-16x196-kelly-dodd-elizabeth-perkins"
    },
    "recap": "https://www.realitytea.com/2019/12/04/real-housewives-of-orange-county-three-pigs-in-a-beach-towel/",
-   "drama": "At dinner they're all rather honest, about how you know when a marriage is over, and Gina's listening. She'd been thinking of going back to Matt. Then they whoop it up, and Shannon tells Kelly what Vicki has been saying about her. By the pool, everybody's shouting at once. That afternoon Vicki had been yelling that somebody ought to send an ambulance for Kelly. Then one of the Amigas runs along the pool in the wrong sandals, and goes over on her ankle. An ambulance comes. It isn't for Kelly.",
+   "drama": "It starts by the pool, with Tamra and Kelly shouting at each other. In a bar in Key West, Shannon tells Kelly what Vicki has been saying about her, and then everybody's shouting at once. That afternoon Vicki had been yelling that somebody ought to send an ambulance for Kelly. At dinner they're all rather honest, about how you know when a marriage is over, and Gina's listening. She'd been thinking of going back to Matt. Then one of the Amigas runs along the pool in the wrong sandals, and goes over on her ankle. An ambulance comes. It isn't for Kelly.",
    "hook": "Two cars, one island and one wet floor.",
    "trivia": {
     "q": "How do they get to Key West?",
@@ -15612,18 +15612,18 @@
    "beats": [
     {
      "who": [
-      "Gina"
-     ],
-     "mood": "talk",
-     "text": "They're honest at dinner about how you know when a marriage is over. Gina's listening."
-    },
-    {
-     "who": [
       "Shannon",
       "Kelly"
      ],
      "mood": "fight",
      "text": "Shannon tells Kelly what Vicki's been up to, and everybody's shouting at once."
+    },
+    {
+     "who": [
+      "Gina"
+     ],
+     "mood": "talk",
+     "text": "They're honest at dinner about how you know when a marriage is over. Gina's listening."
     },
     {
      "who": [
@@ -21364,7 +21364,7 @@
       "Vicki"
      ],
      "mood": "peace",
-     "text": "She says why it hurts so much to be left, and everybody says sorry to her."
+     "text": "Vicki says why it hurts so much to be left, and everybody says sorry to her."
     },
     {
      "who": [
