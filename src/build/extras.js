@@ -493,6 +493,7 @@ function rwCharts(R, S) {
     (money ? `<div class="card wd"><h3>What it all cost</h3><p>From ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}, so the bars can't be to scale. Each step of the same length is ten times the money.</p><ul class="rwcm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") + `</div></div></div></div></section>\n`;
 }
 function rewatchSeason(o, R, S, i) {
+  R = Object.assign({}, R, { face: S.face });   // the portraits of this season
   const mine = R.episodes.filter(e => e.s === S.season);
   /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
   const row = e => `<li class="card" id="e-${e.code}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
