@@ -1,6 +1,7 @@
 """Shared paths, vocab and JSON helpers for the Clubhouse Extras data scripts (stdlib only)."""
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data", "extras")
@@ -24,6 +25,22 @@ HOLIDAY = {  # key -> label shown on the page
 # Script-owned files (the weekly refresh may rewrite these) vs hand-owned editorial files (never auto-written).
 SCRIPT_OWNED = ["franchises.json", "seasons.json", "episodes"]
 EDITORIAL = "editorial"
+
+
+def trip_items(line, also=False):
+    """The trips in a rewatch guide's season line, as [(place, [episode numbers])]. The line names the cast trips first
+    (two or more of the women went), and after "Also" what one of them did on her own: those come only with also=True.
+    "Napa (E3 to E4), the Hamptons (E1 to E2, E16). Also Eddie and Tamra in Bora Bora (E18)." """
+    main, *own = re.split(r"(?:^|\. )Also ", line or "")
+    out = []
+    for part in [main] + (own if also else []):
+        for name, eps in re.findall(r"(?:^|, (?:and )?| and )([^()]+?) \((E[^)]*)\)", part):
+            nums = []
+            for run in re.findall(r"E\d+(?: to E\d+)?", eps):
+                n = [int(x) for x in re.findall(r"\d+", run)]
+                nums += range(n[0], n[-1] + 1)
+            out.append((name, nums))
+    return out
 
 
 def path(*parts):

@@ -825,14 +825,6 @@
    "accessed": "2026-12-06"
   },
   {
-   "id": "trip-src-071",
-   "title": "Trip source (Wikipedia)",
-   "publisher": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/List_of_The_Real_Housewives_of_Miami_episodes",
-   "accessed": "2026-12-06",
-   "licence": "CC BY-SA 4.0"
-  },
-  {
    "id": "trip-src-072",
    "title": "Trip source (Wikipedia)",
    "publisher": "Wikipedia",
@@ -1561,6 +1553,118 @@
    "url": "https://www.bravotv.com/the-daily-dish/real-housewives-of-dallas-best-episodes-and-where-to-watch",
    "accessed": "2026-12-28",
    "label": "Bravo"
+  },
+  {
+   "id": "realhotels-rhoc-s19",
+   "title": "The Real Hotels: Park Centraal, Amsterdam",
+   "publisher": "The Real Hotels",
+   "url": "https://www.therealhotels.com/hotels/park-centraal",
+   "accessed": "2026-12-31",
+   "label": "The Real Hotels"
+  },
+  {
+   "id": "realitytea-bimini-bridezilla",
+   "title": "Reality Tea recap: Bimini Bridezilla",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2018/12/31/real-housewives-of-new-jersey-recap-bimini-bridezilla/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhoc-s15e06",
+   "title": "Reality Tea recap of rhoc-s15e06",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2020/11/19/real-housewives-of-orange-county-recap-blame-it-on-the-vow-renewal/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhoc-s19e10",
+   "title": "Reality Tea recap of rhoc-s19e10",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2025/09/11/real-housewives-of-orange-county-rhoc-season-19-episode-10-recap-whine-or-champagne/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhoa-s10e05",
+   "title": "Reality Tea recap of rhoa-s10e05",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2017/12/04/real-housewives-of-atlanta-recap-mind-manners/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "tvmaze-rhoa-s13e08",
+   "title": "TVmaze: Beach, Please!",
+   "publisher": "TVmaze",
+   "url": "https://www.tvmaze.com/episodes/2004576/the-real-housewives-of-atlanta-13x08-beach-please",
+   "accessed": "2026-12-31",
+   "label": "TVmaze"
+  },
+  {
+   "id": "recap-rhonj-s11e02",
+   "title": "Reality Tea recap of rhonj-s11e02",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2021/02/25/real-housewives-of-new-jersey-recap-sweet/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhobh-s03e11",
+   "title": "Reality Tea recap of rhobh-s03e11",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2013/01/29/real-housewives-of-beverly-hills-recap-3/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "huffpost-krupa-wedding",
+   "title": "HuffPost: Joanna Krupa marries Romain Zago",
+   "publisher": "HuffPost",
+   "url": "https://www.huffpost.com/entry/joanna-krupa-married_n_3441201",
+   "accessed": "2026-12-31",
+   "label": "HuffPost"
+  },
+  {
+   "id": "tvmaze-rhod-s05e05",
+   "title": "TVmaze: Sour Grapes",
+   "publisher": "TVmaze",
+   "url": "https://www.tvmaze.com/episodes/2016385/the-real-housewives-of-dallas-5x05-sour-grapes",
+   "accessed": "2026-12-31",
+   "label": "TVmaze"
+  },
+  {
+   "id": "recap-rhop-s07e13",
+   "title": "Reality Tea recap of rhop-s07e13",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2023/01/09/real-housewives-of-potomac-season-7-episode-13-recap-sparks-fly-in-mexico/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhop-s10e14",
+   "title": "Reality Tea recap of rhop-s10e14",
+   "publisher": "Reality Tea",
+   "url": "https://www.realitytea.com/2026/01/12/the-real-housewives-of-potomac-rhop-season-10-episode-14-recap-high-and-dry/",
+   "accessed": "2026-12-31",
+   "label": "Reality Tea recap"
+  },
+  {
+   "id": "recap-rhori-s01e10",
+   "title": "NBC 10 WJAR recap of rhori-s01e10",
+   "publisher": "NBC 10 WJAR",
+   "url": "https://turnto10.com/news/entertainment/rhode-to-reality-liz-and-jo-ellen-cant-see-eye-to-eye-in-episode-10-of-real-housewives-of-rhode-island-bravo-boston-scarborough-beach-cranston-health-show-dinner-june-1-2026",
+   "accessed": "2026-12-31",
+   "label": "NBC 10 WJAR recap"
+  },
+  {
+   "id": "recap-rhori-s01e12",
+   "title": "NBC 10 WJAR recap of rhori-s01e12",
+   "publisher": "NBC 10 WJAR",
+   "url": "https://turnto10.com/news/entertainment/rhode-to-reality-getaway-block-island-season-1-finale-of-real-housewives-of-rhode-island-rosie-jo-ellen-ashley-alicia-liz-rulla-kelsey-june-14-2026",
+   "accessed": "2026-12-31",
+   "label": "NBC 10 WJAR recap"
   }
  ]
 }
