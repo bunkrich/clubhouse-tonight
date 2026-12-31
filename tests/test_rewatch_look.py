@@ -87,6 +87,24 @@ class Look(unittest.TestCase):
                 a, z = sorted((lum(hi), lum(c)))
                 self.assertGreaterEqual((z + .05) / (a + .05), 4.5, f"--h{n} {c} under {hi}")
 
+    def test_the_dallas_portraits(self):
+        """Brent's own illustrations (Dec 31, 2026): "these are the right direction". Anyone without one keeps her initials."""
+        from src.build import extras
+        doc = extras.rewatch_doc("rhod")
+        face = extras.rewatch_faces(doc, *extras.rewatch_people(doc))
+        self.assertEqual({n for n, f in face.items() if f[1]}, {"Brandi", "Stephanie", "LeeAnne", "D'Andra", "Kameron", "Cary"})
+        self.assertTrue(all(len(f[0]) == len(n.split()[:1]) + 1 for n, f in face.items() if n != "Marie"), face)
+        for n, f in face.items():
+            if f[1]:
+                self.assertLessEqual(os.path.getsize(os.path.join(ROOT, f[1][1:])), 15000, n)
+                self.assertIn(f[1], read("extras/rewatch/rhod/season-3/index.html"))
+
+    def test_a_month_with_no_year_comes_before_the_season(self):
+        """Dallas Season 3 listed Dec 31, 2017 after the spring of 2018."""
+        s = read("extras/rewatch/rhod/season-3/index.html")
+        s = s[s.index("While you were away"):]
+        self.assertLess(s.index("Dec 31, 2017"), s.index("<b>Feb"))
+
     def test_the_whole_story_is_behind_one_tap(self):
         self.assertIn("The whole story", read("src/ui/rewatch.js"))
         self.assertNotIn("Unlocks when", read("src/ui/rewatch.js"))

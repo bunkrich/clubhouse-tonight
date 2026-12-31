@@ -8223,5 +8223,13 @@
    }
   ],
   "gone": "Stephan Pyles, where LeeAnne storms out in Season 1, closed in 2016."
+ },
+ "portraits": {
+  "Brandi": "rhod/brandi",
+  "Stephanie": "rhod/stephanie",
+  "LeeAnne": "rhod/leeanne",
+  "D'Andra": "rhod/dandra",
+  "Kameron": "rhod/kameron",
+  "Cary": "rhod/cary"
  }
 }

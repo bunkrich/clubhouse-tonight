@@ -485,6 +485,9 @@ def validate(data_dir=None):
             for t in s.get("taglines", []):
                 if len(t) not in (2, 5) or (len(t) == 5 and outlet_of(t[3]) != t[4]):
                     errs.append(f"{rrel}: Season {s['season']} tagline, {t[0]}: a check is [text, link, outlet], and the outlet must match the link")
+        for who, pid in rdoc.get("portraits", {}).items():
+            if not os.path.exists(os.path.join(common.ROOT, "extras", "img", f"{pid}.webp")):
+                errs.append(f"{rrel}: {who}'s portrait extras/img/{pid}.webp is missing")
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
             f = e.get("fact")

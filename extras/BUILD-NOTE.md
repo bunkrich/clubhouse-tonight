@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · Portraits on the Dallas guide
+- **Asked:** Brent (Dec 31): "Still just a wall of text. Can we add photos". Portraits drawn here were turned down, and Brent then made the six used now in ChatGPT: "these are the right direction."
+- **Shipped:** the six portraits on every Dallas rewatch page (`portraits` in the guide's data, files in `extras/img/rhod/`). Anyone without one shows two initials.
+- **Tried and dropped:** 20 free-licence stock photos on Season 3. Brent: "hate these stock images".
+- **Fixed on the way:** a timeline date with a month and no year is now placed before the season it leads to (Dallas Season 3 had Dec 31, 2017 last).
+- **Not done:** portraits for Marie, Tiffany H, Tiffany M, Kary and Mama Dee, and for the other casts.
+
 ## 2026-12-31 · The two guides about one show say different things, and agree on the trips
 - **Asked:** Brent (Dec 31) asked what `/extras/watch/rhod/` and `/extras/rewatch/rhod/` each are for, then "Fix it" to three fixes for every cast.
 - **Trips:** the rewatch guides' trips had been checked episode by episode; Trip Atlas's had not. Trip Atlas now has every trip two or more of the women took: 114 added (177 to 291), about 84 with their episodes corrected, and a few places put right. Three have no pin because the place is private or was never named (`NO_PIN` in `validate.py`). Three pins stay hidden as unverified.
