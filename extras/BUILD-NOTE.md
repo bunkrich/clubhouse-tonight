@@ -1,5 +1,9 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · Wider rewatch pages
+- **Asked:** Brent (Dec 31): "I still feel like these need to go wider somehow ... it's just too narrow. Like, we're kind of wasting space."
+- **Shipped:** 10 px gutters on phones, tighter cards and smaller faces beside the scenes. From 900 px, scenes and small graphics stand two to a row, and the episode numbers' strip runs edge to edge. Styles only (`src/ui/extras.css`); no words or data changed.
+
 ## 2026-12-31 · The rewatch guides get a new look (PR 198)
 - **Asked:** Brent (Dec 30): "Completely audit and overhaul how these pages look. They should be interesting, beautiful, match the website, and have right spacing", then "It still needs maybe more infographic or something. It's just like a wall of text."
 - **Shipped:** every kind of guide page redrawn (DESIGN.md 4.8 has the rules). Episodes told in scenes with faces, small graphics, feuds as stories, a timeline and a card a person before each season, a trip map and a viewers chart on every season that has the facts for them.

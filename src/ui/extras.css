@@ -591,6 +591,14 @@ html:has(.rwj){scroll-padding-top:calc(var(--barH,96px) + 68px)}
 .md .ln{fill:none;stroke:var(--mc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .m-fight{--mc:var(--accent)}.m-peace{--mc:#ff6fae}.m-tears,.m-cold{--mc:#2f9be0}.m-crown{--mc:#d99a00}
 .rwe .bs p{font-size:16px;line-height:1.4}.rwe .bs{margin-bottom:var(--gap2)}
+/* The whole width is used. A phone: smaller gutters, and smaller faces beside the scenes. A wide screen: scenes two to a row,
+   then the graphic, the game, the outfit and the fact two to a row (one left over takes the whole row). */
+@media (max-width:599.98px){.rwpg{--gl:max(10px,env(safe-area-inset-left));--gr:max(10px,env(safe-area-inset-right));--pad:16px;--ins:calc(var(--pad) + 1px)}
+.bs li{grid-template-columns:56px minmax(0,1fr);gap:10px}.fs{width:56px}.fs.two .av{width:30px;height:30px;font-size:15px}.fs.two .av+.av{margin-left:-11px}}
+@media (max-width:359.98px){.rwct{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px){.rwe .bs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.rwe .x{display:flex;flex-wrap:wrap;column-gap:var(--gap2)}.rwe .x>*{flex:1 0 100%;min-width:0}.rwe .x>:is(.ar,.gm,.lk,.fa){flex:1 1 calc(50% - var(--gap2))}
+.rwj{box-shadow:0 0 0 100vmax var(--top);clip-path:inset(0 -100vmax)}}
 /* one small graphic an episode, each kind with a colour of its own */
 .ar{--a:var(--h6);padding:var(--pad2);border-radius:var(--r2);background:color-mix(in srgb,var(--a) 17%,transparent)}.ar h4{font-size:17px;line-height:1.25;letter-spacing:-.02em}
 .rwe .ar p{font-size:15px;line-height:1.45}.rwe .ar>*+p{margin-top:8px}
