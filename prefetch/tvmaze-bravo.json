@@ -3,9 +3,8 @@
  "license": "CC BY-SA 4.0 (https://www.tvmaze.com/api#licensing)",
  "attribution": "Data from TVmaze (https://www.tvmaze.com)",
  "use": "cross-check only; a TV listing, not Bravo's word",
- "read_at": "2026-12-30T17:55:41+00:00",
+ "read_at": "2026-12-31T11:15:19+00:00",
  "days": [
-  "2026-12-30",
   "2026-12-31",
   "2027-01-01",
   "2027-01-02",
@@ -20,40 +19,11 @@
   "2027-01-11",
   "2027-01-12",
   "2027-01-13",
-  "2027-01-14"
+  "2027-01-14",
+  "2027-01-15"
  ],
  "days_ok": 16,
  "rows": [
-  {
-   "date": "2026-12-30",
-   "time": "20:00",
-   "runtime": 60,
-   "show": "The Real Housewives of Salt Lake City",
-   "season": 7,
-   "episode": 16,
-   "title": "750",
-   "url": "https://www.tvmaze.com/episodes/3875722/the-real-housewives-of-salt-lake-city-7x16-750"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "21:00",
-   "runtime": 60,
-   "show": "Wife Swap: The Real Housewives Edition",
-   "season": 2,
-   "episode": 1,
-   "title": "Nine Kids and a Baby Gorgeous",
-   "url": "https://www.tvmaze.com/episodes/3825305/wife-swap-the-real-housewives-edition-2x01-nine-kids-and-a-baby-gorgeous"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "22:00",
-   "runtime": 60,
-   "show": "Wife Swap: The Real Housewives Edition",
-   "season": 2,
-   "episode": 2,
-   "title": "Mommy Cheerest",
-   "url": "https://www.tvmaze.com/episodes/3825306/wife-swap-the-real-housewives-edition-2x02-mommy-cheerest"
-  },
   {
    "date": "2027-01-03",
    "time": "20:00",
