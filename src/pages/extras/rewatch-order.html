@@ -2,21 +2,21 @@
      follow, a year to start from and a card per year. /assets/rewatch.js fills Up next from the ticks every guide
      keeps, with /extras/data/rewatch-order.json. Built by airOrder() in src/build/extras.js. -->
 {{head}}
-<body class="lit rw" data-order="hub">
+<body class="lit rw rwpg" style="{{lit}}" data-order="hub">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{band}}
 {{header}}
 <main id="main">
 <div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/">Rewatch</a><span aria-hidden="true">›</span><span>Air order</span></p>
-<p class="eyebrow">{{cities_n}} casts · {{n}} episodes</p><h1 class="title">Every Housewife, <span class="g">in air order</span></h1><p class="lede">One list from {{since}} to {{last}}, every city mixed together the way it first aired. Tick an episode here and it's ticked in its city's guide too.</p></div>
+<h1 class="title">Every Housewife, in air order</h1><p class="answer"><b>{{n}} episodes from {{cities_n}} casts,</b> from {{since}} to {{last}}, mixed together the way they first aired. A tick here counts in the city's own guide too.</p></div>
 <div class="wrap"><div class="card rwme" id="me" style="{{first_cv}}" data-facts="episode"><div class="rwp"><p class="k" id="meN">0 of {{n}} watched</p><div class="rwbar" aria-hidden="true"><i id="meBar"></i></div></div>
 <p class="k">Up next</p><h2 id="nextT"><a href="{{first_href}}" data-fact="title">{{first_title}}</a></h2><p class="sub" id="nextS">{{first_line}}</p><div class="rwhk" id="nextH"></div>
 <p class="acts" id="nextA"><a class="pk pko" {{first_pk}} data-track="peacock">{{play}}Watch on Peacock ↗</a><button class="btn" type="button" id="nextDone" hidden>Mark watched</button><a class="txt" id="nextY" hidden>See it in the list</a></p></div></div>
-<div class="wrap"><div class="tiles">{{tiles}}</div></div>
 <section class="band" id="opts" aria-labelledby="h-pick" hidden><div class="wrap"><h2 class="sec" id="h-pick">Your list</h2><p class="sub">Tap a city to leave it out, or skip ahead to a later year. Up next follows your picks.</p>
 <div class="card rwop"><div class="chips" id="cities" role="group" aria-label="Cities in your list">{{cities}}</div><label class="rwq">Start from<select class="inp" id="from">{{from}}</select></label></div></div></section>
-<section class="band" aria-labelledby="h-years"><div class="wrap"><h2 class="sec" id="h-years">Year by year</h2>
-<ul class="rwsg">{{years}}</ul>
+<section class="band" aria-labelledby="h-years"><div class="wrap"><h2 class="sec" id="h-years">Year by year</h2><p class="sub">{{busy}}</p>
+<ul class="rwsn">{{years}}</ul>
 <p class="acts"><a class="btn" href="/extras/rewatch/">One city at a time instead</a></p>
 <p class="cred">Titles and dates from <a href="https://www.tvmaze.com/">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Two episodes on one night go in the order their shows began. Your ticks stay on this device and are the same ones each city's guide uses.</p></div></section>
 </main>

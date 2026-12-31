@@ -343,7 +343,7 @@ def validate(data_dir=None):
     # once, in order; every episode, place and person it names exists; a place is a town or a public venue (never a
     # home); a corrected air date says why and where from; a link names the outlet it goes to.
     sys.path.insert(0, os.path.join(common.ROOT, "src", "build"))
-    from extras import OUTLETS   # the outlets a recap or a fun fact may link to (src/build/extras.py)
+    from extras import OUTLETS, outlet_of   # the outlets a recap or a fun fact may link to (src/build/extras.py)
     for rrel in sorted(r for r in docs if r.startswith("editorial/rewatch-")):
         rdoc = docs[rrel]
         fk = rdoc["franchise"]
@@ -363,7 +363,7 @@ def validate(data_dir=None):
         if sum(1 for p in rdoc["places"] if p.get("home")) != 1:
             errs.append(f"{rrel}: exactly one place is home (the globe's home pin)")
         for pl in rdoc["places"]:
-            if pl.get("src") and OUTLETS.get(pl["src"]["url"].split("/")[2]) != pl["src"]["by"]:
+            if pl.get("src") and outlet_of(pl["src"]["url"]) != pl["src"]["by"]:
                 errs.append(f"{rrel}: place {pl['key']}: its source says {pl['src']['by']}, but its link goes to {pl['src']['url'].split('/')[2]}")
             if RESIDENCE.search(re.sub(r"^House of ", "", pl["name"])):   # "House of Blues" is a venue
                 errs.append(f"{rrel}: place {pl['key']}: {pl['name']!r} looks like a private home")
@@ -424,16 +424,19 @@ def validate(data_dir=None):
             b, r = s.get("before") or {}, s.get("reunion") or {}
             for g in b.get("who", []) + s.get("money", []) + b.get("between", []) + b.get("then", []) + b.get("after", []) + r.get("since", []) + ([r["taped"]] if r.get("taped") else []):
                 bravo(f"Season {s['season']}", g["url"])
-                if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
+                if outlet_of(g["url"]) != g["by"]:
                     errs.append(f"{rrel}: Season {s['season']}: {g['text'][:40]!r} says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
             # These four set the hand-written sections beside TVmaze's list: warnings here, so a change at TVmaze never stops the
             # weekly refresh, and failures on the data we ship (tests/test_rewatch_live.py).
             if r and not any(e["type"] == "reunion" for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
                 warns.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
             n = sum(1 for e in episodes.values() if e["franchise"] == fk and e["type"] in ("episode", "reunion") and int(e["id"][-5:-3]) == s["season"])
-            for a in s.get("arcs", []):
-                if len(a["v"]) != n:
-                    warns.append(f"{rrel}: Season {s['season']}: {a['who']} has {len(a['v'])} episodes in its chart, and the season has {n}")
+            for f in s.get("feuds", []):
+                es = [x["e"] for x in f["beats"]]
+                if es != sorted(set(es)) or f["turn"] not in es:
+                    errs.append(f"{rrel}: Season {s['season']}: {f['title']!r}: its moments go in order, one per episode, and the turn is one of them")
+                if es[-1] > n:
+                    warns.append(f"{rrel}: Season {s['season']}: {f['title']!r} has a moment in episode {es[-1]}, and the season has {n}")
             for m in s.get("money", []):
                 if m["ep"] > n:
                     warns.append(f"{rrel}: Season {s['season']}: {m['text']!r} is from episode {m['ep']}, and the season has {n}")
@@ -443,14 +446,14 @@ def validate(data_dir=None):
         # A sold home names its area and its news story: never an address, never a listing site.
         for h in rdoc.get("homes", []):
             bravo(h["name"], h["url"])
-            if OUTLETS.get(h["url"].split("/")[2]) != h["by"]:
+            if outlet_of(h["url"]) != h["by"]:
                 errs.append(f"{rrel}: {h['name']}'s sold home says it is from {h['by']}, but its link goes to {h['url'].split('/')[2]}")
             if re.search(r"\d", h["place"]) or re.search(r"\b\d+ [A-Z]\w+( \w+)? (St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Way|Blvd|Ct|Pl)\b", h["text"]) or re.search(r"zillow|redfin|trulia|/www\.realtor\.com", h["url"]):
                 errs.append(f"{rrel}: {h['name']}'s sold home gives an address or a listing site; name the area and link a news story")
         # A tagline we checked says what we found, where, and names the outlet: all three or none.
         for s in rdoc["seasons"]:
             for t in s.get("taglines", []):
-                if len(t) not in (2, 5) or (len(t) == 5 and OUTLETS.get(t[3].split("/")[2]) != t[4]):
+                if len(t) not in (2, 5) or (len(t) == 5 and outlet_of(t[3]) != t[4]):
                     errs.append(f"{rrel}: Season {s['season']} tagline, {t[0]}: a check is [text, link, outlet], and the outlet must match the link")
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
@@ -458,14 +461,22 @@ def validate(data_dir=None):
             if e.get("more") and not f:
                 errs.append(f"{rrel}: {e['id']}: its first fun fact goes in fact, the others in more")
             for g in e.get("more", []) + e.get("said", []) + e.get("wore", []):
-                if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
+                if outlet_of(g["url"]) != g["by"]:
                     errs.append(f"{rrel}: {e['id']}: a fact says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
-            if f and OUTLETS.get(f["url"].split("/")[2]) != f["by"]:
+            if f and outlet_of(f["url"]) != f["by"]:
                 errs.append(f"{rrel}: {e['id']}: the fact says it is from {f['by']}, but its link goes to {f['url'].split('/')[2]}")
-            if e.get("recap") and e["recap"].split("/")[2] not in OUTLETS:
+            if e.get("recap") and not outlet_of(e["recap"]):
                 errs.append(f"{rrel}: {e['id']}: the recap goes to {e['recap'].split('/')[2]}, which is not in OUTLETS (src/build/extras.py)")
             if f and e.get("recap") == f["url"]:
                 errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
+            a = e.get("art")
+            if a:
+                need = {"chat": ["title", "lines"], "quote": ["who", "text"], "price": ["big", "text"], "trip": ["place", "text"], "count": ["n", "on", "title", "text"], "num": ["big", "unit", "title", "text"], "temp": ["f", "title", "text"]}[a["kind"]]
+                if any(k not in a for k in need) or outlet_of(a["url"]) != a["by"] or a.get("on", 0) > a.get("n", 0) or ("place" in a and a["place"] not in {p["key"] for p in rdoc["places"]}):
+                    errs.append(f"{rrel}: {e['id']}: its graphic needs {', '.join(need)}, a place that is in the guide, and the outlet its link goes to")
+            g = e.get("game")
+            if g and (isinstance(g["after"], list) and len(g["after"]) != len(g["a"]) if g["kind"] == "side" else not isinstance(g["after"], str) or not 0 <= g.get("c", -1) < len(g["a"])):
+                errs.append(f"{rrel}: {e['id']}: its game needs a right answer and one line after it, or, for whose side, a line for every answer")
             t = e["trivia"]
             if not 0 <= t["c"] < len(t["a"]) or len(set(t["a"])) != len(t["a"]):
                 errs.append(f"{rrel}: {e['id']}: the trivia's right answer must be one of its answers, each listed once")

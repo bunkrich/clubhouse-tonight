@@ -38,7 +38,7 @@ function head(p) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 ${p.robots ? `<meta name="robots" content="${p.robots}">\n` : ""}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f1ecff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${p.topl || "#f1ecff"}" media="(prefers-color-scheme: light)"><meta name="theme-color" content="${p.topd || "#08051c"}" media="(prefers-color-scheme: dark)">
 <title>${esc(p.title)}</title>
 `;
   const share = p.robots ? `<link rel="icon" href="/icon.svg" type="image/svg+xml">

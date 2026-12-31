@@ -184,7 +184,7 @@
        "between": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 4,
+        "maxItems": 7,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -215,6 +215,12 @@
             "conflict",
             "unconfirmed"
            ]
+          },
+          "when": {
+           "type": "string",
+           "minLength": 3,
+           "maxLength": 18,
+           "description": "When it happened, for the timeline. Left out, the timeline uses the month of the story it links to."
           }
          }
         }
@@ -253,6 +259,12 @@
             "conflict",
             "unconfirmed"
            ]
+          },
+          "when": {
+           "type": "string",
+           "minLength": 3,
+           "maxLength": 18,
+           "description": "When it happened, for the timeline. Left out, the timeline uses the month of the story it links to."
           }
          }
         }
@@ -265,7 +277,7 @@
        "after": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 3,
+        "maxItems": 5,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -303,7 +315,7 @@
        "who": {
         "description": "Where each Housewife was as the season began, one line each.",
         "type": "array",
-        "minItems": 2,
+        "minItems": 1,
         "maxItems": 10,
         "items": {
          "type": "object",
@@ -341,6 +353,49 @@
             "conflict",
             "unconfirmed"
            ]
+          },
+          "hook": {
+           "type": "string",
+           "minLength": 4,
+           "maxLength": 44,
+           "description": "Where she is as the season begins, in a few words. It leads her card."
+          }
+         }
+        }
+       },
+       "web": {
+        "description": "Who is close and who isn't as the season begins, when the last stretch of the friendship web before it doesn't say it well. Left out, that stretch is drawn.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "close",
+         "feud"
+        ],
+        "properties": {
+         "close": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+           }
+          }
+         },
+         "feud": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+           }
           }
          }
         }
@@ -396,7 +451,7 @@
        "since": {
         "type": "array",
         "minItems": 1,
-        "maxItems": 4,
+        "maxItems": 6,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -440,41 +495,36 @@
         "type": "string",
         "minLength": 20,
         "maxLength": 280
-       }
-      }
-     },
-     "arcs": {
-      "description": "Who was falling out with whom, episode by episode: v has one number per episode of the season, 0 quiet, 1 tense, 2 an argument, 3 a blow-up. Our own reading of the episode notes.",
-      "type": "array",
-      "minItems": 2,
-      "maxItems": 8,
-      "items": {
-       "type": "object",
-       "additionalProperties": false,
-       "required": [
-        "who",
-        "v",
-        "text"
-       ],
-       "properties": {
-        "who": {
-         "type": "string",
-         "minLength": 5,
-         "maxLength": 60
-        },
-        "v": {
-         "type": "array",
-         "minItems": 1,
-         "items": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 3
+       },
+       "seats": {
+        "description": "Who sat on which side of Andy at the reunion. The order within a side isn't claimed.",
+        "type": "object",
+        "required": [
+         "sides",
+         "url",
+         "by"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "sides": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 6,
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "url": {
+          "type": "string"
+         },
+         "by": {
+          "type": "string"
          }
-        },
-        "text": {
-         "type": "string",
-         "minLength": 10,
-         "maxLength": 120
         }
        }
       }
@@ -515,6 +565,73 @@
         "by": {
          "type": "string",
          "minLength": 1
+        }
+       }
+      }
+     },
+     "feuds": {
+      "description": "The season's fallings-out, each told as a story: who, a title that is its hook, 2 to 6 moments tied to their episodes, turn (the episode where it changed for good) and how it ended. From our own episode notes; no scores.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "title",
+        "beats",
+        "turn",
+        "end"
+       ],
+       "properties": {
+        "who": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 3,
+         "items": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+         }
+        },
+        "title": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 70
+        },
+        "beats": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 6,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "e",
+           "text"
+          ],
+          "properties": {
+           "e": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "text": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 190
+           }
+          }
+         }
+        },
+        "turn": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "end": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 150
         }
        }
       }
@@ -695,7 +812,7 @@
       "description": "More fun facts, after the first.",
       "type": "array",
       "minItems": 1,
-      "maxItems": 4,
+      "maxItems": 6,
       "items": {
        "type": "object",
        "additionalProperties": false,
@@ -858,7 +975,210 @@
           "conflict",
           "unconfirmed"
          ]
+        },
+        "name": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 44,
+         "description": "The look's name. A look earns its place with a story: shade, a price, a maker or a joke."
         }
+       }
+      }
+     },
+     "game": {
+      "description": "A one-tap game, only on an episode with a good one. said: who said it (a real quote). real: real or made up. side: whose side you are on, which has no right answer and one line per answer in after. lead sets a quote up. It sits above the drama, so it can't be answered from it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "q",
+       "a",
+       "after"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "said",
+         "real",
+         "side"
+        ]
+       },
+       "lead": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 120
+       },
+       "q": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 130
+       },
+       "a": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 30
+        }
+       },
+       "c": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "after": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 170
+         },
+         {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+           "type": "string",
+           "minLength": 5,
+           "maxLength": 170
+          }
+         }
+        ]
+       }
+      }
+     },
+     "beats": {
+      "description": "The episode in 3 to 5 short moments, each with who is in it and its mood, drawn with their faces. It replaces the paragraphs; the full story (drama) sits behind one tap.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "mood",
+        "text"
+       ],
+       "properties": {
+        "who": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 2,
+         "items": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+         }
+        },
+        "mood": {
+         "enum": [
+          "fight",
+          "peace",
+          "tears",
+          "talk",
+          "cold",
+          "laugh",
+          "crown"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "minLength": 15,
+         "maxLength": 125
+        }
+       }
+      }
+     },
+     "art": {
+      "description": "One small graphic, a different kind from its neighbours: chat (real messages), quote (a real quote, big), price (a price tag), trip (home to a place, with the miles worked out), count (n dots, on of them lit), num (one big number and its unit) or temp (a thermometer, in Fahrenheit). Always sourced.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "url",
+       "by"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "chat",
+         "quote",
+         "price",
+         "trip",
+         "count",
+         "num",
+         "temp"
+        ]
+       },
+       "title": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 60
+       },
+       "text": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 170
+       },
+       "who": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 30
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "big": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+       },
+       "place": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 200
+       },
+       "on": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+       },
+       "f": {
+        "type": "integer",
+        "minimum": -40,
+        "maximum": 130
+       },
+       "lines": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 5,
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 110
+         }
+        }
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+       },
+       "by": {
+        "type": "string",
+        "minLength": 1
        }
       }
      }
@@ -1253,6 +1573,15 @@
         }
        }
       }
+     }
+    },
+    "hue": {
+     "description": "A colour picked by hand for somebody, 0 to 9 (--h0 to --h9 in src/ui/extras.css). Everyone else gets one worked out.",
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
      }
     }
    }

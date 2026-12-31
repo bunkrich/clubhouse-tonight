@@ -66,6 +66,12 @@
       "by": "Wikipedia"
      },
      {
+      "text": "TheWrap pointed out that it had the most diverse cast of any Housewives show so far. It's in Utah.",
+      "url": "https://www.thewrap.com/real-housewives-of-salt-lake-city-diversity/",
+      "by": "TheWrap",
+      "when": "September 2020"
+     },
+     {
       "text": "Mary married her step-grandfather, and it was the first thing that anybody knew about the show. She's been with him for more than 20 years.",
       "url": "https://www.realitytea.com/2020/11/09/real-housewives-of-salt-lake-city-lisa-mary-grandpa/",
       "by": "Reality Tea"
@@ -89,6 +95,55 @@
       "text": "Jen was arrested on March 30, 2021, a month after the reunion ended.",
       "url": "https://www.realitytea.com/2021/03/31/jen-shah-tip/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Bravo picked up a second season that February. With viewers under 55, it was their biggest new show in almost five years.",
+      "url": "https://deadline.com/2021/02/the-real-housewives-of-salt-lake-city-renewed-season-2-bravo-1234688302/",
+      "by": "Deadline"
+     }
+    ],
+    "who": [
+     {
+      "name": "Mary Cosby",
+      "hook": "She married her step-grandfather",
+      "text": "It was the way to take over the family's church.",
+      "url": "https://www.realitytea.com/2020/11/12/real-housewives-of-salt-lake-city-series-premiere-recap-this-is-the-place/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Divorced, and making up for lost time",
+      "text": "She was married for 11 years. She'd like to do everything that she missed at college.",
+      "url": "https://www.realitytea.com/2020/11/27/real-housewives-of-salt-lake-city-recap-meredith-middle/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "Separated, it turns out",
+      "text": "She and Seth have been living apart.",
+      "url": "https://www.realitytea.com/2020/11/19/real-housewives-of-salt-lake-city-recap-apres-swingers/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "The one who was thrown out",
+      "text": "She was excommunicated from the church.",
+      "url": "https://www.realitytea.com/2020/11/12/real-housewives-of-salt-lake-city-series-premiere-recap-this-is-the-place/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jen Shah",
+      "hook": "Bravo's first Polynesian Housewife",
+      "text": "Her husband coaches football at the University of Utah. She's giving Meredith a birthday party.",
+      "url": "https://www.realitytea.com/2020/11/12/real-housewives-of-salt-lake-city-series-premiere-recap-this-is-the-place/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Lisa Barlow",
+      "hook": "A tequila company and a reputation",
+      "text": "She'd like to keep her business well away from other people's parties.",
+      "url": "https://www.realitytea.com/2020/11/19/real-housewives-of-salt-lake-city-recap-apres-swingers/",
+      "by": "Reality Tea"
      }
     ]
    },
@@ -106,8 +161,109 @@
      }
     ],
     "walk": "Jen shouted at nearly everybody, and then went around Beauty Lab trying to say sorry. She'd passed on rumors about Meredith's marriage. Mary and Jen still haven't settled what was said about a hospital. And Whitney has told Lisa and Meredith something that they didn't know about.",
-    "look": "Mary, who hasn't been in a room with all of them for a while."
-   }
+    "look": "Mary, who hasn't been in a room with all of them for a while.",
+    "taped": {
+     "text": "The reunion was filmed in New York in the first full week of January 2021. The reports don't agree if it was the 7th or the 8th.",
+     "url": "https://www.irealhousewives.com/2021/01/the-real-housewives-of-salt-lake-city.html",
+     "by": "I Real Housewives"
+    }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Jen",
+      "Mary"
+     ],
+     "title": "It began with a smell",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Mary once complained that somebody \"smelled like hospital.\" Jen had been with her aunt, who'd lost both legs. Jen brings it up at a birthday party."
+      },
+      {
+       "e": 4,
+       "text": "Jen thinks that Meredith's picking Mary over her. She shouts it across the 1920s party, and brings up who Mary married."
+      },
+      {
+       "e": 5,
+       "text": "At Mary's Met Gala lunch, Jen tells her that what she said was racist. There are presents at every seat."
+      },
+      {
+       "e": 6,
+       "text": "At Sundance Jen blames the drinks, Mary lets it go, and they call it a truce."
+      },
+      {
+       "e": 9,
+       "text": "Mary isn't invited to the surprise party. It goes wrong because of something that she'd said, all the same."
+      },
+      {
+       "e": 15,
+       "text": "At the reunion Jen says that she hadn't even been to a hospital that day."
+      }
+     ],
+     "turn": 9,
+     "end": "The hospital's settled. The two of them aren't friends."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "title": "Whose marriage is it, anyway?",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Jen does high kicks on Meredith's sofa in front of the kids. Brooks doesn't want her back, so Meredith cancels the sleepover."
+      },
+      {
+       "e": 8,
+       "text": "Jen has been showing people photos of Meredith with somebody else. In the hot tub, she asks about the separation."
+      },
+      {
+       "e": 12,
+       "text": "In Las Vegas Meredith asks her straight out about the rumors. Jen denies it. Heather and Whitney were both there."
+      },
+      {
+       "e": 13,
+       "text": "Jen says sorry at Heather's opening. Meredith stays cold."
+      },
+      {
+       "e": 14,
+       "text": "They go over the night with Brooks at the reunion, and remember it very differently."
+      }
+     ],
+     "turn": 12,
+     "end": "Nothing's fixed. Next season it's about Brooks."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Whitney",
+      "Heather"
+     ],
+     "title": "Did they know each other at college?",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Heather remembers Lisa from college, and hears that Lisa's been talking about her."
+      },
+      {
+       "e": 2,
+       "text": "Whitney says that Lisa looks down on her. Lisa says that she doesn't think about her enough to do that. Then she asks for a clean slate."
+      },
+      {
+       "e": 11,
+       "text": "Whitney asks Lisa to Las Vegas, and says sorry next to a Ferrari. It works."
+      },
+      {
+       "e": 15,
+       "text": "At the reunion Heather tells Lisa that she's in \"last place.\" In life."
+      }
+     ],
+     "turn": 2,
+     "end": "The cousins are on one side and Lisa's on the other. Keep an eye on that."
+    }
+   ]
   },
   {
    "season": 2,
@@ -199,6 +355,50 @@
       "url": "https://www.realitytea.com/2022/07/14/jen-shah-still-filming-after-guilty/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Jen Shah",
+      "hook": "Saying that she didn't do it",
+      "text": "Jen pleaded not guilty to both charges.",
+      "url": "https://www.bbc.com/news/newsbeat-56588276",
+      "by": "BBC"
+     },
+     {
+      "name": "Mary Cosby",
+      "hook": "Facing a charge of her own",
+      "text": "Mary was charged that May over a runaway teenager. The case was dropped in September 2022, for lack of evidence.",
+      "url": "https://www.ksl.com/article/50475336/mary-martha-crosby-criminal-charges-dropped-against-real-housewives-of-salt-lake-city-star",
+      "by": "KSL"
+     },
+     {
+      "name": "Lisa Barlow",
+      "hook": "Stuck between two friends",
+      "text": "Jen and Meredith aren't speaking. She'd like to be the one who fixes it.",
+      "url": "https://www.realitytea.com/2021/09/20/real-housewives-of-salt-lake-city-season-2-episode-2-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Giving Jen another chance",
+      "text": "Whitney tells her to be careful.",
+      "url": "https://www.realitytea.com/2021/09/20/real-housewives-of-salt-lake-city-season-2-episode-2-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "A new house in Park City",
+      "text": "She's lost her father, and tells them so in tears.",
+      "url": "https://www.realitytea.com/2021/09/13/real-housewives-of-salt-lake-city-season-2-premiere-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "Her skincare has a new name",
+      "text": "It used to be Iris + Beau. Now it's Wild Rose Beauty, and she has very big plans for it.",
+      "url": "https://www.realitytea.com/2021/09/20/real-housewives-of-salt-lake-city-season-2-episode-2-recap/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -221,7 +421,110 @@
     ],
     "walk": "Jen was arrested, and got them all to a Cinco de Mayo party anyway. Lisa walked off with her microphone on and said what she thought of Meredith. Mary's church has been talked about all season. Everybody wants one date from Meredith.",
     "look": "Lisa and Meredith, now that Meredith has heard it."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "title": "From mean posts to a private investigator",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Meredith finds more ugly posts about Brooks. Jen has liked them."
+      },
+      {
+       "e": 3,
+       "text": "They have it out on a frozen lake. Somebody else runs her account, says Jen. That isn't what she'd told Lisa."
+      },
+      {
+       "e": 5,
+       "text": "Jen says sorry to Brooks himself, a year late."
+      },
+      {
+       "e": 14,
+       "text": "They're in one room for the first time since Jen's arrest. Meredith walks out, but not because of Jen."
+      },
+      {
+       "e": 16,
+       "text": "It comes out that Meredith had hired a private investigator."
+      },
+      {
+       "e": 17,
+       "text": "On the bus to Zion everybody would like to know what he found, and when."
+      }
+     ],
+     "turn": 16,
+     "end": "By the reunion there's a trial coming, and the posts look small."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "title": "The best friends, and one microphone",
+     "beats": [
+      {
+       "e": 13,
+       "text": "Home from Vail, Lisa isn't sure that Meredith's on her side."
+      },
+      {
+       "e": 14,
+       "text": "Meredith walks out of Jennie's lunch with Mary. Lisa runs after her and begs her to stay."
+      },
+      {
+       "e": 19,
+       "text": "Meredith stands up for Mary one more time. Lisa goes to her room and says what she thinks of Meredith. She's still wearing her microphone."
+      },
+      {
+       "e": 20,
+       "text": "Meredith invites Whitney and Heather over, and between them they decide that it's all Lisa's fault."
+      },
+      {
+       "e": 23,
+       "text": "At the reunion Lisa tries for a quiet word at the break. She ends up crying in her trailer."
+      }
+     ],
+     "turn": 19,
+     "end": "Lisa's husband hopes that they'll make up. It's going to take a while."
+    },
+    {
+     "who": [
+      "Jennie",
+      "Mary"
+     ],
+     "title": "The new girl doesn't let things go",
+     "beats": [
+      {
+       "e": 7,
+       "text": "They go snow tubing, and it ends in a fight. Jennie's been here for seven episodes."
+      },
+      {
+       "e": 14,
+       "text": "At her own lunch Jennie shouts at Mary for pretending that she never said anything about Jen."
+      },
+      {
+       "e": 15,
+       "text": "Jennie tells Mary why what she said about her eyes hurt. \"Really?\" says Mary. \"I love slanted eyes.\""
+      },
+      {
+       "e": 16,
+       "text": "Mary can't see why Jennie minds about the shoes, either. They'd been given to Mary first."
+      },
+      {
+       "e": 19,
+       "text": "They start again at the Cinco de Mayo party. It lasts for part of a party."
+      },
+      {
+       "e": 21,
+       "text": "At Lisa's '80s night Jennie tells Mary that she's being dismissed."
+      }
+     ],
+     "turn": 14,
+     "end": "Mary doesn't come to the reunion, so that's that."
+    }
+   ]
   },
   {
    "season": 3,
@@ -275,6 +578,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "Heather had a book on the way about growing up in the church and leaving it. She'd called it Bad Mormon.",
+      "url": "https://heavy.com/entertainment/real-housewives/heather-gay-memoir-rhoslc/",
+      "by": "Heavy",
+      "when": "2022"
+     },
+     {
       "text": "Jen pleaded guilty to fraud in July 2022. She'd told them for more than a year that she didn't do it, and she went on filming afterward.",
       "url": "https://www.realitytea.com/2022/07/14/jen-shah-still-filming-after-guilty/",
       "by": "Reality Tea"
@@ -297,12 +606,35 @@
       "url": "https://www.realitytea.com/2023/01/06/jen-shah-sentenced-to-6-5-years-in-prison-for-fraud/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Heather Gay",
+      "hook": "Opening a second Beauty Lab",
+      "text": "Heather's company, Beauty Lab, opened a second place, in Riverton.",
+      "url": "https://www.sltrib.com/artsliving/2022/09/27/shes-known-real-housewives-slc/",
+      "by": "Salt Lake Tribune"
+     },
+     {
+      "name": "Jen Shah",
+      "hook": "She's pleaded guilty",
+      "text": "She'd said for more than a year that she didn't do it.",
+      "url": "https://www.realitytea.com/2022/07/14/jen-shah-still-filming-after-guilty/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "She'd stood by Jen",
+      "text": "So had Heather. The report was that neither of them knew what was coming.",
+      "url": "https://www.realitytea.com/2022/07/15/jen-shah-heather-meredith-stunned/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
     "since": [
      {
-      "text": "She was sentenced on January 6, 2023. She isn't at the reunion.",
+      "text": "Jen was sentenced on January 6, 2023, three weeks after they filmed the reunion. She wasn't at it.",
       "url": "https://www.realitytea.com/2023/01/06/jen-shah-sentenced-to-6-5-years-in-prison-for-fraud/",
       "by": "Reality Tea"
      },
@@ -310,11 +642,108 @@
       "text": "Meredith said that it wasn't really about the microphone. Her father had died, and she hadn't heard from Lisa.",
       "url": "https://www.realitytea.com/2023/01/26/meredith-marks-says-that-lisa-barlows-hot-mic-moment-isnt-the-real-reason-why-they-still-have-issues/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Jen signed with a talent agency. She'd pleaded guilty four months before, and she still hadn't been sentenced.",
+      "url": "https://deadline.com/2022/11/the-real-housewives-of-salt-lake-city-star-jen-shah-signs-cgem-talent-1235184382/",
+      "by": "Deadline"
      }
     ],
     "walk": "Heather woke up in San Diego with a black eye, and won't say how she got it. Whitney kept asking, and it finished their friendship. Lisa and Meredith had it out dressed for a toga party. Jen ended the season shouting at Heather.",
-    "look": "Heather, whenever anybody says \"eye.\""
-   }
+    "look": "Heather, whenever anybody says \"eye.\"",
+    "taped": {
+     "text": "The reunion was filmed three weeks before Jen was sentenced. She'd been told by her lawyers not to go.",
+     "url": "https://variety.com/2022/tv/news/jen-shah-skips-real-housewives-of-salt-lake-city-reunion-show-taping-1235463494/",
+     "by": "Variety"
+    }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "title": "Bad Weather breaks up",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Whitney's leaving the church for good, and she goes to Heather with it. They're cousins, and they call themselves Bad Weather."
+      },
+      {
+       "e": 3,
+       "text": "In Arizona Whitney tells everybody something painful from her childhood."
+      },
+      {
+       "e": 4,
+       "text": "The two of them have it out. Whitney doesn't feel that she's been heard."
+      },
+      {
+       "e": 7,
+       "text": "They talk about how far apart they are, and end up further."
+      },
+      {
+       "e": 11,
+       "text": "Whitney had said that she needed a break from the friendship. Now everybody knows."
+      },
+      {
+       "e": 13,
+       "text": "Whitney won't stop asking about the black eye. That does it."
+      }
+     ],
+     "turn": 4,
+     "end": "At the reunion Heather says that she's horrified by how it came across. It's a start."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "title": "Everybody's heard the tape",
+     "beats": [
+      {
+       "e": 1,
+       "text": "The whole country has heard what Lisa said into that microphone. Meredith has some rumors of her own."
+      },
+      {
+       "e": 3,
+       "text": "They make peace in Arizona. It doesn't last the afternoon."
+      },
+      {
+       "e": 12,
+       "text": "Lisa finds out that Meredith's been telling people her business makes no money. She asks about it at dinner, in a toga."
+      },
+      {
+       "e": 15,
+       "text": "At the reunion they go through all of it. Meredith calls Jen from the couch to back her up."
+      }
+     ],
+     "turn": 12,
+     "end": "No peace yet. Lisa says that she has a lot of lawyers."
+    },
+    {
+     "who": [
+      "Jen",
+      "Angie K"
+     ],
+     "title": "One beach house, one good bedroom",
+     "beats": [
+      {
+       "e": 9,
+       "text": "Angie K takes the best room in San Diego, and Jen takes it personally. Angie makes an accusation, and the whole boat picks a side."
+      },
+      {
+       "e": 10,
+       "text": "Jen throws a vegetable tray in the ocean. Then she starts on the shoes."
+      },
+      {
+       "e": 15,
+       "text": "At the reunion Angie says that Jen had wanted her in the group, but on a leash."
+      }
+     ],
+     "turn": 9,
+     "end": "Jen isn't there to answer. She's got other things coming."
+    }
+   ]
   },
   {
    "season": 4,
@@ -367,18 +796,30 @@
     "left": "Season 3 ended with Jen on her way to prison, and Heather keeping something to herself. Heather and Whitney's friendship was nearly finished. Lisa and Meredith weren't much better.",
     "between": [
      {
+      "text": "Whitney had a jewelry line on the way, Prism. She did a whole episode of her podcast on whether jewelry can be spiritual.",
+      "url": "https://podcasts.apple.com/us/podcast/can-jewelry-be-spiritual/id1645930918?i=1000596243112",
+      "by": "Apple Podcasts",
+      "when": "January 2023"
+     },
+     {
       "text": "Mary said yes to coming back as a friend of the show. It had been a year since she'd skipped the reunion.",
       "url": "https://www.realitytea.com/2023/02/02/mary-m-cosby-is-returning-to-real-housewives-of-salt-lake-city-as-a-friend-for-season-4/",
       "by": "Reality Tea"
      },
      {
-      "text": "Angie Harrington left, to look after her son.",
-      "url": "https://www.realitytea.com/2023/05/10/angie-harrington-leaving-real-housewives-of-salt-lake-city-rhoslc/",
-      "by": "Reality Tea"
+      "text": "Jen went to prison in Texas that February. It's the first season without her.",
+      "url": "https://www.nbcnews.com/news/us-news/real-housewives-salt-lake-city-jen-shah-prison-rcna71168",
+      "by": "NBC News",
+      "when": "February 2023"
      },
      {
       "text": "The word that spring was that Lisa and Whitney's friendship wasn't going to get through it.",
       "url": "https://www.realitytea.com/2023/05/08/whitney-rose-lisa-barlow-feud-real-housewives-salt-lake-city-season-4-rhoslc/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Angie Harrington left, to look after her son.",
+      "url": "https://www.realitytea.com/2023/05/10/angie-harrington-leaving-real-housewives-of-salt-lake-city-rhoslc/",
       "by": "Reality Tea"
      }
     ],
@@ -394,6 +835,50 @@
      {
       "text": "Monica left after one season.",
       "url": "https://www.realitytea.com/2024/01/24/monica-garcia-leaves-real-housewives-of-salt-lake-city/",
+      "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Whitney Rose",
+      "hook": "Followed by Heather again",
+      "text": "Whitney noticed that Heather had followed her again on Instagram. It was the day after Jen was sentenced.",
+      "url": "https://realityblurb.com/2023/01/09/rhoslcs-whitney-rose-reveals-heather-gay-has-conveniently-refollowed-her-on-instagram-one-day-after-her-ride-or-die-jen-shah-is-sentenced-to-prison/",
+      "by": "Reality Blurb"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "A best-selling author",
+      "text": "Bad Mormon came out, and it went onto The New York Times best seller list.",
+      "url": "https://www.nytimes.com/books/best-sellers/2023/02/26/hardcover-nonfiction/",
+      "by": "New York Times"
+     },
+     {
+      "name": "Angie Katsanevas",
+      "hook": "Owns the salons, with her husband",
+      "text": "Angie and Shawn started Lunatic Fringe in 1999, in 700 square feet in Salt Lake City. It's a chain of salons now.",
+      "url": "https://lunaticfringesalon.com/history/",
+      "by": "Lunatic Fringe"
+     },
+     {
+      "name": "Lisa Barlow",
+      "hook": "She's met Monica before",
+      "text": "Monica worked for Jen, and she'd sometimes answer the phone.",
+      "url": "https://www.realitytea.com/2023/09/06/real-housewives-of-salt-lake-city-season-4-episode-1-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "Going over the new stock",
+      "text": "She's back at the shop in Park City.",
+      "url": "https://www.realitytea.com/2023/09/06/real-housewives-of-salt-lake-city-season-4-episode-1-recap/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Monica Garcia",
+      "hook": "Divorcing the same man again",
+      "text": "They split up, got married again, and now they're splitting up again.",
+      "url": "https://www.realitytea.com/2023/09/06/real-housewives-of-salt-lake-city-season-4-episode-1-recap/",
       "by": "Reality Tea"
      }
     ]
@@ -414,11 +899,136 @@
       "text": "Whitney said that it was \"one of the hardest reunions we've had so far.\"",
       "url": "https://www.realitytea.com/2024/01/05/rhoslc-season-4-cast-tease-hardest-reunion-yet-monica-garcia-gonna-be-on-fire/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Angie answered the talk about her and a Greek mafia. She'd been a full Housewife for three months.",
+      "url": "https://realityblurb.com/2023/12/07/rhoslcs-angie-katsanevas-reacts-to-monica-garcias-greek-mafia-rumor-shades-merediths-multiple-personalities-and-reveals-lesson-learned/",
+      "by": "Reality Blurb"
      }
     ],
     "walk": "On the last night in Bermuda Heather told them that Monica had been part of Reality Von Tease, the account that had been picking on them all for years. In the same speech she said that it was Jen who gave her the black eye. There's a rumor about Angie's husband, and Angie thinks that it came from Meredith.",
-    "look": "Monica, on her own on that side."
-   }
+    "look": "Monica, on her own on that side.",
+    "seats": {
+     "sides": [
+      [
+       "Monica",
+       "Meredith",
+       "Whitney"
+      ],
+      [
+       "Heather",
+       "Lisa",
+       "Angie K",
+       "Mary"
+      ]
+     ],
+     "url": "https://www.yahoo.com/entertainment/real-housewives-salt-lake-city-203033228.html",
+     "by": "Yahoo"
+    }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "title": "Who started the rumor?",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Meredith leaves Angie out of Palm Springs. Whitney brings her anyway."
+      },
+      {
+       "e": 5,
+       "text": "Whitney tells Angie that there's a rumor about her marriage, and that Meredith's behind it. Angie goes to find her."
+      },
+      {
+       "e": 7,
+       "text": "It's Greek Easter at Angie's. Meredith isn't asked."
+      },
+      {
+       "e": 13,
+       "text": "In Bermuda they clink glasses. For once it isn't them."
+      },
+      {
+       "e": 14,
+       "text": "There's a new rumor about Angie, and everybody looks at Meredith."
+      },
+      {
+       "e": 16,
+       "text": "Heather finds out something about Monica, and now nobody's sure who said what."
+      }
+     ],
+     "turn": 16,
+     "end": "Meredith says that it wasn't her. Angie's husband comes round to that a year later."
+    },
+    {
+     "who": [
+      "Monica",
+      "Lisa"
+     ],
+     "title": "All about a ring",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Lisa loses a $60,000 ring in an airport bathroom. Monica doesn't think that it's the end of the world."
+      },
+      {
+       "e": 4,
+       "text": "They sort it out in full drag."
+      },
+      {
+       "e": 5,
+       "text": "Lisa has it out with her again, at Lisa's own event."
+      },
+      {
+       "e": 9,
+       "text": "They fight all the way through Whitney's sound bath, with Angie in the middle."
+      },
+      {
+       "e": 11,
+       "text": "Heather suggests Bermuda for Monica's birthday. Lisa doesn't want to go."
+      },
+      {
+       "e": 17,
+       "text": "At the reunion Andy asks Monica why the ring bothered her so much."
+      }
+     ],
+     "turn": 4,
+     "end": "It stops mattering on the last night in Bermuda."
+    },
+    {
+     "who": [
+      "Heather",
+      "Monica"
+     ],
+     "title": "Receipts, proof, timeline, screenshots",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Monica tells Heather a secret. They're getting on fine."
+      },
+      {
+       "e": 11,
+       "text": "It's Heather who wants to take Monica to Bermuda."
+      },
+      {
+       "e": 14,
+       "text": "At the birthday party Monica asks Heather some questions that she doesn't care for."
+      },
+      {
+       "e": 16,
+       "text": "Heather gets a phone call. Monica was part of the account that's been trolling them since 2020, and Heather tells the whole table."
+      },
+      {
+       "e": 19,
+       "text": "At the reunion Monica says why she did it. She's brought a scrapbook."
+      }
+     ],
+     "turn": 16,
+     "end": "Monica left after one season."
+    }
+   ]
   },
   {
    "season": 5,
@@ -480,13 +1090,13 @@
       "by": "Reality Tea"
      },
      {
-      "text": "Monica said later that they'd tried to bring her back, and that the others wouldn't film with her.",
-      "url": "https://www.realitytea.com/2024/08/05/monica-garcia-claims-rhoslc-production-tried-bring-her-back-season-5/",
+      "text": "Lisa was being sued by a man who said that he'd lent her more than $400,000.",
+      "url": "https://www.realitytea.com/2024/06/21/monica-garcia-on-lisa-barlow-lawsuit/",
       "by": "Reality Tea"
      },
      {
-      "text": "Lisa was being sued by a man who said that he'd lent her more than $400,000.",
-      "url": "https://www.realitytea.com/2024/06/21/monica-garcia-on-lisa-barlow-lawsuit/",
+      "text": "Monica said later that they'd tried to bring her back, and that the others wouldn't film with her.",
+      "url": "https://www.realitytea.com/2024/08/05/monica-garcia-claims-rhoslc-production-tried-bring-her-back-season-5/",
       "by": "Reality Tea"
      }
     ],
@@ -502,6 +1112,57 @@
      {
       "text": "Meredith came back for Season 6, or so the report went that February. People had been saying that she was done.",
       "url": "https://www.realitytea.com/2025/02/12/report-meredith-marks-will-return-rhoslc-season-6/",
+      "by": "Reality Tea"
+     }
+    ],
+    "who": [
+     {
+      "name": "Bronwyn Newport",
+      "hook": "New, and a friend of Lisa's",
+      "text": "Bravo introduced Bronwyn as a fashion blogger who'd put money into Broadway shows. She came in as a friend of Lisa's.",
+      "url": "https://deadline.com/gallery/the-real-housewives-of-salt-lake-city-season-5-cast-photos-trailer-premiere-date-bravo/",
+      "by": "Deadline"
+     },
+     {
+      "name": "Lisa Barlow",
+      "hook": "Jack's away on his mission",
+      "text": "He's in Bogotá. She's a worried mother.",
+      "url": "https://www.realitytea.com/2024/10/02/real-housewives-of-salt-lake-city-season-5-episode-3-recap-basketball-bobbleheads-and-the-brow-girl/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Mary Cosby",
+      "hook": "Rude at the Besos party",
+      "text": "Britani thinks so, and tells her.",
+      "url": "https://www.realitytea.com/2024/09/26/real-housewives-of-salt-lake-city-season-5-episode-2-recap-walking-a-tightrope/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "A house to honk outside",
+      "text": "It's 7,922 square feet, and cost $2.9 million. Bronwyn calls it \"cute.\"",
+      "url": "https://www.realitytea.com/2024/09/26/real-housewives-of-salt-lake-city-season-5-episode-2-recap-walking-a-tightrope/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "Planning her own bat mitzvah",
+      "text": "She never had one when she was a girl.",
+      "url": "https://www.realitytea.com/2024/09/26/real-housewives-of-salt-lake-city-season-5-episode-2-recap-walking-a-tightrope/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "Selling bath bombs",
+      "text": "Baths are meant to be Meredith's thing, and Meredith isn't over it.",
+      "url": "https://www.realitytea.com/2024/10/02/real-housewives-of-salt-lake-city-season-5-episode-3-recap-basketball-bobbleheads-and-the-brow-girl/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Angie Katsanevas",
+      "hook": "Friends with Lisa, for years",
+      "text": "They talk all the time, says Lisa.",
+      "url": "https://www.realitytea.com/2024/09/26/real-housewives-of-salt-lake-city-season-5-episode-2-recap-walking-a-tightrope/",
       "by": "Reality Tea"
      }
     ]
@@ -523,11 +1184,137 @@
       "text": "Mary's son, Robert Jr., had been to rehab, and had a court case that wasn't over.",
       "url": "https://www.realitytea.com/2024/11/25/mary-cosby-son-robert-jr-must-return-court-failing-provide-treatment-plan-proof-rehab/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Bronwyn went to a rally for transgender kids outside the Supreme Court in Washington.",
+      "url": "https://www.thepinknews.com/2024/12/05/real-housewives-star-joins-trans-rally-outside-us-supreme-court-these-bans-are-cruel/",
+      "by": "PinkNews"
      }
     ],
     "walk": "Britani filmed the others on her phone in Puerto Vallarta. Bronwyn has told them the truth about how her marriage began. Meredith and Whitney have been fighting about bath bombs. Angie and Lisa ended the season in a fight.",
-    "look": "Mary, talking about her son."
-   }
+    "look": "Mary, talking about her son.",
+    "seats": {
+     "sides": [
+      [
+       "Angie K",
+       "Mary",
+       "Bronwyn",
+       "Whitney"
+      ],
+      [
+       "Lisa",
+       "Heather",
+       "Meredith",
+       "Britani"
+      ]
+     ],
+     "url": "https://champagneandshade.com/the-real-housewives-of-salt-lake-city-season-5-reunion-seating-chart",
+     "by": "Champagne and Shade"
+    }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "title": "Who's been talking about the jewelry?",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Lisa gives a Valentine's party. There's no love in it for Whitney."
+      },
+      {
+       "e": 4,
+       "text": "Heather tells Whitney that there's talk about her jewelry line."
+      },
+      {
+       "e": 5,
+       "text": "Whitney turns detective."
+      },
+      {
+       "e": 6,
+       "text": "She accuses Lisa, at a mafia party."
+      },
+      {
+       "e": 9,
+       "text": "John steps in, and they find something to agree on."
+      },
+      {
+       "e": 16,
+       "text": "Heather has them read out the worst things that were said. Whitney's is a rumor about Lisa, and Lisa won't let her burn it."
+      }
+     ],
+     "turn": 6,
+     "end": "It's not over. It's hardly ever over."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "title": "Lisa brought her. That was the problem",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Bronwyn arrives, in couture. She's Lisa's friend."
+      },
+      {
+       "e": 3,
+       "text": "She asks Lisa why she didn't stand up for her when Heather called her two-faced."
+      },
+      {
+       "e": 9,
+       "text": "She says that she's finding out how Lisa really feels about her."
+      },
+      {
+       "e": 11,
+       "text": "She still tells Lisa everything that Angie and Whitney have been saying."
+      },
+      {
+       "e": 13,
+       "text": "In Mexico Lisa puts her in a villa with two people who aren't speaking to her."
+      },
+      {
+       "e": 14,
+       "text": "Bronwyn tells the truth about her marriage. Lisa hasn't much to say, and it's Heather who's kind."
+      }
+     ],
+     "turn": 13,
+     "end": "At the reunion she says that she's watched it back, and seen how Lisa is with everybody else."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "title": "It ended at the door",
+     "beats": [
+      {
+       "e": 7,
+       "text": "It's Angie's anniversary party. Meredith gets into it with Shawn."
+      },
+      {
+       "e": 9,
+       "text": "Meredith wants Shawn to say sorry. He says that there's nothing to say sorry for, and she moves on."
+      },
+      {
+       "e": 12,
+       "text": "At Meredith's bat mitzvah Angie says something about Britani's hair. Meredith has her walked out."
+      },
+      {
+       "e": 13,
+       "text": "Angie's still hurt about it in Mexico."
+      },
+      {
+       "e": 18,
+       "text": "Shawn says that he was wrong. Meredith hadn't started the rumors about him."
+      }
+     ],
+     "turn": 12,
+     "end": "That's an actual apology, on an actual reunion."
+    }
+   ]
   },
   {
    "season": 6,
@@ -611,6 +1398,57 @@
       "url": "https://www.realitytea.com/2026/01/27/rhoslc-season-6-reunion-part-3-bronwyn-newport-explains-decision-separate-husband-todd-bradley/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Bronwyn Newport",
+      "hook": "Helping run the ballet's big party",
+      "text": "Bronwyn was one of the chairs of Ballet West's spring party.",
+      "url": "https://www.parkcitymag.com/arts-and-culture/2025/06/ballet-west-party-pictures",
+      "by": "Park City Magazine"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "An ambassador for GLAAD",
+      "text": "GLAAD named Meredith as one of its ambassadors.",
+      "url": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/glaad-ambassadors-list-acceptance-lgbtq-community-1236373865/",
+      "by": "Hollywood Reporter"
+     },
+     {
+      "name": "Mary Cosby",
+      "hook": "The church has been done up",
+      "text": "Her grandmother had always said that Mary would run it. Her mother had other ideas.",
+      "url": "https://www.realitytea.com/2025/10/07/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-4-recap-petty-little-liars/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "The last one's off to college",
+      "text": "She was a single mother all that time, and never got a night off.",
+      "url": "https://www.realitytea.com/2025/09/24/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-2-recap-law-and-out-of-order/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Lisa Barlow",
+      "hook": "Being sued, and not discussing it",
+      "text": "Bronwyn has been reading up.",
+      "url": "https://www.realitytea.com/2025/09/24/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-2-recap-law-and-out-of-order/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Angie Katsanevas",
+      "hook": "How many salons has she got?",
+      "text": "Lisa has started counting them.",
+      "url": "https://www.realitytea.com/2025/10/07/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-4-recap-petty-little-liars/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "Out skiing with Bronwyn",
+      "text": "They've got a lot to say about Lisa.",
+      "url": "https://www.realitytea.com/2025/09/24/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-2-recap-law-and-out-of-order/",
+      "by": "Reality Tea"
+     }
     ]
    },
    "reunion": {
@@ -630,11 +1468,125 @@
       "text": "Jen got out of prison six days after they filmed it.",
       "url": "https://www.realitytea.com/2025/12/10/rhoslc-jen-shah-released-prison-early-details/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Meredith brought out a line of bath bombs.",
+      "url": "https://fashionista.com/2025/09/meredith-marks-fashion-beauty-products-favorites-interview",
+      "by": "Fashionista"
      }
     ],
     "walk": "They still can't agree about what Meredith did or didn't do on the flight home. In Greece they put on a play about each other. Bronwyn and Lisa made a truce and broke it. Whitney and Justin have had a hard year.",
-    "look": "The moment that Andy gets up and leaves."
-   }
+    "look": "The moment that Andy gets up and leaves.",
+    "seats": {
+     "sides": [
+      [
+       "Bronwyn",
+       "Heather",
+       "Angie K",
+       "Britani"
+      ],
+      [
+       "Lisa",
+       "Meredith",
+       "Mary",
+       "Whitney"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2025/12/04/rhoslc-reunion-seating-chart-season-6-first-seat/",
+     "by": "Reality Tea"
+    }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Lisa",
+      "Bronwyn"
+     ],
+     "title": "A truce with poster boards",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Bronwyn brings up what people are saying about Lisa's company. Lisa isn't there."
+      },
+      {
+       "e": 2,
+       "text": "Lisa goes for her at a party."
+      },
+      {
+       "e": 4,
+       "text": "By the end of Lisa's lunch, with the poster boards, they're nearly friends."
+      },
+      {
+       "e": 8,
+       "text": "Bronwyn finds out that Lisa's been telling people a story about Todd. They have it out at a zombie dinner."
+      },
+      {
+       "e": 17,
+       "text": "At the reunion they go over who broke the truce."
+      }
+     ],
+     "turn": 8,
+     "end": "Lisa and Bronwyn sit on either side of Andy, so he's in the middle of it too."
+    },
+    {
+     "who": [
+      "Heather",
+      "Meredith"
+     ],
+     "title": "The flight home from Canouan",
+     "beats": [
+      {
+       "e": 7,
+       "text": "On the yacht Meredith pours her water over Britani. It's only the start of the trip."
+      },
+      {
+       "e": 9,
+       "text": "Heather says that Meredith and Lisa went on at Britani for the whole flight home. \"It's a big nothing sandwich,\" says Meredith. None of it was filmed."
+      },
+      {
+       "e": 13,
+       "text": "They take the fight with them to Santorini."
+      },
+      {
+       "e": 16,
+       "text": "After a play about themselves, Heather and Whitney shout at Meredith from both sides."
+      },
+      {
+       "e": 18,
+       "text": "\"Our friendship is over from this moment on,\" says Heather."
+      }
+     ],
+     "turn": 9,
+     "end": "In January 2026 Heather said that they hadn't spoken since."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Angie K"
+     ],
+     "title": "She has it all on a scroll",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Angie's in it as soon as Lisa's court cases come up."
+      },
+      {
+       "e": 5,
+       "text": "They go at it after the psychics, until Bronwyn begs them to say sorry and end it. Angie throws down a toy horse."
+      },
+      {
+       "e": 13,
+       "text": "Angie takes them to see the sunset in Santorini. Lisa's still getting her face done."
+      },
+      {
+       "e": 17,
+       "text": "At the reunion Angie unrolls a scroll of evidence."
+      }
+     ],
+     "turn": 5,
+     "end": "Lisa says that you can't argue with the facts. They don't agree on which ones."
+    }
+   ]
   },
   {
    "season": 7,
@@ -695,6 +1647,12 @@
       "by": "Reality Tea"
      },
      {
+      "text": "Heather had written a novel this time. It's horror, and it's called Eternal Glow.",
+      "url": "https://www.sltrib.com/artsliving/2026/03/22/heather-gay-tries-horror-her-first/",
+      "by": "Salt Lake Tribune",
+      "when": "March 2026"
+     },
+     {
       "text": "Mary came back to it at the end of March.",
       "url": "https://www.realitytea.com/2026/03/27/mary-cosby-returns-filming-rhoslc-season-7-son-robert-jr-death/",
       "by": "Reality Tea"
@@ -703,6 +1661,12 @@
       "text": "Angie and Shawn separated after 27 years. It was in the news in July, months after they'd talked about it on camera.",
       "url": "https://www.realitytea.com/2026/08/06/angie-katsanevas-shawn-trujillo-divorce-rhoslc-season-7-trailer/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Lisa told The Hollywood Reporter that a second song was coming, \"Echoes of You.\"",
+      "url": "https://www.hollywoodreporter.com/music/music-features/lisa-barlow-new-song-echoes-of-you-rhoslc-season-7-music-1236673995/",
+      "by": "Hollywood Reporter",
+      "when": "August 2026"
      }
     ],
     "then": [
@@ -723,9 +1687,118 @@
       "text": "The reunion was filmed in New York on December 3, 2026.",
       "url": "https://www.realitytea.com/2026/12/03/rhoslc-season-7-reunion-seating-chart/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "After the reunion was filmed Meredith performed a diss track about the others.",
+      "url": "https://realityblurb.com/2026/12/14/whitney-rose-reacts-to-meredith-marks-new-diss-track-calling-out-her-separation-as-big-mer-slams-her-rhoslc-castmates-and-teases-having-more-dirt-in-her-vault/",
+      "by": "Reality Blurb"
+     }
+    ],
+    "who": [
+     {
+      "name": "Lisa Barlow",
+      "hook": "Went on a show for terrible cooks",
+      "text": "Lisa was on Worst Cooks in America. She was the second one to go home.",
+      "url": "https://www.foodnetwork.com/shows/worst-cooks-in-america/lisa-barlow-makes-her-food-network-debut",
+      "by": "Food Network"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Not talking to Meredith",
+      "text": "Heather said that she and Meredith hadn't spoken since the last reunion.",
+      "url": "https://www.nj.com/entertainment/2026/01/real-housewives-star-reveals-where-she-stands-with-cast-mate-after-heated-fight.html",
+      "by": "NJ.com"
+     },
+     {
+      "name": "Whitney Rose",
+      "hook": "Still arguing about the plane",
+      "text": "Whitney was still saying that Meredith and Lisa had lied about what happened on the plane.",
+      "url": "https://bravoandcocktails.com/2026/02/24/whitney-rose-meredith-lisa-lying-plane/",
+      "by": "Bravo and Cocktails"
+     },
+     {
+      "name": "Bronwyn Newport",
+      "hook": "Judging on Drag Race",
+      "text": "Bronwyn was named as a guest judge on RuPaul's Drag Race All Stars.",
+      "url": "https://deadline.com/gallery/rupauls-drag-race-all-stars-season-11-guest-judges-photos-paramount-plus/rupauls-drag-race-all-stars-guest-stars-christina-ricci/",
+      "by": "Deadline"
+     },
+     {
+      "name": "Angie Katsanevas",
+      "hook": "Separated, after 27 years",
+      "text": "She and Shawn talked about it on camera months before the press had it.",
+      "url": "https://www.realitytea.com/2026/08/06/angie-katsanevas-shawn-trujillo-divorce-rhoslc-season-7-trailer/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Meredith Marks",
+      "hook": "Not speaking to Heather",
+      "text": "They haven't since the last reunion, says Heather.",
+      "url": "https://www.nj.com/entertainment/2026/01/real-housewives-star-reveals-where-she-stands-with-cast-mate-after-heated-fight.html",
+      "by": "NJ.com"
      }
     ]
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Mary",
+      "Angie K"
+     ],
+     "title": "Two close friends, and one secret",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Mary has lost her son. Everybody puts their fights down and goes to her."
+      },
+      {
+       "e": 8,
+       "text": "Mary's grieving, and she and Angie are drifting apart."
+      },
+      {
+       "e": 10,
+       "text": "They try again, at Heather's garden party. Somebody has been telling Mary things, and everyone wants to know who."
+      },
+      {
+       "e": 12,
+       "text": "In Maui Angie finally tells Mary the truth about her marriage."
+      }
+     ],
+     "turn": 12,
+     "end": "The reunion hasn't been on yet."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Quai"
+     ],
+     "title": "The newest friend has a bumpy start",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Quai's new. In San Francisco Angie tells everybody something about her, and the mood goes."
+      },
+      {
+       "e": 4,
+       "text": "Whitney and Quai's friendship starts to wobble."
+      },
+      {
+       "e": 6,
+       "text": "Mary gives a brunch to get them all in one room. Whitney and Quai still can't agree."
+      },
+      {
+       "e": 8,
+       "text": "Quai has a Reiki day to heal the group. It needs more than one."
+      },
+      {
+       "e": 12,
+       "text": "Quai stands up for herself."
+      }
+     ],
+     "turn": 6,
+     "end": "The reunion hasn't been on yet."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -771,7 +1844,40 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2020/11/12/real-housewives-of-salt-lake-city-series-premiere-recap-this-is-the-place/"
+   "recap": "https://www.realitytea.com/2020/11/12/real-housewives-of-salt-lake-city-series-premiere-recap-this-is-the-place/",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Jen throws Meredith a Tongan birthday party. There are dancers, and waiters with no shirts on."
+    },
+    {
+     "who": [
+      "Jen",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "Mary once complained that somebody \"smelled like hospital.\" Jen had been with her aunt. It comes out at the party."
+    },
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Heather remembers Lisa from college. She hears what Lisa's been saying about her."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "peace",
+     "text": "Whitney marries Justin again, this time with the wedding that she wanted."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e02",
@@ -805,7 +1911,47 @@
     "c": 0
    },
    "drama": "A day at Snowbird. Whitney and Heather take the hard runs with Meredith, and ask her what to do about Lisa. She tells them to talk to her. Mary makes snow angels. At dinner Whitney says that Lisa looks down on her, and Lisa says that she doesn't think about her enough to do that. Heather joins in. Lisa tells the two of them that how they feel is up to them. Earlier she'd put it another way: if she gives you a Chanel necklace and you choke on it, that's your problem. Then she says sorry, quite loudly, and asks for a clean slate.",
-   "recap": "https://www.realitytea.com/2020/11/19/real-housewives-of-salt-lake-city-recap-apres-swingers/"
+   "recap": "https://www.realitytea.com/2020/11/19/real-housewives-of-salt-lake-city-recap-apres-swingers/",
+   "beats": [
+    {
+     "who": [
+      "Mary",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "The party ends in an argument about Jen's aunt."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "A ski day at Snowbird. The cousins take the hard runs with Meredith, and Mary makes snow angels."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Whitney says that Lisa looks down on her. Lisa says that she doesn't think about her enough to do that."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lisa says sorry, quite loudly, and asks for a clean slate."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Lisa",
+    "text": "If I give you a Chanel necklace and you choke on it, that's your problem, not mine.",
+    "url": "https://www.realitytea.com/2020/11/19/real-housewives-of-salt-lake-city-recap-apres-swingers/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s01e03",
@@ -825,7 +1971,48 @@
     "c": 1
    },
    "drama": "Meredith tells Jen that their sleepover's off. Her son Brooks doesn't want it, because of how Jen behaved on the sofa last time. Then she goes to Mary's church, with Whitney and Whitney's dad, who's moved by it. Jen hears about that at Heather's party, and decides that Meredith has picked Mary over her. She's already mad that Mary's been asked to Whitney's 1920s night. She arrives at it dressed as a madam, with her staff around her and a few drinks inside her. Across the room, Meredith and Mary are having a nice chat.",
-   "recap": "https://www.realitytea.com/2020/11/27/real-housewives-of-salt-lake-city-recap-meredith-middle/"
+   "recap": "https://www.realitytea.com/2020/11/27/real-housewives-of-salt-lake-city-recap-meredith-middle/",
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Heather throws one baby shower for five pregnant employees."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "After Jen's high kicks on the sofa, Brooks doesn't want her to sleep over. Meredith calls it off."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Mary"
+     ],
+     "mood": "peace",
+     "text": "Meredith goes to Mary's church, with Whitney and Whitney's dad."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen decides that Meredith has picked Mary. She comes to the 1920s party as a madam, with her staff."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "One baby shower",
+    "big": "5",
+    "unit": "expecting",
+    "text": "Every one of them works for Heather.",
+    "url": "https://www.realitytea.com/2020/11/27/real-housewives-of-salt-lake-city-recap-meredith-middle/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s01e04",
@@ -856,7 +2043,41 @@
     "url": "https://en.wikipedia.org/wiki/2003_European_heatwave",
     "by": "Wikipedia"
    },
-   "recap": "https://www.realitytea.com/2020/12/03/real-housewives-of-salt-lake-city-recap-a-met-gala-luncheon-to-remember/"
+   "recap": "https://www.realitytea.com/2020/12/03/real-housewives-of-salt-lake-city-recap-a-met-gala-luncheon-to-remember/",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Jen shouts across the 1920s party that Meredith's choosing Mary over her."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Meredith tells Lisa the truth about her marriage."
+    },
+    {
+     "who": [
+      "Jen",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "Jen tells Heather the same news, and Heather tells Whitney. So much for that secret."
+    },
+    {
+     "who": [
+      "Mary",
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Mary asks Jen to lunch to sort it out. Lunch has a red carpet."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e05",
@@ -887,7 +2108,40 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2020/12/11/real-housewives-of-salt-lake-city-recap-housewives-hoodlums-and-grandpa-husbands-oh-my/"
+   "recap": "https://www.realitytea.com/2020/12/11/real-housewives-of-salt-lake-city-recap-housewives-hoodlums-and-grandpa-husbands-oh-my/",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "Jen comes ready to open up. She tells Mary that what she said was racist."
+    },
+    {
+     "who": [
+      "Mary",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Mary calls Heather two-faced, for playing both sides."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Hospitals are out. Now Mary can't stand convenience stores either."
+    },
+    {
+     "who": [
+      "Heather",
+      "Mary"
+     ],
+     "mood": "peace",
+     "text": "Heather takes Mary to dinner anyway, and listens."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e06",
@@ -918,7 +2172,31 @@
     ],
     "c": 0
    },
-   "recap": "https://www.realitytea.com/2020/12/17/real-housewives-of-salt-lake-city-recap-all-hail-the-sundance-queens/"
+   "recap": "https://www.realitytea.com/2020/12/17/real-housewives-of-salt-lake-city-recap-all-hail-the-sundance-queens/",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "It's Sundance, and Lisa has a party for everything. She's too busy hosting to enjoy it."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "laugh",
+     "text": "Justin turns 52, and Whitney gives him a party."
+    },
+    {
+     "who": [
+      "Jen",
+      "Mary"
+     ],
+     "mood": "peace",
+     "text": "Jen blames the drinks, Mary lets it go, and they call a truce."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e07",
@@ -939,7 +2217,38 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2020/12/24/real-housewives-of-salt-lake-city-recap-mormon-thumb/"
+   "recap": "https://www.realitytea.com/2020/12/24/real-housewives-of-salt-lake-city-recap-mormon-thumb/",
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Brooks shows his tracksuits at the fashion show in Park City."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Seth isn't there. On FaceTime he says that the connection's bad, and asks Brooks for a handwritten note."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather tells her daughters what she really thinks about the church, and about dating."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Jen lets it be known that there's more to Meredith's marriage."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e08",
@@ -965,7 +2274,48 @@
     "url": "https://www.realitytea.com/2020/12/31/real-housewives-of-salt-lake-city-recap-hot-tubs-cool-riders/",
     "by": "Reality Tea"
    },
-   "drama": "Jen's in a good mood, because Sharrieff's home. Everyone's out on snowmobiles, and Heather, the only one there without a husband, drives rings round the lot of them. Whitney's watching Meredith and Seth. Jen has been showing people photos of Meredith with somebody else, and Whitney asks Heather if she knew. She did, and she thinks it's nobody's business. That night, in the hot tub, Jen asks Meredith about the separation again. Meredith and Seth are back together, but she doesn't say so. She'd like to be sure first."
+   "drama": "Jen's in a good mood, because Sharrieff's home. Everyone's out on snowmobiles, and Heather, the only one there without a husband, drives rings round the lot of them. Whitney's watching Meredith and Seth. Jen has been showing people photos of Meredith with somebody else, and Whitney asks Heather if she knew. She did, and she thinks it's nobody's business. That night, in the hot tub, Jen asks Meredith about the separation again. Meredith and Seth are back together, but she doesn't say so. She'd like to be sure first.",
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Everyone's out on snowmobiles. Heather's the only one without a husband, and she drives rings round them."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "peace",
+     "text": "Meredith and Seth are giving it another try. She doesn't tell anyone yet."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Jen's been showing people photos of Meredith with somebody else."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "In the hot tub Jen asks about the separation again. Meredith gives her nothing."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "A first date",
+    "big": "40",
+    "unit": "relatives",
+    "text": "Jen brought about 40 of them on her first date with Sharrieff. He paid for everybody.",
+    "url": "https://www.realitytea.com/2020/12/31/real-housewives-of-salt-lake-city-recap-hot-tubs-cool-riders/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s01e09",
@@ -996,7 +2346,38 @@
     "text": "Jen comes as Beyoncé at the 2016 Super Bowl, with the whole outfit.",
     "url": "https://www.realitytea.com/2021/01/07/real-housewives-of-salt-lake-city-recap-raising-hell-to-a-hip-hop-beat/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "crown",
+     "text": "Jen has planned Sharrieff's surprise party down to the last detail. She comes as Beyoncé."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary isn't invited."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Whitney picks tonight to tell Jen that the others are scared of her."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Jen walks out on her own guests."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e10",
@@ -1016,7 +2397,39 @@
     "c": 0
    },
    "drama": "Jen agrees to a day at the hot springs with Heather and Whitney. She gets so angry that she splashes the camera crew and climbs out. Heather talks her back in, and then says what she's been afraid of. She thinks that Jen will choose Lisa and Meredith, because they're the cool girls, and leave her behind. Jen says that she won't. At home, Sharrieff asks where all the anger comes from. She tells him that she was alone when she had to decide to let her father go, and that he missed the funeral for a football game. He hadn't known.",
-   "recap": "https://www.realitytea.com/2021/01/14/real-housewives-of-salt-lake-city-recap-rub/"
+   "recap": "https://www.realitytea.com/2021/01/14/real-housewives-of-salt-lake-city-recap-rub/",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "A day at the hot springs, to make up. Jen splashes the camera crew and climbs out."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Heather's afraid that Jen will leave her behind for the cool girls. Jen says that she won't."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "peace",
+     "text": "Meredith and Seth finally share their good news."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Jen tells Sharrieff that he missed her father's funeral for a football game. He hadn't known."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e11",
@@ -1048,7 +2461,41 @@
     "url": "https://www.realitytea.com/2021/01/21/real-housewives-of-salt-lake-city-recap-mormons-take-sin-city/",
     "by": "Reality Tea"
    },
-   "drama": "Whitney has planned a race day for everybody in Las Vegas, and Jen and Heather go shopping instead. So it's Whitney, Lisa and Meredith, and some Ferraris. She owns up to the trouble at Sharrieff's party. They say that they never told Mary they were scared of Jen. Mary may have got that wrong. They forgive her fairly fast. At the shops, Jen's angry about it all over again, and she wants to know whose side Heather's on. Heather thinks that a loyal friend, to Jen, is somebody who agrees with her."
+   "drama": "Whitney has planned a race day for everybody in Las Vegas, and Jen and Heather go shopping instead. So it's Whitney, Lisa and Meredith, and some Ferraris. She owns up to the trouble at Sharrieff's party. They say that they never told Mary they were scared of Jen. Mary may have got that wrong. They forgive her fairly fast. At the shops, Jen's angry about it all over again, and she wants to know whose side Heather's on. Heather thinks that a loyal friend, to Jen, is somebody who agrees with her.",
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Las Vegas. Whitney owns up to the trouble at the party, next to some Ferraris. She's forgiven fairly fast."
+    },
+    {
+     "who": [
+      "Jen",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Jen and Heather go shopping instead. Jen wants to know whose side Heather's on."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "To Jen, Heather thinks, a loyal friend is one who agrees with her."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Lisa at the race track",
+    "big": "55",
+    "unit": "miles an hour",
+    "text": "The others get up to 110.",
+    "url": "https://www.realitytea.com/2021/01/21/real-housewives-of-salt-lake-city-recap-mormons-take-sin-city/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s01e12",
@@ -1077,7 +2524,32 @@
     ],
     "c": 1
    },
-   "drama": "Jen walks into the room in Las Vegas and it goes cold. Meredith asks her straight out about the rumors that she's been spreading about the marriage. Jen denies it, but Heather and Whitney were both there. Then the woman leading the evening has them all vote. Who doesn't trust Lisa? No hands. Meredith? None. Whitney? None. Jen? Every hand goes up. So when it's Heather's turn, Jen puts hers up, and the show plays back all the times that Heather went after her when nobody else would."
+   "drama": "Jen walks into the room in Las Vegas and it goes cold. Meredith asks her straight out about the rumors that she's been spreading about the marriage. Jen denies it, but Heather and Whitney were both there. Then the woman leading the evening has them all vote. Who doesn't trust Lisa? No hands. Meredith? None. Whitney? None. Jen? Every hand goes up. So when it's Heather's turn, Jen puts hers up, and the show plays back all the times that Heather went after her when nobody else would.",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Meredith asks Jen straight out about the rumors. Jen denies it, and two of the others were there."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Who here doesn't trust Jen? Every hand goes up."
+    },
+    {
+     "who": [
+      "Jen",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "When it's Heather's turn, Jen puts her hand up. Heather's the one who always went after her."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e13",
@@ -1105,7 +2577,31 @@
      "Her birthday"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "crown",
+     "text": "Heather opens the new Beauty Lab, just about on time."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "peace",
+     "text": "Sharrieff gives Jen the date night that she's been missing."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen finds Meredith telling someone about \"being around bad energy,\" and says sorry anyway. It's frosty."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e14",
@@ -1131,7 +2627,39 @@
      "Autumn leaves"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "They go over the night with Brooks again. The two of them remember it very differently."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Jen talks about what's hard at home."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Whitney answers the rumors about her marriage."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Lisa stands up for Jen, and Mary notices."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e15",
@@ -1150,7 +2678,32 @@
      "Meredith and Andy"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Mary talks about her marriage and her church."
+    },
+    {
+     "who": [
+      "Jen",
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "The hospital, finally. Jen says that she hadn't even been to one that day."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Heather tells Lisa that she's in \"last place.\" In life."
+    }
+   ]
   },
   {
    "id": "rhoslc-s01e16",
@@ -1169,6 +2722,37 @@
      "Lisa's"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "The husbands come out. Justin talks about leaving the church."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Heather says that Jen compared her to a manatee, and to Shrek. They're best friends."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Jen tries to explain what it's like to be the only one in the room."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Heather",
+    "text": "As fabulous as she is horrifying.",
+    "url": "https://www.realitytea.com/2021/02/25/real-housewives-of-salt-lake-city-reunion-pt3/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1195,6 +2779,36 @@
      "Whitney"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "The group's in two halves, and Lisa's in the middle, trying to get Jen and Meredith to make up."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "Mary starts a podcast."
+    },
+    {
+     "who": [
+      "Jennie"
+     ],
+     "mood": "crown",
+     "text": "Jennie walks in. She and Lisa have been friends for ten years."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Lisa",
+    "text": "You don't have to like me, I love myself enough for the both of us.",
+    "url": "https://www.realitytea.com/2021/09/13/real-housewives-of-salt-lake-city-season-2-premiere-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1221,7 +2835,32 @@
      "Tweets about Brooks"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Heather asks Jen about the things that she's said behind her back."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Jen just gets \"confused and lost in the wilderness,\" says Heather. Whitney isn't buying it."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Meredith finds more ugly posts about Brooks. Jen has liked them."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e03",
@@ -1252,7 +2891,38 @@
     "url": "https://www.realitytea.com/2021/09/27/real-housewives-of-salt-lake-city-season-2-episode-3-recap/",
     "by": "Reality Tea"
    },
-   "drama": "They're ice fishing, and Meredith has come across the snow to have it out. She asks Jen about the things that went up online about Brooks. Jen says that she's never said a word about him, and that somebody else runs her account. Last week she'd told Lisa something different. Meredith's so angry that her sunglasses fall off. Jennie tells them both to wipe the slate clean, and she's new. Whitney and Heather talk Jen into trying again. She asks Meredith to think about how Brooks has hurt her children."
+   "drama": "They're ice fishing, and Meredith has come across the snow to have it out. She asks Jen about the things that went up online about Brooks. Jen says that she's never said a word about him, and that somebody else runs her account. Last week she'd told Lisa something different. Meredith's so angry that her sunglasses fall off. Jennie tells them both to wipe the slate clean, and she's new. Whitney and Heather talk Jen into trying again. She asks Meredith to think about how Brooks has hurt her children.",
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Jen takes them ice fishing. Meredith comes across the snow to have it out about Brooks."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Somebody else runs her account, says Jen. That isn't what she told Lisa."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "Meredith's so angry that her sunglasses fall off."
+    },
+    {
+     "who": [
+      "Jennie"
+     ],
+     "mood": "peace",
+     "text": "Jennie tells them both to wipe the slate clean. She's new."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e04",
@@ -1282,7 +2952,38 @@
      "The money"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Casino night has no caterer. Whitney thinks that Lisa had something to do with it."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary's dreading seeing Jen."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "Meredith gets a vampire facial."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Whitney and Angie find out that they share an ancestor. He was a bodyguard to two prophets."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e05",
@@ -1308,7 +3009,31 @@
      "Brooks"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Whitney and Lisa call it even over the caterer."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "peace",
+     "text": "Jen says sorry to Brooks, a year late, over a very formal lunch."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather's daughter gets into college."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e06",
@@ -1338,6 +3063,37 @@
      "A puppy"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Jennie"
+     ],
+     "mood": "cold",
+     "text": "Duy wants another baby and Jennie doesn't. He suggests a sister wife."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Heather gives her daughter the talk."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "A double date turns into an interview, with Lisa answering for the caterer again."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$3,000",
+    "text": "Six snowflake necklaces for the cast. Jen's first idea was snake rings.",
+    "url": "https://www.realitytea.com/2021/10/18/real-housewives-of-salt-lake-city-season-2-episode-6-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1361,7 +3117,32 @@
      "Snow tubing"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "They go snow tubing, and Mary ends up upset with Lisa."
+    },
+    {
+     "who": [
+      "Mary",
+      "Jennie"
+     ],
+     "mood": "fight",
+     "text": "Then it's Mary and Jennie, and that one's a war."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa looks round for Meredith and Jen to back her up. They're nowhere."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e08",
@@ -1397,6 +3178,30 @@
      "text": "Mary, Heather and Whitney had their lunch at La Trattoria di Francesco in Sugar House, and Mary told Whitney that she'd hated the snow tubing.",
      "url": "https://www.realitytea.com/2021/11/01/real-housewives-of-salt-lake-city-season-2-episode-8-recap/",
      "by": "Reality Tea"
+    }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Lisa brings Jen a rumor about Jen. It isn't taken well."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa gives a small dinner, and leaves Jen off the list."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "A man who used to go to Mary's church has a warning for Meredith."
     }
    ]
   },
@@ -1441,7 +3246,48 @@
     ],
     "c": 2
    },
-   "drama": "The bus to Vail is ready and Jen's phone rings. She asks Whitney to turn off her microphone, tells Heather that Coach Shah is in the hospital, and goes. Twelve minutes later the parking lot fills with police: the NYPD, and Homeland Security. At first they think that it's a prank. Lisa wonders if they should call Jen and warn her, then thinks better of it. Heather goes out to ask some questions. \"What if she's on the run?\" she says, and it stops there."
+   "drama": "The bus to Vail is ready and Jen's phone rings. She asks Whitney to turn off her microphone, tells Heather that Coach Shah is in the hospital, and goes. Twelve minutes later the parking lot fills with police: the NYPD, and Homeland Security. At first they think that it's a prank. Lisa wonders if they should call Jen and warn her, then thinks better of it. Heather goes out to ask some questions. \"What if she's on the run?\" she says, and it stops there.",
+   "beats": [
+    {
+     "who": [
+      "Mary",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Mary's cooking class has a dress code. Whitney breaks it."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "The bus is ready for Vail, and Jen's phone rings. Coach is in the hospital, she says, and goes."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Twelve minutes later the lot's full of police. At first they think that it's a prank."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Heather goes out to ask some questions."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "After Jen leaves",
+    "big": "12",
+    "unit": "minutes",
+    "text": "That's how long it takes the NYPD and Homeland Security to pull in.",
+    "url": "https://www.visitsaltlake.com/blog/stories/post/walk-in-the-fabulous-footsteps-of-the-real-housewives/",
+    "by": "Visit Salt Lake"
+   }
   },
   {
    "id": "rhoslc-s02e10",
@@ -1484,7 +3330,39 @@
      "Heather's Beauty Lab lot"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen's stopped by the road and arrested, over a telemarketing scheme."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "The rest of them go to Vail, because nobody knows what else to do."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "The van ride turns into a review of everything that Jen ever told them."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "At dinner Meredith asks what everyone thinks. It's quite an opener."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e11",
@@ -1512,7 +3390,33 @@
      "A dress"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "In Vail they go back through every talk that they ever had with Jen."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Lisa has heard about somebody mortgaging his house to give Mary's church $300,000."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "The cousins think that Lisa set up Meredith's chat with him."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e12",
@@ -1551,6 +3455,45 @@
      "Nobody"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather sees the sister that she's lost touch with since she left the church."
+    },
+    {
+     "who": [
+      "Mary",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Mary's late-night presents win Lisa over."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Whitney doesn't get one."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "The last talk goes so badly that two of them are left behind in Vail."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$10,310",
+    "text": "Mary's presents for four women, added up from the price tags. Whitney got nothing.",
+    "url": "https://www.realitytea.com/2021/12/06/real-housewives-of-salt-lake-city-season-2-episode-12-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1581,7 +3524,32 @@
      "A new house"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Home again, Lisa isn't sure that Meredith's on her side."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "peace",
+     "text": "Heather goes to see Jen. Nobody else is calling."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney admits that the rebrand has eaten the savings. She books the photo shoot anyway."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e14",
@@ -1605,7 +3573,40 @@
     ],
     "c": 1
    },
-   "drama": "Jennie has made everybody lunch, at the International Peace Gardens. Mary says that she's never said anything about Jen, and they were all in Vail when she did. Jennie shouts at Mary, Mary shouts at Lisa, and Meredith gets up. If they're Jen's friends they should be supporting her, she says, and walks out with Mary. Lisa runs after her and begs her to stay. Outside, Mary holds Jen while she cries. \"I pray to God you're guilty,\" she says. She means innocent. When they all come back Heather's still eating her noodles."
+   "drama": "Jennie has made everybody lunch, at the International Peace Gardens. Mary says that she's never said anything about Jen, and they were all in Vail when she did. Jennie shouts at Mary, Mary shouts at Lisa, and Meredith gets up. If they're Jen's friends they should be supporting her, she says, and walks out with Mary. Lisa runs after her and begs her to stay. Outside, Mary holds Jen while she cries. \"I pray to God you're guilty,\" she says. She means innocent. When they all come back Heather's still eating her noodles.",
+   "beats": [
+    {
+     "who": [
+      "Mary",
+      "Jennie"
+     ],
+     "mood": "fight",
+     "text": "Mary says that she's never said a word about Jen. They were all in Vail when she did."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Meredith walks out with Mary. Lisa runs after her and begs her to stay."
+    },
+    {
+     "who": [
+      "Mary",
+      "Jen"
+     ],
+     "mood": "peace",
+     "text": "Outside, Mary holds Jen while she cries. \"I pray to God you're guilty,\" she says. She means innocent."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "When they all come back, Heather's still eating her noodles."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e15",
@@ -1629,6 +3630,38 @@
      "A jewelry line"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "crown",
+     "text": "Whitney gives the new brand a big party."
+    },
+    {
+     "who": [
+      "Jennie",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "Jennie tells Mary why what she said at lunch hurt. \"Really?\" says Mary. \"I love slanted eyes.\""
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Somebody called the authorities about Jen. The cousins start guessing who."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$300,000",
+    "text": "What Whitney had spent on the new name by the time of the party.",
+    "url": "https://saltlakemagazine.com/real-housewives-of-salt-lake-city-recap-the-miseducation-of-mary-cosby/",
+    "by": "Salt Lake Magazine"
    }
   },
   {
@@ -1661,7 +3694,40 @@
     "text": "The spa day is at The Cliff Spa at Snowbird, and the husbands are playing golf at Mulligans.",
     "url": "https://www.realitytea.com/2022/01/10/real-housewives-of-salt-lake-city-season-2-episode-16-recap/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Meredith gives Seth a birthday party. The Shahs aren't asked."
+    },
+    {
+     "who": [
+      "Mary",
+      "Jennie"
+     ],
+     "mood": "cold",
+     "text": "Mary can't see why Jennie minds about the shoes. She'd been given them first, and passed them on."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "It comes out that Meredith hired a private investigator."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "The husbands send them all to Zion for Mother's Day."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e17",
@@ -1693,6 +3759,40 @@
      "Zion"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "Mary's late for Whitney's ceremony, and walks into the drum circle."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "The questions start on the bus. What did the investigator find?"
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Does Meredith's story about her father's memorial add up? She leaves the table."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Mary, for the ceremony",
+    "big": "34",
+    "unit": "minutes late",
+    "text": "She turned up in the middle of the drum circle.",
+    "url": "https://www.realitytea.com/2022/01/17/real-housewives-of-salt-lake-city-season-2-episode-17-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1721,6 +3821,45 @@
      "Club Zion"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Meredith slams the door, and then comes straight back for more."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "She hears that they don't believe there was a memorial for her father."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "laugh",
+     "text": "Then they climb some rocks and drive some ATVs, and it works better than talking did."
+    },
+    {
+     "who": [
+      "Jen",
+      "Whitney"
+     ],
+     "mood": "crown",
+     "text": "Jen and Whitney open Club Zion, for one night only."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Meredith",
+    "text": "Who's calling who a fraud? Love you baby, bye!",
+    "url": "https://www.realitytea.com/2022/01/24/real-housewives-of-salt-lake-city-season-2-episode-18-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1755,7 +3894,40 @@
      "Her own microphone"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "crown",
+     "text": "Jen gives a Cinco de Mayo party. Everybody gets a snowflake necklace."
+    },
+    {
+     "who": [
+      "Mary",
+      "Jennie"
+     ],
+     "mood": "fight",
+     "text": "Jennie and Mary go again."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Meredith stands up for Mary one more time. Lisa has never had that from her."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Lisa goes to her room and lets it all out about Meredith. She's still wearing her microphone."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e20",
@@ -1795,7 +3967,40 @@
     ],
     "c": 1
    },
-   "drama": "Meredith invites Whitney and Heather over for some healing and straps them into a machine that runs an electric current through them. Then she says that she's sorry about Zion. Whitney asks her to turn it down, and the camera shows Meredith pressing a button that does nothing. She'd like to set the record straight: her father's memorial was the day before Jen was arrested. So whose fault was the mix-up? Lisa's, say the cousins. Nobody asks why Meredith was whispering on the phone."
+   "drama": "Meredith invites Whitney and Heather over for some healing and straps them into a machine that runs an electric current through them. Then she says that she's sorry about Zion. Whitney asks her to turn it down, and the camera shows Meredith pressing a button that does nothing. She'd like to set the record straight: her father's memorial was the day before Jen was arrested. So whose fault was the mix-up? Lisa's, say the cousins. Nobody asks why Meredith was whispering on the phone.",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "A producer hides in the bathroom while Lisa's shouting."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "All they want from Meredith is one date. She won't say it."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "Back home Meredith straps the cousins into a healing machine, and says sorry about Zion."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "Whitney asks her to turn it down. Meredith presses a button that does nothing."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e21",
@@ -1818,6 +4023,45 @@
      "The 80s"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather holds a celebration of life for her father."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen moves somewhere smaller, to pay for her lawyers."
+    },
+    {
+     "who": [
+      "Jennie",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "At Lisa's '80s party Jennie tells Mary that she's being dismissed."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Then Meredith finds Lisa."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$10,000",
+    "text": "What Jen paid the movers to take her to a house that was half the size.",
+    "url": "https://www.realitytea.com/2022/02/21/real-housewives-of-salt-lake-city-season-2-finale-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1837,7 +4081,30 @@
      "Jennie"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary didn't come. She hadn't even told Meredith."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "They go through the arrest, and the trial that's coming."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "Meredith breaks down going back over the season."
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e23",
@@ -1856,7 +4123,32 @@
      "Lisa's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Lisa says sorry. Heather and Whitney don't think that it is one."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Lisa tries for a quiet word with Meredith at the break. She doesn't get it."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa goes to her trailer and cries. Why did they have to show the microphone?"
+    }
+   ]
   },
   {
    "id": "rhoslc-s02e24",
@@ -1878,7 +4170,38 @@
      "Why he quit coaching"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "Sharrieff says where he was on the day of the arrest."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Justin says what the rebrand cost them."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "peace",
+     "text": "Lisa's husband, John, is hoping that the two of them will make up."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen answers what she can. The trial hasn't happened yet."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e01",
@@ -1904,7 +4227,39 @@
      "Lisa's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "crown",
+     "text": "Coach Shah turns 51, and Jen gets everyone in a room."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Everybody has heard what Lisa said about Meredith. The friendship's over."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Meredith has some rumors of her own to share."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "Whitney's leaving the church for good, and she turns to Heather."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e02",
@@ -1924,7 +4279,32 @@
      "A therapist"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Jen"
+     ],
+     "mood": "peace",
+     "text": "Whitney plans a trip to Arizona, to cheer Jen up before her trial."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Meredith brings a rumor about Lisa along with her bags."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "A shaman gets them all to open up."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e03",
@@ -1944,7 +4324,40 @@
      "Whitney"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney tells them something painful from her childhood."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Meredith and Lisa make peace. It doesn't last the afternoon."
+    },
+    {
+     "who": [
+      "Heather",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Heather tells Meredith that she thinks she's better than everybody."
+    },
+    {
+     "who": [
+      "Jen",
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Jen gives a party for Meredith, and it goes sideways."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e04",
@@ -1964,7 +4377,39 @@
      "A sick relative"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "The two cousins have it out, in the middle of the trip."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Jen leaves early to see her lawyers in New York."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "With Jen gone, they talk about the trial."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney asks her brothers and sisters what they remember."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e05",
@@ -1989,7 +4434,32 @@
      "Danna"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "Jen comes back from New York with news."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Angie H"
+     ],
+     "mood": "fight",
+     "text": "It's Heather's ski day, and she's asked Angie H. Lisa isn't pleased."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Whitney tries to fix it with Heather. It might be too late."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e06",
@@ -2014,7 +4484,32 @@
      "A choir"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Heather's caught in a lie, and Lisa enjoys putting it right."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Justin loses his job."
+    },
+    {
+     "who": [
+      "Jen",
+      "Angie H"
+     ],
+     "mood": "cold",
+     "text": "Heather's holding choir auditions. Jen's there for support, and Angie H walks in."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e07",
@@ -2039,7 +4534,32 @@
      "Danna"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Angie H"
+     ],
+     "mood": "fight",
+     "text": "Jen goes for Angie H at the auditions. Nobody sings much."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lisa goes back to her faith, to rise above it all."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "The cousins talk about how far apart they are, and end up further."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e08",
@@ -2064,7 +4584,32 @@
      "Lisa"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "Three of them have a complaint about Heather. Only Lisa gets anywhere with it."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "Meredith talks about some hard things in her family."
+    },
+    {
+     "who": [
+      "Jen",
+      "Danna"
+     ],
+     "mood": "fight",
+     "text": "San Diego's announced. Then Danna says something, and Jen's out the door."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e09",
@@ -2091,7 +4636,33 @@
      "The primary bedroom"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "Meredith talks Jen into letting Danna come."
+    },
+    {
+     "who": [
+      "Jen",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Angie K takes the best bedroom. Jen takes that personally."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Angie fires back with an accusation, and the whole boat picks a side."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e10",
@@ -2112,7 +4683,32 @@
      "A vegetable tray"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Jen throws a vegetable tray in the ocean. Then the shoes. They aren't her shoes."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "Lisa has stood up for Jen for a long time. She's starting to wonder why."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "At the luau, nearly everybody has an ultimatum for somebody."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e11",
@@ -2139,7 +4735,40 @@
      "A broken heel"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jen",
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa and Heather try to talk to Jen, and she tells them how bad things have been."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "It comes out that Whitney wanted a break from Heather."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "laugh",
+     "text": "They put on blonde wigs and go out dancing."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "In the morning Heather has a black eye."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e12",
@@ -2161,6 +4790,38 @@
      "Greek goddesses"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Everybody asks about the eye. Heather won't say."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Lisa finds out that Meredith's been telling people her business isn't making money."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "She asks who brought it up. It's a Greek goddess dinner, so she asks in a toga."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Lisa",
+    "text": "Heather, you look like someone clocked you.",
+    "url": "https://www.realitytea.com/2022/12/22/top-5-takeaways-from-real-housewives-of-salt-lake-city-season-3-episode-12/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2191,6 +4852,37 @@
      "Her nephew"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Whitney keeps asking about the eye, and it costs her what's left of the friendship."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "Meredith holds a fundraiser for mental health, in her nephew's honor."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "laugh",
+     "text": "Jen hopes that Coach never finds out what she spent on the two parties."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$80,000",
+    "text": "What Jen says Meredith's party cost her. The one for her husband was $13,000.",
+    "url": "https://www.realitytea.com/2023/01/05/real-housewives-of-salt-lake-city-season-3-episode-13-recap-black-eyes-and-black-hearts/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2215,7 +4907,39 @@
     "url": "https://www.realitytea.com/2023/01/12/real-housewives-of-salt-lake-city-season-3-episode-14-recap-bad-mormons-and-bad-behavior/",
     "by": "Reality Tea"
    },
-   "drama": "Jen's in New York, days before her trial, and Heather and Meredith have come to be with her. Back at the hotel she tells them that her old assistant has turned against her. She wouldn't be in any trouble without him, she says. Then the screen goes dark, with a line of text: on July 11, 2022, Jen pleaded guilty. Back in Salt Lake City Heather and Lisa have lunch. Heather had believed her the whole way. \"This is who she is,\" says Lisa."
+   "drama": "Jen's in New York, days before her trial, and Heather and Meredith have come to be with her. Back at the hotel she tells them that her old assistant has turned against her. She wouldn't be in any trouble without him, she says. Then the screen goes dark, with a line of text: on July 11, 2022, Jen pleaded guilty. Back in Salt Lake City Heather and Lisa have lunch. Heather had believed her the whole way. \"This is who she is,\" says Lisa.",
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "crown",
+     "text": "Heather's book has a cover, and a party."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "fight",
+     "text": "Somebody asks about the eye again. Heather and Jen end up shouting."
+    },
+    {
+     "who": [
+      "Jen"
+     ],
+     "mood": "cold",
+     "text": "New York, days before the trial. The screen goes dark: on July 11, 2022, Jen pleaded guilty."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "Heather had believed her the whole way. \"This is who she is,\" says Lisa."
+    }
+   ]
   },
   {
    "id": "rhoslc-s03e15",
@@ -2236,6 +4960,38 @@
      "Shows a contract"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "They go through the microphone, the rumors and what came after."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Jen"
+     ],
+     "mood": "laugh",
+     "text": "Jen isn't there, so Meredith calls her from the couch."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Andy asks Heather if Jen punched her in the eye."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Lisa",
+    "text": "We have a lot of lawyers.",
+    "url": "https://www.realitytea.com/2023/01/26/real-housewives-of-salt-lake-city-reunion-season-3-recap-part-1-heather-gay-finally-admits-she-remembers-nothing/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2257,7 +5013,32 @@
      "Danna's"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather still won't explain the eye. She says that she felt embarrassed and ashamed."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "peace",
+     "text": "Whitney says how Arizona made her feel. Heather says that she's horrified, and takes it back."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "They talk about Jen pleading guilty. Heather says she'd thought that Jen believed she was innocent."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e01",
@@ -2283,6 +5064,47 @@
      "Angie"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "Heather gets them all together for a fresh start. It's a snowball fight."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Whitney's been talking about Meredith in public."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Monica"
+     ],
+     "mood": "talk",
+     "text": "Angie brings along her friend Monica."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa's son Jack is thinking about going on a mission."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Heather's fresh start",
+    "big": "1,500",
+    "unit": "snowballs",
+    "text": "They're in tubs, with everybody's name on.",
+    "url": "https://www.realitytea.com/2023/09/06/real-housewives-of-salt-lake-city-season-4-episode-1-recap/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2315,7 +5137,40 @@
      "Heather"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Meredith plans Palm Springs, and leaves Angie out."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "Whitney brings Angie anyway."
+    },
+    {
+     "who": [
+      "Monica",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "Monica tells Heather a secret about her past."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Lisa loses a ring."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e03",
@@ -2345,6 +5200,47 @@
    },
    "fact": {
     "text": "Lisa's lost ring had a price of $60,000, and it went missing in an airport bathroom in Palm Springs.",
+    "url": "https://www.realitytea.com/2023/09/19/real-housewives-of-salt-lake-city-season-4-episode-3-recap/",
+    "by": "Reality Tea"
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Angie's here, so Meredith makes the best of it. That lasts for part of an evening."
+    },
+    {
+     "who": [
+      "Monica",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Monica turns on the friend who brought her."
+    },
+    {
+     "who": [
+      "Heather",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Heather and Angie get into it too. There are tears, and somebody's sick."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "peace",
+     "text": "Lisa works on being friends with Meredith again."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$60,000",
+    "text": "Lisa's lost ring. It went missing in an airport bathroom in Palm Springs.",
     "url": "https://www.realitytea.com/2023/09/19/real-housewives-of-salt-lake-city-season-4-episode-3-recap/",
     "by": "Reality Tea"
    }
@@ -2379,7 +5275,40 @@
      "Showgirls"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monica",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Monica and Lisa sort out their problems in full drag."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Whitney tells Meredith what she thinks of how she's behaving."
+    },
+    {
+     "who": [
+      "Heather",
+      "Angie K"
+     ],
+     "mood": "peace",
+     "text": "A team-building game works, for once. Heather and Angie are friends again."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary isn't coming down."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e05",
@@ -2406,7 +5335,40 @@
     ],
     "c": 2
    },
-   "drama": "Whitney makes sure that Angie has a drink in her hand first. In Palm Springs, she says, Meredith told them that she knew something about Angie's marriage. They're nipping it in the butt. \"Is it 'butt' or 'bud'?\" asks Monica. Then she says it: the rumor's that Angie's husband sleeps with men. They've been together for 27 years, says Angie, and the only one stepping out of a marriage is Meredith. She jumps off the couch and goes to find her."
+   "drama": "Whitney makes sure that Angie has a drink in her hand first. In Palm Springs, she says, Meredith told them that she knew something about Angie's marriage. They're nipping it in the butt. \"Is it 'butt' or 'bud'?\" asks Monica. Then she says it: the rumor's that Angie's husband sleeps with men. They've been together for 27 years, says Angie, and the only one stepping out of a marriage is Meredith. She jumps off the couch and goes to find her.",
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather asks her daughters what her book has done to them. She feels that she's put a target on them."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "Lisa has it out with Monica, at her own event."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Angie K"
+     ],
+     "mood": "talk",
+     "text": "Whitney makes sure that Angie has a drink first. Then she tells her there's a rumor about her marriage."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Angie says that it's Meredith who's stepping out. She jumps off the couch to go and find her."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e06",
@@ -2432,7 +5394,38 @@
      "A car accident"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Everybody has heard about Angie and Shawn now, and everybody's picking a side."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "Meredith has a bad scare in the car, and goes home to her family."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Heather doesn't like what Jack will be selling on his mission. Lisa doesn't like hearing it."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "cold",
+     "text": "Monica's own mother has some notes on how she's raising her kids."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e07",
@@ -2461,7 +5454,40 @@
      "Mother's Day"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "crown",
+     "text": "It's Greek Easter at Angie's."
+    },
+    {
+     "who": [
+      "Monica",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Monica's mother joins in. Now it's everybody's fight."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Meredith isn't asked, because of the rumors. She's at the GLAAD Awards anyway."
+    },
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Heather asks Lisa about the mission."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e08",
@@ -2487,7 +5513,38 @@
      "Her house plans"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Jack's going on his mission, so Lisa gives him a party to find out where. She smiles all the way through it."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "tears",
+     "text": "Monica and her mother have a rough dinner."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "Whitney tries to say sorry to Mary. \"Grow up, little girl,\" says Mary."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "talk",
+     "text": "Angie asks her dad what to do about her marriage."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e09",
@@ -2508,6 +5565,40 @@
    },
    "fact": {
     "text": "Lisa's son Jack found out that he'd be going to Bogotá, Colombia, for two years on his mission.",
+    "url": "https://www.realitytea.com/2023/11/08/real-housewives-of-salt-lake-city-season-4-episode-9-recap-wheres-meredith-marks-when-i-need-her/",
+    "by": "Reality Tea"
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K",
+      "Monica"
+     ],
+     "mood": "peace",
+     "text": "Angie and Monica make up."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "crown",
+     "text": "Whitney gives two parties in one weekend. One's a sound bath."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "Lisa and Monica fight through both, with Angie in the middle."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "In Bogotá, Colombia",
+    "big": "2",
+    "unit": "years",
+    "text": "That's where Lisa's son is going on his mission.",
     "url": "https://www.realitytea.com/2023/11/08/real-housewives-of-salt-lake-city-season-4-episode-9-recap-wheres-meredith-marks-when-i-need-her/",
     "by": "Reality Tea"
    }
@@ -2533,7 +5624,38 @@
      "Teach a class"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Lisa thinks that Angie has let her down."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Heather reads from her book, and looks for people who've been through the same."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Meredith and Seth talk about their marriage. It's for their podcast."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "peace",
+     "text": "Monica and her mother agree to move on."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e11",
@@ -2552,6 +5674,46 @@
      "Thanksgiving"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Heather wants to take Monica to Bermuda for her birthday. Lisa doesn't."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "It's a Pioneer Day lunch, so Heather makes them churn butter."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "Lisa and Monica start again, and the thank-you lunch ends badly."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Whitney and Justin go on Meredith and Seth's podcast, and talk about their own marriage."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Heather",
+    "text": "I want these prima donnas to feel a little bit of the grit that created the state of Utah.",
+    "url": "https://www.realitytea.com/2023/11/22/real-housewives-of-salt-lake-city-season-4-episode-11-recap-if-i-could-churn-back-time/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2578,7 +5740,40 @@
      "Her business"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monica",
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Monica goes to Mary for advice. Say sorry, says Mary, \"and really mean it.\""
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Lisa and Meredith have a shaky lunch."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "tears",
+     "text": "Whitney has lost a close friend. She'd hoped that Lisa would be kinder about it."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "Jack tries on his missionary clothes. He tells Lisa that she needs this more than he does."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e13",
@@ -2604,7 +5799,40 @@
     ],
     "c": 2
    },
-   "drama": "At dinner in Bermuda Whitney says that Lisa hurt her feelings, and Lisa says sorry, again. Then Lisa repeats something that Heather told her, and Whitney tells Heather to shut the f*ck up. \"Don't you ever,\" says Heather, and Whitney goes quiet. Meredith and Angie clink their glasses: for once it isn't them. The thunder starts. \"What a lovely dinner,\" says Whitney. Back at the house Monica tells Meredith about a message that both of them have been sent about Angie, with documents."
+   "drama": "At dinner in Bermuda Whitney says that Lisa hurt her feelings, and Lisa says sorry, again. Then Lisa repeats something that Heather told her, and Whitney tells Heather to shut the f*ck up. \"Don't you ever,\" says Heather, and Whitney goes quiet. Meredith and Angie clink their glasses: for once it isn't them. The thunder starts. \"What a lovely dinner,\" says Whitney. Back at the house Monica tells Meredith about a message that both of them have been sent about Angie, with documents.",
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "Meredith's room in Bermuda has no bathtub. By night she's ill."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Lisa repeats something that Heather told her. Whitney tells Heather to shut up."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "Meredith and Angie clink their glasses. For once it isn't them."
+    },
+    {
+     "who": [
+      "Monica",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Monica tells Meredith about a message that they've both been sent about Angie."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e14",
@@ -2636,7 +5864,39 @@
     "text": "Monica turned her birthday into a family reunion. Some of the relatives she met in Bermuda she hadn't seen in 30 years.",
     "url": "https://www.realitytea.com/2023/12/13/real-housewives-of-salt-lake-city-season-4-episode-14-recap-bermuda-birthday-blues/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "crown",
+     "text": "Monica gets a birthday party in Bermuda."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "tears",
+     "text": "Then she gets bad news."
+    },
+    {
+     "who": [
+      "Monica",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Heather doesn't care for Monica's questions."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "There's a new rumor about Angie. Everybody thinks that it came from Meredith."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e15",
@@ -2657,7 +5917,32 @@
      "Lisa"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Meredith goes round them one at a time to clear her name."
+    },
+    {
+     "who": [
+      "Monica",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "If Meredith and Lisa make up, where does that leave Monica?"
+    },
+    {
+     "who": [
+      "Whitney",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Whitney calls Heather a hypocrite. She's read the book, and she's in it."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e16",
@@ -2702,7 +5987,39 @@
      "A phone call"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "It's the last day in Bermuda. Heather gets a phone call."
+    },
+    {
+     "who": [
+      "Heather",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "Monica was part of the account that's been trolling them all. Heather tells the whole table."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "talk",
+     "text": "Monica says no. Then she says that she posted some videos of Jen, and that there were others in it."
+    },
+    {
+     "who": [
+      "Heather",
+      "Jen"
+     ],
+     "mood": "tears",
+     "text": "Then Heather says that it was Jen who gave her the black eye. Jen has denied it."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e17",
@@ -2724,7 +6041,32 @@
     ],
     "c": 1
    },
-   "drama": "Andy wants to know how Monica got on the show. She says that she wrote to casting to tell them it was sh*t and that it'd be canceled, and that she's being honest. Up comes the email on the screen. \"You guys need a feisty excommunicated Latina on the show immediately. I'm your girl!\" Then it's the rumor about Shawn. Angie had thought that it came from Meredith, and forgave Monica because Monica cried. In 30 years nobody had said it, says Angie, until \"this rat came out of the sewer.\""
+   "drama": "Andy wants to know how Monica got on the show. She says that she wrote to casting to tell them it was sh*t and that it'd be canceled, and that she's being honest. Up comes the email on the screen. \"You guys need a feisty excommunicated Latina on the show immediately. I'm your girl!\" Then it's the rumor about Shawn. Angie had thought that it came from Meredith, and forgave Monica because Monica cried. In 30 years nobody had said it, says Angie, until \"this rat came out of the sewer.\"",
+   "beats": [
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "laugh",
+     "text": "How did Monica get on the show? She'd emailed casting to say that it was bad and would be canceled."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "Angie had blamed Meredith for the rumor. She'd forgiven Monica, because Monica cried."
+    },
+    {
+     "who": [
+      "Monica",
+      "Jen"
+     ],
+     "mood": "talk",
+     "text": "Monica says how she came to help the case against Jen."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e18",
@@ -2750,7 +6092,32 @@
      "Whitney"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "tears",
+     "text": "Monica breaks down talking about her mother."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Monica"
+     ],
+     "mood": "fight",
+     "text": "What happened at Greek Easter when the cameras weren't there? They can't agree."
+    },
+    {
+     "who": [
+      "Mary",
+      "Monica"
+     ],
+     "mood": "peace",
+     "text": "Mary comes out, and she's on Monica's side."
+    }
+   ]
   },
   {
    "id": "rhoslc-s04e19",
@@ -2782,7 +6149,30 @@
      "Covering for Jen"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Heather goes over the black eye again. Andy isn't very warm about it."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "laugh",
+     "text": "Monica has brought a scrapbook. It says Burn Book on the front."
+    },
+    {
+     "who": [
+      "Monica"
+     ],
+     "mood": "talk",
+     "text": "Could they film with Monica again? They each give an answer."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e01",
@@ -2812,7 +6202,40 @@
      "Tracksuits"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Lisa gives a Valentine's party. There's no love in it for Whitney."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "Whitney's started selling bath bombs. Meredith feels that baths are hers."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "crown",
+     "text": "Bronwyn arrives, in couture."
+    },
+    {
+     "who": [
+      "Britani",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Britani calls Bronwyn's outfit a costume. Mary's sitting right there."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e02",
@@ -2838,7 +6261,40 @@
      "A ropes course"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Heather has them all on a ropes course. She calls Bronwyn two-faced while they're on it."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "peace",
+     "text": "Meredith's going to have a bat mitzvah. Seth's very proud."
+    },
+    {
+     "who": [
+      "Mary",
+      "Britani"
+     ],
+     "mood": "cold",
+     "text": "Mary has thoughts about Britani and Jared."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Lisa and Angie are still trying to be friends."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e03",
@@ -2866,6 +6322,37 @@
      "Minneapolis"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "laugh",
+     "text": "Whitney's trip is to Milwaukee, for basketball, bobbleheads and the cold."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Bronwyn asks Lisa why she didn't stand up for her on the ropes."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "tears",
+     "text": "Britani's man has been messaging somebody."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Seth",
+    "text": "To me, Whitney is like high school algebra. Pay no attention to it.",
+    "url": "https://www.realitytea.com/2024/10/02/real-housewives-of-salt-lake-city-season-5-episode-3-recap-basketball-bobbleheads-and-the-brow-girl/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -2898,7 +6385,39 @@
      "Her skincare"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "peace",
+     "text": "Everyone looks after Britani. She has an epiphany about Jared."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "talk",
+     "text": "Heather tells Whitney that people are talking about her jewelry line."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Whitney looks at Meredith."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "laugh",
+     "text": "Bronwyn goes to the drag show as a hot dog. That one is a costume, says Mary."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e05",
@@ -2928,7 +6447,31 @@
     "text": "In Milwaukee they went to the Harley-Davidson Museum, and finished the night at Trixie Mattel's bar.",
     "url": "https://www.realitytea.com/2024/10/17/real-housewives-of-salt-lake-city-season-5-episode-5-recap-whitney-drew-and-her-clues/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "laugh",
+     "text": "Whitney turns detective. Who started the story about her company?"
+    },
+    {
+     "who": [
+      "Mary",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Mary's finished with Heather."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "They'd made peace in Milwaukee. That's over."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e06",
@@ -2947,7 +6490,39 @@
      "40"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "crown",
+     "text": "Angie and Shawn have been married for 25 years. The party's mafia-themed, on purpose."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Whitney accuses Lisa of the leak."
+    },
+    {
+     "who": [
+      "Mary",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Mary calls Heather two-faced. So does Angie."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "tears",
+     "text": "Britani's caught in a love triangle. Then Jared turns up."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e07",
@@ -2977,7 +6552,41 @@
      "Shawn and Seth"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "The husbands try. Justin and John have a talk."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Angie isn't finished with Heather."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Meredith gets into it with Shawn."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "Bronwyn asks Heather over to make up."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e08",
@@ -3010,6 +6619,37 @@
      "Whitney"
     ],
     "c": 0
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "crown",
+     "text": "Bronwyn and Todd have been together for ten years. They take the couples to Palm Springs."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Heather's been uninvited."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "She finds a way to be there anyway."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$20,000",
+    "text": "One night in the Palm Springs house. Seth looked for a bathtub for Meredith, and there wasn't one.",
+    "url": "https://www.realitytea.com/2024/11/06/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-8-recap-the-desert-and-the-deserted/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3038,7 +6678,47 @@
      "A golf course"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "They're at a race track, and Bronwyn and Lisa are on edge."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "cold",
+     "text": "Todd's losing his patience."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Whitney"
+     ],
+     "mood": "peace",
+     "text": "Lisa and Whitney agree about something."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Lisa",
+    "text": "I don't carry Coach, and I don't fly coach.",
+    "url": "https://www.realitytea.com/2024/11/14/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-9-recap-revenge-is-best-served-in-coach/",
+    "by": "Reality Tea"
+   },
+   "wore": [
+    {
+     "name": "A $4 million necklace",
+     "text": "It's for a tenth anniversary. Todd does it up for Bronwyn himself.",
+     "url": "https://www.realitytea.com/2024/11/14/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-9-recap-revenge-is-best-served-in-coach/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e10",
@@ -3061,7 +6741,38 @@
      "Audrey Hepburn"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "crown",
+     "text": "Mary gives an Audrey Hepburn brunch."
+    },
+    {
+     "who": [
+      "Mary",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Mary and Meredith fall out. Mary tells her to get out of the house."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "tears",
+     "text": "Angie tells her father something that she's been carrying around."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary's worried about her son."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e11",
@@ -3081,7 +6792,32 @@
     ],
     "c": 2
    },
-   "drama": "Meredith says that this is a side of Mary that she's never seen, and she's worried as well as hurt. Britani thinks that they should give her some grace. They don't know the half of it. Across town Mary knocks at Robert Jr.'s door and asks him to talk to her. He tells her what he's been taking, and that it started at a party when he was 16. She'd thought that it was only pot. She tries not to cry. \"I won't judge you,\" she says. \"I can help you, but you have to help yourself.\""
+   "drama": "Meredith says that this is a side of Mary that she's never seen, and she's worried as well as hurt. Britani thinks that they should give her some grace. They don't know the half of it. Across town Mary knocks at Robert Jr.'s door and asks him to talk to her. He tells her what he's been taking, and that it started at a party when he was 16. She'd thought that it was only pot. She tries not to cry. \"I won't judge you,\" she says. \"I can help you, but you have to help yourself.\"",
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "laugh",
+     "text": "The cousins run a girls' camp. No heels, says the invitation, \"but all the feels.\""
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Bronwyn tells Lisa what Angie and Whitney have been saying."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Robert Jr. tells Mary what he's been taking. \"I won't judge you,\" she says."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e12",
@@ -3108,7 +6844,40 @@
      "Whitney"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Meredith becomes a bat mitzvah, with her family around her."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Whitney and Angie want to know why Bronwyn told Lisa what they'd said."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Britani"
+     ],
+     "mood": "fight",
+     "text": "Angie says something about Britani's hair. It isn't really about hair."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Meredith has Angie walked out."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e13",
@@ -3137,7 +6906,31 @@
      "A church event"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Puerto Vallarta. Bronwyn doesn't like the villa that Lisa has put her in. They aren't friends by bedtime."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary stays home for her son."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "laugh",
+     "text": "Britani has another announcement about Jared."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e14",
@@ -3166,7 +6959,40 @@
     ],
     "c": 2
    },
-   "drama": "Lisa is hosting a dinner for her own tequila, and it's a bit like an advertisement. Britani says that she heard Meredith crying last night. Meredith doesn't want to talk about it, and Lisa says that she should. Angie reminds Lisa that they'd agreed to stay out of each other's business. Bronwyn opened up more today than Lisa ever has, she adds. Lisa cries, says that nobody cares about her, and goes home. \"What happened to dessert?\" asks Mary."
+   "drama": "Lisa is hosting a dinner for her own tequila, and it's a bit like an advertisement. Britani says that she heard Meredith crying last night. Meredith doesn't want to talk about it, and Lisa says that she should. Angie reminds Lisa that they'd agreed to stay out of each other's business. Bronwyn opened up more today than Lisa ever has, she adds. Lisa cries, says that nobody cares about her, and goes home. \"What happened to dessert?\" asks Mary.",
+   "beats": [
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "tears",
+     "text": "On a yacht, Bronwyn tells the truth about her marriage."
+    },
+    {
+     "who": [
+      "Heather",
+      "Bronwyn"
+     ],
+     "mood": "peace",
+     "text": "Heather's kinder about it than Lisa is."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Lisa gives a dinner for her tequila. Angie tells her that she never opens up."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "Lisa cries and goes home. \"What happened to dessert?\" says Mary."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e15",
@@ -3199,6 +7025,39 @@
      "Bronwyn"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "cold",
+     "text": "In the van they notice that Britani's holding up her phone."
+    },
+    {
+     "who": [
+      "Britani",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "She was filming the scenery, she says. Whitney caught her at it in the airport too."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "Meredith looks for bugs in her room. There aren't any."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "Britani's accident",
+    "big": "2",
+    "unit": "minutes",
+    "text": "She said that she'd filmed for a second, by mistake.",
+    "url": "https://www.realitytea.com/2025/01/09/real-housewives-of-salt-lake-city-rhoslc-season-5-episode-15-recap-smile-youre-being-recorded/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3228,7 +7087,39 @@
     ],
     "c": 0
    },
-   "drama": "Heather's idea is that they each find the worst thing they've said about somebody in the group, and that person reads it out loud. Then they burn it. \"Check, please!\" says Angie. Hers is about Bronwyn's husband and a banana peel. Whitney's is about Lisa. A woman at a party had offered her and Justin a threesome, she says, and told them that Lisa and John would vouch for her. Lisa won't let her burn it. When Angie says that nobody believes it, Lisa says something about Angie's husband. Angie starts to throw things, and a producer runs in. \"This is the last way I wanted to end our trip,\" says Heather."
+   "drama": "Heather's idea is that they each find the worst thing they've said about somebody in the group, and that person reads it out loud. Then they burn it. \"Check, please!\" says Angie. Hers is about Bronwyn's husband and a banana peel. Whitney's is about Lisa. A woman at a party had offered her and Justin a threesome, she says, and told them that Lisa and John would vouch for her. Lisa won't let her burn it. When Angie says that nobody believes it, Lisa says something about Angie's husband. Angie starts to throw things, and a producer runs in. \"This is the last way I wanted to end our trip,\" says Heather.",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "They surprise Lisa with a lunch about Lisa."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "Heather has them each read out the worst thing that was said about them, and burn it."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Whitney's is a rumor about Lisa. Lisa won't let her burn it."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Lisa says something about Angie's husband. Angie throws things, and a producer runs in."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e17",
@@ -3254,7 +7145,32 @@
      "Doll-like"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Angie and Lisa pick up where the last dinner stopped."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "talk",
+     "text": "It's Bronwyn's first reunion. She talks about her daughter, and her family."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Bronwyn has watched it back, and she's seen how Lisa is with everybody else."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e18",
@@ -3287,7 +7203,32 @@
      "Justin"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith",
+      "Angie K"
+     ],
+     "mood": "peace",
+     "text": "Shawn says that he was wrong. The rumors about him didn't come from Meredith."
+    },
+    {
+     "who": [
+      "Heather",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Heather has some questions about Bronwyn's story."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary says how Robert Jr.'s doing. Everybody cries, Andy too."
+    }
+   ]
   },
   {
    "id": "rhoslc-s05e19",
@@ -3308,7 +7249,31 @@
      "Jen"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "laugh",
+     "text": "Andy tells them all to hide their wine and turn off their recorders. Out comes Britani."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "cold",
+     "text": "Who believes her reasons for filming them? Andy asks, and they've each got a theory."
+    },
+    {
+     "who": [
+      "Britani",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Britani tells Bronwyn to stay out of her relationship."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e01",
@@ -3348,7 +7313,39 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "They've gone camping to look for the ghost of Molly Sorensen. Angie did the shopping: hot dogs with no buns, veggie burgers that are still frozen, and a bag of asparagus. Whitney says it at last, that her business failed and that they've nothing left. Britani goes to hug her, and Whitney would rather that she didn't. Britani would like her own apology now, and gets asparagus thrown at her. Then it's dark, they're lost, and Meredith's camera is on the ground."
+   "drama": "They've gone camping to look for the ghost of Molly Sorensen. Angie did the shopping: hot dogs with no buns, veggie burgers that are still frozen, and a bag of asparagus. Whitney says it at last, that her business failed and that they've nothing left. Britani goes to hug her, and Whitney would rather that she didn't. Britani would like her own apology now, and gets asparagus thrown at her. Then it's dark, they're lost, and Meredith's camera is on the ground.",
+   "beats": [
+    {
+     "who": [
+      "Angie K",
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "Angie and Mary take them all away in an RV. Lisa's not there."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Bronwyn brings up what people are saying about Lisa's company."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney finally says that her business failed, and that there's nothing left."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "They go looking for a ghost in the dark, and get lost."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e02",
@@ -3374,7 +7371,40 @@
      "Heather and Mary"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Lisa goes for Bronwyn at a party, about the talk of her court cases."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Then it's Angie's turn."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary stands by her son."
+    },
+    {
+     "who": [
+      "Heather",
+      "Bronwyn"
+     ],
+     "mood": "peace",
+     "text": "Heather gives Bronwyn another chance."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e03",
@@ -3406,7 +7436,30 @@
     "text": "Lisa had Steve Carell and Jason Schwartzman coming to her tequila lounge, and only a little time to get it ready.",
     "url": "https://www.realitytea.com/2025/10/01/real-housewives-of-salt-lake-city-rhop-season-6-episode-3-recap-dismissed/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa gives a lunch to explain her lawsuits. There are poster boards."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "It works for a few minutes. Then she says what she thinks of her guests, nearly all the way round."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "The girls have left home, so Heather's planning a love den."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e04",
@@ -3432,7 +7485,32 @@
      "Whitney"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "By the end of lunch Bronwyn and Lisa are nearly friends."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Britani"
+     ],
+     "mood": "talk",
+     "text": "Whitney tells Britani to put her daughter first."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary looks in on her church, and talks about her mother."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e05",
@@ -3458,7 +7536,38 @@
      "Psychic readings"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "laugh",
+     "text": "Whitney gives them wine, and some psychics."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "tears",
+     "text": "Bronwyn hears something about her mother."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa hears something about her marriage."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Angie and Lisa go at it until Bronwyn begs them to say sorry and end it."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e06",
@@ -3488,7 +7597,31 @@
     "text": "Mary had asked for a 2003 Dom Perignon on her drinks form. Angie filled it in for her.",
     "url": "https://www.realitytea.com/2025/10/21/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-6-recap-out-of-gas/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Heather has it out with Lisa."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa and John have stopped talking about anything big."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "tears",
+     "text": "Somebody says something about Todd, and it lands on Bronwyn."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e07",
@@ -3526,7 +7659,46 @@
     ],
     "c": 2
    },
-   "drama": "On the yacht Meredith pours her water over Britani. Britani throws hers back, and it hits Bronwyn. Then Heather asks what else they need to own, and looks at Lisa. \"I think you're the source of all the dirt,\" she says. Meredith says that every time Lisa's upset, something gets out. Lisa says that she won't admit to something she didn't do. Whitney follows her round the table, pointing. \"They're like, literally killing each other,\" the chief stew tells the crew."
+   "drama": "On the yacht Meredith pours her water over Britani. Britani throws hers back, and it hits Bronwyn. Then Heather asks what else they need to own, and looks at Lisa. \"I think you're the source of all the dirt,\" she says. Meredith says that every time Lisa's upset, something gets out. Lisa says that she won't admit to something she didn't do. Whitney follows her round the table, pointing. \"They're like, literally killing each other,\" the chief stew tells the crew.",
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "crown",
+     "text": "Heather has chartered the yacht from Below Deck Down Under."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "laugh",
+     "text": "Britani flirts with Captain Jason. Angie's seasick."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Britani"
+     ],
+     "mood": "fight",
+     "text": "Meredith pours her water over Britani. Britani throws hers back, and hits Bronwyn."
+    },
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "\"I think you're the source of all the dirt,\" says Heather. Lisa isn't having it."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Chief stew Daisy",
+    "text": "They're like, literally killing each other.",
+    "url": "https://www.realitytea.com/2025/10/28/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-7-recap-above-deck-and-below-the-belt/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s06e08",
@@ -3562,7 +7734,33 @@
     "text": "The yacht belongs to another Bravo show: Captain Jason Chambers and Daisy Kelliher were the crew.",
     "url": "https://www.realitytea.com/2025/11/04/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-8-recap-loose-lips-sink-friend-ships/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Bronwyn finds out that Lisa's been telling people a story about Todd."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Lisa tells Mary what she really thinks of Meredith."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "Then they all sit down to a zombie dinner, and it comes out."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e09",
@@ -3594,7 +7792,47 @@
     ],
     "c": 0
    },
-   "drama": "What happened on the plane? Heather says that Meredith and Lisa went on at Britani for the whole flight. Lisa asks how she'd know, since she was asleep. She was the one calming Meredith down, she says. Meredith says that it lasted 15 minutes. Mary says that it was all the way home, and Meredith asks how she'd know, since she was asleep. \"It's a big nothing sandwich,\" says Meredith."
+   "drama": "What happened on the plane? Heather says that Meredith and Lisa went on at Britani for the whole flight. Lisa asks how she'd know, since she was asleep. She was the one calming Meredith down, she says. Meredith says that it lasted 15 minutes. Mary says that it was all the way home, and Meredith asks how she'd know, since she was asleep. \"It's a big nothing sandwich,\" says Meredith.",
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "laugh",
+     "text": "The boat trip ends with a unicorn going over the side, for Meredith."
+    },
+    {
+     "who": [
+      "Heather",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Heather says that Meredith and Lisa went on at Britani for the whole flight home."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "How would you know, says Lisa. You were asleep."
+    },
+    {
+     "who": [
+      "Mary",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "It was all the way home, says Mary. How would you know, says Meredith. You were asleep."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Meredith",
+    "text": "It's a big nothing sandwich.",
+    "url": "https://www.realitytea.com/2025/11/12/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-9-recap-unicorn-overboard/",
+    "by": "Reality Tea"
+   }
   },
   {
    "id": "rhoslc-s06e10",
@@ -3617,7 +7855,38 @@
      "Heather"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "laugh",
+     "text": "It's a surprise party for Britani, and everybody has very high hair."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "tears",
+     "text": "Then Jared has some bad news for her."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Bronwyn"
+     ],
+     "mood": "cold",
+     "text": "Lisa and Bronwyn each go home to a hard talk."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "peace",
+     "text": "Mary's getting ready to open her church again."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e11",
@@ -3640,7 +7909,39 @@
     "text": "Britani's invitation was taken back after she called somebody the \"least Christ-like person.\"",
     "url": "https://www.realitytea.com/2025/11/26/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-11-recap-ladies-who-lunch-the-sequel/",
     "by": "Reality Tea"
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "crown",
+     "text": "Mary preaches, and then she feeds them."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Lisa and Meredith haven't changed their story about the flight."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Britani"
+     ],
+     "mood": "fight",
+     "text": "Meredith finally faces Britani."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "tears",
+     "text": "Bronwyn gets some news that changes everything."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e12",
@@ -3670,7 +7971,37 @@
      "Her U.S. citizenship"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "crown",
+     "text": "Bronwyn's an American citizen, so she has a tea party."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "It turns into the other kind of tea. Meredith's on the spot."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "peace",
+     "text": "Angie has a surprise. They're all going to Greece."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "laugh",
+     "text": "Bronwyn fetches Todd from the airport dressed as a sloth. They'd just been fighting."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e13",
@@ -3698,7 +8029,32 @@
      "Breakfast"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "crown",
+     "text": "Santorini. There are beaches, and shops."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Heather"
+     ],
+     "mood": "fight",
+     "text": "Meredith and Heather's fight comes too."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "Angie takes them to see the sunset. Lisa's still getting her face done."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e14",
@@ -3730,7 +8086,31 @@
      "An apartment"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "It's Mother's Day, and Meredith misses her chance to talk to her son."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "Some of them ride donkeys, and some of them cook."
+    },
+    {
+     "who": [
+      "Britani",
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "Angie was rude about Britani's hair once. Britani has trademarked it."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e15",
@@ -3751,7 +8131,38 @@
      "Trees"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "They have their pictures taken in flying dresses. \"Mother is serving!\" shouts Whitney."
+    },
+    {
+     "who": [
+      "Britani"
+     ],
+     "mood": "cold",
+     "text": "There's a quiet zone at the spa. \"But what about me?\" says Britani."
+    },
+    {
+     "who": [
+      "Mary",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Mary's watching Meredith. Too many highs, she says, and too many lows."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "talk",
+     "text": "Lisa explains how she feels about trees."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e16",
@@ -3780,7 +8191,40 @@
     ],
     "c": 2
    },
-   "drama": "They've put on a play about each other, and it's gone about as well as that sounds. Heather and Whitney are shouting at Meredith from both sides, and she goes to the bathroom. \"Why are we here if we're not friends?\" says Mary. Everybody's been saying that they're worried about Meredith, and nobody will say it to Meredith, so Mary does. Meredith asks if they want her to say that she's not okay when she is. Then Bronwyn says that she saw Seth with another woman. Only Lisa's on Meredith's side."
+   "drama": "They've put on a play about each other, and it's gone about as well as that sounds. Heather and Whitney are shouting at Meredith from both sides, and she goes to the bathroom. \"Why are we here if we're not friends?\" says Mary. Everybody's been saying that they're worried about Meredith, and nobody will say it to Meredith, so Mary does. Meredith asks if they want her to say that she's not okay when she is. Then Bronwyn says that she saw Seth with another woman. Only Lisa's on Meredith's side.",
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "laugh",
+     "text": "They watch a Greek play about themselves. It opens with Lisa, \"one of the eldest.\""
+    },
+    {
+     "who": [
+      "Heather",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "Heather and Whitney shout at Meredith from both sides."
+    },
+    {
+     "who": [
+      "Mary",
+      "Meredith"
+     ],
+     "mood": "tears",
+     "text": "They're all worried about Meredith, and nobody will say it to her. So Mary does."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Bronwyn says something about Seth. Only Lisa's on Meredith's side now."
+    }
+   ]
   },
   {
    "id": "rhoslc-s06e17",
@@ -3801,6 +8245,40 @@
      "A laptop"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn",
+      "Lisa"
+     ],
+     "mood": "fight",
+     "text": "They'd made peace, and now they go over who broke it."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Are Heather and Angie working together? Lisa thinks so."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "Angie has brought her evidence. It's on a scroll."
+    }
+   ],
+   "art": {
+    "kind": "num",
+    "title": "A big one",
+    "big": "100",
+    "unit": "episodes",
+    "text": "This is the show's hundredth.",
+    "url": "https://www.realitytea.com/2026/01/13/real-housewives-of-salt-lake-city-season-6-episode-17-recap-reunion-part-one/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3822,6 +8300,45 @@
      "The flight home"
     ],
     "c": 2
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary talks about her son, and her church."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Mary"
+     ],
+     "mood": "fight",
+     "text": "They still can't agree about the flight. \"Their math doesn't math and ours does,\" says Lisa."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Meredith says why it has been so bad with Britani."
+    },
+    {
+     "who": [
+      "Heather",
+      "Meredith"
+     ],
+     "mood": "cold",
+     "text": "Heather tells Meredith that she's done."
+    }
+   ],
+   "art": {
+    "kind": "quote",
+    "who": "Heather",
+    "text": "Our friendship is over from this moment on.",
+    "url": "https://www.realitytea.com/2026/01/21/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-18-recap-meredith-and-lisa-deny-all-charges/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -3843,7 +8360,32 @@
      "Heather and Angie"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "tears",
+     "text": "Bronwyn talks about her mother, and about Todd."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Lisa and Whitney both cry about their marriages."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Meredith"
+     ],
+     "mood": "fight",
+     "text": "What did Meredith tell Bronwyn in Greece, off camera? They don't agree on that either."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e01",
@@ -3869,7 +8411,39 @@
      "Lisa"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "tears",
+     "text": "Mary has lost her son. They put everything down and go to her."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Whitney has said harsh things about Lisa and Meredith in public. She'll have to answer for them."
+    },
+    {
+     "who": [
+      "Heather",
+      "Bronwyn"
+     ],
+     "mood": "peace",
+     "text": "Heather and Bronwyn are both seeing somebody new."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lisa and John are finding their way back to each other."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e02",
@@ -3896,7 +8470,30 @@
      "A concert"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "After the homegoing Lisa takes them all skiing."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "laugh",
+     "text": "Bronwyn's happy with Brandon."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney can see that a lot of things in her life have to change."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e03",
@@ -3923,7 +8520,32 @@
      "New Year's Eve"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Angie K"
+     ],
+     "mood": "laugh",
+     "text": "It's St. Patrick's Day in San Francisco, and they're in green wigs."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Quai"
+     ],
+     "mood": "talk",
+     "text": "Angie tells everybody something about Quai, the new one."
+    },
+    {
+     "who": [
+      "Quai"
+     ],
+     "mood": "cold",
+     "text": "It isn't such a fun night after that."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e04",
@@ -3950,7 +8572,33 @@
      "Mary"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney",
+      "Quai"
+     ],
+     "mood": "cold",
+     "text": "Whitney and Quai's friendship is wobbling."
+    },
+    {
+     "who": [
+      "Britani",
+      "Bronwyn"
+     ],
+     "mood": "talk",
+     "text": "Britani has receipts on Bronwyn, and they all have questions."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Heather"
+     ],
+     "mood": "tears",
+     "text": "Angie tells Heather a secret."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e05",
@@ -3977,7 +8625,31 @@
      "Their marriages"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney talks about her marriage. It's ending."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "So is Bronwyn's. They compare notes."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "They end the trip with a boat ride."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e06",
@@ -4003,7 +8675,32 @@
      "A Boss Lady Brunch"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "crown",
+     "text": "Mary gives a Boss Lady Brunch, to get them all in one room."
+    },
+    {
+     "who": [
+      "Whitney",
+      "Quai"
+     ],
+     "mood": "fight",
+     "text": "Whitney and Quai still can't agree."
+    },
+    {
+     "who": [
+      "Quai",
+      "Meredith"
+     ],
+     "mood": "talk",
+     "text": "Quai tells Meredith something that she wasn't expecting."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e07",
@@ -4024,7 +8721,30 @@
      "Their mothers"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "crown",
+     "text": "It's Heather's Jupiter year, so everybody comes as their star sign."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "peace",
+     "text": "She's brought Tripp. It's the first time that they've met him."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "They act like their signs too, and the party nearly doesn't survive it."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e08",
@@ -4049,7 +8769,40 @@
      "Reiki"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Quai"
+     ],
+     "mood": "peace",
+     "text": "Quai has a Reiki day, to heal the group."
+    },
+    {
+     "who": [
+      "Mary",
+      "Angie K"
+     ],
+     "mood": "tears",
+     "text": "Mary's grieving, and she and Angie are drifting apart."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Bronwyn has it out with Angie, and with Heather."
+    },
+    {
+     "who": [
+      "Lisa",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Lisa and Whitney are stuck."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e09",
@@ -4076,7 +8829,37 @@
      "A nightclub"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Meredith tries out the menu for her caviar lounge."
+    },
+    {
+     "who": [
+      "Quai"
+     ],
+     "mood": "cold",
+     "text": "There's another party across town, and Quai's stuck between the two."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney's daughter turns 16. There's a hard talk about the marriage as well."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "laugh",
+     "text": "Muzzy meets the new boyfriend."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e10",
@@ -4101,7 +8884,39 @@
      "Todd"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K",
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Angie and Whitney talk about their marriages."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Bronwyn sits down with Todd."
+    },
+    {
+     "who": [
+      "Mary",
+      "Angie K"
+     ],
+     "mood": "peace",
+     "text": "Mary and Angie try again, at Heather's garden party."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Somebody's been telling Mary things. Everyone wants to know who."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e11",
@@ -4121,7 +8936,37 @@
      "A runway show"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "They land in Maui, still asking who's been talking to Mary."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "It's one of them, and she's on the trip."
+    },
+    {
+     "who": [
+      "Meredith"
+     ],
+     "mood": "crown",
+     "text": "Meredith has the biggest DJ job of her life."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lisa and John are closer than ever."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e12",
@@ -4141,7 +8986,31 @@
      "Mary"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Day two is about how Heather's been behaving."
+    },
+    {
+     "who": [
+      "Angie K",
+      "Mary"
+     ],
+     "mood": "peace",
+     "text": "Angie finally tells Mary the truth about her marriage."
+    },
+    {
+     "who": [
+      "Quai"
+     ],
+     "mood": "fight",
+     "text": "Quai stands up for herself."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e13",
@@ -4169,7 +9038,31 @@
      "A wedding"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney tells them what she's decided about Justin."
+    },
+    {
+     "who": [
+      "Bronwyn",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Bronwyn spends the day trying to make it right with Mary. Then she runs out of patience."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "Angie gives a roast. Then her jokes stop sounding like jokes."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e14",
@@ -4196,7 +9089,30 @@
      "A proposal"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "cold",
+     "text": "The roast isn't over. Not everybody thought that it was funny."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "talk",
+     "text": "They spend the last day in two groups, and each has its own review."
+    },
+    {
+     "who": [
+      "Angie K"
+     ],
+     "mood": "fight",
+     "text": "The luau's peaceful until somebody stands up to answer the roast."
+    }
+   ]
   },
   {
    "id": "rhoslc-s07e15",
@@ -4218,7 +9134,38 @@
      "A song"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "crown",
+     "text": "Lisa sings her new song at Premiere. Not everyone's on the list."
+    },
+    {
+     "who": [
+      "Whitney"
+     ],
+     "mood": "tears",
+     "text": "Whitney and Justin talk about what happens next."
+    },
+    {
+     "who": [
+      "Bronwyn"
+     ],
+     "mood": "talk",
+     "text": "Bronwyn opens up about her relationship."
+    },
+    {
+     "who": [
+      "Meredith",
+      "Bronwyn"
+     ],
+     "mood": "fight",
+     "text": "Meredith and Seth have a score to settle with Bronwyn. It's a year old."
+    }
+   ]
   }
  ],
  "places": [

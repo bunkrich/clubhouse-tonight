@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · The rewatch guides get a new look (PR 198)
+- **Asked:** Brent (Dec 30): "Completely audit and overhaul how these pages look. They should be interesting, beautiful, match the website, and have right spacing", then "It still needs maybe more infographic or something. It's just like a wall of text."
+- **Shipped:** every kind of guide page redrawn (DESIGN.md 4.8 has the rules). Episodes told in scenes with faces, small graphics, feuds as stories, a timeline and a card a person before each season, a trip map and a viewers chart on every season that has the facts for them.
+- **Data:** about 360 facts from more than 100 outlets joined the guides, and wrong ones found on the way were put right. New fields in `rewatch.schema.json`: `beats`, `art`, `game`, `feuds`, `reunion.seats`, `before.who[].hook`, `web.hue`. `data/extras/outlets.json` names the outlets; a story kept by the Internet Archive is named for its own outlet.
+- **Scenes and feud stories:** written for all 2,228 aired episodes of the 13 casts, from the guides' own notes and stories (298 feuds, 195 small graphics). An episode that airs later has its story cut into lines by the script until the weekly routine writes its scenes.
+- **Held by:** `tests/test_rewatch_look.py`, `tests/test_rewatch_live.py`, `scripts/extras/validate.py`.
+
 ## 2026-12-30 · A rewatch guide for every Housewives cast
 - **Asked:** Brent (Dec 30): "let's add the rewatch guides for all the Real Housewives. Do one franchise at a time ... and then go back through all the seasons again".
 - **Shipped:** `/extras/rewatch/` and a guide for each of 13 casts (Dallas was live already), 2,229 episodes. A guide has a front page, a page per season, `/cast/`, `/party/` and `/tour/`. Every episode has a note, a spoiler-free hook and a trivia question; most big ones have the drama told in full. Where a source backs it there is also a fun fact, a recap link, the cast's old blog posts, who else is on screen, and the places on the globe.

@@ -201,7 +201,7 @@ function render(o) {
   return out;
 }
 
-module.exports = { render };
+module.exports = { render, band, tops };
 
 if (require.main === module) {
   const o = JSON.parse(fs.readFileSync(0, "utf8")), pages = render(o);

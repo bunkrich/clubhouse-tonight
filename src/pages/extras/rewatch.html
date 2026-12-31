@@ -5,28 +5,28 @@
      passport) and draws the friendship web, the viewers chart and the globe from /extras/data/rewatch-<key>.json.
      Built by rewatch() in src/build/extras.js from data/extras/editorial/rewatch-<key>.json, in the show's colours. -->
 {{head}}
-<body class="lit rw" style="{{lit}}" data-rw="{{key}}">
+<body class="lit rw rwpg" style="{{lit}}" data-rw="{{key}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{band}}
 {{header}}
 <main id="main">
 <div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/">Rewatch</a><span aria-hidden="true">›</span><span>{{city}}</span></p>
-<p class="eyebrow">{{show}} · {{years}}</p><h1 class="title">The {{city}} <span class="g">rewatch companion</span></h1><p class="lede">All {{n}} episodes in order. {{lede}} Tick them off as you go, answer each one’s trivia, earn a badge for every season, and keep the spoilers hidden until you get there.</p></div>
+<h1 class="title">The {{city}} rewatch</h1><p class="answer"><b>{{n}} episodes, {{sn}}, about {{hours}} hours.</b> {{lede}}</p>
+{{faces}}</div>
 <div class="wrap"><div class="card rwme" id="me" data-facts="episode"><div class="rwp"><p class="k" id="meN">0 of {{n}} watched</p><div class="rwbar" aria-hidden="true"><i id="meBar"></i></div></div>
 <p class="k">Up next</p><h2 id="nextT"><a href="{{first_href}}" data-fact="title">{{first_title}}</a></h2><p class="sub" id="nextS">{{first_line}}</p><div class="rwhk" id="nextH"></div>
 <p class="acts" id="nextA"><a class="pk pko" href="{{first_pk}}" data-track="peacock">{{play}}Watch on Peacock ↗</a><button class="btn" type="button" id="nextDone" hidden>Mark watched</button></p></div></div>
-<div class="wrap"><div class="tiles">{{tiles}}</div></div>
 <section class="band" aria-labelledby="h-eps"><div class="wrap"><h2 class="sec" id="h-eps">The seasons</h2>
-<p class="sub">Open a season for its episodes: a note on each, the trivia, WWHL that night and a Peacock link.</p>
-<ul class="rwsg">{{seasons}}</ul>
+<ul class="rwsn">{{seasons}}</ul>
 <p class="cred">{{fix}}</p></div></section>
 {{passport}}
 <section class="band" aria-labelledby="h-web"><div class="wrap"><h2 class="sec" id="h-web">Friends and feuds</h2><p class="sub">{{web_note}}</p>
-<div class="card rwweb"><div class="seg" id="webC" role="group" aria-label="Pick a point in the show">{{chapters}}</div><div class="rwsvg" id="web" role="img" aria-label="The friendship web"></div><div id="webF"></div><p class="rwkey"><span><i class="cl"></i>Close</span><span><i class="fd"></i>Feuding</span></p></div></div></section>
+<div class="card rwweb"><div class="seg" id="webC" role="group" aria-label="Pick a point in the show">{{chapters}}</div><div class="rwsvg" id="web" data-hue="{{hues}}" role="img" aria-label="The friendship web"></div><div id="webF"></div><p class="rwkey"><span><i class="cl"></i>Close</span><span><i class="fd"></i>Feuding</span></p></div></div></section>
 {{viewers}}
 <section class="band" aria-labelledby="h-map"><div class="wrap"><h2 class="sec" id="h-map">Where they went</h2><p class="sub">Every place the episodes name: public places only, never a home.</p>
 <div class="card rwmap"><div class="seg" role="group" aria-label="Map view"><button type="button" aria-pressed="true" data-v="na">Near home</button><button type="button" aria-pressed="false" data-v="w">The world</button></div><div class="rwat"><canvas id="map" role="img" aria-label="A globe with every place in the show, and an arc from {{city}} to each trip"></canvas></div><p class="k" id="mapR" aria-live="polite">Tap a pin for its place and episodes.</p></div>
-<ul class="rwpl">{{places}}</ul></div></section>
+<details class="rwtg card"><summary>All {{places_n}} places, with a map link{{chev}}</summary><ul class="rwpl">{{places}}</ul></details></div></section>
 <section class="band" aria-label="More for your rewatch"><div class="wrap rwmore">{{more}}</div></section>
 <section class="band"><div class="wrap"><p class="acts"><a class="pk pko" href="{{peacock}}" data-track="peacock">{{city}} on Peacock ↗</a><a class="btn" href="/extras/watch/?f={{key}}">Plan the {{city}} binge</a>{{pod}}</p>
 <p class="cred">Titles and dates from <a href="{{tvmaze}}">TVmaze</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), WWHL guests from TVmaze's listings, viewers as reported on <a href="{{wiki}}">Wikipedia</a>. Notes and the friendship web are our own words and opinions. Your ticks stay on this device. Checked {{checked}}.</p></div></section>

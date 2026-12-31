@@ -70,6 +70,24 @@
       "by": "Reality Tea"
      },
      {
+      "text": "ABC News got the emails. They showed that the Salahis had never been given an invitation.",
+      "url": "https://abcnews.com/Politics/emails-show-salahis-white-house-state-dinner-invite/story?id=9215516&page=2",
+      "by": "ABC News",
+      "when": "December 2009"
+     },
+     {
+      "text": "Congress asked the Salahis to come and explain it. They didn't go.",
+      "url": "https://web.archive.org/web/2009/http://kdka.com/national/white.house.crashers.2.1346451.html",
+      "by": "KDKA",
+      "when": "December 2009"
+     },
+     {
+      "text": "Redskins cheerleaders had a story about her too. She'd joined in at a game that year, and they didn't think that she knew the moves.",
+      "url": "https://www.nypost.com/p/news/national/she_an_im_pom_ster_I94l2CpClhVFxYoG65v7NN#ixzz0Yczio0H9",
+      "by": "New York Post",
+      "when": "December 2009"
+     },
+     {
       "text": "That December Bravo was asking people what they'd think if the two of them were in it.",
       "url": "https://www.realitytea.com/2009/12/22/bravo-asking-public-about-real-housewives-of-dc-white-house-crashers/",
       "by": "Reality Tea"
@@ -81,6 +99,63 @@
       "text": "Bravo ended the show in April 2011, after one season.",
       "url": "https://www.realitytea.com/2011/04/08/bravo-confirms-real-housewives-of-dc-is-canceled-housewives-react/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "Michaele put out a pop song called \"Bump It!\"",
+      "url": "https://www.latimes.com/archives/blogs/ministry-of-gossip/story/2011-06-27/michaele-salahi-sings-bump-it-on-purpose-sexy-poses-in-a-white-bikini-no-really",
+      "by": "Los Angeles Times"
+     },
+     {
+      "text": "Michaele and Tareq's divorce was finished in August 2012.",
+      "url": "https://web.archive.org/web/20120824233234/http://www.nvdaily.com/news/2012/08/salahi-legal-battles-end-amid-courtroom-sparring.php",
+      "by": "Northern Virginia Daily"
+     },
+     {
+      "text": "Neal Schon, the guitarist in Journey, proposed to Michaele on stage at a concert in Baltimore.",
+      "url": "https://www.washingtonpost.com/blogs/reliable-source/post/michaele-salahi-and-neal-schon-get-engaged--onstage-of-course/2012/10/15/7d6a5a96-1682-11e2-a55c-39408fbe6a4b_bl",
+      "by": "Washington Post"
+     },
+     {
+      "text": "Michaele and Neal got married in San Francisco, on pay-per-view. It cost $14.95 to watch.",
+      "url": "https://www.washingtonpost.com/blogs/reliable-source/wp/2013/12/16/michaele-salahi-and-neal-schon-tie-the-knot-in-a-pay-per-view-wedding/",
+      "by": "Washington Post"
+     }
+    ],
+    "who": [
+     {
+      "name": "Michaele Salahi",
+      "hook": "Known all over the world for one dinner",
+      "text": "It was the couple's own pictures that gave them away. They'd put them on Facebook after the dinner.",
+      "url": "https://web.archive.org/web/2012/http://www.timesonline.co.uk/tol/news/world/us_and_americas/article6932858.ece",
+      "by": "The Times"
+     },
+     {
+      "name": "Cat Ommanney",
+      "hook": "Just married a news photographer",
+      "text": "Cat is British. She'd just married Charles Ommanney, who took pictures for Newsweek.",
+      "url": "https://www.washingtonpost.com/express/wp/2010/08/06/real-housewives-dc-series-premiere-michaele-salahi-bravo/",
+      "by": "Washington Post"
+     },
+     {
+      "name": "Lynda Erkiletian",
+      "hook": "Runs a modeling agency in Georgetown",
+      "text": "Lynda owned T.H.E. Artist Agency, which finds work for models.",
+      "url": "https://www.washingtonpost.com/express/wp/2010/08/06/real-housewives-dc-series-premiere-michaele-salahi-bravo/",
+      "by": "Washington Post"
+     },
+     {
+      "name": "Stacie Scott Turner",
+      "hook": "Sells houses for Sotheby's",
+      "text": "Stacie was a real estate agent for Sotheby's.",
+      "url": "https://www.washingtonpost.com/express/wp/2010/08/06/real-housewives-dc-series-premiere-michaele-salahi-bravo/",
+      "by": "Washington Post"
+     },
+     {
+      "name": "Mary Schmidt Amons",
+      "hook": "Five kids and a big house in McLean",
+      "text": "Mary called herself a super-mom. She had five children.",
+      "url": "https://www.washingtonpost.com/express/wp/2010/08/06/real-housewives-dc-series-premiere-michaele-salahi-bravo/",
+      "by": "Washington Post"
      }
     ]
    },
@@ -95,11 +170,118 @@
       "text": "She said that she hadn't talked to the Salahis since the last episode was filmed, except when they had to do press together.",
       "url": "https://www.realitytea.com/2010/10/11/dc-housewife-stacie-turner-planning-to-meet-birth-father-talks-salahis-gay-marriage-reunion/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "The cast watched the last episode together, and Mary talked to Washingtonian about it the day after.",
+      "url": "https://washingtonian.com/2010/10/08/real-housewives-the-aftermath-with-mary-amons/",
+      "by": "Washingtonian"
      }
     ],
     "walk": "Michaele couldn't find her invitation on the way to the White House, and she and Tareq went in anyway. Cat had been asked to the White House Christmas party, and then she hadn't. Cat's marriage is over. Lynda won't sit next to Tareq on her own.",
     "look": "Andy, who has read the emails."
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Michaele",
+      "Mary"
+     ],
+     "title": "What Tareq said",
+     "beats": [
+      {
+       "e": 4,
+       "text": "The Salahis are giving a grape stomp. Mary asks why she's been called the town gossip, and Michaele's husband starts to say something about her daughter."
+      },
+      {
+       "e": 5,
+       "text": "At the winery, he says it."
+      },
+      {
+       "e": 9,
+       "text": "The others go to see the Salahis one more time. Mary won't."
+      },
+      {
+       "e": 11,
+       "text": "At the reunion, he says sorry. Somebody has to tell him to."
+      }
+     ],
+     "turn": 5,
+     "end": "It's the last hour that D.C. ever got."
+    },
+    {
+     "who": [
+      "Cat",
+      "Michaele"
+     ],
+     "title": "Who gets into the White House?",
+     "beats": [
+      {
+       "e": 4,
+       "text": "There's security at a grape stomp, and Cat wants to know why. At dinner, Michaele says that nobody gets in to hear a president without a ticket."
+      },
+      {
+       "e": 8,
+       "text": "Michaele has her hair done for the White House. Could they see the invitation? She looks in her bag."
+      },
+      {
+       "e": 9,
+       "text": "By morning the Salahis are on every front page. Cat had been asked to a Christmas party there, and now she hasn't. You're a disgrace to the country, she tells them."
+      },
+      {
+       "e": 11,
+       "text": "Andy has read the emails. Michaele says that they left because of the soup."
+      }
+     ],
+     "turn": 9,
+     "end": "\"You work hard, you give a lotta love, you end up at the White House,\" Michaele had said, on the way there."
+    },
+    {
+     "who": [
+      "Stacie",
+      "Michaele"
+     ],
+     "title": "Some paperwork, please",
+     "beats": [
+      {
+       "e": 3,
+       "text": "The Salahis join Stacie and her husband in Paris, and the couples click."
+      },
+      {
+       "e": 6,
+       "text": "Michaele wants to buy a house from Stacie, for up to $12 million. Stacie has seen the winery and knows that it's closed. She'd like some paperwork first."
+      },
+      {
+       "e": 9,
+       "text": "After the dinner, Stacie has them over. How do they feel about it? Michaele can't discuss it, and smiles."
+      }
+     ],
+     "turn": 6,
+     "end": "There isn't any shame, says Tareq."
+    },
+    {
+     "who": [
+      "Cat",
+      "Stacie"
+     ],
+     "title": "Mean girl",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Cat has dinner at Stacie's, and learns that D.C. has rules."
+      },
+      {
+       "e": 4,
+       "text": "Somebody who works for the Salahis calls Cat a name. Stacie's husband thinks that she'd earned it."
+      },
+      {
+       "e": 7,
+       "text": "Stacie's friend brings up an old dinner, and calls Cat a mean girl. Cat has just lost a friend, and she cries."
+      }
+     ],
+     "turn": 7,
+     "end": "Then she goes out for a drink, and has a few things to say about the neighbors."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -127,7 +309,32 @@
      "Golf"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Michaele",
+      "Lynda"
+     ],
+     "mood": "cold",
+     "text": "Michaele has a polo event, and Lynda skips it."
+    },
+    {
+     "who": [
+      "Cat",
+      "Stacie"
+     ],
+     "mood": "laugh",
+     "text": "At Stacie's table, Cat learns that D.C. has rules."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary frets over her birthday list."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e02",
@@ -146,7 +353,31 @@
      "Lynda's"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "laugh",
+     "text": "Mary's daughter Lolly moves back in."
+    },
+    {
+     "who": [
+      "Stacie"
+     ],
+     "mood": "cold",
+     "text": "Stacie gives a soul food dinner, and a guest spoils it."
+    },
+    {
+     "who": [
+      "Lynda",
+      "Michaele"
+     ],
+     "mood": "fight",
+     "text": "Lynda has something to say to Michaele."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e03",
@@ -171,7 +402,31 @@
      "London"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Michaele",
+      "Stacie"
+     ],
+     "mood": "peace",
+     "text": "The Salahis tag along on Stacie's trip to Paris, and the couples click."
+    },
+    {
+     "who": [
+      "Cat"
+     ],
+     "mood": "cold",
+     "text": "Cat hits a snag with her book cover."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Mary's fashion dinner sours."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e04",
@@ -211,7 +466,40 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "The Salahis have hired security for a grape stomp, and Cat would like to know why. One of the actresses hired for the day calls Cat a name. \"You generally don't expect your service provider to call the customer a b*tch,\" says Stacie's husband, Jason, \"but keeping it real, Cat was being a b*tch.\" The grapes are from a store, and there's no juice. Cat leaves. At dinner somebody mentions the gala that the Salahis were walked out of, and Michaele says that nobody gets in where the president's speaking without a ticket. Mary asks why she's been called the town gossip, and Tareq starts to say something about Mary's daughter."
+   "drama": "The Salahis have hired security for a grape stomp, and Cat would like to know why. One of the actresses hired for the day calls Cat a name. \"You generally don't expect your service provider to call the customer a b*tch,\" says Stacie's husband, Jason, \"but keeping it real, Cat was being a b*tch.\" The grapes are from a store, and there's no juice. Cat leaves. At dinner somebody mentions the gala that the Salahis were walked out of, and Michaele says that nobody gets in where the president's speaking without a ticket. Mary asks why she's been called the town gossip, and Tareq starts to say something about Mary's daughter.",
+   "beats": [
+    {
+     "who": [
+      "Cat",
+      "Michaele"
+     ],
+     "mood": "laugh",
+     "text": "The Salahis have hired security for a grape stomp. Cat would like to know why."
+    },
+    {
+     "who": [
+      "Cat",
+      "Stacie"
+     ],
+     "mood": "fight",
+     "text": "Somebody who's been hired for the day calls Cat a name. She'd earned it, says Stacie's husband."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "cold",
+     "text": "Nobody gets in to hear a president without a ticket, says Michaele. Remember that."
+    },
+    {
+     "who": [
+      "Michaele",
+      "Mary"
+     ],
+     "mood": "cold",
+     "text": "Who called Mary the town gossip? The answer brings up her daughter."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e05",
@@ -239,7 +527,24 @@
     ],
     "c": 2
    },
-   "recap": "https://www.realitytea.com/2010/09/10/the-real-housewives-of-dc-recap-the-gruesome-twosome/"
+   "recap": "https://www.realitytea.com/2010/09/10/the-real-housewives-of-dc-recap-the-gruesome-twosome/",
+   "beats": [
+    {
+     "who": [
+      "Mary",
+      "Michaele"
+     ],
+     "mood": "fight",
+     "text": "The Salahis make accusations about Mary's daughter."
+    },
+    {
+     "who": [
+      "Cat"
+     ],
+     "mood": "cold",
+     "text": "At Edwina's party, Cat stirs it up."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e06",
@@ -282,7 +587,39 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Michaele and Tareq want to buy a house from Stacie, and it has to hold 200 to 250 guests. She asks what they'd like to spend. Between $100,000 and $12 million, says Michaele. Tareq says that eight is the limit. Stacie has seen the winery and knows that it's closed, so she'd like some paperwork before she shows them anything. Later the police are at the winery, because of a fight in Tareq's family, and Michaele cries. It's the one thing that she can't fix, she says."
+   "drama": "Michaele and Tareq want to buy a house from Stacie, and it has to hold 200 to 250 guests. She asks what they'd like to spend. Between $100,000 and $12 million, says Michaele. Tareq says that eight is the limit. Stacie has seen the winery and knows that it's closed, so she'd like some paperwork before she shows them anything. Later the police are at the winery, because of a fight in Tareq's family, and Michaele cries. It's the one thing that she can't fix, she says.",
+   "beats": [
+    {
+     "who": [
+      "Stacie",
+      "Michaele"
+     ],
+     "mood": "laugh",
+     "text": "Stacie helps Michaele to look for a house. It has to hold 200 guests, at least."
+    },
+    {
+     "who": [
+      "Michaele",
+      "Stacie"
+     ],
+     "mood": "cold",
+     "text": "Between $100,000 and $12 million, says Michaele. Stacie would like some paperwork."
+    },
+    {
+     "who": [
+      "Cat"
+     ],
+     "mood": "tears",
+     "text": "Cat is grieving for a friend, alone."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "tears",
+     "text": "There's a fight in Tareq's family. It's the one thing that she can't fix, says Michaele."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e07",
@@ -324,7 +661,32 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "It starts with ice cream. Stacie's little boy asks which of the mothers is the oldest, and Cat's daughter says Mary. When the children have gone Stacie's friend Erika tells Cat that she's a mean girl, and brings up an evening at Stacie's when Cat was rude about Tyra Banks. Cat cries. She's just lost a friend, and says that she could never speak to anybody in that way. Then she meets a friend for a drink and tells him about her neighbors, the \"filthy desperate housewives\" with their dogs."
+   "drama": "It starts with ice cream. Stacie's little boy asks which of the mothers is the oldest, and Cat's daughter says Mary. When the children have gone Stacie's friend Erika tells Cat that she's a mean girl, and brings up an evening at Stacie's when Cat was rude about Tyra Banks. Cat cries. She's just lost a friend, and says that she could never speak to anybody in that way. Then she meets a friend for a drink and tells him about her neighbors, the \"filthy desperate housewives\" with their dogs.",
+   "beats": [
+    {
+     "who": [
+      "Cat",
+      "Stacie"
+     ],
+     "mood": "laugh",
+     "text": "Cat has finished her memoir, and reads the racy parts out loud."
+    },
+    {
+     "who": [
+      "Mary",
+      "Cat"
+     ],
+     "mood": "laugh",
+     "text": "Which of the mothers is the oldest, asks Stacie's little boy? Mary, says Cat's daughter."
+    },
+    {
+     "who": [
+      "Cat"
+     ],
+     "mood": "tears",
+     "text": "Stacie's friend calls Cat a mean girl, and Cat cries."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e08",
@@ -364,7 +726,37 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Michaele's having her hair and makeup done for the White House, and she's in a red sari that she can't tie. The hairdresser asks to see the invitation. Michaele looks in her bag, and looks again. The show keeps rolling while a producer asks for it too, because it'd make a nice shot. There isn't one. \"You work hard, you give a lotta love, you end up at the White House,\" she says, and they get in the limo."
+   "drama": "Michaele's having her hair and makeup done for the White House, and she's in a red sari that she can't tie. The hairdresser asks to see the invitation. Michaele looks in her bag, and looks again. The show keeps rolling while a producer asks for it too, because it'd make a nice shot. There isn't one. \"You work hard, you give a lotta love, you end up at the White House,\" she says, and they get in the limo.",
+   "beats": [
+    {
+     "who": [
+      "Stacie"
+     ],
+     "mood": "talk",
+     "text": "Stacie finds a link to her roots, at the Nigerian Embassy."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "laugh",
+     "text": "Michaele's dressing for the White House, in a red sari that she can't tie."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "cold",
+     "text": "Can we see the invitation? She looks in her bag, and looks again."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "crown",
+     "text": "She gets in the limo."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e09",
@@ -410,7 +802,39 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "At the first checkpoint their names aren't on the list. By morning they're on every front page. Cat had been asked to the White House Christmas party, and now she hasn't. The others decide to see the Salahis one more time, at Stacie's. Mary and Lynda won't come. Cat comes, tells them that they're a disgrace to the country, and goes. Stacie asks how they feel about it all. Michaele says that she can't discuss it, and smiles. Jason hopes that they'll be able to take the shame off their name one day. Tareq says that there isn't any shame."
+   "drama": "At the first checkpoint their names aren't on the list. By morning they're on every front page. Cat had been asked to the White House Christmas party, and now she hasn't. The others decide to see the Salahis one more time, at Stacie's. Mary and Lynda won't come. Cat comes, tells them that they're a disgrace to the country, and goes. Stacie asks how they feel about it all. Michaele says that she can't discuss it, and smiles. Jason hopes that they'll be able to take the shame off their name one day. Tareq says that there isn't any shame.",
+   "beats": [
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "cold",
+     "text": "At the first checkpoint, their names aren't on the list."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "laugh",
+     "text": "By morning they're on every front page."
+    },
+    {
+     "who": [
+      "Cat",
+      "Michaele"
+     ],
+     "mood": "fight",
+     "text": "You're a disgrace to the country, Cat tells them."
+    },
+    {
+     "who": [
+      "Stacie",
+      "Michaele"
+     ],
+     "mood": "talk",
+     "text": "How do they feel about it all, asks Stacie? Michaele can't discuss it, and smiles."
+    }
+   ]
   },
   {
    "id": "rhodc-s01e10",
@@ -445,6 +869,29 @@
      "url": "https://www.realitytea.com/2010/10/15/the-real-housewives-of-dc-reunion-part-1-recap/",
      "by": "Reality Tea"
     }
+   ],
+   "beats": [
+    {
+     "who": [
+      "Cat"
+     ],
+     "mood": "tears",
+     "text": "Cat talks about her marriage ending."
+    },
+    {
+     "who": [
+      "Lynda"
+     ],
+     "mood": "cold",
+     "text": "Lynda won't share a stage with Tareq, unless Ebong comes out too."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "cold",
+     "text": "They pick at Michaele's story."
+    }
    ]
   },
   {
@@ -476,7 +923,38 @@
      "by": "Reality Tea"
     }
    ],
-   "drama": "Andy has read the emails. The Salahis' friend at the Pentagon was still trying to get them tickets on the morning of the dinner. Tareq says that this proves they were invited. Andy says that it proves the opposite. So why did they leave before the food? Michaele says that it was lentil soup, and then that she didn't feel well. Tareq says sorry about Mary's daughter after Jason tells him to. Asked if they'd do it all again, the others say yes, with different people."
+   "drama": "Andy has read the emails. The Salahis' friend at the Pentagon was still trying to get them tickets on the morning of the dinner. Tareq says that this proves they were invited. Andy says that it proves the opposite. So why did they leave before the food? Michaele says that it was lentil soup, and then that she didn't feel well. Tareq says sorry about Mary's daughter after Jason tells him to. Asked if they'd do it all again, the others say yes, with different people.",
+   "beats": [
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "cold",
+     "text": "Andy has read the emails. Michaele's husband thinks that they prove they were invited."
+    },
+    {
+     "who": [
+      "Michaele"
+     ],
+     "mood": "laugh",
+     "text": "Why did they leave before the food? It was lentil soup, says Michaele."
+    },
+    {
+     "who": [
+      "Mary"
+     ],
+     "mood": "talk",
+     "text": "Tareq says sorry about Mary's daughter, after he's told to."
+    },
+    {
+     "who": [
+      "Lynda",
+      "Cat"
+     ],
+     "mood": "laugh",
+     "text": "Would they do it all again? Yes, they say, with different people."
+    }
+   ]
   }
  ],
  "places": [
@@ -1066,5 +1544,25 @@
     "linkLabel": "The Inn at Little Washington"
    }
   ]
- }
+ },
+ "homes": [
+  {
+   "name": "Lynda Erkiletian",
+   "place": "Washington, D.C.",
+   "year": 2009,
+   "price": "$5.3 million",
+   "text": "It was a condo at the Ritz-Carlton. She'd moved out before the show began, to a $2 million place in McLean.",
+   "url": "https://voices.washingtonpost.com/reliable-source/2010/08/whose_house_is_that_dc_housewi.html",
+   "by": "Washington Post"
+  },
+  {
+   "name": "Mary Amons",
+   "place": "McLean, Virginia",
+   "year": 2012,
+   "price": "$1.6 million",
+   "text": "It had been for sale since 2010, the year that the show was on.",
+   "url": "https://patch.com/virginia/mclean/the-mclean-ear-real-housewife-departs-mclean",
+   "by": "Patch"
+  }
+ ]
 }

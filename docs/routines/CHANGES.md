@@ -311,3 +311,7 @@ No routine file changes. The build says one more thing, and the daily run is who
 | `build.py`, which Daily 7 runs (not a routine) | The first sign of a full homepage was a stopped build | From 500 bytes under the limit (42,500 of 43,000) it also prints a line starting "HEADS UP", which asks for a mention in the run's summary | There is time to trim before a busy week stops the morning refresh |
 
 The scheduled-task prompts don't change.
+
+## Rewatch guides are told in scenes (Dec 31, 2026; Brent, about the guides: "It's just like a wall of text. Can you like make this more engaging and fun?")
+
+- `weekly.md` Part E: each new episode also gets `beats` (short scenes with who and what mood) and, only with a source, one `art` graphic. A new outlet goes in `data/extras/outlets.json`. Nothing else in the routine changed.

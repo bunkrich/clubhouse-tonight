@@ -770,17 +770,28 @@ class _Theme:
 
     def low(self, fg, surface, backs=None):
         """The lowest ratio of fg on that surface, over the plain page and every glow colour."""
-        out = []
+        out, fg = [], _rgba(fg)
         for b in (backs or self.all):
             s = surface(b)
-            out.append(ratio(_over(_rgba(fg), s), s))
+            out.append(ratio(_over(fg, s), s))
         return min(out)
 
     def flat(self, fg, bg):
         return ratio(_rgba(fg), _rgba(bg))
 
 
-def contrast_pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows=(), dark_shows=None):
+def contrast_pairs(*args, **kw):
+    """_pairs(), worked out once for the same colours: a million small sums, and a test run asks for them many times."""
+    key = repr((args, kw))
+    if key not in _PAIRS:
+        _PAIRS[key] = _pairs(*args, **kw)
+    return [dict(r) for r in _PAIRS[key]]
+
+
+_PAIRS = {}
+
+
+def _pairs(light, dark, shows, hol_light=None, hol_dark=None, more_glows=(), dark_shows=None):
     """Every pair as {group, what, need, light, dark}. group: badge, time, peacock (the three the plan names) or other.
     dark_shows: the shows as dark mode draws them (a neon colour in place of the bright one); left out, the same as light."""
     A = _Theme(light, shows, {**light, **(hol_light or {})}, more_glows)
@@ -1087,7 +1098,12 @@ BING = "7765178C1DBE782AD28A32F0FE0C4DCD"
 
 def _els(root, tag):
     """Every <tag> in the document, the head included (dom's own search only looks at what a reader sees)."""
-    return [n for n in root.walk(False) if n.tag == tag]
+    return [n for n in _every(root) if n.tag == tag]
+
+
+@functools.lru_cache(maxsize=400)
+def _every(root):
+    return tuple(root.walk(False))
 
 
 def _inner(node):
@@ -1687,6 +1703,7 @@ SCRIPT_SCHEME = re.compile(r"(javascript|vbscript|data):", re.I)
 URL_ATTRS = {"href", "src", "action", "formaction", "xlink:href", "poster", "background", "cite", "ping"}
 
 
+@functools.lru_cache(maxsize=400)
 def _addresses(page_html):
     """(tag, attribute, address) for every address a page's tags hold, with entities decoded."""
     from html.parser import HTMLParser

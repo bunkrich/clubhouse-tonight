@@ -69,18 +69,24 @@
     "left": "Seven women from four shows, one villa and no husbands. Kenya and Cynthia are best friends from Atlanta. Teresa and Melissa are sisters-in-law from New Jersey, and it's 2021, so they're still speaking. Ramona and Luann are from New York, and Kyle's from Beverly Hills.",
     "between": [
      {
+      "text": "They stayed at a villa called Triton, on Long Bay in Turks and Caicos. Kyle's husband, Mauricio, sells houses, and he helped them get it.",
+      "url": "https://popculture.com/reality-tv/news/real-housewives-ultimate-girls-trip-peek-inside-turks-and-caicos-mansion/",
+      "by": "PopCulture",
+      "when": "April 2021"
+     },
+     {
       "text": "They'd filmed it by May 2021. Luann had thought that Kenya, Teresa and Ramona would be the trouble.",
       "url": "https://www.realitytea.com/2021/05/20/luann-ramona-singer-ken-tre-drama/",
       "by": "Reality Tea"
      },
      {
-      "text": "Ramona and Luann had just finished a hard season in New York. There was a complaint against Ramona from Eboni, who was in it with them.",
-      "url": "https://www.realitytea.com/2021/11/16/kenya-moore-ramona-singer-not-racist/",
+      "text": "Cynthia had a lot of questions for Teresa about prison. She asked them.",
+      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
       "by": "Reality Tea"
      },
      {
-      "text": "Cynthia had a lot of questions for Teresa about prison. She asked them.",
-      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
+      "text": "Ramona and Luann had just finished a hard season in New York. There was a complaint against Ramona from Eboni, who was in it with them.",
+      "url": "https://www.realitytea.com/2021/11/16/kenya-moore-ramona-singer-not-racist/",
       "by": "Reality Tea"
      }
     ],
@@ -91,8 +97,97 @@
       "url": "https://www.realitytea.com/2022/03/04/cynthia-bailey-kenya-friendship-not-same/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Cynthia Bailey",
+      "hook": "She has a few questions",
+      "text": "They're for Teresa, about prison. She asks them.",
+      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Teresa Giudice",
+      "hook": "About to be asked about prison",
+      "text": "Cynthia would like to know how it was. LuAnn thinks that Teresa will be trouble.",
+      "url": "https://www.realitytea.com/2021/10/18/cynthia-bailey-asked-teresa-giudice-jail/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Luann de Lesseps",
+      "hook": "Has a list of who'll be trouble",
+      "text": "It's Kenya, Teresa and Ramona.",
+      "url": "https://www.realitytea.com/2021/05/20/luann-ramona-singer-ken-tre-drama/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Ramona Singer",
+      "hook": "Straight from a hard season",
+      "text": "There'd been a complaint about her in New York.",
+      "url": "https://www.realitytea.com/2021/11/16/kenya-moore-ramona-singer-not-racist/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kyle Richards",
+      "hook": "She found the villa",
+      "text": "Her husband sells houses, and he helped them get it.",
+      "url": "https://popculture.com/reality-tv/news/real-housewives-ultimate-girls-trip-peek-inside-turks-and-caicos-mansion/",
+      "by": "PopCulture"
+     }
     ]
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Ramona",
+      "Kenya"
+     ],
+     "title": "It took half an hour",
+     "beats": [
+      {
+       "e": 1,
+       "text": "They've never spent any time together. They're on a private jet, and Ramona's already calling her names. One of them is Porsha."
+      },
+      {
+       "e": 5,
+       "text": "Ramona picks some words that hurt Kenya, on a yacht. Then she says sorry, and it doesn't do the job."
+      },
+      {
+       "e": 6,
+       "text": "Ramona has a crush on a man called John. Kenya and Luann flirt with him, mostly to see her face."
+      },
+      {
+       "e": 7,
+       "text": "Ramona tries to make up with her on the last day."
+      }
+     ],
+     "turn": 1,
+     "end": "Kenya hasn't been back on a trip. Ramona has."
+    },
+    {
+     "who": [
+      "Cynthia",
+      "Kenya"
+     ],
+     "title": "They came as best friends",
+     "beats": [
+      {
+       "e": 3,
+       "text": "They came as best friends, and it's cooling."
+      },
+      {
+       "e": 6,
+       "text": "Cynthia has a moment, and thinks that Kenya takes it over."
+      },
+      {
+       "e": 7,
+       "text": "Cynthia breaks down, and wants her best friend. It's not the time or the place, says Kenya."
+      }
+     ],
+     "turn": 7,
+     "end": "It changed for good, Cynthia said afterward. Then she put on the Bailey Bowl anyway."
+    }
+   ]
   },
   {
    "season": 2,
@@ -125,13 +220,19 @@
     "left": "None of these eight had a show to go back to. They're all from the list of people who left, or were asked to. Dorinda's giving the party, at her own house, and it has rules.",
     "between": [
      {
-      "text": "They filmed it in September 2021. Dorinda and Vicki fell out about the COVID vaccine.",
-      "url": "https://www.realitytea.com/2022/03/30/dorinda-medley-explains-her-side-of-the-covid-19-fight-she-had-with-vicki-gunvalson-during-filming-of-real-housewives-ultimate-girls-trip/",
-      "by": "Reality Tea"
+      "text": "Dorinda calls Blue Stone Manor the \"Disneyland of reality TV.\"",
+      "url": "https://www.dwell.com/article/dorinda-medley-blue-stone-manor-disneyland-reality-television-98d55303",
+      "by": "Dwell",
+      "when": "About the house"
      },
      {
       "text": "Tamra said that she'd been a little afraid of Brandi.",
       "url": "https://www.realitytea.com/2022/01/12/tamra-judge-afraid-brandi/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "They filmed it in September 2021. Dorinda and Vicki fell out about the COVID vaccine.",
+      "url": "https://www.realitytea.com/2022/03/30/dorinda-medley-explains-her-side-of-the-covid-19-fight-she-had-with-vicki-gunvalson-during-filming-of-real-housewives-ultimate-girls-trip/",
       "by": "Reality Tea"
      },
      {
@@ -159,8 +260,78 @@
       "url": "https://www.realitytea.com/2022/08/04/phaedra-parks-wants-to-join-real-housewives-of-dubai/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Dorinda Medley",
+      "hook": "Renting out the house for $100",
+      "text": "Dorinda had just put Blue Stone Manor on Airbnb, for two nights at $100. The Housewives came a few weeks later.",
+      "url": "https://www.rmh-newyork.org/our-story/press/dorinda-medley-is-listing-her-berkshires-mansion-on-airbnb-the-disneyland-of-housewives/",
+      "by": "RMH New York"
+     },
+     {
+      "name": "Vicki Gunvalson",
+      "hook": "Cross with Dorinda",
+      "text": "It began with the COVID vaccine. Dorinda was a horrible host, she says.",
+      "url": "https://www.realitytea.com/2022/03/30/dorinda-medley-explains-her-side-of-the-covid-19-fight-she-had-with-vicki-gunvalson-during-filming-of-real-housewives-ultimate-girls-trip/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Tamra Judge",
+      "hook": "A little afraid of Brandi",
+      "text": "She said so herself, before anybody had seen it.",
+      "url": "https://www.realitytea.com/2022/01/12/tamra-judge-afraid-brandi/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Jill Zarin",
+      "hook": "She's back. She quit, you know",
+      "text": "That's how she tells it.",
+      "url": "https://www.realitytea.com/2022/07/19/jill-zarin-quit-before-fired/",
+      "by": "Reality Tea"
+     }
     ]
-   }
+   },
+   "feuds": [
+    {
+     "who": [
+      "Dorinda",
+      "Vicki"
+     ],
+     "title": "What does anybody do here?",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Vicki has just been left by her fiancé, and doesn't want to be in Massachusetts. Dorinda takes it as a remark about her home. Then the vaccine comes up."
+      },
+      {
+       "e": 4,
+       "text": "There's no food upstairs, because of mice. Vicki and Tamra have been eating upstairs. They're banned from Dorinda's aerobics class."
+      }
+     ],
+     "turn": 1,
+     "end": "The butler brought the yogurt up every morning, says Tamra, and the cupcakes were from Dorinda."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Jill"
+     ],
+     "title": "After everything we've been through",
+     "beats": [
+      {
+       "e": 2,
+       "text": "Jill turns up, eleven years after her last season in New York."
+      },
+      {
+       "e": 5,
+       "text": "Jill asks Eva for a favor, twice. Dorinda calls her a thirsty lapdog. They've stood next to each other at a funeral."
+      }
+     ],
+     "turn": 5,
+     "end": "Jill takes herself off to bed. On the last day, she takes them all canoeing."
+    }
+   ]
   },
   {
    "season": 3,
@@ -198,13 +369,13 @@
       "by": "Reality Tea"
      },
      {
-      "text": "Jen Shah had pleaded guilty just before they went. Heather still had something to say about it.",
-      "url": "https://www.realitytea.com/2023/02/25/real-housewives-ultimate-girls-trip-season-3-trailer-drops-candiace-dillard-accuses-porsha-williams-of-stealing-her-friends-husband/",
+      "text": "Marysol said that being there with her best friend was \"not easy.\"",
+      "url": "https://www.realitytea.com/2022/12/19/marysol-patton-says-filming-season-3-of-real-housewives-ultimate-girls-trip-with-alexia-echevarria-was-not-easy/",
       "by": "Reality Tea"
      },
      {
-      "text": "Marysol said that being there with her best friend was \"not easy.\"",
-      "url": "https://www.realitytea.com/2022/12/19/marysol-patton-says-filming-season-3-of-real-housewives-ultimate-girls-trip-with-alexia-echevarria-was-not-easy/",
+      "text": "Jen Shah had pleaded guilty just before they went. Heather still had something to say about it.",
+      "url": "https://www.realitytea.com/2023/02/25/real-housewives-ultimate-girls-trip-season-3-trailer-drops-candiace-dillard-accuses-porsha-williams-of-stealing-her-friends-husband/",
       "by": "Reality Tea"
      },
      {
@@ -213,8 +384,116 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "The butler. His name's Pepsi, and he's doing his best."
-   }
+    "watch": "The butler. His name's Pepsi, and he's doing his best.",
+    "who": [
+     {
+      "name": "Porsha Williams",
+      "hook": "A late call",
+      "text": "Tinsley from New York was meant to go, and dropped out days before they left. Porsha went instead.",
+      "url": "https://realityblurb.com/2022/07/15/rhony-alum-tinsley-mortimer-bows-out-of-real-housewives-ultimate-girls-trip-find-out-why/",
+      "by": "Reality Blurb"
+     },
+     {
+      "name": "Leah McSweeney",
+      "hook": "Not banned from Thailand",
+      "text": "People had heard that Leah was banned from Thailand for throwing elephant poop. She said that it never happened.",
+      "url": "https://hollywoodlife.com/2022/10/12/rhony-leah-mcsweeney-rhugt-season-3-interview/",
+      "by": "HollywoodLife"
+     },
+     {
+      "name": "Heather Gay",
+      "hook": "Still talking about Jen",
+      "text": "Jen had pleaded guilty just before they left.",
+      "url": "https://www.realitytea.com/2023/02/25/real-housewives-ultimate-girls-trip-season-3-trailer-drops-candiace-dillard-accuses-porsha-williams-of-stealing-her-friends-husband/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Marysol Patton",
+      "hook": "Here with her best friend",
+      "text": "It was \"not easy,\" she said.",
+      "url": "https://www.realitytea.com/2022/12/19/marysol-patton-says-filming-season-3-of-real-housewives-ultimate-girls-trip-with-alexia-echevarria-was-not-easy/",
+      "by": "Reality Tea"
+     }
+    ],
+    "after": [
+     {
+      "text": "Leah sued Bravo and Andy in 2024, and this trip was part of it. They've settled it since.",
+      "url": "https://entertainmentnow.com/real-housewives/andy-cohen-bravo-leah-mcsweeney-lawsuit-settlement/",
+      "by": "EntertainmentNow"
+     }
+    ]
+   },
+   "feuds": [
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "title": "What Whitney told Leah",
+     "beats": [
+      {
+       "e": 3,
+       "text": "It's a bit much for Heather to write a book called Bad Mormon, Whitney has told Leah, when she hasn't left the church on paper. Leah says so out loud, on a yacht."
+      },
+      {
+       "e": 4,
+       "text": "They're still going at dinner. Two of the others lie down until it's over."
+      },
+      {
+       "e": 6,
+       "text": "They jump into the pool together, in their microphones."
+      }
+     ],
+     "turn": 3,
+     "end": "That's a better ending than most of these get."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "title": "The missing bottle",
+     "beats": [
+      {
+       "e": 4,
+       "text": "Gizelle once stuck up for Candiace, and nobody's thanked her."
+      },
+      {
+       "e": 5,
+       "text": "Somebody has taken Gizelle's bottle of tequila. She searches everybody's room, and Candiace won't open her suitcase."
+      },
+      {
+       "e": 7,
+       "text": "Gizelle holds a trial, with a giant photograph and a pointer. Candiace tells her what she can do with the bottle."
+      }
+     ],
+     "turn": 7,
+     "end": "Nobody ever confessed."
+    },
+    {
+     "who": [
+      "Leah",
+      "Porsha"
+     ],
+     "title": "Bye, Leah!",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Porsha and Gizelle offer Leah a ride home."
+      },
+      {
+       "e": 5,
+       "text": "Leah collapses in the heat. Porsha posts a group photo, and doesn't tag her."
+      },
+      {
+       "e": 6,
+       "text": "You've done nothing wrong, Porsha tells her. I just don't like you."
+      }
+     ],
+     "turn": 6,
+     "end": "\"Bye, Leah!\""
+    }
+   ]
   },
   {
    "season": 4,
@@ -253,6 +532,12 @@
       "text": "Ramona said sorry to her by that August.",
       "url": "https://www.realitytea.com/2023/08/04/kristen-taekman-says-ramona-singer-apologized-for-rhony-legacy-casting-diss/",
       "by": "Reality Tea"
+     },
+     {
+      "text": "It's the same house in St. Barts that they stayed in for New York's Season 5, the one with the pirate.",
+      "url": "https://www.today.com/popculture/tv/rhony-legacy-cast-ultimate-girls-trip-rcna84471",
+      "by": "Today",
+      "when": "December 2023"
      }
     ],
     "then": [
@@ -262,8 +547,68 @@
       "by": "Reality Tea"
      }
     ],
-    "watch": "Kelly, who has waited more than ten years to explain Scary Island."
-   }
+    "watch": "Kelly, who has waited more than ten years to explain Scary Island.",
+    "who": [
+     {
+      "name": "Ramona Singer",
+      "hook": "Who's Kristen?",
+      "text": "She'd forgotten, she said.",
+      "url": "https://www.realitytea.com/2023/05/19/ramona-singer-genuinely-forgot-who-kristen-taekman-was-before-rhony-legacy-cast-announcement/",
+      "by": "Reality Tea"
+     },
+     {
+      "name": "Kristen Taekman",
+      "hook": "She's been to Ramona's house",
+      "text": "Ramona seemed to know her then, she said. It was 2019.",
+      "url": "https://www.realitytea.com/2023/05/22/kristen-taekman-hits-back-ramona-singer-igniting-rhony-legacy-feud/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "feuds": [
+    {
+     "who": [
+      "Kristen",
+      "Dorinda"
+     ],
+     "title": "Eagles and pigeons",
+     "beats": [
+      {
+       "e": 1,
+       "text": "Dorinda was fired, says Kristen, and not paused. Everybody else knew not to say it."
+      },
+      {
+       "e": 3,
+       "text": "At dinner, they want to hear about Kristen's husband. She owes them nothing, she says. Then she talks, and cries, and everybody dances on the table."
+      },
+      {
+       "e": 4,
+       "text": "Kristen has planned some games. By the time she looks round, Dorinda's best friends with somebody else, and there's nobody left to play."
+      }
+     ],
+     "turn": 1,
+     "end": "\"Eagles don't fly with pigeons,\" Dorinda had said. Kristen could go and get her breadcrumbs."
+    },
+    {
+     "who": [
+      "Kelly",
+      "Kristen"
+     ],
+     "title": "It's not Kristen Taekman",
+     "beats": [
+      {
+       "e": 3,
+       "text": "Luann brings up a hockey game that Kelly never took her to. Kristen asks what that's got to do with anything. \"His name is Andy Cohen,\" says Kelly. \"It's not Kristen Taekman.\""
+      },
+      {
+       "e": 4,
+       "text": "Kristen has turned the fans against her, says Kelly. Luann tries to talk her down, gives up, and goes out for a smoke."
+      }
+     ],
+     "turn": 3,
+     "end": "The next day Kristen goes surfing, and loses a toenail."
+    }
+   ]
   },
   {
    "season": 5,
@@ -303,13 +648,59 @@
       "by": "Reality Tea"
      },
      {
+      "text": "There are seven of them on the trip, one from each city. More than 60 other Housewives turn up along the way.",
+      "url": "https://deadline.com/gallery/the-real-housewives-ultimate-girls-trip-roaring-20th-cast-photos-bravo/",
+      "by": "Deadline",
+      "when": "May 2026"
+     },
+     {
+      "text": "The premiere party was in New York, five days before it was on.",
+      "url": "https://www.justjared.com/2026/08/04/real-housewives-ultimate-girls-trip-roaring-20th-cast-more-bravo-stars-premiere-upcoming-season-in-nyc/",
+      "by": "Just Jared",
+      "when": "August 4, 2026"
+     },
+     {
       "text": "It's the first time that NeNe had been on Bravo since she left Atlanta. She'd sued them in 2022.",
       "url": "https://www.realitytea.com/2026/08/07/porsha-williams-nene-leakes-rhoa-return-bravo-racism-claims/",
       "by": "Reality Tea"
      }
     ],
-    "watch": "Teresa and Melissa, near the end. Andy sits them down himself."
-   }
+    "watch": "Teresa and Melissa, near the end. Andy sits them down himself.",
+    "who": [
+     {
+      "name": "Luann de Lesseps",
+      "hook": "She comes in on a zip line",
+      "text": "It's Kyle's white party.",
+      "url": "https://www.realitytea.com/2026/01/23/luann-de-lesseps-ziplines-kyle-richards-white-party-rhugt-roaring-20th/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "feuds": [
+    {
+     "who": [
+      "Luann",
+      "Gizelle"
+     ],
+     "title": "Who's going to tell her?",
+     "beats": [
+      {
+       "e": 6,
+       "text": "Luann hasn't stopped talking since California. They wonder who's going to tell her."
+      },
+      {
+       "e": 8,
+       "text": "Luann gives a speech at her own party, for over half an hour. Then she stands in front of everybody for the photo. Gizelle tells her."
+      },
+      {
+       "e": 9,
+       "text": "There are eight hours in a van to tell her the rest."
+      }
+     ],
+     "turn": 8,
+     "end": "There were fireworks at the end of it, and a casserole."
+    }
+   ]
   }
  ],
  "episodes": [
@@ -375,7 +766,39 @@
      "A private jet"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ramona",
+      "Kenya"
+     ],
+     "mood": "fight",
+     "text": "They're still on the jet when Ramona and Kenya start."
+    },
+    {
+     "who": [
+      "Ramona",
+      "Kenya"
+     ],
+     "mood": "laugh",
+     "text": "Ramona calls her Porsha, more than once."
+    },
+    {
+     "who": [
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "There's one best bedroom. Ramona gets into the bed, so that it's hers."
+    },
+    {
+     "who": [
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "Luann looks at the concierge, and thinks that it could be a very good week."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e02",
@@ -401,7 +824,31 @@
      "The Bailey-Q"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ramona"
+     ],
+     "mood": "cold",
+     "text": "A day on a catamaran goes wrong. Ramona has a lot to do with it."
+    },
+    {
+     "who": [
+      "Cynthia"
+     ],
+     "mood": "laugh",
+     "text": "Cynthia calls her barbecue the Bailey-Q. Her game is to be shady about each other."
+    },
+    {
+     "who": [
+      "Cynthia",
+      "Kyle"
+     ],
+     "mood": "tears",
+     "text": "It works too well. What they say lands on her, and she's hurt."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e03",
@@ -421,7 +868,32 @@
      "Kyle"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kyle",
+      "Cynthia"
+     ],
+     "mood": "cold",
+     "text": "Kyle is sorry, and Cynthia isn't ready to hear it."
+    },
+    {
+     "who": [
+      "Teresa",
+      "Melissa"
+     ],
+     "mood": "cold",
+     "text": "Teresa and Melissa go back over an old family fight."
+    },
+    {
+     "who": [
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Ramona has a crush on a man called John."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e04",
@@ -455,7 +927,38 @@
      "A high school sleepover"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Teresa",
+      "Melissa"
+     ],
+     "mood": "talk",
+     "text": "Teresa explains what it was like when Melissa joined New Jersey."
+    },
+    {
+     "who": [
+      "Kenya"
+     ],
+     "mood": "talk",
+     "text": "Kenya talks about being cast as the villain, year after year."
+    },
+    {
+     "who": [
+      "Kenya"
+     ],
+     "mood": "tears",
+     "text": "Kenya gets a message that knocks her sideways."
+    },
+    {
+     "who": [
+      "Melissa"
+     ],
+     "mood": "peace",
+     "text": "Melissa cheers them up with a sleepover."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e05",
@@ -483,7 +986,24 @@
      "On a yacht"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Cynthia"
+     ],
+     "mood": "cold",
+     "text": "On a beautiful yacht, Cynthia tells a few people what she thinks of how they've behaved."
+    },
+    {
+     "who": [
+      "Ramona",
+      "Kenya"
+     ],
+     "mood": "fight",
+     "text": "Ramona picks some words that hurt Kenya. Her sorry doesn't do the job."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e06",
@@ -516,7 +1036,32 @@
      "John's"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Melissa"
+     ],
+     "mood": "talk",
+     "text": "Melissa tells a secret at a bonfire."
+    },
+    {
+     "who": [
+      "Cynthia",
+      "Kenya"
+     ],
+     "mood": "cold",
+     "text": "You took over my moment, Cynthia tells Kenya."
+    },
+    {
+     "who": [
+      "Kenya",
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Kenya and Luann flirt with Ramona's John, mostly to see her face."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e07",
@@ -542,7 +1087,40 @@
      "The Bailey Bowl"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Cynthia",
+      "Kenya"
+     ],
+     "mood": "tears",
+     "text": "Cynthia breaks down, and wants her best friend."
+    },
+    {
+     "who": [
+      "Kenya",
+      "Cynthia"
+     ],
+     "mood": "cold",
+     "text": "It's not the time or the place, says Kenya."
+    },
+    {
+     "who": [
+      "Ramona",
+      "Kenya"
+     ],
+     "mood": "talk",
+     "text": "Ramona tries to make up with Kenya."
+    },
+    {
+     "who": [
+      "Cynthia"
+     ],
+     "mood": "laugh",
+     "text": "Then Cynthia puts on the Bailey Bowl anyway."
+    }
+   ]
   },
   {
    "id": "rhugt-s01e08",
@@ -565,7 +1143,25 @@
      "Jerry O'Connell"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Cynthia",
+      "Kenya"
+     ],
+     "mood": "talk",
+     "text": "All seven sit down with Andy on premiere night."
+    },
+    {
+     "who": [
+      "Ramona",
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "It's the nearest thing to a reunion that this season has."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e01",
@@ -619,7 +1215,39 @@
      "The Fish Room"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Vicki"
+     ],
+     "mood": "cold",
+     "text": "Vicki has just been left. She doesn't want to be in Massachusetts, and says so at the gate."
+    },
+    {
+     "who": [
+      "Vicki",
+      "Dorinda"
+     ],
+     "mood": "cold",
+     "text": "What does anybody do here, asks Vicki? It's Dorinda's home."
+    },
+    {
+     "who": [
+      "Vicki",
+      "Dorinda"
+     ],
+     "mood": "fight",
+     "text": "Before long, the vaccine comes up. It's 2021, and it goes about as well as you'd think."
+    },
+    {
+     "who": [
+      "Phaedra"
+     ],
+     "mood": "laugh",
+     "text": "Phaedra gets the Fish Room, and decides that she loves it."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e02",
@@ -652,7 +1280,24 @@
      "NeNe Leakes"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jill"
+     ],
+     "mood": "laugh",
+     "text": "Jill Zarin turns up, eleven years after her last season."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Brandi"
+     ],
+     "mood": "cold",
+     "text": "Dorinda gives a dinner in an old mansion, and Brandi picks the wrong words."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e03",
@@ -677,7 +1322,32 @@
      "Apple pie"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Tamra",
+      "Phaedra"
+     ],
+     "mood": "laugh",
+     "text": "There are games on the lawn, for women who don't like to lose."
+    },
+    {
+     "who": [
+      "Vicki"
+     ],
+     "mood": "cold",
+     "text": "Vicki feels worse, and goes to urgent care."
+    },
+    {
+     "who": [
+      "Brandi",
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "Brandi and Dorinda have a bake-off, with lasagna."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e04",
@@ -728,7 +1398,40 @@
      "Food"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "There's a sheet of rules in every bedroom. No food upstairs, because of mice."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Tamra"
+     ],
+     "mood": "fight",
+     "text": "Tamra and Vicki have been eating in theirs. Dorinda lets Tamra have it."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Vicki"
+     ],
+     "mood": "laugh",
+     "text": "They're off the list for her aerobics class."
+    },
+    {
+     "who": [
+      "Tamra",
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "The cupcakes were from Dorinda, says Tamra."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e05",
@@ -767,7 +1470,33 @@
      "The White Horse Tavern"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jill",
+      "Eva"
+     ],
+     "mood": "cold",
+     "text": "Eva has a radio show, and has told Jill no. Jill asks again."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Jill"
+     ],
+     "mood": "fight",
+     "text": "Dorinda calls Jill a thirsty lapdog."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Jill"
+     ],
+     "mood": "tears",
+     "text": "\"After everything we've been through!\" says Dorinda. Jill takes herself off to bed."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e06",
@@ -801,7 +1530,23 @@
      "Halloween"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Phaedra"
+     ],
+     "mood": "peace",
+     "text": "Phaedra gives a lunch to calm things down, and it nearly does."
+    },
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "Dorinda gives a Christmas party, in September."
+    }
+   ]
   },
   {
    "id": "rhugt-s02e07",
@@ -835,7 +1580,31 @@
      "Vicki"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Jill"
+     ],
+     "mood": "laugh",
+     "text": "It's the last day, and Jill takes them canoeing."
+    },
+    {
+     "who": [
+      "Phaedra"
+     ],
+     "mood": "peace",
+     "text": "Phaedra arranges something for their souls."
+    },
+    {
+     "who": [
+      "Vicki",
+      "Dorinda"
+     ],
+     "mood": "talk",
+     "text": "They've all lost this job once. It turns out that they've missed it."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e01",
@@ -869,7 +1638,40 @@
      "Marco"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Heather",
+      "Leah"
+     ],
+     "mood": "cold",
+     "text": "It'd be funny to get Leah drunk, says Heather. Leah's sober."
+    },
+    {
+     "who": [
+      "Leah",
+      "Heather"
+     ],
+     "mood": "talk",
+     "text": "It could kill me, Leah tells her. Heather has read her book, so she knew that."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Who made the worst first impression, asks Gizelle? Nearly everybody says Heather."
+    },
+    {
+     "who": [
+      "Porsha"
+     ],
+     "mood": "laugh",
+     "text": "Porsha's back, and funnier than everybody."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e02",
@@ -910,7 +1712,40 @@
      "An elephant poops in it"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Leah"
+     ],
+     "mood": "laugh",
+     "text": "They have a mud bath with some elephants. It stops being fun when an elephant has to go."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Porsha"
+     ],
+     "mood": "cold",
+     "text": "Was he still married when it started, Candiace asks Porsha?"
+    },
+    {
+     "who": [
+      "Leah",
+      "Alexia"
+     ],
+     "mood": "cold",
+     "text": "I'm bored, says Leah, while Alexia's talking."
+    },
+    {
+     "who": [
+      "Marysol",
+      "Leah"
+     ],
+     "mood": "fight",
+     "text": "That's rude, says Marysol. Leah has something to say about her vodka in the morning."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e03",
@@ -936,7 +1771,39 @@
      "Maracas"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Candiace"
+     ],
+     "mood": "crown",
+     "text": "Candiace performs with a troupe that she's never rehearsed with."
+    },
+    {
+     "who": [
+      "Leah",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "Leah would like the heat off herself. She repeats what Whitney's been saying."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "fight",
+     "text": "It's about Heather's book, and the church. Heather's furious."
+    },
+    {
+     "who": [
+      "Heather"
+     ],
+     "mood": "cold",
+     "text": "Then the black eye comes up. Heather still can't say how she got it."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e04",
@@ -962,7 +1829,33 @@
      "A durian"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Leah",
+      "Heather"
+     ],
+     "mood": "laugh",
+     "text": "Porsha has a game. Tell the truth, or eat a scorpion."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Porsha"
+     ],
+     "mood": "cold",
+     "text": "Candiace wants an apology, for something that Porsha said on another show."
+    },
+    {
+     "who": [
+      "Leah",
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "Heather and Whitney are still going at dinner. Leah and Candiace lie down."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e05",
@@ -988,7 +1881,39 @@
      "A bottle of tequila"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Leah"
+     ],
+     "mood": "cold",
+     "text": "It's 91 degrees, and Leah collapses in a souvenir shop."
+    },
+    {
+     "who": [
+      "Gizelle"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle's bottle of tequila has gone, and she'd like every room searched."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Candiace won't have her suitcase opened."
+    },
+    {
+     "who": [
+      "Porsha",
+      "Leah"
+     ],
+     "mood": "laugh",
+     "text": "Porsha posts a group photo, and tags everybody except for Leah and Candiace."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e06",
@@ -1022,7 +1947,41 @@
      "Their microphones"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Porsha",
+      "Leah"
+     ],
+     "mood": "laugh",
+     "text": "Pepsi, the concierge, sits them down. He's not happy. They scream, and hug."
+    },
+    {
+     "who": [
+      "Porsha",
+      "Leah"
+     ],
+     "mood": "cold",
+     "text": "You've done nothing wrong, Porsha tells Leah. She just doesn't like her."
+    },
+    {
+     "who": [
+      "Heather",
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Heather says it to Gizelle's face this time. They agree to start again."
+    },
+    {
+     "who": [
+      "Heather",
+      "Whitney"
+     ],
+     "mood": "peace",
+     "text": "Heather and Whitney jump into the pool, in their microphones."
+    }
+   ]
   },
   {
    "id": "rhugt-s03e07",
@@ -1064,7 +2023,41 @@
      "A bill"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Gizelle",
+      "Candiace"
+     ],
+     "mood": "laugh",
+     "text": "Gizelle holds a trial, with a giant photograph of the bottle."
+    },
+    {
+     "who": [
+      "Candiace",
+      "Gizelle"
+     ],
+     "mood": "fight",
+     "text": "Candiace is the only one in the dock. It's the end of that friendship."
+    },
+    {
+     "who": [
+      "Alexia",
+      "Whitney"
+     ],
+     "mood": "cold",
+     "text": "What do Whitney's children make of all this, asks Alexia?"
+    },
+    {
+     "who": [
+      "Candiace",
+      "Marysol"
+     ],
+     "mood": "cold",
+     "text": "How's that different from drinking all day on television, Candiace asks Marysol?"
+    }
+   ]
   },
   {
    "id": "rhugt-s04e01",
@@ -1097,7 +2090,41 @@
      "Seagulls"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Sonja",
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Sonja and Ramona take the big bedroom, by telepathy."
+    },
+    {
+     "who": [
+      "Kristen",
+      "Dorinda"
+     ],
+     "mood": "cold",
+     "text": "Dorinda was fired and not paused, says Kristen. Everybody else knew not to."
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Kristen"
+     ],
+     "mood": "laugh",
+     "text": "\"Eagles don't fly with pigeons,\" says Dorinda."
+    },
+    {
+     "who": [
+      "Luann",
+      "Sonja"
+     ],
+     "mood": "laugh",
+     "text": "Luann tells the pirate story again. Sonja has a correction."
+    }
+   ]
   },
   {
    "id": "rhugt-s04e02",
@@ -1123,7 +2150,39 @@
      "Gift bags"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Luann",
+      "Kelly"
+     ],
+     "mood": "laugh",
+     "text": "Luann has made her eggs, and Kelly picks that moment for gift bags."
+    },
+    {
+     "who": [
+      "Sonja",
+      "Luann"
+     ],
+     "mood": "cold",
+     "text": "She talks to Bethenny more than to Luann, says Sonja. Every mouth's open."
+    },
+    {
+     "who": [
+      "Kelly"
+     ],
+     "mood": "talk",
+     "text": "Kelly gets to tell her side of Scary Island."
+    },
+    {
+     "who": [
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Ramona has ten young men to dinner, and puts one of them in a pirate costume."
+    }
+   ]
   },
   {
    "id": "rhugt-s04e03",
@@ -1150,7 +2209,41 @@
      "The Rangers"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Luann",
+      "Kelly"
+     ],
+     "mood": "laugh",
+     "text": "Kelly never took Luann to a hockey game, and it's come up."
+    },
+    {
+     "who": [
+      "Kelly",
+      "Kristen"
+     ],
+     "mood": "laugh",
+     "text": "\"His name is Andy Cohen,\" Kelly says. \"It's not Kristen Taekman.\""
+    },
+    {
+     "who": [
+      "Dorinda",
+      "Kelly"
+     ],
+     "mood": "cold",
+     "text": "Dorinda steps in, and makes it worse."
+    },
+    {
+     "who": [
+      "Kristen",
+      "Sonja"
+     ],
+     "mood": "tears",
+     "text": "They want Kristen to talk about her husband. She cries, and they hear her."
+    }
+   ]
   },
   {
    "id": "rhugt-s04e04",
@@ -1177,7 +2270,40 @@
      "An inflatable hot dog"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Sonja"
+     ],
+     "mood": "laugh",
+     "text": "Sonja has a yacht, lobster and pink Champagne. Could somebody find her some jelly beans?"
+    },
+    {
+     "who": [
+      "Kelly",
+      "Dorinda"
+     ],
+     "mood": "cold",
+     "text": "Dorinda has said sorry. Kelly brings it to the yacht anyway, and then to dinner."
+    },
+    {
+     "who": [
+      "Kelly",
+      "Kristen"
+     ],
+     "mood": "cold",
+     "text": "Kristen has turned the fans against her, says Kelly."
+    },
+    {
+     "who": [
+      "Kelly",
+      "Dorinda"
+     ],
+     "mood": "peace",
+     "text": "By the time that Kristen looks round, Kelly and Dorinda are best friends."
+    }
+   ]
   },
   {
    "id": "rhugt-s04e05",
@@ -1203,6 +2329,44 @@
      "Andy Cohen"
     ],
     "c": 1
+   },
+   "beats": [
+    {
+     "who": [
+      "Kristen"
+     ],
+     "mood": "laugh",
+     "text": "Kristen says that she can surf. She loses a toenail."
+    },
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "Dorinda has a scavenger hunt: a leg, a plastic glass, and a call to Harry Dubin."
+    },
+    {
+     "who": [
+      "Luann",
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Ramona always gets the middle seat. Luann races her for it. \"It's bulldozer time.\""
+    },
+    {
+     "who": [
+      "Sonja"
+     ],
+     "mood": "talk",
+     "text": "Sonja tells a story, and it's a long one."
+    }
+   ],
+   "art": {
+    "kind": "price",
+    "big": "$100",
+    "text": "First prize in the hunt: a gift card for Harry Dubin's favorite hotel.",
+    "url": "https://www.realitytea.com/2023/12/29/real-housewives-ultimate-girls-trip-season-4-episode-5-recap-rhony-relics/",
+    "by": "Reality Tea"
    }
   },
   {
@@ -1236,7 +2400,38 @@
      "Her pinot grigio"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Ramona"
+     ],
+     "mood": "laugh",
+     "text": "Ramona's underwear has gone missing, and she cries about it on the house manager."
+    },
+    {
+     "who": [
+      "Ramona",
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "It's in Dorinda's room."
+    },
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "Dorinda gives a disco, and ends up in the pool."
+    },
+    {
+     "who": [
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "In the morning Luann's smiling. The cameras know why."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e01",
@@ -1305,7 +2500,32 @@
      "Bunco night"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Vicki"
+     ],
+     "mood": "crown",
+     "text": "Vicki has a yacht, full of cutouts of their younger selves."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Tamra"
+     ],
+     "mood": "laugh",
+     "text": "\"Do y'all hate each other?\" Gizelle asks Tamra and Shannon."
+    },
+    {
+     "who": [
+      "Tamra",
+      "Shannon"
+     ],
+     "mood": "fight",
+     "text": "Tamra says that she's tried. Then she mimes a drink as Shannon walks off."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e02",
@@ -1344,7 +2564,40 @@
      "Bad hats"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Kyle"
+     ],
+     "mood": "tears",
+     "text": "It's thirty years since Kyle's wedding, and Mauricio has sent a text."
+    },
+    {
+     "who": [
+      "Vicki",
+      "Kyle"
+     ],
+     "mood": "laugh",
+     "text": "Vicki finds her, and talks about her own divorce."
+    },
+    {
+     "who": [
+      "Kyle",
+      "Gizelle"
+     ],
+     "mood": "talk",
+     "text": "Kyle has something to ask Gizelle, who has joked about Mauricio."
+    },
+    {
+     "who": [
+      "Teresa",
+      "Vicki"
+     ],
+     "mood": "laugh",
+     "text": "Why are you being mean to me, asks Teresa? Vicki notices a shop."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e03",
@@ -1372,7 +2625,33 @@
      "In a golf cart"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Luann",
+      "Kyle"
+     ],
+     "mood": "crown",
+     "text": "It's Kyle's White Party. Luann comes in from above, on a wire, with wings."
+    },
+    {
+     "who": [
+      "Luann",
+      "Erika"
+     ],
+     "mood": "peace",
+     "text": "Luann and Erika Jayne put something old behind them."
+    },
+    {
+     "who": [
+      "Luann",
+      "Vicki"
+     ],
+     "mood": "cold",
+     "text": "Luann and Vicki have something newer, and it isn't over."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e04",
@@ -1426,7 +2705,33 @@
      "Bethenny Frankel"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "NeNe",
+      "Gizelle"
+     ],
+     "mood": "peace",
+     "text": "NeNe walks in, and says sorry to Gizelle for something that she once told Karen."
+    },
+    {
+     "who": [
+      "Kyle",
+      "Ashley"
+     ],
+     "mood": "talk",
+     "text": "Kyle doesn't know Ashley. She asks her about Mauricio and Aspen."
+    },
+    {
+     "who": [
+      "Heather",
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Heather starts again with Lisa Barlow, and none of the others can see why."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e05",
@@ -1455,7 +2760,31 @@
      "Luann"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "NeNe",
+      "Kim"
+     ],
+     "mood": "cold",
+     "text": "Four of the first Atlanta cast are in one room, and NeNe leaves a name out of her speech."
+    },
+    {
+     "who": [
+      "Vicki"
+     ],
+     "mood": "tears",
+     "text": "Vicki feels like nobody can see her, and goes home early."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "cold",
+     "text": "Lisa Barlow keeps the bus waiting, and won't say why."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e06",
@@ -1486,7 +2815,31 @@
      "Alexia and Marysol"
     ],
     "c": 2
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Alexia",
+      "Marysol"
+     ],
+     "mood": "laugh",
+     "text": "Alexia and Marysol are waiting on the beach with drinks."
+    },
+    {
+     "who": [
+      "Lisa"
+     ],
+     "mood": "peace",
+     "text": "Lisa Barlow says sorry for the bus."
+    },
+    {
+     "who": [
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "Luann hasn't stopped talking since California. Who's going to tell her?"
+    }
+   ]
   },
   {
    "id": "rhugt-s05e07",
@@ -1517,7 +2870,23 @@
      "Dorinda Medley"
     ],
     "c": 0
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "There's lunch in New York, and Dorinda's in the \"Clip!\" outfit."
+    },
+    {
+     "who": [
+      "Carole"
+     ],
+     "mood": "tears",
+     "text": "Carole reads out something that she wrote about them all."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e08",
@@ -1558,7 +2927,32 @@
      "A magic trick"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "Luann has a microphone. The caption counts her speech past half an hour."
+    },
+    {
+     "who": [
+      "Porsha",
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "Porsha's two hours late. Luann comes out into the crowd to ask where she's been."
+    },
+    {
+     "who": [
+      "Gizelle",
+      "Luann"
+     ],
+     "mood": "fight",
+     "text": "\"Every time we've taken a picture, which we've taken a million, you get weird,\" says Gizelle."
+    }
+   ]
   },
   {
    "id": "rhugt-s05e09",
@@ -1616,7 +3010,31 @@
      "The Wild West"
     ],
     "c": 1
-   }
+   },
+   "beats": [
+    {
+     "who": [
+      "Luann"
+     ],
+     "mood": "laugh",
+     "text": "It's eight hours in a van. That's long enough to tell Luann everything."
+    },
+    {
+     "who": [
+      "Teresa",
+      "Melissa"
+     ],
+     "mood": "peace",
+     "text": "\"You were here first,\" says Melissa. She and Teresa hug."
+    },
+    {
+     "who": [
+      "Dorinda"
+     ],
+     "mood": "laugh",
+     "text": "Rhode Island has started a fight. They can do that in the driveway, says Dorinda."
+    }
+   ]
   }
  ],
  "places": [

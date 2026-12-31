@@ -1,13 +1,14 @@
 <!-- A guide's tour (/extras/rewatch/<key>/tour/; Dallas in a day, Dec 28, 2026): public places from the show, in
      driving order. Plain HTML from the tour in data/extras/editorial/rewatch-<key>.json. -->
 {{head}}
-<body class="lit rw" style="{{lit}}">
+<body class="lit rw rwpg" style="{{lit}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
+{{band}}
 {{header}}
 <main id="main">
 <div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="{{base}}">{{city}} rewatch</a><span aria-hidden="true">›</span><span>{{tour_title}}</span></p>
-<p class="eyebrow">{{show}} · A real tour</p><h1 class="title">{{tour_h1}}</h1><p class="lede">{{lede}}</p></div>
+<h1 class="title">{{tour_title}}</h1><p class="answer">{{lede}}</p></div>
 <section class="band" aria-labelledby="h-stops"><div class="wrap"><h2 class="sec" id="h-stops">The stops</h2>
 <ol class="rwtour">{{stops}}</ol>
 <p class="acts"><a class="btn" href="{{route}}">The whole route in Google Maps ↗</a></p></div></section>
