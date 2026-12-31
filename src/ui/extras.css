@@ -595,6 +595,16 @@ html:has(.rwj){scroll-padding-top:calc(var(--barH,96px) + 68px)}
 .rwfc:has(.pt){grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px 8px}.rwfc:has(.pt) .av{width:64px;height:64px}@media (max-width:599.98px){.rwfc:has(.pt){grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:12px 6px}.rwfc:has(.pt) .av{width:56px;height:56px}}
 .bs:has(.pt) li{grid-template-columns:78px minmax(0,1fr)}.bs:has(.pt) .fs{width:78px}.bs:has(.pt) .fs .av{width:52px;height:52px}.bs:has(.pt) .fs.two .av{width:44px;height:44px}.bs:has(.pt) .fs.two .av+.av{margin-left:-18px}
 .rwct .nm:has(.pt){gap:12px;font-size:18px}.rwct .nm .pt{width:72px;height:72px;box-shadow:0 0 0 3px var(--solid)}
+/* a scene as a comic panel, in a guide with portraits: a half each in her colour, split on a slant, with the mood on the split */
+.rwe .cm{grid-template-columns:1fr 1fr;gap:var(--gap2)}.rwe .cm li{display:flex;flex-direction:column;align-items:stretch;gap:0;border-radius:var(--r2);overflow:hidden;background:var(--track)}.rwe .cm li>p{padding:12px 12px 14px;font-size:15px;line-height:1.38}
+.pn{position:relative;flex:none;height:112px;overflow:hidden}.pn>i{position:absolute;inset:0;background:var(--h);font-style:normal}.pn img{position:absolute;top:5px;left:50%;height:158px;width:auto;max-width:none;translate:-50% 0}
+.pn>i>b{position:absolute;top:50%;left:50%;translate:-50% -50%;font-size:40px;letter-spacing:-.05em;font-weight:800;color:var(--hi)}
+.pn.two>i:first-child{clip-path:polygon(0 0,57% 0,43% 100%,0 100%)}.pn.two>i:nth-child(2){clip-path:polygon(calc(57% + 3px) 0,100% 0,100% 100%,calc(43% + 3px) 100%)}.pn.two>i:first-child>*{left:25%}.pn.two>i:nth-child(2)>*{left:76%}
+.pi{position:absolute;right:8px;top:8px;width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:50%;background:var(--mc);fill:#160b2e;box-shadow:0 0 0 3px var(--solid)}.pn.two .pi{right:auto;top:auto;left:47%;bottom:7px;translate:-50% 0}.pi .ln{fill:none;stroke:#160b2e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.p-fight{--mc:#ff5fa8}.p-peace{--mc:#ff9fcb}.p-tears{--mc:#6cc4ff}.p-cold{--mc:#9fdcff}.p-crown{--mc:#ffc93c}.p-laugh{--mc:#ffd84d}.p-talk{--mc:#c9a6ff}
+@media (max-width:899.98px){.cm li:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}.cm li:last-child:nth-child(odd) .pn{flex:0 0 calc(50% - var(--gap2)/2);align-self:stretch}}
+@media (max-width:359.98px){.rwe .cm{grid-template-columns:1fr}}
+@media (min-width:900px){.rwe .cm{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.cm .pn{height:128px}.cm .pn img{height:180px}}
 /* one small graphic an episode, each kind with a colour of its own */
 .ar{--a:var(--h6);padding:var(--pad2);border-radius:var(--r2);background:color-mix(in srgb,var(--a) 17%,transparent)}.ar h4{font-size:17px;line-height:1.25;letter-spacing:-.02em}
 .rwe .ar p{font-size:15px;line-height:1.45}.rwe .ar>*+p{margin-top:8px}
