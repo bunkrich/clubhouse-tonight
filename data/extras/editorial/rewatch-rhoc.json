@@ -38,7 +38,22 @@
      "Lauri Peterson",
      "Are the police involved?"
     ]
-   ]
+   ],
+   "before": {
+    "left": "This is where all of it starts. It's 2005, behind the gates of Coto de Caza, and nobody has been a Real Housewife before. They don't know what a reunion is. They think that they're making a documentary about where they live.",
+    "between": [
+     {
+      "text": "Bravo ordered it in April 2005, and it was going to be called Behind the Gates. The idea was a real version of Desperate Housewives and Peyton Place, set in one gated community.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Vicki on the phone. She's working in the first episode, and she's still working in the twentieth season."
+   },
+   "reunion": {
+    "walk": "Slade and Jo have broken off their engagement, or paused it, depending on who you ask. Two sons have left for college. Kimberly has had a scare with her health, and she's moving away.",
+    "look": "How polite they are. It's the only one of these where nobody knows what it's for."
+   }
   },
   {
    "season": 2,
@@ -55,7 +70,18 @@
    ],
    "friends": [],
    "trips": "St. Tropez and Las Vegas (E2), Maui (E5), Catalina (E9).",
-   "badge": "Miss Canada"
+   "badge": "Miss Canada",
+   "before": {
+    "left": "Season 1 ended with two sons going to college. Jo and Slade couldn't agree about whether she should stay at home. Lauri was divorced, working for Vicki and living in a townhouse. Kimberly moved to Chicago.",
+    "then": [
+     {
+      "text": "Tammy Knickerbocker came in, with two daughters who don't miss much.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Lauri. She spends the season going from a townhouse to a man called George."
+   }
   },
   {
    "season": 3,
@@ -92,7 +118,18 @@
      "Tamra Judge",
      "I'm the hottest Housewife in Orange County."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 2 ended in Vicki's backyard, with Jo and Slade arriving separately. Lauri had met George. Vicki's husband, Donn, said that he was worn out.",
+    "then": [
+     {
+      "text": "Two new ones came in, Quinn Fry and Tamra Barney. Tamra's in most of the rest of this.",
+      "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Orange_County",
+      "by": "Wikipedia"
+     }
+    ],
+    "watch": "Lauri's son, Josh. Her fairy tale has a hard part to it."
+   }
   },
   {
    "season": 4,
@@ -126,7 +163,25 @@
      "Tamra Judge",
      "I'm not the new girl anymore, so watch out!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 3 ended with Lauri's wedding. Tamra had arrived and made herself at home. Jeana and her husband had split up. Quinn lasted one season.",
+    "then": [
+     {
+      "text": "Gretchen Rossi came in, and later Lynne Curtin. Gretchen was about 30, and engaged to an older man, Jeff, who was very ill. He died of cancer before the season was on TV.",
+      "url": "https://www.realitytea.com/2010/10/27/oc-housewife-gretchen-rossi-loses-another-court-battle-talks-vickis-divorce/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "A dinner at Tamra's, and a lot of tequila. They're still arguing about it in Season 19.",
+    "after": [
+     {
+      "text": "In March 2009 the police were looking into two death threats against Vicki.",
+      "url": "https://www.realitytea.com/2009/03/30/real-oc-housewife-vicki-gunvalson-receiving-death-threats/",
+      "by": "Reality Tea"
+     }
+    ]
+   }
   },
   {
    "season": 5,
@@ -166,7 +221,53 @@
      "Gretchen Rossi",
      "I'm smart, I'm sexy, and I'm confident. Of course people are gonna talk about me."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 4 was the one with the dinner. Gretchen's fiancé had died, and Tamra and Vicki said that she'd been seeing somebody else. Lauri left partway through. Jeana was thinking about leaving.",
+    "between": [
+     {
+      "text": "Lynne and her husband were evicted in September 2009. It's in the show, and her daughters find out before she's told them.",
+      "url": "https://www.realitytea.com/2009/09/03/oc-housewife-lynne-curtin-finally-moves-out-of-evicted-home/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Jeana was in and out. In June she was reported to be coming back after all.",
+      "url": "https://www.realitytea.com/2009/06/25/the-real-housewives-of-ocs-jeana-keough-returning/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Gretchen was with somebody new by then: Slade, from Season 1.",
+      "url": "https://www.realitytea.com/2009/08/10/oc-housewives-gretchen-slade-fake-relationship-real-pregnancy/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Simon, Tamra's husband, in the back of any scene.",
+    "after": [
+     {
+      "text": "Simon filed for divorce in December 2009, while the season was on.",
+      "url": "https://www.realitytea.com/2010/03/04/preview-the-real-housewives-of-orange-county-season-finale-plus-reunion-news/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "since": [
+     {
+      "text": "In January Gretchen told a magazine that she thought Tamra's divorce was for publicity.",
+      "url": "https://www.realitytea.com/2010/01/19/gretchen-rossi-tamra-barney%e2%80%99s-divorce-might-be-publicity-stunt/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "A judge put out a warrant for Lynne and her husband in December, after they missed a court date about money.",
+      "url": "https://www.realitytea.com/2009/12/23/arrest-warrant-issued-for-lynne-curtin-of-real-housewives-of-oc/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Tamra asked for a divorce in a limo, with cameras there. Four of them had lunch in San Francisco and told Vicki what they thought of her. Vicki can't stand the sight of Slade.",
+    "look": "Vicki's chair. She doesn't stay in it."
+   }
   },
   {
    "season": 6,
@@ -208,7 +309,59 @@
      "Peggy Tanous",
      "Soccer moms drive mini-vans, but this girl drives a Bentley."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 5 ended with Tamra and Simon breaking up in a limo. Vicki walked out of the reunion rather than listen to Slade. Lynne had been evicted. Gretchen and Slade were a couple, and nobody was happy for them.",
+    "between": [
+     {
+      "text": "Lynne left in August 2010.",
+      "url": "https://www.realitytea.com/2010/08/07/lynne-curtin-confirms-shes-leaving-real-housewives-of-oc-jeana-keough-joins-thintervention/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Vicki filed for divorce from Donn that October, in the middle of filming, after 16 years.",
+      "url": "https://www.realitytea.com/2010/10/20/oc-housewife-vicki-gunvalson-speaks-out-on-divorce-castmates-react/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Peggy Tanous came in. She was a friend of Alexis's, to begin with.",
+      "url": "https://www.realitytea.com/2010/08/05/peggy-tanous-to-join-real-housewives-of-orange-county-lynne-curtin-out/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Vicki and Donn, before she's told anybody.",
+    "after": [
+     {
+      "text": "Jim, Alexis's husband, had told people that he was finished with the show before the season began.",
+      "url": "https://www.realitytea.com/2011/03/06/the-real-housewives-of-oc-return-tonight-with-season-6-plus-jim-bellino-quits-show/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on May 17, 2011, and it took more than eleven hours.",
+     "url": "https://www.realitytea.com/2011/05/22/photos-real-housewives-of-oc-reunion-photos-plus-preview-new-episode/",
+     "by": "Reality Tea",
+     "on": "2011-05-17"
+    },
+    "since": [
+     {
+      "text": "Vicki said a couple of weeks later that she might take Donn back.",
+      "url": "https://www.realitytea.com/2011/06/01/vicki-gunvalson-open-to-reconciliation-with-donn-says-i-hurt-donn-a-lot/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Peggy was suing her banks, to keep her house.",
+      "url": "https://www.realitytea.com/2011/05/08/oc-housewife-peggy-tanous-home-still-in-foreclosure-sues-bank-plus-preview-new-episode/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Tamra threw a glass of wine at Jeana in Vicki's backyard. Peggy used to go out with Alexis's husband, and only one of them thought that it was worth mentioning. Vicki has met somebody called Brooks.",
+    "look": "Jeana, who's been here since the beginning, and who she cries about."
+   }
   },
   {
    "season": 7,
@@ -248,7 +401,53 @@
      "https://en.wikipedia.org/wiki/Heather_Dubrow",
      "Wikipedia"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 6 ended with wine all over Jeana and Vicki getting divorced. Peggy told Alexis that she'd once dated her husband. Vicki had a new boyfriend, Brooks, and a \"love tank.\"",
+    "between": [
+     {
+      "text": "Peggy left after one season. She and Alexis have it out in the first episode, and then she's gone.",
+      "url": "https://www.realitytea.com/2012/02/07/rhoc-season-7-premieres-tonight-gretchen-rossi-talks-judgemental-vicki-babies-with-slade-newbie-heather-dubrow-talks-costars/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Vicki spent $7,500 on what one report called a divorce makeover.",
+      "url": "https://www.realitytea.com/2011/10/05/photos-oc-housewife-vicki-gunvalson-treats-herself-to-7500-plastic-surgery-divorce-makeover/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Heather Dubrow came in. You could already see her plastic surgeon husband, Terry, on another show.",
+      "url": "https://www.realitytea.com/2011/11/28/photos-real-housewives-of-oc-attend-gretchen-rossis-cancer-benefit-for-slades-son-plus-gretchen-talks-new-housewife-heather-dubrow/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Tamra and Gretchen, who hated each other, and what they find out that they have in common.",
+    "after": [
+     {
+      "text": "Tamra said in March 2012 that Eddie had proposed. You don't see it until the end of the season.",
+      "url": "https://www.realitytea.com/2012/03/14/photos-tamra-barney-confirms-engagement-shows-off-engagement-ring-plus-slade-smileys-2009-arrest-for-child-support/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed at the beginning of June 2012. Alexis nearly didn't come.",
+     "url": "https://www.realitytea.com/2012/06/09/rhocs-alexis-bellino-attends-reunion-despite-reservations-says-shes-begging-jim-for-another-baby/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "A week or so later it was reported that Vicki and Tamra weren't friends any more.",
+      "url": "https://www.realitytea.com/2012/06/16/report-tamra-barney-and-vicki-gunvalson-call-it-quits-on-their-friendship-plus-did-vicki-try-to-have-alexis-fired-from-rhoc/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "In Costa Rica they all sat Alexis down and told her what was wrong with her. Terry has called her phony. A woman called Sarah ate the bow off Heather's cake. Vicki is in love with Brooks, and nobody else is, her daughter least of all.",
+    "look": "Vicki and Tamra. They've known each other a long time, and they know where to aim."
+   }
   },
   {
    "season": 8,
@@ -294,7 +493,63 @@
      "Lydia McLaughlin",
      "You only live once, but if you work it right, once is enough."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 7 ended with Vicki and Tamra telling each other's secrets in front of Andy. Tamra was engaged to Eddie. Tamra and Gretchen were friends now, which surprised them too.",
+    "between": [
+     {
+      "text": "Alexis said in September 2012 that she'd quit. She hadn't, as it turned out.",
+      "url": "https://www.realitytea.com/2012/09/25/alexis-bellino-confirms-shes-done-with-rhoc-tamra-barney-thinks-vicki-gunvalson-has-split-from-brooks-ayers/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Vicki said in December that she and Brooks had broken up.",
+      "url": "https://www.realitytea.com/2012/12/04/real-housewives-of-orange-countys-vicki-gunvalson-no-longer-with-brooks-ayers-tamra-barney-shops-for-wedding-gown-number-three/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Lydia McLaughlin came in. She was first spotted at Tamra's bachelorette weekend.",
+      "url": "https://www.realitytea.com/2012/11/23/meet-rumored-new-rhoc-housewife-lydia-stirling-mclaughlin/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "The show got to its 100th episode this season.",
+      "url": "https://www.realitytea.com/2013/04/01/real-housewives-of-orange-county-celebrates-its-100th-episode-vicki-gunvalson-talks-the-evolution-of-reality-tv/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Lauri, back from the early years. She and Vicki used to work together, and she's kept a few things to herself.",
+    "after": [
+     {
+      "text": "Gretchen and Alexis were let go that September.",
+      "url": "https://www.realitytea.com/2013/09/22/alexis-bellino-and-gretchen-rossi-fired-from-real-housewives-of-orange-county/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in July 2013.",
+     "url": "https://www.realitytea.com/2013/07/12/photos-from-the-real-housewives-of-orange-county-reunion/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Tamra and Eddie got married on June 15, with Bravo's cameras there.",
+      "url": "https://www.realitytea.com/2013/06/15/real-housewives-of-orange-countys-tamra-barney-and-eddie-judge-are-getting-married-today-alexis-bellino-will-be-at-the-wedding/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Tamra said that week that Gretchen had only got engaged to get a show of her own.",
+      "url": "https://www.realitytea.com/2013/07/18/tamra-barney-accuses-gretchen-rossi-of-getting-engaged-for-a-spinoff-vicki-gunvalson-wants-gretchen-fired-from-rhoc/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Gretchen proposed to Slade on a roof, and didn't ask the others. Lauri has told a story about Vicki and other men. Briana's husband was horrible to Lydia's mother about a couch. And Brooks is back.",
+    "look": "Gretchen, who wants to know why nobody believes her."
+   }
   },
   {
    "season": 9,
@@ -336,7 +591,53 @@
      "Shannon Storms Beador",
      "The O.C. is full of secrets, but I have nothing to hide."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 8 ended with Vicki saying that she was leaving. She didn't. Gretchen, Alexis and Lydia did. Brooks was back, and Briana told him to his face what she thought of him.",
+    "between": [
+     {
+      "text": "Vicki and Donn's divorce was finally settled in January 2014. She'd filed in 2010.",
+      "url": "https://www.realitytea.com/2014/01/29/divorce-finalized-between-real-housewives-of-orange-countys-vicki-and-donn-gunvalson/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Heather sold her house for $16 million, and started on a bigger one. The groundbreaking was a hoedown, and you'll see it.",
+      "url": "https://www.realitytea.com/2013/12/16/heather-dubrow-groundbreaking-party-new-house-vicki-gunvalson-films-shannon-beador/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Shannon Beador came in. Her daughters had never eaten cheddar cheese, because of the dye. Lizzie Rovsek came in too.",
+      "url": "https://www.realitytea.com/2014/03/11/real-housewives-of-orange-county-trailer-and-cast-photos-meet-newbies-shannon-beador-lizzie-rovsek-danielle-gregorio/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Everything that Tamra tells anybody. Count it up as you go.",
+    "after": [
+     {
+      "text": "Tamra said a year later that she'd known, while this was being filmed, that Shannon's husband was having an affair.",
+      "url": "https://www.realitytea.com/2015/06/09/tamra-judge-knew-david-beador-cheating-shannon-last-year/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed around the middle of July 2014.",
+     "url": "https://www.realitytea.com/2014/07/21/photos-real-housewives-of-orange-county-reunion-sneak-peek/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Vicki's second grandson had been born that month, in Oklahoma.",
+      "url": "https://www.realitytea.com/2014/07/09/vicki-gunvalson-is-a-grandma-again-briana-culberson-gives-birth-to-a-baby-boy/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "In Bali they all worked out that they'd been told things by the same person, and Tamra ran. Terry and David had words, and their wives have had more. Shannon still can't get over being asked to leave Heather's house.",
+    "look": "Tamra, with nobody next to her who'll help."
+   }
   },
   {
    "season": 10,
@@ -380,7 +681,54 @@
      "Meghan King Edmonds",
      "Now that I'm in the O.C., it's a whole new ball game."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 9 ended with Tamra running away from the table in Bali. Shannon and Heather had been at it all year. Something was wrong between Shannon and David, and she'd shown Tamra an e-mail about it.",
+    "between": [
+     {
+      "text": "Terry said that he'd had enough of the show, and that Heather might be too. They came back.",
+      "url": "https://www.realitytea.com/2014/09/09/terry-dubrow-quitting-real-housewives-orange-county-says-heather-might-leave/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "The news that Brooks had cancer came out online. That's how Tamra found out. She and Vicki weren't speaking.",
+      "url": "https://www.realitytea.com/2015/06/11/tamra-judge-excited-grandma-says-vicki-gunvalson-never-told-brooks-cancer/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Meghan King Edmonds came in. She was 30, with a husband who used to play center field.",
+      "url": "https://www.realitytea.com/2015/06/03/new-rhoc-housewife-meghan-king-edmonds-dishes-first-impressions-oc-ladies/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Meghan. She's new, and she asks the questions that the others don't.",
+    "after": [
+     {
+      "text": "City of Hope said in November 2015 that Brooks had never been a patient there. The reunion had been filmed, but it wasn't over on TV.",
+      "url": "https://www.realitytea.com/2015/11/11/meghan-king-edmonds-tamra-judge-shannon-beador-react-brooks-ayers-wasnt-patient-city-of-hope-cancer-treatments/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on October 1, 2015. Vicki had flown for 20 hours to get there, and fainted on the plane.",
+     "url": "https://www.realitytea.com/2015/10/02/photos-real-housewives-of-orange-county-film-season-10-reunion/",
+     "by": "Reality Tea",
+     "on": "2015-10-01"
+    },
+    "since": [
+     {
+      "text": "Vicki had split up with Brooks by then. \"I am done,\" she said that week. \"100%.\"",
+      "url": "https://www.realitytea.com/2015/10/05/photos-vicki-gunvalson-detoxes-opens-rhoc-reunion-friendships-brooks-ayers-spinoff/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Nobody believes that Brooks is ill. Vicki says that she only knew what he told her, but she's told some of them things that don't fit. Her mother died during the season. And Shannon has told everybody about David's affair.",
+    "look": "Vicki, when she says that she doesn't know what to believe."
+   }
   },
   {
    "season": 11,
@@ -424,7 +772,46 @@
      "Kelly Dodd",
      "I don't throw parties. I am the party!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 10 was the year of Brooks. He'd said that he had cancer, and nobody could find a doctor who'd seen him. Vicki had left him, and Shannon and Tamra wouldn't forgive her. Tamra had been baptized.",
+    "between": [
+     {
+      "text": "The homeowners in Shannon and Heather's neighborhood banned big film crews in January 2016.",
+      "url": "https://www.realitytea.com/2016/01/19/report-real-housewives-orange-county-banned-filming-shannon-beador-heather-dubrows-neighborhood/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Vicki said that she'd nearly not come back.",
+      "url": "https://www.realitytea.com/2016/06/20/vicki-gunvalson-says-almost-didnt-return-real-housewives-trashes-cast-mates-holding-last-years-drama/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Kelly Dodd came in. She and Vicki liked each other at once, and nobody else was sure.",
+      "url": "https://www.realitytea.com/2016/03/10/report-kelly-meza-dodd-join-real-housewives-orange-county/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Who invites Vicki, and what it costs them.",
+    "after": [
+     {
+      "text": "Heather quit in January 2017.",
+      "url": "https://www.realitytea.com/2017/01/27/heather-dubrow-quits-the-real-housewives-of-orange-county/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in October 2016. Meghan was a few weeks from having her first baby.",
+     "url": "https://www.realitytea.com/2016/10/24/check-real-housewives-of-orange-county-reunion-seating-chart-behind-scenes-pics/",
+     "by": "Reality Tea"
+    },
+    "walk": "There was a bus in Ireland, and the things that Kelly said on it. There was a crash in the dunes, and Vicki left it by helicopter. Vicki has also been telling people things about Eddie and about David.",
+    "look": "Heather. She doesn't say so, but she's leaving."
+   }
   },
   {
    "season": 12,
@@ -473,7 +860,46 @@
      "Vicki Gunvalson",
      "I go big or go home and I am not going home."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 11 ended after a bus ride in Ireland, with half of them not speaking to Kelly. Vicki had repeated rumors about Tamra's husband and Shannon's. They said that they were done with her for good.",
+    "between": [
+     {
+      "text": "Heather left in January 2017.",
+      "url": "https://www.realitytea.com/2017/01/27/heather-dubrow-quits-the-real-housewives-of-orange-county/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Meghan had a daughter, Aspen, on Thanksgiving Day. In January it was reported that she wouldn't be back, and by March that she would.",
+      "url": "https://www.realitytea.com/2016/11/27/meghan-king-edmonds-gives-birth-first-child-meet-baby-aspen/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Peggy Sulahian came in. Lydia came back too, after four years.",
+      "url": "https://www.realitytea.com/2017/06/05/meet-new-real-housewives-orange-county-season-12-cast-member-peggy-sulahian-plus-see-new-trailer/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Shannon at home with David. They hardly look at each other.",
+    "after": [
+     {
+      "text": "Meghan left in January 2018.",
+      "url": "https://www.realitytea.com/2018/01/25/vicki-gunvalson-andy-cohen-jim-edmonds-react-meghan-edmonds-leaving-real-housewives-orange-county/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed at the end of October 2017. Shannon had just told people that she and David had separated.",
+     "url": "https://www.realitytea.com/2017/10/30/real-housewives-orange-county-films-season-12-reunion-photos/",
+     "by": "Reality Tea"
+    },
+    "walk": "Vicki was taken to the hospital in Iceland, and Tamra cried over her. Kelly's getting divorced too. Peggy has said a few things about her health that didn't add up, and doesn't see why they're asking.",
+    "look": "The last five minutes. Nobody had seen it coming, and they'd been on the couch all day."
+   }
   },
   {
    "season": 13,
@@ -518,7 +944,53 @@
      "Emily Simpson",
      "When you come from humble beginnings, you count your blessings, one diamond at a time."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 12 ended with Vicki, Tamra and Shannon hugging on stage, after years of it. Kelly and Shannon were both getting divorced. Lydia, Peggy and Meghan had gone.",
+    "between": [
+     {
+      "text": "Meghan had quit in January 2018. Vicki's view was that it was \"fine with me.\"",
+      "url": "https://www.realitytea.com/2018/01/25/vicki-gunvalson-andy-cohen-jim-edmonds-react-meghan-edmonds-leaving-real-housewives-orange-county/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Gina filed for divorce in April, which she hadn't told everybody.",
+      "url": "https://www.realitytea.com/2018/07/10/new-real-housewives-of-orange-county-star-gina-kirschenheiter-files-for-divorce/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Emily Simpson and Gina Kirschenheiter came in. Emily is a lawyer who also plans parties.",
+      "url": "https://www.realitytea.com/2018/06/11/real-housewives-of-orange-county-season-13-premieres-july-16-meet-new-housewives-emily-simpson-gina-kirschenheiter/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Kelly. She stood by Vicki for two years, and Vicki went on a double date with Kelly's ex.",
+    "after": [
+     {
+      "text": "Kelly said that she'd leave the show over what Vicki accused her of at the reunion.",
+      "url": "https://www.realitytea.com/2018/11/26/kelly-dodd-wants-to-leave-real-housewives-of-orange-county-because-of-vicki-gunvalson-drug-accusations-gina-kirschenheiter-emily-simpson-shade-vicki-on-instagram/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed around the end of October 2018. Emily came with a binder of notes on each of them.",
+     "url": "https://www.realitytea.com/2018/10/31/real-housewives-of-orange-county-season-13-reunion-photos/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Vicki had refused to go to Tamra's birthday, because Kelly would be there.",
+      "url": "https://www.realitytea.com/2018/10/17/kelly-dodd-says-vicki-gunvalson-refused-to-attend-tamra-judges-birthday-since-she-was-there-theyre-not-on-speaking-terms/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Vicki set Kelly's ex-husband up with a friend, and Kelly said something about her in Jamaica that was worse. Shannon and Tamra have been best friends all year, and hardly a kind word. Eddie was in and out of the hospital with his heart.",
+    "look": "Vicki and Kelly. There's an accusation, and it isn't taken back in time."
+   }
   },
   {
    "season": 14,
@@ -564,7 +1036,48 @@
      "Braunwyn Windham-Burke",
      "I manage to wrangle a family of nine and still look like a ten."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 13 ended with Vicki accusing Kelly of taking drugs, on stage and without any proof. Kelly said that it wasn't true. Shannon was getting divorced, and so was Gina. Vicki, Tamra and Shannon called themselves the Tres Amigas.",
+    "between": [
+     {
+      "text": "For the first time in 14 years Vicki didn't get an orange. She's a friend of the show this season, and she isn't happy about it.",
+      "url": "https://www.realitytea.com/2019/07/03/its-official-vicki-demoted-to-friend-of/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Braunwyn Windham-Burke came in. She's a friend of Kelly's, and she has seven children.",
+      "url": "https://www.realitytea.com/2019/08/01/tamra-judge-says-the-addition-of-braunwyn-windham-burke-to-real-housewives-of-orange-county-was-a-great-decision/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "The Tres Amigas, who've started to sound like a gang. It's their last year.",
+    "after": [
+     {
+      "text": "Tamra and Vicki both left in January 2020.",
+      "url": "https://www.realitytea.com/2020/01/26/tamra-judge-seemingly-unfollows-all-real-housewives-of-orange-county-stars-following-exit-from-show/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed toward the end of 2019. Vicki said in November, at BravoCon, that she wouldn't come back unless she was made a full Housewife again.",
+     "url": "https://www.realitytea.com/2019/11/19/vicki-gunvalson-claims-she-wont-return-to-real-housewives-of-orange-county-unless-she-comes-back-full-time/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Kelly had got engaged in November, to a TV reporter, Rick Leventhal. They'd known each other for a few months.",
+      "url": "https://www.realitytea.com/2019/12/23/shannon-beador-shades-kelly-dodd-over-her-fast-engagement-to-rick-leventhal/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Vicki, Tamra and Shannon have been telling a story about Kelly that she says is a lie. Kelly hit Shannon on the head with a mallet at a spa, and says that it was a joke. Gina's husband has been arrested. And Vicki has to wait backstage until she's asked for.",
+    "look": "Vicki. She's been here since the very first scene, and this is where it stops for a while."
+   }
   },
   {
    "season": 15,
@@ -609,7 +1122,58 @@
      "Shannon Storms Beador",
      "I've closed the old Bea-door and opened a new one."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 14 was the last for the Tres Amigas. Vicki shouted that it was her show, and then she and Tamra were gone. That left Shannon with Kelly, who she'd been fighting with all year.",
+    "between": [
+     {
+      "text": "Tamra and Vicki both left in January 2020, and Tamra unfollowed the lot of them.",
+      "url": "https://www.realitytea.com/2020/01/26/tamra-judge-seemingly-unfollows-all-real-housewives-of-orange-county-stars-following-exit-from-show/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Shannon said that without them she could get closer to the others.",
+      "url": "https://www.realitytea.com/2020/10/12/shannon-beador-closer/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Elizabeth Lyn Vargas came in. She was Kelly's friend first.",
+      "url": "https://www.realitytea.com/2020/09/30/vicki-gunvalson-elizabeth-idiot/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "The pandemic stopped the filming, and when they started again it was a much shorter season.",
+      "url": "https://www.realitytea.com/2020/08/17/tamra-judge-vicki-gunvalson-mock-real-housewives/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Braunwyn. She says in the first episode that she's stopped drinking, and how long it's been.",
+    "after": [
+     {
+      "text": "Braunwyn said in December 2020 that she's a lesbian. She was still married to Sean, and he stood up for her.",
+      "url": "https://www.realitytea.com/2020/12/14/sean-defends-braunwyn-windham-burke-hit/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed at the end of December 2020. Tamra telephoned in the middle of it.",
+     "url": "https://www.realitytea.com/2020/12/30/tamra-judge-call/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Shannon had been in trouble with viewers for going to Mexico in the pandemic.",
+      "url": "https://www.realitytea.com/2020/12/28/shannon-beador-mexico/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Shannon and her daughters have had Covid, and Emily's husband was in the hospital with it. Kelly has been posting about the virus, and Andy has read it. Gina wasn't pleased with what Shannon said about her house. Kelly doesn't think that Braunwyn's telling the truth about anything.",
+    "look": "Three of them. They don't know it, but it's their last time."
+   }
   },
   {
    "season": 16,
@@ -657,7 +1221,46 @@
      "Heather Dubrow",
      "If you'd like to reach my standards, I'd suggest you get a ladder."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 15 was filmed in a pandemic, and nobody enjoyed it. Kelly and Braunwyn couldn't be in a room together. Shannon and Gina had just about made up.",
+    "between": [
+     {
+      "text": "In June 2021 Kelly, Braunwyn and Elizabeth were all let go on the same day, and Heather came back after four seasons away.",
+      "url": "https://www.realitytea.com/2021/06/15/heather-dubrow-returns-kelly-fired/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Nicole James was meant to be a full Housewife, and ended up as a friend. She'd once sued Heather's husband. That comes out in the first episode.",
+      "url": "https://www.realitytea.com/2021/11/02/nicole-james-demoted-heather-dubrow-surgery-claims/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Noella Bergener came in. She was a friend of Braunwyn's. Jen Armstrong came in too.",
+      "url": "https://www.realitytea.com/2021/06/17/braunwyn-windham-burke-bff-replace/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Noella, whose husband files for divorce from another country, or so she finds out."
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed around March 2022. Tamra saw the seating plan and said that Noella would be fired.",
+     "url": "https://www.realitytea.com/2022/03/23/tamra-judge-thinks-noella-fired/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Shannon had a designer from Project Runway make her a dress, and it didn't go well.",
+      "url": "https://www.realitytea.com/2022/03/29/project-runways-bones-jones-shares-his-side-of-shannon-beadors-reunion-dress-fiasco/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Shannon told Gina and Emily about the lawsuit, and Heather hasn't forgiven any of it. Noella said that Heather had once pushed a member of the crew, and Heather says that she never did. In Aspen they all shouted at Noella, and she shouted back.",
+    "look": "The end, when they have to be nice. It takes some of them a while."
+   }
   },
   {
    "season": 17,
@@ -703,7 +1306,54 @@
      "Tamra Judge",
      "I might've been on pause, but now? I'm ready to play!"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 16 brought Heather back, and it wasn't restful. Noella and Jen were gone after a year. Shannon had a boyfriend, John, and seemed happy.",
+    "between": [
+     {
+      "text": "There were stories in the press about Heather's marriage while they were filming. She said that they weren't true.",
+      "url": "https://www.realitytea.com/2022/10/25/heather-dubrow-not-tough-filming-terry-cheating-rumors/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Tamra came back, after two years away. By February 2023 she and Heather were already falling out.",
+      "url": "https://www.realitytea.com/2023/02/22/tamra-judge-confirms-she-and-heather-dubrow-are-feuding-after-filming-real-housewives-of-orange-county-season-17/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Taylor Armstrong came in as a friend, so she's been on two of these casts. She was on Beverly Hills until 2013.",
+      "url": "https://www.realitytea.com/2023/09/04/taylor-armstrong-addresses-strange-paparazzi-encounter-dirty-rhoc-reunion/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Shannon and John. She's told Heather something, and she'd like it to stay there.",
+    "after": [
+     {
+      "text": "Shannon was arrested for drunk driving on September 16, 2023, nine days after the reunion was filmed. She'd hit a house. She's said since that she was wrong.",
+      "url": "https://www.realitytea.com/2023/09/18/shannon-beador-arrested-hit-and-run-dui-alcohol-real-housewives-of-orange-county-rhoc/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed on September 7, 2023.",
+     "url": "https://www.realitytea.com/2023/09/11/tamra-judge-teases-epic-real-housewives-of-orange-county-reunion/",
+     "by": "Reality Tea",
+     "on": "2023-09-07"
+    },
+    "since": [
+     {
+      "text": "Jenn's boyfriend, Ryan, didn't come. He said later that he'd stayed away because of Tamra.",
+      "url": "https://www.realitytea.com/2023/10/05/ryan-boyajian-reveals-why-didnt-attend-rhoc-reunion-slanderous-tamra-judge/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Heather sold her house for $55 million and didn't tell them until it was in the news. She's been told that she called them all losers. Tamra has been looking into Ryan. And Shannon and John have broken up since.",
+    "look": "Shannon. Watch it knowing what happened the week after."
+   }
   },
   {
    "season": 18,
@@ -755,7 +1405,53 @@
      "Tamra Judge",
      "The only thing stuck up about me is my middle finger."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 17 ended with Tamra and Heather not speaking. Shannon and John had split up. Days after the reunion was filmed, Shannon was arrested for drunk driving. She'd hit a house.",
+    "between": [
+     {
+      "text": "Alexis was back in the news by December 2023. She was going out with John, Shannon's ex.",
+      "url": "https://www.realitytea.com/2023/12/06/alexis-bellino-and-john-janssen-officially-dating-after-shannon-beador-split/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Tamra and Shannon weren't speaking by the time that filming finished.",
+      "url": "https://www.realitytea.com/2024/06/17/tamra-judge-shannon-beador-not-speaking-after-rhoc-filming/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "So Alexis came back, after ten years, as a friend of the show.",
+      "url": "https://www.realitytea.com/2024/05/17/heather-dubrow-alexis-bellino-return-rhoc/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Shannon, not drinking on camera, and who believes her.",
+    "after": [
+     {
+      "text": "John's lawsuit against Shannon was settled in November 2024. He'd wanted $75,000 that he said he'd lent her.",
+      "url": "https://www.realitytea.com/2024/11/22/alexis-bellino-relieved-john-janssen-shannon-beador-lawsuit-settled-rhoc/",
+      "by": "Reality Tea"
+     }
+    ]
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in the first days of October 2024. Tamra hinted afterward that she and Shannon had ended up somewhere surprising.",
+     "url": "https://www.realitytea.com/2024/10/09/tamra-judge-teases-surprising-relationship-update-with-shannon-beador-rhoc-reunion/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Tamra had said that week that John and Shannon weren't even together when he lent her the money.",
+      "url": "https://www.realitytea.com/2024/10/07/tamra-judge-on-john-janssen-shannon-beador-lawsuit-rhoc/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Alexis and John are engaged, and have been telling people about a video of the night of the crash. Shannon asked for one dinner in London without hearing about it. Jenn's boyfriend, Ryan, has been named in a federal gambling case. And nobody can get a straight answer out of Katie.",
+    "look": "Backstage, in Shannon's dressing room."
+   }
   },
   {
    "season": 19,
@@ -805,7 +1501,51 @@
      "Tamra Judge",
      "I'm taking a hard look in the mirror and my reflection is still hot."
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 18 ended with Shannon and Tamra hugging in a dressing room, after a dreadful year. Alexis and John were engaged. Katie had said that Heather rings the paparazzi herself, and Heather said that she doesn't.",
+    "between": [
+     {
+      "text": "In March 2025 Tamra posted something that looked a lot like quitting.",
+      "url": "https://www.realitytea.com/2025/03/10/is-tamra-judge-fired-leaving-rhoc/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Katie had such a fight with Gretchen and Emily that she didn't go on the trip.",
+      "url": "https://www.realitytea.com/2025/05/02/is-katie-ginella-leaving-rhoc-fight-gretchen-rossi-emily-simpson/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Gretchen Rossi came back, after 12 years. She and Tamra had been over it all once already, in public, and hadn't got anywhere.",
+      "url": "https://www.realitytea.com/2025/03/24/shannon-beador-teases-gretchen-rossis-rhoc-return-amid-filming/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Tamra and Gretchen. You've seen that dinner in Season 4. If you haven't, go back for it."
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed around the beginning of October 2025.",
+     "url": "https://www.realitytea.com/2025/10/10/rhoc-reunion-chart-season-19-reactions/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Alexis and John got married on October 3.",
+      "url": "https://www.realitytea.com/2025/10/27/shannon-beador-response-alexis-bellino-john-janssen-wedding-rhoc/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Slade was asked to come, and didn't.",
+      "url": "https://www.realitytea.com/2025/11/14/andy-cohen-shades-slade-smiley-skipping-rhoc-reunion/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Katie took a lie detector test. Gretchen liked some posts online that made Heather furious. Somebody has been giving stories to the papers, and they all have the same person in mind. Tamra walked out, and then she came back.",
+    "look": "Gretchen on that couch again. The last time was 2013."
+   }
   },
   {
    "season": 20,
@@ -862,7 +1602,46 @@
      "https://en.wikipedia.org/wiki/Carmella_DeCesare",
      "Wikipedia"
     ]
-   ]
+   ],
+   "before": {
+    "left": "Season 19 was about who was lying. Katie said one thing, everybody else said another, and there was a lie detector in the middle of it. Gretchen was back for a year.",
+    "between": [
+     {
+      "text": "Katie was let go in January 2026.",
+      "url": "https://www.realitytea.com/2026/01/12/katie-ginella-confirms-controversial-rhoc-cast-member-return/",
+      "by": "Reality Tea"
+     },
+     {
+      "text": "Gina got engaged to Travis on New Year's Eve.",
+      "url": "https://www.realitytea.com/2026/01/15/rhoc-gina-kirschenheiter-shares-engagement-video-boyfriend-travis-mullen/",
+      "by": "Reality Tea"
+     }
+    ],
+    "then": [
+     {
+      "text": "Vicki came back with an orange, twenty years after the first one. By April she was telling people how demanding it was.",
+      "url": "https://www.realitytea.com/2026/04/16/vicki-gunvalson-complains-rhoc-return-bails-event/",
+      "by": "Reality Tea"
+     }
+    ],
+    "watch": "Vicki and Tamra. They've done this more times than anybody."
+   },
+   "reunion": {
+    "taped": {
+     "text": "It was filmed in the fall of 2026. In the trailer, Andy asks Vicki if she'd ever go back to Donn.",
+     "url": "https://www.realitytea.com/2026/10/29/vicki-gunvalson-donn-rhoc-season-20-reunion-trailer/",
+     "by": "Reality Tea"
+    },
+    "since": [
+     {
+      "text": "Carmella had said in September that she didn't expect to settle things with Vicki before they filmed it.",
+      "url": "https://www.realitytea.com/2026/09/25/rhoc-carmella-garcia-vicki-gunvalson-reunion-standoff/",
+      "by": "Reality Tea"
+     }
+    ],
+    "walk": "Carmella told Vicki that she'd expired, more or less, and Vicki hasn't forgotten. Tamra and Vicki had words in Tokyo, over sushi, about Tamra's daughter. Emily and Gina have told Heather what she's like when the cameras stop.",
+    "look": "The papers. At the end they put them down."
+   }
   }
  ],
  "episodes": [
