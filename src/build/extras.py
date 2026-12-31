@@ -525,9 +525,10 @@ def rewatch(data, key="rhod", doc=None):
                 for x in seasons[-1]["before"].get(k, []):
                     m = re.search(r"/(20\d\d)/(\d\d)/", x["url"])
                     x["at"] = x.get("when") or (f"{MONTHS[int(m[2]) - 1][:3]} {m[1]}" if m else "")
-        if s.get("feuds"):   # the season in charts: viewers go in only when every episode has a number
+        # the season in charts, for every season (Brent, Dec 30, 2026): viewers go in only when every episode has a number
+        if mine:
             v = [byid[e["id"]].get("viewersM") for e in mine]
-            seasons[-1]["views"] = v if all(v) else []
+            seasons[-1]["views"] = v if all(v) and len(v) > 3 else []
             home = next((p for p in doc["places"] if p.get("home")), None)
             went = [(p, [x["id"] for x in doc["episodes"] if p["key"] in x["places"] and x["id"] in {e["id"] for e in mine if not e["reunion"]}]) for p in doc["places"] if p["area"] != "home"]
             if home and any(i for _, i in went):   # home first, then each trip with its episodes
@@ -616,6 +617,15 @@ def rewatch_data(key="rhod", doc=None):
     home = next((p for p in doc["places"] if p.get("home")), None)
     at = {p["key"]: p for p in doc["places"]}
     art = lambda a: dict(a, to=at[a["place"]]["name"], home=home["name"], miles=_miles(home, at[a["place"]])) if a["kind"] == "trip" else a
+
+    def flight(s, e):
+        """The first episode of a cast trip, with no graphic of its own, gets the trip's: home, there and the miles, all from the guide's own places."""
+        for name, ep in re.findall(r"(?:^|, )([^()]+?) \(E(\d+)", re.split(r"\. |\.$", s.get("trips") or "")[0]):
+            if home and int(ep) == int(e["id"][-2:]):
+                for p in (at[k] for k in e["places"]):
+                    if name.lower() in p["name"].lower() and _miles(home, p) >= 150:
+                        return art({"kind": "trip", "place": p["key"]})
+        return 0
     for s in doc["seasons"]:
         # who can be named in this season's stories: her short name, and her first name when nobody else here has it
         here = list(dict.fromkeys([short[c] for c in s["cast"]] + [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == s["season"] for p in c["close"] + c["feud"] for x in p]
@@ -629,7 +639,7 @@ def rewatch_data(key="rhod", doc=None):
              e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", ""),
              [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])],
              [[a["who"], a["text"]] for a in e.get("also", [])], [(f + [""])[:4] + [w.get("name", "")] for f, w in zip(tagged(e.get("wore", [])), e.get("wore", []))],
-             e.get("game", 0), [[b["who"], b["mood"], b["text"]] for b in e.get("beats", [])], art(e["art"]) if "art" in e else 0] for i, e in mine]}
+             e.get("game", 0), [[b["who"], b["mood"], b["text"]] for b in e.get("beats", [])], art(e["art"]) if "art" in e else flight(s, e)] for i, e in mine]}
     return out
 
 

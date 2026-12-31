@@ -103,7 +103,7 @@ class Sections(unittest.TestCase):
         self.assertIn("On one side of Andy: D'Andra, Brandi and Stephanie.", html.unescape(page))
         for m in S["money"]:
             self.assertIn(f">E{m['ep']} ↗</a>", charts)
-        for w in ("Beaver Creek", "Copenhagen", "About 5,050 miles from Dallas"):
+        for w in ("Beaver Creek", "Copenhagen", "<i>5,050 mi</i>", "Miles from Dallas"):
             self.assertIn(w, charts)
 
 

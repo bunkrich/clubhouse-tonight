@@ -1051,7 +1051,7 @@
      "beats": {
       "description": "The episode in 3 to 5 short moments, each with who is in it and its mood, drawn with their faces. It replaces the paragraphs; the full story (drama) sits behind one tap.",
       "type": "array",
-      "minItems": 3,
+      "minItems": 2,
       "maxItems": 5,
       "items": {
        "type": "object",
@@ -1092,7 +1092,7 @@
       }
      },
      "art": {
-      "description": "One small graphic, a different kind from its neighbours: chat (real messages), quote (a real quote, big), price (a price tag), trip (home to a place, with the miles worked out), count (n dots, on of them lit) or temp (a thermometer, in Fahrenheit). Always sourced.",
+      "description": "One small graphic, a different kind from its neighbours: chat (real messages), quote (a real quote, big), price (a price tag), trip (home to a place, with the miles worked out), count (n dots, on of them lit), num (one big number and its unit) or temp (a thermometer, in Fahrenheit). Always sourced.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1108,6 +1108,7 @@
          "price",
          "trip",
          "count",
+         "num",
          "temp"
         ]
        },
@@ -1126,9 +1127,14 @@
         "minLength": 2,
         "maxLength": 30
        },
+       "unit": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 24
+       },
        "big": {
         "type": "string",
-        "minLength": 2,
+        "minLength": 1,
         "maxLength": 12
        },
        "place": {

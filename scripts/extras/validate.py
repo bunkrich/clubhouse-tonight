@@ -471,7 +471,7 @@ def validate(data_dir=None):
                 errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
             a = e.get("art")
             if a:
-                need = {"chat": ["title", "lines"], "quote": ["who", "text"], "price": ["big", "text"], "trip": ["place", "text"], "count": ["n", "on", "title", "text"], "temp": ["f", "title", "text"]}[a["kind"]]
+                need = {"chat": ["title", "lines"], "quote": ["who", "text"], "price": ["big", "text"], "trip": ["place", "text"], "count": ["n", "on", "title", "text"], "num": ["big", "unit", "title", "text"], "temp": ["f", "title", "text"]}[a["kind"]]
                 if any(k not in a for k in need) or outlet_of(a["url"]) != a["by"] or a.get("on", 0) > a.get("n", 0) or ("place" in a and a["place"] not in {p["key"] for p in rdoc["places"]}):
                     errs.append(f"{rrel}: {e['id']}: its graphic needs {', '.join(need)}, a place that is in the guide, and the outlet its link goes to")
             g = e.get("game")
