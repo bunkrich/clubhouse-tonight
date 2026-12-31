@@ -27,6 +27,35 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import wwhl_guests  # noqa: E402
 
+# Cast trips a rewatch guide names and Trip Atlas cannot pin: a private house, a ship, and a wood the show never named
+NO_PIN = {("rhop", 5, "Monique's lake house"), ("rhom", 7, "a cruise"), ("rhoa", 9, "glamping")}
+
+
+def trips_agree(docs, errs):
+    """Brent, Dec 31, 2026: Trip Atlas and the rewatch guides name the same trips in the same episodes. Every cast trip in
+    a season's line has a Trip Atlas trip with those episodes, and every Trip Atlas trip is in its season's line (after
+    "Also" counts here: that is one woman's own trip). One Trip Atlas trip may cover a whole season's line (RHUGT S5)."""
+    rel, atlas = "editorial/trips.json", {}
+    for t in docs[rel]["trips"]:
+        atlas.setdefault((t["franchise"], t["season"]), []).append(t)
+    for r, doc in docs.items():
+        if not r.startswith("editorial/rewatch-"):
+            continue
+        for s in doc["seasons"]:
+            k, line = (doc["franchise"], s["season"]), s.get("trips") or ""
+            if not line or "all of it" in line:   # not written yet (the season is airing), or the season is one trip
+                continue
+            mine = {t["id"]: [int(e[-2:]) for e in t["episodeIds"]] for t in atlas.get(k, [])}
+            cast, every = common.trip_items(line), [e for _, e in common.trip_items(line, also=True)]
+            whole = sorted({n for _, e in cast for n in e})
+            for name, eps in cast:
+                if k + (name,) not in NO_PIN and eps not in mine.values() and whole not in mine.values():
+                    errs.append(f"{rel}: no {k[0]} Season {k[1]} trip has the episodes of {name!r} (E{eps[0]} to E{eps[-1]}), which {r} lists")
+            for tid, eps in mine.items():
+                if eps not in every and eps != whole:
+                    errs.append(f"{rel}: {tid}: its episodes {eps} are not a trip in {r}, Season {k[1]}: {line!r}")
+
+
 BRAVO_INDEX = re.compile(r"bravotv\.com/index(?:%2e|\.)php/", re.I)
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
@@ -265,6 +294,7 @@ def validate(data_dir=None):
         for s in t["stops"]:
             if s["precision"] == "venue" and RESIDENCE.search(s["name"]):
                 errs.append(f"{rel}: {at}: venue stop {s['name']!r} looks like a private home")
+    trips_agree(docs, errs)
 
     # The other holidays (Dec 26, 2026): every row names a holiday in the file and an episode that exists, appears once,
     # and each holiday's ranks run 1..n. A holiday's page address must not be a franchise's (/extras/watch/<key>/).

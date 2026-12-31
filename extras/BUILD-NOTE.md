@@ -1,5 +1,13 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · The two guides about one show say different things, and agree on the trips
+- **Asked:** Brent (Dec 31) asked what `/extras/watch/rhod/` and `/extras/rewatch/rhod/` each are for, then "Fix it" to three fixes for every cast.
+- **Trips:** the rewatch guides' trips had been checked episode by episode; Trip Atlas's had not. Trip Atlas now has every trip two or more of the women took: 114 added (177 to 291), about 84 with their episodes corrected, and a few places put right. Three have no pin because the place is private or was never named (`NO_PIN` in `validate.py`). Three pins stay hidden as unverified.
+- **Held by:** `trips_agree()` in `scripts/extras/validate.py`: a trip in one and not the other, or with other episodes, stops the build. A guide's season line names cast trips first and one woman's own trips after "Also".
+- **Start guides (`/extras/watch/<key>/`):** "New to Dallas? Start here." The trips and iconic episodes came off. **Rewatch guides:** "Rewatching Dallas?". Each has a big card that opens the other.
+- **Data:** `extras/data/trips.json` got smaller (10,598 bytes compressed, budget 16,000): an open card's sentence and source moved to `extras/data/trip-notes.json` (12,559 bytes), loaded once a visitor reaches for the map. Its 16,000 budget is Claude's number.
+- **Known:** the start guide dates Dallas Season 5 to 2020 (TVmaze's sneak peek) and the rewatch guide to 2021.
+
 ## 2026-12-31 · Wider rewatch pages
 - **Asked:** Brent (Dec 31): "I still feel like these need to go wider somehow ... it's just too narrow. Like, we're kind of wasting space."
 - **Shipped:** 10 px gutters on phones, tighter cards and smaller faces beside the scenes. From 900 px, scenes and small graphics stand two to a row, and the episode numbers' strip runs edge to edge. Styles only (`src/ui/extras.css`); no words or data changed.

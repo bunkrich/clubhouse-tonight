@@ -46,7 +46,7 @@
 /* a line icon from the menu's sheet (--mi in kit.css), by its place there (--i): Extras draws no emoji (Dec 15 review) */
 .ic{--s:26px;display:block;flex:none;width:var(--s);height:var(--s);background:currentColor;-webkit-mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(20*var(--s)) var(--s);mask:var(--mi) calc(var(--i)*-1*var(--s)) 0/calc(20*var(--s)) var(--s)}
 .tool .k{font-size:13px;font-weight:600;color:var(--mute)}
-.tool h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.tool h3,.tool h2{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .tool p{font-size:15px;color:var(--mute)}
 .tool .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--accent)}
 .banner{display:block;text-decoration:none;color:#fff;border-radius:var(--r);padding:calc(var(--pad) + 1px);background:linear-gradient(120deg,#c2163a,#8a1b9c);box-shadow:var(--shadow)}
@@ -159,6 +159,7 @@ h2.sec .dot{width:14px;height:14px;margin-right:6px}
 .trip h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-top:8px}
 .trip .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--mute);margin-top:6px}
 .trip .hook{font-size:16px;margin-top:8px}
+.trip .hook:empty{min-height:3em}.trip .src:empty{min-height:1.5em}   /* until the card's second file lands */
 .trip .stops{margin-top:10px}
 .trip .stops li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px;border-radius:0;background:none}
 .trip .pn{display:flex;gap:8px;margin-top:14px}
@@ -344,16 +345,6 @@ nav.chips+.tbl{margin-top:14px}
 .data th[scope=row]{font-weight:600}
 .data th .tag,.data th .star{margin:0;vertical-align:1px}
 .data tr:target{background:color-mix(in srgb,var(--c1) 18%,transparent)}
-/* a franchise's cast trips: one card, three columns (season, place, episodes), every line a link to its pin */
-.ftrips{padding:6px var(--pad)}
-.ftrips li,.fth{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
-.ftrips li:last-child{border-bottom:0}
-.fth{min-height:40px;font-size:13px;font-weight:600;color:var(--mute)}
-.fth span:last-child,.ftrips li>span{text-align:right}
-.ftrips b{font-variant-numeric:tabular-nums}
-.ftrips a{min-height:44px;display:flex;align-items:center;padding:4px 0;text-decoration:none;font-weight:600;line-height:1.25}
-.ftrips a:hover{text-decoration:underline}
-.ftrips li>span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 @media (max-width:759.98px){.eras{flex-direction:column;gap:var(--gap2)}.eras li{flex:none!important}}
 /* The Dallas rewatch companion (/extras/rewatch/rhod/ and its party and tour pages, Dec 28, 2026). Every part is one
    the other Extras pages use (cards, folds, tiles, chips, the seg, Peacock pills, the Trip Atlas map); these rules only
@@ -486,7 +477,7 @@ fieldset.rwq{display:flex;flex-wrap:wrap;gap:8px}
 .rw .acts+.cred{margin-top:14px}
 .rwmore{display:grid;gap:var(--gap)}
 @media (min-width:980px){.rwmore{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.rwmore>.tool:nth-child(n){grid-column:auto}   /* the hub's .tool spans (above) are for its own grid */
+.duo>.tool:nth-child(n),.rwmore>.tool:nth-child(n){grid-column:auto}   /* the hub's .tool spans (above) are for its own grid */
 /* The rewatch guides for every franchise (Dec 30, 2026): a hub's season cards, a season page's list card and its
    season-to-season links, and /extras/rewatch/'s one card per guide. Made from the same cards, ems and bars. */
 .rwlc{padding:4px var(--pad)}
