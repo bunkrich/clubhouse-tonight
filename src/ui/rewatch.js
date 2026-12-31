@@ -170,7 +170,8 @@
     var P = function (h) { return "<p>" + h + "</p>"; };
     /* a face: her initial in her own colour, the same one everywhere in the guide */
     var hue = function (n) { var x = D.n.filter(function (p) { return p[0] === n; })[0]; return "--h:var(--h" + (x ? x[1] : "x") + ")"; };
-    var face = function (n) { return '<i class="av" style="' + hue(n) + '">' + esc(n.charAt(0)) + "</i>"; };
+    var face = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p && p[3]; return '<i class="av' + (f && f[1] ? " pt" : "") + '" style="' + hue(n) + '">' + (f && f[1] ? '<img src="' + esc(f[1]) + '" width="160" height="160" alt="">' : f ? "<b>" + esc(f[0]) + "</b>" : esc(n.charAt(0))) + "</i>"; };
+
     var MOOD = { fight: ["a fight", '<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'], peace: ["on good terms", '<path d="M12 20S4 14.700 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 14.700 12 20 12 20z"/>'],
       tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
       cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
@@ -442,11 +443,12 @@
       names = names.filter(function (x) { return here[x]; });   // only who is in it, each in her own colour
       var nw = $("web").clientWidth < 600, n = names.length, W = nw ? 380 : 640, H = nw ? 380 : 400, cx = W / 2, cy = H / 2, R = H / 2 - 46, wide = nw ? 1 : 1.5, r = n > 18 ? 11 : n > 12 ? 15 : 20, pos = {};
       hue = hue || JSON.parse($("web").getAttribute("data-hue") || "{}");
+      var fc = JSON.parse($("web").getAttribute("data-face") || "{}");
       names.forEach(function (x, k) { var a = -Math.PI / 2 + 2 * Math.PI * k / names.length; pos[x] = [cx + R * wide * Math.cos(a), cy + R * Math.sin(a)]; });
       var line = function (p, cls, w) { var a = pos[p[0]], b = pos[p[1]]; return '<line class="' + cls + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"' + (w ? ' style="stroke-width:' + w.toFixed(1) + '"' : "") + "/>"; };
       var h = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + (every ? webAll(line) : ch[2].map(function (p) { return line(p, "cl"); }).join("") + ch[3].map(function (p) { return line(p, "fd"); }).join(""));
       if (!every) $("webF").innerHTML = "";
-      names.forEach(function (x) { var p = pos[x], X = p[0].toFixed(1); h += '<g class="nd" style="--h:var(--h' + (x in hue ? hue[x] : "x") + ')"><circle cx="' + X + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>' + (r > 11 ? '<text class="i" x="' + X + '" y="' + (p[1] + 6).toFixed(1) + '">' + esc(x.charAt(0)) + "</text>" : "") + '<text x="' + Math.min(W - 6 - x.length * 3.9, Math.max(6 + x.length * 3.9, p[0])).toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? r + 17 : -r - 8)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
+      names.forEach(function (x) { var p = pos[x], X = p[0].toFixed(1); h += '<g class="nd" style="--h:var(--h' + (x in hue ? hue[x] : "x") + ')"><circle cx="' + X + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/>' + (r > 11 && fc[x] && fc[x][1] ? '<image href="' + esc(fc[x][1]) + '" x="' + (p[0] - r).toFixed(1) + '" y="' + (p[1] - r).toFixed(1) + '" width="' + 2 * r + '" height="' + 2 * r + '"/>' : r > 11 ? '<text class="i" x="' + X + '" y="' + (p[1] + 6).toFixed(1) + '">' + esc(fc[x] ? fc[x][0] : x.charAt(0)) + "</text>" : "") + '<text x="' + Math.min(W - 6 - x.length * 3.9, Math.max(6 + x.length * 3.9, p[0])).toFixed(1) + '" y="' + (p[1] + (p[1] > cy ? r + 17 : -r - 8)).toFixed(1) + '">' + esc(x) + "</text></g>"; });
       $("web").innerHTML = h + "</svg>";
       var say = function (ps) { return ps.map(function (p) { return p[0] + " and " + p[1]; }).join(", "); };
       $("web").setAttribute("aria-label", ch[0] + (every ? "" : ". Close: " + (say(ch[2]) || "nobody")) + ". Feuding: " + (say(ch[3]) || "nobody") + ".");

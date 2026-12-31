@@ -353,6 +353,7 @@ PUBLIC = [
     ("*.png", "icons"), ("og.jpg", "the share image"), ("icon.svg", ""),
     ("beta/**", "the beta page"),
     ("extras/index.html", "Extras"), ("extras/**/index.html", "Extras"), ("extras/data/*.json", "Extras data"),
+    ("extras/img/**", "the rewatch guides' portraits (Dec 31, 2026)"),
     ("assets/**", "v2's built shared CSS and JS"),
     ("v2-design/*", "the Phase D mockups, until the cutover PR deletes them (N14)"),
 ]

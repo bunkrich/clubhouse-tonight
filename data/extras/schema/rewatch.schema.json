@@ -1762,6 +1762,14 @@
    "items": {
     "type": "number"
    }
+  },
+  "portraits": {
+   "description": "Each Housewife's illustrated portrait, by her short name (extras/img/<id>.webp, 160 by 160, clear background). Only ones Brent supplied or approved. In a guide that has this, anyone without one shows two initials (Dec 31, 2026).",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[a-z]+/[a-z]+$"
+   }
   }
  }
 }
