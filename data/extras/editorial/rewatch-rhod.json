@@ -91,6 +91,43 @@
       "url": "https://www.realitytea.com/2017/02/09/one-cast-member-will-not-return-real-housewives-dallas-season-2/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Cary",
+      "text": "She was Dr. Mark Deuber's nurse before she was his wife. Now she's in his operating room every day.",
+      "url": "https://www.realitytea.com/2016/04/12/real-housewives-dallas-recap-charity-begins-home/",
+      "by": "Reality Tea",
+      "hook": "Married to the surgeon she works for"
+     },
+     {
+      "name": "Tiffany",
+      "text": "She modeled in Los Angeles until the parties got too much. Aaron, her Australian husband, has come with his guitar.",
+      "url": "https://www.realitytea.com/2016/04/12/real-housewives-dallas-recap-charity-begins-home/",
+      "by": "Reality Tea",
+      "hook": "Home to Texas after the L.A. years"
+     },
+     {
+      "name": "Stephanie",
+      "text": "She's from a very small town in Oklahoma. When Travis goes away for work, he leaves her a list.",
+      "url": "https://www.realitytea.com/2016/04/12/real-housewives-dallas-recap-charity-begins-home/",
+      "by": "Reality Tea",
+      "hook": "A mansion, and a list of chores"
+     },
+     {
+      "name": "LeeAnne",
+      "text": "She helps to run other people's charity parties, and knows everybody. She's dating Rich, a policeman.",
+      "url": "https://www.realitytea.com/2016/04/12/real-housewives-dallas-recap-charity-begins-home/",
+      "by": "Reality Tea",
+      "hook": "No gala happens without her"
+     },
+     {
+      "name": "Brandi",
+      "text": "Two little girls, and a husband who travels. That leaves plenty of time for Stephanie.",
+      "url": "https://www.realitytea.com/2016/04/12/real-housewives-dallas-recap-charity-begins-home/",
+      "by": "Reality Tea",
+      "hook": "Married her junior high sweetheart"
+     }
     ]
    },
    "reunion": {
@@ -177,7 +214,30 @@
     "LeeAnne": "rhod/leeanne-s1",
     "Tiffany H": "rhod/tiffanyh-s1",
     "Cary": "rhod/cary-s1"
-   }
+   },
+   "money": [
+    {
+     "usd": 50000,
+     "text": "One speech by LeeAnne, or so she's told",
+     "ep": 10,
+     "url": "https://www.dmagazine.com/arts-entertainment/2016/06/the-real-housewives-of-dallas-episode-10-recap/",
+     "by": "D Magazine"
+    },
+    {
+     "usd": 75000,
+     "text": "Stephanie's anniversary bracelet",
+     "ep": 5,
+     "url": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-5-recap/",
+     "by": "D Magazine"
+    },
+    {
+     "usd": 650000,
+     "text": "The house that Tiffany and Aaron look at",
+     "ep": 10,
+     "url": "https://www.realitytea.com/2016/06/14/real-housewives-dallas-finale-recap-glitter-farts-golf-balls/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "season": 2,
@@ -258,6 +318,50 @@
       "url": "https://www.realitytea.com/2018/05/30/real-housewives-of-dallas-star-brandi-redmond-adopted-a-baby-boy/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Cary",
+      "text": "LeeAnne has called her a home wrecker. She's inviting her to Mark's birthday party anyway.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Stephanie's new best friend"
+     },
+     {
+      "name": "Stephanie",
+      "text": "She has tried to get in touch, and heard nothing. Their husbands have been friends for 15 years, so it's hard on them too.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Five months without Brandi"
+     },
+     {
+      "name": "LeeAnne",
+      "text": "She's learning what to do before she loses her temper. A season ago she and Brandi couldn't stand each other.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Brandi's friend now. And in therapy"
+     },
+     {
+      "name": "Brandi",
+      "text": "Stephanie talked about her marriage in the press. Brandi hasn't answered a message since.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Hurt, and staying hurt"
+     },
+     {
+      "name": "D'Andra",
+      "text": "That was in 2004. Her mother still runs it, and has just given her a credit card to be careful with.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Came home to run the family firm"
+     },
+     {
+      "name": "Kameron",
+      "text": "She's six feet tall, and an old friend of Cary's. She'd like to make dog food, and she'd like it to be pink.",
+      "url": "https://www.realitytea.com/2017/08/15/real-housewives-dallas-season-2-premiere-recap-new-friends-old-friends-sand-paper/",
+      "by": "Reality Tea",
+      "hook": "Blonde, and it's on her license plate"
+     }
     ]
    },
    "reunion": {
@@ -279,7 +383,23 @@
      }
     ],
     "walk": "LeeAnne broke a glass at Brandi's holiday party, and Brandi let out a secret about Cary and Mark. Brandi worked out at the engagement party that LeeAnne had been keeping her and Stephanie apart. There's a tape of LeeAnne that says \"just hands.\"",
-    "look": "LeeAnne, when she hears who's coming out next. She'd thought that husbands weren't invited."
+    "look": "LeeAnne, when she hears who's coming out next. She'd thought that husbands weren't invited.",
+    "seats": {
+     "sides": [
+      [
+       "LeeAnne",
+       "D'Andra",
+       "Kameron"
+      ],
+      [
+       "Brandi",
+       "Cary",
+       "Stephanie"
+      ]
+     ],
+     "url": "https://champagneandshade.com/2017/10/14/rhod-reunion-tea-real-housewives-of-dallas/",
+     "by": "Champagne and Shade"
+    }
    },
    "feuds": [
     {
@@ -375,7 +495,58 @@
     "D'Andra": "rhod/dandra-s2",
     "Kameron": "rhod/kameron-s2",
     "Cary": "rhod/cary-s2"
-   }
+   },
+   "money": [
+    {
+     "usd": 8000,
+     "text": "The wallet that Mark gives Cary",
+     "ep": 12,
+     "url": "https://www.dmagazine.com/arts-entertainment/2017/10/real-housewives-of-dallas-recap-episode-12-the-finale/",
+     "by": "D Magazine"
+    },
+    {
+     "usd": 10000,
+     "text": "What Court gives Kameron for pink dog food",
+     "ep": 5,
+     "url": "https://www.realitytea.com/2017/09/12/real-housewives-dallas-recap-memphis-fishin-dallas-bitchin/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 15000,
+     "text": "Stephanie's chandelier graveyard, at the least",
+     "ep": 3,
+     "url": "https://www.realitytea.com/2017/08/29/real-housewives-of-dallas-recap-2-sides-2-every-story/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 18000,
+     "text": "D'Andra's orange dress. She can't wear it twice",
+     "ep": 3,
+     "url": "https://www.realitytea.com/2017/08/29/real-housewives-of-dallas-recap-2-sides-2-every-story/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 143000,
+     "text": "Kameron's car, before the extras",
+     "ep": 5,
+     "url": "https://www.realitytea.com/2017/09/12/real-housewives-dallas-recap-memphis-fishin-dallas-bitchin/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 1500000,
+     "text": "What Travis and Stephanie will add to the house",
+     "ep": 12,
+     "url": "https://www.realitytea.com/2017/10/31/real-housewives-dallas-recap-cirque-du-slit-throat/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 5100000,
+     "text": "The house, before he told her",
+     "ep": 2,
+     "url": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-2-mutts-mansions-and-so-much-crying/",
+     "by": "D Magazine"
+    }
+   ]
   },
   {
    "season": 3,
@@ -921,6 +1092,50 @@
       "url": "https://www.realitytea.com/2020/02/25/leeanne-locken-is-done-with-real-housewives-of-dallas-after-4-seasons/",
       "by": "Reality Tea"
      }
+    ],
+    "who": [
+     {
+      "name": "Kary",
+      "text": "She's from Guadalajara, and she's friends with Cary with a C. She and Eduardo have been married for ten years.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "The new one, with a K"
+     },
+     {
+      "name": "Stephanie",
+      "text": "She has a degree in it. This year's project is LeeAnne and D'Andra.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "The group's unpaid counselor"
+     },
+     {
+      "name": "LeeAnne",
+      "text": "She still has about $70,000 of flowers, decor and linen to find. The florist's a friend, which helps.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "Seven weeks to the wedding"
+     },
+     {
+      "name": "Brandi",
+      "text": "The adoption's final, and there's a nanny now. She's even getting along with LeeAnne.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "Bruin's one, and it's official"
+     },
+     {
+      "name": "D'Andra",
+      "text": "There's enough in the bank for 90 days. She has stopped paying herself.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "Got the company. It's nearly broke"
+     },
+     {
+      "name": "Kameron",
+      "text": "Stephanie invites her to the big peace talks, knowing that she'll be at sea. Kameron calls LeeAnne right away.",
+      "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+      "by": "Reality Tea",
+      "hook": "Off on a cruise, sorry to miss it"
+     }
     ]
    },
    "reunion": {
@@ -937,7 +1152,23 @@
      }
     ],
     "walk": "In Thailand LeeAnne kept bringing up that Kary's Mexican, and nobody told Kary until it was about to be on. D'Andra wore LeeAnne's own dress design as a joke. LeeAnne thinks that Kameron left her behind on a night out. Kameron and Stephanie aren't getting on.",
-    "look": "Where everybody sits, and who'll sit near LeeAnne."
+    "look": "Where everybody sits, and who'll sit near LeeAnne.",
+    "seats": {
+     "sides": [
+      [
+       "Stephanie",
+       "LeeAnne",
+       "Brandi"
+      ],
+      [
+       "Kameron",
+       "Kary",
+       "D'Andra"
+      ]
+     ],
+     "url": "https://www.realitytea.com/2019/12/09/real-housewives-of-dallas-season-4-reunion-seating-chart-revealed/",
+     "by": "Reality Tea"
+    }
    },
    "feuds": [
     {
@@ -1029,7 +1260,44 @@
     "D'Andra": "rhod/dandra-s4",
     "Kameron": "rhod/kameron-s4",
     "Kary": "rhod/kary-s4"
-   }
+   },
+   "money": [
+    {
+     "usd": 729,
+     "text": "Making Brandi's ten-year-old like her again",
+     "ep": 2,
+     "url": "https://www.realitytea.com/2019/09/12/real-housewives-of-dallas-recap-roasted-nuts/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 8000,
+     "text": "What D'Andra saves a month, working from home",
+     "ep": 6,
+     "url": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-six-recap/",
+     "by": "D Magazine"
+    },
+    {
+     "usd": 25000,
+     "text": "LeeAnne's wedding dress",
+     "ep": 3,
+     "url": "https://www.dmagazine.com/arts-entertainment/2019/09/the-real-housewives-of-dallas-recap-season-four-episode-three/",
+     "by": "D Magazine"
+    },
+    {
+     "usd": 70000,
+     "text": "Flowers, decor and linen for the wedding",
+     "ep": 1,
+     "url": "https://www.realitytea.com/2019/09/05/real-housewives-of-dallas-season-4-premiere-recap-hey-girl/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 75000,
+     "text": "The band in Travis's backyard",
+     "ep": 11,
+     "url": "https://www.dmagazine.com/arts-entertainment/2019/11/the-real-housewives-of-dallas-season-four-episode-11/",
+     "by": "D Magazine"
+    }
+   ]
   },
   {
    "season": 5,
@@ -1115,6 +1383,50 @@
       "url": "https://en.wikipedia.org/wiki/The_Real_Housewives_of_Dallas",
       "by": "Wikipedia"
      }
+    ],
+    "who": [
+     {
+      "name": "Kary",
+      "text": "She came to jewelry later in life. Kameron's planning the party, and it's going to be a big one.",
+      "url": "https://www.realitytea.com/2021/01/20/real-housewives-of-dallas-recap-how-to-party-like-its-1999/",
+      "by": "Reality Tea",
+      "hook": "About to turn 50"
+     },
+     {
+      "name": "Stephanie",
+      "text": "She has started a charity for schools that need help. Travis isn't sure about it.",
+      "url": "https://www.realitytea.com/2021/01/20/real-housewives-of-dallas-recap-how-to-party-like-its-1999/",
+      "by": "Reality Tea",
+      "hook": "Would like to do more"
+     },
+     {
+      "name": "Tiffany",
+      "text": "She came to America without any English. Now she's treating patients who have the virus.",
+      "url": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+      "by": "Reality Tea",
+      "hook": "A doctor, in the middle of a pandemic"
+     },
+     {
+      "name": "Brandi",
+      "text": "She mocked Asian people in an old video, and it came out. She went away to get help.",
+      "url": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+      "by": "Reality Tea",
+      "hook": "Has something to say sorry for"
+     },
+     {
+      "name": "D'Andra",
+      "text": "The pandemic has hit her company hard. She's seeing a shaman, so that she isn't so quick to react.",
+      "url": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+      "by": "Reality Tea",
+      "hook": "Trying to be softer"
+     },
+     {
+      "name": "Kameron",
+      "text": "Her last dog died, and it was an accident. The new one goes about in her purse.",
+      "url": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+      "by": "Reality Tea",
+      "hook": "A new puppy, and a garage sale"
+     }
     ]
    },
    "reunion": {
@@ -1130,7 +1442,7 @@
       "by": "Reality Tea"
      },
      {
-      "text": "In March she'd posted something online that made people think that she was leaving.",
+      "text": "Brandi posted something online in March that made people think that she was leaving.",
       "url": "https://www.realitytea.com/2021/03/15/brandi-redmond-ig-dandra-kary/",
       "by": "Reality Tea"
      }
@@ -1263,7 +1575,30 @@
     "D'Andra": "rhod/dandra-s5",
     "Kameron": "rhod/kameron-s5",
     "Kary": "rhod/kary-s5"
-   }
+   },
+   "money": [
+    {
+     "usd": 3000,
+     "text": "What the pool did to D'Andra's clothes",
+     "ep": 16,
+     "url": "https://www.realitytea.com/2021/04/28/real-housewives-of-dallas-season-5-finale-recap-who-destroyed-j-r-s-bedroom/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 15000,
+     "text": "Tiffany's pizza oven",
+     "ep": 6,
+     "url": "https://www.realitytea.com/2021/02/10/real-housewives-of-dallas-recap-pizza/",
+     "by": "Reality Tea"
+    },
+    {
+     "usd": 7500000,
+     "text": "Court's surprise for Kameron",
+     "ep": 12,
+     "url": "https://www.realitytea.com/2021/03/31/real-housewives-of-dallas-recap-alerts/",
+     "by": "Reality Tea"
+    }
+   ]
   }
  ],
  "episodes": [
@@ -1386,16 +1721,36 @@
       "LeeAnne"
      ],
      "mood": "laugh",
-     "text": "It's the Mad Hatter's Tea Party. Brandi's hat is a dig at LeeAnne."
+     "text": "The hat's a dig at LeeAnne, and there's plastic poop on it."
     },
     {
      "who": [
       "LeeAnne"
      ],
      "mood": "cold",
-     "text": "LeeAnne doesn't miss it."
+     "text": "LeeAnne sees it at once, and goes to find an organizer."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "The hat",
+     "text": "Brandi's is homemade, with plastic poop on it. A piece falls off in the ladies' room, and rolls away.",
+     "url": "https://www.realitytea.com/2016/04/19/real-housewives-dallas-recap-youre-st/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Brandi wears a joke hat to a charity tea party. Funny, or rude?",
+    "a": [
+     "Funny",
+     "Rude"
+    ],
+    "after": [
+     "Stephanie's with you. She has laughed all the way round the garden.",
+     "LeeAnne's with you. She has already found an organizer to tell."
+    ]
+   }
   },
   {
    "id": "rhod-s01e03",
@@ -1528,7 +1883,19 @@
      "mood": "tears",
      "text": "Stephanie cries, and Brandi holds on to her."
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Tiffany gets LeeAnne and Brandi to talk it out, at a party. Good idea?",
+    "a": [
+     "Yes, somebody had to",
+     "Not at a party"
+    ],
+    "after": [
+     "That's what Tiffany thought. There's glass on the floor now.",
+     "You'd have saved Marie a glass."
+    ]
+   }
   },
   {
    "id": "rhod-s01e05",
@@ -1585,7 +1952,15 @@
     "text": "Stephanie's anniversary bracelet, says the screen.",
     "url": "https://www.dmagazine.com/arts-entertainment/2016/05/the-real-housewives-of-dallas-episode-5-recap/",
     "by": "D Magazine"
-   }
+   },
+   "wore": [
+    {
+     "name": "Champagne, on a designer dress",
+     "text": "That's the end of Cary's dress. Mark buys her another one, by Roberto Cavalli.",
+     "url": "https://www.realitytea.com/2016/05/10/real-housewives-dallas-recap-friendship-offfriendship/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhod-s01e06",
@@ -1739,7 +2114,25 @@
      "mood": "laugh",
      "text": "Brandi's tipsy, and invites everybody away."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "The Gatsby look, more or less",
+     "text": "Cary wears the dress from her own wedding reception, since it already has sequins. Tiffany's headband is mostly feathers.",
+     "url": "https://www.realitytea.com/2016/05/31/real-housewives-of-dallas-recap-happy-birthday/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "real",
+    "q": "Stephanie jumps out of a birthday cake for Travis.",
+    "a": [
+     "Real",
+     "Made up"
+    ],
+    "c": 0,
+    "after": "Real. The cake's cardboard, and he'd wanted it for years."
+   }
   },
   {
    "id": "rhod-s01e09",
@@ -1802,7 +2195,21 @@
      "mood": "laugh",
      "text": "Tiffany didn't hear a thing, she says. Nobody believes it."
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Brandi lets slip that she's heard an old story about LeeAnne. Who's to blame?",
+    "a": [
+     "Brandi, for saying it",
+     "Marie, for telling it",
+     "Nobody. It's a long drive"
+    ],
+    "after": [
+     "It did come out of her mouth.",
+     "LeeAnne agrees. She'll be telling Marie so tonight.",
+     "Kind of you. Nobody in that car feels the same way."
+    ]
+   }
   },
   {
    "id": "rhod-s01e10",
@@ -2020,7 +2427,7 @@
       "Stephanie"
      ],
      "mood": "cold",
-     "text": "There's a costume contest for dogs, and Brandi and Stephanie are face to face."
+     "text": "They have to judge it together. They haven't spoken in months."
     },
     {
      "who": [
@@ -2036,6 +2443,26 @@
     "text": "What Travis spent on a house, before he told Stephanie.",
     "url": "https://www.dmagazine.com/arts-entertainment/2017/08/real-housewives-of-dallas-ep-2-mutts-mansions-and-so-much-crying/",
     "by": "D Magazine"
+   },
+   "wore": [
+    {
+     "name": "Two hot dogs",
+     "text": "LeeAnne comes to the dog costume contest as a hot dog. So does Carly, who's her beagle.",
+     "url": "https://www.realitytea.com/2017/08/22/real-housewives-dallas-recap-real-hot-dog-fashionistas-dallas/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Travis buys a $5.1 million house, and then he tells Stephanie. Your move?",
+    "a": [
+     "Move in. It's a house",
+     "He can live in it alone"
+    ],
+    "after": [
+     "It has a pool. The pool's in the living room.",
+     "Stephanie's planning a very expensive Halloween party. That's her move."
+    ]
    }
   },
   {
@@ -2109,6 +2536,14 @@
      "mood": "cold",
      "text": "Outside, Brandi agrees with LeeAnne about her."
     }
+   ],
+   "wore": [
+    {
+     "name": "Half Stephanie, half villain",
+     "text": "LeeAnne's Two-Face costume has a rhinestone copy of the $75,000 bracelet. Mark sees at once who it's meant to be.",
+     "url": "https://www.realitytea.com/2017/08/29/real-housewives-of-dallas-recap-2-sides-2-every-story/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -2158,7 +2593,8 @@
     },
     {
      "who": [
-      "D'Andra"
+      "D'Andra",
+      "Mama Dee"
      ],
      "mood": "talk",
      "text": "D'Andra learns why her mother won't hand over the business."
@@ -2236,6 +2672,16 @@
     "text": "A bag of Sparkle Dog. It really did reach the shops.",
     "url": "https://www.dmagazine.com/arts-entertainment/2017/09/real-housewives-of-dallas-ep-5-catfishin-and-cardboard-posters-and-did-we-hear-the-c-word/",
     "by": "D Magazine"
+   },
+   "game": {
+    "kind": "real",
+    "q": "Kameron's husband gives her $100,000 for pink dog food.",
+    "a": [
+     "Real",
+     "Made up"
+    ],
+    "c": 1,
+    "after": "Made up. She asked for that. He gave her $10,000."
    }
   },
   {
@@ -2398,7 +2844,19 @@
      "mood": "crown",
      "text": "LeeAnne hasn't had to raise her voice."
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Two Truths and a Lie, at dinner, with this group. Who thought of that?",
+    "a": [
+     "Whoever it was, thank you",
+     "Whoever it was, why?"
+    ],
+    "after": [
+     "It was Brandi. By dessert she's in the middle of it.",
+     "It was Brandi. By dessert she agrees with you."
+    ]
+   }
   },
   {
    "id": "rhod-s02e09",
@@ -2448,6 +2906,14 @@
      ],
      "mood": "cold",
      "text": "On a yacht, out come the rumors about each other's men."
+    }
+   ],
+   "wore": [
+    {
+     "name": "Each other",
+     "text": "To get past the front desk, Stephanie goes as D'Andra, and Brandi goes as LeeAnne.",
+     "url": "https://www.realitytea.com/2017/10/10/real-housewives-dallas-recap-wiener-hunting-sesame-street/",
+     "by": "Reality Tea"
     }
    ]
   },
@@ -2582,7 +3048,25 @@
      "mood": "cold",
      "text": "Cary and her husband each go to see the people who've been talking."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "Fur on fur",
+     "text": "Kameron looks over the party venue in a fur, with another fur on top. On the night it's pink sequins.",
+     "url": "https://www.realitytea.com/2017/10/24/real-housewives-dallas-recap-nanny-confessor/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "real",
+    "q": "The first batch of pink dog food was red.",
+    "a": [
+     "Real",
+     "Made up"
+    ],
+    "c": 0,
+    "after": "Real. It took another $10,000 to get it to pink."
+   }
   },
   {
    "id": "rhod-s02e12",
@@ -5226,7 +5710,19 @@
      "mood": "laugh",
      "text": "Stephanie holds a \"Friendtervention.\""
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Stephanie gets LeeAnne and D'Andra in one room to make up. Would you?",
+    "a": [
+     "Yes. Lock the door",
+     "Leave them to it"
+    ],
+    "after": [
+     "She has a counseling degree, and she still couldn't.",
+     "Kameron's on a cruise. She agrees with you."
+    ]
+   }
   },
   {
    "id": "rhod-s04e02",
@@ -5525,7 +6021,15 @@
     "text": "What D'Andra will save each month by running the business from home.",
     "url": "https://www.dmagazine.com/arts-entertainment/2019/10/the-real-housewives-of-dallas-season-four-episode-six-recap/",
     "by": "D Magazine"
-   }
+   },
+   "wore": [
+    {
+     "name": "The peanut",
+     "text": "LeeAnne's shower is a circus, and she's in a top hat. The recapper thought at once of Mr. Peanut.",
+     "url": "https://www.realitytea.com/2019/10/10/real-housewives-of-dallas-recap-4/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhod-s04e07",
@@ -5633,7 +6137,17 @@
      "mood": "laugh",
      "text": "Kary has a girls' night, and Kameron crashes it."
     }
-   ]
+   ],
+   "game": {
+    "kind": "real",
+    "q": "Brandi answered a wedding invitation with \"steak.\"",
+    "a": [
+     "Real",
+     "Made up"
+    ],
+    "c": 0,
+    "after": "Real. The text said chicken or beef. She thought that it was a survey."
+   }
   },
   {
    "id": "rhod-s04e09",
@@ -5745,7 +6259,27 @@
      "mood": "cold",
      "text": "LeeAnne has a few things to say to her mother, and puts them in her vows."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "The crown",
+     "text": "LeeAnne gets married in a crown that the recapper puts at two feet tall. Her mother has come in gold sequins.",
+     "url": "https://www.realitytea.com/2019/11/07/real-housewives-of-dallas-recap-hot-diggity-dog/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "side",
+    "q": "You've been to the wedding, and there isn't much to eat. Do you say so?",
+    "a": [
+     "Not a word",
+     "On the way home, yes"
+    ],
+    "after": [
+     "You'd be the only one.",
+     "Stephanie, Kameron and Kary have saved you a seat."
+    ]
+   }
   },
   {
    "id": "rhod-s04e11",
@@ -5805,7 +6339,15 @@
     "text": "The band in Travis's backyard.",
     "url": "https://www.dmagazine.com/arts-entertainment/2019/11/the-real-housewives-of-dallas-season-four-episode-11/",
     "by": "D Magazine"
-   }
+   },
+   "wore": [
+    {
+     "name": "Come as a midlife crisis",
+     "text": "Stephanie's Peggy Bundy, and Travis is in Gucci from head to toe. D'Andra has come as her mother.",
+     "url": "https://www.realitytea.com/2019/11/14/real-housewives-of-dallas-recap-mid-evil-times/",
+     "by": "Reality Tea"
+    }
+   ]
   },
   {
    "id": "rhod-s04e12",
@@ -5856,7 +6398,29 @@
      "mood": "cold",
      "text": "It's only day one in Thailand."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "The L'Infinity dress",
+     "text": "D'Andra had it sent to a P.O. box, so that LeeAnne wouldn't see who'd ordered it. Then she and Kary couldn't work out the snaps.",
+     "url": "https://www.realitytea.com/2019/11/21/real-housewives-of-dallas-the-edge-of-reason/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "side",
+    "q": "D'Andra wears LeeAnne's own dress to dinner, as a joke. Funny?",
+    "a": [
+     "Very",
+     "It's mean",
+     "Both"
+    ],
+    "after": [
+     "D'Andra would like you to know that it took two people to get it on.",
+     "So LeeAnne says. She has left the table.",
+     "Correct."
+    ]
+   }
   },
   {
    "id": "rhod-s04e13",
@@ -6226,6 +6790,14 @@
      "mood": "cold",
      "text": "How's this different from LeeAnne, asks Kary?"
     }
+   ],
+   "wore": [
+    {
+     "name": "Pink, with a puppy",
+     "text": "Kameron's in pink from top to bottom. The puppy travels in her purse.",
+     "url": "https://www.realitytea.com/2021/01/06/real-housewives-of-dallas-season-5-premiere-recap-garage-sales-apology-tours/",
+     "by": "Reality Tea"
+    }
    ]
   },
   {
@@ -6286,7 +6858,19 @@
      "mood": "fight",
      "text": "Kary thinks that D'Andra is too careful about the virus, and shouts it across the room."
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Your host offers you a chicken foot. You don't want one. What do you do?",
+    "a": [
+     "Try it",
+     "No, thank you"
+    ],
+    "after": [
+     "That would have saved everybody 16 episodes.",
+     "That's what Kameron said. They're still talking about it at the reunion."
+    ]
+   }
   },
   {
    "id": "rhod-s05e03",
@@ -6479,7 +7063,19 @@
      "mood": "peace",
      "text": "Tiffany can't stop apologizing. Only D'Andra sticks up for her."
     }
-   ]
+   ],
+   "game": {
+    "kind": "side",
+    "q": "Tiffany puts crickets on the pizza, and says so afterward. Fair?",
+    "a": [
+     "Fair. It's protein",
+     "Not fair. Ask first"
+    ],
+    "after": [
+     "She'll need somebody on her side. It's you and D'Andra.",
+     "Brandi's with you. She isn't feeling well."
+    ]
+   }
   },
   {
    "id": "rhod-s05e07",
@@ -6680,14 +7276,16 @@
     },
     {
      "who": [
-      "D'Andra"
+      "D'Andra",
+      "Mama Dee"
      ],
      "mood": "talk",
      "text": "Why did D'Andra change her name? Her mother answers for her."
     },
     {
      "who": [
-      "D'Andra"
+      "D'Andra",
+      "Mama Dee"
      ],
      "mood": "fight",
      "text": "D'Andra screams at her. Mama Dee would like her microphone taken off."
@@ -6889,7 +7487,17 @@
      "mood": "talk",
      "text": "Tiffany talks to her mother."
     }
-   ]
+   ],
+   "game": {
+    "kind": "real",
+    "q": "Kameron holds a séance for her dog.",
+    "a": [
+     "Real",
+     "Made up"
+    ],
+    "c": 0,
+    "after": "Real. Court walks in on it. Nobody had told him."
+   }
   },
   {
    "id": "rhod-s05e15",
@@ -6965,7 +7573,7 @@
     "url": "https://www.realitytea.com/2021/04/28/real-housewives-of-dallas-season-5-finale-recap-who-destroyed-j-r-s-bedroom/",
     "by": "Reality Tea"
    },
-   "drama": "They wake up at Southfork, the ranch from Dallas, and J.R.'s bedroom has been taken apart. There are cameras in the house, so it's no mystery for long. It was Kary and Brandi. The night before, D'Andra also went into the pool, in vintage clothes that can't be replaced. Tiffany says that it isn't only this trip. D'Andra goes to Kary's door afterward to see if she's all right, and Kary says that she's been drinking too much. Then they dress as the cast of Dallas and go down to dinner.",
+   "drama": "They wake up at Southfork, the ranch from Dallas, and J.R.'s bedroom has been taken apart. There are cameras in the house, so it's no mystery for long. It was Kary and Brandi. The night before, Kary also pushed D'Andra into the pool, in vintage clothes that can't be replaced. Tiffany says that it isn't only this trip. D'Andra goes to Kary's door afterward to see if she's all right, and Kary says that she's been drinking too much. Then they dress as the cast of Dallas and go down to dinner.",
    "beats": [
     {
      "who": [
@@ -6977,10 +7585,11 @@
     },
     {
      "who": [
+      "Kary",
       "D'Andra"
      ],
      "mood": "cold",
-     "text": "D'Andra went in the pool, in vintage clothes that can't be replaced."
+     "text": "Kary has pushed D'Andra in the pool, in vintage clothes that can't be replaced."
     },
     {
      "who": [
@@ -6998,7 +7607,27 @@
      "mood": "laugh",
      "text": "They dress as the cast of Dallas, and go down to dinner."
     }
-   ]
+   ],
+   "wore": [
+    {
+     "name": "Vintage, and very wet",
+     "text": "Kary has cost D'Andra more than $3,000 of clothes, and some of them can't be bought again.",
+     "url": "https://www.realitytea.com/2021/04/28/real-housewives-of-dallas-season-5-finale-recap-who-destroyed-j-r-s-bedroom/",
+     "by": "Reality Tea"
+    }
+   ],
+   "game": {
+    "kind": "side",
+    "q": "J.R.'s bedroom has been pulled apart, and it was Kary and Brandi. Funny?",
+    "a": [
+     "It's a TV ranch. Yes",
+     "It's somebody's ranch. No"
+    ],
+    "after": [
+     "Kary and Brandi thought so, the night before.",
+     "D'Andra's with you, and her clothes are still wet."
+    ]
+   }
   },
   {
    "id": "rhod-s05e17",
@@ -7087,14 +7716,6 @@
      ],
      "mood": "peace",
      "text": "We should have said something in Austin, they tell her."
-    },
-    {
-     "who": [
-      "Tiffany M",
-      "Stephanie"
-     ],
-     "mood": "cold",
-     "text": "The show never came back."
     }
    ]
   }
@@ -7394,10 +8015,19 @@
   {
    "name": "Cary Deuber",
    "years": "Seasons 1 to 3, friend in 4",
-   "text": "Still a registered nurse and still married to Dr. Mark Deuber, per the latest round-up. Nothing newer turned up.",
+   "text": "Still a registered nurse, and still married to Dr. Mark Deuber, per a 2025 round-up.",
    "source": {
     "label": "Swooon round-up, 2025",
     "url": "https://www.swooon.com/gallery/real-housewives-of-dallas-couples-still-together-relationship-updates/"
+   }
+  },
+  {
+   "name": "Tiffany Hendra",
+   "years": "Season 1, guest in 2 and 4",
+   "text": "Runs The Coaching Sanctuary, where she coaches women on confidence and being on camera. Still married to Aaron, who's still a musician.",
+   "source": {
+    "label": "Bravo and Cocktails, Aug 2025",
+    "url": "https://bravoandcocktails.com/2025/08/16/real-housewives-of-dallas-cast-today/"
    }
   }
  ],
@@ -7426,12 +8056,12 @@
    "text": "Bravo announced it in November 2015 as the ninth Real Housewives show. It premiered April 11, 2016."
   },
   {
-   "lead": "Brandi was a Dallas Cowboys Cheerleader",
-   "text": "from 2000 to 2005, and toured to Afghanistan, Iraq, Kuwait and Japan. Remember that when she starts tumbling in Austin."
+   "lead": "Brandi was a Dallas Cowboys Cheerleader.",
+   "text": "It was from 2000 to 2005, and she toured Afghanistan, Iraq, Kuwait and Japan. Remember that when she starts tumbling in Austin."
   },
   {
-   "lead": "Memphis is Brandi's hometown,",
-   "text": "which is why Season 2's Memphis trip is a family visit, not a girls' trip."
+   "lead": "Memphis is Brandi's hometown.",
+   "text": "That's why Season 2's Memphis trip is a family visit, and not a girls' trip."
   },
   {
    "lead": "Southfork is real.",
@@ -7442,16 +8072,16 @@
    "text": "1.07 million people watched Season 1, Episode 1, the series high. Season 5's official premiere drew 0.34 million, the low, probably because Bravo had already aired it as a sneak peek on New Year's Eve (that's our guess)."
   },
   {
-   "lead": "Only two made all five seasons:",
-   "text": "Stephanie and Brandi. In 2018 they started a podcast together too."
+   "lead": "Only two made all five seasons.",
+   "text": "They're Stephanie and Brandi. In 2018 they started a podcast together too."
   },
   {
    "lead": "Season 6 almost happened.",
    "text": "Test filming began with new women alongside Tiffany Moon, Kameron and D'Andra before Bravo shelved it. In August 2021 Bravo said there were no plans to bring it back."
   },
   {
-   "lead": "They went abroad three times:",
-   "text": "Mexico twice (Playa del Carmen in Season 2, Careyes in Season 4), plus Copenhagen and Thailand. Every season had at least one trip."
+   "lead": "They left the country four times.",
+   "text": "It was Mexico twice, for Playa del Carmen in Season 2 and Careyes in Season 4, then Copenhagen in Season 3 and Thailand in Season 4."
   },
   {
    "lead": "The reunions grew.",
@@ -7895,7 +8525,7 @@
    "Kary": 5,
    "Tiffany H": 7,
    "Tiffany M": 9,
-   "Marie": 7
+   "Marie": 9
   }
  },
  "bingo": [

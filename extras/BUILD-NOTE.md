@@ -1,6 +1,13 @@
 # Clubhouse Extras build note
 
-## 2026-12-31 · A look for each Dallas season
+## 2026-12-31## Dallas, finished: Dec 31, 2026
+Asked for in chat: "go through and finish Dallas with everything you have. Do an audit… see if there's anything that needs to be done to make it feel more cohesive."
+- **Seasons 1, 2, 4 and 5 now have what Season 3 had:** who each Housewife is as the season begins (23 cards), 13 outfits, 16 games, what it all cost, and who sat with whom at the Season 2 and 4 reunions. Read from Reality Tea's recaps; no seating source for Season 1, and in Season 5 two of them were on a screen.
+- **One set of looks everywhere:** a season's card on the guide's front page, the friendship web and "Who was in which season" show that season's portraits; the quiz's answer has a portrait.
+- **Somebody without a portrait** has her name on her comic panel, not one letter. Marie has a colour of her own (it was Tiffany Hendra's).
+- **Put right:** in S5 E16 Kary pushed D'Andra into the pool (we'd said she went in); Kary Brittingham's name ran off her card on a phone; four fun facts read as half a sentence; Tiffany Hendra joins "Where are they now".
+
+ · A look for each Dallas season
 - **Asked:** Brent (Dec 31): "I made photos for each season. Based off reunion looks". His ChatGPT screenshots say which sheet is which season and who is where.
 - **Shipped:** 23 more portraits. Seasons 1, 2, 4 and 5 show their own; Season 3 keeps the first set. Kary, Tiffany Hendra and Tiffany Moon have portraits now, so every full-time Dallas Housewife does.
 
