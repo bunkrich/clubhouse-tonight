@@ -27,6 +27,8 @@ def bundle(stage, root):
     #    sitemap, old addresses, the preview guard, noindex, third-party loads, cookies, contrast). See src/checks/output.py
     from src.checks import output
     p += output.run(stage, root)
+    for line in output.heads_up(stage):   # close to a limit, not over it: said out loud, never a reason to stop
+        print(line)
     return p
 
 

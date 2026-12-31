@@ -33,6 +33,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 
@@ -116,17 +117,23 @@ def key(folder: Path) -> str:
 
 def live(host: str, opener=urllib.request.urlopen) -> dict[str, str] | None:
     """The last deploy's fingerprints, or None if there are none yet. Raises when the live site can't be read."""
+    return live_file(host, opener)[0]
+
+
+def live_file(host: str, opener=urllib.request.urlopen) -> tuple[dict[str, str] | None, dict[str, str]]:
+    """The last deploy's fingerprints and the day each page's words last changed ({} until this version has run once)."""
     req = urllib.request.Request(f"https://{host}/{NAME}", headers={"User-Agent": "indexnow-build", "Cache-Control": "no-cache"})
     try:
         with opener(req, timeout=10) as r:
-            found = json.loads(r.read(MAX_BYTES)).get("pages")
+            got = json.loads(r.read(MAX_BYTES))
+            found, since = got.get("pages"), got.get("since")
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            return None
+            return None, {}
         raise
     except ValueError:         # not JSON: an address that answers with the site's own page
-        return None
-    return found if isinstance(found, dict) else None
+        return None, {}
+    return (found if isinstance(found, dict) else None), (since if isinstance(since, dict) else {})
 
 
 def changed(old: dict[str, str], new: dict[str, str]) -> list[str]:
@@ -134,18 +141,35 @@ def changed(old: dict[str, str], new: dict[str, str]) -> list[str]:
     return [u for u in new if old.get(u) != new[u]] + [u for u in old if u not in new]
 
 
-def run(folder: Path, host: str, numbers: bool = True, env=os.environ, opener=urllib.request.urlopen) -> dict:
+def dates(old: dict[str, str], since: dict[str, str], new: dict[str, str], today: str) -> dict[str, str]:
+    """{address: the day its words last changed}. A page we have never seen change has no date: we don't make one up."""
+    return {u: day for u in new if (day := today if old.get(u) != new[u] else since.get(u))}
+
+
+def stamp_sitemap(folder: Path, since: dict[str, str]) -> None:
+    """Write those days into sitemap.xml as <lastmod>. Google and Bing use it only while it stays true, so a page without
+    a known date gets none."""
+    f = folder / "sitemap.xml"
+    f.write_text(re.sub(r"<loc>\s*([^<\s]+)\s*</loc>(?!\s*<lastmod>)",
+                        lambda m: m[0] + (f"<lastmod>{since[unescape(m[1])]}</lastmod>" if unescape(m[1]) in since else ""),
+                        f.read_text(encoding="utf-8")), encoding="utf-8")
+
+
+def run(folder: Path, host: str, numbers: bool = True, env=os.environ, opener=urllib.request.urlopen, today: str = "") -> dict:
     new = pages(folder, host, numbers)
-    out = {"host": host, "key": key(folder), "deploy": env.get("DEPLOY_ID", ""), "changed": [], "pages": new}
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = {"host": host, "key": key(folder), "deploy": env.get("DEPLOY_ID", ""), "changed": [], "since": {}, "pages": new}
     if env.get("CONTEXT") != "production":
         note = "not a production build, nothing to send"
     else:
         try:
-            old = live(host, opener)
+            old, since = live_file(host, opener)
             if old is None:
                 note = "first run: fingerprints saved, nothing to send"
             else:
                 out["changed"] = changed(old, new)[:MAX_URLS]
+                out["since"] = dates(old, since, new, today)
+                stamp_sitemap(folder, out["since"])
                 note = f"{len(out['changed'])} added, changed or removed since the last deploy"
         except Exception as e:  # noqa: BLE001  the live site can't be read: send nothing rather than guess
             note = f"couldn't read the live fingerprints ({type(e).__name__}), nothing to send"

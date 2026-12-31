@@ -72,8 +72,8 @@ class NewOrARerun(unittest.TestCase):
         for s in json.loads(read("showpages.json")):
             if s == "wwhl":
                 continue
-            t = text(s + ".html")
-            m = re.search(r"Is ([^?]+) new tonight or a rerun\? (.{0,400})", t)
+            # read off the page's own question list: an episode title can hold "Is" too ("Your Energy Is Tragic, Tragic")
+            m = re.search(r'"name": "Is ([^"?]+) new tonight or a rerun\?", "acceptedAnswer": \{"@type": "Answer", "text": "([^"]+)"', read(s + ".html"))
             self.assertTrue(m, s)
             self.assertTrue(m.group(2).startswith("Yes, it's new, not a rerun.") or f"Any {m.group(1)} on Bravo tonight is a rerun." in m.group(2), s)
 

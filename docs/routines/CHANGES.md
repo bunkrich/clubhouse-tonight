@@ -301,3 +301,13 @@ The scheduled-task prompts don't change.
 | Weekly Part C | No word for a late season | `"late": true` in `data/next-season.json` leaves our guess out | The guess is made from the show's usual pattern, which is wrong when a season is running late |
 
 The scheduled-task prompts don't change.
+
+## A heads-up before the homepage is full (Dec 30, 2026; audit P2-02, PR 186)
+
+No routine file changes. The build says one more thing, and the daily run is who reads it.
+
+| Step | Was | Now | Why |
+|---|---|---|---|
+| `build.py`, which Daily 7 runs (not a routine) | The first sign of a full homepage was a stopped build | From 500 bytes under the limit (42,500 of 43,000) it also prints a line starting "HEADS UP", which asks for a mention in the run's summary | There is time to trim before a busy week stops the morning refresh |
+
+The scheduled-task prompts don't change.
