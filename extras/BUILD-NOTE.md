@@ -1,5 +1,9 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · Dallas scenes become comic panels
+- **Asked:** Brent (Dec 31), about the two overlapping faces: "could be way better with the ICON between them, think a better way to change these". He picked panels from three mock-ups.
+- **Shipped:** on the Dallas pages each scene is a panel split between the two women's colours, with the mood icon on the split. A second, larger cut of each portrait (`-l.webp`) loads only when a panel is reached. Guides without portraits keep the round faces.
+
 ## 2026-12-31 · Portraits on the Dallas guide
 - **Asked:** Brent (Dec 31): "Still just a wall of text. Can we add photos". Portraits drawn here were turned down, and Brent then made the six used now in ChatGPT: "these are the right direction."
 - **Shipped:** the six portraits on every Dallas rewatch page (`portraits` in the guide's data, files in `extras/img/rhod/`). Anyone without one shows two initials.

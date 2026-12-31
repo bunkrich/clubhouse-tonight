@@ -96,7 +96,8 @@ class Look(unittest.TestCase):
         self.assertTrue(all(len(f[0]) == len(n.split()[:1]) + 1 for n, f in face.items() if n != "Marie"), face)
         for n, f in face.items():
             if f[1]:
-                self.assertLessEqual(os.path.getsize(os.path.join(ROOT, f[1][1:])), 15000, n)
+                for x in (f[1], f[1].replace(".webp", "-l.webp")):   # round, and large for the comic panels
+                    self.assertLessEqual(os.path.getsize(os.path.join(ROOT, x[1:])), 15000, x)
                 self.assertIn(f[1], read("extras/rewatch/rhod/season-3/index.html"))
 
     def test_a_month_with_no_year_comes_before_the_season(self):

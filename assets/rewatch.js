@@ -152,8 +152,11 @@ var face = function (n) { var p = D.n.filter(function (p) { return p[0] === n; }
 var MOOD = { fight: ["a fight", '<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'], peace: ["on good terms", '<path d="M12 20S4 14.700 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 14.700 12 20 12 20z"/>'],
 tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
 cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
+var comic = function () { return !!(D.n[0] && D.n[0][3]); };   // a guide with portraits tells a scene as a comic panel (Dec 31, 2026)
+var half = function (n) { var p = D.n.filter(function (p) { return p[0] === n; })[0], f = p ? p[3] : [n.charAt(0)]; return '<i style="' + hue(n) + '">' + (f[1] ? '<img src="' + esc(f[1].replace(".webp", "-l.webp")) + '" alt="" loading="lazy" decoding="async">' : "<b>" + esc(f[0]) + "</b>") + "</i>"; };
 var beat = function (b) {
 var m = MOOD[b[1]];
+if (comic()) return "<li>" + (b[0].length ? '<span class="pn' + (b[0].length > 1 ? " two" : "") + '" aria-hidden="true">' + b[0].map(half).join("") + (m ? '<svg class="pi p-' + b[1] + '" viewBox="0 0 24 24">' + m[1] + "</svg>" : "") + "</span>" : "") + "<p>" + (b[0].length ? '<span class="sr">' + esc(b[0].join(" and ")) + (m ? ", " + m[0] : "") + ". </span>" : "") + esc(b[2]) + "</p></li>";
 return '<li><span class="fs' + (b[0].length > 1 ? " two" : "") + '" aria-hidden="true">' + b[0].map(face).join("") + (m ? '<svg class="md m-' + b[1] + '" viewBox="0 0 24 24">' + m[1] + "</svg>" : "") + "</span><p>" + (b[0].length ? '<span class="sr">' + esc(b[0].join(" and ")) + (m ? ", " + m[0] : "") + ". </span>" : "") + esc(b[2]) + "</p></li>";
 };
 var auto = function (s) {
@@ -181,7 +184,7 @@ var lead = bs.map(function (b) { return b[0][0]; }).filter(Boolean)[0];
 if (lead) li.style.cssText = hue(lead);
 if (own) li.classList.add("bt");
 x.innerHTML = e[11] ? '<p class="hk">' + esc(e[11]) + "</p>" : "";
-x.insertAdjacentHTML("beforeend", (bs.length ? '<ol class="bs">' + bs.map(beat).join("") + "</ol>" : "") + (e[20] ? '<div class="ar ar-' + e[20].kind + '"' + (e[20].who ? ' style="' + hue(e[20].who) + '"' : "") + ">" + ART[e[20].kind](e[20]) + "</div>" : ""));
+x.insertAdjacentHTML("beforeend", (bs.length ? '<ol class="bs' + (comic() ? " cm" : "") + '">' + bs.map(beat).join("") + "</ol>" : "") + (e[20] ? '<div class="ar ar-' + e[20].kind + '"' + (e[20].who ? ' style="' + hue(e[20].who) + '"' : "") + ">" + ART[e[20].kind](e[20]) + "</div>" : ""));
 if (e[18]) game(x, e[18]);
 e[17].forEach(function (w) { h += '<div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500V7.400c0-.7.5-1.100 1-1.500a2 2 0 1 0-3-1.800M12 8.500 2.800 15.600c-1 .8-.5 2.400.8 2.400h16.800c1.300 0 1.800-1.600.8-2.400z"/></svg><h4>' + esc(w[4]) + "</h4><p>" + fact(w) + "</p></div>"; });
 if (e[7].length && !e[20]) h += '<p class="fa"><b>Fun fact</b> ' + fact(e[7][0]) + "</p>";
