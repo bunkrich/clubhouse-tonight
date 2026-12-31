@@ -7,8 +7,11 @@ and the episode's summary under its title until the row opens. From 900 px nothi
 text, so the tests check it is that text, only on tonight's rows, and hidden from screen readers (the panel keeps the fact).
 Every made-up show and episode here is a TEST FIXTURE: none of it is real, and none of it is ever published.
 """
+import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -66,6 +69,48 @@ class TheLook(unittest.TestCase):
 
     def test_the_name_leads(self):
         self.assertIn(".do .what b{font-size:21px", phone_block())
+
+
+# ------------------------------------------------------------------------------------------------- in a browser
+# The fixture night plus a show that skips it (TEST FIXTURE: Southern Charm was not really off that night).
+OFF_NODE = """
+const path = require("path"), [repo, root, night] = process.argv.slice(1);
+const loader = require(path.join(repo, "src/data/loader.js")), real = loader.data;
+loader.data = r => Object.assign(JSON.parse(JSON.stringify(real(r))), { SKIPS: [[night, "Southern Charm", "Holiday: no new episode"]] });
+process.stdout.write(require(path.join(repo, "src/build/home.js")).render({ root, build: "abcdefabcdef", desc: "A test page.", seo: "A test page for search.", pages: [] }));
+"""
+LINES = """function(){
+  var c=d.getElementById("fr").contentDocument.querySelector("#days .day.now");
+  return JSON.stringify([].map.call(c.querySelectorAll(".row"),function(r){
+    var t=r.querySelector(".tm small,.tm [data-fact=time]"),n=r.querySelector(".what b"),a=t.getBoundingClientRect(),b=n.getBoundingClientRect();
+    return {name:n.textContent,says:t.textContent,from:Math.round(a.left-b.left),tall:Math.round(a.height),over:a.bottom<=b.top+1}}))}"""
+
+
+@unittest.skipUnless(T.HAVE_CHROME, "the browser tests need headless Chrome")
+class OnAPhone(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.home = T.fixture_home.build()
+        cls.addClassCleanup(shutil.rmtree, cls.home, ignore_errors=True)
+        r = subprocess.run(["node", "-e", OFF_NODE, ROOT, cls.home, T.NIGHT], capture_output=True, text=True, env=dict(os.environ, CT_NOW=T.NOW), timeout=60)
+        if r.returncode or "</html>" not in r.stdout:
+            raise AssertionError("the page could not be drawn: " + r.stderr.strip()[-400:])
+        with open(os.path.join(cls.home, "index.html"), "w", encoding="utf-8") as f:
+            f.write(r.stdout)
+
+    def rows(self, width):
+        plan = '[["loaded", %s, %s, %s]]' % (T.test_rows.FRAME % (width, "/"), LINES, T.test_rows.READY)
+        return json.loads(T.draw.notes(T.draw.draw(self.home, T.NOW, start="/", taps=T.draw.steps(plan), budget=8000))["loaded"])
+
+    def test_off_this_week_is_one_line_over_the_name_like_a_time(self):
+        """Dec 30, 2026: the line sat in the middle of the row, on two lines, while every other row's started where its name does."""
+        rows = self.rows(430)
+        self.assertEqual([r["name"] for r in rows if r["says"] == "Off this week"], ["Southern Charm"])
+        self.assertGreater(len(rows), 1, "an ordinary row to compare it with")
+        for r in rows:
+            self.assertEqual(r["from"], 0, r["name"] + ": the line starts where the name does")
+            self.assertTrue(r["over"], r["name"] + ": and sits over it")
+            self.assertLess(r["tall"], 24, r["name"] + ": on one line")
 
 
 if __name__ == "__main__":
