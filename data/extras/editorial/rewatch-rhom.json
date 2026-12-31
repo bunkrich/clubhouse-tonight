@@ -193,7 +193,10 @@
     ],
     [
      "Julia Lemigova",
-     "Life is like tennis. You can win at singles, but doubles are more fun."
+     "Life is like tennis. You can win at singles, but doubles are more fun.",
+     "She'd know. Her wife, Martina Navratilova, won 31 Grand Slam titles in women's doubles, the most ever.",
+     "https://en.wikipedia.org/wiki/Martina_Navratilova",
+     "Wikipedia"
     ],
     [
      "Lisa Hochstein",
@@ -3794,6 +3797,42 @@
    "source": {
     "label": "WUSF, Jan 2025",
     "url": "https://www.wusf.org/arts-culture/2025-01-09/former-real-housewife-ana-quincoces-new-cookcook-modern-cuban"
+   }
+  },
+  {
+   "name": "Alexia Nepola",
+   "years": "Seasons 1–7",
+   "text": "Back with Todd. She said so on the live show on September 13, 2026, after their divorce.",
+   "source": {
+    "label": "Reality Blurb, Sept 2026",
+    "url": "https://realityblurb.com/2026/09/14/rhoms-alexia-nepola-confirms-shes-back-with-todd-as-marysol-reacts-plus-marysol-shares-a-surprising-update-on-lisa-and-jody-post-split/"
+   }
+  },
+  {
+   "name": "Julia Lemigova",
+   "years": "Seasons 4–7",
+   "text": "She and Martina adopted two boys in August 2024, and Julia joined the calls to bring the show back.",
+   "source": {
+    "label": "Wikipedia; Sportskeeda, 2026",
+    "url": "https://en.wikipedia.org/wiki/Julia_Lemigova"
+   }
+  },
+  {
+   "name": "Larsa Pippen",
+   "years": "Seasons 1, 4–7",
+   "text": "Did The Traitors and House of Villains between seasons.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Larsa_Pippen"
+   }
+  },
+  {
+   "name": "Joanna Krupa",
+   "years": "Seasons 2–3",
+   "text": "Still the host and head judge of Poland's Top Model, a job she has had since 2010.",
+   "source": {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joanna_Krupa"
    }
   }
  ],
