@@ -318,7 +318,11 @@ const rwIcon = k => looks.look(k).icon || RWI[k] || "crown";
 const RWB = [22, 20];   // how much of the show's colour its top wears, light and dark, unless looks.json says
 /* Every Housewife has a colour of her own, the same on every page of a guide (rewatch_people in extras.py). */
 const hueOf = (R, n) => `--h:var(--h${n in R.hue ? R.hue[n] : "x"})`;
-const av = (R, n) => `<i class="av" style="${hueOf(R, n)}" aria-hidden="true">${tx(n[0])}</i>`;
+/* her portrait on her colour, or two initials for anyone in that guide without one, or in a guide with no portraits one initial (DESIGN 4.8) */
+const ini = (R, n) => (R.face[n] || [n[0]])[0];
+const av = (R, n) => { const f = R.face[n]; return `<i class="av${f && f[1] ? " pt" : ""}" style="${hueOf(R, n)}" aria-hidden="true">${f && f[1] ? `<img src="${f[1]}" width="160" height="160" alt="">` : f ? `<b>${tx(f[0])}</b>` : tx(n[0])}</i>`; };
+/* a photo and its credit: the author and the licence, each linked, as the licence asks */
+const pic = p => `<figure class="rwpic"><img src="${p[0]}" width="${p[1]}" height="${p[2]}" alt="${esc(p[3])}"><figcaption>${tx(p[4])} <small>Photo: <a href="${esc(p[6])}">${tx(p[5])}</a>, <a href="${esc(p[8])}">${tx(p[7])}</a></small></figcaption></figure>`;
 const rwShell = (o, R, slug, title, desc) => Object.assign(shell(o.build, "rewatch", Object.assign({ slug, title, desc }, shows.tops(col(R.key), looks.look(R.key).band || RWB))), { band: shows.band(rwIcon(R.key)).replace('class="band"', 'class="hb"'), build: o.build, key: R.key, city: tx(R.city), show: tx(R.show), years: R.years, base: R.base,
   lit: cv(R.key) + `;--bl:${(looks.look(R.key).band || RWB)[0]}%;--bk:${(looks.look(R.key).band || RWB)[1]}%;--mesh1:${col(R.key)[0]};--mesh2:${col(R.key)[1]}` });
 /* The pages that belong to no one city (the list of guides, air order) wear the site's own purple and pink. */
@@ -357,7 +361,7 @@ function rewatch(o, R) {
   const viewers = R.views ? `<section class="band" aria-labelledby="h-view"><div class="wrap"><div class="card chart"><p class="k">Viewers per episode</p><h2 id="h-view">From ${R.views.first}M at the premiere to ${R.views.last}M ${R.airing ? "so far" : "at the end"}</h2><div class="rwsvg rwv" id="views"></div><p class="k" id="viewR" aria-live="polite">Peak: ${R.peak.m}M viewers, ${R.peak.label}. Point at a bar for its episode.</p></div></div></section>` : "";
   return page.fill(tpl("rewatch.html"), Object.assign(rwShell(o, R, R.base.slice(1), `${R.abbr} Rewatch Guide: Every ${R.city} Episode${R.abbr.length + R.city.length > 13 ? "" : ", With a Checklist"}`,
     `Rewatch all ${E.length} episodes of ${R.show}: a season-by-season checklist with a spoiler shield, who fought with whom, WWHL guests, viewers and every trip on a globe.`), {
-    n: E.length, sn: plural(R.seasons.length, "season", "seasons"), hours: Math.round(R.hours), lede: tx(R.lede), chev: CHEV, places_n: R.places.length, hues: esc(JSON.stringify(R.hue)),
+    n: E.length, sn: plural(R.seasons.length, "season", "seasons"), hours: Math.round(R.hours), lede: tx(R.lede), chev: CHEV, places_n: R.places.length, hues: esc(JSON.stringify(R.hue)), inis: Object.keys(R.face).length ? ` data-face="${esc(JSON.stringify(R.face))}"` : "",
     faces: main.length ? `<ul class="rwfc rwfs" aria-label="The Housewives" tabindex="0">${main.map(n => `<li>${av(R, n)}${tx(n)}</li>`).join("")}</ul>` : "", first_href: first.href, first_title: tx(first.title), first_line: `${SE(first)} · ${esc(first.aired_fmt)}`, first_pk: esc(R.first_pk), play: PLAY,
     seasons, fix: (R.airing ? `Season ${R.airing} is airing now: each new episode joins this guide the morning after it airs. ` : "") + rwFix(R), passport, web_note: tx(R.web_note), chapters: R.web.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${tx(c)}</button>`).join(""),
     viewers, places, more: rwMore(R), peacock: esc(R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
@@ -383,7 +387,7 @@ function rwSides(R, w) {
   order.forEach((n, i) => { const top = i < up, k = top ? i : order.length - 1 - i, m = top ? up : order.length - up; at[n] = [Math.round(360 * (k + .5) / m), Y[+!top]]; row[n] = [+!top, k]; });
   const line = c => ([a, b]) => { const A = at[a], B = at[b], far = row[a][0] === row[b][0] && Math.abs(row[a][1] - row[b][1]) > 1; return `<path${c} d="M${A}${far ? `Q${(A[0] + B[0]) / 2} ${row[a][0] ? 84 : 142} ${B}` : "L" + B}"/>`; };
   return `<svg class="rwsd" viewBox="0 0 360 ${H}" role="img" aria-label="${esc(`Close: ${w.close.map(andPair).join(", ") || "nobody"}. Feuding: ${w.feud.map(andPair).join(", ") || "nobody"}.`)}">${w.feud.map(line(' class="f"')).join("")}${w.close.map(line("")).join("")}` +
-    order.map(n => `<circle style="${hueOf(R, n)}" cx="${at[n][0]}" cy="${at[n][1]}" r="24"/><text class="i" x="${at[n][0]}" y="${at[n][1] + 7}">${tx(n[0])}</text><text x="${at[n][0]}" y="${row[n][0] ? 216 : 20}">${tx(n)}</text>`).join("") + `</svg><p class="rwkey"><span><i></i>Close</span><span><i class="fd"></i>Feuding</span></p>`;
+    order.map(n => `<circle style="${hueOf(R, n)}" cx="${at[n][0]}" cy="${at[n][1]}" r="24"/>${(R.face[n] || [])[1] ? `<image href="${R.face[n][1]}" x="${at[n][0] - 24}" y="${at[n][1] - 24}" width="48" height="48"/>` : `<text class="i" x="${at[n][0]}" y="${at[n][1] + 7}">${tx(ini(R, n))}</text>`}<text x="${at[n][0]}" y="${row[n][0] ? 216 : 20}">${tx(n)}</text>`).join("") + `</svg><p class="rwkey"><span><i></i>Close</span><span><i class="fd"></i>Feuding</span></p>`;
 }
 /* One tile per Housewife: where she is as it starts, and her tagline. */
 function rwCastTiles(R, S) {
@@ -399,11 +403,17 @@ function rwCastTiles(R, S) {
 /* The timeline's dates, short and in order: an item with no date in it ("Before it starts") comes first. */
 const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], PART = { Early: 1, Spring: 4, Summer: 7, Fall: 10, Autumn: 10 };
 const shortAt = s => String(s || "").replace(/\b(January|February|March|April|June|July|August|September|October|November|December)\b/, m => m.slice(0, 3));
-const atKey = x => { const s = shortAt(x.at), y = /\b(?:19|20)\d\d\b/.exec(s), m = MO.findIndex(k => s.includes(k)) + 1 || PART[s.split(" ")[0]] || 6, d = /(\d+),/.exec(s); return y ? +y[0] * 400 + m * 32 + (d ? +d[1] : 15) : 0; };
+/* a month with no year is the last one before the season began (to: "Aug 15, 2018") */
+const atKey = (x, to) => {
+  const s = shortAt(x.at), y = /\b(?:19|20)\d\d\b/.exec(s), m = MO.findIndex(k => s.includes(k)) + 1 || PART[s.split(" ")[0]] || 0, d = / (\d{1,2})(?:,|$)/.exec(s);
+  if (!y && !(m && to)) return 0;
+  const yr = y ? +y[0] : +to.slice(-4) - (m > MO.findIndex(k => to.includes(k)) + 1 ? 1 : 0);
+  return yr * 400 + (m || 6) * 32 + (d ? +d[1] : 15);
+};
 function rwBefore(R, S, prev) {
   const B = S.before, tiles = rwCastTiles(R, S);
   if (!B && !tiles) return "";
-  const b = B || {}, when = (b.between || []).concat(b.then || []).sort((x, y) => atKey(x) - atKey(y)), g = S.gap || {};
+  const b = B || {}, g = S.gap || {}, when = (b.between || []).concat(b.then || []).sort((x, y) => atKey(x, g.to) - atKey(y, g.to));
   const gap = !when.length ? "" : `<div class="card rwtm"><h3>${prev ? "While you were away" : "How it began"}</h3><ol>` + (g.from ? `<li class="z"><b>${esc(g.from)}</b><p>Season ${prev.season} ends.</p></li>` : "") +
     when.map(x => `<li>${x.at ? `<b>${tx(shortAt(x.at))}</b>` : ""}${bfItem(x)}</li>`).join("") + (g.to ? `<li class="z"><b>${esc(g.to)}</b><p>Season ${S.season} begins.</p></li>` : "") + "</ol></div>";
   return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `It gives away Season ${prev.season}. From this one, only how everybody begins.` : "It only says how everybody begins."}</p>\n` +
@@ -502,8 +512,8 @@ function rewatchSeason(o, R, S, i) {
     s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), eyebrow: tx(R.show),
     facts: [S.trips ? `<b>Trips</b> ${tx(S.trips.replace(/\.$/, ""))}` : "", S.airing ? "<b>Airing now.</b> Each new episode joins this page the morning after it airs." : ""].filter(Boolean).map(x => `<p>${x}</p>`).join(""),
     faces: S.cast.length ? `<ul class="rwfc" aria-label="The cast">${S.cast.map(n => `<li>${av(R, R.short[n])}${tx(R.short[n])}</li>`).join("")}</ul>` : "",
-    jump: (rwBefore(R, S, prev) ? '<a class="chip" href="#h-bf">Before you watch</a>' : "") + '<a class="chip" href="#h-eps">Episodes</a>' + (S.feuds ? '<a class="chip" href="#h-fd">The feuds</a>' : "") + (rwCharts(R, S) ? '<a class="chip" href="#h-ch">In numbers</a>' : ""),
-    filmed: S.filmed ? ` When it was filmed: ${tx(S.filmed)}` : "", charts: rwCharts(R, S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : ""), before: rwBefore(R, S, prev), fix: rwFix(R, S.season), nav,
+    pic: S.pic ? pic(S.pic) : "", jump: (rwBefore(R, S, prev) ? '<a class="chip" href="#h-bf">Before you watch</a>' : "") + '<a class="chip" href="#h-eps">Episodes</a>' + (S.feuds ? '<a class="chip" href="#h-fd">The feuds</a>' : "") + (rwCharts(R, S) ? '<a class="chip" href="#h-ch">In numbers</a>' : ""),
+    filmed: (S.filmed ? ` When it was filmed: ${tx(S.filmed)}` : "") + (S.pic ? " Photos are cropped and show places and things like the ones in the story. None is from the show." : "") + (Object.values(R.face).some(f => f[1]) ? " The portraits are illustrations." : ""), charts: rwCharts(R, S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : ""), before: rwBefore(R, S, prev), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }

@@ -1,5 +1,11 @@
 # Clubhouse Extras build note
 
+## 2026-12-31 · Photos and portraits, Dallas Season 3 first
+- **Asked:** Brent (Dec 31): "Still just a wall of text. Can we add photos". Portraits drawn here were turned down, and Brent then made the six used now in ChatGPT: "these are the right direction."
+- **Shipped:** 20 free-licence photos of places and things from Wikimedia Commons (`data/extras/photos.json`, files in `extras/img/rhod/`), each credited where it is shown. Brent's portraits stand for the six Housewives on every Dallas page (`portraits`); the others show two initials.
+- **Fixed on the way:** a timeline date with a month and no year is now placed before the season it leads to (Dallas Season 3 had Dec 31, 2017 last).
+- **Not done:** photos for the other seasons and casts. They wait for Brent's yes to this one.
+
 ## 2026-12-31 · Wider rewatch pages
 - **Asked:** Brent (Dec 31): "I still feel like these need to go wider somehow ... it's just too narrow. Like, we're kind of wasting space."
 - **Shipped:** 10 px gutters on phones, tighter cards and smaller faces beside the scenes. From 900 px, scenes and small graphics stand two to a row, and the episode numbers' strip runs edge to edge. Styles only (`src/ui/extras.css`); no words or data changed.

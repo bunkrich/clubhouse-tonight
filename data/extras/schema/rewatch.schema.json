@@ -359,6 +359,11 @@
            "minLength": 4,
            "maxLength": 44,
            "description": "Where she is as the season begins, in a few words. It leads her card."
+          },
+          "photo": {
+           "description": "A picture for the top of the card: an id in data/extras/photos.json.",
+           "type": "string",
+           "pattern": "^[a-z]+/[a-z-]+$"
           }
          }
         }
@@ -633,6 +638,26 @@
          "minLength": 10,
          "maxLength": 150
         }
+       }
+      }
+     },
+     "photo": {
+      "description": "A free-licence photo (data/extras/photos.json) and a short line of our own about it. If it isn't the very place or thing on the show, the line or the credit says what it is.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z]+/[a-z-]+$"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 70
        }
       }
      }
@@ -1179,6 +1204,26 @@
        "by": {
         "type": "string",
         "minLength": 1
+       }
+      }
+     },
+     "photo": {
+      "description": "A free-licence photo (data/extras/photos.json) and a short line of our own about it. If it isn't the very place or thing on the show, the line or the credit says what it is.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z]+/[a-z-]+$"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 70
        }
       }
      }
@@ -1761,6 +1806,14 @@
    "minItems": 3,
    "items": {
     "type": "number"
+   }
+  },
+  "portraits": {
+   "description": "Each Housewife's illustrated portrait, by her short name (extras/img/<id>.webp, 160 by 160, clear background). Only ones Brent supplied or approved. In a guide that has this, anyone without one shows two initials (Dec 31, 2026).",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[a-z]+/[a-z]+$"
    }
   }
  }

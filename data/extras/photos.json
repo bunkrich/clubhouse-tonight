@@ -1,0 +1,205 @@
+{
+ "about": "Free-licence photos on the rewatch guides (Dec 31, 2026): never a cast photo, a screenshot or key art. Each file is extras/img/<id>.webp, cropped and made smaller from the page in url. Every page that shows one names its author and licence.",
+ "photos": {
+  "rhod/dallas": {
+   "title": "Dallas at twilight",
+   "author": "Benjamin D. Esham",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Dallas_at_twilight.jpg",
+   "alt": "The Dallas skyline as the sun goes down",
+   "w": 1040,
+   "h": 500
+  },
+  "rhod/snow": {
+   "title": "Beaver Creek Co (93256489)",
+   "author": "Ryan Karlstad",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Beaver_Creek_Co_(93256489).jpeg",
+   "alt": "Deep snow on a creek and a wooden lodge at Beaver Creek, Colorado",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/sled": {
+   "title": "SnowmobilesYellowstone",
+   "author": "National Park Service",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
+   "url": "https://commons.wikimedia.org/wiki/File:SnowmobilesYellowstone.jpg",
+   "alt": "A line of snowmobiles coming down a snowy road",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/stock": {
+   "title": "Fort Worth Stockyards Historic District",
+   "author": "chrisc39",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Stockyards_Historic_District.jpg",
+   "alt": "The Fort Worth Stock Yards sign across the street, with brick buildings behind it",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/bat": {
+   "title": "Baseball bat 1",
+   "author": "Spitzgogo Chen",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Baseball_bat_1.jpg",
+   "alt": "Six wooden baseball bats side by side",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/violin": {
+   "title": "\"Barcelli\"",
+   "author": "DocBarc",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
+   "url": "https://commons.wikimedia.org/wiki/File:%22Barcelli%22.jpg",
+   "alt": "A violin",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/tiara": {
+   "title": "Empress Josephine Tiara at HMNS",
+   "author": "Randall Pugh",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Empress_Josephine_Tiara_at_HMNS.jpg",
+   "alt": "A diamond tiara in a museum case",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/bacon": {
+   "title": "Made20bacon",
+   "author": "Made20rder555",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Made20bacon.png",
+   "alt": "A strip of cooked bacon",
+   "w": 400,
+   "h": 225
+  },
+  "rhod/gown": {
+   "title": "Vay-cuoi",
+   "author": "Lilybridal.vn",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Vay-cuoi.jpg",
+   "alt": "A strapless white wedding dress in a bridal shop",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/nyhavn": {
+   "title": "Nyhavn Copenhagen 2",
+   "author": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2.jpg",
+   "alt": "Tall painted houses and wooden boats along the water at Nyhavn",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/spire": {
+   "title": "Børsen from canal 2017-08-16 2",
+   "author": "Colin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:B%C3%B8rsen_from_canal_2017-08-16_2.jpg",
+   "alt": "The twisted spire of Børsen, made of four dragon tails",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/veil": {
+   "title": "Brautschleier",
+   "author": "Rogi.Official",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Brautschleier.jpg",
+   "alt": "A bridal veil on a stand, against black",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/foam": {
+   "title": "Foam-Party Thai-club KIF 3825 1024",
+   "author": "Per Meistrup",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Foam-Party_Thai-club_KIF_3825_1024.jpg",
+   "alt": "A dark club full of foam, lit pink and blue",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/shots": {
+   "title": "Three shotglasses",
+   "author": "Kelly Martin",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "url": "https://commons.wikimedia.org/wiki/File:Three_shotglasses.jpg",
+   "alt": "Three empty shot glasses on a table",
+   "w": 800,
+   "h": 450
+  },
+  "rhod/shoes": {
+   "title": "Baby shoes (Unsplash)",
+   "author": "Drew Hays",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Baby_shoes_(Unsplash).jpg",
+   "alt": "A couple holding one small pair of sneakers between them",
+   "w": 560,
+   "h": 280
+  },
+  "rhod/crayons": {
+   "title": "Crayons Faber-Castell production",
+   "author": "יעל י",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Crayons_Faber-Castell_production.JPG",
+   "alt": "Crayons in every color, in rows",
+   "w": 560,
+   "h": 280
+  },
+  "rhod/ring": {
+   "title": "12060-from Estate Diamond Jewelry",
+   "author": "Roberta889",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:12060-from_Estate_Diamond_Jewelry.jpg",
+   "alt": "A diamond engagement ring",
+   "w": 560,
+   "h": 280
+  },
+  "rhod/pen": {
+   "title": "TWSBI Eco Füllhalter weiß B mit Kappe",
+   "author": "August Geyler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:TWSBI_Eco_F%C3%BCllhalter_wei%C3%9F_B_mit_Kappe.jpg",
+   "alt": "A fountain pen with its cap off",
+   "w": 560,
+   "h": 280
+  },
+  "rhod/poodle": {
+   "title": "A Very Pink Poodle",
+   "author": "J Jongsma",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:A_Very_Pink_Poodle.jpg",
+   "alt": "A poodle dyed bright pink",
+   "w": 330,
+   "h": 165
+  },
+  "rhod/rack": {
+   "title": "2008 Taipei In Style Outdoor Fashion Show Clothes Racks",
+   "author": "Rico Shen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:2008_Taipei_In_Style_Outdoor_Fashion_Show_Clothes_Racks.jpg",
+   "alt": "A rack packed with clothes",
+   "w": 560,
+   "h": 280
+  }
+ }
+}

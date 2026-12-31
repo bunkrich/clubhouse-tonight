@@ -485,6 +485,26 @@ def rewatch_people(doc):
     return hue, {full: _short(seen, full) for s in doc["seasons"] for full in s["cast"]}
 
 
+def rewatch_faces(doc, hue, short):
+    """{short name: [her initials, her portrait's file or ""]} for a guide that has "portraits" (Dallas first, Dec 31, 2026):
+    the illustration on her colour, or two letters for anyone without one. {} for every other guide."""
+    if not doc.get("portraits"):
+        return {}
+    full = {v: k for k, v in short.items()}
+    two = lambda n: "".join(w[0] for w in re.sub(r"^Dr\. ", "", n).split()[:2]).upper()
+    return {n: [two(full.get(n, n)), f"/extras/img/{doc['portraits'][n]}.webp" if n in doc["portraits"] else ""] for n in hue}
+
+
+PHOTOS = os.path.join(ROOT, "data", "extras", "photos.json")
+
+
+def photo(pid, caption=""):
+    """A free-licence photo as the pages draw it: [file, width, height, what it shows, caption, credit, its page, the licence, the licence's page]."""
+    with open(PHOTOS, encoding="utf-8") as f:
+        p = json.load(f)["photos"][pid]
+    return [f"/extras/img/{pid}.webp", p["w"], p["h"], p["alt"], caption, p["author"], p["url"], p["license"], p["licenseUrl"]]
+
+
 def _miles(a, b):
     r = math.radians
     c = math.sin(r(a["lat"])) * math.sin(r(b["lat"])) + math.cos(r(a["lat"])) * math.cos(r(b["lat"])) * math.cos(r(a["lng"] - b["lng"]))
@@ -562,7 +582,10 @@ def rewatch(data, key="rhod", doc=None):
     first_with = [e for e in doc["episodes"] if e.get("viewersM") is not None]
     years = (eps[0]["aired"][:4], eps[-1]["aired"][:4])
     hue, short = rewatch_people(doc)
-    return {"key": key, "hue": hue, "short": short, "abbr": fr["abbr"], "city": doc.get("city", fr["short"]), "show": fr["name"], "base": base,
+    for s in seasons:
+        if s.get("photo"):
+            s["pic"] = photo(s["photo"]["id"], s["photo"]["text"])
+    return {"key": key, "hue": hue, "short": short, "face": rewatch_faces(doc, hue, short), "abbr": fr["abbr"], "city": doc.get("city", fr["short"]), "show": fr["name"], "base": base,
             "years": years[0] if years[0] == years[1] else f"{years[0]}–{years[1]}",
             "episodes": eps, "seasons": seasons, "hours": round(len(eps) * 43 / 60, 1), "peacock": doc["peacock"], "podcast": doc.get("podcast"),
             "fixes": [dict(f, aired_fmt=med_date(f["aired"]), label=f"S{se[f['id']][0]} E{se[f['id']][1]}") for f in doc["airedFix"]], "now": doc["now"], "homes": doc.get("homes", []), "facts": doc["facts"],
@@ -605,7 +628,7 @@ def rewatch_data(key="rhod", doc=None):
     viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
     moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or "", the cast blogs as [who, link], and what was said afterwards
     as [who, words, link, outlet], the other storylines as [whose, words], what they wore as [text, link, outlet, honesty tag or "", the look's name or ""],
-    the one-tap game or 0, the episode in short beats as [who, mood, words], and its small graphic or 0]. Beside them, "n":
+    the one-tap game or 0, the episode in short beats as [who, mood, words], its small graphic or 0, and its photo (photo()) when it has one]. Beside them, "n":
     [short name, colour number, the word to look for] for everyone a story in the season can name.
     Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc(key)
@@ -622,6 +645,7 @@ def rewatch_data(key="rhod", doc=None):
     tagged = lambda fs: [[f["text"], f["url"], f["by"]] + ([TAGS[f["tag"]]] if f.get("tag") else []) for f in fs]
     facts = lambda e: tagged(([e["fact"]] if "fact" in e else []) + e.get("more", []))
     hue, short = rewatch_people(doc)
+    face = rewatch_faces(doc, hue, short)
     home = next((p for p in doc["places"] if p.get("home")), None)
     at = {p["key"]: p for p in doc["places"]}
     art = lambda a: dict(a, to=at[a["place"]]["name"], home=home["name"], miles=_miles(home, at[a["place"]])) if a["kind"] == "trip" else a
@@ -639,7 +663,7 @@ def rewatch_data(key="rhod", doc=None):
         here = list(dict.fromkeys([short[c] for c in s["cast"]] + [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == s["season"] for p in c["close"] + c["feud"] for x in p]
                                   + [x for e in E if int(e["id"][-5:-3]) == s["season"] for b in e.get("beats", []) for x in b["who"]] + [x for f in s.get("feuds", []) for x in f["who"]]))
         firsts = [x.split()[0] for x in here]
-        names = [[x, hue[x], x.split()[0] if firsts.count(x.split()[0]) == 1 and len(x.split()[0]) > 2 else x] for x in here]
+        names = [[x, hue[x], x.split()[0] if firsts.count(x.split()[0]) == 1 and len(x.split()[0]) > 2 else x] + ([face[x]] if face else []) for x in here]
         mine = [(i, e) for i, e in enumerate(E) if int(e["id"][-5:-3]) == s["season"]]
         out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"n": names, "e": [
             [e["peacock"], e.get("podcast", ""), e.get("viewersM"), e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
@@ -647,7 +671,10 @@ def rewatch_data(key="rhod", doc=None):
              e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", ""),
              [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])],
              [[a["who"], a["text"]] for a in e.get("also", [])], [(f + [""])[:4] + [w.get("name", "")] for f, w in zip(tagged(e.get("wore", [])), e.get("wore", []))],
-             e.get("game", 0), [[b["who"], b["mood"], b["text"]] for b in e.get("beats", [])], art(e["art"]) if "art" in e else flight(s, e)] for i, e in mine]}
+             e.get("game", 0), [[b["who"], b["mood"], b["text"]] for b in e.get("beats", [])], art(e["art"]) if "art" in e else flight(s, e)] + ([photo(e["photo"]["id"], e["photo"]["text"])] if "photo" in e else []) for i, e in mine]}
+        who = [[x["name"], photo(x["photo"])] for x in (s.get("before") or {}).get("who", []) if x.get("photo")]
+        if who:
+            out[f"extras/data/rewatch-{key}-s{s['season']}.json"]["p"] = who
     return out
 
 
