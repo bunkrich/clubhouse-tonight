@@ -21,6 +21,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 from . import day_one
 from . import dom
@@ -533,7 +534,7 @@ def noindex(base):
     own = dict(cfg, headers=[h for h in cfg.get("headers", []) if h.get("for") != "/*"])   # not counting the preview-wide guard
     p = []
     for f in public_files(base, cfg):
-        if any(r.match(f) for r in NOINDEX_PAGES) and not _noindex(_read(base, f)):
+        if (any(r.match(f) for r in NOINDEX_PAGES) or not rewatch.in_search(f)) and not _noindex(_read(base, f)):
             p.append(f'N16 {f}: it must carry <meta name="robots" content="noindex">; this page is not meant for search results')
         if any(r.match(f) for r in NOINDEX_FEEDS) and "noindex" not in nr.headers_for(own, "/" + f).get("x-robots-tag", "").lower():
             p.append(f"N16 /{f}: the feed lost its X-Robots-Tag: noindex header in netlify.toml (the pages are what should rank, not the raw feeds)")
@@ -593,8 +594,9 @@ COOKIE_CODE = re.compile(r"document\s*\.\s*cookie|\bcookieStore\b|http-equiv\s*=
 def no_cookies(base):
     """N19: no page, script, header or function sets a cookie."""
     p = []
+    public = set(public_files(base))   # listed once: asking again for every page made the check grow with the square of the site
     for f in site_files(base):
-        if f.endswith((".html", ".js", ".mjs")) and (f.startswith("netlify/") or f in set(public_files(base))):
+        if f.endswith((".html", ".js", ".mjs")) and (f.startswith("netlify/") or f in public):
             text = _read(base, f)
             if COOKIE_CODE.search(text):
                 p.append(f"N19 {f}: it reads or sets a cookie; this site uses none (no cookies, no cookie banner)")
@@ -1012,7 +1014,7 @@ MIGRATED = ["index.html", "wwhl.html", "holiday-schedule.html", "about.html", "w
 # a page, and that page is held to every rule here. src/build/extras.py lists the same pages;
 # tests/test_extras_pages.py holds the two lists together.
 EXTRAS_FIVE = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-               "extras/episodes/rhobh/season-1/index.html", "extras/trips/index.html"]
+               "extras/trips/index.html"]   # the RHOBH Season 1 guide was the fifth until Dec 30, 2026: it is part of the Beverly Hills rewatch guide now
 EXTRAS_WATCH = "extras/watch/index.html"
 
 
@@ -1031,10 +1033,21 @@ def _holiday_pages():
 
 EXTRAS_HOLIDAYS = _holiday_pages()
 EXTRAS_CONFESSIONAL = "extras/confessional/index.html"   # the webcam booth (Dec 27, 2026)
-EXTRAS_REWATCH = ["extras/rewatch/rhod/index.html", "extras/rewatch/rhod/cast/index.html", "extras/rewatch/rhod/party/index.html", "extras/rewatch/rhod/tour/index.html"]   # the Dallas rewatch companion (Dec 28, 2026)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts", "extras"))
+import rewatch  # noqa: E402  (which rewatch pages there are, and IN_SEARCH, which of them search engines may list)
+
+
+def _rewatch_pages():
+    """The rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30): /extras/rewatch/, then each guide's hub,
+    one page per season, its cast and party pages and, when it has one, its tour, in franchises.json's order."""
+    # a season that starts airing gets its page from here too, before anyone has written it up
+    return ["extras/rewatch/index.html"] + [p for k in rewatch.keys() for p in rewatch.pages(k)] + rewatch.order_pages()   # every city in one list, by air date
+
+
+EXTRAS_REWATCH = _rewatch_pages()
 EXTRAS_WWHL = ["extras/wwhl-guests/index.html"] + ["extras/wwhl-guests/%d/index.html" % y for y in range(2027, 2008, -1)]   # the WWHL guest archive (Dec 30, 2026): the search, then a page a year
 EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH + EXTRAS_WWHL
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/episodes.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 WEST = "assets/west.js"   # West Coast times: loaded by site.js for a browser on Pacific time, never by a tag in a page
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS

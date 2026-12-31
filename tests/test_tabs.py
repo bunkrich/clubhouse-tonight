@@ -39,7 +39,7 @@ GROUPS = ["Schedule", "Extras", "Site"]
 MENU = [("Tonight", "/"), ("This week", "/#week"), ("Coming up", "/#coming"), ("Past 7 days", "/#past"), ("WWHL", "/wwhl"),
         ("Holidays", "/holiday-schedule"), ("Shows", "/#lineup"),
         ("All Extras", "/extras/"), ("Watch guide", "/extras/watch/"), ("Holiday episodes", "/extras/watch/holidays/"), ("Trip Atlas", "/extras/trips/"),
-        ("Bravo Spots", "/extras/spots/"), ("Iconic episodes", "/extras/iconic/"), ("Season 1 episodes", "/extras/episodes/rhobh/season-1/"),
+        ("Bravo Spots", "/extras/spots/"), ("Iconic episodes", "/extras/iconic/"), ("Rewatch guides", "/extras/rewatch/"),
         ("Calendar feed", "/#calendar"), ("iPhone widget", "/widget"), ("About", "/about"), ("Send a schedule fix", "/about#contact"),
         ("For developers", "/developers"), ("Privacy", "/about#privacy")]
 # every address the tab bar, the bar's links, the More sheet and the Extras menu linked to before D-44
@@ -53,6 +53,8 @@ MOVED = {"/calendar.ics": ("/#calendar", {"index.html": 'href="webcal://clubhous
                                           "developers.html": '<a href="/calendar.ics">'}),
          # Brent, Dec 26, 2026: the menu's "Christmas episodes" became "Holiday episodes", the holiday guides' front page,
          # whose first card is the Christmas guide
+         # Brent, Dec 30, 2026: the RHOBH Season 1 guide went into the Beverly Hills rewatch guide
+         "/extras/episodes/rhobh/season-1/": ("/extras/rewatch/", {"netlify.toml": 'to = "/extras/rewatch/rhobh/"'}),
          "/extras/watch/christmas/": ("/extras/watch/holidays/", {"extras/watch/holidays/index.html": 'href="/extras/watch/christmas/"'})}
 _seen = {}
 

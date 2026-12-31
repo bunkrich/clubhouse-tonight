@@ -1,17 +1,17 @@
-<!-- Dallas in a day (/extras/rewatch/rhod/tour/, Dec 28, 2026): six public places from the show, in driving order.
-     Plain HTML from the tour in data/extras/editorial/rewatch-rhod.json; /assets/rewatch.js only ticks stops off. -->
+<!-- A guide's tour (/extras/rewatch/<key>/tour/; Dallas in a day, Dec 28, 2026): public places from the show, in
+     driving order. Plain HTML from the tour in data/extras/editorial/rewatch-<key>.json. -->
 {{head}}
 <body class="lit rw" style="{{lit}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"></div>
 {{header}}
 <main id="main">
-<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="/extras/rewatch/rhod/">Dallas rewatch</a><span aria-hidden="true">›</span><span>Dallas in a day</span></p>
-<p class="eyebrow">The Real Housewives of Dallas · A real tour</p><h1 class="title">Dallas <span class="g">in a day</span></h1><p class="lede">{{lede}}</p></div>
+<div class="wrap top"><p class="crumb"><a href="/extras/">Extras</a><span aria-hidden="true">›</span><a href="{{base}}">{{city}} rewatch</a><span aria-hidden="true">›</span><span>{{tour_title}}</span></p>
+<p class="eyebrow">{{show}} · A real tour</p><h1 class="title">{{tour_h1}}</h1><p class="lede">{{lede}}</p></div>
 <section class="band" aria-labelledby="h-stops"><div class="wrap"><h2 class="sec" id="h-stops">The stops</h2>
 <ol class="rwtour">{{stops}}</ol>
 <p class="acts"><a class="btn" href="{{route}}">The whole route in Google Maps ↗</a></p></div></section>
-<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="/extras/rewatch/rhod/">Back to the rewatch</a><a class="btn" href="/extras/spots/">Every Bravo spot</a></p>
+<section class="band"><div class="wrap"><p class="acts"><a class="btn" href="{{base}}">Back to the rewatch</a><a class="btn" href="/extras/spots/">Every Bravo spot</a></p>
 <p class="cred">Picked from the episodes, in our own words. Each stop is a public place. Opening hours change, so check each place's own site before you go. Checked {{checked}}.</p></div></section>
 </main>
 {{footer}}

@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "A franchise's rewatch companion (hand)",
+ "title": "A franchise's rewatch guide (hand)",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -11,18 +11,20 @@
   "seasons",
   "episodes",
   "places",
-  "spots",
   "timeline",
   "now",
   "facts",
   "sources",
-  "podcast",
   "dictionary",
   "web",
   "bingo",
   "ballot",
   "quiz",
-  "tour"
+  "tvmaze",
+  "wiki",
+  "lede",
+  "card",
+  "globe"
  ],
  "properties": {
   "about": {
@@ -100,7 +102,8 @@
      "cast",
      "new",
      "friends",
-     "trips"
+     "trips",
+     "badge"
     ],
     "properties": {
      "season": {
@@ -134,8 +137,34 @@
       }
      },
      "trips": {
+      "type": "string"
+     },
+     "badge": {
       "type": "string",
       "minLength": 1
+     },
+     "peacock": {
+      "type": "string",
+      "pattern": "^https://www\\.peacocktv\\.com/"
+     },
+     "taglines": {
+      "description": "[who, tagline] for the season's opening titles, as the show aired them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "filmed": {
+      "description": "When the season was filmed, with how we know.",
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 200
      }
     }
    }
@@ -147,12 +176,14 @@
     "type": "object",
     "additionalProperties": false,
     "required": [
+     "hook",
      "id",
-     "note",
      "key",
+     "note",
+     "peacock",
      "places",
-     "viewersM",
-     "peacock"
+     "trivia",
+     "viewersM"
     ],
     "properties": {
      "id": {
@@ -174,7 +205,10 @@
       }
      },
      "viewersM": {
-      "type": "number",
+      "type": [
+       "number",
+       "null"
+      ],
       "minimum": 0,
       "maximum": 50
      },
@@ -191,7 +225,7 @@
       "additionalProperties": false,
       "required": [
        "guests",
-       "dallas",
+       "cast",
        "url"
       ],
       "properties": {
@@ -199,17 +233,17 @@
         "type": "string",
         "minLength": 1
        },
-       "dallas": {
+       "url": {
+        "type": "string",
+        "pattern": "^https://www\\.tvmaze\\.com/episodes/"
+       },
+       "cast": {
         "type": "array",
         "minItems": 1,
         "items": {
          "type": "string",
          "minLength": 1
         }
-       },
-       "url": {
-        "type": "string",
-        "pattern": "^https://www\\.tvmaze\\.com/episodes/"
        }
       }
      },
@@ -229,25 +263,31 @@
        },
        "url": {
         "type": "string",
-        "pattern": "^https://(www\\.dmagazine\\.com|www\\.dallasobserver\\.com|www\\.bravotv\\.com)/[a-z0-9/_.-]+$"
+        "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
        },
        "by": {
+        "type": "string",
+        "minLength": 1
+       },
+       "tag": {
+        "description": "How sure it is, when the source doesn't simply state it.",
         "enum": [
-         "D Magazine",
-         "Dallas Observer",
-         "Bravo"
+         "inferred",
+         "says",
+         "conflict",
+         "unconfirmed"
         ]
        }
       }
      },
      "recap": {
       "type": "string",
-      "pattern": "^https://(www\\.dmagazine\\.com|www\\.dallasobserver\\.com|www\\.bravotv\\.com)/[a-z0-9/_.-]+$"
+      "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
      },
      "with": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 6,
       "items": {
        "type": "string",
        "minLength": 3,
@@ -269,11 +309,139 @@
       "description": "A question about the episode, unlocked once it is ticked off. c is the index of the right answer in a.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["q", "a", "c"],
+      "required": [
+       "q",
+       "a",
+       "c"
+      ],
       "properties": {
-       "q": {"type": "string", "minLength": 10, "maxLength": 110},
-       "a": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
-       "c": {"type": "integer", "minimum": 0, "maximum": 2}
+       "q": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 110
+       },
+       "a": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "uniqueItems": true,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 40
+        }
+       },
+       "c": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+       }
+      }
+     },
+     "more": {
+      "description": "More fun facts, after the first.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text",
+        "url",
+        "by"
+       ],
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 20,
+         "maxLength": 240
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+        },
+        "by": {
+         "type": "string",
+         "minLength": 1
+        },
+        "tag": {
+         "description": "How sure it is, when the source doesn't simply state it.",
+         "enum": [
+          "inferred",
+          "says",
+          "conflict",
+          "unconfirmed"
+         ]
+        }
+       }
+      }
+     },
+     "drama": {
+      "description": "The episode's drama told in full, in our own words, from the sources the guide names.",
+      "type": "string",
+      "minLength": 60,
+      "maxLength": 700
+     },
+     "blogs": {
+      "description": "Cast blogs Bravo published about this episode: who wrote it and where.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "url"
+       ],
+       "properties": {
+        "who": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 40
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^https://www\\.bravotv\\.com/"
+        }
+       }
+      }
+     },
+     "said": {
+      "description": "What the cast or viewers said about the episode afterwards, as an outlet reported it: who, what (our words, or a short quote in quotation marks) and the story.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "text",
+        "url",
+        "by"
+       ],
+       "properties": {
+        "who": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 40
+        },
+        "text": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 240
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+        },
+        "by": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
       }
      }
     }
@@ -315,7 +483,7 @@
      },
      "area": {
       "enum": [
-       "dfw",
+       "home",
        "region",
        "world"
       ]
@@ -330,6 +498,36 @@
      },
      "home": {
       "type": "boolean"
+     },
+     "left": {
+      "type": "boolean"
+     },
+     "tag": {
+      "description": "How sure it is, when the source doesn't simply state it.",
+      "enum": [
+       "inferred",
+       "says",
+       "conflict",
+       "unconfirmed"
+      ]
+     },
+     "src": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "url",
+       "by"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "pattern": "^(https://[a-z0-9.-]+|http://voices\\.washingtonpost\\.com)/[^\\s]*$"
+       },
+       "by": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
      }
     }
    }
@@ -496,6 +694,10 @@
     "note": {
      "type": "string",
      "minLength": 1
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
     }
    }
   },
@@ -653,9 +855,11 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
+    "title",
+    "card",
+    "sub",
     "lede",
-    "stops",
-    "gone"
+    "stops"
    ],
    "properties": {
     "lede": {
@@ -723,7 +927,46 @@
     "gone": {
      "type": "string",
      "minLength": 1
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "card": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sub": {
+     "type": "string",
+     "minLength": 1
     }
+   }
+  },
+  "city": {
+   "type": "string",
+   "minLength": 1
+  },
+  "tvmaze": {
+   "type": "string",
+   "pattern": "^https://www\\.tvmaze\\.com/shows/"
+  },
+  "wiki": {
+   "type": "string",
+   "pattern": "^https://en\\.wikipedia\\.org/wiki/"
+  },
+  "lede": {
+   "type": "string",
+   "minLength": 1
+  },
+  "card": {
+   "type": "string",
+   "minLength": 1
+  },
+  "globe": {
+   "type": "array",
+   "minItems": 3,
+   "items": {
+    "type": "number"
    }
   }
  }

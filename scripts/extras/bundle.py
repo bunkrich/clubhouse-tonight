@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 import plan  # noqa: E402
+import rewatch  # noqa: E402
 
 PEACOCK_FRESH_DAYS = 30  # SPEC: a Peacock episode button shows only when exact and checked within 30 days
 
@@ -86,11 +87,17 @@ def christmas(data, today):
             "franchises": len({r["fr"]["key"] for r in rows})}
 
 
+def rewatch_link(eid):
+    """An episode's place in its franchise's rewatch guide, or None when the franchise has no guide yet."""
+    f, s, _ = common.parse_ep_id(eid)
+    return f"/extras/rewatch/{f}/season-{s}/#e-{eid.split('-')[-1]}" if f in rewatch.keys() else None
+
+
 def episode_link(data, eid):
-    """Where an iconic episode points: its card when one exists, else the holiday guide, else its season in the watch guide."""
-    f, s, n = common.parse_ep_id(eid)
-    if (f, s) in data["cards"]:
-        return f"/extras/episodes/{f}/season-{s}/#e{n}"
+    """Where an iconic episode points: the rewatch guide when its franchise has one, else the holiday guide, else its season in the watch guide."""
+    f, s, _ = common.parse_ep_id(eid)
+    if rewatch_link(eid):
+        return rewatch_link(eid)
     if any(r["episodeId"] == eid for r in data["holiday"]["episodes"]):
         return "/extras/watch/christmas/"
     return watch_link(f, s)
