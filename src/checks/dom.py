@@ -7,6 +7,7 @@ It reads what a browser would show: the text of <script>, <style>, <svg>, <noscr
 is anything under an element with the hidden attribute. Selectors are deliberately few: tag, .class, #id, [attr],
 [attr=value], joined without spaces ("div.row[data-date]"), and a space for "anywhere inside".
 """
+import functools
 import re
 from html.parser import HTMLParser
 
@@ -123,7 +124,9 @@ class _Builder(HTMLParser):
         self.at.kids.append(data)
 
 
+@functools.lru_cache(maxsize=400)
 def parse(text):
+    """The tree of a page. Five checks read every page, so a page already read is handed back as it is: never change a tree."""
     b = _Builder()
     b.feed(text)
     b.close()
