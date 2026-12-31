@@ -41,8 +41,9 @@ from src.checks import dom, output  # noqa: E402
 DAY = os.path.join(ROOT, "tests", "fixtures", "day-dec08")
 NOW = "2026-12-08T15:00:00-05:00"
 HAVE_CHROME = draw.browser() is not None
-PUBLIC = ["about.html", "widget.html", "developers.html"]
+PUBLIC = ["premieres.html", "about.html", "widget.html", "developers.html"]
 UNLISTED = ["me.html", "404.html", "beta/slc-receipts/index.html"]
+PREMIERE = {"updated": "2026-12-08", "dated": [], "waiting": [], "recent": [], "year": 2027}   # an empty /premieres (tests/test_premieres.py tests the full one)
 BETA = "beta/slc-receipts/index.html"
 PROOF, TAPPED = [], []
 S = {}
@@ -122,8 +123,8 @@ class Site(unittest.TestCase):
 
 # ------------------------------------------------------------------------------------------------------ as built
 class Starting(Site):
-    def test_the_six_pages_are_v2s_and_the_checks_know_which_are_kept_out_of_search(self):
-        self.assertEqual(output.MIGRATED[3:6], PUBLIC)   # the Extras pages follow them since Phase 4A
+    def test_the_seven_pages_are_v2s_and_the_checks_know_which_are_kept_out_of_search(self):
+        self.assertEqual(output.MIGRATED[3:7], PUBLIC)   # the Extras pages follow them since Phase 4A
         self.assertEqual(output.UNLISTED, UNLISTED)
         self.assertEqual(sorted(output.UTILITY), sorted(PUBLIC + UNLISTED))
         mine = output.migrated(self.site)
@@ -143,7 +144,7 @@ class Starting(Site):
             self.assertEqual(rule(self.site), [], rule.__name__)
 
     def test_each_page_is_under_12000_bytes_and_its_title_is_v1s(self):
-        titles = {"about.html": "About & Contact · Clubhouse Tonight", "widget.html": "Bravo Schedule iPhone Widget · Clubhouse Tonight",
+        titles = {"premieres.html": "Bravo Premiere Dates 2027: Every New Season", "about.html": "About & Contact · Clubhouse Tonight", "widget.html": "Bravo Schedule iPhone Widget · Clubhouse Tonight",
                   "developers.html": "Free Bravo Schedule API (JSON) · Clubhouse Tonight", "me.html": "Is this me? · Clubhouse Tonight",
                   "404.html": "Not found · Clubhouse Tonight", BETA: "The Receipts · Salt Lake City | Clubhouse Tonight"}
         self.assertEqual([m[-1] for m in output.sizes(self.site) + output.titles(self.site) if m[1] in titles], [])
@@ -445,7 +446,7 @@ class N16Noindex(Site):
             with self.changed(f, self.swap(tag, "")):
                 self.says("N16", f"{f} lost its robots tag", output.noindex(self.site), r'^N16 %s: it must carry <meta name="robots" content="noindex">' % re.escape(f))
 
-    def test_the_public_three_are_not_noindexed_by_their_own_tags(self):
+    def test_the_public_four_are_not_noindexed_by_their_own_tags(self):
         for f in PUBLIC:
             self.assertNotIn('name="robots"', self.page(f), f)
 
@@ -466,12 +467,12 @@ def render(o):
 
 
 class Builder(Site):
-    def test_it_draws_the_six_and_nothing_else(self):
-        pages, err = render({"root": self.site, "build": "abcdefabcdef", "weekly": [["weekly.md", "All shows"]]})
+    def test_it_draws_the_seven_and_nothing_else(self):
+        pages, err = render({"root": self.site, "build": "abcdefabcdef", "weekly": [["weekly.md", "All shows"]], "premieres": PREMIERE})
         self.assertEqual(sorted(pages), sorted(PUBLIC + UNLISTED), err)
 
     def test_what_the_build_hands_it_is_escaped(self):
-        pages, err = render({"root": self.site, "build": "abcdefabcdef", "weekly": [["weekly.md", "All shows"], ["weekly-x.md", 'A <b>"show"</b> & more']]})
+        pages, err = render({"root": self.site, "build": "abcdefabcdef", "weekly": [["weekly.md", "All shows"], ["weekly-x.md", 'A <b>"show"</b> & more']], "premieres": PREMIERE})
         self.assertIn('<a class="chip" href="/weekly-x.md" data-track="feed_click">A &lt;b&gt;&quot;show&quot;&lt;/b&gt; &amp; more</a>', pages["developers.html"], err)
 
     def test_the_developers_page_lists_every_weekly_file_the_build_made(self):
@@ -507,7 +508,7 @@ class Builder(Site):
         self.assertIn("widget.js", r.stderr)
         src = read(os.path.join(ROOT, "build.py"))
         self.assertRegex(src, r"src/build/pages\.js")
-        self.assertIn("the utility pages (about, me, widget, developers, 404, beta) could not be drawn", src)
+        self.assertIn("the utility pages (about, me, widget, developers, 404, beta, premieres) could not be drawn", src)
         self.assertNotIn("tpl.html", src)
 
     def test_a_template_slot_nobody_fills_stops_it(self):

@@ -4,8 +4,8 @@ The facts are in data/next-season.json (its "about" says how to fill it in). Thi
 the guess from the show's own past. showpages.py asks for one section per page; src/build/shows.js draws it.
 
 A guess is only ever a guess. It is labelled on the page, it never reaches the schedule or a feed, and it is not made when
-a date is out, when the press has named a month (RADAR in data.js), when the show has ended, or when fewer than three
-seasons have started. The two never sit side by side, so the site cannot disagree with itself."""
+a date is out, when the press has named a month (RADAR in data.js), when the show has ended or is reported to be running late, or when
+fewer than three seasons have started. The two never sit side by side, so the site cannot disagree with itself."""
 import datetime as dt
 import json
 import re
@@ -15,7 +15,7 @@ STEPS = ["renewed", "filming", "filmed", "trailer", "date"]   # in the order the
 LABELS = ["Renewed", "Filming", "Filmed", "Trailer", "Date"]
 GAPS = 3   # how many of the latest gaps between premieres the guess is made from
 WORDS = ["zero", "one", "two", "three", "four"]
-KEYS = {"season", "step", "reported", "text", "st", "src", "checked"}
+KEYS = {"season", "step", "reported", "text", "st", "src", "checked", "late"}
 NEWS = ("reported", "text", "st", "src")
 
 
@@ -46,6 +46,8 @@ def problems(data, shows, today):
             out.append(f'{at}: step must be one of {", ".join(STEPS[:-1])}, ended or null (a premiere date goes in PREMIERES in data.js)')
         if not _date(e.get("checked")) or D(e["checked"]) > today + dt.timedelta(days=1):   # a run before 6 AM ET is still in the TV day before
             out.append(f"{at}: checked must be the day it was last looked up (YYYY-MM-DD), not later than today")
+        if e.get("late", False) not in (True, False):
+            out.append(f"{at}: late must be true or false")
         have = [k for k in NEWS if e.get(k)]
         if have and len(have) < len(NEWS) or step and not have:
             out.append(f"{at}: reported, text, st and src go together, and a step needs all four")
@@ -118,7 +120,7 @@ def section(data, show, season, today, starts, dated=False, timing=None):
     if e.get("season") != season:   # last season's entry says nothing about this one
         e = {}
     step = e.get("step")
-    g = None if dated or timing or step == "ended" else guess(starts, season, today)
+    g = None if dated or timing or step == "ended" or e.get("late") else guess(starts, season, today)
     if not (e or g or dated):
         return None
     at = len(STEPS) if dated else STEPS.index(step) + 1 if step in STEPS else 0

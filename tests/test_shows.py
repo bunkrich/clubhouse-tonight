@@ -119,9 +119,9 @@ class Site(unittest.TestCase):
 
 
 class Starting(Site):
-    def test_the_fixture_day_builds_twelve_show_pages_and_the_holiday_schedule(self):
+    def test_the_fixture_day_builds_fourteen_show_pages_and_the_holiday_schedule(self):
         got = output.show_pages(self.site)
-        self.assertEqual(sorted(k for _, k in got), ["holiday"] + ["show"] * 11 + ["wwhl"])
+        self.assertEqual(sorted(k for _, k in got), ["holiday"] + ["show"] * 13 + ["wwhl"])
         self.assertEqual(output.migrated(self.site)[:3], ["index.html", "wwhl.html", "holiday-schedule.html"])
         for f, _ in got:
             self.assertTrue(os.path.isfile(os.path.join(self.site, f)), f)
@@ -321,7 +321,7 @@ class N05JsonLd(Site):
                     self.assertNotIn("productionCompany", d, f)
                     self.assertEqual(d["@id"], d["url"] + "#series", f)
                     seen += 1
-        self.assertEqual(seen, 12)
+        self.assertEqual(seen, 14)   # 12 until Below Deck Down Under and The Valley: Persian Style got pages (D-59)
 
     def test_episodes_aired_out_of_order_are_both_in_the_json_ld(self):
         """DATA-10: Bravo aired Wife Swap S2's premiere as "S2 E2–1"; range(2, 2) dropped both episodes from the JSON-LD."""
@@ -393,7 +393,7 @@ class N08Events(Site):
         with self.changed("assets/site.js", self.swap("show_page_nav:", "show_nav:")):
             said = output.events(self.site)
             self.says("N08", "The shared script no longer reports show_page_nav", said, r"^N08 wwhl\.html: no script the page runs reports the event show_page_nav$")
-            self.assertEqual(len([m for m in said if "show_page_nav" in m]), 13, "one line per show page, /wwhl and /holiday-schedule")
+            self.assertEqual(len([m for m in said if "show_page_nav" in m]), 15, "one line per show page, /wwhl and /holiday-schedule")
 
 
 class N13Assets(Site):

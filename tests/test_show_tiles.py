@@ -66,7 +66,7 @@ class TheBuiltPages(unittest.TestCase):
         hol = read("holiday-schedule.html")   # the holiday page loads it too, for its open top (polish pass, D-40)
         self.assertIn('href="/assets/showpage.css?v=', hol)
         self.assertIn('<body class="holiday showpg"', hol)
-        for f in ["index.html", "about.html", "developers.html", "widget.html", "404.html", "me.html"] + \
+        for f in ["index.html", "premieres.html", "about.html", "developers.html", "widget.html", "404.html", "me.html"] + \
                 glob.glob(os.path.join(ROOT, "extras", "**", "index.html"), recursive=True):
             self.assertNotIn("showpage.css", read(f), f)
 

@@ -19,6 +19,7 @@ Last updated: Wed, Dec 30, 2026.
 - [Weekly Markdown](https://clubhousetonight.com/weekly.md): this week (Sun–Sat) as a Markdown table, one file per show too (e.g. https://clubhousetonight.com/weekly-wwhl.md)
 - [Developer docs](https://clubhousetonight.com/developers): field meanings, status codes and terms for the free feeds (CORS enabled, no key)
 - [Homepage](https://clubhousetonight.com/): tonight, the next 7 nights, premieres, WWHL guests and Peacock drops
+- [Premiere dates](https://clubhousetonight.com/premieres): every new season with a date, the ones still waiting for one, and what already started
 - [Holiday schedule](https://clubhousetonight.com/holiday-schedule): Christmas and New Year's on Bravo, Dec 20 to Jan 3: every new episode, skipped night and WWHL break
 
 ## Show pages
@@ -35,6 +36,10 @@ Last updated: Wed, Dec 30, 2026.
 - [The Real Housewives of Beverly Hills](https://clubhousetonight.com/rhobh): air times, Peacock drops and episode details
 - [The Real Housewives of Atlanta](https://clubhousetonight.com/rhoa): air times, Peacock drops and episode details
 - [The Real Housewives of Rhode Island](https://clubhousetonight.com/rhori): air times, Peacock drops and episode details
+- [Married to Medicine](https://clubhousetonight.com/married-to-medicine): air times, Peacock drops and episode details
+- [Below Deck Down Under](https://clubhousetonight.com/below-deck-down-under): air times, Peacock drops and episode details
+- [Top Chef](https://clubhousetonight.com/top-chef): air times, Peacock drops and episode details
+- [The Valley: Persian Style](https://clubhousetonight.com/the-valley-persian-style): air times, Peacock drops and episode details
 
 ## Clubhouse Extras
 - [All Extras](https://clubhousetonight.com/extras/): everything between episodes

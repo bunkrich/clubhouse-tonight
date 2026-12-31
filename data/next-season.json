@@ -1,33 +1,166 @@
 {
-  "about": [
-    "Where each show's next season stands, for the 'Where It Stands' section of its page. src/build/next_season.py reads this file, checks it and works out the guess.",
-    "Nothing here feeds the schedule, the homepage, the widget, schedule.json, tonight.txt or the calendars.",
-    "shows: one entry per show page. season = the season to come. step = the furthest one reported: renewed, filming, filmed, trailer, or null when there is no word. checked = the day this was last looked up.",
-    "text, st, src and reported (YYYY-MM) go together: one sentence in our own words, its tag (ok, rep or chk), its link (never bravotv.com) and the month it was reported. Leave all four out when there is nothing to report.",
-    "A premiere date never goes here. PREMIERES in data.js holds it, and the page's last step lights up by itself. Press timing ('expected March') belongs to RADAR in data.js, and it replaces the guess.",
-    "A cancelled show: step = ended, with its text, st, src and reported. The guess goes away.",
-    "Once the season is the current one, its entry is ignored: change it to the next season.",
-    "premieres: past season premieres (Bravo date, from TVmaze) for shows that data/extras/seasons.json doesn't cover. The Housewives come from there, and new seasons come from history.json, so this list needs no upkeep."
-  ],
-  "shows": {
-    "RHONY": {"season": 17, "step": null, "reported": "2026-12", "text": "A fan site says cameras could go up in January. Bravo hasn't announced Season 17.", "st": "rep", "src": "https://bravoandcocktails.com/2026/12/14/rhony-cameras-up/", "checked": "2026-12-30"},
-    "RHOSLC": {"season": 8, "step": null, "checked": "2026-12-30"},
-    "RHOP": {"season": 12, "step": null, "checked": "2026-12-30"},
-    "RHONJ": {"season": 15, "step": "trailer", "reported": "2026-12", "text": "Bravo has released the trailer.", "st": "rep", "src": "https://www.realitytea.com/2026/12/15/rhonj-season-15-trailer-teresa-giudice-melissa-gorga-new-cast/", "checked": "2026-12-30"},
-    "RHOBH": {"season": 16, "step": "filmed", "reported": "2026-12", "text": "Deadline reports that Bozoma Saint John recently filmed Season 16.", "st": "rep", "src": "https://deadline.com/2026/12/rhobh-bozoma-saint-john-injuries-3-story-fall-honeymoon-1237255350/", "checked": "2026-12-30"},
-    "RHOA": {"season": 18, "step": "filmed", "reported": "2026-12", "text": "Filming wrapped with a finale shot at Cynthia Bailey's birthday party.", "st": "rep", "src": "https://atlantafi.com/nene-leakes-joins-cynthia-bailey-at-her-milestone-birthday-celebration-filmed-as-the-rhoa-season-18-finale/", "checked": "2026-12-30"},
-    "RHORI": {"season": 2, "step": "filming", "reported": "2026-07", "text": "The cast was filming across Rhode Island over the summer. No report says yet that filming has wrapped.", "st": "rep", "src": "https://rock929rocks.com/2026/07/21/real-housewives-of-rhode-island-season-2-filming-underway-across-state/", "checked": "2026-12-30"},
-    "Below Deck": {"season": 14, "step": null, "reported": "2026-11", "text": "Three Below Deck seasons are reported to be ordered for 2027 across its shows. Bravo hasn't confirmed the plans.", "st": "rep", "src": "https://www.realitytea.com/2026/11/19/elow-deck-surprise-renewal-news-cast-scandals/", "checked": "2026-12-30"},
-    "Southern Charm": {"season": 13, "step": null, "checked": "2026-12-30"},
-    "Summer House": {"season": 11, "step": "trailer", "reported": "2026-12", "text": "Bravo has released the trailer.", "st": "rep", "src": "https://www.realitytea.com/2026/12/21/summer-house-season-11-trailer-romance-drama/", "checked": "2026-12-30"},
-    "Small Town Trouble: Texas": {"season": 2, "step": null, "checked": "2026-12-30"},
-    "Wife Swap: RH Edition": {"season": 3, "step": null, "checked": "2026-12-30"}
+ "about": [
+  "Where each show's next season stands, for the 'Where It Stands' section of its page. src/build/next_season.py reads this file, checks it and works out the guess.",
+  "Nothing here feeds the schedule, the homepage, the widget, schedule.json, tonight.txt or the calendars.",
+  "shows: one entry per show page. season = the season to come. step = the furthest one reported: renewed, filming, filmed, trailer, or null when there is no word. checked = the day this was last looked up.",
+  "text, st, src and reported (YYYY-MM) go together: one sentence in our own words, its tag (ok, rep or chk), its link (never bravotv.com) and the month it was reported. Leave all four out when there is nothing to report.",
+  "A premiere date never goes here. PREMIERES in data.js holds it, and the page's last step lights up by itself. Press timing ('expected March') belongs to RADAR in data.js, and it replaces the guess.",
+  "late: true when a sourced report says the season is running later than the show's usual pattern (Top Chef, Dec 2026). The guess is left out, because it is made from that pattern.",
+  "A cancelled show: step = ended, with its text, st, src and reported. The guess goes away.",
+  "Once the season is the current one, its entry is ignored: change it to the next season.",
+  "premieres: past season premieres (Bravo date, from TVmaze) for shows that data/extras/seasons.json doesn't cover. The Housewives come from there, the returning shows from data/past-seasons.json, and new seasons come from history.json, so this list needs no upkeep."
+ ],
+ "shows": {
+  "RHONY": {
+   "season": 17,
+   "step": null,
+   "reported": "2026-12",
+   "text": "A fan site says cameras could go up in January. Bravo hasn't announced Season 17.",
+   "st": "rep",
+   "src": "https://bravoandcocktails.com/2026/12/14/rhony-cameras-up/",
+   "checked": "2026-12-30"
   },
-  "premieres": {
-    "Below Deck": {"10": "2022-11-21", "11": "2024-02-05", "12": "2025-06-02", "13": "2026-10-12"},
-    "Southern Charm": {"9": "2023-09-14", "10": "2024-12-05", "11": "2025-11-19", "12": "2026-11-12"},
-    "Summer House": {"7": "2023-02-13", "8": "2024-02-22", "9": "2025-02-12", "10": "2026-02-03"},
-    "Small Town Trouble: Texas": {"1": "2026-11-18"},
-    "Wife Swap: RH Edition": {"1": "2025-10-21"}
+  "RHOSLC": {
+   "season": 8,
+   "step": null,
+   "checked": "2026-12-30"
+  },
+  "RHOP": {
+   "season": 12,
+   "step": null,
+   "checked": "2026-12-30"
+  },
+  "RHONJ": {
+   "season": 15,
+   "step": "trailer",
+   "reported": "2026-12",
+   "text": "Bravo has released the trailer.",
+   "st": "rep",
+   "src": "https://www.realitytea.com/2026/12/15/rhonj-season-15-trailer-teresa-giudice-melissa-gorga-new-cast/",
+   "checked": "2026-12-30"
+  },
+  "RHOBH": {
+   "season": 16,
+   "step": "filmed",
+   "reported": "2026-12",
+   "text": "Deadline reports that Bozoma Saint John recently filmed Season 16.",
+   "st": "rep",
+   "src": "https://deadline.com/2026/12/rhobh-bozoma-saint-john-injuries-3-story-fall-honeymoon-1237255350/",
+   "checked": "2026-12-30"
+  },
+  "RHOA": {
+   "season": 18,
+   "step": "filmed",
+   "reported": "2026-12",
+   "text": "Filming wrapped with a finale shot at Cynthia Bailey's birthday party.",
+   "st": "rep",
+   "src": "https://atlantafi.com/nene-leakes-joins-cynthia-bailey-at-her-milestone-birthday-celebration-filmed-as-the-rhoa-season-18-finale/",
+   "checked": "2026-12-30"
+  },
+  "RHORI": {
+   "season": 2,
+   "step": "filming",
+   "reported": "2026-07",
+   "text": "The cast was filming across Rhode Island over the summer. No report says yet that filming has wrapped.",
+   "st": "rep",
+   "src": "https://rock929rocks.com/2026/07/21/real-housewives-of-rhode-island-season-2-filming-underway-across-state/",
+   "checked": "2026-12-30"
+  },
+  "Below Deck": {
+   "season": 14,
+   "step": null,
+   "reported": "2026-11",
+   "text": "Three Below Deck seasons are reported to be ordered for 2027 across its shows. Bravo hasn't confirmed the plans.",
+   "st": "rep",
+   "src": "https://www.realitytea.com/2026/11/19/elow-deck-surprise-renewal-news-cast-scandals/",
+   "checked": "2026-12-30"
+  },
+  "Southern Charm": {
+   "season": 13,
+   "step": null,
+   "checked": "2026-12-30"
+  },
+  "Summer House": {
+   "season": 11,
+   "step": "trailer",
+   "reported": "2026-12",
+   "text": "Bravo has released the trailer.",
+   "st": "rep",
+   "src": "https://www.realitytea.com/2026/12/21/summer-house-season-11-trailer-romance-drama/",
+   "checked": "2026-12-30"
+  },
+  "Small Town Trouble: Texas": {
+   "season": 2,
+   "step": null,
+   "checked": "2026-12-30"
+  },
+  "Wife Swap: RH Edition": {
+   "season": 3,
+   "step": null,
+   "checked": "2026-12-30"
+  },
+  "Married to Medicine": {
+   "season": 13,
+   "step": "filming",
+   "reported": "2026-11",
+   "text": "A new face was reported to be filming with the cast. No report says yet that filming has wrapped.",
+   "st": "rep",
+   "src": "https://bossip.com/4653155/omarosa-and-rhop-alum-neka-ihim-rumored-to-join-the-married-to-medicine-cast-for-season-13/",
+   "checked": "2026-12-30"
+  },
+  "Below Deck Down Under": {
+   "season": 5,
+   "step": "filmed",
+   "reported": "2026-12",
+   "text": "Reported to have filmed in Tahiti in April and May, with Captain Jason Chambers back.",
+   "st": "rep",
+   "src": "https://www.yahoo.com/entertainment/tv/renewed-canceled/articles/below-deck-down-under-season-150000420.html",
+   "checked": "2026-12-30"
+  },
+  "Top Chef": {
+   "season": 24,
+   "step": "renewed",
+   "late": true,
+   "reported": "2026-05",
+   "text": "Renewed at Bravo's yearly presentation to advertisers.",
+   "st": "ok",
+   "src": "https://www.nbcuniversal.com/article/bravo-unveils-new-series-vanderpump-rules-lisa-las-vegas-and-secrets-lies-texas-wives-alongside",
+   "checked": "2026-12-30"
+  },
+  "The Valley: Persian Style": {
+   "season": 2,
+   "step": "filmed",
+   "reported": "2026-09",
+   "text": "Golnesa \"GG\" Gharachedaghi said the cast had just wrapped Season 2.",
+   "st": "rep",
+   "src": "https://www.yahoo.com/entertainment/tv/articles/gg-gharachedaghi-makes-big-valley-130705250.html",
+   "checked": "2026-12-30"
   }
+ },
+ "premieres": {
+  "Below Deck": {
+   "10": "2022-11-21",
+   "11": "2024-02-05",
+   "12": "2025-06-02",
+   "13": "2026-10-12"
+  },
+  "Southern Charm": {
+   "9": "2023-09-14",
+   "10": "2024-12-05",
+   "11": "2025-11-19",
+   "12": "2026-11-12"
+  },
+  "Summer House": {
+   "7": "2023-02-13",
+   "8": "2024-02-22",
+   "9": "2025-02-12",
+   "10": "2026-02-03"
+  },
+  "Small Town Trouble: Texas": {
+   "1": "2026-11-18"
+  },
+  "Wife Swap: RH Edition": {
+   "1": "2025-10-21"
+  }
+ }
 }
