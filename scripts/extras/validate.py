@@ -406,7 +406,7 @@ def validate(data_dir=None):
             if url and re.search(r"(^|[/.])bravotv\.com(/|$)", url):
                 errs.append(f"{rrel}: {at}: {url} is Bravo's own page, and no AI run may read it. Use another source, or leave the fact out")
         for e in rdoc["episodes"]:
-            for g in [e.get("fact") or {}] + e.get("more", []) + e.get("said", []):
+            for g in [e.get("fact") or {}] + e.get("more", []) + e.get("said", []) + e.get("wore", []):
                 bravo(e["id"], g.get("url"))
             bravo(e["id"] + " recap", e.get("recap"))
         for pl in rdoc["places"]:
@@ -422,12 +422,19 @@ def validate(data_dir=None):
         # section needs a reunion to sit above.
         for s in rdoc["seasons"]:
             b, r = s.get("before") or {}, s.get("reunion") or {}
-            for g in b.get("between", []) + b.get("then", []) + b.get("after", []) + r.get("since", []) + ([r["taped"]] if r.get("taped") else []):
+            for g in b.get("who", []) + s.get("money", []) + b.get("between", []) + b.get("then", []) + b.get("after", []) + r.get("since", []) + ([r["taped"]] if r.get("taped") else []):
                 bravo(f"Season {s['season']}", g["url"])
                 if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
                     errs.append(f"{rrel}: Season {s['season']}: {g['text'][:40]!r} says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
             if r and not any(e["type"] == "reunion" for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
                 errs.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
+            n = sum(1 for e in episodes.values() if e["franchise"] == fk and e["type"] in ("episode", "reunion") and int(e["id"][-5:-3]) == s["season"])
+            for a in s.get("arcs", []):
+                if len(a["v"]) != n:
+                    errs.append(f"{rrel}: Season {s['season']}: {a['who']} has {len(a['v'])} episodes in its chart, and the season has {n}")
+            for m in s.get("money", []):
+                if m["ep"] > n:
+                    errs.append(f"{rrel}: Season {s['season']}: {m['text']!r} is from episode {m['ep']}, and the season has {n}")
             on = (r.get("taped") or {}).get("on")
             if on and on >= max((e["aired"] or "9999") for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
                 errs.append(f"{rrel}: Season {s['season']}: the reunion can't be filmed on {on}, after it aired")
@@ -441,7 +448,7 @@ def validate(data_dir=None):
             f = e.get("fact")
             if e.get("more") and not f:
                 errs.append(f"{rrel}: {e['id']}: its first fun fact goes in fact, the others in more")
-            for g in e.get("more", []) + e.get("said", []):
+            for g in e.get("more", []) + e.get("said", []) + e.get("wore", []):
                 if OUTLETS.get(g["url"].split("/")[2]) != g["by"]:
                     errs.append(f"{rrel}: {e['id']}: a fact says it is from {g['by']}, but its link goes to {g['url'].split('/')[2]}")
             if f and OUTLETS.get(f["url"].split("/")[2]) != f["by"]:

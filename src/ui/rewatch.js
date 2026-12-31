@@ -77,10 +77,11 @@
     var bf = [].slice.call(d.querySelectorAll(".rwbf")).map(function (el) {
       var b = d.createElement("button"), p = el.getAttribute("data-p"), ol = el.nextElementSibling, first = ol && ol.querySelector("li") ? rows.indexOf(ol.querySelector("li")) : rows.length;
       b.type = "button"; b.className = "txt rv"; b.hidden = true;
-      b.textContent = p ? "Spoilers for Season " + p + " hidden: show where we left off" : "Spoiler hidden: show what led to the reunion";
+      b.textContent = el.classList.contains("rwch") ? "Spoilers for the season hidden: show the charts" : p ? "Spoilers for Season " + p + " hidden: show where we left off" : "Spoiler hidden: show what led to the reunion";
       b.addEventListener("click", function () { el.classList.remove("sh"); el.classList.add("seen"); b.hidden = true; });
       el.querySelector(".bl").before(b);
       return { el: el, b: b, hide: function (n) {
+        if (el.classList.contains("rwch")) return n >= 0;
         if (el.classList.contains("rwrn")) return n >= 0 && n < first;
         var pre = "s" + ("0" + p).slice(-2) + "e";
         return !!p && n === 0 && st.w.filter(function (c) { return c.indexOf(pre) === 0; }).length < +el.getAttribute("data-n");
@@ -135,6 +136,8 @@
       });
     }
     var fact = function (f) { return esc(f[0]) + ' <a href="' + esc(f[1]) + '">' + esc(f[2]) + " ↗</a>" + (f[3] ? ' <span class="tag">' + esc(f[3]) + "</span>" : ""); };
+    var said = function (q) { return q.map(function (q) { return gi("s", esc(q[0]), esc(q[1]) + ' <a href="' + esc(q[2]) + '">' + esc(q[3]) + " ↗</a>"); }).join(""); };
+    var fold = function (name, html) { return html ? '<details class="rwtg rwdr"><summary>' + name + CV + "</summary>" + html + "</details>" : ""; };
     function fill() {
       rows.forEach(function (li, i) {
         var e = D.e[i]; if (!e) return; var x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
@@ -145,9 +148,12 @@
         h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
         var more = (e[11] ? gi("h", "The setup", esc(e[11])) : "") + (e[7].length ? gi("f", "Fun fact", fact(e[7][0])) : "") +
           (e[10] ? gi("w", "Watch for", esc(e[10])) : "") +
-          e[15].map(function (q) { return gi("s", esc(q[0]), esc(q[1]) + ' <a href="' + esc(q[2]) + '">' + esc(q[3]) + " ↗</a>"); }).join("") +
+          (e[15].length > 1 ? "" : said(e[15])) +
           (e[14].length ? gi("n", "Cast blogs from the time", e[14].map(function (b) { return '<a href="' + esc(b[1]) + '">' + esc(b[0]) + " ↗</a>"; }).join(", ")) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
-          (e[13] || e[7].length > 1 ? '<details class="rwtg rwdr"><summary>' + (e[13] ? "The drama, in full" : "More fun facts") + CV + "</summary>" + (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join("") + "</details>" : "");
+          fold("The drama, in full", (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[16].map(function (a) { return gi("p", esc(a[0]), esc(a[1])); }).join("")) +
+          fold("What they wore", e[17].map(function (f) { return "<p>" + fact(f) + "</p>"; }).join("")) +
+          fold("What they said afterwards", e[15].length > 1 ? said(e[15]) : "") +
+          fold("More fun facts", e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join(""));
         if (more || e[12]) h += '<div class="rwx">' + more + (e[12] ? '<div class="gx gx-q" id="q' + i + '"></div>' : "") + "</div>";
         x.innerHTML = h;
       });

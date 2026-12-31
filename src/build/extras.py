@@ -461,6 +461,12 @@ def rewatch(data, key="rhod", doc=None):
         for k in ("before", "reunion"):
             if s.get(k):
                 seasons[-1][k] = {a: tagged(v) if isinstance(v, list) else tagged([v])[0] if isinstance(v, dict) else v for a, v in s[k].items()}
+        byid = {x["id"]: x for x in doc["episodes"]}
+        seasons[-1]["looks"] = [{"e": e["e"], "items": tagged(byid[e["id"]]["wore"])} for e in mine if byid[e["id"]].get("wore")]
+        if s.get("arcs"):   # the season in charts: viewers go in only when every episode has a number
+            v = [byid[e["id"]].get("viewersM") for e in mine]
+            seasons[-1]["views"] = v if all(v) else []
+            seasons[-1]["mine"] = [{"code": e["code"], "e": e["e"], "title": e["title"], "reunion": e["reunion"]} for e in mine]
         t = (s.get("reunion") or {}).get("taped")
         if t and t.get("on"):   # what the cast could have watched by the day the reunion was filmed, worked out from the air dates
             reg = [e for e in mine if not e["reunion"]]
@@ -522,7 +528,7 @@ def rewatch_data(key="rhod", doc=None):
     order: [peacock, podcast or "", viewers in millions or null, WWHL guests or "", WWHL link or "", place keys,
     viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
     moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or "", the cast blogs as [who, link], and what was said afterwards
-    as [who, words, link, outlet]].
+    as [who, words, link, outlet], the other storylines as [whose, words], and what they wore in the same shape as the fun facts].
     Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc(key)
     rank = rewatch_rank(doc)
@@ -535,14 +541,16 @@ def rewatch_data(key="rhod", doc=None):
         "p": {p["key"]: [p["name"], p["lat"], p["lng"], p["area"], p["note"], p["maps"], 1 if p.get("home") else 0, 1 if p.get("left") else 0] for p in doc["places"]},
         "w": [[c["label"], code(c["from"]), c["close"], c["feud"]] for c in doc["web"]["chapters"]],
         "g": doc["globe"]}}
-    facts = lambda e: [[f["text"], f["url"], f["by"]] + ([TAGS[f["tag"]]] if f.get("tag") else []) for f in ([e["fact"]] if "fact" in e else []) + e.get("more", [])]
+    tagged = lambda fs: [[f["text"], f["url"], f["by"]] + ([TAGS[f["tag"]]] if f.get("tag") else []) for f in fs]
+    facts = lambda e: tagged(([e["fact"]] if "fact" in e else []) + e.get("more", []))
     for s in doc["seasons"]:
         mine = [(i, e) for i, e in enumerate(E) if int(e["id"][-5:-3]) == s["season"]]
         out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"e": [
             [e["peacock"], e.get("podcast", ""), e.get("viewersM"), e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
              rank[i], facts(e), [e["recap"], outlet(e["recap"])] if e.get("recap") else 0, "; ".join(e.get("with", [])), e.get("watch", ""),
              e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", ""),
-             [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])]] for i, e in mine]}
+             [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])],
+             [[a["who"], a["text"]] for a in e.get("also", [])], tagged(e.get("wore", []))] for i, e in mine]}
     return out
 
 

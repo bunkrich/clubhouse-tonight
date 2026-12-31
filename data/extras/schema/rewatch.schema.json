@@ -299,6 +299,51 @@
           }
          }
         }
+       },
+       "who": {
+        "description": "Where each Housewife was as the season began, one line each.",
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 10,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "name",
+          "text",
+          "url",
+          "by"
+         ],
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 40
+          },
+          "text": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 240
+          },
+          "url": {
+           "type": "string",
+           "pattern": "^https://"
+          },
+          "by": {
+           "type": "string",
+           "minLength": 1
+          },
+          "tag": {
+           "type": "string",
+           "enum": [
+            "inferred",
+            "says",
+            "conflict",
+            "unconfirmed"
+           ]
+          }
+         }
+        }
        }
       }
      },
@@ -395,6 +440,82 @@
         "type": "string",
         "minLength": 20,
         "maxLength": 280
+       }
+      }
+     },
+     "arcs": {
+      "description": "Who was falling out with whom, episode by episode: v has one number per episode of the season, 0 quiet, 1 tense, 2 an argument, 3 a blow-up. Our own reading of the episode notes.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "v",
+        "text"
+       ],
+       "properties": {
+        "who": {
+         "type": "string",
+         "minLength": 5,
+         "maxLength": 60
+        },
+        "v": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+         }
+        },
+        "text": {
+         "type": "string",
+         "minLength": 10,
+         "maxLength": 120
+        }
+       }
+      }
+     },
+     "money": {
+      "description": "The season in dollars: every price a source gives, with the episode it is from.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 14,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "usd",
+        "text",
+        "ep",
+        "url",
+        "by"
+       ],
+       "properties": {
+        "usd": {
+         "type": "integer",
+         "minimum": 101
+        },
+        "text": {
+         "type": "string",
+         "minLength": 5,
+         "maxLength": 60
+        },
+        "ep": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^https://"
+        },
+        "by": {
+         "type": "string",
+         "minLength": 1
+        }
        }
       }
      }
@@ -672,6 +793,71 @@
         "by": {
          "type": "string",
          "minLength": 1
+        }
+       }
+      }
+     },
+     "also": {
+      "description": "The episode's other storylines, each under whose it is, in our own words (Brent, Dec 30, 2026: a deeper run, Dallas Season 3 first).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "who",
+        "text"
+       ],
+       "properties": {
+        "who": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 40
+        },
+        "text": {
+         "type": "string",
+         "minLength": 20,
+         "maxLength": 260
+        }
+       }
+      }
+     },
+     "wore": {
+      "description": "What they wore: outfits, costumes and new interview looks, as a source described them. Clothes only, never bodies.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text",
+        "url",
+        "by"
+       ],
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 20,
+         "maxLength": 240
+        },
+        "url": {
+         "type": "string",
+         "pattern": "^https://"
+        },
+        "by": {
+         "type": "string",
+         "minLength": 1
+        },
+        "tag": {
+         "type": "string",
+         "enum": [
+          "inferred",
+          "says",
+          "conflict",
+          "unconfirmed"
+         ]
         }
        }
       }
