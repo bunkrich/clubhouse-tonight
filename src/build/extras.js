@@ -357,7 +357,7 @@ function rwBefore(S, prev) {
   if (!B) return "";
   return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `What to know going into Season ${S.season}. It gives away Season ${prev.season}, never this one.` : "What to know going in. Nothing here gives the season away."}</p>\n` +
     `<div class="card rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl">` +
-    bfBlock("w", prev ? "Where we left off" : "How it began", bfP(B.left)) + bfBlock("s", "Where everyone is as it starts", (B.who || []).map(w => bfItem(Object.assign({}, w, { text: "" }), w)).join("")) + bfBlock("p", "While the cameras were off", bfAll(B.between)) + bfBlock("s", "Meanwhile at Bravo", bfAll(B.then)) + `</div>` +
+    bfBlock("w", prev ? "Where we left off" : "How it began", bfP(B.left)) + bfBlock("b", "Where everyone is as it starts", (B.who || []).map(w => bfItem(Object.assign({}, w, { text: "" }), w)).join("")) + bfBlock("p", "While the cameras were off", bfAll(B.between)) + bfBlock("s", "Meanwhile at Bravo", bfAll(B.then)) + `</div>` +
     bfBlock("h", "Keep an eye on", bfP(B.watch)) +
     (B.after && B.after.length ? `<details class="rwtg rwdr"><summary>Spoilers: the real story behind it${CHEV}</summary>${bfAll(B.after)}</details>` : "") + `</div></div></section>\n`;
 }
@@ -377,12 +377,12 @@ function rwCharts(S) {
   const cols = (v, h, t) => `<div class="cb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e} ${M[i].title}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
   const arcs = S.arcs.map(a => {
     const at = l => a.v.map((x, i) => x === l ? ep(M[i]) : 0).filter(Boolean).join(", ");
-    return `<li><b>${tx(a.who)}</b><small>${tx(a.text)}</small>${cols(a.v, x => [[6, 34, 67, 100][x], LV[x]], `${a.who}. Blow-ups: ${at(3) || "none"}. Arguments: ${at(2) || "none"}. Tense: ${at(1) || "none"}.`)}</li>`;
+    return `<li><b>${tx(a.who)}</b><small>${tx(a.text)}</small>${cols(a.v, x => [[6, 34, 67, 100][x], LV[x]], `${a.who}. Blow-ups: ${at(3) || "none"}. Arguments: ${at(2) || "none"}. Tense: ${at(1) || "none"}.`)}${axis}</li>`;
   }).join("");
   const top = Math.max(...S.views, 0), hi = M[S.views.indexOf(top)], lo = Math.min(...S.views), li = M[S.views.indexOf(lo)];
   const money = S.money && S.money.slice().sort((a, b) => a.usd - b.usd), lg = n => Math.log10(n) - 2, far = money && lg(money[money.length - 1].usd);
   return `<section class="band" aria-labelledby="h-ch"><div class="wrap"><h2 class="sec" id="h-ch">The season in charts</h2>\n<p class="sub">They give the season away, so they're best at the end.</p>\n<div class="card rwbf rwch"><div class="bl">` +
-    `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="ca">${arcs}</ul>${axis}</div>` +
+    `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="ca">${arcs}</ul></div>` +
     (money ? `<div><h3>The season in dollars</h3><p class="k">The bars can't be to scale, from ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}. Each step of the same length is ten times the money.</p><ul class="cm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") +
     (S.views.length ? `<div><h3>Who was watching</h3><p class="k">Viewers on the night, in millions. The most was ${top}M for ${ep(hi)}, and the fewest ${lo}M for ${ep(li)}.</p>${cols(S.views, x => [Math.round(x / top * 100), x + "M"], "Viewers per episode, in millions: " + S.views.map((x, i) => `E${M[i].e} ${x}`).join(", ") + ".")}${axis}</div>` : "") + `</div></div></div></section>\n`;
 }
