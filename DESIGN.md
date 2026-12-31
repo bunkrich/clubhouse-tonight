@@ -262,6 +262,15 @@ Afterglow step 6 (D-36). The look is `src/ui/showpage.css`, built to `assets/sho
 - A franchise guide is lit by its show's colours (`body.lit`), with the show's tile above the headline. Its "Start here" card and its season cards are glass lit by the show's colour from the left (`--lit`), with no line on the edge (D-43); the other way in is a plain card.
 - The WWHL guest archive (`/extras/wwhl-guests/`, Dec 30, 2026): a search box in a glass card, answers as Quick Answers folds, and a card a month on each year's page. A night is one line: the date in its own column in `--mute`, then the guests. `/wwhl` has the same search box (`.find`), and says a break under its answer line, with its source.
 - The Receipts (beta) uses the shared kit, lit in the show's colour.
+- **The rewatch guides** (`/extras/rewatch/`, overhauled Dec 30, 2026; Brent: "it's just like a wall of text"). Show it before you say it, since the site has no photos:
+  - Every guide page opens with its show's colour band (`band()`, the same one a show's page has). The list of guides and the air order pages belong to no one city, so they wear the site's purple and pink.
+  - Each cast member has one colour in a guide and keeps it on every page: her initial in a round `.av`, dark letters on the colour. The name is always written beside it or read out by a screen reader. `web.hue` in the guide's data picks a colour by hand.
+  - An episode is a hook in bold, then two to five scenes: who (one or two faces), a small mood mark, and one line of at most 125 characters. The longer story is folded under "The whole story". An episode with no scenes yet has its story cut into lines by the script.
+  - An episode has at most one small graphic, from a source it names: a quote, messages, a price tag, dots, one big number, a thermometer, or a flight with its miles. The first episode of a cast trip gets its flight by itself. The price tag's yellow is a tag, not a Peacock button: it is never a link.
+  - A feud is a card with a title, its moments tied to their episodes, one marked as the turning point (the line is solid before it and dashed after) and how it ended. No scores and no invented numbers.
+  - "Before you watch" is a who-gets-on-with-whom drawing, a dated line of what happened in between, and a card a person. "Before the reunion" is lines with faces, and the seats when a source gives them.
+  - Every season ends with its map and its viewers. A map leaves out a name it has no room for; the list under it has every one.
+  - A season page stays within 12,000 bytes compressed. Pictures are drawn at build or by CSS: no image files, and colour is never the only sign.
 - The iPhone widget preview is always dark, like the real widget.
 
 ### 4.9 Loading, empty and messages

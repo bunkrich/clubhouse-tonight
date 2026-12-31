@@ -1,8 +1,8 @@
 /* The rewatch guides' one script (Dallas Dec 28, 2026; every franchise from Dec 30), built to /assets/rewatch.js.
    Every guide page loads it: /extras/rewatch/ (how far along you are in each guide), a guide's hub (progress, Up
    next, the season badges, the passport, the friendship web, the viewers chart and the globe, from
-   /extras/data/rewatch-<key>.json), a season page (the ticks, the spoiler shield, each episode's links, fun fact and
-   trivia, from /extras/data/rewatch-<key>-s<N>.json) and the party kit (bingo, the ballot and the quiz). The globe's
+   /extras/data/rewatch-<key>.json), a season page (the ticks, the spoiler shield, each episode's scenes, its graphic,
+   links and fun fact, and the season's quiz, from /extras/data/rewatch-<key>-s<N>.json) and the party kit (bingo, the ballot and the quiz). The globe's
    land comes from /extras/data/world.json and its states from us.json, asked for only when the map comes near the
    screen. Ticks and picks stay in this browser (localStorage, one set per guide); nothing is sent anywhere. Every
    control it needs is in the page, hidden until this runs, so nothing moves. */
