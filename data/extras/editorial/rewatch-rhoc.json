@@ -12213,6 +12213,44 @@
    }
   }
  ],
+ "homes": [
+  {
+   "name": "Shannon Beador",
+   "place": "Newport Beach, California",
+   "year": 2016,
+   "price": "$9.05 million",
+   "text": "The 13,000-square-foot house was first listed at about $16 million.",
+   "url": "https://www.realitytea.com/2016/04/29/shannon-beador-sells-orange-county-mansion-9-million/",
+   "by": "Reality Tea"
+  },
+  {
+   "name": "Vicki Gunvalson",
+   "place": "Coto de Caza, California",
+   "year": 2021,
+   "price": "$3 million",
+   "text": "Listed at $3.35 million in 2020. She later put a smaller home in the same community up for sale too.",
+   "url": "https://www.sfgate.com/realestate/article/Real-Housewives-Star-Vicki-Gunvalson-Selling-16845637.php",
+   "by": "SFGate"
+  },
+  {
+   "name": "Heather Dubrow",
+   "place": "Newport Coast, California",
+   "year": 2022,
+   "price": "$55 million",
+   "text": "The Dubrow Chateau. It sold off the market and was Orange County's most expensive home sale of 2022.",
+   "url": "https://realityblurb.com/2022/10/23/heather-terry-dubrow-newport-beach-house-sold-55-million/",
+   "by": "Reality Blurb"
+  },
+  {
+   "name": "Heather Dubrow",
+   "place": "Beverly Hills, California",
+   "year": 2025,
+   "price": "$16.5 million",
+   "text": "Listed at $25 million. Terry said on a podcast that they lost $5.8 million on it.",
+   "url": "https://www.realitytea.com/2025/08/12/heather-terry-dubrow-beverly-hills-mansion-sells-way-under-asking-25-million/",
+   "by": "Reality Tea"
+  }
+ ],
  "facts": [
   {
    "lead": "It started all of this.",

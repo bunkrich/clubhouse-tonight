@@ -1045,6 +1045,53 @@
     }
    }
   },
+  "homes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "place",
+     "year",
+     "text",
+     "url",
+     "by"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "place": {
+      "type": "string",
+      "minLength": 1
+     },
+     "year": {
+      "type": "integer",
+      "minimum": 2005
+     },
+     "price": {
+      "type": "string",
+      "pattern": "^(About )?\\$"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
   "facts": {
    "type": "array",
    "items": {

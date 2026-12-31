@@ -403,13 +403,13 @@ function rwMap(S) {
     const e = at(vec3(p.lng, p.lat)).map(r), up = [r((h[0] + e[0]) / 2), r((h[1] + e[1]) / 2 - Math.max(14, Math.abs(e[0] - h[0]) / 4))];
     return `<path class="t" d="M${h}Q${up} ${e}"/><circle cx="${e[0]}" cy="${e[1]}" r="4"/><text x="${e[0]}" y="${e[1] - 9}">${tx(p.name.split(",")[0])}</text>`;
   }).join("");
-  return `<div><h3>Where they went</h3><svg class="mp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`A map from ${home.name} to ${go.map(p => p.name).join(" and ")}`)}"><path class="l" d="${land}"/>${pins}<circle cx="${h[0]}" cy="${h[1]}" r="4"/><text x="${h[0]}" y="${h[1] + 18}">${tx(home.name)}</text></svg>` +
+  return `<div><h3>Where they went</h3><svg class="rwmp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`A map from ${home.name} to ${go.map(p => p.name).join(" and ")}`)}"><path class="l" d="${land}"/>${pins}<circle cx="${h[0]}" cy="${h[1]}" r="4"/><text x="${h[0]}" y="${h[1] + 18}">${tx(home.name)}</text></svg>` +
     `<ul>${go.map(p => `<li><b>${tx(p.name)}</b><small>${tx(p.label)}. About ${miles(p).toLocaleString("en-US")} miles from ${tx(home.name)}, as the crow flies.</small></li>`).join("")}</ul></div>`;
 }
 function rwCharts(S) {
   if (!S.arcs) return "";
-  const M = S.mine, ep = e => (e.reunion ? "the reunion, E" : "E") + e.e, axis = `<div class="cx" aria-hidden="true">${M.map(e => `<i>${e.e}</i>`).join("")}</div>`;
-  const cols = (v, h, t) => `<div class="cb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
+  const M = S.mine, ep = e => (e.reunion ? "the reunion, E" : "E") + e.e, axis = `<div class="rwcx" aria-hidden="true">${M.map(e => `<i>${e.e}</i>`).join("")}</div>`;
+  const cols = (v, h, t) => `<div class="rwcb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
   const arcs = S.arcs.map(a => {
     const at = l => a.v.map((x, i) => x === l ? ep(M[i]) : 0).filter(Boolean).join(", ");
     return `<li><b>${tx(a.who)}</b><small>${tx(a.text)}</small>${cols(a.v, x => [[6, 34, 67, 100][x], LV[x]], `${a.who}. Blow-ups: ${at(3) || "none"}. Arguments: ${at(2) || "none"}. Tense: ${at(1) || "none"}.`)}${axis}</li>`;
@@ -417,8 +417,8 @@ function rwCharts(S) {
   const top = Math.max(...S.views, 0), hi = M[S.views.indexOf(top)], lo = Math.min(...S.views), li = M[S.views.indexOf(lo)];
   const money = S.money && S.money.slice().sort((a, b) => a.usd - b.usd), lg = n => Math.log10(n) - 2, far = money && lg(money[money.length - 1].usd);
   return `<section class="band" aria-labelledby="h-ch"><div class="wrap"><h2 class="sec" id="h-ch">The season in charts</h2>\n<p class="sub">They give the season away, so they're best at the end.</p>\n<div class="card rwbf rwch"><div class="bl">` + (S.map ? rwMap(S) : "") +
-    `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="ca">${arcs}</ul></div>` +
-    (money ? `<div><h3>The season in dollars</h3><p class="k">The bars can't be to scale, from ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}. Each step of the same length is ten times the money.</p><ul class="cm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") +
+    `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="rwca">${arcs}</ul></div>` +
+    (money ? `<div><h3>The season in dollars</h3><p class="k">The bars can't be to scale, from ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}. Each step of the same length is ten times the money.</p><ul class="rwcm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") +
     (S.views.length ? `<div><h3>Who was watching</h3><p class="k">Viewers on the night, in millions. The most was ${top}M for ${ep(hi)}, and the fewest ${lo}M for ${ep(li)}.</p>${cols(S.views, x => [Math.round(x / top * 100), x + "M"], "Viewers per episode, in millions: " + S.views.map((x, i) => `E${M[i].e} ${x}`).join(", ") + ".")}${axis}</div>` : "") + `</div></div></div></section>\n`;
 }
 function rewatchSeason(o, R, S, i) {
@@ -441,12 +441,14 @@ function rewatchCast(o, R) {
   const RL = { m: '<i class="m" aria-hidden="true"></i>', f: '<i class="f" aria-hidden="true"></i>', g: '<i class="g" aria-hidden="true"></i>', "-": "" };   // drawn by CSS: a glyph like ◐ is missing from many fonts
   const tl = R.timeline.map(t => `<tr><th scope="row">${tx(t.name)}</th>${[...t.roles].map(r => `<td>${RL[r]}<span class="sr">${{ m: "Housewife", f: "Friend", g: "Guest", "-": "Not in it" }[r]}</span></td>`).join("")}</tr>`).join("");
   const now = R.now.map(n => `<div class="card box"><p class="lab">${tx(n.years)}</p><h3>${tx(n.name)}</h3><p>${tx(n.text)}</p><p class="srcs"><a href="${esc(n.source.url)}">${tx(n.source.label)}</a></p></div>`).join("");
+  /* Homes a news story says were sold (Brent, Dec 30, 2026): the area only, never an address, never a home for sale or one they live in. */
+  const homes = !(R.homes || []).length ? "" : `<section class="band" aria-labelledby="h-ho"><div class="wrap"><h2 class="sec" id="h-ho">Homes they've sold</h2><div class="rwgrid">${R.homes.map(h => `<div class="card box"><p class="lab">Sold in ${h.year}</p><h3>${tx(h.name)}</h3><p><b>${tx(h.place)}${h.price ? ` · ${tx(h.price)}` : ""}</b></p><p>${tx(h.text)}</p><p class="srcs"><a href="${esc(h.url)}">${tx(h.by)}</a></p></div>`).join("")}</div></div></section>`;
   const facts = R.facts.map(f => `<li><b>${tx(f.lead)}</b> ${tx(f.text)}</li>`).join("");
   const dict = R.dictionary.map(d => `<div><dt>${tx(d.term)}</dt><dd>${tx(d.means)} <span class="k">${epLinks(d.links)}</span></dd></div>`).join("");
   const srcs = R.sources.filter(s => !/tvmaze/i.test(s.label)).map(s => `<a href="${esc(s.url)}">${tx(s.label.split(":")[0])}</a>`);
   return page.fill(tpl("rewatch-cast.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}cast/`, `${R.abbr} Cast: Where Are They Now, Fun Facts and Lingo`,
     `Every ${R.show} Housewife and friend, season by season, where each one is now with a dated source, fun facts about the show and the ${R.city} dictionary of nicknames.`), {
-    season_heads: sh, timeline: tl, now, facts, dictionary: dict, checked: esc(R.checked_fmt),
+    season_heads: sh, timeline: tl, now, homes, facts, dictionary: dict, checked: esc(R.checked_fmt),
     fact_sources: srcs.length > 1 ? srcs.slice(0, -1).join(", ") + " and " + srcs[srcs.length - 1] : srcs.join("") || "the sources named",
   }));
 }

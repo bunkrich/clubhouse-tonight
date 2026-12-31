@@ -382,7 +382,8 @@ def _franchise(key):
 
 # The outlets a recap or a fun fact may link to, by host: the name the page gives the link. A link to any other host
 # stops the build (scripts/extras/validate.py says which), so a page never names the wrong outlet.
-OUTLETS = {"www.thelist.com": "The List", "www.metacritic.com": "Metacritic", "www.imdb.com": "IMDb", "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo",
+OUTLETS = {"www.amlu.com": "Authentic Luxury", "www.mysanantonio.com": "San Antonio Express-News", "www.chron.com": "Houston Chronicle", "therealdeal.com": "The Real Deal", "www.sfgate.com": "SFGate", "www.tmz.com": "TMZ",
+           "www.thelist.com": "The List", "www.metacritic.com": "Metacritic", "www.imdb.com": "IMDb", "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo",
            "www.dallasnews.com": "Dallas Morning News", "people.com": "People", "www.vulture.com": "Vulture",
            "www.washingtonian.com": "Washingtonian", "www.washingtonpost.com": "Washington Post", "www.thenational.ae": "The National",
            "www.nytimes.com": "New York Times", "variety.com": "Variety", "www.hollywoodreporter.com": "Hollywood Reporter",
@@ -493,7 +494,7 @@ def rewatch(data, key="rhod", doc=None):
     return {"key": key, "abbr": fr["abbr"], "city": doc.get("city", fr["short"]), "show": fr["name"], "base": base,
             "years": years[0] if years[0] == years[1] else f"{years[0]}–{years[1]}",
             "episodes": eps, "seasons": seasons, "hours": round(len(eps) * 43 / 60, 1), "peacock": doc["peacock"], "podcast": doc.get("podcast"),
-            "fixes": [dict(f, aired_fmt=med_date(f["aired"]), label=f"S{se[f['id']][0]} E{se[f['id']][1]}") for f in doc["airedFix"]], "now": doc["now"], "facts": doc["facts"],
+            "fixes": [dict(f, aired_fmt=med_date(f["aired"]), label=f"S{se[f['id']][0]} E{se[f['id']][1]}") for f in doc["airedFix"]], "now": doc["now"], "homes": doc.get("homes", []), "facts": doc["facts"],
             "dictionary": [dict(d, links=[ep_link(i) for i in d["eps"]]) for d in doc["dictionary"]],
             "timeline": doc["timeline"], "airing": live[-1] if live else 0, "table": len(doc["timeline"][0]["roles"]), "sources": doc["sources"], "tour": tour, "tvmaze": doc["tvmaze"], "wiki": doc["wiki"],
             "bingo": doc["bingo"], "ballot": doc["ballot"], "quiz": doc["quiz"], "web_note": doc["web"]["note"], "lede": doc["lede"],
