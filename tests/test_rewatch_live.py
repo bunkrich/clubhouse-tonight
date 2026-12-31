@@ -2,6 +2,7 @@
 a new season gets its page, and nothing written by hand is touched (scripts/extras/rewatch.py)."""
 import json
 import os
+import html
 import re
 import shutil
 import sys
@@ -95,7 +96,11 @@ class Sections(unittest.TestCase):
         with open(os.path.join(ROOT, "extras/rewatch/rhod/season-3/index.html"), encoding="utf-8") as f:
             page = f.read()
         charts = page[page.index('id="h-ch"'):]
-        self.assertEqual(charts.count('class="rwcb" role="img" aria-label='), len(S["arcs"]) + 1)   # and the viewers
+        self.assertEqual(charts.count('class="rwcb" role="img" aria-label='), 1)   # the viewers
+        for f in S["feuds"]:   # each feud is told in its own moments, with one turning point
+            self.assertIn(f"<h3>{html.escape(f['title'], quote=False)}</h3>".replace("&#x27;", "'"), page)
+            self.assertIn(f["turn"], [b["e"] for b in f["beats"]])
+        self.assertIn("On one side of Andy: D'Andra, Brandi and Stephanie.", html.unescape(page))
         for m in S["money"]:
             self.assertIn(f">E{m['ep']} ↗</a>", charts)
         for w in ("Beaver Creek", "Copenhagen", "About 5,050 miles from Dallas"):

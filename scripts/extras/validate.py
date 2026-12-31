@@ -431,9 +431,12 @@ def validate(data_dir=None):
             if r and not any(e["type"] == "reunion" for e in episodes.values() if e["franchise"] == fk and int(e["id"][-5:-3]) == s["season"]):
                 warns.append(f"{rrel}: Season {s['season']} has a reunion section but no reunion episode")
             n = sum(1 for e in episodes.values() if e["franchise"] == fk and e["type"] in ("episode", "reunion") and int(e["id"][-5:-3]) == s["season"])
-            for a in s.get("arcs", []):
-                if len(a["v"]) != n:
-                    warns.append(f"{rrel}: Season {s['season']}: {a['who']} has {len(a['v'])} episodes in its chart, and the season has {n}")
+            for f in s.get("feuds", []):
+                es = [x["e"] for x in f["beats"]]
+                if es != sorted(set(es)) or f["turn"] not in es:
+                    errs.append(f"{rrel}: Season {s['season']}: {f['title']!r}: its moments go in order, one per episode, and the turn is one of them")
+                if es[-1] > n:
+                    warns.append(f"{rrel}: Season {s['season']}: {f['title']!r} has a moment in episode {es[-1]}, and the season has {n}")
             for m in s.get("money", []):
                 if m["ep"] > n:
                     warns.append(f"{rrel}: Season {s['season']}: {m['text']!r} is from episode {m['ep']}, and the season has {n}")
@@ -466,6 +469,14 @@ def validate(data_dir=None):
                 errs.append(f"{rrel}: {e['id']}: the recap goes to {e['recap'].split('/')[2]}, which is not in OUTLETS (src/build/extras.py)")
             if f and e.get("recap") == f["url"]:
                 errs.append(f"{rrel}: {e['id']}: the recap link is the fact's own link; list it once, as the fact's")
+            a = e.get("art")
+            if a:
+                need = {"chat": ["title", "lines"], "quote": ["who", "text"], "price": ["big", "text"], "trip": ["place", "text"], "count": ["n", "on", "title", "text"], "temp": ["f", "title", "text"]}[a["kind"]]
+                if any(k not in a for k in need) or OUTLETS.get(a["url"].split("/")[2]) != a["by"] or a.get("on", 0) > a.get("n", 0) or ("place" in a and a["place"] not in {p["key"] for p in rdoc["places"]}):
+                    errs.append(f"{rrel}: {e['id']}: its graphic needs {', '.join(need)}, a place that is in the guide, and the outlet its link goes to")
+            g = e.get("game")
+            if g and (isinstance(g["after"], list) and len(g["after"]) != len(g["a"]) if g["kind"] == "side" else not isinstance(g["after"], str) or not 0 <= g.get("c", -1) < len(g["a"])):
+                errs.append(f"{rrel}: {e['id']}: its game needs a right answer and one line after it, or, for whose side, a line for every answer")
             t = e["trivia"]
             if not 0 <= t["c"] < len(t["a"]) or len(set(t["a"])) != len(t["a"]):
                 errs.append(f"{rrel}: {e['id']}: the trivia's right answer must be one of its answers, each listed once")

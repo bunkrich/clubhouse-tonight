@@ -60,16 +60,17 @@
   function season() {
     var S = d.body.getAttribute("data-s"), AIR = d.body.hasAttribute("data-air"), st = state(K), D = null;
     var codeOf = function (li) { return li.id.slice(2); };   // e-s01e04 -> s01e04
-    var label = function (li) { return li.querySelector(".w>small").textContent.split(" · ")[0]; };   // "S1 E4"
+    var label = function (li) { return li.querySelector(".w small").textContent.split(" · ")[0]; };   // "S1 E4"
     var on = function (li) { return st.w.indexOf(codeOf(li)) >= 0; };
     var save = function () { st.w.sort(); keep(SKEY(K), st); };
     var nextI = function () { for (var i = 0; i < rows.length; i++) if (!on(rows[i])) return i; return -1; };
+    var jump = rows.map(function (li) { var a = d.createElement("a"); a.href = "#" + li.id; a.textContent = li.querySelector(".tk").textContent; a.setAttribute("aria-label", label(li)); $("jump").appendChild(a); return a; });
     rows.forEach(function (li, i) {
       var t = li.querySelector(".tk"); t.type = "button"; t.setAttribute("aria-label", label(li) + " watched");
       var x = d.createElement("div"); x.className = "x"; li.querySelector(".w").appendChild(x);
       t.addEventListener("click", function () { var c = codeOf(li), k = st.w.indexOf(c); if (k >= 0) st.w.splice(k, 1); else st.w.push(c); save(); paint(); });
-      var b = li.querySelector(".w>b"); b.setAttribute("data-fact", "title"); li.setAttribute("data-facts", "episode");
-      var rv = d.createElement("button"); rv.type = "button"; rv.className = "txt rv"; rv.textContent = "Spoiler hidden: show the notes"; rv.hidden = true;
+      var b = li.querySelector(".w b"); b.setAttribute("data-fact", "title"); li.setAttribute("data-facts", "episode");
+      var rv = d.createElement("button"); rv.type = "button"; rv.className = "txt rv"; rv.textContent = "Show what happens"; rv.hidden = true;
       rv.addEventListener("click", function () { li.classList.remove("sh"); li.classList.add("seen"); rv.hidden = true; });
       li.querySelector(".w>p").before(rv);
     });
@@ -77,7 +78,7 @@
     var bf = [].slice.call(d.querySelectorAll(".rwbf")).map(function (el) {
       var b = d.createElement("button"), p = el.getAttribute("data-p"), ol = el.nextElementSibling, first = ol && ol.querySelector("li") ? rows.indexOf(ol.querySelector("li")) : rows.length;
       b.type = "button"; b.className = "txt rv"; b.hidden = true;
-      b.textContent = el.classList.contains("rwch") ? "Spoilers for the season hidden: show the charts" : p ? "Spoilers for Season " + p + " hidden: show where we left off" : "Spoiler hidden: show what led to the reunion";
+      b.textContent = el.classList.contains("rwch") ? "Spoilers for the season hidden: show the feuds and the numbers" : p ? "Spoilers for Season " + p + " hidden: show where we left off" : "Spoiler hidden: show what led to the reunion";
       b.addEventListener("click", function () { el.classList.remove("sh"); el.classList.add("seen"); b.hidden = true; });
       el.querySelector(".bl").before(b);
       return { el: el, b: b, hide: function (n) {
@@ -94,70 +95,143 @@
     reset.addEventListener("click", function () {
       if (!armed) { armed = true; reset.textContent = "Tap again to clear this season's ticks"; return; }
       armed = false; reset.textContent = word;
-      rows.forEach(function (li) { var c = codeOf(li), k = st.w.indexOf(c); if (k >= 0) st.w.splice(k, 1); delete st.q[c]; });
+      rows.forEach(function (li) { var c = codeOf(li), k = st.w.indexOf(c); if (k >= 0) st.w.splice(k, 1); });
       save(); paint();
     });
     reset.addEventListener("blur", function () { armed = false; reset.textContent = word; });
 
     function paint() {
-      var n = nextI(), done = 0, asked = 0, right = 0;
+      var n = nextI(), done = 0;
       rows.forEach(function (li, i) {
         var w = on(li); if (w) done++;
         li.querySelector(".tk").setAttribute("aria-pressed", w ? "true" : "false");
         li.classList.toggle("on", w); li.classList.toggle("nx", i === n);
         var hide = st.sh && !w && n >= 0 && i > n && !li.classList.contains("seen");
         li.classList.toggle("sh", hide); li.querySelector(".rv").hidden = !hide;
-        var c = codeOf(li); if (D && st.q[c] !== undefined) { if (D.e[i][12]) { asked++; if (st.q[c] === D.e[i][12][2]) right++; } }
-        if (D && D.e[i]) quiz(i);
+        jump[i].classList.toggle("on", w); jump[i].classList.toggle("nx", i === n);
       });
       bf.forEach(function (x) { var h = st.sh && !x.el.classList.contains("seen") && x.hide(n); x.el.classList.toggle("sh", h); x.b.hidden = !h; });
-      $("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? (AIR ? ". All caught up." : ". Season " + S + " done: badge earned.") : "") + (asked ? " · Trivia: " + right + " of " + asked + " right" : "");
+      $("meN").textContent = done + " of " + rows.length + " watched" + (done === rows.length ? (AIR ? ". All caught up." : ". Season " + S + " done: badge earned.") : "");
       $("meBar").style.width = (done / rows.length * 100).toFixed(1) + "%";
       sh.setAttribute("aria-pressed", st.sh ? "true" : "false");
     }
-    /* one trivia question per episode, asked only once it is ticked off; the answer stays on this device */
-    function quiz(i) {
-      var el = $("q" + i), t = D.e[i][12], c = codeOf(rows[i]), a = st.q[c], w = on(rows[i]), h = "";
-      if (!el || !t) return;
-      var key = (w ? 1 : 0) + "|" + (a === undefined ? "" : a);
-      if (el.getAttribute("data-k") === key) return;   // unchanged: keep the buttons (and the focus) as they are
-      el.setAttribute("data-k", key);
-      if (!w) h = "Tick this episode off to unlock its question.";
-      else {
-        h = esc(t[0]) + '<span class="rqa">' + t[1].map(function (o, k) {
-          var cl = a === undefined ? "" : k === t[2] ? " ok" : k === a ? " no" : "";
-          return '<button class="chip' + cl + '" type="button" data-a="' + k + '"' + (a === undefined ? "" : " disabled") + ">" + esc(o) + "</button>";
-        }).join("") + "</span>";
-        if (a !== undefined) h += '<span class="rqr" role="status">' + (a === t[2] ? "Right!" : "Not quite. It's " + esc(t[1][t[2]]) + ".") + "</span>";
-      }
-      el.innerHTML = '<svg aria-hidden="true"><use href="#gi-q"/></svg><span><b>Trivia</b> ' + h + "</span>";
-      el.querySelectorAll("button").forEach(function (b) {
-        b.addEventListener("click", function () { st.q[c] = +b.getAttribute("data-a"); save(); paint(); var r = el.querySelector(".rqr"); if (r) { r.setAttribute("tabindex", "-1"); r.focus(); } });
-      });
+    /* one tap, no score and nothing to unlock: who said it, real or made up, whose side are you on */
+    var ASK = { said: "Who said it?", real: "Real or made up?", side: "Whose side are you on?" };
+    function game(x, g) {
+      var el = d.createElement("div"); el.className = "gm gm-" + g.kind;
+      el.innerHTML = '<p class="gq">' + ASK[g.kind] + "</p>" + (g.lead ? "<p>" + esc(g.lead) + "</p>" : "") + (g.kind === "said" ? "<blockquote>" + esc(g.q) + "</blockquote>" : "<h4>" + esc(g.q) + "</h4>") +
+        '<div class="ga">' + g.a.map(function (o) { return '<button class="chip" type="button">' + esc(o) + "</button>"; }).join("") + '</div><p class="gr" role="status"></p>';
+      var bs = el.querySelectorAll("button");
+      bs.forEach(function (b, k) { b.addEventListener("click", function () {
+        var side = g.kind === "side";
+        bs.forEach(function (o, m) { o.classList.toggle("ok", side ? m === k : m === g.c); o.classList.toggle("no", !side && m === k && k !== g.c); if (side) o.setAttribute("aria-pressed", m === k ? "true" : "false"); else o.disabled = true; });
+        el.querySelector(".gr").textContent = side ? g.after[k] : g.after;
+        if (D.n.some(function (p) { return p[0] === g.a[side ? k : g.c]; })) el.style.cssText = hue(g.a[side ? k : g.c]);
+        el.classList.add("done");
+      }); });
+      x.appendChild(el);
     }
-    var fact = function (f) { return esc(f[0]) + ' <a href="' + esc(f[1]) + '">' + esc(f[2]) + " ↗</a>" + (f[3] ? ' <span class="tag">' + esc(f[3]) + "</span>" : ""); };
-    var said = function (q) { return q.map(function (q) { return gi("s", esc(q[0]), esc(q[1]) + ' <a href="' + esc(q[2]) + '">' + esc(q[3]) + " ↗</a>"); }).join(""); };
-    var fold = function (name, html) { return html ? '<details class="rwtg rwdr"><summary>' + name + CV + "</summary>" + html + "</details>" : ""; };
+    /* at the end of the season, for anyone who wants one: seven of its questions, one at a time */
+    function quiz() {
+      var el = $("rwqz"), all = D.e.map(function (e) { return e[12]; }).filter(Boolean);
+      if (!el || all.length < 5) return;
+      var intro = function () {
+        el.innerHTML = '<h3>So you think you know Season ' + S + '?</h3><p>Seven quick ones, one at a time. Best after the last episode.</p><p class="acts"><button class="btn p" type="button">Try me</button></p>';
+        el.querySelector("button").addEventListener("click", play);
+      };
+      var play = function () {
+        var qs = all.slice().sort(function () { return Math.random() - .5; }).slice(0, 7), at = 0, ok = 0;
+        var step = function () {
+          var t = qs[at];
+          if (!t) {
+            el.innerHTML = '<h3 tabindex="-1">' + ok + " of " + qs.length + "</h3><p>" + (ok > 5 ? "You could host the reunion." : ok > 3 ? "Good enough for a friend-of." : "You were on your phone, weren't you?") + '</p><p class="acts"><button class="btn" type="button">Go again</button></p>';
+            el.querySelector("button").addEventListener("click", play); el.querySelector("h3").focus(); return;
+          }
+          el.innerHTML = '<p class="k">' + (at + 1) + " of " + qs.length + '</p><h3 tabindex="-1">' + esc(t[0]) + '</h3><div class="ga">' + t[1].map(function (o) { return '<button class="chip" type="button">' + esc(o) + "</button>"; }).join("") + '</div><p class="acts" hidden><button class="btn" type="button">' + (at + 1 < qs.length ? "Next" : "How did I do?") + "</button></p>";
+          el.querySelector("h3").focus({ preventScroll: true });
+          var bs = el.querySelectorAll(".ga button"), nx = el.querySelector(".acts");
+          bs.forEach(function (b, k) { b.addEventListener("click", function () { if (k === t[2]) ok++; bs.forEach(function (o, m) { o.disabled = true; o.classList.toggle("ok", m === t[2]); o.classList.toggle("no", m === k && k !== t[2]); }); nx.hidden = false; nx.firstChild.focus({ preventScroll: true }); }); });
+          nx.firstChild.addEventListener("click", function () { at++; step(); });
+        };
+        step();
+      };
+      intro(); el.hidden = false;
+    }
+    var link = function (u, by) { return ' <a class="src" href="' + esc(u) + '">' + esc(by) + " ↗</a>"; };
+    var fact = function (f) { return esc(f[0]) + link(f[1], f[2]) + (f[3] ? ' <span class="tag">' + esc(f[3]) + "</span>" : ""); };
+    var part = function (name, html) { return html ? "<h4>" + name + "</h4>" + html : ""; };
+    /* a long story in short paragraphs, broken between sentences */
+    var paras = function (s) {
+      var out = [""];
+      s.split(/(?<=[.?!]"?) (?=["A-Z])/).forEach(function (x) { if (out[out.length - 1].length > 210) out.push(""); out[out.length - 1] += (out[out.length - 1] ? " " : "") + x; });
+      if (out.length > 1 && out[out.length - 1].length < 90) { var z = out.pop(); out[out.length - 1] += " " + z; }
+      return out.map(function (x) { return P(esc(x)); }).join("");
+    };
+    var P = function (h) { return "<p>" + h + "</p>"; };
+    /* a face: her initial in her own colour, the same one everywhere in the guide */
+    var hue = function (n) { var x = D.n.filter(function (p) { return p[0] === n; })[0]; return "--h:var(--h" + (x ? x[1] : "x") + ")"; };
+    var face = function (n) { return '<i class="av" style="' + hue(n) + '">' + esc(n.charAt(0)) + "</i>"; };
+    var MOOD = { fight: ["a fight", '<path d="M13 2 5 13h5l-1 9 9-12h-6z"/>'], peace: ["on good terms", '<path d="M12 20S4 14.700 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 14.700 12 20 12 20z"/>'],
+      tears: ["tears", '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'], talk: ["talking behind somebody's back", '<path d="M4 5h16v11H11l-5 4v-4H4z"/>'],
+      cold: ["frosty", '<path class="ln" d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9"/>'], laugh: ["a laugh", '<path class="ln" d="M5 12a7 7 0 0 0 14 0zM8 7v1M16 7v1"/>'], crown: ["a win", '<path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/>'] };
+    var beat = function (b) {
+      var m = MOOD[b[1]];
+      return '<li><span class="fs' + (b[0].length > 1 ? " two" : "") + '" aria-hidden="true">' + b[0].map(face).join("") + (m ? '<svg class="md m-' + b[1] + '" viewBox="0 0 24 24">' + m[1] + "</svg>" : "") + "</span><p>" + (b[0].length ? '<span class="sr">' + esc(b[0].join(" and ")) + (m ? ", " + m[0] : "") + ". </span>" : "") + esc(b[2]) + "</p></li>";
+    };
+    /* an episode with no beats of its own gets them from its story: a sentence or two each, and whoever they name */
+    var auto = function (s) {
+      var out = [""];
+      s.split(/(?<=[.?!]"?) (?=["A-Z])/).forEach(function (x) { if (out[out.length - 1].length > 75) out.push(""); out[out.length - 1] += (out[out.length - 1] ? " " : "") + x; });
+      return out.map(function (x) {
+        var who = D.n.map(function (p) { return [p[0], x.search(new RegExp("(^|[^A-Za-z'])" + p[2].replace(/[.]/g, "\\.") + "(?![A-Za-z])"))]; }).filter(function (p) { return p[1] >= 0; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, 2).map(function (p) { return p[0]; });
+        return [who, "", x];
+      });
+    };
+    /* the one small graphic an episode can have */
+    var dots = function (n, on) { var h = ""; for (var i = 0; i < n; i++) h += "<i" + (i < on ? ' class="o"' : "") + "></i>"; return h; };
+    var ART = {
+      chat: function (a) { return "<h4>" + esc(a.title) + "</h4>" + a.lines.map(function (l, i) { return '<p class="bb' + (l[0] !== a.lines[0][0] ? " me" : "") + '" style="' + hue(l[0]) + '"><b>' + esc(l[0]) + "</b> <span>" + esc(l[1]) + "</span></p>"; }).join("") + "<p>" + link(a.url, a.by) + "</p>"; },
+      quote: function (a) { return "<blockquote>" + esc(a.text) + "</blockquote><p>" + face(a.who) + "<b>" + esc(a.who) + "</b>" + link(a.url, a.by) + "</p>"; },
+      price: function (a) { return '<p class="tg">' + esc(a.big) + "</p><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
+      trip: function (a) { return '<svg viewBox="0 0 320 92" aria-hidden="true"><path class="ln" d="M26 72Q160 -26 294 72"/><circle cx="26" cy="72" r="6"/><circle cx="294" cy="72" r="6"/><path d="M160 12l-3 9-17 8v4l17-3-1 8-5 4v3l9-2 9 2v-3l-5-4-1-8 17 3v-4l-17-8z" transform="rotate(90 160 28)"/></svg><p class="en"><b>' + esc(a.home) + "</b><b>" + esc(a.to.split(",")[0]) + '</b></p><p class="mi">' + a.miles.toLocaleString("en-US") + " miles</p><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
+      count: function (a) { return "<h4>" + esc(a.title) + '</h4><div class="ds' + (a.n > 40 ? " sm" : "") + '" aria-hidden="true">' + dots(a.n, a.on) + "</div><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; },
+      temp: function (a) { return "<h4>" + esc(a.title) + '</h4><div class="th" aria-hidden="true"><i style="width:' + (a.f - 32) / .72 + '%"></i><b style="left:' + (a.f - 32) / .72 + '%">' + a.f + "°F</b></div><div class=\"ts\" aria-hidden=\"true\"><span>Freezing</span><span>A hot tub</span></div><p>" + esc(a.text) + link(a.url, a.by) + "</p>"; }
+    };
     function fill() {
       rows.forEach(function (li, i) {
-        var e = D.e[i]; if (!e) return; var x = li.querySelector(".x"), name = label(li), h = '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
-        if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
-        if (e[8]) h += '<a class="txt" href="' + esc(e[8][0]) + '" aria-label="' + esc(e[8][1]) + " recap of " + esc(name) + '">Recap ↗</a>';
+        var e = D.e[i]; if (!e) return; var x = li.querySelector(".x"), name = label(li), h = "", own = e[19].length, bs = own ? e[19] : e[13] ? auto(e[13]) : [];
+        var lead = bs.map(function (b) { return b[0][0]; }).filter(Boolean)[0];
+        if (lead) li.style.cssText = hue(lead);
+        if (own) li.classList.add("bt");
+        x.innerHTML = e[11] ? '<p class="hk">' + esc(e[11]) + "</p>" : "";
+        x.insertAdjacentHTML("beforeend", (bs.length ? '<ol class="bs">' + bs.map(beat).join("") + "</ol>" : "") + (e[20] ? '<div class="ar ar-' + e[20].kind + '"' + (e[20].who ? ' style="' + hue(e[20].who) + '"' : "") + ">" + ART[e[20].kind](e[20]) + "</div>" : ""));
+        if (e[18]) game(x, e[18]);
+        e[17].forEach(function (w) { h += '<div class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500V7.400c0-.7.5-1.100 1-1.500a2 2 0 1 0-3-1.800M12 8.500 2.800 15.600c-1 .8-.5 2.400.8 2.400h16.800c1.300 0 1.800-1.600.8-2.400z"/></svg><h4>' + esc(w[4]) + "</h4><p>" + fact(w) + "</p></div>"; });
+        if (e[7].length && !e[20]) h += '<p class="fa"><b>Fun fact</b> ' + fact(e[7][0]) + "</p>";
+        var more = (own && e[13] ? paras(e[13]) : "") + (e[10] ? P("<b>Watch for</b> " + esc(e[10])) : "") + e[16].map(function (a) { return P("<b>" + esc(a[0]) + ".</b> " + esc(a[1])); }).join("") +
+          part("What they said afterwards", e[15].map(function (q) { return P("<b>" + esc(q[0]) + ".</b> " + esc(q[1]) + link(q[2], q[3])); }).join("")) +
+          part(e[20] ? "Fun facts" : "More fun facts", e[7].slice(e[20] ? 0 : 1).map(function (f) { return P(fact(f)); }).join("")) +
+          (e[14].length ? part("Cast blogs from the time", P(e[14].map(function (b) { return '<a href="' + esc(b[1]) + '">' + esc(b[0]) + " ↗</a>"; }).join(", "))) : "") + (e[9] ? P("<b>Also in it:</b> " + esc(e[9])) : "");
+        if (more) h += '<details class="rwtg rwdr"><summary>' + (own ? "The whole story" : "More from this episode") + CV + "</summary>" + more + "</details>";
         var k = [e[2] != null ? e[2] + "M viewers" + (e[6] ? ", " + esc(e[6]) : "") : ""].filter(Boolean);
         if (e[3]) k.push('WWHL that night: <a href="' + esc(e[4]) + '">' + esc(e[3]) + "</a>");
+        h += '<p class="acts"><a class="pk pko" href="' + esc(e[0]) + '" data-track="peacock" aria-label="Watch ' + esc(name) + ' on Peacock">Peacock ↗</a>';
+        if (e[8]) h += '<a class="txt" href="' + esc(e[8][0]) + '" aria-label="' + esc(e[8][1]) + " recap of " + esc(name) + '">Recap ↗</a>';
+        if (e[1]) h += '<a class="txt" href="' + esc(e[1]) + '" aria-label="After-show podcast for ' + esc(name) + '">Podcast ↗</a>';
         h += "</p>" + (k.length ? '<p class="k">' + k.join(" · ") + "</p>" : "");
-        var more = (e[11] ? gi("h", "The setup", esc(e[11])) : "") + (e[7].length ? gi("f", "Fun fact", fact(e[7][0])) : "") +
-          (e[10] ? gi("w", "Watch for", esc(e[10])) : "") +
-          (e[15].length > 1 ? "" : said(e[15])) +
-          (e[14].length ? gi("n", "Cast blogs from the time", e[14].map(function (b) { return '<a href="' + esc(b[1]) + '">' + esc(b[0]) + " ↗</a>"; }).join(", ")) : "") + (e[9] ? gi("p", "Also in it", esc(e[9])) : "") +
-          fold("The drama, in full", (e[13] ? "<p>" + esc(e[13]) + "</p>" : "") + e[16].map(function (a) { return gi("p", esc(a[0]), esc(a[1])); }).join("")) +
-          fold("What they wore", e[17].map(function (f) { return "<p>" + fact(f) + "</p>"; }).join("")) +
-          fold("What they said afterwards", e[15].length > 1 ? said(e[15]) : "") +
-          fold("More fun facts", e[7].slice(1).map(function (f) { return gi("f", "Fun fact", fact(f)); }).join(""));
-        if (more || e[12]) h += '<div class="rwx">' + more + (e[12] ? '<div class="gx gx-q" id="q' + i + '"></div>' : "") + "</div>";
-        x.innerHTML = h;
+        x.insertAdjacentHTML("beforeend", h);
       });
-      paint();
+      quiz(); paint();
+    }
+    /* the strip of numbers stays in view and follows you down the page */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        var a = jump[rows.indexOf(x.target)], s = $("jump");
+        jump.forEach(function (j) { if (j === a) j.setAttribute("aria-current", "true"); else j.removeAttribute("aria-current"); });
+        s.scrollLeft = a.offsetLeft - s.clientWidth / 2 + 22;
+      }); }, { rootMargin: "-30% 0px -65% 0px" });
+      rows.forEach(function (li) { io.observe(li); });
     }
     function go() {   // an address that names an episode (#e-s02e07, from the hub, the dictionary or the tour)
       var el = location.hash && d.getElementById(location.hash.slice(1));

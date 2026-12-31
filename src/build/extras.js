@@ -13,7 +13,7 @@
    Every page carries the share tags and the site's script, which loads the analytics on the live hostname (checks
    N06, N07). A Peacock link reports the event "peacock" and a source link "source", two of the site's 19 (N08). */
 const fs = require("fs"), path = require("path");
-const page = require("./page.js"), assets = require("./assets.js"), pages = require("./pages.js"), looks = require("./looks.js");
+const page = require("./page.js"), assets = require("./assets.js"), pages = require("./pages.js"), looks = require("./looks.js"), shows = require("./shows.js");
 const W = require("../render/watch.js");   // the planner's words: the same code the Watch guide's script runs
 
 const DIR = path.join(__dirname, "..", "pages", "extras");
@@ -46,7 +46,7 @@ const header = cur => page.header({ area: "extras", at: NAV[cur] });
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
 function head(build, p) {
   const more = `<link rel="stylesheet" href="/assets/extras.css?v=${build}">\n${p.more || ""}`;
-  return pages.head({ build, slug: p.slug, title: p.title, og: p.title, desc: p.desc, ogdesc: p.desc }).replace("</head>", more + "</head>");
+  return pages.head({ build, slug: p.slug, title: p.title, og: p.title, desc: p.desc, ogdesc: p.desc, topl: p.topl, topd: p.topd }).replace("</head>", more + "</head>");
 }
 const shell = (build, cur, p) => ({ head: head(build, p), header: header(cur), footer: page.footer({ at: `/${p.slug}` }) });
 
@@ -312,8 +312,15 @@ function confessional(o) {
    and no more, which keeps each page well inside its 12,000 bytes. */
 const tx = x => String(x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const SE = e => `S${e.s} E${e.e}`;
-const rwShell = (o, R, slug, title, desc) => Object.assign(shell(o.build, "rewatch", { slug, title, desc }), { build: o.build, key: R.key, city: tx(R.city), show: tx(R.show), years: R.years, base: R.base,
-  lit: cv(R.key) + `;--mesh1:${col(R.key)[0]};--mesh2:${col(R.key)[1]}` });
+/* A guide's top is a show page's top (DESIGN 4.7): the band in the show's colour with its icon, and the same tinted bar. */
+const RWI = { rhod: "star", rhom: "palm", rhoc: "umbrella", rhodubai: "crown", rhugt: "glass", rhodc: "star" };
+const rwIcon = k => looks.look(k).icon || RWI[k] || "crown";
+const RWB = [22, 20];   // how much of the show's colour its top wears, light and dark, unless looks.json says
+/* Every Housewife has a colour of her own, the same on every page of a guide (rewatch_people in extras.py). */
+const hueOf = (R, n) => `--h:var(--h${n in R.hue ? R.hue[n] : "x"})`;
+const av = (R, n) => `<i class="av" style="${hueOf(R, n)}" aria-hidden="true">${tx(n[0])}</i>`;
+const rwShell = (o, R, slug, title, desc) => Object.assign(shell(o.build, "rewatch", Object.assign({ slug, title, desc }, shows.tops(col(R.key), looks.look(R.key).band || RWB))), { band: shows.band(rwIcon(R.key)).replace('class="band"', 'class="hb"'), build: o.build, key: R.key, city: tx(R.city), show: tx(R.show), years: R.years, base: R.base,
+  lit: cv(R.key) + `;--bl:${(looks.look(R.key).band || RWB)[0]}%;--bk:${(looks.look(R.key).band || RWB)[1]}%;--mesh1:${col(R.key)[0]};--mesh2:${col(R.key)[1]}` });
 const rwTile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 const rwFix = (R, s) => {   // episodes that share one correction share one sentence
   const by = new Map();
@@ -348,28 +355,56 @@ function rewatch(o, R) {
 }
 /* What to know before a season, and before its reunion (Brent, Dec 30, 2026): written into the page. The script hides
    either one behind the spoiler shield until what it gives away has been watched (.rwbf, src/ui/rewatch.js). */
-const bfItem = (f, w) => `<p>${w && w.name ? `<strong>${tx(w.name)}</strong> ${tx(w.text)}` : tx(f.text)} <a href="${esc(f.url)}">${tx(f.by)} ↗</a>${f.tag ? ` <span class="tag">${tx(f.tag)}</span>` : ""}</p>`;
-const bfBlock = (g, lead, html) => html ? `<div class="gx"><svg aria-hidden="true"><use href="#gi-${g}"/></svg><div><b>${lead}</b>${html}</div></div>` : "";
+const src = (u, by) => `<a class="src" href="${esc(u)}">${tx(by)} ↗</a>`;
+const bfItem = f => `<p>${tx(f.text)} ${src(f.url, f.by)}${f.tag ? ` <span class="tag">${tx(f.tag)}</span>` : ""}</p>`;
+const bfBlock = (lead, html) => html ? `<div><h3>${lead}</h3>${html}</div>` : "";
 const bfP = t => t ? `<p>${tx(t)}</p>` : "";
-const bfAll = xs => (xs || []).map(x => bfItem(x)).join("");
-function rwBefore(S, prev) {
-  const B = S.before;
-  if (!B) return "";
-  return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `What to know going into Season ${S.season}. It gives away Season ${prev.season}, never this one.` : "What to know going in. Nothing here gives the season away."}</p>\n` +
-    `<div class="card rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl">` +
-    bfBlock("w", prev ? "Where we left off" : "How it began", bfP(B.left)) + bfBlock("b", "Where everyone is as it starts", (B.who || []).map(w => bfItem(Object.assign({}, w, { text: "" }), w)).join("")) + bfBlock("p", "While the cameras were off", bfAll(B.between)) + bfBlock("s", "Meanwhile at Bravo", bfAll(B.then)) + `</div>` +
-    bfBlock("h", "Keep an eye on", bfP(B.watch)) +
-    (B.after && B.after.length ? `<details class="rwtg rwdr"><summary>Spoilers: the real story behind it${CHEV}</summary>${bfAll(B.after)}</details>` : "") + `</div></div></section>\n`;
+const bfAll = xs => (xs || []).map(bfItem).join("");
+const andPair = p => p.join(" and ");
+/* Who is close and who isn't as a season begins, drawn at build: two rows, friends next to each other, names outside the lines.
+   A solid line is close and a dashed one is a feud, and the label says it in words. */
+function rwSides(R, w) {
+  const near = {}, order = [], all = w.close.concat(w.feud);
+  for (const [a, b] of w.close) { (near[a] = near[a] || []).push(b); (near[b] = near[b] || []).push(a); }
+  const walk = n => { if (order.includes(n)) return; order.push(n); (near[n] || []).forEach(walk); };
+  Object.keys(near).sort((a, b) => near[a].length - near[b].length).forEach(walk); all.flat().forEach(walk);
+  const up = Math.ceil(order.length / 2), at = {}, row = {}, H = 226, Y = [56, 170];
+  order.forEach((n, i) => { const top = i < up, k = top ? i : order.length - 1 - i, m = top ? up : order.length - up; at[n] = [Math.round(360 * (k + .5) / m), Y[+!top]]; row[n] = [+!top, k]; });
+  const line = c => ([a, b]) => { const A = at[a], B = at[b], far = row[a][0] === row[b][0] && Math.abs(row[a][1] - row[b][1]) > 1; return `<path${c} d="M${A}${far ? `Q${(A[0] + B[0]) / 2} ${row[a][0] ? 84 : 142} ${B}` : "L" + B}"/>`; };
+  return `<svg class="rwsd" viewBox="0 0 360 ${H}" role="img" aria-label="${esc(`Close: ${w.close.map(andPair).join(", ") || "nobody"}. Feuding: ${w.feud.map(andPair).join(", ") || "nobody"}.`)}">${w.feud.map(line(' class="f"')).join("")}${w.close.map(line("")).join("")}` +
+    order.map(n => `<circle style="${hueOf(R, n)}" cx="${at[n][0]}" cy="${at[n][1]}" r="24"/><text class="i" x="${at[n][0]}" y="${at[n][1] + 7}">${tx(n[0])}</text><text x="${at[n][0]}" y="${row[n][0] ? 216 : 20}">${tx(n)}</text>`).join("") + `</svg><p class="rwkey"><span><i></i>Close</span><span><i class="fd"></i>Feuding</span></p>`;
 }
-function rwReunion(S) {
+/* One tile per Housewife: where she is as it starts, and her tagline. */
+function rwCastTiles(R, S) {
+  const who = (S.before || {}).who || [], T = S.taglines || [], names = S.cast.length ? S.cast : T.map(t => t[0]);
+  const tiles = names.map(n => {
+    const w = who.find(x => n === x.name || n.startsWith(x.name + " ")), t = T.find(x => x[0] === n || x[0].startsWith(n + " ") || n.startsWith(x[0] + " "));
+    const s = R.short[n] || n;
+    return w || t ? `<li class="card${t && t[2] ? " wd" : ""}" style="${hueOf(R, s)}"><p class="nm">${av(R, s)}${tx(w ? w.name : n)}</p>${w ? `${w.hook ? `<h4>${tx(w.hook)}</h4>` : ""}<p>${tx(w.text)} ${src(w.url, w.by)}${w.tag ? ` <span class="tag">${tx(w.tag)}</span>` : ""}</p>` : ""}` +
+      (t ? `<q>${tx(t[1])}</q>${t[2] ? `<p class="ck"><b>She said it. We checked.</b> ${tx(t[2])} ${src(t[3], t[4])}</p>` : ""}` : "") + "</li>" : "";
+  }).join("");
+  return tiles && `<ul class="rwct${who.some(w => w.hook) || !who.length ? "" : " one"}">${tiles}</ul>`;
+}
+function rwBefore(R, S, prev) {
+  const B = S.before, tiles = rwCastTiles(R, S);
+  if (!B && !tiles) return "";
+  const b = B || {}, when = (b.between || []).concat(b.then || []), g = S.gap || {};
+  const gap = !when.length ? "" : `<div class="card rwtm"><h3>${prev ? "While you were away" : "How it began"}</h3><ol>` + (g.from ? `<li class="z"><b>${esc(g.from)}</b><p>Season ${prev.season} ends.</p></li>` : "") +
+    when.map(x => `<li>${x.at ? `<b>${tx(x.at)}</b>` : ""}${bfItem(x)}</li>`).join("") + (g.to ? `<li class="z"><b>${esc(g.to)}</b><p>Season ${S.season} begins.</p></li>` : "") + "</ol></div>";
+  return `<section class="band" aria-labelledby="h-bf"><div class="wrap"><h2 class="sec" id="h-bf">Before you watch</h2>\n<p class="sub">${prev ? `It gives away Season ${prev.season}, and nothing from this one.` : "Nothing here gives the season away."}</p>\n` +
+    `<div class="rwbf"${prev ? ` data-p="${prev.season}" data-n="${prev.episodes}"` : ""}><div class="bl"><div class="rwtwo">` + (B ? `<div class="card rwsi"><h3>${S.web ? "Whose side is everyone on?" : prev ? "Where we left off" : "How it starts"}</h3>${bfP(b.left)}${S.web ? rwSides(R, S.web) : ""}${b.watch ? `<p class="eye"><b>Keep an eye on</b> ${tx(b.watch)}</p>` : ""}</div>` : "") + gap + `</div>${tiles}</div>` +
+    (b.after && b.after.length ? `<details class="card rwtg rwdr"><summary>Spoilers: what happened next in real life${CHEV}</summary>${bfAll(b.after)}</details>` : "") + `</div></div></section>\n`;
+}
+/* Who sat on which side of Andy. The order within a side isn't claimed, so the words say sides only. */
+const rwSeats = (R, x) => `<div class="rwse"><p class="k">Who sat with whom</p><div aria-hidden="true">${x.sides.map(s => `<ul>${s.map(n => `<li>${av(R, n)}${tx(n)}</li>`).join("")}</ul>`).join('<b class="an">Andy</b>')}</div><p class="sr">On one side of Andy: ${tx(andList(x.sides[0]))}. On the other: ${tx(andList(x.sides[1]))}.</p><p>${src(x.url, x.by)}</p></div>`;
+function rwReunion(R, S) {
   const B = S.reunion, T = B && B.taped;
   if (!B) return "";
-  return `<div class="rwbf rwrn"><h3>Before the reunion</h3><div class="bl">` +
-    bfBlock("b", "When they filmed it", T ? bfItem(T) + (S.taped_seen ? `<p class="k">${tx(S.taped_seen)}</p>` : "") : "") + bfBlock("p", "Since the cameras stopped", bfAll(B.since)) + bfBlock("s", "Walking in", bfP(B.walk)) + `</div>` + bfBlock("h", "Keep an eye on", bfP(B.look)) + `</div>`;
+  return `<div class="card rwbf rwrn"><h2>Before the reunion</h2>${B.seats ? rwSeats(R, B.seats) : ""}<div class="bl">` + bfBlock("Walking in", bfP(B.walk)) + bfBlock("Since the cameras stopped", bfAll(B.since)) +
+    bfBlock("When they filmed it", T ? bfItem(T) + (S.taped_seen ? `<p class="k">${tx(S.taped_seen)}</p>` : "") : "") + bfBlock("Keep an eye on", bfP(B.look)) + `</div></div>`;
 }
 /* The season in charts (Brent, Dec 30, 2026: "since we can't have PHOTOS, why not something to help explain the show"):
    drawn at build, one colour, sizes in the style attribute. Heights and labels carry it, never colour alone. */
-const LV = ["quiet", "tense", "an argument", "a blow-up"];
 const usd = n => "$" + (n >= 1e6 ? n / 1e6 + " million" : n.toLocaleString("en-US"));
 /* Where they went: home and the season's trips on a piece of the globe, with the coastlines of extras/data/world.json
    simplified until the whole drawing is about 1 KB. Distances are great circles, worked out here. */
@@ -383,11 +418,11 @@ const thin = (p, d) => {   // Douglas-Peucker: drop what a small drawing can't s
   return far <= d ? [a, b] : thin(p.slice(0, at + 1), d).slice(0, -1).concat(thin(p.slice(at), d));
 };
 function rwMap(S) {
-  const [home, ...go] = S.map, W = 360, H = 190, all = S.map.map(p => vec3(p.lng, p.lat));
+  const [home, ...go] = S.map, W = 360, H = 200, all = S.map.map(p => vec3(p.lng, p.lat));
   let c = all.reduce((a, v) => a.map((x, i) => x + v[i]), [0, 0, 0]); const n = Math.hypot(...c); c = c.map(x => x / n);
   const lng = Math.atan2(c[1], c[0]), sl = Math.sin(lng), cl = Math.cos(lng), sp = c[2], cp = Math.sqrt(1 - sp * sp), M = [[-sl, cl, 0], [-sp * cl, -sp * sl, cp]];
   const flat = v => [dot3(v, M[0]), dot3(v, M[1])], P = all.map(flat), xs = P.map(p => p[0]), ys = P.map(p => p[1]);
-  const k = Math.min((W - 130) / Math.max(Math.max(...xs) - Math.min(...xs), .12), (H - 70) / Math.max(Math.max(...ys) - Math.min(...ys), .06)), ox = W / 2 - k * (Math.max(...xs) + Math.min(...xs)) / 2 - 12, oy = H / 2 + 14 + k * (Math.max(...ys) + Math.min(...ys)) / 2;
+  const k = Math.min((W - 130) / Math.max(Math.max(...xs) - Math.min(...xs), .12), (H - 70) / Math.max(Math.max(...ys) - Math.min(...ys), .06)), ox = W / 2 - k * (Math.max(...xs) + Math.min(...xs)) / 2 - 12, oy = H / 2 + 8 + k * (Math.max(...ys) + Math.min(...ys)) / 2;
   const at = v => { const p = flat(v); return [ox + k * p[0], oy - k * p[1]]; }, r = Math.round;
   let land = "";
   for (const f of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "extras", "data", "world.json"), "utf8")).features)
@@ -403,36 +438,35 @@ function rwMap(S) {
     const e = at(vec3(p.lng, p.lat)).map(r), up = [r((h[0] + e[0]) / 2), r((h[1] + e[1]) / 2 - Math.max(14, Math.abs(e[0] - h[0]) / 4))];
     return `<path class="t" d="M${h}Q${up} ${e}"/><circle cx="${e[0]}" cy="${e[1]}" r="4"/><text x="${e[0]}" y="${e[1] - 9}">${tx(p.name.split(",")[0])}</text>`;
   }).join("");
-  return `<div><h3>Where they went</h3><svg class="rwmp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`A map from ${home.name} to ${go.map(p => p.name).join(" and ")}`)}"><path class="l" d="${land}"/>${pins}<circle cx="${h[0]}" cy="${h[1]}" r="4"/><text x="${h[0]}" y="${h[1] + 18}">${tx(home.name)}</text></svg>` +
-    `<ul>${go.map(p => `<li><b>${tx(p.name)}</b><small>${tx(p.label)}. About ${miles(p).toLocaleString("en-US")} miles from ${tx(home.name)}, as the crow flies.</small></li>`).join("")}</ul></div>`;
+  return `<h3>Where they went</h3><svg class="rwmp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`A map from ${home.name} to ${go.map(p => p.name).join(" and ")}`)}"><path class="l" d="${land}"/>${pins}<circle cx="${h[0]}" cy="${h[1]}" r="4"/><text x="${h[0]}" y="${h[1] + 18}">${tx(home.name)}</text></svg>` +
+    `<ul>${go.map(p => `<li><b>${tx(p.name)}</b><small>${tx(p.label)}. About ${miles(p).toLocaleString("en-US")} miles from ${tx(home.name)}, as the crow flies.</small></li>`).join("")}</ul>`;
 }
-function rwCharts(S) {
-  if (!S.arcs) return "";
-  const M = S.mine, ep = e => (e.reunion ? "the reunion, E" : "E") + e.e, axis = `<div class="rwcx" aria-hidden="true">${M.map(e => `<i>${e.e}</i>`).join("")}</div>`;
-  const cols = (v, h, t) => `<div class="rwcb" role="img" aria-label="${esc(t)}">${v.map((x, i) => `<i title="${esc(`E${M[i].e}: ${h(x)[1]}`)}" style="height:${h(x)[0]}%"></i>`).join("")}</div>`;
-  const arcs = S.arcs.map(a => {
-    const at = l => a.v.map((x, i) => x === l ? ep(M[i]) : 0).filter(Boolean).join(", ");
-    return `<li><b>${tx(a.who)}</b><small>${tx(a.text)}</small>${cols(a.v, x => [[6, 34, 67, 100][x], LV[x]], `${a.who}. Blow-ups: ${at(3) || "none"}. Arguments: ${at(2) || "none"}. Tense: ${at(1) || "none"}.`)}${axis}</li>`;
-  }).join("");
-  const top = Math.max(...S.views, 0), hi = M[S.views.indexOf(top)], lo = Math.min(...S.views), li = M[S.views.indexOf(lo)];
+/* The season's feuds, each told in its own moments: solid until it turned, dashed after (DESIGN 4.8). */
+const rwFeud = (R, S, f) => `<li class="card" style="${hueOf(R, f.who[0])};--k:var(--h${R.hue[f.who[1]]})"><p class="vs">${f.who.map(n => av(R, n)).join('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h5l-1 9 9-12h-6z"/></svg>')}<b>${tx(andList(f.who))}</b></p><h3>${tx(f.title)}</h3><ol>${f.beats.map(b => `<li${b.e === f.turn ? ' class="t"' : b.e > f.turn ? ' class="a"' : ""}><a href="#e-${(S.mine.find(m => m.e === b.e) || {}).code}">E${b.e}</a><p>${b.e === f.turn ? "<b>The turning point.</b> " : ""}${tx(b.text)}</p></li>`).join("")}</ol><p class="en">${tx(f.end)}</p></li>`;
+function rwCharts(R, S) {
+  if (!S.feuds) return "";
+  const M = S.mine, ep = e => (e.reunion ? "the reunion, E" : "E") + e.e, top = Math.max(...S.views, 0), hi = M[S.views.indexOf(top)], lo = Math.min(...S.views), li = M[S.views.indexOf(lo)];
   const money = S.money && S.money.slice().sort((a, b) => a.usd - b.usd), lg = n => Math.log10(n) - 2, far = money && lg(money[money.length - 1].usd);
-  return `<section class="band" aria-labelledby="h-ch"><div class="wrap"><h2 class="sec" id="h-ch">The season in charts</h2>\n<p class="sub">They give the season away, so they're best at the end.</p>\n<div class="card rwbf rwch"><div class="bl">` + (S.map ? rwMap(S) : "") +
-    `<div><h3>Who fell out with whom</h3><p class="k">One bar per episode. Short is tense, middling is an argument, and tall is a blow-up. It's our own reading of the episodes.</p><ul class="rwca">${arcs}</ul></div>` +
-    (money ? `<div><h3>The season in dollars</h3><p class="k">The bars can't be to scale, from ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}. Each step of the same length is ten times the money.</p><ul class="rwcm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") +
-    (S.views.length ? `<div><h3>Who was watching</h3><p class="k">Viewers on the night, in millions. The most was ${top}M for ${ep(hi)}, and the fewest ${lo}M for ${ep(li)}.</p>${cols(S.views, x => [Math.round(x / top * 100), x + "M"], "Viewers per episode, in millions: " + S.views.map((x, i) => `E${M[i].e} ${x}`).join(", ") + ".")}${axis}</div>` : "") + `</div></div></div></section>\n`;
+  return `<section class="band" aria-labelledby="h-fd"><div class="wrap"><h2 class="sec" id="h-fd">How it all fell apart</h2>\n<p class="sub">The season's feuds, from the first dig to the last word. Spoilers from here down.</p>\n<div class="rwbf rwch"><div class="bl"><ul class="rwra">${S.feuds.map(f => rwFeud(R, S, f)).join("")}</ul>` +
+    `<h2 class="sec" id="h-ch">The season in numbers</h2><div class="rwtwo">` + (S.map ? `<div class="card">${rwMap(S)}</div>` : "") +
+    (S.views.length ? `<div class="card"><h3>Who was watching</h3><p>${top}M people watched ${ep(hi)}, the most all season. ${ep(li)[0].toUpperCase() + ep(li).slice(1)} had the fewest, ${lo}M.</p><div class="rwcb" role="img" aria-label="${esc("Viewers per episode, in millions: " + S.views.map((x, i) => `E${M[i].e} ${x}`).join(", ") + ".")}">${S.views.map((x, i) => `<i${x === top || x === lo ? ' class="h"' : ""} title="E${M[i].e}: ${x}M" style="height:${Math.round(x / top * 100)}%"></i>`).join("")}</div><div class="rwcx" aria-hidden="true">${M.map(e => `<i>${e.e}</i>`).join("")}</div></div>` : "") +
+    (money ? `<div class="card wd"><h3>What it all cost</h3><p>From ${usd(money[0].usd)} to ${usd(money[money.length - 1].usd)}, so the bars can't be to scale. Each step of the same length is ten times the money.</p><ul class="rwcm">${money.map(m => `<li><b>${usd(m.usd)}</b> <span>${tx(m.text)} <a href="${esc(m.url)}">E${m.ep} ↗</a></span><i aria-hidden="true" style="width:${Math.round(lg(m.usd) / far * 100)}%"></i></li>`).join("")}</ul></div>` : "") + `</div></div></div></div></section>\n`;
 }
 function rewatchSeason(o, R, S, i) {
   const mine = R.episodes.filter(e => e.s === S.season);
   /* a row's tick is a plain button here; the script gives it its state and its name ("S1 E4 watched") and its links (.x) */
-  const row = e => `<li id="e-${e.code}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
-    `<div class="w"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : e.key ? ' <span class="tag key">Key</span>' : e.auto ? ' <span class="tag key">New</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small>` +
+  const row = e => `<li class="card" id="e-${e.code}"><button class="tk">${e.reunion ? "R" + e.e : e.e}</button>` +
+    `<div class="w"><div class="hd"><b>${tx(e.title)}</b>${e.reunion ? ' <span class="tag">Reunion</span>' : ""}${e.iconic ? ' <span class="star">Iconic</span>' : e.key ? ' <span class="tag key">Key</span>' : e.auto ? ' <span class="tag key">New</span>' : ""}<small>${SE(e)} · ${esc(e.aired_fmt)}${e.places.length ? " · " + tx(e.places.join(", ")) : ""}</small></div>` +
     `<p>${e.note ? tx(e.note) : "Just aired. Our note is on its way."}</p>${e.iconic ? `<p class="iw">${tx(e.iconic)}</p>` : ""}</div></li>`;
   const prev = R.seasons[i - 1], next = R.seasons[i + 1];
   const nav = (prev ? `<a class="btn" href="${prev.href}">← Season ${prev.season}</a>` : "") + (next ? `<a class="btn p" href="${next.href}">Season ${next.season} →</a>` : `<a class="btn p" href="${R.base}party/">Done? The reunion ballot →</a>`);
   return page.fill(tpl("rewatch-season.html"), Object.assign(rwShell(o, R, `${R.base.slice(1)}season-${S.season}/`, `${R.abbr} Season ${S.season} Rewatch: Every Episode (${S.year})`,
     `Every episode of ${R.show} Season ${S.season} (${S.aired}): what happens, trivia, the WWHL guests that night, viewers and a Peacock link, with a spoiler shield.`), {
-    s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), cast: tx(S.cast.join(", ") || "to come"), friends: S.friends.length ? ". Friends: " + tx(S.friends.join(", ")) : "",
-    trips: (S.trips ? `<p class="k">Trips: ${tx(S.trips)}</p>` : "") + (S.filmed ? `<p class="k">Filmed: ${tx(S.filmed)}</p>` : "") + (S.airing ? `<p class="k">Airing now: each new episode joins this page the morning after it airs.</p>` : "") + (S.taglines ? `<details class="rwtg"><summary>The Season ${S.season} taglines${CHEV}</summary><ul>${S.taglines.map(t => `<li><q>${tx(t[1])}</q> <small>${tx(t[0])}</small>${t[2] ? `<p class="ck"><b>She said it. We checked.</b> ${tx(t[2])} <a href="${esc(t[3])}">${tx(t[4])}</a></p>` : ""}</li>`).join("")}</ul></details>` : "") + (S.looks && S.looks.length ? `<details class="rwtg"><summary>What they wore in Season ${S.season}${CHEV}</summary><ul>${S.looks.map(l => `<li><b>Episode ${l.e}</b>${bfAll(l.items)}</li>`).join("")}</ul></details>` : "") + (S.arcs ? `<p class="acts"><a class="txt" href="#h-ch">The season in charts ↓</a></p>` : ""), charts: rwCharts(S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(S)}<ol class="rwl">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(S)}<ol class="rwl">` : ""), before: rwBefore(S, prev), fix: rwFix(R, S.season), nav,
+    s: S.season, air: S.airing ? " data-air" : "", aired: tx(S.aired), count: S.episodes, hours: Math.round(S.hours), eyebrow: tx(R.show),
+    facts: [S.trips ? `<b>Trips</b> ${tx(S.trips.replace(/\.$/, ""))}` : "", S.airing ? "<b>Airing now.</b> Each new episode joins this page the morning after it airs." : ""].filter(Boolean).map(x => `<p>${x}</p>`).join(""),
+    faces: S.cast.length ? `<ul class="rwfc" aria-label="The cast">${S.cast.map(n => `<li>${av(R, R.short[n])}${tx(R.short[n])}</li>`).join("")}</ul>` : "",
+    jump: (rwBefore(R, S, prev) ? '<a class="chip" href="#h-bf">Before you watch</a>' : "") + '<a class="chip" href="#h-eps">Episodes</a>' + (S.feuds ? '<a class="chip" href="#h-fd">The feuds</a><a class="chip" href="#h-ch">In numbers</a>' : ""),
+    filmed: S.filmed ? ` When it was filmed: ${tx(S.filmed)}` : "", charts: rwCharts(R, S), rows: mine.map(e => (e.reunion && e === mine.find(x => x.reunion) && S.reunion ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : "") + row(e)).join("") + (S.reunion && !mine.some(e => e.reunion) ? `</ol>${rwReunion(R, S)}<ol class="rwl rwe">` : ""), before: rwBefore(R, S, prev), fix: rwFix(R, S.season), nav,
     peacock: esc(S.peacock || R.peacock), tvmaze: esc(R.tvmaze), wiki: esc(R.wiki), checked: esc(R.checked_fmt),
   }));
 }

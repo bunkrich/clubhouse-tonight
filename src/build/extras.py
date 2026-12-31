@@ -17,6 +17,7 @@ import datetime
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 
@@ -382,7 +383,7 @@ def _franchise(key):
 
 # The outlets a recap or a fun fact may link to, by host: the name the page gives the link. A link to any other host
 # stops the build (scripts/extras/validate.py says which), so a page never names the wrong outlet.
-OUTLETS = {"www.amlu.com": "Authentic Luxury", "www.mysanantonio.com": "San Antonio Express-News", "www.chron.com": "Houston Chronicle", "therealdeal.com": "The Real Deal", "www.sfgate.com": "SFGate", "www.tmz.com": "TMZ",
+OUTLETS = {"www.yahoo.com": "Yahoo", "news.yahoo.com": "Yahoo", "prestonhollow.advocatemag.com": "Preston Hollow Advocate", "champagneandshade.com": "Champagne and Shade", "www.jezebel.com": "Jezebel", "katytrailweekly.com": "Katy Trail Weekly", "www.amlu.com": "Authentic Luxury", "www.mysanantonio.com": "San Antonio Express-News", "www.chron.com": "Houston Chronicle", "therealdeal.com": "The Real Deal", "www.sfgate.com": "SFGate", "www.tmz.com": "TMZ",
            "www.thelist.com": "The List", "www.metacritic.com": "Metacritic", "www.imdb.com": "IMDb", "www.dmagazine.com": "D Magazine", "www.dallasobserver.com": "Dallas Observer", "www.bravotv.com": "Bravo",
            "www.dallasnews.com": "Dallas Morning News", "people.com": "People", "www.vulture.com": "Vulture",
            "www.washingtonian.com": "Washingtonian", "www.washingtonpost.com": "Washington Post", "www.thenational.ae": "The National",
@@ -433,6 +434,43 @@ def code(eid):
     return eid.split("-")[-1]   # rhod-s01e04 -> s01e04
 
 
+def _same(short, full):
+    """Does a short name in the friendship web ("Lisa V.", "Rinna", "Boz") mean this Housewife?"""
+    s, f = [x.replace(".", "").lower().split() for x in (short, full)]
+    return s == f or (len(s) == 1 and (s[0] in (f[0], f[-1]) or len(s[0]) > 2 and f[0].startswith(s[0]))) or (len(s) == 2 and len(f) > 1 and s[0] == f[0] and f[1].startswith(s[1]))
+
+
+HUES = 10   # --h0 to --h9 in src/ui/extras.css
+
+
+def rewatch_people(doc):
+    """A colour for everyone in a guide, the same one on every page of it: {short name: colour number}, and who each
+    Housewife is by her short name. Two people in one season share a colour only when the season has more than ten."""
+    seen = {}   # short name -> the seasons it is in, in the order people joined
+    for s in doc["seasons"]:
+        n = s["season"]
+        web = [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == n for p in c["close"] + c["feud"] for x in p]
+        told = [x for f in s.get("feuds", []) for x in f["who"]] + [x for e in doc["episodes"] if int(e["id"][-5:-3]) == n for b in e.get("beats", []) for x in b["who"]]
+        for full in s["cast"]:
+            short = next((x for x in web + told + list(seen) if _same(x, full)), full.split()[0])
+            seen.setdefault(short, set()).add(n)
+        for x in web + told:
+            seen.setdefault(x, set()).add(n)
+    hue = dict(doc["web"].get("hue", {}))   # a colour picked by hand (Kameron has to be pink)
+    for x, at in seen.items():
+        if x in hue:
+            continue
+        used = [sum(1 for y, h in hue.items() if h == k and seen.get(y, set()) & at) for k in range(HUES)]
+        hue[x] = min(range(HUES), key=lambda k: (used[k], sum(1 for h in hue.values() if h == k), k))
+    return hue, {full: next(x for x in seen if _same(x, full)) for s in doc["seasons"] for full in s["cast"]}
+
+
+def _miles(a, b):
+    r = math.radians
+    c = math.sin(r(a["lat"])) * math.sin(r(b["lat"])) + math.cos(r(a["lat"])) * math.cos(r(b["lat"])) * math.cos(r(a["lng"] - b["lng"]))
+    return round(math.acos(min(1, c)) * 3958.8 / 50) * 50
+
+
 def rewatch(data, key="rhod", doc=None):
     """One franchise's rewatch guide: every episode (TVmaze's title and date, with any date TVmaze has wrong put right),
     our note, its iconic flag (editorial/iconic.json, confirmed only) and its links; the seasons, the cast, the people,
@@ -464,7 +502,17 @@ def rewatch(data, key="rhod", doc=None):
                 seasons[-1][k] = {a: tagged(v) if isinstance(v, list) else tagged([v])[0] if isinstance(v, dict) else v for a, v in s[k].items()}
         byid = {x["id"]: x for x in doc["episodes"]}
         seasons[-1]["looks"] = [{"e": e["e"], "items": tagged(byid[e["id"]]["wore"])} for e in mine if byid[e["id"]].get("wore")]
-        if s.get("arcs"):   # the season in charts: viewers go in only when every episode has a number
+        i_ = doc["seasons"].index(s)
+        if s.get("before"):   # who is close and who is feuding as it begins, and the dates either side of the break
+            was = [c for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) < s["season"]]
+            seasons[-1]["web"] = s["before"].get("web") or ({"close": was[-1]["close"], "feud": was[-1]["feud"]} if was else None)
+            old = [e for e in eps if e["s"] < s["season"]]
+            seasons[-1]["gap"] = {"from": old[-1]["aired_fmt"] if old else "", "to": mine[0]["aired_fmt"]}
+            for k in ("between", "then"):   # no date of its own: the month of the story it links to
+                for x in seasons[-1]["before"].get(k, []):
+                    m = re.search(r"/(20\d\d)/(\d\d)/", x["url"])
+                    x["at"] = x.get("when") or (f"{MONTHS[int(m[2]) - 1][:3]} {m[1]}" if m else "")
+        if s.get("feuds"):   # the season in charts: viewers go in only when every episode has a number
             v = [byid[e["id"]].get("viewersM") for e in mine]
             seasons[-1]["views"] = v if all(v) else []
             home = next((p for p in doc["places"] if p.get("home")), None)
@@ -491,7 +539,8 @@ def rewatch(data, key="rhod", doc=None):
         tour = dict(tour, stops=[dict(s_, links=[ep_link(i) for i in s_["eps"]]) for s_ in tour["stops"]])
     first_with = [e for e in doc["episodes"] if e.get("viewersM") is not None]
     years = (eps[0]["aired"][:4], eps[-1]["aired"][:4])
-    return {"key": key, "abbr": fr["abbr"], "city": doc.get("city", fr["short"]), "show": fr["name"], "base": base,
+    hue, short = rewatch_people(doc)
+    return {"key": key, "hue": hue, "short": short, "abbr": fr["abbr"], "city": doc.get("city", fr["short"]), "show": fr["name"], "base": base,
             "years": years[0] if years[0] == years[1] else f"{years[0]}–{years[1]}",
             "episodes": eps, "seasons": seasons, "hours": round(len(eps) * 43 / 60, 1), "peacock": doc["peacock"], "podcast": doc.get("podcast"),
             "fixes": [dict(f, aired_fmt=med_date(f["aired"]), label=f"S{se[f['id']][0]} E{se[f['id']][1]}") for f in doc["airedFix"]], "now": doc["now"], "homes": doc.get("homes", []), "facts": doc["facts"],
@@ -533,7 +582,9 @@ def rewatch_data(key="rhod", doc=None):
     order: [peacock, podcast or "", viewers in millions or null, WWHL guests or "", WWHL link or "", place keys,
     viewer rank or "", the fun facts as [text, link, outlet, honesty tag when it has one], recap as [link, outlet] or 0, who else is in it or "",
     moment to watch for or "", the spoiler-free hook, the trivia question as [question, answers, index of the right one] or 0, the drama in full or "", the cast blogs as [who, link], and what was said afterwards
-    as [who, words, link, outlet], the other storylines as [whose, words], and what they wore in the same shape as the fun facts].
+    as [who, words, link, outlet], the other storylines as [whose, words], what they wore as [text, link, outlet, honesty tag or "", the look's name or ""],
+    the one-tap game or 0, the episode in short beats as [who, mood, words], and its small graphic or 0]. Beside them, "n":
+    [short name, colour number, the word to look for] for everyone a story in the season can name.
     Only an episode a source backs has a fact, a recap, guests or a moment; the rest stay empty."""
     doc = doc or rewatch_doc(key)
     rank = rewatch_rank(doc)
@@ -548,14 +599,24 @@ def rewatch_data(key="rhod", doc=None):
         "g": doc["globe"]}}
     tagged = lambda fs: [[f["text"], f["url"], f["by"]] + ([TAGS[f["tag"]]] if f.get("tag") else []) for f in fs]
     facts = lambda e: tagged(([e["fact"]] if "fact" in e else []) + e.get("more", []))
+    hue, short = rewatch_people(doc)
+    home = next((p for p in doc["places"] if p.get("home")), None)
+    at = {p["key"]: p for p in doc["places"]}
+    art = lambda a: dict(a, to=at[a["place"]]["name"], home=home["name"], miles=_miles(home, at[a["place"]])) if a["kind"] == "trip" else a
     for s in doc["seasons"]:
+        # who can be named in this season's stories: her short name, and her first name when nobody else here has it
+        here = list(dict.fromkeys([short[c] for c in s["cast"]] + [x for c in doc["web"]["chapters"] if int(code(c["from"])[1:3]) == s["season"] for p in c["close"] + c["feud"] for x in p]
+                                  + [x for e in E if int(e["id"][-5:-3]) == s["season"] for b in e.get("beats", []) for x in b["who"]] + [x for f in s.get("feuds", []) for x in f["who"]]))
+        firsts = [x.split()[0] for x in here]
+        names = [[x, hue[x], x.split()[0] if firsts.count(x.split()[0]) == 1 and len(x.split()[0]) > 2 else x] for x in here]
         mine = [(i, e) for i, e in enumerate(E) if int(e["id"][-5:-3]) == s["season"]]
-        out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"e": [
+        out[f"extras/data/rewatch-{key}-s{s['season']}.json"] = {"n": names, "e": [
             [e["peacock"], e.get("podcast", ""), e.get("viewersM"), e.get("wwhl", {}).get("guests", ""), e.get("wwhl", {}).get("url", ""), e["places"],
              rank[i], facts(e), [e["recap"], outlet(e["recap"])] if e.get("recap") else 0, "; ".join(e.get("with", [])), e.get("watch", ""),
              e["hook"], [e["trivia"]["q"], e["trivia"]["a"], e["trivia"]["c"]] if "trivia" in e else 0, e.get("drama", ""),
              [[b["who"], b["url"]] for b in e.get("blogs", [])], [[q["who"], q["text"], q["url"], q["by"]] for q in e.get("said", [])],
-             [[a["who"], a["text"]] for a in e.get("also", [])], tagged(e.get("wore", []))] for i, e in mine]}
+             [[a["who"], a["text"]] for a in e.get("also", [])], [(f + [""])[:4] + [w.get("name", "")] for f, w in zip(tagged(e.get("wore", [])), e.get("wore", []))],
+             e.get("game", 0), [[b["who"], b["mood"], b["text"]] for b in e.get("beats", [])], art(e["art"]) if "art" in e else 0] for i, e in mine]}
     return out
 
 
