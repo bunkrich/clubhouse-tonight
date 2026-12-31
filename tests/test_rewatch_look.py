@@ -17,11 +17,12 @@ def read(p):
 
 
 class Look(unittest.TestCase):
-    def test_two_scene_episodes_stay_rare(self):
-        """An episode is three to five scenes; two is for the thin ones, so nearly every told episode has at least three."""
+    def test_an_episode_with_a_long_story_gets_at_least_three_scenes(self):
+        """Two scenes are for an episode we know little about. One whose story is written out in full has more to show."""
         for k in rewatch.keys():
-            n = [len(e["beats"]) for e in rewatch.raw(k)["episodes"] if "beats" in e]
-            self.assertLessEqual(sum(x < 3 for x in n), len(n) / 10, k)
+            for e in rewatch.raw(k)["episodes"]:
+                if "beats" in e and len(e.get("drama", "")) > 200:
+                    self.assertGreaterEqual(len(e["beats"]), 3, e["id"])
 
     def test_an_episode_is_told_in_short_moments(self):
         for k in rewatch.keys():

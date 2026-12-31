@@ -4,7 +4,7 @@
 - **Asked:** Brent (Dec 30): "Completely audit and overhaul how these pages look. They should be interesting, beautiful, match the website, and have right spacing", then "It still needs maybe more infographic or something. It's just like a wall of text."
 - **Shipped:** every kind of guide page redrawn (DESIGN.md 4.8 has the rules). Episodes told in scenes with faces, small graphics, feuds as stories, a timeline and a card a person before each season, a trip map and a viewers chart on every season that has the facts for them.
 - **Data:** about 360 facts from more than 100 outlets joined the guides, and wrong ones found on the way were put right. New fields in `rewatch.schema.json`: `beats`, `art`, `game`, `feuds`, `reunion.seats`, `before.who[].hook`, `web.hue`. `data/extras/outlets.json` names the outlets; a story kept by the Internet Archive is named for its own outlet.
-- **Written by hand so far:** scenes for Dallas Season 3 and all of Salt Lake City and Beverly Hills. The other seasons cut their own story into lines until theirs are written.
+- **Written by hand so far:** scenes for Dallas Season 3 and all of Salt Lake City, Beverly Hills, New York and Atlanta. The other seasons cut their own story into lines until theirs are written.
 - **Held by:** `tests/test_rewatch_look.py`, `tests/test_rewatch_live.py`, `scripts/extras/validate.py`.
 
 ## 2026-12-30 · A rewatch guide for every Housewives cast

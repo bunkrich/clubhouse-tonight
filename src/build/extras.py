@@ -524,7 +524,8 @@ def rewatch(data, key="rhod", doc=None):
             for k in ("between", "then"):   # no date of its own: the month of the story it links to
                 for x in seasons[-1]["before"].get(k, []):
                     m = re.search(r"/(20\d\d)/(\d\d)/", x["url"])
-                    x["at"] = x.get("when") or (f"{MONTHS[int(m[2]) - 1][:3]} {m[1]}" if m else "")
+                    late = m and f"{m[1]}-{m[2]}" > mine[0]["aired"][:7]   # a story written once the season was on dates itself, not what it tells
+                    x["at"] = x.get("when") or (f"{MONTHS[int(m[2]) - 1][:3]} {m[1]}" if m and not late else "")
         # the season in charts, for every season (Brent, Dec 30, 2026): viewers go in only when every episode has a number
         if mine:
             v = [byid[e["id"]].get("viewersM") for e in mine]

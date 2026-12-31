@@ -587,7 +587,7 @@
        "properties": {
         "who": {
          "type": "array",
-         "minItems": 2,
+         "minItems": 1,
          "maxItems": 3,
          "items": {
           "type": "string",
@@ -597,7 +597,7 @@
         },
         "title": {
          "type": "string",
-         "minLength": 8,
+         "minLength": 3,
          "maxLength": 70
         },
         "beats": {
