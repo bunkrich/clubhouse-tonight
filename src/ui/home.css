@@ -155,6 +155,7 @@ span.dot{display:none}                                        /* the " · " betw
   .do .row>button::before{display:none}
   .do .row .tm{display:flex;gap:8px;align-items:baseline;justify-self:start;font-size:14px}
   .do .row .tm>.si{position:absolute;left:var(--rp);top:16px;width:28px;height:28px;margin:0}
+  .do .row.off .tm{justify-self:start}.do .row.off .tm small span{display:inline}   /* "Off this week" on that line too, not centred on two */
   .do .row .chev{grid-area:1/2/span 2}
   .do .what b{font-size:21px;font-weight:780}.do .what b.ln{font-size:19px}
   .do .et{font-size:15px;font-weight:650;color:var(--ink)}

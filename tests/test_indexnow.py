@@ -97,6 +97,26 @@ class Build(unittest.TestCase):
         self.assertEqual(self.run_tool({"pages": {}}, env={"CONTEXT": "deploy-preview"})["changed"], [])
         self.assertEqual(self.run_tool({"pages": {}}, env={})["changed"], [])
 
+    def test_lastmod_is_the_day_we_saw_a_page_change(self):
+        run = lambda live, day: ix.run(self.dir, "x.com", True, PROD, answers(live), day)
+        self.site({"/": page("home"), "/a/": page("old"), "/b/": page("same")}); one = run({"pages": {}}, "2026-12-01")
+        one["since"].pop("https://x.com/b/")   # a page we have never seen change
+        self.site({"/": page("home"), "/a/": page("new"), "/b/": page("same")}); two = run(one, "2026-12-05")
+        self.assertEqual(two["since"], {"https://x.com/": "2026-12-01", "https://x.com/a/": "2026-12-05"})
+        sm = (self.dir / "sitemap.xml").read_text()
+        self.assertIn("<loc>https://x.com/a/</loc><lastmod>2026-12-05</lastmod>", sm); self.assertIn("<loc>https://x.com/b/</loc></url>", sm)
+        self.site({"/": page("home")}); run(urllib.error.URLError("down"), "2026-12-06")
+        self.assertNotIn("lastmod", (self.dir / "sitemap.xml").read_text())   # can't compare: no date rather than a guess
+
+    def test_a_date_the_build_already_gave_is_kept(self):
+        """The show pages' dates come from build.py (showpages.sitemap_dates); only Extras and the utility pages, which had none, get one here."""
+        self.site({"/": page("new"), "/b/": page("new")})
+        sm = self.dir / "sitemap.xml"
+        sm.write_text(sm.read_text().replace("<loc>https://x.com/</loc>", "<loc>https://x.com/</loc><lastmod>2026-12-02</lastmod>"))
+        ix.run(self.dir, "x.com", True, PROD, answers({"pages": {}}), "2026-12-05")
+        self.assertEqual(sm.read_text().count("<lastmod>"), 2)
+        self.assertIn("<loc>https://x.com/</loc><lastmod>2026-12-02</lastmod>", sm.read_text())
+
     def test_a_broken_run_still_exits_0(self):
         r = subprocess.run(["python3", str(TOOL), str(self.dir / "nope"), "x.com"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
