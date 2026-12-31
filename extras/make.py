@@ -51,7 +51,8 @@ def build(today=None, build_id=None):
     """Return {path relative to the repo root: content} for every generated Extras file."""
     today = today or today_is()
     data = bundle.load_all()
-    out = {"extras/data/trips.json": json.dumps(bundle.trips_legacy(data), ensure_ascii=False, indent=1),
+    out = {"extras/data/trips.json": json.dumps(bundle.trips_legacy(data), ensure_ascii=False, separators=(",", ":")),
+           "extras/data/trip-notes.json": json.dumps(bundle.trip_notes(data), ensure_ascii=False, separators=(",", ":")),
            # the Watch guide's planner loads this; written exactly as main writes it, so the two files are the same bytes
            "extras/data/watch.json": json.dumps(bundle.watch(data), ensure_ascii=False, separators=(",", ":")),
            # Bravo Spots' map and cards load this (from data/extras/editorial/spots.json, with each spot's place worked out)

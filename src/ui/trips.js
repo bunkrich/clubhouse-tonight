@@ -11,8 +11,8 @@
 (function () {
   "use strict";
   var d = document, $ = function (id) { return d.getElementById(id); };
-  var NAME = { RHOBH: "Beverly Hills", RHONY: "New York", RHOA: "Atlanta", RHOSLC: "Salt Lake City", RHOP: "Potomac", RHOC: "Orange County", RHOM: "Miami", RHONJ: "New Jersey", RHOD: "Dallas", RHODubai: "Dubai", RHUGT: "Ultimate Girls Trip" };
-  var HOME = { RHOBH: [34.07, -118.4], RHONY: [40.71, -74.0], RHOA: [33.75, -84.39], RHOSLC: [40.76, -111.89], RHOP: [39.02, -77.2], RHOC: [33.64, -117.6], RHOM: [25.76, -80.19], RHONJ: [40.9, -74.2], RHOD: [32.78, -96.8], RHODubai: [25.2, 55.27] };
+  var NAME = { RHOBH: "Beverly Hills", RHONY: "New York", RHOA: "Atlanta", RHOSLC: "Salt Lake City", RHOP: "Potomac", RHOC: "Orange County", RHOM: "Miami", RHONJ: "New Jersey", RHOD: "Dallas", RHODubai: "Dubai", RHUGT: "Ultimate Girls Trip", RHODC: "Washington, DC", RHORI: "Rhode Island" };
+  var HOME = { RHOBH: [34.07, -118.4], RHONY: [40.71, -74.0], RHOA: [33.75, -84.39], RHOSLC: [40.76, -111.89], RHOP: [39.02, -77.2], RHOC: [33.64, -117.6], RHOM: [25.76, -80.19], RHONJ: [40.9, -74.2], RHOD: [32.78, -96.8], RHODubai: [25.2, 55.27], RHODC: [38.9, -77.04], RHORI: [41.82, -71.41] };
   var KEYS = Object.keys(NAME), FIRST = 12;
   var COL = {};
   try { COL = JSON.parse($("shows").textContent); } catch (e) { }
@@ -250,12 +250,25 @@
   var pill = function (s) { if (s === "confirmed") return ""; var p = PILL[s] || PILL.unconfirmed; return '<span class="st' + (p[0] ? " " + p[0] : "") + '">' + p[1] + "</span>"; };
   var sLabel = function (t) { return t.season ? "Season " + esc(t.season) : "Season TBC"; };
   var PH = '<div class="ph"><b>Pick a pin.</b><p>Or tap a trip card below. The details, stops and source show up here.</p></div>';
+  /* An open card's sentence and source are in a second file (Dec 31, 2026), asked for once, when a visitor reaches for
+     the map or the list or a link opens a trip. The card keeps their room until they land. */
+  var notes = null, asked = null, brought = 0;   // brought: when the page last moved to the card (bring)
+  function ask() {
+    return asked || (asked = fetch("/extras/data/trip-notes.json").then(function (r) { return r.json(); })
+      .then(function (n) { notes = n; if (!cur) return; note(); if (Date.now() - brought < 1000) bring(); }, function () { asked = null; }));   // a lost connection: the next card asks again
+  }
+  function note() {
+    var n = notes && notes[cur], s = $("sheet"); if (!n || !s.querySelector(".hook")) return;
+    s.querySelector(".hook").textContent = n[0];
+    s.querySelector(".src").innerHTML = '<a class="txt" href="' + esc(safeUrl(n[1])) + '" target="_blank" rel="noopener" data-track="source">Read the source ↗</a>';
+  }
   function sheet(t) {
     if (!t) { $("sheet").innerHTML = PH; return; }
     var i = order.indexOf(t.id);
-    $("sheet").innerHTML = "<div>" + badge(t.franchise) + '</div><h3 tabindex="-1">' + esc(t.destination) + '</h3><p class="meta">' + sLabel(t) + (t.year ? " · " + esc(t.year) : "") + " · " + esc(t.episodes) + '</p><p class="hook">' + esc(t.hook) + '</p><ul class="stops">' +
+    $("sheet").innerHTML = "<div>" + badge(t.franchise) + '</div><h3 tabindex="-1">' + esc(t.destination) + '</h3><p class="meta">' + sLabel(t) + (t.year ? " · " + esc(t.year) : "") + " · " + esc(t.episodes) + '</p><p class="hook"></p><ul class="stops">' +
       t.stops.map(function (s) { return "<li><span>" + esc(s.name) + "</span>" + pill(s.status) + "</li>"; }).join("") +
-      "</ul>" + (t.status === "confirmed" ? "" : '<p class="meta"><span>Trip status</span>' + pill(t.status) + "</p>") + '<p><a class="txt" href="' + esc(safeUrl(t.source)) + '" target="_blank" rel="noopener" data-track="source">Read the source ↗</a></p><div class="pn"><button class="btn" type="button" data-go="-1"' + (i <= 0 ? " disabled" : "") + '>‹ Previous</button><button class="btn p" type="button" data-go="1"' + (i < 0 || i >= order.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
+      "</ul>" + (t.status === "confirmed" ? "" : '<p class="meta"><span>Trip status</span>' + pill(t.status) + "</p>") + '<p class="src"></p><div class="pn"><button class="btn" type="button" data-go="-1"' + (i <= 0 ? " disabled" : "") + '>‹ Previous</button><button class="btn p" type="button" data-go="1"' + (i < 0 || i >= order.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
+    if (notes) note(); else ask();
   }
   function arcs(t) { arcT = t; sizePins(); }   // drawn by sizePins, so they turn with the globe
   function pick(id, fly) {
@@ -285,6 +298,7 @@
     var s = $("sheet"), r = s.getBoundingClientRect(), m = d.querySelector(".atlas").getBoundingClientRect();
     if (r.top < m.bottom) return false;
     var top = parseFloat(getComputedStyle(d.documentElement).scrollPaddingTop) || 0;
+    brought = Date.now();
     s.scrollIntoView({ block: r.height <= innerHeight - top ? "end" : "start", behavior: RM ? "auto" : "smooth" });
     return true;
   }
@@ -433,6 +447,7 @@
       if (order[i]) { pick(order[i]); var again = $("sheet").querySelector('[data-go="' + dir + '"]:not([disabled])') || $("sheet").querySelector("[data-go]:not([disabled])"); if (again) again.focus(); }
     });
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) clear(); });
+    ["pointerover", "focusin"].forEach(function (k) { d.querySelector("main").addEventListener(k, ask, { once: true }); });
   }
   Promise.all([fetch("/extras/data/world.json").then(function (r) { return r.json(); }), fetch("/extras/data/trips.json").then(function (r) { return r.json(); })])
     .then(function (got) { init(got[0], got[1]); })

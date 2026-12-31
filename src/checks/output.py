@@ -239,6 +239,8 @@ HOME_BUDGET = 43_000    # the homepage: its HTML plus the shared CSS and JS it l
 HOME_HEADS_UP = HOME_BUDGET - 500   # from here the build still ships and says how little is left (audit P2-02): the first sign used to be a stopped morning build
 PAGE_BUDGET = 12_000    # every other page, HTML only
 DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_000,   # D-13 item 6
+               # an open trip card's sentence and source (Dec 31, 2026): 291 trips, loaded when a visitor reaches for the map
+               "extras/data/trip-notes.json": 16_000,
                "extras/data/watch.json": 4_000,   # the Watch guide's planner data: 2,970 bytes when Brent set this (D-28, Dec 11, 2026)
                # Bravo Spots (Dec 25, 2026): its 213 spots, 36,624 bytes, and the US state shapes, 41,372 bytes, when Claude set these
                "extras/data/spots.json": 40_000, "extras/data/us.json": 44_000,

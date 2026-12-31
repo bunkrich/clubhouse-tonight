@@ -113,6 +113,30 @@ class BrokenData(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout)
 
 
+class TripsAgree(unittest.TestCase):
+    """Brent, Dec 31, 2026: Trip Atlas and the rewatch guides said different things about the same trips."""
+
+    def test_the_line_is_read_as_trips(self):
+        line = "Mexico (E3 to E5), St. Tropez, France (E7, E9 to E10), and Miami and Key West (E12 and E14). Also Eddie in Bora Bora (E18)."
+        cast = [("Mexico", [3, 4, 5]), ("St. Tropez, France", [7, 9, 10]), ("Miami and Key West", [12, 14])]
+        self.assertEqual(common.trip_items(line), cast)
+        self.assertEqual(common.trip_items(line, also=True), cast + [("Eddie in Bora Bora", [18])])
+        self.assertEqual(common.trip_items(None), [])
+
+    def errors(self, line, eps):
+        docs = {"editorial/trips.json": {"trips": [{"id": "t1", "franchise": "rhod", "season": 4, "episodeIds": [f"rhod-s04e{n:02}" for n in eps]}]},
+                "editorial/rewatch-rhod.json": {"franchise": "rhod", "seasons": [{"season": 4, "trips": line}]}}
+        errs = []
+        validate.trips_agree(docs, errs)
+        return errs
+
+    def test_a_trip_only_one_of_them_has_or_with_other_episodes_stops_the_build(self):
+        self.assertEqual(self.errors("Careyes, Mexico (E3 to E5).", [3, 4, 5]), [])
+        self.assertEqual(self.errors("Careyes, Mexico (E3 to E5). Also Kary in Aspen (E8).", [3, 4, 5]), [], "one woman's own trip needs no pin")
+        self.assertEqual(len(self.errors("Careyes, Mexico (E3 to E5).", [3, 4])), 2, "both sides are named")
+        self.assertEqual(len(self.errors("Careyes, Mexico (E3 to E5), Thailand (E13 to E15).", [3, 4, 5])), 1, "a cast trip with no pin")
+
+
 class Pages(unittest.TestCase):
     def test_built_pages_up_to_date(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "extras", "make.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
@@ -142,7 +166,7 @@ class Pages(unittest.TestCase):
         hours = round(sum(s["episodeCount"] * s["streamMinEst"] for s in data["seasons"]) / 60)
         self.assertEqual((h["episodes"], h["hours"], h["franchises"]), (eps, hours, 13))
         self.assertGreaterEqual(eps, 2222)                       # never shrinks below the Phase 1 library
-        self.assertEqual((h["trips"], h["trips_confirmed"], h["countries"]), (177, 174, 38))
+        self.assertEqual((h["trips"], h["trips_confirmed"], h["countries"]), (291, 291, 39))
         self.assertGreaterEqual(len(h["iconic"]), 9)
         page = open(os.path.join(ROOT, "extras", "index.html"), encoding="utf-8").read()
         self.assertIn(f'<div class="k">Episodes counted</div><div class="v">{eps:,}</div>', page)   # v2's tile (Phase 4A); v1's counted up from data-to

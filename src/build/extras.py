@@ -359,8 +359,7 @@ def franchise(data, key, premieres, shows=()):
     return {
         "key": key, "abbr": f["abbr"], "name": f["name"], "short": f["short"], "status": f["statusLabel"], "stream": f["streaming"] or "Not known",
         "title": f'Where to Start {f["abbr"]}: Seasons, Hours & Watch Order',
-        "desc": (f'Start {f["name"]} at Season {start}: why, the other way in, all {n_s} season{"s" if n_s != 1 else ""} with episode counts and hours'
-                 f'{", iconic episodes" if x["iconic"] else ""}{" and cast trips" if x["trips"] else ""}.'),
+        "desc": f'New to {f["name"]}? Start at Season {start}: why{", the other way in" if other else ""} and {f"all {n_s} seasons" if n_s > 1 else "its one season"} with episode counts and hours.',
         "seasons": n_s, "episodes": x["episodes"], "episodes_fmt": N(x["episodes"]), "hours_fmt": H(x["hours"]),
         "rec_episodes_fmt": N(x["rec_episodes"]), "rec_hours_fmt": H(x["rec_hours"]),
         "start": start, "why": x["start"]["reason"],
@@ -370,9 +369,6 @@ def franchise(data, key, premieres, shows=()):
                   "start": s["season"] == start, "star": s["season"] in x["stars"], "partial": bool(s["partial"])} for s in x["seasons"]],
         "next": nxt if nx else None, "next_when": nx["when"] if nx else None,
         "show_page": f"/{key}" if key in shows else None,   # the show's schedule page, when it has one (SEO-08)
-        "iconic": [{"code": f'S{i["ep"]["season"]} E{i["ep"]["number"]}', "year": i["ep"]["aired"][:4], "title": i["ep"]["title"],
-                    "why": i["why"], "links": _iconic_links(data, i)} for i in x["iconic"]],
-        "trips": [{"id": t.get("legacyId", t["id"]), "season": t["season"], "destination": t["destination"], "label": t["episodesLabel"]} for t in x["trips"]],
     }
 
 
@@ -652,10 +648,11 @@ def rewatch_data(key="rhod", doc=None):
 
     def flight(s, e):
         """The first episode of a cast trip, with no graphic of its own, gets the trip's: home, there and the miles, all from the guide's own places."""
-        for name, ep in re.findall(r"(?:^|, )([^()]+?) \(E(\d+)", re.split(r"\. |\.$", s.get("trips") or "")[0]):
-            if home and int(ep) == int(e["id"][-2:]):
+        for name, eps in bundle.common.trip_items(s.get("trips"), also=True):
+            if home and eps[0] == int(e["id"][-2:]):
                 for p in (at[k] for k in e["places"]):
-                    if name.lower() in p["name"].lower() and _miles(home, p) >= 150:
+                    there, said = re.sub(r" City$", "", p["name"].split(",")[0]).lower(), name.lower()
+                    if (said in p["name"].lower() or there in said) and _miles(home, p) >= 150:
                         return art({"kind": "trip", "place": p["key"]})
         return 0
     for s in doc["seasons"]:

@@ -251,31 +251,27 @@ function watch(o) {
 }
 
 /* ------------------------------------------------------------------------------------------- one franchise's guide */
+const cityName = c => c === "D.C." ? "Washington, DC" : c;
+const guideCard = (href, k, h, p, go) => `<a class="tool card" href="${href}"><span class="k">${k}</span><h2>${h}</h2><p>${p}</p><span class="go">${go}</span></a>`;
+const band = x => x && `<section class="band"><div class="wrap">${x}</div></section>`;
 function franchise(o, f) {
   const key = f.key;
   const tile = (k, v, s) => `<div class="tile card"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
   const ld = { "@context": "https://schema.org", "@type": "TVSeries", name: f.name, alternateName: f.abbr, numberOfSeasons: f.seasons, numberOfEpisodes: f.episodes, url: `https://clubhousetonight.com/extras/watch/${key}/` };
   const row = s => `<tr id="season-${s.season}"><th scope="row">Season ${s.season}${s.start ? ' <span class="tag">Start here</span>' : ""}${s.star ? ' <span class="star">Iconic</span>' : ""}${s.partial ? ' <span class="tag">Still airing</span>' : ""}</th>` +
     `<td>${s.year}</td><td class="n">${s.episodes}</td><td class="n">${s.hours}</td></tr>`;
-  /* A cast trip, in three columns: season, place, episodes (Dec 15 review). The season is said once, on its own; a
-     screen reader still hears each line as main's page says it ("S2 Lanai, Hawaii", "S2 E17"), so the hidden words
-     carry the season into the two cells that need it (the space after them is outside, where a reader keeps it). A trip whose episodes are not pinned says "S4" alone. */
-  const trip = t => {
-    const s = `S${t.season}`, sr = `<span class="sr">${s}</span> `, ep = t.label.startsWith(s + " ") ? t.label.slice(s.length + 1) : "";
-    return `<li><b aria-hidden="true">${s}</b><a href="/extras/trips/#${esc(t.id)}">${sr}${esc(t.destination)}</a>` +
-      (ep ? `<span>${sr}${esc(ep)}</span>` : `<span><span class="sr">${esc(t.label)}</span><i aria-hidden="true">–</i></span>`) + "</li>";
-  };
-  const trips = f.trips.length ? `<section class="band" aria-labelledby="h-tr"><div class="wrap"><h2 class="sec" id="h-tr">${esc(f.abbr)} cast trips</h2>` +
-    `<p class="sub">${f.trips.length} confirmed trip${f.trips.length !== 1 ? "s" : ""}, oldest first. Each opens on the Trip Atlas map.</p><div class="card ftrips"><p class="fth" aria-hidden="true"><span>Season</span><span>Destination</span><span>Episodes</span></p><ul>` +
-    f.trips.map(trip).join("") + "</ul></div></div></section>" : "";
+  const R = o.rewatch.find(r => r.key === key), city = R ? cityName(R.city) : f.short;
+  const again = R ? guideCard(R.base, "Seen it before?", `Rewatching ${esc(city)}?`, "Every episode, with a checklist, trivia, the feuds, the cast's trips and the big episodes marked. What you haven't seen stays hidden.", "Open the rewatch guide →") : "";
   return page.fill(tpl("franchise.html"), Object.assign(shell(o.build, "watch", {
     slug: `extras/watch/${key}/`, title: f.title, desc: f.desc,
     more: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`,
   }), {
-    lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, abbr: esc(f.abbr), badge: badge(key), short: esc(f.short.replace(/\.$/, "")), name: esc(f.name), status: esc(f.status),
+    lit: cv(key) + `;--mesh1:${col(key)[0]};--mesh2:${col(key)[1]}`, abbr: esc(f.abbr), badge: badge(key), city: esc(city), name: esc(f.name), status: esc(f.status),
     tiles: tile("Seasons", f.seasons) + tile("Episodes", f.episodes_fmt) + tile("Hours, every season", f.hours_fmt, "streaming, no ads") + tile("From our start", f.rec_hours_fmt, `hours, ${f.rec_episodes_fmt} episodes`),
-    start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a>${(o.rewatch || []).some(R => R.key === key) ? `<p><a class="txt" href="/extras/rewatch/${key}/">Rewatching? Use the episode-by-episode companion</a></p>` : ""}</div>`,
-    other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p>${f.other.plan ? `<a class="btn" href="/extras/watch/?f=${key}&amp;start=s1#plan">Plan it</a>` : ""}</div>` : "",
+    start: `<div class="card box start"><p class="lab">Start here</p><h2>Season ${f.start}</h2><p>${esc(f.why)}</p><a class="btn p" href="/extras/watch/?f=${key}&amp;start=rec#plan">Plan it: pick your pace</a></div>`,
+    other: f.other ? `<div class="card box"><p class="lab">The other way in</p><h2>Season ${f.other.season}</h2><p>${esc(f.other.reason)}</p>${f.other.plan ? `<a class="btn" href="/extras/watch/?f=${key}&amp;start=s1#plan">Plan it</a>` : ""}</div>` : again,   // no second way in: the link takes its place beside the start, so no half is empty
+    /* the two guides about one show answer two questions, and each opens on a way to the other (Brent, Dec 31, 2026) */
+    rewatch: f.other ? band(again) : "",
     eras: f.eras.map(e => `<li style="flex:${e.to - e.from + 1}"><b>${esc(e.name)}</b><span>S${e.from}${e.to !== e.from ? "–" + e.to : ""}</span></li>`).join(""),
     seasons_line: `${f.seasons} ${f.seasons === 1 ? "season" : "seasons"}, ${f.episodes_fmt} episodes. Hours are streaming time without ads.`,
     rows: f.rows.map(row).join(""), stream: esc(f.stream),
@@ -283,8 +279,6 @@ function franchise(o, f) {
     next_note: f.next ? `<p class="note">${esc(f.next_when)} · from the <a href="/">Clubhouse Tonight schedule</a></p>` : '<p class="note">Nothing dated on the <a href="/">Clubhouse Tonight schedule</a> yet</p>',
     /* the show's own schedule page, when the site has one: the two pages about one show link to each other (SEO-08) */
     schedule: f.show_page ? `<p><a class="txt" href="${esc(f.show_page)}">${esc(f.abbr)} schedule: next episode and Peacock</a></p>` : "",
-    iconic: f.iconic.length ? `<section class="band" aria-labelledby="h-ic"><div class="wrap"><h2 class="sec" id="h-ic">Iconic episodes</h2><ul class="icgrid">${f.iconic.map(icItem).join("")}</ul><p class="note"><a href="/extras/iconic/">Every iconic episode →</a></p></div></section>` : "",
-    trips,
   }));
 }
 
@@ -356,11 +350,12 @@ function rewatch(o, R) {
   }).join("");
   const main = R.timeline.filter(t => t.roles.includes("m") && R.short[t.name] in R.hue).map(t => R.short[t.name]);
   const stamps = R.stamps.map(t => `<li class="card" data-eps="${t.eps.join(" ")}"><b>${tx(t.name)}</b><small>${tx(t.label)}</small></li>`).join("");
-  const passport = R.stamps.length ? `<section class="band" aria-labelledby="h-pass"><div class="wrap"><h2 class="sec" id="h-pass">Trip passport</h2><p class="sub">Every cast trip, stamped once you've watched all of its episodes.</p>\n<ul class="rwst">${stamps}</ul></div></section>` : "";
+  const passport = R.stamps.length ? `<section class="band" aria-labelledby="h-pass"><div class="wrap"><h2 class="sec" id="h-pass">Trip passport</h2><p class="sub">Every place they went, stamped once you've watched all of its episodes. <a class="txt" href="/extras/trips/#${R.key}">See the cast trips on Trip Atlas</a></p>\n<ul class="rwst">${stamps}</ul></div></section>` : "";
   const places = R.places.map(p => `<li><b>${tx(p.name)}</b> <small>${tx(p.labels.join(", "))}</small> <a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.maps)}">Map ↗</a>${p.src ? ` <a class="txt" href="${esc(p.src.url)}">${tx(p.src.by)} ↗</a>` : ""}${p.tag ? ` <span class="tag">${p.tag}</span>` : ""}</li>`).join("");
   const viewers = R.views ? `<section class="band" aria-labelledby="h-view"><div class="wrap"><div class="card chart"><p class="k">Viewers per episode</p><h2 id="h-view">From ${R.views.first}M at the premiere to ${R.views.last}M ${R.airing ? "so far" : "at the end"}</h2><div class="rwsvg rwv" id="views"></div><p class="k" id="viewR" aria-live="polite">Peak: ${R.peak.m}M viewers, ${R.peak.label}. Point at a bar for its episode.</p></div></div></section>` : "";
   return page.fill(tpl("rewatch.html"), Object.assign(rwShell(o, R, R.base.slice(1), `${R.abbr} Rewatch Guide: Every ${R.city} Episode${R.abbr.length + R.city.length > 13 ? "" : ", With a Checklist"}`,
     `Rewatch all ${E.length} episodes of ${R.show}: a season-by-season checklist with a spoiler shield, who fought with whom, WWHL guests, viewers and every trip on a globe.`), {
+    title: `Rewatching ${tx(cityName(R.city))}?`, start: band(guideCard(`/extras/watch/${R.key}/`, "Never seen it?", `New to ${tx(cityName(R.city))}? Start here`, "The season to begin with and why, how many hours it takes, and where to stream it.", "See where to start →")),
     n: E.length, sn: plural(R.seasons.length, "season", "seasons"), hours: Math.round(R.hours), lede: tx(R.lede), chev: CHEV, places_n: R.places.length, hues: esc(JSON.stringify(R.hue)), inis: Object.keys(R.face).length ? ` data-face="${esc(JSON.stringify(R.face))}"` : "",
     faces: main.length ? `<ul class="rwfc rwfs" aria-label="The Housewives" tabindex="0">${main.map(n => `<li>${av(R, n)}${tx(n)}</li>`).join("")}</ul>` : "", first_href: first.href, first_title: tx(first.title), first_line: `${SE(first)} · ${esc(first.aired_fmt)}`, first_pk: esc(R.first_pk), play: PLAY,
     seasons, fix: (R.airing ? `Season ${R.airing} is airing now: each new episode joins this guide the morning after it airs. ` : "") + rwFix(R), passport, web_note: tx(R.web_note), chapters: R.web.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${i}">${tx(c)}</button>`).join(""),
@@ -563,7 +558,7 @@ function rewatchTour(o, R) {
 }
 function rewatchIndex(o) {
   const X = o.rewatch_index, eps = X.reduce((a, x) => a + x.episodes, 0);
-  const cards = X.map(x => `<li><a class="card rwic" href="/extras/rewatch/${x.key}/" data-rw="${x.key}" data-n="${x.episodes}" style="${cv(x.key)}">${rwIco(x.key)}<h3>${tx(x.city === "D.C." ? "Washington, DC" : x.city)}</h3><p>${tx(x.card)}</p><span class="k">${plural(x.seasons, "season", "seasons")}, ${x.years}</span><span class="rwbar" aria-hidden="true" hidden><i></i></span></a></li>`).join("");
+  const cards = X.map(x => `<li><a class="card rwic" href="/extras/rewatch/${x.key}/" data-rw="${x.key}" data-n="${x.episodes}" style="${cv(x.key)}">${rwIco(x.key)}<h3>${tx(cityName(x.city))}</h3><p>${tx(x.card)}</p><span class="k">${plural(x.seasons, "season", "seasons")}, ${x.years}</span><span class="rwbar" aria-hidden="true" hidden><i></i></span></a></li>`).join("");
   return page.fill(tpl("rewatch-index.html"), Object.assign(rwTop(o, { slug: "extras/rewatch/", title: "Real Housewives Rewatch Guides: Every Episode, Every City",
     desc: `Season-by-season rewatch checklists for ${X.length} Real Housewives franchises, ${eps.toLocaleString("en-US")} episodes: what happens, who fell out, where they went and a spoiler shield.` }), {
     build: o.build, n: X.length, eps: eps.toLocaleString("en-US"), cards, air_n: o.rewatch_order.n,

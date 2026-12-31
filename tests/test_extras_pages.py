@@ -334,7 +334,7 @@ class AsBuilt(Site):
         inline = [s for s in re.findall(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page, re.S) if s.strip()]
         self.assertEqual(len(inline), 1, "one inline block: the franchise colours, as JSON")
         colours = json.loads(inline[0])
-        self.assertEqual(sorted(colours), sorted(["RHOBH", "RHONY", "RHOA", "RHOSLC", "RHOP", "RHOC", "RHOM", "RHONJ", "RHOD", "RHODubai", "RHUGT"]))
+        self.assertEqual(sorted(colours), sorted(["RHOBH", "RHONY", "RHOA", "RHOSLC", "RHOP", "RHOC", "RHOM", "RHONJ", "RHOD", "RHODubai", "RHUGT", "RHODC", "RHORI"]))
         self.assertLess(len(gzip.compress(page.encode(), 9)), 4500, "it was 12,633 bytes with its script inside")
         data = json.loads(self.page("extras/data/trips.json"))
         sure = [t for t in data["trips"] if t["status"] == "confirmed"]
@@ -351,8 +351,10 @@ class AsBuilt(Site):
         for tid in DOUBTFUL:
             self.assertEqual(by[tid]["status"], "confirmed", f"{tid}: the trip happened; only where its pin sits is in doubt")
             self.assertEqual([s["status"] for s in by[tid]["stops"]], ["unconfirmed"], tid)
-        self.assertEqual(by["rhonj-9-119"]["status"], "title-only", "a doubtful trip is hidden by default as a whole")
-        self.assertEqual(set(by[DOUBTFUL[0]]["stops"][0]), {"name", "type", "lat", "lng", "precision", "status"} & set(by[DOUBTFUL[0]]["stops"][0]))
+        notes = json.loads(self.page("extras/data/trip-notes.json"))
+        self.assertEqual(set(notes), set(by), "an open card finds its sentence and its source")
+        self.assertTrue(all(hook and src.startswith("https://") for hook, src in notes.values()))
+        self.assertEqual(set(by[DOUBTFUL[0]]["stops"][0]), {"name", "lat", "lng", "precision", "status"})
 
 
 def extras_shows():
@@ -445,8 +447,7 @@ class WatchGuideAsBuilt(Site):
         self.assertEqual([n.get("scope") for n in fold.walk(False) if n.tag == "th"], ["col"] * 5)
         self.assertIn("* Still airing", fold.text)
 
-    def test_every_franchise_guide_links_to_its_plan_its_seasons_and_real_trips(self):
-        trips = {t["id"] for t in json.loads(self.page("extras/data/trips.json"))["trips"]}
+    def test_every_franchise_guide_links_to_its_plan_and_its_seasons(self):
         titles = set()
         for f in self.data:
             page = self.page(extras.FRANCHISE(f["k"]))
@@ -460,8 +461,6 @@ class WatchGuideAsBuilt(Site):
             ids = {n.get("id") for n in root.walk(False) if n.get("id")}
             self.assertTrue({f"season-{s[0]}" for s in f["s"]} <= ids, f"{f['k']}: every season's row can be linked to")
             for h in hrefs:
-                if h.startswith("/extras/trips/#"):
-                    self.assertIn(h.split("#")[1], trips, f"{f['k']}: a trip link Trip Atlas cannot open")
                 m = re.match(r"^/extras/watch/(\w+)/#(season-\d+)$", h)
                 if m and m.group(1) == f["k"]:
                     self.assertIn(m.group(2), ids)
@@ -469,6 +468,26 @@ class WatchGuideAsBuilt(Site):
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
             self.assertEqual((ld["@type"], ld["numberOfSeasons"], ld["numberOfEpisodes"]), ("TVSeries", len(f["s"]), sum(s[1] for s in f["s"])))
         self.assertEqual(len(titles), len(self.data), "every guide has a title of its own")
+
+    def test_the_two_guides_about_one_show_answer_two_questions_and_link_to_each_other(self):
+        """Brent, Dec 31, 2026 ("Fix it"): the start guide says where to start and nothing else; the trips and the big
+        episodes are the rewatch guide's. Each has a big link to the other above its list of seasons."""
+        def said(root):
+            return {n.tag: " ".join(n.text.split()) for n in root.walk(False) if n.tag == "h1"}["h1"]
+        def card(root, href):
+            return next((n for n in root.walk(False) if n.tag == "a" and n.get("href") == href and "tool" in n.classes), None)
+        for f in self.data:
+            k = f["k"]
+            new, again = self.page(extras.FRANCHISE(k)), self.page(f"extras/rewatch/{k}/index.html")
+            N, R = dom.parse(new), dom.parse(again)
+            city = re.fullmatch(r"New to (.+)\? Start here\.", said(N)).group(1)
+            self.assertEqual(said(R), f"Rewatching {city}?")
+            self.assertIn(f"Rewatching {city}?", card(N, f"/extras/rewatch/{k}/").text)
+            self.assertIn(f"New to {city}? Start here", card(R, f"/extras/watch/{k}/").text)
+            self.assertLess(new.index('class="tool card"'), new.index('id="season-1"'), k)
+            self.assertLess(again.index('class="tool card"'), again.index('id="h-eps"'), k)
+            for gone in ("/extras/trips/", "/extras/iconic/", "cast trip", "Iconic episodes"):
+                self.assertNotIn(gone, new.split('<main', 1)[1].split("</main>")[0], k)
 
     def test_the_planner_reports_no_event_and_adds_no_name(self):
         """N08 allows 19 names and none fits a planner control (Brent has not been asked for a new one)."""
@@ -947,7 +966,6 @@ class TripAtlasInABrowser(Site):
         for tid in DOUBTFUL:
             self.assertNotIn(tid, self.st("as it opens")["pins"], f"{tid}'s pin is drawn by default")
             self.assertIn(tid, s["ids"], f"{tid} happened and stays in the list")
-        self.assertNotIn("rhonj-9-119", s["ids"], "a title-only trip is not listed until + Unverified")
 
     def test_plus_unverified_brings_them_back_marked_and_confirmed_hides_them_again(self):
         a, b, c = self.st("as it opens"), self.st("+ Unverified"), self.st("Confirmed again")

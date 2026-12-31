@@ -4,11 +4,13 @@ extras/make.py calls these to prerender the pages, so every number and list on a
   hub(data)              stats tiles, tool-card stats, the iconic rail
   christmas(data, today) the ranked holiday list, the picks and the FAQ, with the Peacock rule applied
   watch(data)            the watch guide bundle (extras/data/watch.json): every franchise, its seasons and start points
-  franchise(data, k, …)  one franchise page: start here, eras, season table, iconic episodes, trips, next premiere
+  franchise(data, k, …)  one franchise page: start here, eras, season table, next premiere (its trips and iconic
+                         episodes are on the rewatch guide since Dec 31, 2026)
   iconic(data)           confirmed iconic flags grouped by franchise
   schedule_premieres()   the dated premieres the schedule pages show (data.js PREMIERES), by franchise
   data_checked()         the newest ok row of logs/extras-log.csv (the hub's "Data checked" line)
-  trips_legacy(data)     extras/data/trips.json in the shape the v1 Trip Atlas reads (until Phase 3)
+  trips_legacy(data)     extras/data/trips.json, what Trip Atlas draws its map, chips and cards from
+  trip_notes(data)       extras/data/trip-notes.json, the sentence and the source an open trip card shows
 """
 import csv
 import datetime
@@ -201,15 +203,12 @@ def data_checked(path=None):
     return max(ok) if ok else None
 
 
-def franchise(data, key, premieres, trips_by_fr=None):
+def franchise(data, key, premieres):
     """Everything one franchise page shows."""
     f = data["fr"][key]
     sh = next(s for s in data["start"] if s["franchise"] == key)
     seasons = [s for s in data["seasons"] if s["franchise"] == key]
-    ic = [x for x in iconic_shown(data) if x["ep"]["franchise"] == key]
-    stars = {x["ep"]["season"] for x in ic}
-    trips = [t for t in data["trips"]["trips"] if t["franchise"] == key and shown(t)]
-    trips.sort(key=lambda t: (t["season"], t["id"]))
+    stars = {x["ep"]["season"] for x in iconic_shown(data) if x["ep"]["franchise"] == key}
     eps = sum(s["episodeCount"] for s in seasons)
     mins = sum(s["episodeCount"] * s["streamMinEst"] for s in seasons)
     rec = [s for s in seasons if s["season"] >= sh["startHere"]["season"]]
@@ -220,7 +219,7 @@ def franchise(data, key, premieres, trips_by_fr=None):
         "fr": f, "start": sh["startHere"], "other": other, "eras": sh["eras"], "seasons": seasons, "stars": stars,
         "episodes": eps, "hours": mins / 60, "rec_episodes": sum(s["episodeCount"] for s in rec),
         "rec_hours": sum(s["episodeCount"] * s["streamMinEst"] for s in rec) / 60,
-        "iconic": ic, "trips": trips, "next": premieres.get(key),
+        "next": premieres.get(key),
     }
 
 
@@ -238,6 +237,13 @@ LEGACY_STATUS = {"confirmed": "confirmed", "title_only": "title-only", "unconfir
                  "listed": "confirmed", "inferred": "confirmed", "cast_claim": "unconfirmed", "conflict": "unconfirmed"}
 
 
+def trip_source(data, x):
+    """The page a trip's "Read the source" opens. TVmaze as a whole is the trip's first episode there, not its front page."""
+    if x["sources"][0] == "tvmaze" and x["episodeIds"]:
+        return data["episodes"][x["episodeIds"][0]]["tvmazeUrl"]
+    return data["sources"][x["sources"][0]]["url"]
+
+
 def trips_legacy(data):
     t = data["trips"]
     out = []
@@ -245,8 +251,14 @@ def trips_legacy(data):
         out.append({
             "franchise": data["fr"][x["franchise"]]["abbr"], "season": x["season"], "year": x["year"],
             "destination": x["destination"], "country": x["country"], "episodes": x["episodesLabel"],
-            "status": LEGACY_STATUS[x["confidence"]], "source": data["sources"][x["sources"][0]]["url"], "hook": x["hook"],
-            "stops": [{"name": s["name"], "type": s["type"], "lat": s["lat"], "lng": s["lng"], "precision": s["precision"],
+            "status": LEGACY_STATUS[x["confidence"]],
+            "stops": [{"name": s["name"], "lat": s["lat"], "lng": s["lng"], "precision": s["precision"],
                        "status": LEGACY_STATUS[s["confidence"]]} for s in x["stops"]],
             "id": x.get("legacyId", x["id"])})
-    return {"generated": t["generated"], "note": t["note"], "trips": out}
+    return {"generated": t["generated"], "trips": out}
+
+
+def trip_notes(data):
+    """What only an open trip card needs, by trip id: its sentence and its source's page. Its own file since Dec 31, 2026
+    (291 trips), so the file that draws the map stays inside its 16,000 bytes and a visitor who opens no trip skips this one."""
+    return {x.get("legacyId", x["id"]): [x["hook"], trip_source(data, x)] for x in data["trips"]["trips"]}
