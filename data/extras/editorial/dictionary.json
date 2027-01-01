@@ -1,0 +1,2454 @@
+{
+ "about": [
+  "The Housewives Dictionary (/extras/dictionary/, Jan 1, 2027): the words the cast looked up, got wrong, made up, mixed up or fought over.",
+  "Rules: say who said it only when a source says so, and check it against the episode's own recap. When sources disagree, say that in the story. No episode known: leave eps empty and the page says so.",
+  "A word is kind looked, said, wrong, made, fight or big (KINDS in src/build/extras.py). Short quotes only, our own words for the rest. Never a joke about an accent, a body or an illness.",
+  "The page adds every term in the rewatch guides' own dictionaries (rewatch-<key>.json) by itself; \"guide\" names the guide term an entry here stands in for.",
+  "also: people in who that are on the show but not in a guide's cast list.",
+  "quiet: a true entry that the word of the day and the quiz leave out (an insult, an illness, a touchy subject).",
+  "say: how the word is properly said, never an impression of somebody."
+ ],
+ "checked": "2027-01-01",
+ "also": [
+  "Apollo Nida",
+  "Joe Giudice",
+  "Ken Todd",
+  "Mario Singer",
+  "Ralph Pittman",
+  "Tareq Salahi"
+ ],
+ "words": [
+  {
+   "word": "'mercial",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s08e13"
+   ],
+   "means": "A commercial, for people in a hurry.",
+   "story": "The one in question is for Cynthia Bailey Eyewear.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2016/02/01/real-housewives-atlanta-recap-jamaican-act-like-infant/"
+   ]
+  },
+  {
+   "word": "265 days",
+   "kind": "wrong",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s05e05"
+   ],
+   "means": "A year, minus a hundred days.",
+   "story": "Porsha is asking the women to help feed the hungry all year long, all 265 days of it.",
+   "part": "number",
+   "sources": [
+    "https://bossip.com/4539892/porsha-williams-most-memorable-rhoa-moments/",
+    "https://www.realitytea.com/2012/12/03/real-housewives-of-atlanta-recap-if-you-cant-take-the-heat-take-your-wig-off/"
+   ]
+  },
+  {
+   "word": "accosted",
+   "kind": "looked",
+   "show": "rhobh",
+   "who": [
+    "Amanda Frances",
+    "Dorit Kemsley"
+   ],
+   "eps": [
+    "rhobh-s15e07"
+   ],
+   "means": "Walked up to and spoken to in an angry or pushy way.",
+   "story": "Amanda says she wants to go to a dinner without being \"verbally accosted.\" Dorit asks if she means her. Amanda says yes, and checks the word on her phone.",
+   "say": "uh-KAW-stid",
+   "part": "verb",
+   "origin": "From a Latin word for \"side\" or \"rib\": it first meant to come up alongside.",
+   "originUrl": "https://www.etymonline.com/word/accost",
+   "sources": [
+    "https://www.realitytea.com/2026/01/29/real-housewives-of-beverly-hills-rhobh-season-15-episode-7-recap-headlines-and-heartbreak/"
+   ]
+  },
+  {
+   "word": "amygdala",
+   "kind": "big",
+   "show": "rhod",
+   "who": [
+    "LeeAnne Locken"
+   ],
+   "eps": [
+    "rhod-s03e01"
+   ],
+   "means": "The part of the brain that handles fear. Everybody has two.",
+   "story": "LeeAnne blames hers for her temper. It's in the title of the Season 3 premiere: Your Amygdala Is Showing.",
+   "say": "uh-MIG-duh-luh",
+   "part": "noun",
+   "origin": "From the Greek for \"almond,\" which is its shape.",
+   "originUrl": "https://www.etymonline.com/word/amygdala",
+   "sources": [
+    "https://www.dmagazine.com/arts-entertainment/2018/08/real-housewives-of-dallas-season-3-episode-1-recap/"
+   ],
+   "guide": "Amygdala"
+  },
+  {
+   "word": "analogize",
+   "kind": "big",
+   "show": "rhoc",
+   "who": [
+    "Vicki Gunvalson",
+    "Shannon Storms Beador"
+   ],
+   "eps": [
+    "rhoc-s11e20"
+   ],
+   "means": "To explain one thing by comparing it with another.",
+   "story": "Vicki wants to analogize her marriage to Shannon's. The recapper names it the word of the night. It is a real word.",
+   "say": "uh-NAL-uh-jize",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2016/11/15/real-housewives-of-orange-county-reunion-part-two-recap-cancer-scammin-heart/"
+   ]
+  },
+  {
+   "word": "anti-Semitic",
+   "kind": "fight",
+   "show": "rhonj",
+   "who": [
+    "Siggy Flicker",
+    "Margaret Josephs"
+   ],
+   "eps": [
+    "rhonj-s08e10"
+   ],
+   "means": "Hostile to or prejudiced against Jewish people.",
+   "story": "Siggy shouts it at Margaret in the middle of a restaurant in Milan. Margaret cries and screams back \"How dare you.\" Dolores, who is Siggy's friend, doesn't agree with the word either.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2017/12/14/real-housewives-new-jersey-recap-meltdown-milan/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "apology",
+   "kind": "looked",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Dorinda Medley",
+    "Bethenny Frankel"
+   ],
+   "eps": [
+    "rhony-s08e03"
+   ],
+   "means": "Saying you're sorry, and for what.",
+   "story": "Ramona owes Dorinda one, so she Googles the definition. Then she asks Bethenny to coach her through it.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2016/04/21/real-housewives-new-york-recap-man/"
+   ]
+  },
+  {
+   "word": "asunder",
+   "kind": "big",
+   "show": "rhoa",
+   "who": [
+    "Apollo Nida"
+   ],
+   "eps": [
+    "rhoa-s07e15"
+   ],
+   "means": "Into pieces. It's the wedding word: \"let no man put asunder.\"",
+   "story": "Apollo uses it for himself on his way to prison. The recapper's best guess is that he meant \"surrender.\"",
+   "say": "uh-SUN-der",
+   "part": "adverb",
+   "sources": [
+    "https://www.realitytea.com/2015/03/02/real-housewives-atlanta-recap-chocolate-whats-dinner/"
+   ]
+  },
+  {
+   "word": "Aubrey's",
+   "kind": "said",
+   "show": "rhori",
+   "who": [
+    "Alicia Carmody"
+   ],
+   "eps": [
+    "rhori-s01e09"
+   ],
+   "means": "Audrey's, the place hosting trivia night.",
+   "story": "Alicia loves it there.",
+   "part": "name",
+   "sources": [
+    "https://www.realitytea.com/2026/05/24/real-housewives-of-rhode-island-rhori-episode-9-recap-questionable-behavior/"
+   ]
+  },
+  {
+   "word": "audacity",
+   "kind": "said",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Bethenny Frankel"
+   ],
+   "eps": [],
+   "means": "Nerve. Too much of it.",
+   "story": "Ramona says \"ordacity\" while she's yelling at Bethenny.",
+   "say": "aw-DASS-i-tee",
+   "part": "noun",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ]
+  },
+  {
+   "word": "baby vegan",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s10e02"
+   ],
+   "means": "Somebody new to being vegan. Nobody is eating, or is, a baby.",
+   "story": "Porsha is on a health kick and says she's becoming one.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2017/11/13/real-housewives-of-atlanta-recap-not-wedded-bliss/"
+   ]
+  },
+  {
+   "word": "bamboozled, befuddled, gagged, gooped",
+   "kind": "big",
+   "show": "rhoslc",
+   "who": [
+    "Bronwyn Newport",
+    "Meredith Marks"
+   ],
+   "eps": [
+    "rhoslc-s06e16"
+   ],
+   "means": "Tricked, confused, stunned and stunned again.",
+   "story": "Bronwyn uses all four in one breath. Meredith has just said she never asked a question Bronwyn heard her ask.",
+   "part": "adjectives",
+   "origin": "Nobody knows where \"bamboozle\" comes from. It turns up in 1703.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/bamboozle",
+   "sources": [
+    "https://www.realitytea.com/2026/01/06/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-16-recap-sisters-of-salt-a-greek-tragedy/"
+   ]
+  },
+  {
+   "word": "Barack and Obama",
+   "kind": "wrong",
+   "show": "rhoa",
+   "who": [
+    "Ralph Pittman"
+   ],
+   "eps": [
+    "rhoa-s15e14"
+   ],
+   "means": "Barack and Michelle. Barack Obama is one person.",
+   "story": "Ralph is telling Drew who he wants the two of them to be.",
+   "part": "names",
+   "sources": [
+    "https://www.realitytea.com/2023/08/14/real-housewives-of-atlanta-season-15-episode-14-recap/"
+   ]
+  },
+  {
+   "word": "besmirch",
+   "kind": "big",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Carole Radziwill",
+    "Aviva Drescher"
+   ],
+   "eps": [
+    "rhony-s06e02"
+   ],
+   "means": "To stain somebody's good name.",
+   "story": "Ramona slides over to tell Carole that Aviva is \"besmirching\" her reputation. Carole goes straight to Aviva. Ramona looks delighted.",
+   "say": "bih-SMURCH",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2014/03/19/real-housewives-of-new-york-recap-ghosts-stories/"
+   ]
+  },
+  {
+   "word": "bloop",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "NeNe Leakes",
+    "Phaedra Parks"
+   ],
+   "eps": [],
+   "means": "The sound of a conversation ending.",
+   "story": "NeNe is done hearing that she and Phaedra knew each other back in Athens, Georgia. She closes the matter with three in a row.",
+   "part": "sound",
+   "when": "Season 3",
+   "sources": [
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/"
+   ]
+  },
+  {
+   "word": "blow my casket",
+   "kind": "wrong",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "The saying is \"blow a gasket,\" which is to lose your temper. A gasket is the seal that keeps an engine from leaking. A casket is something else.",
+   "story": "At Lake George the women push her to apologize to Jackie. Teresa warns them she's about to blow her casket, and for a moment nobody is fighting.",
+   "part": "saying",
+   "when": "Season 11, Lake George",
+   "sources": [
+    "https://www.realitytea.com/2023/06/13/iconic-catchphrases-real-housewives-of-new-jersey-stars/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "boogawolf",
+   "kind": "made",
+   "show": "rhonj",
+   "who": [
+    "Jennifer Aydin",
+    "Margaret Josephs"
+   ],
+   "eps": [
+    "rhonj-s13e11"
+   ],
+   "means": "By Jennifer's own definition, a very ugly, nasty person, or a \"busted club chick.\"",
+   "story": "In Ireland, Jennifer quizzes Margaret: does she know what a boogawolf is? Nobody does, so Melissa asks Siri. Jennifer says later that a friend from the South gave her the word and told her to save it for a fight.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/04/19/real-housewives-of-new-jersey-season-13-episode-11-jennifer-aydin-is-the-new-merriam-webster/",
+    "https://www.realitytea.com/2023/04/26/jennifer-aydin-explains-why-she-called-margaret-josephs-a-boogawolf-real-housewives-of-new-jersey-cast-reacts-to-insult/"
+   ]
+  },
+  {
+   "word": "boughetto",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "Kandi Burruss",
+    "Phaedra Parks"
+   ],
+   "eps": [
+    "rhoa-s03e04"
+   ],
+   "means": "Bougie and ghetto at the same time.",
+   "story": "Kandi's review of Phaedra's baby shower, which has a dress code and dancers.",
+   "say": "boo-GET-oh",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2023/04/30/top-real-housewives-laugh-out-loud-moments/",
+    "https://www.realitytea.com/2010/10/26/the-real-housewives-of-atlanta-recap-a-boughetto-affair/"
+   ]
+  },
+  {
+   "word": "brown chicka brown chown",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "\"Bow chicka wow wow,\" the jokey sound of a bass line from an old blue movie.",
+   "story": "TVLine ranks it Number 1 of everything she has ever said.",
+   "part": "sound",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/",
+    "https://realityblurb.com/2021/07/25/teresa-giudices-top-18-mispronunciations-and-malapropisms-plus-open-post/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "bury the hatchet",
+   "kind": "said",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer"
+   ],
+   "eps": [],
+   "means": "To make peace.",
+   "story": "In Ramona's version, they bury the \"hotchet.\"",
+   "part": "saying",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ]
+  },
+  {
+   "word": "caburlesque",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Sonja Morgan"
+   ],
+   "eps": [
+    "rhony-s06e04"
+   ],
+   "means": "Cabaret plus burlesque.",
+   "story": "Sonja's show, for charity, in an airplane hangar with 500 people in it. She's still watching how-to videos on the night.",
+   "say": "cab-er-LESK",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2014/04/02/real-housewives-of-new-york-recap-this-amanda-person/"
+   ]
+  },
+  {
+   "word": "camel snobby",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Sonja Morgan",
+    "LuAnn de Lesseps",
+    "Dorinda Medley"
+   ],
+   "eps": [
+    "rhony-s12e17"
+   ],
+   "means": "Stuck-up, but about camels.",
+   "story": "Sonja's finding on LuAnn and Dorinda. The recapper isn't sure what it means either and loves it.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2020/08/07/real-housewives-of-new-york-recap-back-on-the-hump/"
+   ]
+  },
+  {
+   "word": "cathartic",
+   "kind": "looked",
+   "show": "rhod",
+   "who": [
+    "Kameron Westcott",
+    "Tiffany Moon"
+   ],
+   "eps": [
+    "rhod-s05e02"
+   ],
+   "means": "A release that leaves you feeling better.",
+   "story": "Kameron asks what it means and Tiffany laughs. Later Tiffany posts a word-of-the-day calendar and says it's Kameron's birthday present.",
+   "say": "kuh-THAR-tik",
+   "part": "adjective",
+   "origin": "From the Greek for \"to cleanse.\" It was a medical word first, and not a polite one.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/catharsis",
+   "sources": [
+    "https://www.realitytea.com/2021/01/13/real-housewives-of-dallas-recap-foot/",
+    "https://www.realitytea.com/2021/01/15/tiffany-moon-cathartic/"
+   ]
+  },
+  {
+   "word": "celibacy party",
+   "kind": "wrong",
+   "show": "rhoc",
+   "who": [
+    "Tamra Judge",
+    "Shannon Storms Beador"
+   ],
+   "eps": [
+    "rhoc-s13e12"
+   ],
+   "means": "A celebratory party. Celibacy is going without sex.",
+   "story": "Shannon has sold a lot of frozen food on QVC and Tamra is throwing the party. Tamra points out that Shannon happens to be celibate too, so it works.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2018/10/09/real-housewives-of-orange-county-recap-12/"
+   ]
+  },
+  {
+   "word": "cockies",
+   "kind": "made",
+   "show": "rhom",
+   "who": [
+    "Marysol Patton"
+   ],
+   "eps": [
+    "rhom-s03e01",
+    "rhom-s05e05"
+   ],
+   "means": "Cocktails.",
+   "story": "Marysol's word for hers, usually vodka and lemonade in a sparkly cup. She later launched a drinks brand with the name.",
+   "part": "noun",
+   "sources": [
+    "https://www.interviewmagazine.com/culture/rhoms-marysol-patton-shares-her-guide-to-the-perfect-cocktail",
+    "https://www.realitytea.com/2013/08/13/real-housewives-of-miami-season-premiere-recap-vintage-friendship-sunk/",
+    "https://www.realitytea.com/2022/12/16/lisa-hochstein-drops-cheating-bomb-and-4-other-takeaways-from-season-5-episode-5-of-real-housewives-of-miami/"
+   ]
+  },
+  {
+   "word": "colorist",
+   "kind": "fight",
+   "show": "rhop",
+   "who": [
+    "Candiace Dillard Bassett"
+   ],
+   "eps": [
+    "rhop-s06e19"
+   ],
+   "means": "Favoring lighter skin over darker skin. Also, the person who does your hair.",
+   "story": "The question is raised at the Season 6 reunion about how the group treats Candiace.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2021/11/15/real-housewives-of-potomac-season-6-reunion-part-2-recap-planting-the-seeds-for-a-take-down/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "coma toast",
+   "kind": "wrong",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Sonja Morgan"
+   ],
+   "eps": [],
+   "means": "Comatose: out cold. Or a breakfast nobody has survived.",
+   "story": "Ramona is describing Sonja after a long night in St. Barts.",
+   "part": "adjective",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "concierge",
+   "kind": "said",
+   "show": "rhoc",
+   "who": [
+    "Alexis Bellino"
+   ],
+   "eps": [
+    "rhoc-s08e14"
+   ],
+   "means": "The person at a hotel who can get you a table.",
+   "story": "At a ski resort, Alexis says the right way to say it is \"con-cee-air.\" The French say the end like the S in \"treasure.\"",
+   "say": "kon-see-AIRZH",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2013/07/09/real-housewives-of-orange-county-recap-abominable-snow-blondes/"
+   ]
+  },
+  {
+   "word": "conspiracy theory",
+   "kind": "wrong",
+   "show": "rhom",
+   "who": [
+    "Guerdy Abraira"
+   ],
+   "eps": [
+    "rhom-s05e13"
+   ],
+   "means": "A belief that a secret group is behind something.",
+   "story": "Guerdy is about to do yoga with flamingos. More than five birds, she says, is \"called a conspiracy theory\" and they're out to get her.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/02/10/real-housewives-of-miami-season-5-episode-13-marysol-pattons-jill-zarin-moment/"
+   ]
+  },
+  {
+   "word": "contradictory",
+   "kind": "big",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams",
+    "Claudia Jordan"
+   ],
+   "eps": [
+    "rhoa-s07e11"
+   ],
+   "means": "Saying one thing and then its opposite.",
+   "story": "Porsha throws it at Claudia. The recapper says she used it a little wrong and was still right.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2015/01/19/real-housewives-atlanta-recap-sex-beach/"
+   ]
+  },
+  {
+   "word": "corn rolls",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "Cornrows, the braided hairstyle. Corn rolls would be a side dish.",
+   "story": "One of the slips TVLine counted when it ranked her best.",
+   "part": "noun",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/"
+   ]
+  },
+  {
+   "word": "cougar",
+   "kind": "looked",
+   "show": "rhop",
+   "who": [
+    "Ashley Darby"
+   ],
+   "eps": [
+    "rhop-s01e04"
+   ],
+   "means": "An older woman who dates younger men.",
+   "story": "Ashley says the cougars are coming in from Potomac for her birthday. The recapper can't find one in the cast and sends her to Google.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2016/02/15/real-housewives-of-potomac-recap-desperately-seeking-marriage/"
+   ]
+  },
+  {
+   "word": "countless",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Mario Singer",
+    "LuAnn de Lesseps"
+   ],
+   "eps": [],
+   "means": "Too many to count. Also, a countess who is losing her count.",
+   "story": "Mario mutters it about LuAnn as her marriage to the Count ends. She wants an apology from him and from Ramona.",
+   "part": "adjective",
+   "when": "Season 3",
+   "sources": [
+    "https://www.realitytea.com/2022/12/30/top-memorable-quotes-from-a-real-housewives-husband/"
+   ]
+  },
+  {
+   "word": "couture",
+   "kind": "big",
+   "show": "rhoc",
+   "who": [
+    "Alexis Bellino"
+   ],
+   "eps": [
+    "rhoc-s06e08"
+   ],
+   "means": "Short for haute couture: clothes made by hand for one customer.",
+   "story": "Alexis has named her dress line Alexis Couture. Her definition is clothes for rich people.",
+   "say": "koo-TOOR",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2011/04/25/real-housewives-of-the-o-c-recap-wait-what-season-is-this/"
+   ]
+  },
+  {
+   "word": "cumin",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "A warm, earthy spice. Most people say KYOO-min, KUM-in or KOO-min.",
+   "story": "Teresa, who has written cookbooks, says it \"come-in.\"",
+   "say": "KYOO-min",
+   "part": "noun",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/",
+    "https://realityblurb.com/2021/07/25/teresa-giudices-top-18-mispronunciations-and-malapropisms-plus-open-post/"
+   ]
+  },
+  {
+   "word": "dire",
+   "kind": "wrong",
+   "show": "rhoc",
+   "who": [
+    "Alexis Bellino"
+   ],
+   "eps": [
+    "rhoc-s07e10"
+   ],
+   "means": "Terrible, or desperate.",
+   "story": "Her poem for a glamping trip says \"our time is dire.\" It did have to rhyme with \"fire.\"",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2012/04/18/real-housewives-of-orange-county-recap-glamping-is-apparently-a-thing/"
+   ]
+  },
+  {
+   "word": "disengage",
+   "kind": "big",
+   "show": "rhoslc",
+   "who": [
+    "Meredith Marks",
+    "Jen Shah"
+   ],
+   "eps": [
+    "rhoslc-s01e04"
+   ],
+   "means": "To pull out of a fight.",
+   "story": "Jen wants Meredith to choose between her and Mary. Meredith says she's disengaging and leaves. It becomes her word.",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2020/12/03/real-housewives-of-salt-lake-city-recap-a-met-gala-luncheon-to-remember/"
+   ],
+   "guide": "Disengaging"
+  },
+  {
+   "word": "disheveled",
+   "kind": "fight",
+   "show": "rhonj",
+   "who": [
+    "Margaret Josephs",
+    "Jennifer Aydin"
+   ],
+   "eps": [
+    "rhonj-s13e11"
+   ],
+   "means": "Messy and untidy, especially hair and clothes.",
+   "story": "Margaret says sorry for a worse thing she called Jennifer, but she will not take back \"disheveled.\" Jennifer answers with a word of her own. See boogawolf.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2023/04/19/real-housewives-of-new-jersey-season-13-episode-11-jennifer-aydin-is-the-new-merriam-webster/",
+    "https://www.realitytea.com/2023/04/26/jennifer-aydin-explains-why-she-called-margaret-josephs-a-boogawolf-real-housewives-of-new-jersey-cast-reacts-to-insult/"
+   ]
+  },
+  {
+   "word": "distanth",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [
+    "rhonj-s03e21"
+   ],
+   "means": "Distance.",
+   "story": "Andy Cohen calls her out on it in the middle of a reunion.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2011/10/24/real-housewives-of-new-jersey-reunion-part-2-recap-teresa-barely-explains-it-all/"
+   ]
+  },
+  {
+   "word": "esophagus",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Annemarie Wiley",
+    "Sutton Stracke"
+   ],
+   "eps": [
+    "rhobh-s13e07",
+    "rhobh-s13e08"
+   ],
+   "means": "The tube from your throat to your stomach.",
+   "story": "Sutton says a narrow one is why she eats so little. Annemarie, a nurse anesthetist, says that doesn't add up, and then it's a storyline.",
+   "say": "ih-SAH-fuh-gus",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/12/07/real-housewives-of-beverly-hills-season-13-episode-7-recap-dazed-and-accused/",
+    "https://www.realitytea.com/2023/12/14/real-housewives-of-beverly-hills-season-13-episode-8-recap-esopha-gate/"
+   ]
+  },
+  {
+   "word": "ethninticity",
+   "kind": "made",
+   "show": "rhonj",
+   "who": [
+    "Danielle Staub"
+   ],
+   "eps": [
+    "rhonj-s02e15"
+   ],
+   "means": "Ethnicity, with an extra lap around the middle.",
+   "story": "Danielle is looking for her birth mother and has one clue to give the investigator: her \"ethninticity.\" The recapper rewound it over and over to get the spelling.",
+   "say": "eth-nin-TISS-i-tee",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2010/08/17/the-real-housewives-of-new-jersey-recap-a-special-kind-of-crazy/"
+   ]
+  },
+  {
+   "word": "fanciful tale",
+   "kind": "big",
+   "show": "rhoslc",
+   "who": [
+    "Lisa Barlow",
+    "Bronwyn Newport",
+    "Whitney Rose"
+   ],
+   "eps": [],
+   "means": "A made-up story.",
+   "story": "Bronwyn and Whitney ask Lisa about her lawsuits. She calls it a fanciful tale, several times.",
+   "part": "noun",
+   "when": "Season 6",
+   "sources": [
+    "https://www.sltrib.com/artsliving/2025/09/30/lisa-barlow-tequila-lawsuits/"
+   ]
+  },
+  {
+   "word": "femme fatale",
+   "kind": "looked",
+   "show": "rhoc",
+   "who": [
+    "Emily Simpson"
+   ],
+   "eps": [
+    "rhoc-s13e18"
+   ],
+   "means": "A woman who is beautiful and bad news.",
+   "story": "Nobody on the show knows what one is, and that includes Emily, who picks it as the theme for her mother-in-law's 70th birthday.",
+   "say": "fam fuh-TAL",
+   "part": "noun",
+   "origin": "French for \"disastrous woman,\" in English since the 1890s.",
+   "originUrl": "https://www.etymonline.com/word/femme%20fatale",
+   "sources": [
+    "https://www.realitytea.com/2018/11/20/real-housewives-of-orange-county-finale-recap/"
+   ]
+  },
+  {
+   "word": "Fix it, Jesus",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "Phaedra Parks"
+   ],
+   "eps": [],
+   "means": "A prayer for when other people are the problem.",
+   "story": "Phaedra's line for anything and anyone that could use some work.",
+   "part": "saying",
+   "when": "From Season 3 on",
+   "sources": [
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/",
+    "https://www.timeslive.co.za/lifestyle/2025-03-03-the-a-z-of-housewives-lingo-to-get-you-ready-for-durbans-spicy-return/"
+   ]
+  },
+  {
+   "word": "fla-mingle",
+   "kind": "made",
+   "show": "rhoc",
+   "who": [
+    "Gina Kirschenheiter",
+    "Heather Dubrow"
+   ],
+   "eps": [
+    "rhoc-s17e02"
+   ],
+   "means": "To mingle, near flamingos.",
+   "story": "It's Gina's word. Heather looks it up for her hair and makeup team, and they've never heard of it either.",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2023/06/15/real-housewives-of-orange-county-season-17-episode-2-recap/"
+   ]
+  },
+  {
+   "word": "fraudulent slip",
+   "kind": "wrong",
+   "show": "rhop",
+   "who": [
+    "Karen Huger",
+    "Katie Rost",
+    "Gizelle Bryant"
+   ],
+   "eps": [
+    "rhop-s01e11"
+   ],
+   "means": "A Freudian slip: saying what you secretly think by accident.",
+   "story": "Karen has just tried to insult Gizelle and missed. She jokes that it was \"a fraudulent slip.\" Katie fixes it on the spot.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2016/04/11/real-housewives-potomac-reunion-part-1-recap/"
+   ]
+  },
+  {
+   "word": "gaslighting",
+   "kind": "fight",
+   "show": "rhoa",
+   "who": [
+    "Drew Sidora"
+   ],
+   "eps": [
+    "rhoa-s14e19"
+   ],
+   "means": "Making somebody doubt their own memory or good sense.",
+   "story": "At the reunion Drew says she knew what the word meant. She just hadn't thought it was what Ralph did to her. Then the show rolls the clips.",
+   "part": "verb",
+   "origin": "From a 1938 play, Gas Light, and the films made of it: a husband tries to convince his wife she's losing her mind.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/gaslight",
+   "sources": [
+    "https://www.realitytea.com/2022/09/19/top-5-takeaways-from-real-housewives-of-atlanta-season-14-reunion-part-2/"
+   ]
+  },
+  {
+   "word": "ghetto",
+   "kind": "fight",
+   "show": "rhop",
+   "who": [
+    "Charrisse Jackson-Jordan",
+    "Gizelle Bryant"
+   ],
+   "eps": [
+    "rhop-s01e11"
+   ],
+   "means": "A part of a city where one group is forced to live. As an insult, it's about race and class.",
+   "story": "Charrisse uses it about Gizelle and her hairstylist at the crab boil. At the reunion she says it's a word everyone uses.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2016/04/11/real-housewives-potomac-reunion-part-1-recap/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "ghosting",
+   "kind": "looked",
+   "show": "rhoc",
+   "who": [
+    "Shannon Storms Beador",
+    "Gina Kirschenheiter",
+    "Heather Dubrow"
+   ],
+   "eps": [
+    "rhoc-s17e02"
+   ],
+   "means": "Dropping somebody by never answering them again.",
+   "story": "Shannon reads the Urban Dictionary entry out loud to Gina and Heather. Heather likes the site so much that she uses it later in the episode.",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2023/06/15/real-housewives-of-orange-county-season-17-episode-2-recap/"
+   ]
+  },
+  {
+   "word": "Giudice",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [
+    "rhonj-s04e13",
+    "rhonj-s06e11"
+   ],
+   "means": "Her own last name. She has said it more than one way over the years.",
+   "story": "Two recaps, two seasons apart, catch her switching. One wonders if it's \"Joodichee\" now.",
+   "part": "name",
+   "origin": "In Italian, giudice means judge.",
+   "originUrl": "https://en.wikipedia.org/wiki/Giudice",
+   "sources": [
+    "https://www.realitytea.com/2012/07/23/real-housewives-of-new-jersey-recap-meat-heads/",
+    "https://www.realitytea.com/2014/09/29/real-housewives-of-new-jersey-recap-hurricane-jim-lands-florida/"
+   ]
+  },
+  {
+   "word": "Gone With the Wind fabulous",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "Kenya Moore",
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s05e07"
+   ],
+   "means": "So fabulous that only a movie from 1939 can measure it.",
+   "story": "After a fight with Porsha in Anguilla, Kenya says it, twirls and leaves. She later sang it too.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/",
+    "https://www.eonline.com/news/1097694/housewives-history-kenya-moore-takes-us-back-to-gone-with-the-wind-fabulous"
+   ],
+   "guide": "Gone With the Wind fabulous"
+  },
+  {
+   "word": "guacamole",
+   "kind": "said",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer"
+   ],
+   "eps": [],
+   "means": "Mashed avocado dip.",
+   "story": "Ramona asks her housekeeper about the \"quacamola.\"",
+   "say": "gwah-kuh-MOH-lee",
+   "part": "noun",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ]
+  },
+  {
+   "word": "hadeda",
+   "kind": "big",
+   "show": "rhodubai",
+   "who": [
+    "Chanel Ayan",
+    "Taleen Marie"
+   ],
+   "eps": [],
+   "means": "A large African ibis with a very loud call.",
+   "story": "Ayan says Taleen has the energy of one.",
+   "say": "HAH-dee-dah",
+   "part": "noun",
+   "origin": "The bird is named after the noise it makes.",
+   "originUrl": "https://en.wikipedia.org/wiki/Hadada_ibis",
+   "sources": [
+    "https://www.cosmopolitanme.com/cosmo/real-housewives-of-dubai-memes"
+   ]
+  },
+  {
+   "word": "Hekyll and Jyde",
+   "kind": "wrong",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice",
+    "Jacqueline Laurita"
+   ],
+   "eps": [
+    "rhonj-s04e08"
+   ],
+   "means": "Jekyll and Hyde: one person with two faces, from Robert Louis Stevenson's 1886 story.",
+   "story": "Teresa is describing Jacqueline. TVLine hears \"Heckyll and Jyde,\" others hear \"Jive.\" Nobody hears Jekyll.",
+   "part": "saying",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/",
+    "https://www.realitytea.com/2012/06/18/real-housewives-of-new-jersey-recap-is-it-malicious-or-fabulicious/"
+   ]
+  },
+  {
+   "word": "Herman Munster shoes",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Kelly Bensimon",
+    "Alex McCord"
+   ],
+   "eps": [
+    "rhony-s04e18"
+   ],
+   "means": "Big, heavy platforms, like the dad's on The Munsters.",
+   "story": "LuAnn often gets the credit. At the Season 4 reunion it comes out that Kelly said it first.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2011/08/02/real-housewives-of-new-york-reunion-part-2-recap-money-certainly-cant-buy-you-class/"
+   ]
+  },
+  {
+   "word": "high body count hair",
+   "kind": "made",
+   "show": "rhoslc",
+   "who": [
+    "Angie Katsanevas",
+    "Britani Bateman"
+   ],
+   "eps": [
+    "rhoslc-s05e12",
+    "rhoslc-s06e15"
+   ],
+   "means": "Body count is slang for how many people you've slept with. The hair is big.",
+   "story": "Angie says it to Britani at Meredith's bat mitzvah, then adds the dress and the heels. It wins Angie a comedy award, and Britani says she has trademarked \"high body count.\"",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2025/08/07/rhoslc-lisa-barlow-says-angie-katsanevas-stole-iconic-quote-from-gays/",
+    "https://www.realitytea.com/2024/12/05/real-housewives-of-salt-lake-city-season-5-episode-12-recap-mazel-meredith/",
+    "https://www.realitytea.com/2025/12/31/real-housewives-of-salt-lake-city-rhoslc-season-6-episode-15-recap-opas-and-outburts/"
+   ],
+   "guide": "High body count",
+   "quiet": true
+  },
+  {
+   "word": "historical friend",
+   "kind": "fight",
+   "show": "rhoc",
+   "who": [
+    "Heather Dubrow",
+    "Tamra Judge",
+    "Jennifer Pedranti"
+   ],
+   "eps": [
+    "rhoc-s18e19"
+   ],
+   "means": "Somebody you wouldn't pick today, but you go way back.",
+   "story": "Jennifer says at the reunion that Heather calls Tamra this. Heather says she doesn't talk like that.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2024/11/14/real-housewives-of-orange-county-rhoc-season-18-episode-19-recap-reunion-part-2/"
+   ]
+  },
+  {
+   "word": "Hoanna",
+   "kind": "said",
+   "show": "rhom",
+   "who": [
+    "Adriana de Moura",
+    "Joanna Krupa"
+   ],
+   "eps": [
+    "rhom-s02e16"
+   ],
+   "means": "Joanna, with the J said as an H, the Spanish way.",
+   "story": "Joanna has said Adriana speaks Spanglish, a mix of Spanish and English. At the reunion Adriana says her name this way and is not being kind.",
+   "part": "name",
+   "sources": [
+    "https://www.realitytea.com/2012/12/28/real-housewives-of-miami-recap-fire-up-the-pinto/"
+   ]
+  },
+  {
+   "word": "hole mill",
+   "kind": "wrong",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer"
+   ],
+   "eps": [],
+   "means": "A molehill, as in \"making a mountain out of a molehill\": making a big deal of a small one.",
+   "story": "Ramona switches the halves and keeps going.",
+   "part": "saying",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ]
+  },
+  {
+   "word": "Homeless Not Toothless",
+   "kind": "wrong",
+   "show": "rhobh",
+   "who": [
+    "Kathy Hilton",
+    "Dorit Kemsley"
+   ],
+   "eps": [],
+   "means": "A charity that gives free dental care to people who are homeless.",
+   "story": "Dorit is raising money for it. Kathy gets the name inside out, then explains that she has worked with both groups.",
+   "part": "name",
+   "when": "Season 12",
+   "sources": [
+    "https://screenrant.com/rhobh-fans-laughing-homeless-not-toothless-charity-name/",
+    "https://www.realitytea.com/2023/04/15/5-of-the-funniest-real-housewives/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "Hot Girl Summer",
+   "kind": "looked",
+   "show": "rhobh",
+   "who": [
+    "Rachel Zoe",
+    "Kyle Richards",
+    "Dorit Kemsley"
+   ],
+   "eps": [
+    "rhobh-s15e01"
+   ],
+   "means": "A summer of fun, confidence and nobody's husband. Megan Thee Stallion started it in 2019.",
+   "story": "Rachel asks who wants one. Dorit does. Kyle isn't sure what it is.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2025/12/04/real-housewives-of-beverly-hills-rhobh-season-15-episode-1-recap-hot-girl-summer/"
+   ]
+  },
+  {
+   "word": "hunky-dory",
+   "kind": "looked",
+   "show": "rhobh",
+   "who": [
+    "Kathy Hilton",
+    "Sutton Stracke"
+   ],
+   "eps": [
+    "rhobh-s11e08"
+   ],
+   "means": "Just fine.",
+   "story": "Sutton cries that she can't pretend everything is hunky-dory. Kathy asks who Hunky Dory is.",
+   "part": "adjective",
+   "origin": "\"Hunk\" was home base in old New York street games. Nobody is sure about the \"dory.\"",
+   "originUrl": "https://www.merriam-webster.com/dictionary/hunky-dory",
+   "sources": [
+    "https://www.realitytea.com/2024/01/14/sutton-strackes-most-iconic-quotes/",
+    "https://thetab.com/realityshrine/2021/07/09/who-is-hunky-dory-rhobh/"
+   ],
+   "guide": "Hunky dory"
+  },
+  {
+   "word": "hypocrite",
+   "kind": "fight",
+   "show": "rhoc",
+   "who": [
+    "Gretchen Rossi",
+    "Vicki Gunvalson"
+   ],
+   "eps": [
+    "rhoc-s08e11",
+    "rhoc-s07e21"
+   ],
+   "means": "Somebody who does what they tell you not to.",
+   "story": "It starts as the word of the night at the Season 7 reunion. A year later Gretchen calls Vicki one in tears, and Vicki stops to teach her the definition.",
+   "part": "noun",
+   "origin": "From the Greek for a stage actor.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/hypocrite",
+   "sources": [
+    "https://www.realitytea.com/2013/06/11/real-housewives-of-orange-county-recap-5/",
+    "https://www.realitytea.com/2012/07/11/real-housewives-of-orange-county-reunion-part-one-dont-get-mad-out-your-friends-dirty-secrets/"
+   ]
+  },
+  {
+   "word": "I said what I said",
+   "kind": "made",
+   "show": "rhoa",
+   "who": [
+    "NeNe Leakes",
+    "Kandi Burruss"
+   ],
+   "eps": [],
+   "means": "No, I will not be taking that back.",
+   "story": "Kandi asks NeNe to answer for a comment about her mother at the Season 6 reunion. This is the answer.",
+   "part": "saying",
+   "when": "Season 6 reunion",
+   "sources": [
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/"
+   ]
+  },
+  {
+   "word": "indiscrepancies",
+   "kind": "made",
+   "show": "rhoc",
+   "who": [
+    "Gretchen Rossi",
+    "Vicki Gunvalson"
+   ],
+   "eps": [
+    "rhoc-s08e12",
+    "rhoc-s08e15"
+   ],
+   "means": "Indiscretions, things you shouldn't have done, mixed with discrepancies, things that don't add up.",
+   "story": "Gretchen's word for what Vicki is supposed to have been up to. She uses it in more than one episode.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2013/06/18/real-housewives-of-orange-county-recap-cheeseburger/",
+    "https://www.realitytea.com/2013/07/16/real-housewives-of-orange-county-recap-frost-bitchen/"
+   ]
+  },
+  {
+   "word": "indistinguishable",
+   "kind": "wrong",
+   "show": "rhoslc",
+   "who": [
+    "Britani Bateman",
+    "Meredith Marks"
+   ],
+   "eps": [
+    "rhoslc-s05e19"
+   ],
+   "means": "So alike that you can't tell them apart. She wants \"unmistakable.\"",
+   "story": "Britani says she heard Meredith being sick, because the sound is \"indistinguishable.\" That is Meredith's argument.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2025/02/06/real-housewives-of-salt-lake-city-rhoslc-season-5-reunion-part-3-recap/"
+   ]
+  },
+  {
+   "word": "ingredientses",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "Ingredients. All of them, twice.",
+   "story": "Teresa is selling her bellini line to wine experts and wants them to know what's in it. Her husband Joe has already called the experts \"neurologists.\"",
+   "say": "in-GREE-dee-ent-siz",
+   "part": "noun",
+   "when": "Season 4",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/",
+    "https://realityblurb.com/2021/07/25/teresa-giudices-top-18-mispronunciations-and-malapropisms-plus-open-post/"
+   ]
+  },
+  {
+   "word": "insecure",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Camille Grammer",
+    "Kyle Richards",
+    "Taylor Armstrong",
+    "Kim Richards"
+   ],
+   "eps": [
+    "rhobh-s01e06"
+   ],
+   "means": "Not sure of yourself.",
+   "story": "Who called Camille insecure? At dinner in New York, Camille wants a name. Kim is asked to back up her sister and says she gets nervous.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2010/11/19/the-real-housewives-of-beverly-hills-recap-the-pecking-order/"
+   ]
+  },
+  {
+   "word": "ironic",
+   "kind": "fight",
+   "show": "rhoc",
+   "who": [
+    "Vicki Gunvalson",
+    "Gretchen Rossi"
+   ],
+   "eps": [
+    "rhoc-s08e15"
+   ],
+   "means": "When things turn out the opposite of what you'd expect, in a way that stings.",
+   "story": "Gretchen says \"hypocritical.\" Vicki says the word is \"ironic.\" They fight about the word and not the thing it's about.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2013/07/16/real-housewives-of-orange-county-recap-frost-bitchen/"
+   ]
+  },
+  {
+   "word": "jovial",
+   "kind": "said",
+   "show": "rhoa",
+   "who": [
+    "Apollo Nida",
+    "Phaedra Parks"
+   ],
+   "eps": [
+    "rhoa-s06e19"
+   ],
+   "means": "Cheerful and friendly.",
+   "story": "Apollo was just being \"juvial\" when he talked to Kenya. Phaedra corrects the word, then the behavior.",
+   "say": "JOO-vee-ul",
+   "part": "adjective",
+   "origin": "From Jove, or Jupiter. People born under that planet were meant to be merry.",
+   "originUrl": "https://www.etymonline.com/word/jovial",
+   "sources": [
+    "https://www.realitytea.com/2014/03/24/real-housewives-of-atlanta-recap-99-problems-and-patricia-is-one/"
+   ]
+  },
+  {
+   "word": "Justin Beaver",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "Justin Bieber, the singer.",
+   "story": "It comes up around the family portrait in Season 3.",
+   "part": "name",
+   "when": "Season 3",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/"
+   ]
+  },
+  {
+   "word": "khaki",
+   "kind": "said",
+   "show": "rhony",
+   "who": [
+    "Jessel Taank"
+   ],
+   "eps": [
+    "rhony-s14e01"
+   ],
+   "means": "A sandy tan color, and the trousers.",
+   "story": "The dress code is black, khaki, metal or leopard print. Jessel says something closer to \"cocky.\" She isn't wrong: \"KAH-key\" is how it's said in Britain.",
+   "say": "KAK-ee, or KAH-key in Britain",
+   "part": "noun",
+   "origin": "From an Urdu and Hindi word for dust-colored.",
+   "originUrl": "https://www.etymonline.com/word/khaki",
+   "sources": [
+    "https://www.realitytea.com/2023/07/17/real-housewives-of-new-york-city-season-14-premiere-recap-rhony/"
+   ]
+  },
+  {
+   "word": "LGBTQ",
+   "kind": "looked",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Carole Radziwill"
+   ],
+   "eps": [
+    "rhony-s05e02"
+   ],
+   "means": "Lesbian, gay, bisexual, transgender and queer (or questioning).",
+   "story": "Ramona asks Carole what the letters stand for. Earlier she had called herself a big supporter of GLAAD.",
+   "part": "abbreviation",
+   "sources": [
+    "https://www.realitytea.com/2012/06/12/real-housewives-of-new-york-recap-pinot-lationships/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "loyalty",
+   "kind": "big",
+   "show": "rhonj",
+   "who": [
+    "Dolores Catania"
+   ],
+   "eps": [],
+   "means": "Standing by your people. In New Jersey, see also: everything.",
+   "story": "Her Season 8 tagline says to look it up in the dictionary and you'll find her face.",
+   "part": "noun",
+   "when": "Season 8 tagline",
+   "sources": [
+    "https://www.realitytea.com/2024/08/15/dolores-catania-memorable-quotes-rhonj/"
+   ]
+  },
+  {
+   "word": "malicious",
+   "kind": "big",
+   "show": "rhonj",
+   "who": [
+    "Melissa Gorga",
+    "Teresa Giudice"
+   ],
+   "eps": [
+    "rhonj-s04e08"
+   ],
+   "means": "Meaning to do harm.",
+   "story": "The word of the night. It's said so often that the recapper wanted a count, and it keeps coming out \"MEL-icious.\"",
+   "say": "muh-LISH-us",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2012/06/18/real-housewives-of-new-jersey-recap-is-it-malicious-or-fabulicious/"
+   ]
+  },
+  {
+   "word": "manipulative",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Eileen Davidson",
+    "Lisa Vanderpump"
+   ],
+   "eps": [
+    "rhobh-s06e22"
+   ],
+   "means": "Getting people to do what you want without them seeing it.",
+   "story": "Eileen's word for Lisa. She uses it so much that the recapper wonders if Merriam-Webster is paying her.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2016/04/27/real-housewives-beverly-hills-reunion-part-2-recap-hypocrisy/"
+   ]
+  },
+  {
+   "word": "median",
+   "kind": "wrong",
+   "show": "rhoc",
+   "who": [
+    "Vicki Gunvalson"
+   ],
+   "eps": [
+    "rhoc-s10e06"
+   ],
+   "means": "The middle number, or the strip down a highway. Somebody who talks to the dead is a medium.",
+   "story": "Vicki is going to one to reach her mom, who had just died. Everybody knows what she means.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2015/07/14/real-housewives-of-orange-county-recap-tamra-judge-grandma/"
+   ]
+  },
+  {
+   "word": "mediation",
+   "kind": "big",
+   "show": "rhop",
+   "who": [
+    "Stacey Rusch",
+    "Ashley Darby"
+   ],
+   "eps": [
+    "rhop-s09e09"
+   ],
+   "means": "Working out a fight with somebody neutral in the room.",
+   "story": "Stacey and Ashley both have one for their divorces, in the same episode.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2024/12/01/real-housewives-of-potomac-rhop-season-9-episode-9-recap-mediation-nation/"
+   ]
+  },
+  {
+   "word": "monkey in the middle",
+   "kind": "looked",
+   "show": "rhoc",
+   "who": [
+    "Peggy Sulahian"
+   ],
+   "eps": [],
+   "means": "A game where two people keep a ball from the one in between. Also, being stuck between two friends.",
+   "story": "The women quiz Peggy on sayings like this one. She grew up with Armenian and tells them she could do the same to them.",
+   "part": "saying",
+   "when": "Season 12",
+   "sources": [
+    "https://www.etonline.com/rhoc-star-peggy-sulahian-names-her-biggest-bully-after-being-pushed-her-limit-iceland-exclusive"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "Munchausen",
+   "kind": "said",
+   "show": "rhobh",
+   "who": [
+    "Lisa Rinna",
+    "Yolanda Hadid"
+   ],
+   "eps": [
+    "rhobh-s06e12",
+    "rhobh-s06e11"
+   ],
+   "means": "A mental disorder in which somebody fakes being ill, or makes themselves ill, for the attention. Doctors now say factitious disorder.",
+   "story": "Lisa repeats the word about Yolanda, who has Lyme disease. It takes over the season. Yolanda says it \"HauschenMousen\" and reads a definition out loud.",
+   "say": "MUN-chow-zen",
+   "part": "noun",
+   "origin": "Dr. Richard Asher named it in 1951 after Baron Munchausen, the storybook liar.",
+   "originUrl": "https://en.wikipedia.org/wiki/Munchhausen_syndrome",
+   "sources": [
+    "https://www.realitytea.com/2016/02/17/real-housewives-beverly-hills-recap-mouschen-houschen/",
+    "https://www.realitytea.com/2016/02/10/real-housewives-beverly-hills-recap-4000-baggage/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "myopic",
+   "kind": "looked",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Sonja Morgan"
+   ],
+   "eps": [
+    "rhony-s06e01"
+   ],
+   "means": "Nearsighted. Said of a person, it means only seeing your own side.",
+   "story": "Ramona and Sonja argue over how you say it and how you use it. Then they use it on Aviva.",
+   "say": "my-AH-pik",
+   "part": "adjective",
+   "origin": "From Greek words for \"closed\" and \"eye.\"",
+   "originUrl": "https://www.etymonline.com/word/myopic",
+   "sources": [
+    "https://www.realitytea.com/2014/03/12/real-housewives-of-new-york-recap-3/"
+   ]
+  },
+  {
+   "word": "narcissistic",
+   "kind": "looked",
+   "show": "rhop",
+   "who": [
+    "Charrisse Jackson-Jordan",
+    "Robyn Dixon",
+    "Karen Huger"
+   ],
+   "eps": [
+    "rhop-s01e12"
+   ],
+   "means": "In love with yourself.",
+   "story": "Charrisse says it means enjoying tearing other people down to feel good. Robyn doesn't trust that and opens Dictionary.com on her phone, mid-reunion.",
+   "say": "nar-suh-SIS-tik",
+   "part": "adjective",
+   "origin": "From Narcissus, who fell in love with his own reflection.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/narcissism",
+   "sources": [
+    "https://www.realitytea.com/2016/04/18/real-housewives-potomac-reunion-part-2-recap/"
+   ]
+  },
+  {
+   "word": "neurologist",
+   "kind": "wrong",
+   "show": "rhonj",
+   "who": [
+    "Joe Giudice"
+   ],
+   "eps": [],
+   "means": "A doctor for the brain and nerves. The word for a wine expert is oenologist, said ee-NOL-uh-jist.",
+   "story": "Joe is looking at a table of wine experts at the time.",
+   "part": "noun",
+   "when": "Season 4",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/"
+   ]
+  },
+  {
+   "word": "non-factor",
+   "kind": "fight",
+   "show": "rhoa",
+   "who": [
+    "Kenya Moore",
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s05e07"
+   ],
+   "means": "Somebody who doesn't matter here.",
+   "story": "Porsha and Kenya shout it in Anguilla, and nobody agrees on who said it first. The recap from that night gives it to Porsha. Later write-ups give it to Kenya.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2012/12/17/real-housewives-of-atlanta-recap-redefining-fabulous/",
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/"
+   ]
+  },
+  {
+   "word": "Norwegian",
+   "kind": "wrong",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [
+    "rhonj-s03e14"
+   ],
+   "means": "Somebody from Norway. The storm is a nor'easter.",
+   "story": "Teresa means the storm they're expecting on Tuesday.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2011/08/22/real-housewives-of-new-jersey-recap-goddesses-gone-wild-ashleys-still-ashley/"
+   ]
+  },
+  {
+   "word": "offended",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Ken Todd",
+    "Kyle Richards",
+    "Taylor Armstrong"
+   ],
+   "eps": [
+    "rhobh-s02e01"
+   ],
+   "means": "Hurt or insulted.",
+   "story": "Ken says something about therapy and Taylor leaves the table. He'll agree that he hurt her feelings. He won't agree that he offended her.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2011/09/06/real-housewives-of-beverly-hills-season-2-premiere-recap-the-more-things-change-the-more-they-stay-the-same/"
+   ]
+  },
+  {
+   "word": "oil and vinegar",
+   "kind": "wrong",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Bethenny Frankel"
+   ],
+   "eps": [
+    "rhony-s09e15"
+   ],
+   "means": "The saying is \"oil and water,\" two things that don't mix. Oil and vinegar is a salad dressing.",
+   "story": "Ramona is explaining why she and Bethenny don't get along, and real bottles of both are on the table. She won't change it. To be fair, oil and vinegar separate too.",
+   "part": "saying",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/",
+    "https://www.realitytea.com/2017/07/13/real-housewives-of-new-york-recap-oil-vinegar/"
+   ]
+  },
+  {
+   "word": "omen",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice",
+    "Danielle Cabral"
+   ],
+   "eps": [
+    "rhonj-s14e12"
+   ],
+   "means": "A sign of something to come, good or bad.",
+   "story": "A house Dolores had found for a trip has burned down. Jennifer calls it divine intervention. Teresa agrees and calls it an \"ome.\" Danielle puts the end back on.",
+   "say": "OH-men",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2024/07/29/real-housewives-of-new-jersey-season-14-episode-12-recap-dont-trial-this-at-home/"
+   ]
+  },
+  {
+   "word": "Osu",
+   "kind": "looked",
+   "show": "rhop",
+   "who": [
+    "Nneka Ihim",
+    "Wendy Osefo",
+    "Ashley Darby"
+   ],
+   "eps": [
+    "rhop-s08e02"
+   ],
+   "means": "In Igbo culture in Nigeria, a caste of people who were shunned. Calling a family this is a serious insult.",
+   "story": "Nneka and Ashley talk about a blog rumor that Wendy's family is Osu. It stays a fight all season.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/11/13/real-housewives-of-potomac-season-8-episode-2-recap/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "out of left field",
+   "kind": "wrong",
+   "show": "rhoc",
+   "who": [
+    "Peggy Sulahian"
+   ],
+   "eps": [],
+   "means": "From nowhere. It comes from baseball.",
+   "story": "Peggy says it herself, then says she doesn't know what it means.",
+   "part": "saying",
+   "when": "Season 12",
+   "sources": [
+    "https://us.blastingnews.com/showbiz-tv/2017/11/is-peggy-sulahian-on-her-way-out-of-the-real-housewives-of-orange-county-002147301.html"
+   ]
+  },
+  {
+   "word": "pastor",
+   "kind": "said",
+   "show": "rhoc",
+   "who": [
+    "Tamra Judge"
+   ],
+   "eps": [
+    "rhoc-s10e22"
+   ],
+   "means": "The leader of a church.",
+   "story": "Tamra says \"pasture.\" Andy asks about it at the reunion, and it's on purpose: to her, \"pastor\" sounds like the pork in a taco.",
+   "say": "PASS-ter",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2015/11/02/real-housewives-of-orange-county-reunion-part-3-recap/"
+   ]
+  },
+  {
+   "word": "peanut gallery",
+   "kind": "looked",
+   "show": "rhoc",
+   "who": [
+    "Peggy Sulahian"
+   ],
+   "eps": [
+    "rhoc-s12e12"
+   ],
+   "means": "People who comment when nobody asked.",
+   "story": "Another saying the group springs on Peggy.",
+   "part": "noun",
+   "origin": "From the cheapest seats in a theater, where the snack was peanuts.",
+   "originUrl": "https://www.etymonline.com/word/peanut",
+   "sources": [
+    "https://www.etonline.com/rhoc-star-peggy-sulahian-names-her-biggest-bully-after-being-pushed-her-limit-iceland-exclusive",
+    "https://www.realitytea.com/2017/09/26/real-housewives-of-orange-county-recap-boobs-voyage/"
+   ]
+  },
+  {
+   "word": "perfunctory",
+   "kind": "big",
+   "show": "rhonj",
+   "who": [
+    "Dolores Catania",
+    "Siggy Flicker",
+    "Margaret Josephs"
+   ],
+   "eps": [
+    "rhonj-s08e03"
+   ],
+   "means": "Done quickly and without caring, just to get it over with.",
+   "story": "Dolores uses it, correctly, for Margaret's text to Siggy. Siggy has no idea what she means but agrees to meet Margaret anyway.",
+   "say": "per-FUNK-tuh-ree",
+   "part": "adjective",
+   "origin": "From a Latin word for careless.",
+   "originUrl": "https://www.etymonline.com/word/perfunctory",
+   "sources": [
+    "https://www.realitytea.com/2017/10/19/real-housewives-new-jersey-recap-apology/"
+   ]
+  },
+  {
+   "word": "pernicious",
+   "kind": "big",
+   "show": "rhobh",
+   "who": [
+    "Camille Grammer"
+   ],
+   "eps": [
+    "rhobh-s03e20"
+   ],
+   "means": "Harmful in a slow, sneaky way.",
+   "story": "Camille's word. She says it in Season 1, credits her English degree, and is still tied to it in the recaps two years later.",
+   "say": "per-NISH-us",
+   "part": "adjective",
+   "when": "Season 1",
+   "origin": "From the Latin for \"ruin.\"",
+   "originUrl": "https://www.merriam-webster.com/dictionary/pernicious",
+   "sources": [
+    "https://tvtropes.org/pmwiki/pmwiki.php/Characters/TheRealHousewivesOfBeverlyHillsOGs",
+    "https://www.realitytea.com/2013/03/26/real-housewives-of-beverly-hills-season-finale-recap-i-love-you-but-i-love-you-not/"
+   ]
+  },
+  {
+   "word": "personify",
+   "kind": "wrong",
+   "show": "rhoc",
+   "who": [
+    "Gretchen Rossi",
+    "Vicki Gunvalson"
+   ],
+   "eps": [
+    "rhoc-s08e15"
+   ],
+   "means": "To give a thing human qualities. Seeing your own faults in somebody else is projecting.",
+   "story": "Gretchen says Vicki is trying to \"personify onto\" her.",
+   "say": "per-SAH-nih-fy",
+   "part": "verb",
+   "sources": [
+    "https://www.realitytea.com/2013/07/16/real-housewives-of-orange-county-recap-frost-bitchen/"
+   ]
+  },
+  {
+   "word": "pornography",
+   "kind": "wrong",
+   "show": "rhoslc",
+   "who": [
+    "Mary Cosby",
+    "Whitney Rose",
+    "Heather Gay"
+   ],
+   "eps": [],
+   "means": "The word Mary wants is \"predator.\"",
+   "story": "In the van in Palm Springs, Mary tells Whitney, \"You called me a pornography.\" Whitney says she never said that. Heather, who is ill in the corner, lifts her head, says \"Predator\" and lies back down.",
+   "part": "noun",
+   "when": "Season 4, Palm Springs",
+   "sources": [
+    "https://www.realitytea.com/2024/09/19/real-housewives-of-salt-lake-city-most-iconic-quotes/",
+    "https://www.sltrib.com/artsliving/2023/09/19/real-housewives-slc-episode-recap/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "press like a lee",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer"
+   ],
+   "eps": [],
+   "means": "Nobody knows.",
+   "story": "Ramona says it while swearing she doesn't talk to the press. Years later, fans and writers are still working on it.",
+   "part": "saying",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ]
+  },
+  {
+   "word": "prostitution whore",
+   "kind": "made",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice",
+    "Danielle Staub"
+   ],
+   "eps": [
+    "rhonj-s01e06"
+   ],
+   "means": "Strictly speaking, it says the same thing twice.",
+   "story": "Teresa shouts it at Danielle on her way to flipping the table in the Season 1 finale. It's the most quoted phrase the show has made.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/06/13/iconic-catchphrases-real-housewives-of-new-jersey-stars/",
+    "https://time.com/collections/reality-tv-most-influential-seasons/6197788/the-real-housewives-of-new-jersey-table-flip-story-behind/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "psycho ward",
+   "kind": "wrong",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer"
+   ],
+   "eps": [],
+   "means": "A psych ward: the psychiatric floor of a hospital.",
+   "story": "Another of the expressions Screen Rant collected as Ramona-isms.",
+   "part": "noun",
+   "sources": [
+    "https://screenrant.com/rhony-best-ramona-isms-expressions/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "ragamuffin",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Kyle Richards",
+    "Denise Richards",
+    "Sutton Stracke"
+   ],
+   "eps": [
+    "rhobh-s10e04"
+   ],
+   "means": "Somebody in scruffy clothes, usually a child.",
+   "story": "Denise goes to get ice cream, and Kyle leans over and says it to Sutton.",
+   "part": "noun",
+   "origin": "Ragamoffyn is a demon in the medieval poem Piers Plowman.",
+   "originUrl": "https://www.merriam-webster.com/dictionary/ragamuffin",
+   "sources": [
+    "https://www.realitytea.com/2020/05/08/denise-richards-shades-kyle-richards-after-she-called-denise-a-ragamuffin-kyle-responds/",
+    "https://www.realitytea.com/2020/05/07/real-housewives-of-beverly-hills-recap-all-out-war/"
+   ]
+  },
+  {
+   "word": "reggae",
+   "kind": "said",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Carole Radziwill"
+   ],
+   "eps": [
+    "rhony-s08e01"
+   ],
+   "means": "Jamaica's music.",
+   "story": "Ramona says \"ri-gay.\" Carole corrects her over lunch, and after a few tries Ramona lands on \"ray-gay\" and looks very pleased.",
+   "say": "REG-ay",
+   "part": "noun",
+   "origin": "Toots and the Maytals put the word on a record first, in 1968, and spelled it \"Reggay.\"",
+   "originUrl": "https://en.wikipedia.org/wiki/Reggae",
+   "sources": [
+    "https://www.realitytea.com/2016/04/07/real-housewives-new-york-recap-ri-lationships/"
+   ]
+  },
+  {
+   "word": "Rumpy-Pumpy",
+   "kind": "big",
+   "show": "rhobh",
+   "who": [
+    "Lisa Vanderpump"
+   ],
+   "eps": [
+    "rhobh-s04e04"
+   ],
+   "means": "British slang for a roll in the hay.",
+   "story": "Lisa names a puppy this.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2013/11/26/real-housewives-of-beverly-hills-recap-wtf/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "Salahism",
+   "kind": "made",
+   "show": "rhodc",
+   "who": [
+    "Stacie Scott Turner",
+    "Michaele Salahi",
+    "Tareq Salahi"
+   ],
+   "eps": [],
+   "means": "Total self-centeredness, by Stacie's definition.",
+   "story": "Andy reads the definition aloud at the reunion, to the Salahis.",
+   "say": "suh-LAH-hee-iz-um",
+   "part": "noun",
+   "when": "Season 1 reunion",
+   "sources": [
+    "https://www.realitytea.com/2010/10/22/the-real-housewives-of-dc-reunion-recap-lies-du-salahi/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "Satan",
+   "kind": "said",
+   "show": "rhoc",
+   "who": [
+    "Vicki Gunvalson"
+   ],
+   "eps": [
+    "rhoc-s10e18"
+   ],
+   "means": "The Devil.",
+   "story": "Vicki believes he is loose in Coto de Caza, and she says him \"Saton,\" to rhyme with Vuitton.",
+   "say": "SAY-tun",
+   "part": "name",
+   "sources": [
+    "https://www.realitytea.com/2015/10/06/real-housewives-orange-county-recap-satonists/"
+   ]
+  },
+  {
+   "word": "satchels of gold",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Kelly Bensimon",
+    "Bethenny Frankel"
+   ],
+   "eps": [],
+   "means": "Still not known.",
+   "story": "Kelly says it on Scary Island, on the night that also gave us jelly beans and \"Go to sleep!\"",
+   "part": "noun",
+   "when": "Season 3, St. John",
+   "sources": [
+    "https://www.bustle.com/p/the-one-real-housewives-vacation-thats-worth-revisiting-didnt-include-a-whole-lot-of-randr-10160938"
+   ]
+  },
+  {
+   "word": "seedlings",
+   "kind": "made",
+   "show": "rhobh",
+   "who": [
+    "Sutton Stracke",
+    "Kyle Richards"
+   ],
+   "eps": [
+    "rhobh-s13e19"
+   ],
+   "means": "Baby plants. Here, small hints left to grow. The usual word is \"seeds.\"",
+   "story": "Sutton says Kyle has been dropping them about her. Andy asks Crystal if she saw any. She did.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2024/03/07/real-housewives-of-beverly-hills-season-13-reunion-part-2-recap/"
+   ]
+  },
+  {
+   "word": "shade",
+   "kind": "looked",
+   "show": "rhoa",
+   "who": [
+    "Kim Fields",
+    "Cynthia Bailey"
+   ],
+   "eps": [
+    "rhoa-s08e08"
+   ],
+   "means": "An insult so smooth you might miss it.",
+   "story": "Cynthia offers Kim some sunglasses. Kim thinks she's being shady. They're sunglasses.",
+   "part": "noun",
+   "origin": "From Black and Latino ballroom culture. Dorian Corey explains it in the 1990 film Paris Is Burning: you don't have to say somebody is ugly, because they know.",
+   "originUrl": "https://en.wikipedia.org/wiki/Throw_shade",
+   "sources": [
+    "https://www.realitytea.com/2015/12/28/real-housewives-of-atlanta-recap-messy-business-episode/"
+   ]
+  },
+  {
+   "word": "side-eye",
+   "kind": "wrong",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Sonja Morgan"
+   ],
+   "eps": [],
+   "means": "A sideways look that says plenty.",
+   "story": "Sonja tells Ramona that somebody just gave her the side-eye. Ramona hears \"cyanide\" and asks if that doesn't kill you. It does.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2023/04/30/top-real-housewives-laugh-out-loud-moments/"
+   ]
+  },
+  {
+   "word": "sippy cup",
+   "kind": "looked",
+   "show": "rhoa",
+   "who": [
+    "Phaedra Parks",
+    "Cynthia Bailey"
+   ],
+   "eps": [
+    "rhoa-s05e12"
+   ],
+   "means": "A toddler's cup with a lid. S-I-P-P-Y, space, C-U-P.",
+   "story": "At a child's party, Phaedra and Cynthia end up in what may be the first spelling bee in Housewives history.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2013/01/21/real-housewives-of-atlanta-recap-7/"
+   ]
+  },
+  {
+   "word": "slam pig",
+   "kind": "fight",
+   "show": "rhori",
+   "who": [
+    "Rosie DiMare",
+    "Kelsey Swanson",
+    "Alicia Carmody"
+   ],
+   "eps": [
+    "rhori-s01e09"
+   ],
+   "means": "A nasty name for a woman, about her looks and who she sleeps with.",
+   "story": "Rosie says it, and searches for it jump. The show reads out a definition. Kelsey then turns up to trivia night in a Miss Slam Pig sash and tiara.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2026/05/24/real-housewives-of-rhode-island-rhori-episode-9-recap-questionable-behavior/",
+    "https://www.thedailybeast.com/obsessed/the-real-housewives-insult-so-wild-fans-had-to-google-it/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "smell like hospital",
+   "kind": "big",
+   "show": "rhoslc",
+   "who": [
+    "Mary Cosby",
+    "Jen Shah"
+   ],
+   "eps": [],
+   "means": "Like disinfectant and worry.",
+   "story": "Mary says it to Jen, who had been visiting a sick relative. Mary doesn't like hospitals. It starts the show's first big feud.",
+   "part": "saying",
+   "when": "Season 1",
+   "sources": [
+    "https://www.realitytea.com/2024/09/19/real-housewives-of-salt-lake-city-most-iconic-quotes/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "society",
+   "kind": "fight",
+   "show": "rhod",
+   "who": [
+    "Kameron Westcott",
+    "D'Andra Simmons"
+   ],
+   "eps": [],
+   "means": "In Dallas, the families whose names are on the buildings.",
+   "story": "Kameron says at the Season 3 reunion that she hates the word. Much of the season was about who was in it.",
+   "part": "noun",
+   "when": "Season 3 reunion",
+   "sources": [
+    "https://www.realitytea.com/2018/12/13/real-housewives-of-dallas-reunion-part-2-recap-spitfires-and-liars/"
+   ]
+  },
+  {
+   "word": "sociopath",
+   "kind": "looked",
+   "show": "rhonj",
+   "who": [
+    "Jacqueline Laurita",
+    "Teresa Giudice"
+   ],
+   "eps": [
+    "rhonj-s05e11",
+    "rhonj-s05e04"
+   ],
+   "means": "Somebody who acts without guilt or care for other people. Doctors now say antisocial personality disorder.",
+   "story": "Jacqueline calls Teresa one and tells her to Google it. On the party bus, Teresa does. The screen says it's an anti-social personality. Teresa says she is not anti-social.",
+   "say": "SO-see-oh-path",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2013/08/12/real-housewives-of-new-jersey-recap-7/",
+    "https://www.realitytea.com/2013/06/24/real-housewives-of-new-jersey-recap-tables-for-trash-cans/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "systematic bullying",
+   "kind": "big",
+   "show": "rhony",
+   "who": [
+    "Kelly Bensimon",
+    "Sonja Morgan"
+   ],
+   "eps": [
+    "rhony-s03e17"
+   ],
+   "means": "Bullying that follows a plan.",
+   "story": "Kelly's name, at the reunion, for what happened to her on the island. Sonja can't remember being part of it.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2010/06/18/recap-the-real-housewives-of-new-york-city-reunion-part-3/"
+   ]
+  },
+  {
+   "word": "the dictionary",
+   "kind": "fight",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice",
+    "Kathy Wakile"
+   ],
+   "eps": [
+    "rhonj-s06e16"
+   ],
+   "means": "A book of words and what they mean. In New Jersey, also an insult you can gift wrap.",
+   "story": "At the reunion Teresa is still angry that somebody gave her one as a \"joke.\" She says so to Kathy and Rosie.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2014/11/03/real-housewives-of-new-jersey-reunion-part-1-recap-fambly-first/"
+   ]
+  },
+  {
+   "word": "the help",
+   "kind": "fight",
+   "show": "rhop",
+   "who": [
+    "Karen Huger",
+    "Gizelle Bryant"
+   ],
+   "eps": [
+    "rhop-s01e01",
+    "rhop-s01e11"
+   ],
+   "means": "An old-fashioned name for the people who work in your house, and a rude one.",
+   "story": "In the first episode Karen wonders who \"walks around with the help,\" meaning Gizelle's hairstylist. At the reunion she says it was the nicest word she could find, and that she was the help herself once, at Burger King.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2016/01/18/real-housewives-potomac-premiere-recap-mind-manners/",
+    "https://www.realitytea.com/2016/04/11/real-housewives-potomac-reunion-part-1-recap/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "three-drink minimum",
+   "kind": "wrong",
+   "show": "rhoa",
+   "who": [
+    "Shamari DeVoe"
+   ],
+   "eps": [
+    "rhoa-s11e19"
+   ],
+   "means": "The fewest drinks you have to buy. The most you'll let yourself have is a maximum.",
+   "story": "Shamari is announcing her new limit when it slips out. The recapper thinks it might be the truth.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2019/03/25/real-housewives-of-atlanta-recap-unrestrained-gossip/"
+   ]
+  },
+  {
+   "word": "tincture",
+   "kind": "looked",
+   "show": "rhoc",
+   "who": [
+    "Kelly Dodd",
+    "Shannon Storms Beador"
+   ],
+   "eps": [
+    "rhoc-s15e06"
+   ],
+   "means": "A plant or drug steeped in alcohol, taken by the drop.",
+   "story": "Kelly thinks Shannon is launching a rival water. The tape shows Shannon only ever said \"tincture.\" Kelly then says she doesn't know what a tincture is.",
+   "say": "TINK-chur",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2020/11/19/real-housewives-of-orange-county-recap-blame-it-on-the-vow-renewal/"
+   ]
+  },
+  {
+   "word": "trampoline with eyes",
+   "kind": "made",
+   "show": "rhoslc",
+   "who": [
+    "Angie Katsanevas",
+    "Meredith Marks"
+   ],
+   "eps": [],
+   "means": "A face pulled very tight.",
+   "story": "Angie's answer after Meredith calls her a pit bull. At the reunion she says it was a compliment.",
+   "part": "noun",
+   "when": "Season 4, Palm Springs",
+   "sources": [
+    "https://www.realitytea.com/2024/09/19/real-housewives-of-salt-lake-city-most-iconic-quotes/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "uncool",
+   "kind": "big",
+   "show": "rhony",
+   "who": [
+    "LuAnn de Lesseps",
+    "Heather Thomson"
+   ],
+   "eps": [
+    "rhony-s07e15"
+   ],
+   "means": "Not cool.",
+   "story": "Heather is upset about a strange naked man in the house. LuAnn's advice: \"Be cool. Don't be all, like, uncool.\"",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2022/11/01/some-of-my-favorite-quotes-from-real-housewives-of-new-york/"
+   ],
+   "guide": "Uncool"
+  },
+  {
+   "word": "Underground Railroad",
+   "kind": "wrong",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams",
+    "Phaedra Parks"
+   ],
+   "eps": [
+    "rhoa-s06e08"
+   ],
+   "means": "The secret network of routes and safe houses that helped enslaved people reach freedom. There was no train.",
+   "story": "On a church tour in Savannah, Porsha wonders where the train came out, because \"somebody's driving the train.\" Phaedra tells her it wasn't a train.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2024/02/19/porsha-williams-most-memorable-moments-on-rhoa/",
+    "https://www.realitytea.com/2013/12/23/real-housewives-of-atlanta-recap-11/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "vaccinated",
+   "kind": "said",
+   "show": "rhop",
+   "who": [
+    "Karen Huger"
+   ],
+   "eps": [
+    "rhop-s06e12"
+   ],
+   "means": "Given a shot that teaches your body to fight a disease.",
+   "story": "Karen, maybe one drink in, tells the crowd to get \"vassinated\" so that she can be around them again.",
+   "say": "VAK-suh-nay-tid",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2023/04/30/top-real-housewives-laugh-out-loud-moments/"
+   ]
+  },
+  {
+   "word": "victory lap",
+   "kind": "made",
+   "show": "rhony",
+   "who": [
+    "Sonja Morgan"
+   ],
+   "eps": [],
+   "means": "The walk of shame, for winners.",
+   "story": "Sonja says she lives for the walk of shame. At her age, she says, it's a victory lap.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2022/11/01/some-of-my-favorite-quotes-from-real-housewives-of-new-york/"
+   ]
+  },
+  {
+   "word": "violated",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Crystal Kung Minkoff",
+    "Sutton Stracke",
+    "Kyle Richards"
+   ],
+   "eps": [
+    "rhobh-s11e07",
+    "rhobh-s11e05"
+   ],
+   "means": "Had your privacy or your rights ignored.",
+   "story": "Sutton walks in on Crystal getting changed. Crystal says she felt violated. The word upsets everyone, so Crystal reads five definitions off a list.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2021/07/01/real-housewives-of-beverly-hills-recap-defining-women/",
+    "https://www.realitytea.com/2021/06/17/real-housewives-of-beverly-hills-recap-divided-erika/"
+   ]
+  },
+  {
+   "word": "volatile",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Erika Girardi",
+    "Sutton Stracke",
+    "Jennifer Tilly"
+   ],
+   "eps": [
+    "rhobh-s14e05"
+   ],
+   "means": "Likely to change or blow up without warning.",
+   "story": "Erika says it to Sutton. Sutton's friend Jennifer thinks it was meant as a put-down and also thinks it's a good description.",
+   "say": "VAH-luh-tul",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2024/12/17/real-housewives-of-beverly-hills-rhobh-season-14-episode-5-recap-high-horses-and-low-blows/"
+   ]
+  },
+  {
+   "word": "weird",
+   "kind": "fight",
+   "show": "rhobh",
+   "who": [
+    "Erika Girardi"
+   ],
+   "eps": [
+    "rhobh-s08e09"
+   ],
+   "means": "Strange.",
+   "story": "Erika leaves the trip early without saying goodbye. The others agree that it's weird. Then the group spends the season on the word.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2018/02/14/real-housewives-beverly-hills-recap-bloody-mess-beach/"
+   ]
+  },
+  {
+   "word": "wench like me",
+   "kind": "wrong",
+   "show": "rhonj",
+   "who": [
+    "Melissa Gorga"
+   ],
+   "eps": [],
+   "means": "The hymn says \"a wretch like me.\" A wench is an old word for a young woman or a servant.",
+   "story": "Melissa is singing \"Amazing Grace.\" Jenni Pulos catches it that same night on Watch What Happens Live.",
+   "part": "lyric",
+   "when": "Season 3",
+   "sources": [
+    "https://www.realitytea.com/2011/06/13/real-housewives-of-oc-reunion-recap-reactions-rage-and-revelations/"
+   ]
+  },
+  {
+   "word": "white trash",
+   "kind": "looked",
+   "show": "rhony",
+   "who": [
+    "Ramona Singer",
+    "Sonja Morgan"
+   ],
+   "eps": [
+    "rhony-s05e15"
+   ],
+   "means": "A cruel name for poor white people.",
+   "story": "Somebody has called Sonja this, so she and Ramona look it up online. It says \"poor,\" so they decide it can't be them.",
+   "part": "noun",
+   "sources": [
+    "https://www.realitytea.com/2012/09/11/real-housewives-of-new-york-recap-the-beasts-of-st-barths/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "Who gon' check me, boo?",
+   "kind": "fight",
+   "show": "rhoa",
+   "who": [
+    "Shereé Whitfield"
+   ],
+   "eps": [],
+   "means": "To check somebody is to correct them. Nobody was going to.",
+   "story": "Shereé hates her party planner's ideas. Anthony yells that she should respect his time. This is her answer, and it nearly gets physical.",
+   "part": "question",
+   "when": "Season 2",
+   "sources": [
+    "https://www.realitytea.com/2023/05/23/real-housewives-of-atlanta-iconic-catchphrases/"
+   ]
+  },
+  {
+   "word": "widowed",
+   "kind": "wrong",
+   "show": "rhoa",
+   "who": [
+    "Porsha Williams"
+   ],
+   "eps": [
+    "rhoa-s08e17"
+   ],
+   "means": "Your husband has died. Divorced is the other one.",
+   "story": "Porsha is giving a nurse her medical history. Her ex, Kordell, is fine.",
+   "part": "adjective",
+   "sources": [
+    "https://www.realitytea.com/2016/03/14/real-housewives-of-atlanta-finale-recap-unhappy-endings/"
+   ],
+   "quiet": true
+  },
+  {
+   "word": "worldwind",
+   "kind": "said",
+   "show": "rhonj",
+   "who": [
+    "Teresa Giudice"
+   ],
+   "eps": [],
+   "means": "A whirlwind: a lot, all at once.",
+   "story": "Teresa's word for life after prison.",
+   "part": "noun",
+   "sources": [
+    "https://www.tvline.com/lists/teresa-giudice-quotes-rhonj-ranked/",
+    "https://realityblurb.com/2021/07/25/teresa-giudices-top-18-mispronunciations-and-malapropisms-plus-open-post/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+/* what only the dictionary's cover draws (Jan 1, 2027) */
+.find label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.find>div{display:grid;gap:8px}
+@media (min-width:700px){.find>div{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr)}}
+.find label.vh,.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#say{margin-top:10px}#say:empty{display:none}
+#found>.card{margin-top:var(--gap2);padding-top:4px}
+.dl .dot{margin-right:6px}
+.dl{columns:310px;column-gap:calc(var(--pad)*2)}
+.dl li{break-inside:avoid;border-top:1px solid var(--line)}
+.dl a{display:grid;gap:2px;padding:12px 0;text-decoration:none}
+.dl b{font-size:18px;font-weight:700;letter-spacing:-.025em}.dl a:hover b{text-decoration:underline;text-underline-offset:3px}
+.dl span{font-size:15px;line-height:1.4}.dl small{font-size:13px;color:var(--mute)}
+#dmore{margin-top:12px}
+.dtwo{display:grid;gap:var(--sep) var(--gap)}
+@media (min-width:900px){.dtwo{grid-template-columns:repeat(2,minmax(0,1fr))}.dtwo>div{display:flex;flex-direction:column}.dtwo>div>:last-child{flex:1}}
+.dtwo .dw{margin-bottom:0}
+.dtwo .dw h3,#ask h3{font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+#ask h3:focus{outline:none}
+#quiz{margin-top:14px}
+.dopt{display:grid;gap:8px;margin-top:14px}
+.dopt button{min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:15px;line-height:1.35;text-align:left;cursor:pointer}
+.dopt button:disabled{cursor:default;color:var(--mute)}
+.dopt .yes,.dopt .yes:disabled{border:2px solid var(--ok);color:var(--ink);font-weight:600}
+.dopt .no{text-decoration:line-through}
+#dres{margin-top:12px;font-size:15px;color:var(--mute)}#dres:empty{display:none}
+/* A to Z: a card a page, its words in one run of links */
+.daz{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media (min-width:1000px){.daz{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.daz h3{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.daz h3 a{display:flex;justify-content:space-between;align-items:baseline;text-decoration:none}
+.daz h3 small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.daz p{font-size:15px;line-height:1.95;margin-top:6px}
+.daz p a{text-decoration-color:var(--line2);text-underline-offset:4px}
+.dtop li+li{border-top:1px solid var(--line)}
+.dtop a{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:12px;align-items:center;min-height:52px;text-decoration:none;font-weight:600}
+.dtop i{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--fill1),var(--fill2))}
+.dtop b{font-family:var(--num);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:459.98px){.dtop a{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 1.6em;font-size:15px}}

@@ -1,0 +1,19 @@
+/* The Housewives Dictionary's own look (Jan 1, 2027), written into its pages so no other Extras page carries it. */
+.band.first{padding-top:0}
+.wrap .pad.card{padding-bottom:var(--pad)}
+nav.chips{grid-template-columns:repeat(8,minmax(0,1fr))}nav.chips .chip{justify-content:center;padding:0 4px}
+@media (max-width:699.98px){nav.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* a word: lit by its show's colour. In columns, like the book, so the eye goes down and then across */
+.dwc{columns:310px;column-gap:var(--gap);margin-top:var(--gap2)}
+.dwc h2{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;padding:4px 0 10px;break-after:avoid;break-inside:avoid}
+.dw{padding:var(--pad2) var(--pad);margin-bottom:var(--gap);break-inside:avoid;background:linear-gradient(120deg,color-mix(in srgb,var(--c1) var(--lit),transparent),transparent 55%) var(--card);overflow-wrap:break-word}
+.dw h3{font-size:25px;font-weight:780;letter-spacing:-.035em;line-height:1.12;margin-top:4px;text-wrap:balance}
+.dw .k,.dw .srcs{font-size:13px;color:var(--mute)}
+.dw .say{font-size:14px;color:var(--mute);margin-top:2px}
+.dw .m{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.35;margin-top:8px}
+.dw p+.w{font-size:15px;line-height:1.45;margin-top:8px}
+.dw .w+.k,.dw .m+.k{margin-top:10px}
+.dw .srcs{margin-top:2px}
+.dw .dot{margin-right:6px}
+.dw a{text-underline-offset:3px}
+.dw:target{outline:3px solid var(--accent);outline-offset:2px}

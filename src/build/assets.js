@@ -19,6 +19,7 @@
      assets/confessional.js Confessional (src/ui/confessional.js): the webcam booth, its canvas, sting and recorder
      assets/rewatch.js the rewatch guides (src/ui/rewatch.js): ticks, trivia, badges, charts, the globe, bingo, quiz
      assets/wwhl.js the WWHL guest archive's search (src/ui/wwhl.js, Dec 30, 2026)
+     assets/dictionary.js the Housewives Dictionary's search and quiz (src/ui/dictionary.js, Jan 1, 2027)
      assets/watch.js   the Watch guide's planner: its math (src/render/plan.js) and its words (src/render/watch.js),
                        the code the build draws the page with, followed by the page's own script (src/ui/watch.js)
    Pages ask for them with the build ID in the address (/assets/site.css?v=<build>), so a saved page always gets
@@ -35,7 +36,7 @@ const fs = require("fs"), path = require("path");
 const SRC = path.join(__dirname, "..");
 const CSS = ["ui/tokens.css", "ui/base.css", "ui/kit.css", "ui/schedule.css", "ui/motion.css"];
 const MORE_CSS = { "home.css": ["ui/home.css"], "extras.css": ["ui/show.css", "ui/extras.css"], "showpage.css": ["ui/show.css", "ui/showpage.css"] };   // stylesheets one part of the site loads on top of site.css
-const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "west.js": ["ui/west.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "confessional.js": ["ui/confessional.js"], "rewatch.js": ["ui/rewatch.js"], "wwhl.js": ["ui/wwhl.js"],
+const JS = { "site.js": ["ui/site.js"], "home.js": ["render/schedule.js", "ui/home.js"], "show.js": ["ui/show.js"], "west.js": ["ui/west.js"], "trips.js": ["ui/trips.js"], "spots.js": ["ui/spots.js"], "confessional.js": ["ui/confessional.js"], "rewatch.js": ["ui/rewatch.js"], "wwhl.js": ["ui/wwhl.js"], "dictionary.js": ["ui/dictionary.js"],
   "watch.js": ["render/plan.js", "render/watch.js", "ui/watch.js"] };
 
 const SQUEEZED = ["home.js"];   // the homepage's own script. Not site.js: checks N07 and N18 read its analytics lines as written
