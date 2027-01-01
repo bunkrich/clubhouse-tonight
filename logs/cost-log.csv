@@ -101,3 +101,4 @@ date,kind,minutes,model,steps,tokens_new,tokens_reread,tokens_written,tokens_out
 2026-12-28,build,,,,,,,,,,https://claude.ai/code/session_01RsSahGc62MTYf9N8NFZrwnb,not measured: the commit's session link has a typo (one letter too many); the same day's session_01RsSahG62MTYf9N8NFZrwnb row covers that work
 2026-12-30,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahHF94uaYnuDgemvdU9,not measured: this session's transcript was not found
 2026-12-31,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahJjDJ7qNEcQaiqdDwW,not measured: this session's transcript was not found
+2027-01-01,daily,,,,,,,,,,https://claude.ai/code/session_01RsSahGM6DoxBCUaC7hJLtV,not measured: this session's transcript was not found

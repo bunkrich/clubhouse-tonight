@@ -31,45 +31,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:rhoslc-20261223@clubhousetonight.com
-DTSTAMP:20261231T110000Z
-DTSTART;TZID=America/New_York:20261223T200000
-DTEND;TZID=America/New_York:20261223T211500
-SUMMARY:RHOSLC · S7 E15 · Your Energy Is Tragic\, Tragic
-DESCRIPTION:The Real Housewives of Salt Lake City · S7 E15 · Your Energy 
- Is Tragic\, Tragic\n\nLisa debuts her new song at Premiere with a selectiv
- e guest list\, Whitney and Justin talk about their future\, Bronwyn opens 
- up about her relationship\, and Meredith and Seth try to end a year-long f
- eud.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nWatch: https://www.peacock
- tv.com/watch-online/tv/the-real-housewives-of-salt-lake-city/8062314053813
- 296112/seasons/7/episodes/your-energy-is-tragic-tragic-episode-15/e925443c
- -f224-3aa0-af43-7f7eca2ab57a\n\nFull schedule: https://clubhousetonight.co
- m/rhoslc\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Pea
- cock.
-URL:https://clubhousetonight.com/rhoslc
-END:VEVENT
-BEGIN:VEVENT
-UID:small-town-trouble-texas-20261223@clubhousetonight.com
-DTSTAMP:20261231T110000Z
-DTSTART;TZID=America/New_York:20261223T211500
-DTEND;TZID=America/New_York:20261223T233000
-SUMMARY:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry / Wi
- tchful Thinking
-DESCRIPTION:Small Town Trouble: Texas · S1 E6–7 · Cowgirls Don’t Cry 
- / Witchful Thinking · finale\n\nIn two back-to-back episodes\, Aaryn take
- s Annari to the family ranch she has long avoided\, Alli makes a big caree
- r move\, a ghost hunt stirs up tension\, and an unexpected guest at the Wa
- termelon Thump rattles Gabby.\n\nOn Peacock Thu\, Dec 24 at 6:00 AM ET.\nW
- atch: https://www.peacocktv.com/watch-online/tv/small-town-trouble-texas/4
- 841643441022334112/seasons/1/episodes/cowgirls-dont-cry-episode-6/00e2b30c
- -9fa2-332e-8f60-04366935b4e2\n\nFull schedule: https://clubhousetonight.co
- m/small-town-trouble-texas\nClubhouse Tonight · fan-made\, not affiliated
-  with Bravo or Peacock.
-URL:https://clubhousetonight.com/small-town-trouble-texas
-END:VEVENT
-BEGIN:VEVENT
 UID:below-deck-20261228@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20261228T200000
 DTEND;TZID=America/New_York:20261228T210000
 SUMMARY:Below Deck · S13 E12 · Baddies On Deck
@@ -85,7 +48,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20261229@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20261229T200000
 DTEND;TZID=America/New_York:20261229T211500
 SUMMARY:RHONY · S16 E16 · Bridge Over Troubled Friendships
@@ -103,7 +66,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20261230@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20261230T210000
 DTEND;TZID=America/New_York:20261230T230000
 SUMMARY:Wife Swap: RH Edition · S2 E2–1 · Mommy Cheerest / Nine Kids An
@@ -122,7 +85,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270103@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270103T200000
 DTEND;TZID=America/New_York:20270103T210000
 SUMMARY:RHOP · S11 E12 · London Calling
@@ -138,7 +101,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270104@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270104T200000
 DTEND;TZID=America/New_York:20270104T213000
 SUMMARY:Below Deck · S13 E13 · Grill Or Be Grilled
@@ -153,7 +116,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270105@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270105T200000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:RHONY · S16 E17 · Reunion Part 1
@@ -168,7 +131,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20270106@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270106T200000
 DTEND;TZID=America/New_York:20270106T211500
 SUMMARY:RHOSLC · S7 E16 · A Prom To Remember
@@ -185,7 +148,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270106@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270106T211500
 DTEND;TZID=America/New_York:20270106T221500
 SUMMARY:Wife Swap: RH Edition · S2 E3 · There's No Crying In Trapeze!
@@ -202,7 +165,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-charm-20270107@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270107T200000
 DTEND;TZID=America/New_York:20270107T213000
 SUMMARY:Southern Charm · S12 E7 · Something Old\, Something New
@@ -218,7 +181,7 @@ URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270110@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270110T200000
 DTEND;TZID=America/New_York:20270110T213000
 SUMMARY:RHOP · S11 E13 · Cry Me A River Thames
@@ -235,7 +198,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270111@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270111T200000
 DTEND;TZID=America/New_York:20270111T210000
 SUMMARY:Below Deck · S13 E14 · Love At First Charter
@@ -251,7 +214,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270112@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270112T200000
 DTEND;TZID=America/New_York:20270112T210000
 SUMMARY:RHONY · S16 E18 · Reunion Part 2
@@ -263,23 +226,57 @@ DESCRIPTION:The Real Housewives of New York City · S16 E18 · Reunion Part
 URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
+UID:rhoslc-20270113@clubhousetonight.com
+DTSTAMP:20270101T110000Z
+DTSTART;TZID=America/New_York:20270113T200000
+DTEND;TZID=America/New_York:20270113T210000
+SUMMARY:RHOSLC · S7 E17 · Reunion Part 1
+DESCRIPTION:The Real Housewives of Salt Lake City · S7 E17 · Reunion Part
+  1\n\nThe Season 7 reunion begins\, looking back on a season when the wome
+ n tried to put their differences aside\, old bonds were tested and some su
+ rprising new ones formed.\n\nOn Peacock Thu\, Jan 14 at 6:00 AM ET.\nPeaco
+ ck: https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-salt-
+ lake-city/8062314053813296112/seasons/7\n\nFull schedule: https://clubhous
+ etonight.com/rhoslc\nClubhouse Tonight · fan-made\, not affiliated with B
+ ravo or Peacock.
+URL:https://clubhousetonight.com/rhoslc
+END:VEVENT
+BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270113@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270113T210000
 DTEND;TZID=America/New_York:20270113T220000
 SUMMARY:Wife Swap: RH Edition · S2 E4 · Everything's Running Smoothie
 DESCRIPTION:Wife Swap: The Real Housewives Edition · S2 E4 · Everything's
-  Running Smoothie\n\nFeaturing Stephanie Hollman.\n\nOn Peacock Thu\, Jan 
- 14 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/watch-online/tv/wife
- -swap-the-real-housewives-edition/6519457940197890112\nFrom press reports\
- ; Bravo hasn't confirmed it yet.\n\nFull schedule: https://clubhousetonigh
- t.com/wife-swap-rh-edition\nClubhouse Tonight · fan-made\, not affiliated
-  with Bravo or Peacock.
+  Running Smoothie\n\nRHOD's Stephanie Hollman\, who is at a loss now that 
+ her older sons are independent\, trades her lavish Texas life with Jeena S
+ tephens\, a frugal and strict mom of three rowdy young boys\, and both wom
+ en rethink how tightly they hold on to budgets and behavior.\n\nOn Peacock
+  Thu\, Jan 14 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/watch-onl
+ ine/tv/wife-swap-the-real-housewives-edition/6519457940197890112\n\nFull s
+ chedule: https://clubhousetonight.com/wife-swap-rh-edition\nClubhouse Toni
+ ght · fan-made\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
+UID:southern-charm-20270114@clubhousetonight.com
+DTSTAMP:20270101T110000Z
+DTSTART;TZID=America/New_York:20270114T200000
+DTEND;TZID=America/New_York:20270114T213000
+SUMMARY:Southern Charm · S12 E8 · Child's Play
+DESCRIPTION:Southern Charm · S12 E8 · Child's Play\n\nCraig's publishers 
+ test his children's book on a focus group\, he and Shep tell Austen differ
+ ent stories and Austen isn't sure who to believe\, Salley spends time with
+  someone new\, and Molly goes to Nashville to write her first song.\n\nOn 
+ Peacock Fri\, Jan 15 at 6:00 AM ET.\nPeacock: https://www.peacocktv.com/wa
+ tch-online/tv/southern-charm/8058982241606202112/seasons/12\n\nFull schedu
+ le: https://clubhousetonight.com/southern-charm\nClubhouse Tonight · fan-
+ made\, not affiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/southern-charm
+END:VEVENT
+BEGIN:VEVENT
 UID:rhonj-20270119@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270119T200000
 DTEND;TZID=America/New_York:20270119T210000
 SUMMARY:RHONJ · S15 premiere
@@ -293,7 +290,7 @@ URL:https://clubhousetonight.com/rhonj
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270119@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270119T211500
 DTEND;TZID=America/New_York:20270119T221500
 SUMMARY:RHONY · S16 E19 · Reunion Part 3
@@ -307,7 +304,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270120@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270120T210000
 DTEND;TZID=America/New_York:20270120T220000
 SUMMARY:Wife Swap: RH Edition · S2 E5 · Ranch Realness
@@ -322,7 +319,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270127@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270127T210000
 DTEND;TZID=America/New_York:20270127T220000
 SUMMARY:Wife Swap: RH Edition · S2 E6 · 9021-Oh No
@@ -337,65 +334,66 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270104@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270105T033000
 DTEND;TZID=America/New_York:20270105T040000
-SUMMARY:WWHL #1 · Guests TBA · Mon night
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 1\nGuests no
- t announced yet. This calendar updates every morning.\nAirs after midnight
- : this is the Mon night episode\, on Bravo Tue at 3:30 AM ET.\n\nOn Peacoc
- k Tue\, Jan 5 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-onlin
- e/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull s
- chedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\
- , not affiliated with Bravo or Peacock.
+SUMMARY:WWHL #1 · Ricki Lake & Jess Theron · Mon night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 1\nGuests: R
+ icki Lake & Jess Theron\nGuests from TV listings\; Bravo hasn't confirmed 
+ them yet.\nAirs after midnight: this is the Mon night episode\, on Bravo T
+ ue at 3:30 AM ET.\n\nOn Peacock Tue\, Jan 5 at 6:00 AM ET.\nWatch: https:/
+ /www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohen
+ /8809822949267363112\n\nFull schedule: https://clubhousetonight.com/wwhl\n
+ Clubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270105@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270105T210000
 DTEND;TZID=America/New_York:20270105T213000
-SUMMARY:WWHL #2 · Guests TBA
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 2\nGuests no
- t announced yet. This calendar updates every morning.\n\nOn Peacock Wed\, 
- Jan 6 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-online/tv/wat
- ch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule:
-  https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not af
- filiated with Bravo or Peacock.
+SUMMARY:WWHL #2 · Bridget Everett & Hailey Glassman
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 2\nGuests: B
+ ridget Everett & Hailey Glassman\nGuests from TV listings\; Bravo hasn't c
+ onfirmed them yet.\n\nOn Peacock Wed\, Jan 6 at 6:00 AM ET.\nWatch: https:
+ //www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-cohe
+ n/8809822949267363112\n\nFull schedule: https://clubhousetonight.com/wwhl\
+ nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270106@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270106T221500
 DTEND;TZID=America/New_York:20270106T224500
-SUMMARY:WWHL #3 · Guests TBA
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 3\nGuests no
- t announced yet. This calendar updates every morning.\n\nOn Peacock Thu\, 
- Jan 7 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-online/tv/wat
- ch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule:
-  https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not af
- filiated with Bravo or Peacock.
+SUMMARY:WWHL #3 · Heather Rae El Moussa & Bronwyn Newport
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 3\nGuests: H
+ eather Rae El Moussa & Bronwyn Newport\nGuests from TV listings\; Bravo ha
+ sn't confirmed them yet.\n\nOn Peacock Thu\, Jan 7 at 6:00 AM ET.\nWatch: 
+ https://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-and
+ y-cohen/8809822949267363112\n\nFull schedule: https://clubhousetonight.com
+ /wwhl\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacoc
+ k.
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270107@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270108T033000
 DTEND;TZID=America/New_York:20270108T040000
-SUMMARY:WWHL #4 · Guests TBA · Thu night
-DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 4\nGuests no
- t announced yet. This calendar updates every morning.\nAirs after midnight
- : this is the Thu night episode\, on Bravo Fri at 3:30 AM ET.\n\nOn Peacoc
- k Fri\, Jan 8 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-onlin
- e/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull s
- chedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\
- , not affiliated with Bravo or Peacock.
+SUMMARY:WWHL #4 · Shep Rose & Molly O'Connell · Thu night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 4\nGuests: S
+ hep Rose & Molly O'Connell\nGuests from TV listings\; Bravo hasn't confirm
+ ed them yet.\nAirs after midnight: this is the Thu night episode\, on Brav
+ o Fri at 3:30 AM ET.\n\nOn Peacock Fri\, Jan 8 at 6:00 AM ET.\nWatch: http
+ s://www.peacocktv.com/watch-online/tv/watch-what-happens-live-with-andy-co
+ hen/8809822949267363112\n\nFull schedule: https://clubhousetonight.com/wwh
+ l\nClubhouse Tonight · fan-made\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270110@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270111T033100
 DTEND;TZID=America/New_York:20270111T040000
 SUMMARY:WWHL #5 · Guests TBA · Sun night
@@ -410,7 +408,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270111@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270111T210000
 DTEND;TZID=America/New_York:20270111T213000
 SUMMARY:WWHL #6 · Guests TBA
@@ -424,7 +422,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270112@clubhousetonight.com
-DTSTAMP:20261231T110000Z
+DTSTAMP:20270101T110000Z
 DTSTART;TZID=America/New_York:20270112T210000
 DTEND;TZID=America/New_York:20270112T213000
 SUMMARY:WWHL #7 · Guests TBA
@@ -434,6 +432,35 @@ DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 7\nGuests no
  tch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule
  : https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not a
  ffiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270113@clubhousetonight.com
+DTSTAMP:20270101T110000Z
+DTSTART;TZID=America/New_York:20270113T220000
+DTEND;TZID=America/New_York:20270113T223000
+SUMMARY:WWHL #8 · Guests TBA
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 8\nGuests no
+ t announced yet. This calendar updates every morning.\n\nOn Peacock Thu\, 
+ Jan 14 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-online/tv/wa
+ tch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull schedule
+ : https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made\, not a
+ ffiliated with Bravo or Peacock.
+URL:https://clubhousetonight.com/wwhl
+END:VEVENT
+BEGIN:VEVENT
+UID:wwhl-20270114@clubhousetonight.com
+DTSTAMP:20270101T110000Z
+DTSTART;TZID=America/New_York:20270115T033000
+DTEND;TZID=America/New_York:20270115T040000
+SUMMARY:WWHL #9 · Guests TBA · Thu night
+DESCRIPTION:Watch What Happens Live with Andy Cohen · Episode 9\nGuests no
+ t announced yet. This calendar updates every morning.\nAirs after midnight
+ : this is the Thu night episode\, on Bravo Fri at 3:30 AM ET.\n\nOn Peacoc
+ k Fri\, Jan 15 at 6:00 AM ET.\nWatch: https://www.peacocktv.com/watch-onli
+ ne/tv/watch-what-happens-live-with-andy-cohen/8809822949267363112\n\nFull 
+ schedule: https://clubhousetonight.com/wwhl\nClubhouse Tonight · fan-made
+ \, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 END:VCALENDAR

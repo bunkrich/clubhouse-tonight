@@ -3,51 +3,59 @@
  "facts": {
   "EP|2027-01-03|RHOP": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-04|Below Deck": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-05|RHONY": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-06|RHOSLC": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-07|Southern Charm": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-10|RHOP": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-11|Below Deck": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-12|RHONY": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
+  ],
+  "EP|2027-01-13|RHOSLC": [
+   "bravo_schedule",
+   "2027-01-01"
   ],
   "EP|2027-01-13|Wife Swap: RH Edition": [
-   "thr",
-   "2026-12-31"
+   "bravo_schedule",
+   "2027-01-01"
+  ],
+  "EP|2027-01-14|Southern Charm": [
+   "bravo_schedule",
+   "2027-01-01"
   ],
   "EP|2027-01-19|RHONJ": [
    "entertainmentnow",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-19|RHONY": [
    "pinknews",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "EP|2027-01-20|Wife Swap: RH Edition": [
    "thr",
@@ -63,47 +71,71 @@
   ],
   "PREMIERE|2027-01-19|RHONJ": [
    "entertainmentnow",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "PREMIERE|2027-02-15|Summer House": [
-   "entertainmentnow",
-   "2026-12-31"
+   "pinknews",
+   "2027-01-01"
   ],
   "REUNION|RHONY": [
    "bravo_schedule+pinknews",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "REUNION|RHOSLC": [
-   "entertainmentnow",
-   "2026-12-30"
+   "bravo_schedule",
+   "2027-01-01"
+  ],
+  "WG|2027-01-04": [
+   "tvmaze+latenighter",
+   "2027-01-01"
+  ],
+  "WG|2027-01-05": [
+   "tvmaze+latenighter",
+   "2027-01-01"
+  ],
+  "WG|2027-01-06": [
+   "tvmaze+latenighter",
+   "2027-01-01"
+  ],
+  "WG|2027-01-07": [
+   "latenighter+hayu",
+   "2027-01-01"
   ],
   "WWHL|2027-01-04": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-05": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-06": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-07": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-10": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-11": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
   ],
   "WWHL|2027-01-12": [
    "bravo_schedule",
-   "2026-12-31"
+   "2027-01-01"
+  ],
+  "WWHL|2027-01-13": [
+   "bravo_schedule",
+   "2027-01-01"
+  ],
+  "WWHL|2027-01-14": [
+   "bravo_schedule",
+   "2027-01-01"
   ]
  },
  "decisions": {

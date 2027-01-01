@@ -195,3 +195,20 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2026-12-31,episode_removed,RHOSLC,2026-12-30,"No new episode: E15 on Dec 23, then E16 on Jan 6",wikipedia,"https://en.wikipedia.org/wiki/The_Real_Housewives_of_Salt_Lake_City_season_7",ok
 2026-12-31,peacock_link,Wife Swap: RH Edition,2026-12-30,"https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112/seasons/2/episodes/mommy-cheerest-episode-2/269594af-f337-334b-8100-e56def3882eb",peacock,"https://www.peacocktv.com/watch-online/tv/wife-swap-the-real-housewives-edition/6519457940197890112",ok
 2026-12-31,radar_item,,,"Holiday weeks: past Dec 30 part dropped; no new WWHL through Jan 3, new episodes return with RHOP on Jan 3",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,episode_added,RHOSLC,2027-01-13,"S7 E17 · Reunion Part 1, 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,episode_added,Southern Charm,2027-01-14,"S12 E8 · Child's Play, 8:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,runtime,Southern Charm,2027-01-14,"90",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,episode_time,Wife Swap: RH Edition,2027-01-13,"S2 E4 · Everything's Running Smoothie, 9:00 PM",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,wwhl_airtime,WWHL,2027-01-13,"E8 · 2027-01-13 22:00",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,wwhl_airtime,WWHL,2027-01-14,"E9 · 2027-01-15 03:30",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,wwhl_guests,WWHL,2027-01-04,"Ricki Lake & Jess Theron",latenighter,"https://latenighter.com/lineups-by-show/",li
+2027-01-01,wwhl_guests,WWHL,2027-01-04,"Ricki Lake & Jess Theron",tvmaze,"https://www.tvmaze.com/episodes/3876759/watch-what-happens-live-24x01-ricki-lake-and-jess-theron",li
+2027-01-01,wwhl_guests,WWHL,2027-01-05,"Bridget Everett & Hailey Glassman",latenighter,"https://latenighter.com/lineups-by-show/",li
+2027-01-01,wwhl_guests,WWHL,2027-01-05,"Bridget Everett & Hailey Glassman",tvmaze,"https://www.tvmaze.com/episodes/3876832/watch-what-happens-live-24x02-bridget-everett-and-hailey-glassman",li
+2027-01-01,wwhl_guests,WWHL,2027-01-06,"Heather Rae El Moussa & Bronwyn Newport",latenighter,"https://latenighter.com/lineups-by-show/",li
+2027-01-01,wwhl_guests,WWHL,2027-01-06,"Heather Rae El Moussa & Bronwyn Newport",tvmaze,"https://www.tvmaze.com/episodes/3876833/watch-what-happens-live-24x03-heather-rae-el-moussa-and-bronwyn-newport",li
+2027-01-01,wwhl_guests,WWHL,2027-01-07,"Shep Rose & Molly O'Connell",latenighter,"https://latenighter.com/lineups-by-show/",li
+2027-01-01,wwhl_guests,WWHL,2027-01-07,"Shep Rose & Molly O'Connell",hayu,"https://watch.hayu.com/thisweekonhayu",li
+2027-01-01,reunion,RHOSLC,,"Part 1: Wed Jan 13 at 8:00 PM; number of parts not announced",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,radar_item,,,"Holiday weeks: past New Year's Eve part dropped; no new WWHL through Jan 3, new episodes return with RHOP on Jan 3",bravo_schedule,"https://www.bravotv.com/schedule",ok
+2027-01-01,radar_item,RHOBH,,"Denise Richards says she filmed some Season 16 episodes (news line on /rhobh)",pinknews,"https://www.thepinknews.com/2026/11/05/denise-richards-rhobh-2026/",rep

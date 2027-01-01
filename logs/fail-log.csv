@@ -77,3 +77,9 @@ date,run,source,error,impact,resolved
 2026-12-30,daily,peacock,"WebFetch getaddrinfo ENOTFOUND www.a.peacocktv.com (host outside the session's allowed network domains)","none: www.peacocktv.com opened",no
 2026-12-30,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
 2026-12-31,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
+2027-01-01,daily,latenighter,"WebFetch getaddrinfo ENOTFOUND latenighter.com (host outside the session's allowed network domains)","WWHL guest lineup read only through search results",yes: second listing agreed on each night
+2027-01-01,daily,futon_critic,"WebFetch getaddrinfo ENOTFOUND thefutoncritic.com (host outside the session's allowed network domains)","Bravo's RHONY reunion press release read only through a search summary; Part 3 stays a press report",no
+2027-01-01,daily,entertainmentnow,"WebFetch getaddrinfo ENOTFOUND entertainmentnow.com (host outside the session's allowed network domains)","RHOBH cast and premiere story read only through search results",no
+2027-01-01,daily,tvmaze,"WebFetch getaddrinfo ENOTFOUND www.tvmaze.com (host outside the session's allowed network domains)","none: the prefetch TVmaze file covered three nights and Hayu the fourth",yes: other listings
+2027-01-01,daily,hayu,"WebFetch getaddrinfo ENOTFOUND watch.hayu.com (host outside the session's allowed network domains)","WWHL Jan 7 guests read only through search results",yes: second listing agreed
+2027-01-01,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
