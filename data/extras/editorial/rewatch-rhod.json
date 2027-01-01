@@ -178,6 +178,10 @@
       }
      ],
      "turn": 4,
+     "art": {
+      "file": "rhod/feud-s1-brandi-leeanne",
+      "alt": "Brandi grins and holds up a hand, LeeAnne glares with her arms folded, and a wine glass shatters between them."
+     },
      "end": "The next season, they arrive at a party together."
     },
     {
@@ -205,6 +209,10 @@
       }
      ],
      "turn": 9,
+     "art": {
+      "file": "rhod/feud-s1-leeanne-marie",
+      "alt": "LeeAnne, a crystal bowl tipping over in mid-air, and a phone with a text that ends \"or else.\""
+     },
      "end": "It isn't a threat, says LeeAnne. Andy thinks that it is."
     }
    ],
@@ -431,6 +439,10 @@
       }
      ],
      "turn": 3,
+     "art": {
+      "file": "rhod/feud-s2-brandi-stephanie",
+      "alt": "Brandi and Stephanie, with a cracked heart held together by bandages and five crossed-out calendar pages."
+     },
      "end": "LeeAnne's left at the table, crying."
     },
     {
@@ -458,6 +470,10 @@
       }
      ],
      "turn": 8,
+     "art": {
+      "file": "rhod/feud-s2-leeanne-cary",
+      "alt": "LeeAnne and Cary in a cave, with a microphone between them that is switched on."
+     },
      "end": "The last that we see of LeeAnne, she's walking around a parking lot in a gown."
     },
     {
@@ -485,6 +501,10 @@
       }
      ],
      "turn": 10,
+     "art": {
+      "file": "rhod/feud-s2-brandi-cary",
+      "alt": "Brandi grins, Cary looks away, and a jagged speech bubble between them has a baby's bottle in it."
+     },
      "end": "Two episodes later, Cary follows Brandi out of LeeAnne's party."
     }
    ],
@@ -861,6 +881,10 @@
       }
      ],
      "turn": 6,
+     "art": {
+      "file": "rhod/feud-s3-leeanne-dandra",
+      "alt": "A photo of LeeAnne and D'Andra torn in half, with $100 bills flying around it."
+     },
      "end": "The friendship's over. LeeAnne hopes that Rich and Jeremy can keep theirs."
     },
     {
@@ -896,6 +920,10 @@
       }
      ],
      "turn": 12,
+     "art": {
+      "file": "rhod/feud-s3-leeanne-brandi",
+      "alt": "Brandi and LeeAnne up to their shoulders in foam, with two phones that both show Brandi."
+     },
      "end": "LeeAnne takes the word back in her blog. The phone, she says, was a joke."
     },
     {
@@ -927,6 +955,10 @@
       }
      ],
      "turn": 11,
+     "art": {
+      "file": "rhod/feud-s3-kameron-dandra",
+      "alt": "Kameron and D'Andra, with a single coffee pod on a velvet cushion under a spotlight."
+     },
      "end": "D'Andra says that Kameron's frightened of LeeAnne. Kameron says that D'Andra keeps a file on everybody."
     },
     {
@@ -954,6 +986,10 @@
       }
      ],
      "turn": 3,
+     "art": {
+      "file": "rhod/feud-s3-kameron-brandi",
+      "alt": "Kameron and Brandi, with a bunch of blue balloons between them. One has just popped."
+     },
      "end": "After the reunion, Kameron says that the two of them are in \"a great place.\""
     },
     {
@@ -985,6 +1021,10 @@
       }
      ],
      "turn": 16,
+     "art": {
+      "file": "rhod/feud-s3-dandra-dee",
+      "alt": "D'Andra, a signed contract, and an empty leather chair behind a desk with Mama Dee's name on it."
+     },
      "end": "It took 14 years."
     },
     {
@@ -1008,6 +1048,10 @@
       }
      ],
      "turn": 7,
+     "art": {
+      "file": "rhod/feud-s3-kameron-cary",
+      "alt": "Kameron and Cary, with a giant pink milkshake and two straws between them."
+     },
      "end": "Still friends, just about."
     }
    ]
@@ -1196,6 +1240,10 @@
       }
      ],
      "turn": 4,
+     "art": {
+      "file": "rhod/feud-s4-kameron-brandi",
+      "alt": "Kameron with her nose in the air, and a napkin flying across a restaurant table at Brandi."
+     },
      "end": "A year later, it's chicken feet."
     },
     {
@@ -1231,6 +1279,10 @@
       }
      ],
      "turn": 14,
+     "art": {
+      "file": "rhod/feud-s4-kary-leeanne",
+      "alt": "Kary in shadow, watching LeeAnne on a screen."
+     },
      "end": "LeeAnne left the show the next month."
     },
     {
@@ -1250,6 +1302,10 @@
       }
      ],
      "turn": 14,
+     "art": {
+      "file": "rhod/feud-s4-leeanne-kameron",
+      "alt": "LeeAnne half hidden behind an open door, and Kameron on the other side of it with a plate of dinner."
+     },
      "end": "\"If you're gonna retreat, I'm gonna eat!\""
     }
    ],
@@ -1476,6 +1532,10 @@
       }
      ],
      "turn": 2,
+     "art": {
+      "file": "rhod/feud-s5-tiffany-kameron",
+      "alt": "Tiffany looks at a giant chicken foot held in chopsticks, and Kameron looks the other way."
+     },
      "end": "They never did agree about lunch."
     },
     {
@@ -1507,6 +1567,10 @@
       }
      ],
      "turn": 8,
+     "art": {
+      "file": "rhod/feud-s5-brandi-tiffany",
+      "alt": "Brandi in shadow across a dinner table from Tiffany, with two empty chairs between them."
+     },
      "end": "Brandi isn't a racist, says Tiffany, but she wasn't made welcome."
     },
     {
@@ -1538,6 +1602,10 @@
       }
      ],
      "turn": 8,
+     "art": {
+      "file": "rhod/feud-s5-dandra-kary",
+      "alt": "D'Andra and Kary in a small boat with a white flag."
+     },
      "end": "Then they dress as the cast of Dallas, and go down to dinner."
     },
     {
@@ -1565,6 +1633,10 @@
       }
      ],
      "turn": 10,
+     "art": {
+      "file": "rhod/feud-s5-brandi-dandra",
+      "alt": "Brandi and D'Andra, with a newspaper torn in half between them."
+     },
      "end": "Three years earlier, D'Andra gave them all an \"Honestea,\" with a gavel."
     }
    ],

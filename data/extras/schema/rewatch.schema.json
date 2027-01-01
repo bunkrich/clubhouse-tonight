@@ -628,6 +628,26 @@
          "type": "integer",
          "minimum": 1
         },
+        "art": {
+         "description": "A picture for the feud: an illustration made from the guide's own portraits, with one thing from the real scene. file is in extras/img/, without .webp.",
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "file",
+          "alt"
+         ],
+         "properties": {
+          "file": {
+           "type": "string",
+           "pattern": "^[a-z]+/feud-s[0-9]+(-[a-z]+)+$"
+          },
+          "alt": {
+           "type": "string",
+           "minLength": 20,
+           "maxLength": 140
+          }
+         }
+        },
         "end": {
          "type": "string",
          "minLength": 10,

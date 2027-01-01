@@ -489,6 +489,10 @@ def validate(data_dir=None):
             for pf in (f"{pid}.webp", f"{pid}-l.webp"):   # the round one, and the large one for the comic panels
                 if not os.path.exists(os.path.join(common.ROOT, "extras", "img", pf)):
                     errs.append(f"{rrel}: {who}'s portrait extras/img/{pf} is missing")
+        for s in rdoc["seasons"]:
+            for f in s.get("feuds", []):
+                if "art" in f and not os.path.exists(os.path.join(common.ROOT, "extras", "img", f["art"]["file"] + ".webp")):
+                    errs.append(f"{rrel}: the picture for \"{f['title']}\", extras/img/{f['art']['file']}.webp, is missing")
         # A fun fact names the outlet its link goes to, and a recap link is never the fact's own link again.
         for e in rdoc["episodes"]:
             f = e.get("fact")

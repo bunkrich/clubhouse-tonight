@@ -123,6 +123,17 @@ class Look(unittest.TestCase):
             for part in ("wore", "game"):
                 self.assertTrue(any(part in e for e in doc["episodes"] if n in e["id"]), (n, part))
 
+    def test_every_dallas_feud_has_a_picture(self):
+        """Brent, Dec 31, 2026: "custom images or mashups for when they're fighting", then "Yes, all 18 Dallas feuds"."""
+        for s in json.loads(read("data/extras/editorial/rewatch-rhod.json"))["seasons"]:
+            page, n = read(f"extras/rewatch/rhod/season-{s['season']}/index.html"), 0
+            for f in s["feuds"]:
+                src = f"/extras/img/{f['art']['file']}.webp"
+                self.assertEqual(len(re.findall(rf'<img class="fa" src="{src}" alt="[^"]+" width="840" height="560" loading="lazy"', page)), 1, src)
+                n += os.path.getsize(os.path.join(ROOT, src[1:]))
+                self.assertLessEqual(os.path.getsize(os.path.join(ROOT, src[1:])), 45000, src)
+            self.assertLessEqual(n, 215000, s["season"])   # a page may weigh 250 KB, and they load as you reach them
+
     def test_a_month_with_no_year_comes_before_the_season(self):
         """Dallas Season 3 listed Dec 31, 2017 after the spring of 2018."""
         s = read("extras/rewatch/rhod/season-3/index.html")
