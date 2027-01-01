@@ -1,6 +1,6 @@
 {
  "date_et": "2027-01-01",
- "finished_et": "2027-01-01T04:56:24-05:00",
+ "finished_et": "2027-01-01T06:16:12-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
@@ -47,6 +47,6 @@
   "file": "prefetch/diff.json",
   "items": 6,
   "tonight_or_tomorrow": 1,
-  "grid_read_at": "2027-01-01T09:56:01.342Z"
+  "grid_read_at": "2027-01-01T11:15:48.860Z"
  }
 }
