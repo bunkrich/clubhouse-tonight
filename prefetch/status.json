@@ -1,13 +1,12 @@
 {
- "date_et": "2027-01-01",
- "finished_et": "2027-01-01T15:57:44-05:00",
+ "date_et": "2027-01-02",
+ "finished_et": "2027-01-02T01:59:35-05:00",
  "outcome": "ok",
  "bravo_grid": {
   "ok": true,
-  "rows": 351,
+  "rows": 360,
   "premieres": 31,
   "tabs": [
-   "2026-12-31",
    "2027-01-01",
    "2027-01-02",
    "2027-01-03",
@@ -22,7 +21,8 @@
    "2027-01-12",
    "2027-01-13",
    "2027-01-14",
-   "2027-01-15"
+   "2027-01-15",
+   "2027-01-16"
   ],
   "page_copy": {
    "age": null,
@@ -45,8 +45,8 @@
  "diff": {
   "ok": true,
   "file": "prefetch/diff.json",
-  "items": 2,
-  "tonight_or_tomorrow": 1,
-  "grid_read_at": "2027-01-01T20:57:21.176Z"
+  "items": 1,
+  "tonight_or_tomorrow": 0,
+  "grid_read_at": "2027-01-02T06:59:15.618Z"
  }
 }
