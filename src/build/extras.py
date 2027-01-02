@@ -792,7 +792,8 @@ def wwhl(nights=None):
 def updated():
     """The day the schedule was last refreshed (data.js's UPDATED): the word of the day's date, so it turns over with the
     morning refresh, and the same files always draw the same page."""
-    sys.path.insert(0, ROOT)
+    if ROOT not in sys.path:
+        sys.path.append(ROOT)   # last, so the site's own validate.py never hides scripts/extras/validate.py
     from src.data import loader
     return loader.data(ROOT)["UPDATED"]
 
