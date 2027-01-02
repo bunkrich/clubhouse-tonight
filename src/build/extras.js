@@ -40,7 +40,7 @@ const dot = key => `<i class="dot" style="${cv(key)}" aria-hidden="true"></i>`;
 const badge = key => { const c = SHOWS[key] && SHOWS[key][0]; cv(key); return `<span class="badge${c.length > 3 ? " b4" : ""}" style="${cv(key)}" aria-hidden="true">${esc(c)}</span>`; };
 
 /* The Extras pages: their place in the site's menu (src/build/page.js), which marks the page you are on. */
-const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", wwhl: "/extras/wwhl-guests/",   /* no menu line of its own: /wwhl and the hub lead there */ rewatch: "/extras/rewatch/", iconic: "/extras/iconic/" };
+const NAV = { hub: "/extras/", watch: "/extras/watch/", christmas: "/extras/watch/holidays/", holidays: "/extras/watch/holidays/",   /* the Christmas guide and the holiday guides: the menu's entry is Holiday episodes (Brent, Dec 26, 2026) */ trips: "/extras/trips/", spots: "/extras/spots/", confessional: "/extras/confessional/", wwhl: "/extras/wwhl-guests/",   /* no menu line of its own: /wwhl and the hub lead there */ dictionary: "/extras/dictionary/",   /* nor has this: the hub leads there */ rewatch: "/extras/rewatch/", iconic: "/extras/iconic/" };
 const header = cur => page.header({ area: "extras", at: NAV[cur] });
 
 /** The <head>: the shared one every public v2 page has (src/build/pages.js), then what an Extras page adds. */
@@ -71,7 +71,8 @@ function hub(o) {
       tool("/extras/spots/", '<i class="ic" style="--i:11"></i>', `${h.spots} spots · ${h.spots_places} places`, "Bravo Spots", "The bars, restaurants and shops the cast own, and where the big scenes were filmed, on one map.", "Find a spot →") +
       tool("/extras/confessional/", '<i class="ic" style="--i:7"></i>', "A webcam booth · 20 seconds", "Confessional", "Rant to your camera and get a reality-show confessional back, with your name, a slow zoom and a producer's question.", "Step into the booth →") +
       tool("/extras/rewatch/", '<i class="ic" style="--i:13"></i>', `${o.rewatch.length} ${o.rewatch.length === 1 ? "show" : "shows"} · ${o.rewatch.reduce((a, R) => a + R.episodes.length, 0).toLocaleString("en-US")} episodes`, "Rewatch guides", "Tick off every episode with spoilers hidden, answer the trivia, earn season badges, then play bingo and take the quiz.", "Start a rewatch →") +
-      tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →"),
+      tool("/extras/wwhl-guests/", '<i class="ic" style="--i:4"></i>', `${o.wwhl.guests} guests · since 2009`, "WWHL guests", "Look up anyone who has sat in the Clubhouse: each night they were on, and who was next to them.", "Find a guest →") +
+      tool("/extras/dictionary/", '<i class="ic" style="--i:12"></i>', `${o.dictionary.n} words · ${o.dictionary.shows} shows`, "Housewives Dictionary", "The words they looked up, said wrong, made up or went to war over, with who said it and when.", "Look one up →"),
     rail: h.iconic.map(i => `<a class="mini card" href="${esc(i.href)}"><span class="k">${dot(i.key)}${esc(i.short)} · S${i.season} E${i.number} · ${i.year}</span><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p><span class="star">Iconic</span></a>`).join(""),
     script: script("hub.js"),
   }));
@@ -641,11 +642,54 @@ function wwhlYear(o, y) {
   }));
 }
 
+/* -------------------------------------------------------------------------- the Housewives Dictionary (Jan 1, 2027) */
+/* /extras/dictionary/ is the cover: the search and the quiz (/assets/dictionary.js), the word of the day and every word in a
+   list; then a page per group of letters holds each word in full, in plain HTML. src/build/extras.py's words(). */
+const DI = "/extras/dictionary/";
+const diCss = (x, ...f) => `<style>${x.franchises.map(([k]) => `.k-${k}{${looks.style(col(k).slice(0, 2))}}`).join("")}${neonRules(x.franchises.map(f => f[0]))}${f.map(n => assets.css(read(n)).trim()).join("")}</style>\n`;
+const diTabs = (x, at) => `<nav class="chips" aria-label="By letter">${x.groups.map(g => `<a class="chip" href="${DI}${g.slug}/"${g.slug === at ? ' aria-current="page"' : ""}>${g.name}</a>`).join("")}</nav>`;
+const diCred = x => `Each word names the recap, interview or story it came from. Where outlets disagree, or we couldn’t pin down the episode, the entry says so. Spellings of made-up words are the recappers’ best guess. An inside joke comes from that show’s <a href="/extras/rewatch/">rewatch guide</a>, where the spoilers are. Missing a word, or see a mistake? <a href="/about#contact">Send it in</a>.`;
+function diWord(w, link) {
+  const how = [w.say, w.part].filter(Boolean).join(" · "), name = link ? `<a class="shl" href="${DI}${w.page}/#${w.id}">${tx(w.word)}</a>` : tx(w.word);
+  const when = w.eps.length ? epLinks(w.eps) : w.when ? tx(w.when) : "Episode not pinned down";
+  return `<article class="dw card k-${w.show}"${link ? "" : ` id="${w.id}"`}><p class="k"><i class="dot" aria-hidden="true"></i>${w.short} · ${w.kind}</p><h3>${name}</h3>` +
+    (how ? `<p class="say">${tx(how)}</p>` : "") + `<p class="m">${tx(w.means)}</p>` + (w.story ? `<p class="w">${tx(w.story)}</p>` : "") +
+    (w.origin ? `<p class="w">${tx(w.origin[0])} <a href="${esc(w.origin[1])}" data-track="source">${esc(w.origin[2])}</a></p>` : "") +
+    `<p class="k">${w.who.map(n => tx(n) + " · ").join("")}${when}</p>` +
+    (w.sources.length ? `<p class="srcs">${w.sources.length > 1 ? "Sources" : "Source"}: ${w.sources.map((s, i) => { const k = w.sources.slice(0, i).filter(t => t[1] === s[1]).length; return `<a href="${esc(s[0])}" data-track="source">${esc(s[1])}${k ? ` (${k + 1})` : ""}</a>`; }).join(" · ")}</p>` : "") + "</article>";
+}
+function dictionary(o) {
+  const x = o.dictionary, most = x.top[0][1];
+  const pick = (id, label, first, rows) => `<span><label class="vh" for="${id}">${label}</label><select class="inp" id="${id}"><option value="">${first}</option>${rows.map(r => `<option value="${r[0]}">${esc(r[1])}</option>`).join("")}</select></span>`;
+  return page.fill(tpl("dictionary.html"), Object.assign(shell(o.build, "dictionary", {
+    slug: "extras/dictionary/", title: "The Housewives Dictionary: Every Word They Fought Over",
+    desc: `${x.n} words from the Real Housewives: the ones they looked up on camera, said wrong, mixed up, invented or fought over, with who said it and when.`,
+    more: diCss(x, "dictionary.css", "dictionary-cover.css"),
+  }), {
+    build: o.build, n: x.n, shows: x.shows, cred: diCred(x), day: diWord(x.day, true),
+    find: `<form class="find" action="${DI}" role="search"><label for="dq">Find a word</label><div><input class="inp" id="dq" name="q" type="search" placeholder="Try ingredientses, or Ramona" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">` +
+      pick("ds", "Show", "Every show", x.franchises) + pick("dk", "Kind of word", "Every kind of word", x.kinds.map(k => [k[0], `${k[1]} (${k[2]})`])) + '</div><noscript><p class="note">The search and the quiz need JavaScript. Every word is also in the list below.</p></noscript></form>',
+    index: x.groups.map(g => `<section class="pad card"><h3><a href="${DI}${g.slug}/">${g.name}<small>${g.n} words</small></a></h3><p>${g.letters.map(l => l[1].map(w => `<a href="${DI}${g.slug}/#${w.id}">${tx(w.word)}</a>`).join(" · ")).join(" · ")}</p></section>`).join(""),
+    top: x.top.map(t => `<li><a href="${DI}?q=${encodeURIComponent(t[0])}"><span>${esc(t[0])}</span><i style="width:${Math.round(100 * t[1] / most)}%"></i><b>${t[1]}<span class="vh"> words</span></b></a></li>`).join(""),
+  }));
+}
+function dictionaryLetters(o, g) {
+  const x = o.dictionary, all = g.letters.flatMap(l => l[1]), a = all[0].word, z = all[all.length - 1].word;
+  return page.fill(tpl("dictionary-letters.html"), Object.assign(shell(o.build, "dictionary", {
+    slug: `extras/dictionary/${g.slug}/`, title: `Housewives Dictionary ${g.name}: ${g.n} Words, Explained`,
+    desc: `${g.n} Real Housewives words, from “${a}” to “${z}”: what each one means, who said it, which episode it was in and where we checked.`,
+    more: diCss(x, "dictionary.css"),
+  }), {
+    name: g.name, lede: `${g.n} words, from “${tx(a)}” to “${tx(z)}”.`, tabs: diTabs(x, g.slug), cred: diCred(x),
+    words: g.letters.map(l => `<h2><span class="g">${l[0]}</span></h2>${l[1].map(w => diWord(w)).join("")}`).join(""),
+  }));
+}
+
 const PAGES = {
   "extras/index.html": hub, "extras/iconic/index.html": iconic, "extras/watch/christmas/index.html": christmas,
   "extras/trips/index.html": trips, "extras/watch/index.html": watch,
   "extras/spots/index.html": spots, "extras/watch/holidays/index.html": holidaysIndex,
-  "extras/confessional/index.html": confessional, "extras/wwhl-guests/index.html": wwhlGuests,
+  "extras/confessional/index.html": confessional, "extras/wwhl-guests/index.html": wwhlGuests, "extras/dictionary/index.html": dictionary,
 };
 
 /** Every page, by file. A page that cannot be drawn throws, and the build stops. */
@@ -658,6 +702,7 @@ function render(o) {
     out[`extras/watch/${f.key}/index.html`] = franchise(o, f);
   }
   for (const y of (o.wwhl || { years: [] }).years) out[`extras/wwhl-guests/${Number(y.year)}/index.html`] = wwhlYear(o, y);
+  for (const g of (o.dictionary || { groups: [] }).groups) out[`extras/dictionary/${g.slug}/index.html`] = dictionaryLetters(o, g);
   for (const h of (o.holidays || { holidays: [] }).holidays) {
     if (!h.page) continue;
     if (!/^[a-z][a-z0-9-]*$/.test(h.page)) throw new Error(`a holiday's page must be lower-case letters, digits and dashes, not ${JSON.stringify(h.page)}: it is the page's address`);

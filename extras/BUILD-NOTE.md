@@ -1,5 +1,12 @@
 # Clubhouse Extras build note
 
+## The Housewives Dictionary (/extras/dictionary/): Jan 1, 2027 (PR, waiting for Brent)
+- **Asked:** Brent: "create a crazy deep HouseWives Dictionary of all the big words that get called out and talked about throughout hte seasons... like the words they have to look up, or use werid, etc".
+- **Made:** 253 words from all 13 shows. 131 are new (looked up on camera, said wrong, wrong word, made up, started a fight, big word), each with who, when, the story and a source. The other 122 are the inside jokes already in the rewatch guides, which join by themselves (`scripts/extras/dictionary.py`).
+- **Pages:** a cover (search, word of the day, quiz, A to Z, who gave us the most) and eight pages by letter, all plain HTML. `src/ui/dictionary.js` loads `extras/data/dictionary.json` (about 12,700 bytes, budget 16,000) on the first search or quiz. The word of the day follows `UPDATED` in `data.js`, so it changes with the morning refresh.
+- **Checked:** mostly against Reality Tea's recaps of the episode, which were read. Other outlets (Screen Rant, TVLine, Time and more) block us, so those rest on search results. Who said "non-factor" first is disputed and the entry says so. 35 entries have no exact episode.
+- **Adding a word:** put it in `data/extras/editorial/dictionary.json` (its `about` lines are the rules) and rebuild. `quiet` keeps an insult or an illness out of the word of the day and the quiz.
+
 ## Pictures for the Dallas feuds: Dec 31, 2026
 - **Asked:** Brent: "I think we should make custom images or mashups for when they're fighting", then "Yes, all 18 Dallas feuds", "can you basically create those" and "use their pics from other season to shake it up a bit".
 - **Made:** 18 pictures at the top of the feud cards. Season 1's Brandi and LeeAnne is Brent's own, from ChatGPT, and set the look. The other 17 are put together from Brent's portrait sheets, with props drawn in code.

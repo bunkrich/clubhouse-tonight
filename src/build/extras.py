@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "extras"))
 import bundle  # noqa: E402  (main's: joins data/extras/ into what each page shows)
 import rewatch as guides  # noqa: E402  (the rewatch guides' data, with every episode that has aired since they were written)
 import plan  # noqa: E402  (main's: the planner's math, and the order the franchises are watched in)
+import dictionary  # noqa: E402  (the Housewives Dictionary's words, in order, and the page each is on)
 import wwhl_guests  # noqa: E402  (one name per guest, for the WWHL guest archive)
 
 WATCH = "extras/watch/index.html"
@@ -72,6 +73,12 @@ WWHL_FIRST, WWHL_LAST = 2009, 2027
 WWHL_YEAR = lambda y: f"extras/wwhl-guests/{y}/index.html"
 WWHL_PAGES = [WWHL] + [WWHL_YEAR(y) for y in range(WWHL_LAST, WWHL_FIRST - 1, -1)]
 WWHL_DATA = "extras/data/wwhl-guests.json"
+# The Housewives Dictionary (Jan 1, 2027): a cover (the search, the word of the day, the quiz and the index), then a page per
+# group of letters with every word in full. The words are data/extras/editorial/dictionary.json plus the rewatch guides' own
+# dictionaries (scripts/extras/dictionary.py). DICT_DATA is what the cover's script loads on the first search.
+DICT = "extras/dictionary/index.html"
+DICT_PAGES = [DICT] + [f"extras/dictionary/{slug}/index.html" for slug, _ in dictionary.GROUPS]
+DICT_DATA = "extras/data/dictionary.json"
 
 
 def holidays_doc():
@@ -82,8 +89,8 @@ def holidays_doc():
 HOLIDAY = lambda page: f"extras/watch/{page}/index.html"
 HOLIDAY_PAGES = [HOLIDAY(h["page"]) for h in holidays_doc()["holidays"] if h["page"]]   # one page per holiday with a page key
 PAGES = ["extras/index.html", "extras/iconic/index.html", "extras/watch/christmas/index.html",
-         "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL] + REWATCH_PAGES + WWHL_PAGES
-ASSETS = ["extras.css", "trips.js", "watch.js", "spots.js", "confessional.js", "rewatch.js", "wwhl.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
+         "extras/trips/index.html", WATCH] + [FRANCHISE(k) for k in franchise_keys()] + [SPOTS, HOLIDAYS] + HOLIDAY_PAGES + [CONFESSIONAL] + REWATCH_PAGES + WWHL_PAGES + DICT_PAGES
+ASSETS = ["extras.css", "trips.js", "watch.js", "spots.js", "confessional.js", "rewatch.js", "wwhl.js", "dictionary.js"]   # built into /assets/, loaded only by Extras pages (the service worker saves them when asked)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 WORDS = {n: w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 
@@ -782,10 +789,68 @@ def wwhl(nights=None):
             "latest": [[f"{day(d):%a}, {med_date(d)}", _guests(g, t)] for d, g, t in reversed(nights[-10:])], "years": years}
 
 
+def updated():
+    """The day the schedule was last refreshed (data.js's UPDATED): the word of the day's date, so it turns over with the
+    morning refresh, and the same files always draw the same page."""
+    if ROOT not in sys.path:
+        sys.path.append(ROOT)   # last, so the site's own validate.py never hides scripts/extras/validate.py
+    from src.data import loader
+    return loader.data(ROOT)["UPDATED"]
+
+
+def dict_data(entries=None):
+    """extras/data/dictionary.json, which the cover's script loads on the first search or quiz: "p" the pages, "k" the kinds,
+    "s" the shows, "n" the people, "w" each word as [word, id without its "w-", page, kind, show, people, meaning, 1 if the quiz may ask it]."""
+    entries = entries or dictionary.entries()
+    pages, kinds = [g[0] for g in dictionary.GROUPS], [k[0] for k in dictionary.KINDS]
+    with open(os.path.join(ROOT, "data", "extras", "franchises.json"), encoding="utf-8") as f:
+        short = {x["key"]: x["short"] for x in json.load(f)["franchises"]}
+    shows = [k for k in short if any(w["show"] == k for w in entries)]
+    names = sorted({n for w in entries for n in w["who"]})
+    # the quiz asks what a word means, so a word said wrong is out: its meaning gives the joke away
+    ask = lambda w: int(dictionary.fair(w) and w["kind"] in ("looked", "big", "made") and not w["word"][0].isdigit())
+    return {"p": pages, "k": [a for _, a, _ in dictionary.KINDS], "s": [[k, short[k]] for k in shows], "n": names,
+            "w": [[w["word"], w["id"][2:], pages.index(dictionary.page_of(w["word"])), kinds.index(w["kind"]), shows.index(w["show"]),
+                   [names.index(n) for n in w["who"]], w["means"], ask(w)] for w in entries]}
+
+
+def words(data):
+    """The dictionary's pages: every word with its episodes and sources, the index, the day's word and who gave us the most."""
+    short = {f["key"]: f["short"] for f in data["franchises"]}
+    entries = dictionary.entries()
+
+    def ep(i):
+        e = data["episodes"][i]
+        return {"href": bundle.rewatch_link(i), "label": f"S{e['season']} " + ("Reunion" if e["type"] == "reunion" else f"E{e['number']}")}
+
+    def one(w):
+        return {"word": w["word"], "id": w["id"], "page": dictionary.page_of(w["word"]), "kind": dictionary.LABEL[w["kind"]], "show": w["show"],
+                "short": short[w["show"]], "who": w["who"], "means": w["means"], "story": w.get("story", ""), "say": w.get("say", ""), "part": w.get("part", ""),
+                "origin": [w["origin"], w["originUrl"], outlet(w["originUrl"])] if w.get("origin") else None,
+                "eps": [ep(i) for i in sorted(w["eps"])], "when": w.get("when", ""), "sources": [[u, outlet(u)] for u in w.get("sources", [])]}
+
+    drawn = [one(w) for w in entries]
+    groups = []
+    for slug, letters in dictionary.GROUPS:
+        mine = [w for w in drawn if w["page"] == slug]
+        by = [["0–9" if c == "#" else c.upper(), [w for w in mine if dictionary.letter(w["word"]) == c]] for c in letters]
+        groups.append({"slug": slug, "name": slug.upper().replace("-", "–"), "n": len(mine), "letters": [x for x in by if x[1]]})
+    most = {}
+    for w in entries:
+        if w["who"]:
+            most[w["who"][0]] = most.get(w["who"][0], 0) + 1   # the first name is whose word it is
+    top = sorted(most.items(), key=lambda x: (-x[1], x[0]))
+    day = dictionary.of_the_day(entries, updated())
+    return {"n": N(len(entries)), "shows": len({w["show"] for w in entries}), "groups": groups, "top": [[n, c] for n, c in top if c >= 3][:10],
+            "day": dict(next(w for w in drawn if w["id"] == day["id"]), date=long_date(updated())),
+            "kinds": [[i, b, sum(1 for w in entries if w["kind"] == k)] for i, (k, _, b) in enumerate(dictionary.KINDS)],
+            "franchises": [[f["key"], f["short"]] for f in data["franchises"] if any(w["show"] == f["key"] for w in entries)]}
+
+
 def models(data, today):
     premieres = bundle.schedule_premieres(today)   # the dated premieres the schedule shows, so the two never disagree
     return {"hub": hub(data), "iconic": iconic(data), "christmas": christmas(data, today), "trips": trips(data), "spots": spots(),
-            "holidays": holidays(data, today), "rewatch": [rewatch(data, k) for k in rewatch_keys()], "rewatch_index": rewatch_index(data), "rewatch_order": rewatch_order(), "wwhl": wwhl(),
+            "holidays": holidays(data, today), "rewatch": [rewatch(data, k) for k in rewatch_keys()], "rewatch_index": rewatch_index(data), "rewatch_order": rewatch_order(), "wwhl": wwhl(), "dictionary": words(data),
             "watch": watch(data, today), "franchises": [franchise(data, f["key"], premieres, show_pages()) for f in data["franchises"]]}
 
 

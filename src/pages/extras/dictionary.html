@@ -1,0 +1,23 @@
+<!-- The Housewives Dictionary's cover (/extras/dictionary/, Jan 1, 2027): the search, the word of the day, the quiz, every word
+     in a list by page, and who gave us the most. Filled in by src/build/extras.js from src/build/extras.py's words().
+     /assets/dictionary.js draws the search's answers into #found and the quiz into #ask. -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="eyebrow">Clubhouse Extras</p><h1>The Housewives <span class="g">Dictionary</span></h1><p class="lede">{{n}} words they looked up, said wrong, made up or went to war over, from {{shows}} shows.</p></header>
+<section class="band first" aria-label="Search"><div class="wrap"><div class="pad card">{{find}}<p class="note" id="say" role="status"></p></div><div id="found"></div></div></section>
+<section class="band" aria-label="Play"><div class="wrap dtwo">
+<div><h2 class="sec">Word of the day</h2>{{day}}</div>
+<div class="dqz"><h2 class="sec">What does it mean?</h2><div class="pad card"><div id="ask"><p>One word, three meanings, and only one is right. Every word is one they really used.</p></div><button class="btn p" type="button" id="quiz">Start</button></div></div>
+</div></section>
+<section class="band" aria-labelledby="h-az"><div class="wrap"><h2 class="sec" id="h-az">A to Z</h2><div class="daz">{{index}}</div></div></section>
+<section class="band" aria-labelledby="h-most"><div class="wrap"><h2 class="sec" id="h-most">Who gave us the most</h2><div class="pad card"><ol class="dtop">{{top}}</ol></div></div></section>
+<section class="band"><div class="wrap"><p class="cred">{{cred}}</p></div></section>
+</main>
+{{footer}}
+<script src="/assets/dictionary.js?v={{build}}" defer></script>
+</body>
+</html>

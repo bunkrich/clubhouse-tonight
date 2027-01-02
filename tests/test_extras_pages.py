@@ -51,7 +51,7 @@ HAVE_CHROME = draw.browser() is not None
 HUB, ICONIC, XMAS, TRIPS = extras.PAGES[:4]   # the RHOBH Season 1 guide was here until Dec 30, 2026 (now /extras/rewatch/rhobh/season-1/)
 WATCH = extras.WATCH                                   # Phase 4B
 REWATCH = extras.REWATCH_PAGES   # the rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30)
-GUIDES = [p for p in extras.PAGES[5:] if p not in (extras.SPOTS, extras.HOLIDAYS, extras.CONFESSIONAL) and p not in extras.HOLIDAY_PAGES and p not in REWATCH and p not in extras.WWHL_PAGES]   # one per franchise in data/extras/franchises.json
+GUIDES = [p for p in extras.PAGES[5:] if p not in (extras.SPOTS, extras.HOLIDAYS, extras.CONFESSIONAL) and p not in extras.HOLIDAY_PAGES and p not in REWATCH and p not in extras.WWHL_PAGES and p not in extras.DICT_PAGES]   # one per franchise in data/extras/franchises.json
 HOLS = ["extras/watch/christmas/index.html", extras.HOLIDAYS] + extras.HOLIDAY_PAGES   # the holiday guides (Dec 26, 2026): the menu's entry for them is Holiday episodes
 NY = extras.FRANCHISE("rhony")
 DOUBTFUL = ["rhoa-6-061", "rhony-4-027", "rhony-6-032"]   # PLAN Phase 4: the three doubtful pins (Dec 26 fact-check: RHONY S9's Tequila stop is confirmed, Morocco's town is still unnamed)
@@ -137,7 +137,7 @@ class Site(unittest.TestCase):
 class AsBuilt(Site):
     def test_the_five_pages_are_v2s(self):
         self.assertEqual(output.EXTRAS, extras.PAGES, "the checks and the builder name the same pages")
-        self.assertEqual((len(extras.PAGES) - len(REWATCH), len(GUIDES)), (47, 13))   # the RHOBH Season 1 page joined the rewatch guides on Dec 30, 2026. 20 WWHL guest pages since Dec 30, 2026. Before: 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
+        self.assertEqual((len(extras.PAGES) - len(REWATCH), len(GUIDES)), (56, 13))   # 9 dictionary pages since Jan 1, 2027. The RHOBH Season 1 page joined the rewatch guides on Dec 30, 2026. 20 WWHL guest pages since Dec 30, 2026. Before: 19, Bravo Spots since Dec 25, 2026, the 7 holiday guides since Dec 26, Confessional since Dec 27 and the 4 Dallas rewatch pages since Dec 28
         self.assertEqual(sorted(f for f in output.pages(self.site) if f.startswith("extras/")), sorted(extras.PAGES), "an Extras page that v2's builder does not make")
         self.assertEqual(output.EXTRAS_ONLY, ["assets/" + f for f in extras.ASSETS])
         mine = output.migrated(self.site)
@@ -220,7 +220,7 @@ class AsBuilt(Site):
             self.assertEqual([x for x in areas if x[1] and not x[0] == "All Extras" and not x[1] == "page"], [], f"{f}: the menu marks something else")
             marked = [a.get("href") for a in menu.walk(False) if a.tag == "a" and a.get("aria-current") == "page"]
             here = "/extras/watch/" if f in GUIDES else "/extras/rewatch/" if f in REWATCH else "/extras/watch/holidays/" if f in HOLS else "/" + f[:-len("index.html")]   # a franchise guide is part of the Watch guide, the menu's entry for it, and a rewatch page part of Rewatch guides
-            if f == extras.CONFESSIONAL or f in extras.WWHL_PAGES:   # Dec 27 and 30, 2026: no menu line of its own, so only the Extras side is marked
+            if f == extras.CONFESSIONAL or f in extras.WWHL_PAGES or f in extras.DICT_PAGES:   # Dec 27 and 30, 2026: no menu line of its own, so only the Extras side is marked
                 self.assertEqual((marked, dict(areas).get("All Extras")), ([], "true"), f)
                 continue
             self.assertIn(here, marked, f"{f}: the menu does not mark the page it is on")

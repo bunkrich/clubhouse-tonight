@@ -35,7 +35,7 @@ const FEED = /\.(json|txt|md|ics|xml)$/i;
 // The site's published feed files (tests/test_hits.py keeps this list equal to what public_folder.py publishes).
 const FEEDS = new Set(["/schedule.json", "/history.json", "/tonight.txt", "/llms.txt", "/calendar.ics", "/calendar-pt.ics", "/sitemap.xml",
   "/robots.txt", "/indexnow.json", "/extras/data/trips.json", "/extras/data/trip-notes.json", "/extras/data/watch.json", "/extras/data/world.json",
-  "/extras/data/spots.json", "/extras/data/us.json", "/extras/data/wwhl-guests.json"]);
+  "/extras/data/spots.json", "/extras/data/us.json", "/extras/data/wwhl-guests.json", "/extras/data/dictionary.json"]);
 // The rewatch guides' data (Dec 28 and 30, 2026): one file per guide and one per season, so a pattern, not a list.
 const REWATCH = /^\/extras\/data\/rewatch-[a-z]+(?:-s\d{1,2})?\.json$/;
 const KEY_FILE = /^\/[0-9a-f]{32}\.txt$/;        // IndexNow's key file (hex only)

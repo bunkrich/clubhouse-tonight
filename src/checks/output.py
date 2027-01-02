@@ -245,7 +245,9 @@ DATA_BUDGET = {"extras/data/world.json": 56_000, "extras/data/trips.json": 16_00
                # Bravo Spots (Dec 25, 2026): its 213 spots, 36,624 bytes, and the US state shapes, 41,372 bytes, when Claude set these
                "extras/data/spots.json": 40_000, "extras/data/us.json": 44_000,
                # the WWHL guest archive (Dec 30, 2026): 3,262 episodes, loaded on the first search. A year adds about 2,500 bytes
-               "extras/data/wwhl-guests.json": 50_000}
+               "extras/data/wwhl-guests.json": 50_000,
+               # the Housewives Dictionary (Jan 1, 2027): 253 words, loaded on the first search or quiz
+               "extras/data/dictionary.json": 16_000}
 SHARED = re.compile(r"""<link\b(?=[^>]*\brel\s*=\s*["']?stylesheet)[^>]*\bhref\s*=\s*["']?(/[^"'\s>?#]+)|<script\b[^>]*\bsrc\s*=\s*["']?(/[^"'\s>?#]+)""", re.I)
 
 
@@ -1070,8 +1072,9 @@ def _rewatch_pages():
 
 EXTRAS_REWATCH = _rewatch_pages()
 EXTRAS_WWHL = ["extras/wwhl-guests/index.html"] + ["extras/wwhl-guests/%d/index.html" % y for y in range(2027, 2008, -1)]   # the WWHL guest archive (Dec 30, 2026): the search, then a page a year
-EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH + EXTRAS_WWHL
-EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js"]   # what only Extras pages load: the worker saves these when asked, not at install
+EXTRAS_DICT = ["extras/dictionary/index.html"] + [f"extras/dictionary/{g}/index.html" for g in ("a-b", "c-d", "e-g", "h-k", "l-n", "o-r", "s", "t-z")]   # the Housewives Dictionary (Jan 1, 2027): the cover, then its pages by letter
+EXTRAS = EXTRAS_FIVE + [EXTRAS_WATCH] + EXTRAS_FRANCHISES + [EXTRAS_SPOTS] + EXTRAS_HOLIDAYS + [EXTRAS_CONFESSIONAL] + EXTRAS_REWATCH + EXTRAS_WWHL + EXTRAS_DICT
+EXTRAS_ONLY = ["assets/extras.css", "assets/trips.js", "assets/watch.js", "assets/spots.js", "assets/confessional.js", "assets/rewatch.js", "assets/wwhl.js", "assets/dictionary.js"]   # what only Extras pages load: the worker saves these when asked, not at install
 WEST = "assets/west.js"   # West Coast times: loaded by site.js for a browser on Pacific time, never by a tag in a page
 EXTRAS_SHOWS = "src/pages/extras/shows.json"             # the franchise colours Extras pages draw with
 MIGRATED += EXTRAS

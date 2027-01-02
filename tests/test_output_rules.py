@@ -163,7 +163,8 @@ class Starting(Base):
                          + ["extras/rewatch/index.html"] + [p for k in keys if os.path.exists(os.path.join(ROOT, "data", "extras", "editorial", f"rewatch-{k}.json")) for p in self.rw_pages(k)]
                          + ["extras/rewatch/air-order/index.html"] + [f"extras/rewatch/air-order/{y}/index.html" for y in range(2006, 1 + int(max(r[0] for r in json.loads(read(os.path.join(ROOT, "history.json")))["episodes"] if r[2].startswith("RH"))[:4]))]   # every city by air date (Dec 30, 2026)
                          # the Dallas rewatch companion (Dec 28, 2026)
-                         + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)])   # the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
+                         + ["extras/wwhl-guests/index.html"] + [f"extras/wwhl-guests/{y}/index.html" for y in range(2027, 2008, -1)]
+                         + ["extras/dictionary/index.html"] + [f"extras/dictionary/{g}/index.html" for g in ("a-b", "c-d", "e-g", "h-k", "l-n", "o-r", "s", "t-z")])   # the Housewives Dictionary (Jan 1, 2027); the WWHL guest archive (Dec 30, 2026); the Dallas rewatch companion (Dec 28, 2026)
         self.assertEqual(sorted(f for f in output.pages(ROOT) if f.startswith("extras/")), sorted(output.EXTRAS), "an Extras page v2's checks do not hold")
         self.assertEqual(output.MIGRATED, ["index.html", "wwhl.html", "holiday-schedule.html", "premieres.html", "about.html", "widget.html", "developers.html"] + output.EXTRAS)
         self.assertEqual(output.UNLISTED, ["me.html", "404.html", "beta/slc-receipts/index.html"])
@@ -1251,17 +1252,23 @@ class Home(Base):
 
 
 class N05JsonLd(Home):
+    def wrong_day(self):
+        """A day the page does not show. It was always Jan 1, so both tests below failed on New Year's Day."""
+        return 2 if self.updated.endswith("-01-01") else 1
+
     def test_the_json_ld_gives_another_date_than_the_page(self):
-        with self.home(self.swap('"dateModified":"%s"' % self.updated, '"dateModified":"2026-01-01"')):
+        day = self.wrong_day()
+        with self.home(self.swap('"dateModified":"%s"' % self.updated, f'"dateModified":"2026-01-0{day}"')):
             said = output.json_ld(self.site)
             self.says("N05", "the homepage's JSON-LD was given a different date than the page shows", said,
-                      f"N05 index.html: the JSON-LD says the page changed on 2026-01-01, schedule.json says it was updated {self.updated}")
-            self.assertRegex(said[1], r"^N05 index\.html: the JSON-LD says the page changed on Jan 1, the page itself says '(?:✓ )?Updated \w{3} \d+'$")
+                      f"N05 index.html: the JSON-LD says the page changed on 2026-01-0{day}, schedule.json says it was updated {self.updated}")
+            self.assertRegex(said[1], rf"^N05 index\.html: the JSON-LD says the page changed on Jan {day}, the page itself says '(?:✓ )?Updated \w{{3}} \d+'$")
             self.assertEqual(len(said), 2)
 
     def test_the_page_says_another_day_than_its_json_ld(self):
-        with self.home(lambda s: re.sub(r'(id="upd"[^>]*>)[^<]*', r"\1Updated Jan 1", s, count=1)):
-            self.assertRegex(output.json_ld(self.site)[0], r"^N05 index\.html: the JSON-LD says the page changed on \w{3} \d+, the page itself says 'Updated Jan 1'$")
+        day = self.wrong_day()
+        with self.home(lambda s: re.sub(r'(id="upd"[^>]*>)[^<]*', rf"\1Updated Jan {day}", s, count=1)):
+            self.assertRegex(output.json_ld(self.site)[0], rf"^N05 index\.html: the JSON-LD says the page changed on \w{{3}} \d+, the page itself says 'Updated Jan {day}'$")
 
     def test_the_address_and_the_name_must_match_the_page(self):
         with self.home(self.swap('"@type":"WebSite","name":"Clubhouse Tonight"', '"@type":"WebSite","name":"TEST FIXTURE"')):

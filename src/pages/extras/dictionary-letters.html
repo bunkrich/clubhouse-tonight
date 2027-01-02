@@ -1,0 +1,16 @@
+<!-- One page of the Housewives Dictionary (/extras/dictionary/<letters>/, Jan 1, 2027): every word in full, in columns like the
+     book. No script: it all works with JavaScript off. Filled in by src/build/extras.js from src/build/extras.py's words(). -->
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mesh" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+<header class="hero wrap"><p class="crumb"><a href="/extras/dictionary/">Housewives Dictionary</a><span aria-hidden="true">›</span><span>{{name}}</span></p><h1><span class="g">{{name}}</span></h1><p class="lede">{{lede}}</p></header>
+<section class="band first" aria-label="Words"><div class="wrap">{{tabs}}<div class="dwc">{{words}}</div></div></section>
+<section class="band" aria-labelledby="h-more"><div class="wrap"><h2 class="sec" id="h-more">More letters</h2>{{tabs}}</div></section>
+<section class="band"><div class="wrap"><p class="cred">{{cred}}</p></div></section>
+</main>
+{{footer}}
+</body>
+</html>

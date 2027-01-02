@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
+import dictionary  # noqa: E402
 import wwhl_guests  # noqa: E402
 
 # Cast trips a rewatch guide names and Trip Atlas cannot pin: a private house, a ship, and a wood the show never named
@@ -140,7 +141,8 @@ def validate(data_dir=None):
              "editorial/start-here.json": "start-here", "editorial/holiday.json": "holiday",
              "editorial/iconic.json": "iconic", "editorial/trips.json": "trips",
              "editorial/spots.json": "spots", "editorial/holidays.json": "holidays",
-             "editorial/wwhl-guests.json": "wwhl-guests"}
+             "editorial/wwhl-guests.json": "wwhl-guests",
+             "editorial/dictionary.json": "dictionary"}
     for rel in sorted(os.listdir(os.path.join(d, "editorial"))):   # one rewatch guide per franchise (Dec 28 and 30, 2026)
         if rel.startswith("rewatch-") and rel.endswith(".json"):
             files[f"editorial/{rel}"] = "rewatch"
@@ -369,6 +371,37 @@ def validate(data_dir=None):
             errs.append(f"{srel}: {at}: closed before it opened")
 
 
+    # The Housewives Dictionary (Jan 1, 2027): every word has a story and a source, and every episode and person it names is real.
+    xrel = "editorial/dictionary.json"
+    xdoc = docs[xrel]
+    gdocs = {d["franchise"]: d for r, d in docs.items() if r.startswith("editorial/rewatch-")}
+    sys.path.insert(0, os.path.join(common.ROOT, "src", "build"))
+    from extras import outlet_of as xoutlet   # the outlets a link may name (src/build/extras.py)
+    for w in xdoc["words"]:
+        at = f"{xrel}: {w['word']!r}"
+        if w["show"] not in gdocs:
+            errs.append(f"{at}: no rewatch guide for the show {w['show']!r}")
+            continue
+        cast = {t["name"] for g in gdocs.values() for t in g["timeline"]} | set(xdoc["also"])
+        for n in w["who"]:
+            if n not in cast:
+                errs.append(f"{at}: {n!r} is in no guide's cast; fix the name, or add it to \"also\"")
+        for i in w["eps"]:
+            if i not in episodes or not i.startswith(w["show"] + "-"):
+                errs.append(f"{at}: {i} is not an episode of {w['show']}")
+        for u in w["sources"] + ([w["originUrl"]] if w.get("originUrl") else []):
+            if "bravotv.com" in u:
+                errs.append(f"{at}: Bravo's site is never a source ({u})")
+            elif not xoutlet(u):
+                errs.append(f"{at}: {u.split('/')[2]} has no name in data/extras/outlets.json")
+        if bool(w.get("origin")) != bool(w.get("originUrl")):
+            errs.append(f"{at}: an origin needs its link, and a link its origin")
+        if w.get("guide") and w["guide"] not in [t["term"] for t in gdocs[w["show"]]["dictionary"]]:
+            errs.append(f"{at}: the {w['show']} guide has no term {w['guide']!r}")
+    xkeys = [dictionary.sort_key(w["word"]) for w in xdoc["words"]]
+    for k in sorted({k for k in xkeys if xkeys.count(k) > 1}):
+        errs.append(f"{xrel}: {k!r} is in it twice")
+
     # The rewatch guides (Dallas Dec 28, 2026; every franchise from Dec 30): every episode of the franchise appears
     # once, in order; every episode, place and person it names exists; a place is a town or a public venue (never a
     # home); a corrected air date says why and where from; a link names the outlet it goes to.
@@ -545,6 +578,7 @@ def validate(data_dir=None):
         "spots": len(docs.get(srel, {}).get("spots", [])),
         "holidays": len(hdoc["episodes"]),
         "wwhl_nights": len(wdoc["nights"]),
+        "words": len(xdoc["words"]),
         "facts": sum(len(c["facts"]) for r, doc in docs.items() if r.startswith("editorial/cards/") for c in doc["episodes"]),
         "sources": len(sources),
     }
