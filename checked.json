@@ -3,143 +3,142 @@
  "facts": {
   "EP|2027-01-03|RHOP": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-04|Below Deck": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-05|RHONY": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-06|RHOSLC": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-06|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-07|Southern Charm": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-10|RHOP": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-11|Below Deck": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-12|RHONY": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-13|RHOSLC": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-13|Wife Swap: RH Edition": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-14|Southern Charm": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-19|RHONJ": [
-   "entertainmentnow",
-   "2027-01-01"
+   "peacock",
+   "2027-01-02"
   ],
   "EP|2027-01-19|RHONY": [
    "pinknews",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "EP|2027-01-20|Wife Swap: RH Edition": [
    "thr",
    "2026-12-31"
   ],
   "EP|2027-01-27|Wife Swap: RH Edition": [
-   "thr",
-   "2026-12-31"
+   "peacock",
+   "2027-01-02"
   ],
   "PREMIERE|2026-12-30|Wife Swap: RH Edition": [
    "bravo_schedule",
    "2026-12-30"
   ],
   "PREMIERE|2027-01-19|RHONJ": [
-   "entertainmentnow",
-   "2027-01-01"
+   "peacock",
+   "2027-01-02"
   ],
   "PREMIERE|2027-02-15|Summer House": [
    "pinknews",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "REUNION|RHONY": [
    "bravo_schedule+pinknews",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "REUNION|RHOSLC": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WG|2027-01-04": [
-   "tvmaze+latenighter",
-   "2027-01-01"
+   "tvmaze+latenighter+hayu",
+   "2027-01-02"
   ],
   "WG|2027-01-05": [
    "tvmaze+latenighter",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WG|2027-01-06": [
-   "tvmaze+latenighter",
-   "2027-01-01"
+   "tvmaze+latenighter+hayu",
+   "2027-01-02"
   ],
   "WG|2027-01-07": [
    "latenighter+hayu",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-04": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-05": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-06": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-07": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-10": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-11": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-12": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-13": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ],
   "WWHL|2027-01-14": [
    "bravo_schedule",
-   "2027-01-01"
+   "2027-01-02"
   ]
  },
  "decisions": {
-  "EP|2027-01-01|The Traitors|missing_episode": "Out of scope: a New Year's Day marathon (S4 E3-11 from 10:40 AM) of The Traitors, a Peacock series whose whole Season 4 has streamed on Peacock since its Feb 2026 finale (routine step 4 scope: acquired seasons already streaming in full on Peacock)",
   "EP|2027-01-10|Nelly & Ashanti: We Belong Together|missing_episode": "Out of scope: Nelly & Ashanti: We Belong Together is a Peacock original whose Season 2 has streamed exclusively on Peacock since Nov 19, 2026 (Peacock blog); Bravo's Jan 10 airing of S2 E2 is not new to fans (routine step 4 scope: acquired seasons already streaming on Peacock)"
  }
 }

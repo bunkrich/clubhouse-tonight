@@ -32,7 +32,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:below-deck-20261228-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20261228T200000
 DTEND;TZID=America/Los_Angeles:20261228T210000
 SUMMARY:Below Deck · S13 E12 · Baddies On Deck
@@ -48,7 +48,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20261229-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20261229T200000
 DTEND;TZID=America/Los_Angeles:20261229T211500
 SUMMARY:RHONY · S16 E16 · Bridge Over Troubled Friendships
@@ -66,7 +66,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20261230-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20261230T210000
 DTEND;TZID=America/Los_Angeles:20261230T230000
 SUMMARY:Wife Swap: RH Edition · S2 E2–1 · Mommy Cheerest / Nine Kids An
@@ -85,7 +85,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270103-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270103T200000
 DTEND;TZID=America/Los_Angeles:20270103T210000
 SUMMARY:RHOP · S11 E12 · London Calling
@@ -101,7 +101,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270104-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270104T200000
 DTEND;TZID=America/Los_Angeles:20270104T213000
 SUMMARY:Below Deck · S13 E13 · Grill Or Be Grilled
@@ -116,7 +116,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270105-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T200000
 DTEND;TZID=America/Los_Angeles:20270105T210000
 SUMMARY:RHONY · S16 E17 · Reunion Part 1
@@ -131,24 +131,24 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20270106-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T200000
 DTEND;TZID=America/Los_Angeles:20270106T211500
 SUMMARY:RHOSLC · S7 E16 · A Prom To Remember
 DESCRIPTION:The Real Housewives of Salt Lake City · S7 E16 · A Prom To Re
- member\n\nWhitney throws a '90s prom to bring everyone together\, but not 
- all the women are on board\; Angie and Shawn talk about their future\, and
-  Bronwyn keeps her distance from Lisa and Meredith\, who want answers and 
- know who to call to get them.\n\nOn Peacock Thu\, Jan 7 at 3:00 AM PT.\nPe
- acock: https://www.peacocktv.com/watch-online/tv/the-real-housewives-of-sa
- lt-lake-city/8062314053813296112/seasons/7\n\nFull schedule: https://clubh
- ousetonight.com/rhoslc\nClubhouse Tonight · fan-made\, not affiliated wit
- h Bravo or Peacock.
+ member\n\nIn the season finale\, Whitney throws a '90s prom to bring every
+ one together\, but not all the women are on board\; Angie and Shawn talk a
+ bout their future\, and Bronwyn keeps her distance from Lisa and Meredith\
+ , who want answers and know who to call to get them.\n\nOn Peacock Thu\, J
+ an 7 at 3:00 AM PT.\nPeacock: https://www.peacocktv.com/watch-online/tv/th
+ e-real-housewives-of-salt-lake-city/8062314053813296112/seasons/7\n\nFull 
+ schedule: https://clubhousetonight.com/rhoslc\nClubhouse Tonight · fan-ma
+ de\, not affiliated with Bravo or Peacock.
 URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270106-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T211500
 DTEND;TZID=America/Los_Angeles:20270106T221500
 SUMMARY:Wife Swap: RH Edition · S2 E3 · There's No Crying In Trapeze!
@@ -165,7 +165,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-charm-20270107-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270107T200000
 DTEND;TZID=America/Los_Angeles:20270107T213000
 SUMMARY:Southern Charm · S12 E7 · Something Old\, Something New
@@ -181,7 +181,7 @@ URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
 UID:rhop-20270110-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270110T200000
 DTEND;TZID=America/Los_Angeles:20270110T213000
 SUMMARY:RHOP · S11 E13 · Cry Me A River Thames
@@ -198,7 +198,7 @@ URL:https://clubhousetonight.com/rhop
 END:VEVENT
 BEGIN:VEVENT
 UID:below-deck-20270111-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T200000
 DTEND;TZID=America/Los_Angeles:20270111T210000
 SUMMARY:Below Deck · S13 E14 · Love At First Charter
@@ -214,7 +214,7 @@ URL:https://clubhousetonight.com/below-deck
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270112-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270112T200000
 DTEND;TZID=America/Los_Angeles:20270112T210000
 SUMMARY:RHONY · S16 E18 · Reunion Part 2
@@ -227,7 +227,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:rhoslc-20270113-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270113T200000
 DTEND;TZID=America/Los_Angeles:20270113T210000
 SUMMARY:RHOSLC · S7 E17 · Reunion Part 1
@@ -243,7 +243,7 @@ URL:https://clubhousetonight.com/rhoslc
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270113-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270113T210000
 DTEND;TZID=America/Los_Angeles:20270113T220000
 SUMMARY:Wife Swap: RH Edition · S2 E4 · Everything's Running Smoothie
@@ -260,7 +260,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:southern-charm-20270114-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270114T200000
 DTEND;TZID=America/Los_Angeles:20270114T213000
 SUMMARY:Southern Charm · S12 E8 · Child's Play
@@ -276,7 +276,7 @@ URL:https://clubhousetonight.com/southern-charm
 END:VEVENT
 BEGIN:VEVENT
 UID:rhonj-20270119-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270119T200000
 DTEND;TZID=America/Los_Angeles:20270119T210000
 SUMMARY:RHONJ · S15 premiere
@@ -290,7 +290,7 @@ URL:https://clubhousetonight.com/rhonj
 END:VEVENT
 BEGIN:VEVENT
 UID:rhony-20270119-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270119T211500
 DTEND;TZID=America/Los_Angeles:20270119T221500
 SUMMARY:RHONY · S16 E19 · Reunion Part 3
@@ -304,7 +304,7 @@ URL:https://clubhousetonight.com/rhony
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270120-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270120T210000
 DTEND;TZID=America/Los_Angeles:20270120T220000
 SUMMARY:Wife Swap: RH Edition · S2 E5 · Ranch Realness
@@ -319,7 +319,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wife-swap-rh-edition-20270127-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270127T210000
 DTEND;TZID=America/Los_Angeles:20270127T220000
 SUMMARY:Wife Swap: RH Edition · S2 E6 · 9021-Oh No
@@ -334,7 +334,7 @@ URL:https://clubhousetonight.com/wife-swap-rh-edition
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270104-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T033000
 DTEND;TZID=America/Los_Angeles:20270105T040000
 SUMMARY:WWHL #1 · Ricki Lake & Jess Theron · Mon night
@@ -349,7 +349,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270105-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270105T210000
 DTEND;TZID=America/Los_Angeles:20270105T213000
 SUMMARY:WWHL #2 · Bridget Everett & Hailey Glassman
@@ -363,7 +363,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270106-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270106T221500
 DTEND;TZID=America/Los_Angeles:20270106T224500
 SUMMARY:WWHL #3 · Heather Rae El Moussa & Bronwyn Newport
@@ -378,7 +378,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270107-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270108T033000
 DTEND;TZID=America/Los_Angeles:20270108T040000
 SUMMARY:WWHL #4 · Shep Rose & Molly O'Connell · Thu night
@@ -393,7 +393,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270110-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T033100
 DTEND;TZID=America/Los_Angeles:20270111T040000
 SUMMARY:WWHL #5 · Guests TBA · Sun night
@@ -408,7 +408,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270111-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270111T210000
 DTEND;TZID=America/Los_Angeles:20270111T213000
 SUMMARY:WWHL #6 · Guests TBA
@@ -422,7 +422,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270112-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270112T210000
 DTEND;TZID=America/Los_Angeles:20270112T213000
 SUMMARY:WWHL #7 · Guests TBA
@@ -436,7 +436,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270113-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270113T220000
 DTEND;TZID=America/Los_Angeles:20270113T223000
 SUMMARY:WWHL #8 · Guests TBA
@@ -450,7 +450,7 @@ URL:https://clubhousetonight.com/wwhl
 END:VEVENT
 BEGIN:VEVENT
 UID:wwhl-20270114-pt@clubhousetonight.com
-DTSTAMP:20270101T110000Z
+DTSTAMP:20270102T110000Z
 DTSTART;TZID=America/Los_Angeles:20270115T033000
 DTEND;TZID=America/Los_Angeles:20270115T040000
 SUMMARY:WWHL #9 · Guests TBA · Thu night

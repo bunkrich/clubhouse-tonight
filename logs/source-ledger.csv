@@ -212,3 +212,5 @@ date_logged,fact_type,show,air_date,value,source_name,source_url,status
 2027-01-01,reunion,RHOSLC,,"Part 1: Wed Jan 13 at 8:00 PM; number of parts not announced",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2027-01-01,radar_item,,,"Holiday weeks: past New Year's Eve part dropped; no new WWHL through Jan 3, new episodes return with RHOP on Jan 3",bravo_schedule,"https://www.bravotv.com/schedule",ok
 2027-01-01,radar_item,RHOBH,,"Denise Richards says she filmed some Season 16 episodes (news line on /rhobh)",pinknews,"https://www.thepinknews.com/2026/11/05/denise-richards-rhobh-2026/",rep
+2027-01-02,premiere_date,RHONJ,2027-01-19,"2027-01-19 (on Peacock Jan 20); the 8:00 PM hour is still a press report",peacock,"https://www.peacocktv.com/blog/what-to-watch-new-on-peacock",ok
+2027-01-02,aftershow,RHONJ,2027-01-19,"RHONJ After Show S15: podcast on Peacock from Wed Jan 20",peacock,"https://www.peacocktv.com/blog/what-to-watch-new-on-peacock",ok

@@ -83,3 +83,7 @@ date,run,source,error,impact,resolved
 2027-01-01,daily,tvmaze,"WebFetch getaddrinfo ENOTFOUND www.tvmaze.com (host outside the session's allowed network domains)","none: the prefetch TVmaze file covered three nights and Hayu the fourth",yes: other listings
 2027-01-01,daily,hayu,"WebFetch getaddrinfo ENOTFOUND watch.hayu.com (host outside the session's allowed network domains)","WWHL Jan 7 guests read only through search results",yes: second listing agreed
 2027-01-01,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no
+2027-01-02,daily,latenighter,"WebFetch getaddrinfo ENOTFOUND latenighter.com (host outside the session's allowed network domains)","WWHL guests read only through search results",yes: other listings agreed
+2027-01-02,daily,hayu,"WebFetch getaddrinfo ENOTFOUND watch.hayu.com (host outside the session's allowed network domains)","WWHL guests read only through search results",yes: other listings agreed
+2027-01-02,daily,entertainmentnow,"WebFetch getaddrinfo ENOTFOUND entertainmentnow.com (host outside the session's allowed network domains)","RHONY reunion story read only through search results",no
+2027-01-02,daily,cost_log,"costlog.py self: this session's transcript was not found","no cost row numbers for today's run",no

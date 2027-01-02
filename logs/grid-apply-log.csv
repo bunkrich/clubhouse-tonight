@@ -61,3 +61,4 @@ date,item,kind,from,to,result,reason
 2027-01-01,EP|2027-01-14|Southern Charm,missing_episode,,20:00 · S12 E8 · Child's Play · 90 min,applied,grid read today
 2027-01-01,WWHL|2027-01-13,wwhl_missing,,2027-01-13 22:00 · E8 · 30 min,applied,grid read today
 2027-01-01,WWHL|2027-01-14,wwhl_missing,,2027-01-15 03:30 · E9 · 30 min,applied,grid read today
+2027-01-02,EP|2027-01-10|Nelly & Ashanti: We Belong Together,missing_episode,,21:30 · S2 E2 · Easter Eggstravaganza · 35 min,left,"already decided in checked.json: Out of scope: Nelly & Ashanti: We Belong Together is a Peacock original whose Season 2 has streamed exclusively on Peacock since Nov 19, 2026 (Peacock blog); Bravo's Jan 10 airing of S2 E2 is not new to fans (routine step 4 scope: acquired seasons already streaming on Peacock)"
